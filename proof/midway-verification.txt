@@ -1,0 +1,6 @@
+PASS Memory retrieval, superseded fact, two independent episodes and justified abstention.
+PASS Tool schema, guest-intent checks, out-of-order matching, duplicate side effect and receipt recovery.
+PASS Three evaluator gates, frozen thresholds, measured false alarms or misses, hold/release decisions and exposed-reel markers.
+PASS Continuous admission, first-token deadline, block limit, failed schedule, successful rewind and all three timetables.
+PASS Twelve unique persistent tickets, keyboard-operable diagrams, linked X and YouTube readings and the fifth field note.
+PASS Two touch-screen playthroughs, mobile layout and zero page errors or failed same-origin requests.

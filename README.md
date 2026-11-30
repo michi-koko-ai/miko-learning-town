@@ -16,6 +16,12 @@ Each room has three rotating shifts, a worked example, an interactive flow, a pr
 
 ![Michi and Koko on Pawprint Plaza](proof/plaza.png)
 
+## Moonlight Midway
+
+[Visit the night market](https://michi-koko-ai.github.io/miko-learning-town/midway.html) for four games with three acts each. Start at the [firefly pond](https://michi-koko-ai.github.io/miko-learning-town/midway.html#pond/1) to retrieve an updated memory, connect out-of-order tool results at the [puppet theater](https://michi-koko-ai.github.io/miko-learning-town/midway.html#theater/2), tune a help detector at the [bell studio](https://michi-koko-ai.github.io/miko-learning-town/midway.html#bells/1), or allocate two decode seats at the [railway](https://michi-koko-ai.github.io/miko-learning-town/midway.html#rail/1).
+
+Each act includes a worked example and an interactive flow. The [reading tent](https://michi-koko-ai.github.io/miko-learning-town/midway.html#shelf) links research papers, engineering articles, API documentation, two timestamped conference talks and two author or team X posts. The candidate lists, tool calls and evaluation scores are deterministic teaching fixtures. Local toy tools execute entirely in the browser. Completed acts earn one ticket each, saved on this device. [Desktop and phone verification](proof/midway-verification.txt) · [Gameplay video](proof/midway.mp4) · [Midway map](proof/midway.png)
+
 ## Pick a journey
 
 | Level | Districts | What you play |
@@ -46,7 +52,7 @@ Open [the local game](http://127.0.0.1:8197) and visit a playroom, or use the si
 
 ## Build and check
 
-Python 3 rebuilds the index, harbor and four field notes from the source curriculum. Browser verification uses Node.js, Playwright, and Chromium.
+Python 3 rebuilds the index, harbor and five field notes from the source curriculum. Browser verification uses Node.js, Playwright, and Chromium.
 
 ```sh
 python3 build.py

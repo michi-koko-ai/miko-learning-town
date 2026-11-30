@@ -64,7 +64,7 @@ for path in letters:
                 url='field-note-'+url[:2]+'.html'
             if url.startswith('https://michi-koko-ai.github.io/miko-learning-town/#'):
                 url='index.html#'+url.split('#',1)[1]
-            if url.startswith(('https://michi-koko-ai.github.io/miko-learning-town/harbor.html', 'https://michi-koko-ai.github.io/miko-learning-town/playhouse.html')):
+            if url.startswith(('https://michi-koko-ai.github.io/miko-learning-town/harbor.html', 'https://michi-koko-ai.github.io/miko-learning-town/playhouse.html', 'https://michi-koko-ai.github.io/miko-learning-town/midway.html')):
                 url=url.split('/miko-learning-town/',1)[1]
             return '<a href="'+url+'">'+label+'</a>'
         return re.sub(r'\[([^\]]+)\]\(([^)]+)\)',link,line)
@@ -85,7 +85,11 @@ for path in letters:
         dict(label='Question · 1', detail='Pip asks which tea on the current menu is caffeine-free.'),
         dict(label='Menu · 2', detail='The current menu lists mint as caffeine-free.'),
         dict(label='Reply · 1', detail='With one space left, Michi can give the answer and name its source.')])
-    model = {'01':examples['q01'],'02':examples['q19'],'03':harbor_examples['three-piers'],'04':tea_tray}[number]
+    fireflies = dict(example='Fig’s old note mentions a blue ribbon. Her new note calls the gold one a sash.', stages=[
+        dict(label='Search memories', detail='The word lantern finds ribbon; the meaning lantern retrieves the tagged sash note.'),
+        dict(label='Inspect source', detail='Read the author and date. Both color observations concern Fig, and the later one explicitly updates the earlier one.'),
+        dict(label='Carry evidence', detail='Keep today’s slip with the answer that Fig now wears gold.')])
+    model = {'01':examples['q01'],'02':examples['q19'],'03':harbor_examples['three-piers'],'04':tea_tray,'05':fireflies}[number]
     from urllib.parse import quote
     diagram = '<town-flow data-model="' + quote(json.dumps(model),safe='') + '"></town-flow>'
     header = header.replace('<main ', '<link rel="stylesheet" href="learning-flow.css"><script defer src="learning-flow.js"></script><main ')

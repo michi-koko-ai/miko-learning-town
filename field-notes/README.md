@@ -12,3 +12,5 @@ A short learning series about agents and the systems that run them. Each letter 
 [03 · Three cats, three piers](03-three-cats-three-piers.md) lets you run a solo scout, try a parallel crew, and compare the source slips they bring home.
 
 [04 · The smallest tea tray](04-the-smallest-tea-tray.md) lets you pack a context window and see what happens when the reply has no room.
+
+[05 · A jar of fireflies](05-a-jar-of-fireflies.md) follows a memory from retrieval to a dated answer, then asks when to leave the jar empty.
