@@ -1,12 +1,16 @@
 /* Keep the return ticket within reach, including inside a modal quest. */
 (() => {
-  const course = new URLSearchParams(location.search).get('course');
-  if (!['harness', 'memory', 'swarm', 'serving'].includes(course)) return;
+  const query = new URLSearchParams(location.search);
+  const course = query.get('course'),
+    tram = query.get('tram');
+  const fromCourse = ['harness', 'memory', 'swarm', 'serving'].includes(course);
+  const fromTram = ['library', 'works', 'fair', 'plaza'].includes(tram);
+  if (!fromCourse && !fromTram) return;
   const bar = document.querySelector('header nav, .mast nav, footer');
   if (!bar) return;
   const back = document.createElement('a');
-  back.href = 'journey.html#course-' + course;
-  back.textContent = 'My course';
+  back.href = fromCourse ? 'journey.html#course-' + course : 'tram.html#ride/' + tram;
+  back.textContent = fromCourse ? 'My course' : 'Return to tram';
   function placeTicket() {
     const dialog = document.querySelector('dialog[open]');
     const target = dialog?.querySelector('.dialog-head') || dialog || bar;
