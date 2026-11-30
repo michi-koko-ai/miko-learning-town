@@ -42,3 +42,5 @@ A short learning series about agents and the systems that run them. Each letter 
 18. [The firefly that arrived late](18-the-firefly-that-arrived-late.md) follows a failed attempt from the telescope’s glass plate into a two-jar trace sample.
 
 19. [The warm window](19-the-warm-window.md) follows a repeated agent prompt through a radix garden, a shared page and two serving queues.
+
+20. [The poster after rewind](20-the-poster-after-rewind.md) follows a conversation branch, a restored poster and a preview receipt across three coding-agent harnesses.
