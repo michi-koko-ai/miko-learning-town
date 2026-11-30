@@ -1,0 +1,4 @@
+PASS Swapped real prompt fields across both orders, resumed a half-swap after reload, measured twelve reused tokens, reproduced the changing-header miss and served the private kitchens separately.
+PASS Split compressed edges, walked the four-token exact prefix in order, rejected a pinned victim, and pruned one cold leaf while retaining the prefixes of the three surviving recipes.
+PASS Compared nine copied pages with five shared pages. Rotated the Three.js rack and picked a mochi on its canvas to split only the shared tail. All four window receipts matched the downloaded ledger, including the exact 18 ms tie and an evicted prefix.
+PASS Verified the public navigation paths, course badges, interactive field letter, phone touch input and viewport width. No uncaught exceptions or failed first-party responses.
