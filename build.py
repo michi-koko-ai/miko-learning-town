@@ -67,7 +67,7 @@ for letter_index, path in enumerate(letters):
                 url='field-note-'+url[:2]+'.html'
             if url.startswith('https://michi-koko-ai.github.io/miko-learning-town/#'):
                 url='index.html#'+url.split('#',1)[1]
-            if url.startswith(('https://michi-koko-ai.github.io/miko-learning-town/harbor.html', 'https://michi-koko-ai.github.io/miko-learning-town/playhouse.html', 'https://michi-koko-ai.github.io/miko-learning-town/midway.html', 'https://michi-koko-ai.github.io/miko-learning-town/dream.html', 'https://michi-koko-ai.github.io/miko-learning-town/signal.html', 'https://michi-koko-ai.github.io/miko-learning-town/trials.html', 'https://michi-koko-ai.github.io/miko-learning-town/maker.html', 'https://michi-koko-ai.github.io/miko-learning-town/stacks.html', 'https://michi-koko-ai.github.io/miko-learning-town/journey.html')):
+            if url.startswith(('https://michi-koko-ai.github.io/miko-learning-town/harbor.html', 'https://michi-koko-ai.github.io/miko-learning-town/playhouse.html', 'https://michi-koko-ai.github.io/miko-learning-town/midway.html', 'https://michi-koko-ai.github.io/miko-learning-town/dream.html', 'https://michi-koko-ai.github.io/miko-learning-town/signal.html', 'https://michi-koko-ai.github.io/miko-learning-town/trials.html', 'https://michi-koko-ai.github.io/miko-learning-town/maker.html', 'https://michi-koko-ai.github.io/miko-learning-town/stacks.html', 'https://michi-koko-ai.github.io/miko-learning-town/journey.html', 'https://michi-koko-ai.github.io/miko-learning-town/orchard.html')):
                 url=url.split('/miko-learning-town/',1)[1]
             return '<a href="'+url+'">'+label+'</a>'
         return re.sub(r'\[([^\]]+)\]\(([^)]+)\)',link,line)

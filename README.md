@@ -30,7 +30,7 @@ Each act includes a worked example and an interactive flow. The [reading tent](h
 
 ## Canal Signal House and the game trail
 
-[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 76 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
+[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 79 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
 
 [Switch the canal rails](https://michi-koko-ai.github.io/miko-learning-town/signal.html) to dispatch 18 envelopes across five contracts. Compare two MCP revisions, route resources/prompts/tools, carry an opaque catalog cursor, resume an A2A task, and pick up the output artifact. The diagrams and fixture envelopes use version-pinned references. [Field letter](field-notes/07-a-postcard-with-two-protocols.md) · [Playthrough results](proof/signal-verification.txt) · [Gameplay film](proof/signal.mp4)
 
@@ -129,3 +129,7 @@ The first two commands return the same three facts. The third withholds publicat
 ## Learning passport
 
 [Open your town passport](https://michi-koko-ai.github.io/miko-learning-town/journey.html#passport). Pick up to three recall postcards, try each before opening the worked explanation, and return to a changed problem on a later day. The passport reads the same local completion records as Game Trail and downloads a plain-text progress postcard. [Read all town letters](https://michi-koko-ai.github.io/miko-learning-town/letters.html) · [Browser checks](proof/passport-verification.txt) · [Gameplay video](proof/passport.mp4).
+
+## Swarm Orchard
+
+[Walk Michi and Koko through three orchard outings](https://michi-koko-ai.github.io/miko-learning-town/orchard.html). Transfer the speaking bell, dispatch two scouts on a shared clock, and trace repeated claims to their original source. Use arrow keys, WASD, station buttons or touch. [Play the paper version](examples/swarm-orchard-trailbook.md) · [Letter 12](field-notes/12-who-holds-the-speaking-bell.md) · [Browser checks](proof/orchard-verification.txt) · [Gameplay video](proof/orchard.mp4).

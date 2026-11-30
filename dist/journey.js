@@ -144,6 +144,17 @@
       );
     });
   }
+  for (const [id, outing] of Object.entries(OrchardBook)) {
+    add(
+      outing.name,
+      outing.topic,
+      'Swarm Orchard',
+      ranks.indexOf(outing.rank),
+      id === 'board' ? ['Harnesses', 'Evaluation'] : ['Harnesses'],
+      'orchard.html#' + id,
+      () => raw('miko-orchard-v1/badge/' + id) === true,
+    );
+  }
   function render() {
     const passport = location.hash === '#passport';
     $('passport-view').hidden = !passport;
