@@ -1,0 +1,124 @@
+.trail-controls {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.trail-controls label {
+  font-weight: 850;
+  font-size: 0.9rem;
+}
+.trail-controls input,
+.trail-controls select {
+  display: block;
+  margin: 4px 0 0;
+  background: #f8f2e4;
+  color: #2c3b3b;
+  border: 1px solid #9ba799;
+  border-radius: 7px;
+  padding: 7px 9px;
+  font: inherit;
+}
+.trail-controls label:first-child {
+  flex: 1;
+  min-width: 170px;
+}
+.trail-controls input[type='search'] {
+  width: 100%;
+}
+.trail-controls .check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 8px;
+}
+.trail-controls input[type='checkbox'] {
+  margin: 0;
+}
+.trail-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+.trail-group {
+  padding: 12px;
+  border: 1px solid #73898a;
+  background: #273e4a;
+  border-radius: 10px;
+}
+.trail-group h2 {
+  font: 700 21px var(--pixel);
+  margin: 0 0 6px;
+}
+.trail-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trail-group li + li {
+  border-top: 1px dashed #4f696d;
+}
+.trail-group li a {
+  display: block;
+  padding: 7px 1px;
+  text-decoration: none;
+}
+.trail-group li a:hover strong {
+  text-decoration: underline;
+}
+.trail-group small,
+.trail-group strong {
+  display: block;
+}
+.trail-group small {
+  color: #d3e0d7;
+  font-size: 0.82rem;
+}
+.next-game {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #344d47;
+  border: 1px solid #87a086;
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+.next-game div {
+  flex: 1;
+}
+.next-game h2 {
+  font: 700 23px var(--pixel);
+  margin: 3px 0;
+}
+.next-game p {
+  margin: 1px 0;
+  font-size: 0.94rem;
+}
+#total {
+  font-size: 0.88rem;
+  color: #d2dfd5;
+}
+#routes a {
+  text-decoration: none;
+  background: #2e424e;
+  border: 1px solid #74898e;
+  border-radius: 7px;
+  padding: 5px 10px;
+}
+#routes a[aria-current] {
+  background: #ffe1a5;
+  color: #303b36;
+}
+@media (max-width: 650px) {
+  .next-game {
+    flex-wrap: wrap;
+  }
+  .next-game div {
+    min-width: 210px;
+  }
+  .trail-groups {
+    grid-template-columns: 1fr;
+  }
+}
