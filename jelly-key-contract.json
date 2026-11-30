@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "properties": {
+    "show": {
+      "type": "string",
+      "enum": [
+        "moon",
+        "sun"
+      ]
+    },
+    "seats": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        4
+      ]
+    },
+    "vip": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "show",
+    "seats",
+    "vip"
+  ],
+  "additionalProperties": false
+}

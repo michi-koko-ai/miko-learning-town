@@ -233,6 +233,11 @@ const TownTrail = (() => {
         () => raw('miko-cinema-v1/badge/' + id) === true,
       );
     }
+    for (const [id, station] of Object.entries(JellyBook)) {
+      add(station.name, station.topic, 'Jelly Key Factory', ranks.indexOf(station.rank),
+        ['Harnesses', 'Serving'], 'jelly.html#' + id,
+        () => raw('miko-jelly-v1/badge/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };

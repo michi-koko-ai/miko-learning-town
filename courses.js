@@ -1,5 +1,19 @@
 const TownCourses = (() => {
   const courses = {
+    smith: {
+      name: 'Tool contract smith',
+      image: 'jelly-key-factory.webp',
+      summary: 'Follow an agent’s call from the first legal token to a booking receipt.',
+      project: 'Inspect a seat conflict and a retry, then take home the tool’s JSON Schema.',
+      steps: [
+        ['index.html#play/q05', 'Read the argument and result contract for a town tool.'],
+        ['jelly.html#press', 'Predict the next-token mask and pour the same key two ways.'],
+        ['jelly.html#rings', 'Compare a stack recognizer with a one-ring lock.'],
+        ['harbor.html#sail/pi', 'Follow a tool call and its result around the model loop.'],
+        ['ticket.html#counter', 'Check what a guest requested against the actual booking.'],
+        ['jelly.html#inspect', 'Sort incomplete and ineligible orders, then recover one receipt.'],
+      ],
+    },
     harness: {
       name: 'Harness builder',
       image: 'maker-workshop.webp',
