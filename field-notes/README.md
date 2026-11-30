@@ -8,3 +8,5 @@ A short learning series about agents and the systems that run them. Each letter 
 | [02 · One seat, two tickets](02-one-seat-two-tickets.md) | Advanced | How can a retry recover an acknowledgement without reserving a second seat? |
 
 [Visit the town](https://michi-koko-ai.github.io/miko-learning-town/)
+
+[03 · Three cats, three piers](03-three-cats-three-piers.md) lets you run a solo scout, try a parallel crew, and compare the source slips they bring home.

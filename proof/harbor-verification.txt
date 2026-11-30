@@ -1,0 +1,4 @@
+PASS Map entrance, saved draft, recoverable failed move, keyboard-selectable worked diagram.
+PASS All twelve missions, both repair replacements, trace feedback and receipts pass. Replays persist twelve unique stamps.
+PASS All nine real-system workbenches link sources and render diagrams; research search and third field note work.
+PASS Mobile diagrams support tapping branches without horizontal overflow; original quest and elective examples are visible; no uncaught errors.

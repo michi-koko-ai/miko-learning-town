@@ -3,6 +3,8 @@ from pathlib import Path
 import html
 import json
 import re
+import shutil
+import runpy
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
@@ -31,13 +33,30 @@ for part in re.split(r'^## ', guide, flags=re.M)[1:]:
             if line.startswith('| ') and not line.startswith(('| Challenge','| ---')):
                 title, text=(x.strip() for x in line.strip('|').split('|'))
                 readings.append(dict(title=title,category='After the festival',body=text.split(' [')[0],sources=re.findall(r'\[([^\]]+)\]\((https://[^)]+)\)',text)))
-payload = dict(quests=quests, readings=readings, sources=list(links.items()))
+harbor_source = ROOT / 'src' / 'harbor'
+examples = json.loads((harbor_source / 'town-examples.json').read_text())
+handbook = json.loads((harbor_source / 'handbook.json').read_text())
+reading_map = json.loads((harbor_source / 'reading-map.json').read_text())
+for entry in handbook['glossary']:
+    title, url = reading_map[entry['term']]
+    entry.setdefault('sources', [{'title': title, 'url': url}])
+for reading in readings:
+    if not reading['sources'] and reading['title'] in reading_map:
+        reading['sources'] = [reading_map[reading['title']]]
+harbor_examples = json.loads((harbor_source / 'mission-examples.json').read_text())
+comparisons = json.loads((harbor_source / 'bench-comparisons.json').read_text())
+harbor_data = json.dumps({'handbook':handbook, 'examples':harbor_examples, 'comparisons':comparisons}, ensure_ascii=False).replace('<', r'\u003c')
+(DIST / 'harbor.html').write_text((harbor_source / 'harbor.template.html').read_text().replace('__HARBOR_DATA__',harbor_data))
+(DIST / 'examples').mkdir(exist_ok=True)
+shutil.copyfile(ROOT / 'examples' / 'harbor_swarm.py',DIST / 'examples' / 'harbor_swarm.py')
+payload = dict(quests=quests, readings=readings, sources=list(links.items()), examples=examples)
 packed = json.dumps(payload, ensure_ascii=False, separators=(',',':')).replace('<','\\u003c')
 (DIST/'index.html').write_text((ROOT/'index.template.html').read_text().replace('__LEARNING_DATA__',packed))
 letters = sorted((ROOT/'field-notes').glob('[0-9]*.md'))
 for path in letters:
     def inline(line):
         line=html.escape(line)
+        line=re.sub(r'`([^`]+)`',r'<code>\1</code>',line)
         line=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',line)
         def link(m):
             label, url=m.groups()
@@ -45,6 +64,8 @@ for path in letters:
                 url='field-note-'+url[:2]+'.html'
             if url.startswith('https://michi-koko-ai.github.io/miko-learning-town/#'):
                 url='index.html#'+url.split('#',1)[1]
+            if url.startswith('https://michi-koko-ai.github.io/miko-learning-town/harbor.html'):
+                url=url.split('/miko-learning-town/',1)[1]
             return '<a href="'+url+'">'+label+'</a>'
         return re.sub(r'\[([^\]]+)\]\(([^)]+)\)',link,line)
     title=path.read_text().splitlines()[0][2:]
@@ -59,4 +80,13 @@ for path in letters:
         else:
             result.append('<p>'+inline(block)+'</p>')
     header='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+html.escape(title)+' · Miko Town</title><link rel="stylesheet" href="town.css"><main class="article"><a href="index.html#guide">‹ Field Guide</a>'
-    (DIST/('field-note-'+path.name[:2]+'.html')).write_text(header+''.join(result)+'</main></html>')
+    number = path.name[:2]
+    model = {'01':examples['q01'],'02':examples['q19'],'03':harbor_examples['three-piers']}[number]
+    from urllib.parse import quote
+    diagram = '<town-flow data-model="' + quote(json.dumps(model),safe='') + '"></town-flow>'
+    header = header.replace('<main ', '<link rel="stylesheet" href="learning-flow.css"><script defer src="learning-flow.js"></script><main ')
+    result.insert(3,diagram)
+    (DIST/('field-note-'+number+'.html')).write_text(header+''.join(result)+'</main></html>')
+
+# Keep the public Markdown companion in sync with the game’s research data.
+runpy.run_path(str(harbor_source/'build_handbook.py'), run_name='__main__')

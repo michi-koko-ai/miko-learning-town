@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#19192c"><meta name="description" content="Play Harbor Dispatch with Michi and Koko. Build an agent loop, direct a swarm, compare real harnesses, and trace every move.">
+<title>Harbor Dispatch · Miko Learning Town</title>
+<link rel="icon" href="assets/paw.png"><link rel="stylesheet" href="town.css"><link rel="stylesheet" href="learning-flow.css"><link rel="stylesheet" href="harbor.css">
+<script defer src="learning-flow.js"></script><script defer src="harbor-missions.js"></script><script defer src="harbor-engine.js"></script><script defer src="harbor-dock.js"></script><script defer src="harbor.js"></script>
+</head>
+<body>
+<a class="skip" href="#mission">Skip to mission</a>
+<header class="topbar"><div class="topinner"><a class="brand" href="index.html#map"><span class="brandmark"><img src="assets/paw.png" alt=""></span>Miko Town</a><nav aria-label="Harbor navigation"><a href="#sail" id="nav-play">Dispatch</a><a href="#benches" id="nav-benches">Harnesses</a><a href="#research" id="nav-research">Research</a></nav><a class="town-return" href="index.html#map">Town map</a></div></header>
+<main id="harbor-main">
+<section class="harbor-hero"><img src="assets/harness-harbor.webp" alt="Michi and Koko share a glowing route map while three teams of cat couriers wait on lantern-lit piers."><div class="hero-shade"></div><div class="harbor-title"><div class="eyebrow">Miko Learning Town · Lantern Harbor</div><h1>Harbor Dispatch</h1><p>Build a harness. Give the cats a mission. Watch every decision.</p></div><div class="harbor-pass"><span>Harbor passport</span><b id="stamp-count">0 / 12</b></div></section>
+<section id="play-view"><div class="harbor-layout">
+<aside class="routebook panel"><label for="mission-picker">Choose a mission</label><select id="mission-picker"></select><div id="mission-list" aria-label="Campaign missions"></div></aside>
+<div id="mission" tabindex="-1">
+<div class="mission-heading"><div class="eyebrow" id="mission-rank"></div><h2 id="mission-title"></h2><p id="brief"></p></div>
+<div class="contract"><span>Michi’s contract</span><strong id="contract-text"></strong></div>
+<div class="station-bench"><div id="workbench" class="panel"></div><details id="example-panel" class="harbor-details" open><summary>Worked example &amp; visual flow</summary><div id="mission-example"></div><button type="button" id="back-to-board" class="back-board">Back to controls</button></details></div>
+<div class="run-window panel" id="run-window"><div class="trace-head"><h3>Harbor radio</h3><span id="run-cost">Standing by</span></div><canvas id="courier-stage" width="320" height="83" aria-label="Cat couriers carry source slips along the docks. The radio log describes every move."></canvas><div id="radio"></div><div id="run-outcome" aria-live="polite"></div></div>
+
+<section class="harbor-details lesson"><h3>Inside the harness</h3><p id="lesson"></p><div class="sources" id="mission-sources"></div></section>
+</div></div></section>
+<section id="bench-view" hidden><div class="view-heading"><div><div class="eyebrow">The toolmakers’ quay</div><h2>Harness workbenches</h2><p>Pick a real system. Follow one request, then try the documented workflow.</p></div></div><div id="bench-tabs" class="bench-tabs"></div><div id="bench-detail"></div><section class="bench-panel compare" aria-labelledby="compare-title"><h3 id="compare-title">Same task, different harness</h3><p>Two fixture files name different gates. The newer, dated notice opens East Gate. How would two harnesses gather and present the evidence?</p><label>Compare with <select id="compare-system"></select></label><div id="compare-cards"></div></section></section>
+<section id="research-view" hidden><div class="view-heading"><div><div class="eyebrow">Michi’s reading room</div><h2>Papers &amp; field notes</h2><p>Trace a claim to its source, then try a small experiment in town.</p></div></div><div class="library-tools"><label>Find research or a concept <input type="search" id="research-search" placeholder="Try handoff, memory, or evaluation"></label><a href="field-note-03.html">Read the swarm field note</a><a href="examples/harbor_swarm.py" download>Download the swarm example</a></div><div id="research-cards"></div></section>
+</main><footer><span><img src="assets/paw.png" alt=""> Miko Learning Town</span><span id="save-state">Passport saved in this browser</span></footer>
+<script type="application/json" id="harbor-data">__HARBOR_DATA__</script></body></html>

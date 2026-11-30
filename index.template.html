@@ -4,14 +4,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#19192c"><meta name="description" content="A cozy pixel-art island where Michi and Koko teach AI agents and infrastructure through playable quests.">
 <title>Miko Learning Town</title>
-<link rel="icon" href="assets/paw.png"><link rel="stylesheet" href="town.css">
+<link rel="icon" href="assets/paw.png"><link rel="stylesheet" href="town.css"><link rel="stylesheet" href="learning-flow.css"><script defer src="learning-flow.js"></script>
 <script defer src="assets/three.min.js"></script><script defer src="world.js"></script><script defer src="festival.js"></script><script defer src="town.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to game</a>
 <header class="topbar"><div class="topinner">
 <a class="brand" href="#map"><span class="brandmark" aria-hidden="true"><img src="assets/paw.png" alt=""></span><span>Miko Town</span></a>
-<nav aria-label="Game navigation"><a href="#map" data-nav="map"><i data-icon="map"></i>Town Map</a><a href="#quests" data-nav="quests"><i data-icon="scroll"></i>Quest Log</a><a href="#guide" data-nav="guide"><i data-icon="book"></i>Field Guide</a></nav>
+<nav aria-label="Game navigation"><a href="#map" data-nav="map"><i data-icon="map"></i>Town Map</a><a href="#quests" data-nav="quests"><i data-icon="scroll"></i>Quest Log</a><a href="harbor.html#sail" class="harbor-nav"><i data-icon="flag"></i>Harbor</a><a href="#guide" data-nav="guide"><i data-icon="book"></i>Field Guide</a></nav>
 <div class="hud"><span class="xp"><i data-icon="star"></i><b id="xp">0 XP</b></span><button id="sound" class="square" aria-label="Turn sound on" aria-pressed="false"></button></div>
 </div></header>
 <main id="main" tabindex="-1">
@@ -28,10 +28,10 @@
 <div class="next-body"><div class="eyebrow amber"><i data-icon="flag"></i> <span id="up-label">Up next</span></div><h2 id="up-title"></h2><p id="up-desc"></p><div class="quest-meta" id="up-meta"></div><button class="primary" id="play-next"><i data-icon="play"></i><span>Start quest</span></button></div>
 </section><section class="progress panel"><div class="progress-title"><span><i data-icon="crystal"></i> Your journey</span><b id="progress-count"></b></div><div class="meter"><div id="progress-bar"></div></div><div class="muted" id="journey-note"></div></section></aside>
 </div>
-<section class="district-section"><div class="section-title"><div><div class="eyebrow">Learning journey</div><h2>The districts</h2></div><a href="#quests">View quest log <span aria-hidden="true">↗</span></a></div><div id="district-cards"></div></section>
+<a class="harbor-gate" href="harbor.html#sail"><img src="assets/harness-harbor.webp" alt="Lantern Harbor at dusk"><span><small>Harness campaign · 12 missions</small><strong>Harbor Dispatch</strong><span>Build a loop, fix a broken run, and send a cat swarm across the piers.</span></span><b>Play</b></a><section class="district-section"><div class="section-title"><div><div class="eyebrow">Learning journey</div><h2>The districts</h2></div><a href="#quests">View quest log <span aria-hidden="true">↗</span></a></div><div id="district-cards"></div></section>
 </section>
 <section id="quests-view" hidden><div class="view-heading"><div><div class="eyebrow"><i data-icon="scroll"></i> Adventure journal</div><h1>Quest Log</h1><p>Choose a route, revisit a lesson, or try the festival challenge.</p></div></div><div class="filters"><label>Journey <select id="level-filter"><option>All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></label><label>Progress <select id="status-filter"><option>All quests</option><option>Unfinished</option><option>Completed</option></select></label></div><div id="journal"></div></section>
-<section id="guide-view" hidden><div class="view-heading"><div><div class="eyebrow"><i data-icon="book"></i> Michi’s bookshelf</div><h1>Field Guide</h1><p>Look up a concept, read the research, or follow the town’s learning diary.</p></div></div><div id="reading-link" class="series-link"><i data-icon="scroll"></i><div><strong>Letters from Miko Town</strong><p>Field note 01 · The bell that needed evidence</p></div><a href="field-note-01.html">Read the letter ↗</a></div><label class="search">Find a concept or source <input id="guide-search" type="search" placeholder="Try retrieval, batching, or retries"></label><div id="guide-results"></div></section>
+<section id="guide-view" hidden><div class="view-heading"><div><div class="eyebrow"><i data-icon="book"></i> Michi’s bookshelf</div><h1>Field Guide</h1><p>Look up a concept, read the research, or follow the town’s learning diary.</p></div></div><div id="reading-link" class="series-link"><i data-icon="scroll"></i><div><strong>Letters from Miko Town</strong><p>Field note 01 · The bell that needed evidence</p></div><a href="field-note-01.html">Read the letter ↗</a></div><label class="search">Find a concept or source <input id="guide-search" type="search" placeholder="Try retrieval, batching, or retries"></label><p class="guide-harbor-link"><a href="harbor.html#benches">Compare Pi, Claude Code, Codex and other harnesses</a> · <a href="harbor.html#research">Harness papers and visual glossary</a></p><div id="guide-results"></div></section>
 </main>
 <footer><span><img src="assets/paw.png" alt=""> Miko Learning Town</span><span id="save-note">Progress saved on this device</span></footer>
 <dialog id="game-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><span class="eyebrow" id="dialog-kind"></span><button class="square" id="close-dialog" aria-label="Close and return">×</button></div><div id="dialog-body"></div></dialog>

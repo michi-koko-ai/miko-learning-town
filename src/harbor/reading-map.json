@@ -1,0 +1,174 @@
+{
+  "Agent": [
+    "Agent patterns",
+    "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "Agent harness": [
+    "The Codex agent loop",
+    "https://openai.com/index/unrolling-the-codex-agent-loop/"
+  ],
+  "Agent loop": [
+    "ReAct",
+    "https://arxiv.org/abs/2210.03629"
+  ],
+  "Agent-computer interface": [
+    "SWE-agent",
+    "https://arxiv.org/abs/2405.15793"
+  ],
+  "Tool call": [
+    "Function calling",
+    "https://developers.openai.com/api/docs/guides/function-calling"
+  ],
+  "Observation": [
+    "ReAct",
+    "https://arxiv.org/abs/2210.03629"
+  ],
+  "Context window": [
+    "Effective context engineering",
+    "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  ],
+  "Compaction": [
+    "Effective context engineering",
+    "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  ],
+  "Session": [
+    "Pi AgentSession implementation",
+    "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/src/core/agent-session.ts"
+  ],
+  "Checkpoint": [
+    "LangGraph persistence",
+    "https://docs.langchain.com/oss/python/langgraph/persistence"
+  ],
+  "Durable execution": [
+    "Temporal durable execution",
+    "https://docs.temporal.io/encyclopedia/durable-execution"
+  ],
+  "Handoff": [
+    "Agents SDK orchestration",
+    "https://openai.github.io/openai-agents-python/multi_agent/"
+  ],
+  "Agent as tool": [
+    "Agents SDK orchestration",
+    "https://openai.github.io/openai-agents-python/multi_agent/"
+  ],
+  "Graph workflow": [
+    "LangGraph overview",
+    "https://docs.langchain.com/oss/python/langgraph/overview"
+  ],
+  "Guardrail": [
+    "Agents SDK guardrails",
+    "https://openai.github.io/openai-agents-python/guardrails/"
+  ],
+  "Approval boundary": [
+    "Claude Code permissions",
+    "https://code.claude.com/docs/en/permissions"
+  ],
+  "Sandbox": [
+    "Codex sandboxing",
+    "https://developers.openai.com/codex/agent-approvals-security"
+  ],
+  "Trace": [
+    "OpenTelemetry traces",
+    "https://opentelemetry.io/docs/concepts/signals/traces/"
+  ],
+  "Evaluation": [
+    "Demystifying agent evaluations",
+    "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  ],
+  "Idempotency key": [
+    "Temporal activity idempotency",
+    "https://docs.temporal.io/activity-definition#idempotency"
+  ],
+  "Model Context Protocol": [
+    "MCP architecture",
+    "https://modelcontextprotocol.io/docs/learn/architecture"
+  ],
+  "Termination condition": [
+    "Building effective agents",
+    "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "Benchmark": [
+    "SWE-bench",
+    "https://arxiv.org/abs/2310.06770"
+  ],
+  "Human in the loop": [
+    "Durable interrupts in LangGraph",
+    "https://docs.langchain.com/oss/python/langgraph/interrupts"
+  ],
+  "Language model": [
+    "Attention Is All You Need",
+    "https://arxiv.org/abs/1706.03762"
+  ],
+  "Token": [
+    "OpenAI tiktoken",
+    "https://github.com/openai/tiktoken"
+  ],
+  "Tool": [
+    "Function calling",
+    "https://developers.openai.com/api/docs/guides/function-calling"
+  ],
+  "Workflow": [
+    "Building effective agents",
+    "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "Retrieval": [
+    "Retrieval-Augmented Generation",
+    "https://arxiv.org/abs/2005.11401"
+  ],
+  "Inference": [
+    "Orca scheduling research",
+    "https://www.usenix.org/conference/osdi22/presentation/yu"
+  ],
+  "Service-level objective": [
+    "Implementing SLOs",
+    "https://sre.google/workbook/implementing-slos/"
+  ],
+  "Skills and progressive disclosure": [
+    "Agent Skills specification",
+    "https://agentskills.io/specification"
+  ],
+  "Hooks": [
+    "Claude Code hooks reference",
+    "https://code.claude.com/docs/en/hooks"
+  ],
+  "Provider adapter": [
+    "Pi unified LLM API and providers",
+    "https://github.com/earendil-works/pi/tree/main/packages/ai"
+  ],
+  "Pi steering versus follow-up": [
+    "Pi agent steering and follow-up",
+    "https://raw.githubusercontent.com/earendil-works/pi/main/packages/agent/README.md"
+  ],
+  "Tool schema": [
+    "OpenAI Agents SDK function tools",
+    "https://openai.github.io/openai-agents-python/tools/#function-tools"
+  ],
+  "Instruction scope and AGENTS.md": [
+    "Codex custom instructions with AGENTS.md",
+    "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
+  ],
+  "Workspace isolation and worktrees": [
+    "Git worktree documentation",
+    "https://git-scm.com/docs/git-worktree"
+  ],
+  "Cancellation and deadline": [
+    "OpenAI Agents SDK streamed-run cancellation",
+    "https://openai.github.io/openai-agents-python/ref/result/#agents.result.RunResultStreaming.cancel"
+  ],
+  "Fan-out and fan-in": [
+    "Google ADK parallel workflow",
+    "https://adk.dev/agents/workflow-agents/parallel-agents/"
+  ],
+  "Backpressure": [
+    "Node.js backpressuring in streams",
+    "https://nodejs.org/learn/modules/backpressuring-in-streams"
+  ],
+  "Structured output": [
+    "OpenAI Agents SDK output types",
+    "https://openai.github.io/openai-agents-python/agents/#output-types"
+  ],
+  "Agent-to-Agent task protocol (A2A)": [
+    "A2A Protocol documentation",
+    "https://a2a-protocol.org/latest/"
+  ]
+}

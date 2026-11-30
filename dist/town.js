@@ -5,6 +5,14 @@ const $$ = selector => [...document.querySelectorAll(selector)];
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const shortNames=['School','Workshop','Library','Orchard','Observatory','Cloud Works'];
 const data = JSON.parse($('#learning-data').textContent);
+const exampleFor = key => window.MikoFlow.html(data.examples?.[key]);
+const inQuestExample = key => '<details class="example-fold" open><summary>Worked example &amp; visual flow</summary>'+exampleFor(key)+'<button class="example-back">Back to the move</button></details>';
+document.addEventListener('click',event=>{
+ if(event.target.closest('.example-jump')){
+   const panel=document.querySelector('dialog .example-fold');if(panel){panel.open=true;panel.querySelector('summary').focus();panel.scrollIntoView({block:'nearest'});}
+ }
+ if(event.target.closest('.example-back')){const target=document.querySelector('dialog .option:not(:disabled),dialog .tile:not(:disabled),dialog #dial,dialog #fresh,dialog #next-round');target?.focus();}
+});
 const districts = [
  {name:'Pawprint School',level:'Beginner',topic:'Agent foundations',x:27,y:41,buildingY:30,icon:'flag',color:'#ffcf84'},
  {name:'Tool Workshop',level:'Beginner',topic:'Tool use & permissions',x:23,y:74,buildingY:61,icon:'wrench',color:'#f4a779'},
@@ -111,7 +119,7 @@ function fieldGuide(){
  const term=$('#guide-search').value.toLowerCase().trim();
  const sourceLink=([title,url])=>'<a class="source" href="'+escape(url)+'" target="_blank" rel="noopener">'+escape(title)+' ↗</a>';
  const books=data.readings.filter(r=>[r.title,r.category,r.body,...r.sources.flat()].join(' ').toLowerCase().includes(term))
- .map(r=>'<details class="reading"><summary>'+escape(r.title)+'</summary><span class="tiny">'+escape(r.category)+'</span><p>'+escape(r.body)+'</p>'+r.sources.map(s=>'<div>'+sourceLink(s)+'</div>').join('')+'</details>');
+ .map(r=>'<details class="reading"><summary>'+escape(r.title)+'</summary><span class="tiny">'+escape(r.category)+'</span><p>'+escape(r.body)+'</p>'+exampleFor(data.quests.find(q=>q.title===r.title)?.id||r.title)+r.sources.map(s=>'<div>'+sourceLink(s)+'</div>').join('')+'</details>');
  const links=data.sources.filter(([title,url])=>(title+' '+url).toLowerCase().includes(term));
  if(links.length)books.push('<details class="reading"><summary>Research shelf · '+new Set(links.map(s=>s[1])).size+' sources</summary><ul>'+[...new Map(links.map(s=>[s[1],s])).values()].map(s=>'<li>'+sourceLink(s)+'</li>').join('')+'</ul></details>');
  $('#guide-results').innerHTML=books.join('')||'<p class="reading">No matching concepts. Try agent, context, or GPU.</p>';
@@ -177,7 +185,7 @@ function renderRound(){
  }else if(r.kind==='dial'){
   controls='<label class="dial"><input id="dial" type="range" aria-label="Choose '+escape(r.unit)+'" min="'+r.min+'" max="'+r.max+'" value="'+r.min+'"><output id="dial-value"></output></label><div class="dialog-actions"><button class="secondary" id="check">Test setting</button></div>';
  }
- showDialog(districts[q.district].name+' · '+districts[q.district].level,'<div class="tiny">'+escape(q.concept)+'</div><h2 id="dialog-title">'+escape(q.title)+'</h2>'+ (q.id==='q01'?ferryBoard(currentRound):'')+'<div class="cat-speech"><b>Quest briefing</b> · '+escape(q.story)+'</div><div class="round-head"><small>Move '+(currentRound+1)+' of '+count+'</small><span class="round-dots">'+dots+'</span></div><h3 class="round-prompt">'+escape(r.prompt)+'</h3>'+controls+'<div id="feedback" aria-live="polite"></div><div id="advance"></div>');
+ showDialog(districts[q.district].name+' · '+districts[q.district].level,'<div class="tiny">'+escape(q.concept)+'</div><h2 id="dialog-title">'+escape(q.title)+'</h2>'+ (q.id==='q01'?ferryBoard(currentRound):'')+'<div class="cat-speech"><b>Quest briefing</b> · '+escape(q.story)+'</div><div class="round-head"><small>Move '+(currentRound+1)+' of '+count+'</small><button class="example-jump">Example &amp; flow</button><span class="round-dots">'+dots+'</span></div><h3 class="round-prompt">'+escape(r.prompt)+'</h3>'+controls+'<div id="feedback" aria-live="polite"></div><div id="advance"></div>'+inQuestExample(q.id));
  if(r.kind==='choice')$$('[data-option]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.option);grade(i===r.correct,r.options[i].feedback);});
  if(r.kind==='order'||r.kind==='pack'){
   const order=r.kind==='order';
@@ -215,6 +223,10 @@ function credit(id){if(!done(id))saved.done.push(id);delete saved.steps[id];save
 function finish(){
  const q=active,stamp=byDistrict(q.district).every(item=>done(item.id)),next=getNext();
  showDialog('Quest complete','<div class="finish"><div class="reward-icon">'+glyph('star')+'</div><div class="tiny">'+(q.id==='festival'?'Festival badge · 100 XP':'Quest badge · 40 XP')+'</div><h2 id="dialog-title">'+escape(q.title)+'</h2><p>'+escape(q.takeaway)+'</p>'+(stamp?'<p class="hint">District stamp earned · '+districts[q.district].name+'</p>':'')+'<a class="source" href="'+escape(q.source.url)+'" target="_blank" rel="noopener">'+escape(q.source.title)+' ↗</a><div class="dialog-actions">'+(saved.done.length<25?'<button class="primary" data-quest="'+next.id+'">Play next quest</button>':'')+'<button class="secondary" id="return-map">Return to map</button></div></div>');
+ const linked=['bell','seal','satchel','three-piers','receipt','parade'][q.district];
+ const harborLink=document.createElement('a');harborLink.href='harbor.html#sail/'+linked;
+ harborLink.className='source';harborLink.textContent='Play a related harness mission in Lantern Harbor';
+ $('.finish').appendChild(harborLink);
  $('#return-map').onclick=()=>location.hash='map';chime(true);
 }
 function route(){
@@ -226,7 +238,7 @@ function route(){
  journal();if(tab==='guide')fieldGuide();window.scrollTo(0,0);
 }
 function renderFestival(){
- showDialog('Festival square · Expert','<div class="tiny">Live systems simulation</div><h2 id="dialog-title">The Lantern Festival</h2><p class="dialog-story">'+festival.story+'</p><div class="cat-speech"><b>Michi</b> · We need 19 of 20 correct itineraries, zero new duplicate seats, and at most two waiting after four ticks.</div><div class="sim"><label>Timetable retrieval<select id="fresh"><option value="0">Rank all notices by similarity</option><option value="1">Filter by pier and effective date, then rank</option></select></label><label>Lost booking acknowledgement<select id="receipt"><option value="0">Retry with a fresh reservation ID</option><option value="1">Retry with the same ID and office deduplication</option></select></label><label>Engine room<select id="engines"><option value="0">Keep two ready engines</option><option value="1">Order a third now · ready at tick 3</option><option value="2">Order a third at tick 2 · ready at tick 4</option></select></label></div><p class="hint">Each engine serves three passengers per tick. Eight arrive each tick. The line starts empty.</p><button class="primary" id="run-festival">Run four ticks</button><div id="sim-result" aria-live="polite"></div>');
+ showDialog('Festival square · Expert','<div class="tiny">Live systems simulation</div><h2 id="dialog-title">The Lantern Festival</h2><p class="dialog-story">'+festival.story+'</p><div class="cat-speech"><b>Michi</b> · We need 19 of 20 correct itineraries, zero new duplicate seats, and at most two waiting after four ticks.</div><div class="sim"><label>Timetable retrieval<select id="fresh"><option value="0">Rank all notices by similarity</option><option value="1">Filter by pier and effective date, then rank</option></select></label><label>Lost booking acknowledgement<select id="receipt"><option value="0">Retry with a fresh reservation ID</option><option value="1">Retry with the same ID and office deduplication</option></select></label><label>Engine room<select id="engines"><option value="0">Keep two ready engines</option><option value="1">Order a third now · ready at tick 3</option><option value="2">Order a third at tick 2 · ready at tick 4</option></select></label></div><p class="hint">Each engine serves three passengers per tick. Eight arrive each tick. The line starts empty.</p><button class="primary" id="run-festival">Run four ticks</button><div id="sim-result" aria-live="polite"></div>'+inQuestExample('festival'));
  let simulationWon=false;
  $('#run-festival').onclick=()=>{
   const fresh=Number($('#fresh').value),receipt=Number($('#receipt').value),engines=Number($('#engines').value);

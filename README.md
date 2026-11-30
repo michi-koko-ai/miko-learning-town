@@ -1,6 +1,6 @@
 # Miko Learning Town
 
-[Play the town](https://michi-koko-ai.github.io/miko-learning-town/) · [Start with the ferry bell](https://michi-koko-ai.github.io/miko-learning-town/#play/q01) · [Read Letters from Miko Town](field-notes/README.md)
+[Play the town](https://michi-koko-ai.github.io/miko-learning-town/) · [Start with the ferry bell](https://michi-koko-ai.github.io/miko-learning-town/#play/q01) · [Play Harbor Dispatch](https://michi-koko-ai.github.io/miko-learning-town/harbor.html) · [Read Letters from Miko Town](field-notes/README.md)
 
 Two cats, six districts, and a ferry timetable that disagrees with itself. Explore a pixel-art island with Michi the calico and Koko the dark tabby as you learn how agents choose tools, use evidence, recover from failures, and serve a town full of passengers.
 
@@ -49,3 +49,34 @@ node --check dist/festival.js
 With the local server running, use an installed Playwright package and run `node proof/check.cjs`. Set `NODE_PATH` if Playwright is installed outside this checkout. The check plays all 52 rounds, runs multiple festival scenarios, reloads progress, tests mobile without WebGL, and exercises both letters. [Verification results](proof/verification.txt) · [Gameplay recording](proof/demo.mp4) · [Mobile screenshot](proof/mobile.png)
 
 The `dist/assets` directory contains the Three.js MIT license and the Nunito and Pixelify Sans font licenses. The town and companion illustrations were generated for this game.
+
+## Harbor Dispatch
+
+[Play the harness campaign](https://michi-koko-ai.github.io/miko-learning-town/harbor.html) · [Visit the harness workbenches](https://michi-koko-ai.github.io/miko-learning-town/harbor.html#benches) · [Read the research and visual glossary](https://michi-koko-ai.github.io/miko-learning-town/harbor.html#research)
+
+Twelve additional missions take Michi and Koko from a single model–tool loop to an evidence-graded swarm. Assemble a route, repair a faulty program, or allocate real dependencies across three desks. Launch the same delivery as a solo cat, a handoff, and a parallel crew. Game ticks and shells model coordination costs. Each mission shows a worked example and a clickable flow, and its event trace records the actual consequences of your choices.
+
+| Journey | Play | Technical decision |
+| --- | --- | --- |
+| Beginner | Wake the bell keeper, pack a satchel, seal an invitation | Choose observations, retain useful context and approve a specific effect. |
+| Intermediate | Transfer a case, dispatch three pier scouts, redirect Pi’s run | Decide who owns the next turn and when independent workers can help. |
+| Advanced | Repair a stencil, reconnect a Codex client, mend a bridge | Verify edits, recover existing run state, and join dependent work. |
+| Expert | Reconcile a booking, price a dependent chain, publish a festival bulletin | Deduplicate effects, measure coordination overhead and grade evidence. |
+
+The harbor research room includes 13 papers, engineering reports and guides, plus 36 source-linked harness concepts. Every original quest, harbor mission, profile, research entry and glossary term has a worked example and an interactive diagram.
+
+The comparison benches cover Pi, Claude Code, Claude Agent SDK, Codex CLI, OpenAI Agents SDK, Gemini CLI, Google ADK, LangGraph and Microsoft Agent Framework, including AutoGen’s project status. Each includes an example, a flow, a way to build or use it, a trade-off and primary sources. [Read the illustrated research companion](HARNESS-GUIDE.md)
+
+### Build a small swarm
+
+The [runnable example](examples/harbor_swarm.py) assigns three scoped read-only tasks and requires one verified receipt per pier before issuing a bulletin. Try these from the repository root.
+
+```sh
+python3 examples/harbor_swarm.py --mode solo
+python3 examples/harbor_swarm.py --mode swarm
+python3 examples/harbor_swarm.py --mode swarm --fault missing
+```
+
+The first two commands return the same three facts. The third withholds publication when East Pier has no notice. The default policy is a local fixture. To opt into real model tool calls, install the OpenAI Python SDK, configure your own API access, and pass a supported model ID through `--openai-model`. That mode uses the same bounded tools and receipt grader. [Read Letter 03 and play the comparison](field-notes/03-three-cats-three-piers.md)
+
+[Harbor verification](proof/harbor-verification.txt) · [Harbor gameplay recording](proof/harbor.mp4) · [Worked swarm diagram](proof/swarm-flow.png)

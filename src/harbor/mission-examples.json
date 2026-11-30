@@ -1,0 +1,276 @@
+{
+  "bell": {
+    "example": "A bakery sign promises peach buns. Michi checks the oven tool, observes two plum buns, and tells Koko what is actually available.",
+    "stages": [
+      {
+        "label": "Ask the bakery",
+        "detail": "Koko requests the current filling."
+      },
+      {
+        "label": "Read oven tool",
+        "detail": "The host executes the lookup and gets two plum buns."
+      },
+      {
+        "label": "Keep observation",
+        "detail": "The next decision includes the oven’s result."
+      },
+      {
+        "label": "Answer and stop",
+        "detail": "The question is answered with current evidence."
+      }
+    ]
+  },
+  "satchel": {
+    "example": "A courier needs the east gate code. Keep the active request and the gatekeeper’s dated slip; compress the long parade chat into one note.",
+    "stages": [
+      {
+        "label": "Pin open task",
+        "detail": "The next worker needs the gate and date."
+      },
+      {
+        "label": "Save source slip",
+        "detail": "The gatekeeper’s receipt E7 can still be reopened."
+      },
+      {
+        "label": "Summarize history",
+        "detail": "The summary retains E7 and the unresolved delivery."
+      },
+      {
+        "label": "Resume work",
+        "detail": "Michi reopens E7 only if the task needs its exact wording."
+      }
+    ]
+  },
+  "seal": {
+    "example": "Koko drafts a note for Poppy. Poppy approves sending that exact text to the north bakery. A changed address needs a new decision.",
+    "stages": [
+      {
+        "label": "Draft note",
+        "detail": "The reversible draft performs no external delivery."
+      },
+      {
+        "label": "Show destination",
+        "detail": "The guest sees the exact recipient and content."
+      },
+      {
+        "label": "Approve scope",
+        "detail": "The seal binds this operation to those arguments."
+      },
+      {
+        "label": "Deliver note",
+        "detail": "The host checks the seal before releasing the pigeon."
+      }
+    ]
+  },
+  "baton": {
+    "example": "When Koko consults a translator, the answer comes back to Koko. When she hands the case to Michi, Michi speaks to the passenger next.",
+    "stages": [
+      {
+        "label": "Koko owns case",
+        "detail": "One agent is responsible for the final interaction."
+      },
+      {
+        "label": "Pack case data",
+        "detail": "Keep the goal and verified observations for transfer."
+      },
+      {
+        "label": "Pass ownership",
+        "detail": "The handoff makes Michi active; a tool call would instead return control."
+      },
+      {
+        "label": "Michi replies",
+        "detail": "The new owner resolves the case and closes the conversation."
+      }
+    ]
+  },
+  "three-piers": {
+    "example": "Three independent trips take four, three and three ticks. Koko needs ten ticks alone. Three scouts start together; one launch tick, four travel ticks and one join tick deliver the same slips at tick six.",
+    "stages": [
+      {
+        "label": "Split question",
+        "detail": "Michi gives each scout one pier and the expected slip format."
+      },
+      {
+        "label": "Scout north",
+        "detail": "The north visit takes four ticks and returns a dated tide slip."
+      },
+      {
+        "label": "Scout east",
+        "detail": "The east visit takes three ticks and returns a ferry notice."
+      },
+      {
+        "label": "Scout west",
+        "detail": "The west visit takes three ticks and returns a ramp notice."
+      },
+      {
+        "label": "Join evidence",
+        "detail": "The lead waits for all three receipts, then issues one supported bulletin."
+      }
+    ],
+    "parallel": [
+      1,
+      2,
+      3
+    ]
+  },
+  "pi": {
+    "example": "While a station lookup runs, a passenger switches from West to East Pier. A steering message carries East into a later model step; a painted status line alone would only change the screen.",
+    "stages": [
+      {
+        "label": "Start lookup",
+        "detail": "The host emits a tool-execution event."
+      },
+      {
+        "label": "Queue new pier",
+        "detail": "The active run receives a steering message during the operation."
+      },
+      {
+        "label": "Collect result",
+        "detail": "The first call completes with a tool observation."
+      },
+      {
+        "label": "Build next turn",
+        "detail": "The updated context can change the next action."
+      }
+    ]
+  },
+  "claude": {
+    "example": "A lantern label prints EASTT. A read-only helper locates the stencil. Michi patches her practice copy and prints a sample before reporting success.",
+    "stages": [
+      {
+        "label": "Observe EASTT",
+        "detail": "The failing output defines the expected change."
+      },
+      {
+        "label": "Inspect stencil",
+        "detail": "A scoped helper or the lead finds the exact faulty text."
+      },
+      {
+        "label": "Patch copy",
+        "detail": "The lead applies the small edit inside the allowed workspace."
+      },
+      {
+        "label": "Test new print",
+        "detail": "The observed output EAST verifies the result. A failing print sends the cat back to inspection."
+      }
+    ],
+    "returnTo": 1
+  },
+  "codex": {
+    "example": "A screen disconnects while an existing tide-reading turn continues. A second client uses the retained thread identity to recover its items and final status.",
+    "stages": [
+      {
+        "label": "Keep thread ID",
+        "detail": "The client can identify the conversation after disconnecting."
+      },
+      {
+        "label": "Resume thread",
+        "detail": "The host reconnects to the retained thread."
+      },
+      {
+        "label": "Read turn items",
+        "detail": "Tool output and text are different kinds of item."
+      },
+      {
+        "label": "Show completion",
+        "detail": "The terminal turn status tells the client the run has finished."
+      }
+    ]
+  },
+  "bridge": {
+    "example": "Tama replaces a plank while Koko ties a rope. Painting the open sign depends on a successful inspection of both repairs.",
+    "stages": [
+      {
+        "label": "Issue repairs",
+        "detail": "The lead identifies two independent branches."
+      },
+      {
+        "label": "Replace plank",
+        "detail": "One worker returns a completed plank receipt."
+      },
+      {
+        "label": "Tie rope",
+        "detail": "A second worker returns the rope receipt."
+      },
+      {
+        "label": "Inspect bridge",
+        "detail": "Inspection waits until both prerequisites are available."
+      },
+      {
+        "label": "Open bridge",
+        "detail": "One designated worker posts the checked decision."
+      }
+    ],
+    "parallel": [
+      1,
+      2
+    ]
+  },
+  "receipt": {
+    "example": "The station booked P4, then lost the reply. Koko restores the interrupted run and asks the office about P4. The office returns the existing seat.",
+    "stages": [
+      {
+        "label": "Recover intent",
+        "detail": "The journal identifies the attempted booking."
+      },
+      {
+        "label": "Find key P4",
+        "detail": "The original operation identity survives the crash."
+      },
+      {
+        "label": "Ask the office",
+        "detail": "The authoritative ledger knows that P4 already reserved a seat."
+      },
+      {
+        "label": "Reuse receipt",
+        "detail": "The run can close without creating another reservation."
+      }
+    ]
+  },
+  "one-pier": {
+    "example": "A two-tick lookup feeds a two-tick translation, which feeds a two-tick check. The chain takes six ticks on one desk. A handoff adds time without exposing independent work.",
+    "stages": [
+      {
+        "label": "Read letter",
+        "detail": "The translator needs the original text."
+      },
+      {
+        "label": "Translate",
+        "detail": "The exact translation becomes the next input."
+      },
+      {
+        "label": "Check result",
+        "detail": "The checker needs the translated text. A third worker cannot start this step earlier."
+      }
+    ]
+  },
+  "parade": {
+    "example": "A festival bulletin needs today’s tide and ferry times. Two scouts return signed source slips; the editor checks both, then publishes one supported bulletin.",
+    "stages": [
+      {
+        "label": "Issue contracts",
+        "detail": "Define both inputs, output shape, deadline and owner."
+      },
+      {
+        "label": "Read tide",
+        "detail": "The tide scout returns the dated T4 slip."
+      },
+      {
+        "label": "Read schedule",
+        "detail": "The ferry scout returns the dated F2 slip."
+      },
+      {
+        "label": "Verify receipts",
+        "detail": "The owner joins T4 and F2, checking provenance and completeness."
+      },
+      {
+        "label": "Grade outcome",
+        "detail": "Accept a single bulletin only if evidence, time, and cost meet the contract."
+      }
+    ],
+    "parallel": [
+      1,
+      2
+    ]
+  }
+}

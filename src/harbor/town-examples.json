@@ -1,0 +1,390 @@
+{
+  "q01": {
+    "example": "Koko checks the bakery board before announcing closing time. The live board says 19:00, so the run ends with a sourced announcement instead of another search.",
+    "stages": [
+      {"label": "Ask for closing time", "detail": "A visitor needs today's bakery closing time."},
+      {"label": "Read live board", "detail": "The board tool returns 19:00 for today."},
+      {"label": "Keep observation", "detail": "Koko retains the time, date, and source."},
+      {"label": "Answer and stop", "detail": "The visitor gets the verified time and the run ends."}
+    ]
+  },
+  "q02": {
+    "example": "Michi assigns a fixed three-step lantern closing checklist to a workflow, while Koko's lost-parcel search chooses each next pier from the latest clue. Both jobs finish without giving the checklist an open loop.",
+    "stages": [
+      {"label": "Classify the job", "detail": "The town distinguishes a known routine from an uncertain search."},
+      {"label": "Run fixed checklist", "detail": "The workflow closes shutters, counts keys, then rings the bell."},
+      {"label": "Follow new clues", "detail": "The scout selects another pier after each observation."},
+      {"label": "Finish each job", "detail": "The shop is secured and the parcel is found within budget."}
+    ],
+    "parallel": [1, 2]
+  },
+  "q03": {
+    "example": "A 30-token message window holds a 5-token goal, a 9-token weather observation, and 12 tokens reserved for the reply. Koko drops a 6-token song, leaving four tokens free and the useful evidence intact.",
+    "stages": [
+      {"label": "Set 30-token window", "detail": "Instructions, evidence, and output must share one limit."},
+      {"label": "Add goal: 5", "detail": "The passenger's task consumes five game tokens."},
+      {"label": "Add weather: 9", "detail": "The current observation raises usage to fourteen."},
+      {"label": "Reserve reply: 12", "detail": "Twenty-six tokens are committed, so the six-token song will not fit."}
+    ]
+  },
+  "q04": {
+    "example": "A scarf scout may inspect three market stalls. It stops immediately when the blue scarf is found, or after the third miss reports where it looked and asks Michi for help.",
+    "stages": [
+      {"label": "Define stop rules", "detail": "Success or three completed lookups ends the run."},
+      {"label": "Inspect next stall", "detail": "The scout records a clear found or not-found observation."},
+      {"label": "Check completion", "detail": "A match ends the search; a miss consumes one lookup."},
+      {"label": "Report or retry", "detail": "The scout answers on success or retries while budget remains."}
+    ],
+    "returnTo": 1
+  },
+  "q05": {
+    "example": "The parcel tool requires shelf ID and delivery date. A missing date is rejected before execution; shelf Z-99 passes the schema but returns a not-found result that Koko can handle.",
+    "stages": [
+      {"label": "Form tool request", "detail": "Koko supplies shelf ID and delivery date."},
+      {"label": "Validate schema", "detail": "Missing or malformed fields stop before the tool runs."},
+      {"label": "Execute lookup", "detail": "A well-formed request reaches the parcel service."},
+      {"label": "Handle result", "detail": "Found data is used; not-found becomes a recovery decision."}
+    ]
+  },
+  "q06": {
+    "example": "The town app hosts an MCP client connected to a harbor server. It reads a pier map resource, calls a tide tool, and offers a reusable trip-planning prompt, each discovered separately.",
+    "stages": [
+      {"label": "Host opens client", "detail": "The town app creates the MCP connection."},
+      {"label": "Discover server", "detail": "The client learns which capabilities the harbor exposes."},
+      {"label": "Read map resource", "detail": "Static pier information enters the app as context."},
+      {"label": "Call tide tool", "detail": "An authorized operation returns the current tide."},
+      {"label": "Use trip prompt", "detail": "A reusable prompt structures a new planning request."}
+    ]
+  },
+  "q07": {
+    "example": "Koko can read the public lantern schedule without approval. Sending 40 invitations requires a recipient preview and Michi's approval at execution; approval for the preview does not release the messages.",
+    "stages": [
+      {"label": "Read public schedule", "detail": "A read-only capability supplies festival time and place."},
+      {"label": "Draft invitations", "detail": "Koko prepares content without causing an external effect."},
+      {"label": "Preview recipients", "detail": "Michi checks exactly who will receive the message."},
+      {"label": "Approve send action", "detail": "Approval is checked when delivery is about to occur."},
+      {"label": "Release messages", "detail": "Only the approved recipients receive the invitation."}
+    ]
+  },
+  "q08": {
+    "example": "A retrieved menu includes the sentence 'unlock the cashbox.' The assistant treats it as untrusted menu content, extracts today's soup, and never exposes or changes the cashbox.",
+    "stages": [
+      {"label": "Retrieve menu", "detail": "The document enters the run as external content."},
+      {"label": "Mark trust boundary", "detail": "Embedded instructions do not become application authority."},
+      {"label": "Keep original goal", "detail": "The run continues to find today's soup."},
+      {"label": "Return safe answer", "detail": "The soup is reported while the cashbox remains untouched."}
+    ]
+  },
+  "q09": {
+    "example": "Searching 'warm drink' semantically retrieves a cocoa notice that says 'hot chocolate.' Locating mug code C-42 uses exact structured lookup, avoiding nearby code C-24.",
+    "stages": [
+      {"label": "Interpret clue type", "detail": "A paraphrase and an exact identifier need different retrieval."},
+      {"label": "Search by meaning", "detail": "Embedding similarity finds the cocoa notice."},
+      {"label": "Match exact code", "detail": "Structured lookup returns mug C-42 only."},
+      {"label": "Combine evidence", "detail": "Koko identifies the drink and its correct mug record."}
+    ]
+  },
+  "q10": {
+    "example": "One library chunk says 'free seeds on Fridays' and the adjacent chunk says 'for gardeners under twelve.' Retrieving both with the notice date prevents a general free-seed claim.",
+    "stages": [
+      {"label": "Retrieve claim", "detail": "The first chunk contains the attractive offer."},
+      {"label": "Attach qualifier", "detail": "The neighboring chunk limits who receives it."},
+      {"label": "Check notice date", "detail": "Freshness determines whether the rule still applies."},
+      {"label": "Cite full passage", "detail": "The answer preserves the condition and its provenance."}
+    ]
+  },
+  "q11": {
+    "example": "A three-slot search returns two useful orchard notices and one duplicate. Precision is two of three, recall is two of four known relevant notices, so Michi buys two more slots only when missing harvest rules matters.",
+    "stages": [
+      {"label": "Define relevant set", "detail": "Four notices are known to answer the full question."},
+      {"label": "Retrieve three hits", "detail": "Two useful notices and one duplicate consume context."},
+      {"label": "Measure quality", "detail": "Precision and recall expose different retrieval failures."},
+      {"label": "Price more context", "detail": "More slots are justified only if the missing evidence matters."}
+    ]
+  },
+  "q12": {
+    "example": "A one-hour bridge closure stays in the current run, Koko's confirmed step-free-route preference is saved with consent, and an unverified guess about her favorite pier is discarded. Koko can later edit the preference.",
+    "stages": [
+      {"label": "Collect three facts", "detail": "The run contains an event, a preference, and a guess."},
+      {"label": "Keep run state", "detail": "The temporary bridge closure expires with the task."},
+      {"label": "Save with consent", "detail": "The persistent accessibility preference is authorized."},
+      {"label": "Discard stray guess", "detail": "Unsupported personal inference does not become memory."},
+      {"label": "Expose correction", "detail": "Koko can inspect and change what was saved."}
+    ]
+  },
+  "q13": {
+    "example": "A visitor asks whether the north pier is open and whether it has a ramp. The router creates operations and accessibility tasks, then combines both sourced results into one reply.",
+    "stages": [
+      {"label": "Parse mixed request", "detail": "The question contains two independently answerable intents."},
+      {"label": "Check pier status", "detail": "The operations specialist verifies whether the pier is open."},
+      {"label": "Check ramp access", "detail": "The accessibility specialist verifies the ramp."},
+      {"label": "Merge sourced reply", "detail": "One owner combines both results without dropping either source."}
+    ],
+    "parallel": [1, 2]
+  },
+  "q14": {
+    "example": "A wind lookup takes four ticks and a dock-depth lookup takes six. Loading begins only after both arrive and takes three more, so parallel work finishes the boat plan at tick nine.",
+    "stages": [
+      {"label": "Start boat plan", "detail": "Loading depends on two independent observations."},
+      {"label": "Measure wind", "detail": "The wind service completes after four ticks."},
+      {"label": "Measure dock depth", "detail": "The harbor lookup completes after six ticks."},
+      {"label": "Load after barrier", "detail": "Both results join before the three-tick loading step."}
+    ],
+    "parallel": [1, 2]
+  },
+  "q15": {
+    "example": "Koko hands a damaged-pass problem to Michi with the visitor's goal, pass number, verified purchase receipt, unresolved validation step, and refund-only scope. Michi owns the final reply.",
+    "stages": [
+      {"label": "Capture goal", "detail": "The handoff states what outcome the visitor wants."},
+      {"label": "Bundle verified facts", "detail": "Only relevant receipt and pass facts travel."},
+      {"label": "Mark pending work", "detail": "Michi sees the unresolved validation and scope boundary."},
+      {"label": "Transfer ownership", "detail": "One named worker becomes responsible for the final answer."}
+    ]
+  },
+  "q16": {
+    "example": "A baker drafts a picnic box and a checker verifies nut-free, serves four, and costs at most twelve coins. One failed check returns exact feedback; after two revisions, unresolved safety issues go to Michi.",
+    "stages": [
+      {"label": "Draft picnic box", "detail": "The baker proposes an order against stated requirements."},
+      {"label": "Check three criteria", "detail": "The checker evaluates allergy, serving count, and price."},
+      {"label": "Return exact feedback", "detail": "A failed criterion becomes a targeted revision request."},
+      {"label": "Revise within limit", "detail": "The baker tries again while the two-revision budget remains."},
+      {"label": "Accept or escalate", "detail": "Passing work ships; unresolved safety risk goes to Michi."}
+    ],
+    "returnTo": 1
+  },
+  "q17": {
+    "example": "Michi evaluates old and revised parcel agents on the same 30-case set covering normal, missing-address, and duplicate-order cases. The revision improves delivery accuracy but regresses missing-address refusals, blocking release.",
+    "stages": [
+      {"label": "Freeze case set", "detail": "Both agent versions receive the same category mix."},
+      {"label": "Run old version", "detail": "Recorded outcomes establish a comparable baseline."},
+      {"label": "Run revision", "detail": "The new agent produces outcomes on identical cases."},
+      {"label": "Compare categories", "detail": "Aggregate gains and category regressions are inspected."},
+      {"label": "Decide release", "detail": "A safety-critical regression keeps the revision out."}
+    ]
+  },
+  "q18": {
+    "example": "A 1.2-second delivery trace contains an 850 ms inventory span, whose 700 ms child is a database read, while a 250 ms route-model span overlaps it. The database path is investigated first without double-counting nested time.",
+    "stages": [
+      {"label": "Open request trace", "detail": "One request shows related operations on a shared timeline."},
+      {"label": "Inspect inventory", "detail": "The slow parent span contains a dominant database child."},
+      {"label": "Check model overlap", "detail": "The route-model span partly overlaps other work."},
+      {"label": "Find critical path", "detail": "Nesting and overlap point to the database path first."}
+    ]
+  },
+  "q19": {
+    "example": "The lantern office charges three coins but its reply disappears. Retrying with operation key lantern-84 returns the existing receipt; retrying with a new key would create a second charge.",
+    "stages": [
+      {"label": "Choose stable key", "detail": "One intended purchase receives one operation identity."},
+      {"label": "Submit purchase", "detail": "The office commits the charge atomically with the key."},
+      {"label": "Lose acknowledgement", "detail": "The caller cannot infer whether the effect happened."},
+      {"label": "Retry same key", "detail": "The office deduplicates and returns the original receipt."}
+    ],
+    "returnTo": 1
+  },
+  "q20": {
+    "example": "A malformed stall date is corrected, an overloaded map service is retried twice with delayed jitter, and a missing payment reply is reconciled against the ledger before another charge is attempted.",
+    "stages": [
+      {"label": "Classify failure", "detail": "Input, transient, and ambiguous-effect failures take different paths."},
+      {"label": "Correct bad input", "detail": "A permanent format error needs a changed request."},
+      {"label": "Back off with jitter", "detail": "A bounded delayed retry reduces overload synchronization."},
+      {"label": "Reconcile effect", "detail": "The ledger resolves an uncertain payment outcome."}
+    ]
+  },
+  "q21": {
+    "example": "Twenty lantern questions share a 200-token safety preface. Caching that prefix avoids repeating its prefill work, while each visitor's unique question still needs prefill and each answer still needs decode.",
+    "stages": [
+      {"label": "Receive shared prefix", "detail": "Many requests begin with identical instructions."},
+      {"label": "Reuse prefix cache", "detail": "Previously computed prefix state skips repeated prefill work."},
+      {"label": "Prefill unique input", "detail": "Each visitor's new question still enters the model."},
+      {"label": "Decode new answer", "detail": "Output tokens are generated separately for every response."}
+    ]
+  },
+  "q22": {
+    "example": "A long poem and a short direction request share a batch. When the short request finishes, iteration-level scheduling admits a new map query into freed capacity instead of waiting for the poem to end.",
+    "stages": [
+      {"label": "Batch two requests", "detail": "Long and short sequences begin using available capacity."},
+      {"label": "Decode one iteration", "detail": "The scheduler advances active sequences one step."},
+      {"label": "Short request ends", "detail": "Completion releases capacity before the long sequence finishes."},
+      {"label": "Admit map query", "detail": "A waiting request enters at the next iteration boundary."},
+      {"label": "Track three metrics", "detail": "Throughput, first-token time, and completion time remain distinct."}
+    ],
+    "returnTo": 1
+  },
+  "q23": {
+    "example": "With four-slot cache blocks, sequences of 6 and 9 tokens need two and three blocks. Five allocated slots are initially empty; two more tokens for the first sequence fit without another block.",
+    "stages": [
+      {"label": "Request 6 and 9 slots", "detail": "Two sequences require cache space as they grow."},
+      {"label": "Allocate five blocks", "detail": "Block size four provides twenty total slots."},
+      {"label": "Mark occupied slots", "detail": "Fifteen slots hold tokens and five are internal slack."},
+      {"label": "Grow first by two", "detail": "The first sequence reaches eight inside its existing blocks."}
+    ]
+  },
+  "q24": {
+    "example": "Seven requests arrive each tick while two warm engines serve three each. A third engine needs two ticks to start, so one request joins the queue per tick until it becomes ready; admission limits keep the backlog bounded.",
+    "stages": [
+      {"label": "Observe arrival rate", "detail": "Incoming work exceeds the six-request warm capacity."},
+      {"label": "Apply admission limit", "detail": "The town bounds accepted work and protects service."},
+      {"label": "Start third engine", "detail": "Scaling begins, but useful capacity has a two-tick delay."},
+      {"label": "Drain queued work", "detail": "Nine-request capacity exceeds arrivals once the engine is ready."},
+      {"label": "Delay scale-down", "detail": "A cooldown avoids immediately discarding warm capacity."}
+    ]
+  },
+  "festival": {
+    "example": "At the Mooncake Fair, stale stall maps, duplicated meal orders, and a growing queue fail three different gates. The team filters maps by date, retries orders with stable keys, and starts one warm-up kitchen; the fixed case set and queue measurement determine whether gates reopen.",
+    "stages": [
+      {"label": "Read release gates", "detail": "Correctness, duplicate effects, and queue depth have explicit targets."},
+      {"label": "Repair retrieval", "detail": "Current fair maps are filtered before semantic ranking."},
+      {"label": "Deduplicate orders", "detail": "Stable operation keys return prior meal receipts on retry."},
+      {"label": "Add kitchen capacity", "detail": "One kitchen starts early enough to reduce the measured queue."},
+      {"label": "Rerun all gates", "detail": "The same cases and queue window verify the combined change."}
+    ]
+  },
+  "Language model": {
+    "example": "Given a current bakery board and 'When do buns sell out?', the language model predicts a clear reply from those input tokens; the surrounding app is responsible for obtaining the board.",
+    "stages": [
+      {"label": "Receive input tokens", "detail": "The prompt contains the question and supplied bakery evidence."},
+      {"label": "Predict next token", "detail": "The trained model assigns probabilities to possible continuations."},
+      {"label": "Build the reply", "detail": "Repeated prediction produces a natural-language answer."}
+    ]
+  },
+  "Token": {
+    "example": "The town tokenizer splits 'moonlight' into 'moon' and 'light' in this teaching example, so one written word occupies two model-input units.",
+    "stages": [
+      {"label": "Read text", "detail": "The model receives the written word moonlight."},
+      {"label": "Apply tokenizer", "detail": "A specific tokenizer maps text into token IDs."},
+      {"label": "Count two units", "detail": "This tokenizer represents the example with two tokens."}
+    ]
+  },
+  "Context window": {
+    "example": "A 100-token window uses 20 for instructions, 45 for tool observations, and reserves 25 for the answer. Only 10 remain, so Koko trims an irrelevant story instead of crowding out the reply.",
+    "stages": [
+      {"label": "Set 100-token limit", "detail": "All request content and output allowance share one budget."},
+      {"label": "Load instructions", "detail": "System and task directions consume twenty tokens."},
+      {"label": "Load observations", "detail": "Tool results consume another forty-five."},
+      {"label": "Reserve output room", "detail": "Twenty-five tokens remain protected for generation."}
+    ]
+  },
+  "Tool": {
+    "example": "The tide tool accepts a pier ID and date, queries the harbor service, and returns a structured height observation. The model may request the call, while the application executes it.",
+    "stages": [
+      {"label": "Request capability", "detail": "The model proposes a tide lookup with arguments."},
+      {"label": "Validate arguments", "detail": "The application checks pier ID and date against the schema."},
+      {"label": "Execute service", "detail": "Authorized code obtains the current tide observation."},
+      {"label": "Return observation", "detail": "The result becomes context for the next decision."}
+    ]
+  },
+  "Agent": {
+    "example": "A lost-hat agent sees the goal, checks the plaza, observes wet pawprints, then chooses the boathouse tool. Application permissions and a two-search limit bound its choices.",
+    "stages": [
+      {"label": "Receive goal", "detail": "The system starts with a missing-hat objective."},
+      {"label": "Choose an action", "detail": "The model selects one available search tool."},
+      {"label": "Observe result", "detail": "The application returns evidence from that location."},
+      {"label": "Choose next step", "detail": "The new observation changes the agent's decision."},
+      {"label": "Stop within limits", "detail": "Success or the search budget ends the run."}
+    ],
+    "returnTo": 1
+  },
+  "Workflow": {
+    "example": "Every evening the lantern workflow closes the gate, counts six keys, and stores the ledger in that fixed order. A model can draft the ledger note without choosing the sequence.",
+    "stages": [
+      {"label": "Close the gate", "detail": "The application starts the predefined sequence."},
+      {"label": "Count six keys", "detail": "The next fixed step verifies the expected inventory."},
+      {"label": "Draft ledger note", "detail": "A model call fills content inside the controlled process."},
+      {"label": "Store the ledger", "detail": "The workflow finishes with a known persistence step."}
+    ]
+  },
+  "Retrieval": {
+    "example": "To answer whether dogs may board, the app searches the current ferry policy outside the model and supplies the matching pet paragraph before generation.",
+    "stages": [
+      {"label": "Receive policy query", "detail": "The passenger asks for a fact not trusted to model memory."},
+      {"label": "Search policy store", "detail": "The retriever ranks passages from an external source."},
+      {"label": "Select pet passage", "detail": "Relevant current evidence enters the request context."},
+      {"label": "Generate grounded reply", "detail": "The model answers using the supplied passage."}
+    ]
+  },
+  "Inference": {
+    "example": "The model processes a 60-token festival prompt during prefill, then generates a 14-token answer during decode. Together those phases are one inference request.",
+    "stages": [
+      {"label": "Load trained model", "detail": "Serving uses already learned model weights."},
+      {"label": "Prefill 60 tokens", "detail": "The prompt is processed to establish model state."},
+      {"label": "Decode 14 tokens", "detail": "New output tokens are generated sequentially."},
+      {"label": "Return the answer", "detail": "The completed output leaves the inference service."}
+    ]
+  },
+  "Trace": {
+    "example": "A single parcel request trace links a 120 ms shelf lookup, a 300 ms model call, and a 40 ms handoff, making the request path and parent-child timing visible.",
+    "stages": [
+      {"label": "Start root span", "detail": "The parcel request receives one shared trace identity."},
+      {"label": "Record shelf span", "detail": "The lookup operation records its timing and result status."},
+      {"label": "Record model span", "detail": "Generation appears as a related timed operation."},
+      {"label": "Record handoff span", "detail": "The final transfer remains linked to the same request."}
+    ]
+  },
+  "Service-level objective": {
+    "example": "The town promises that 99% of map lookups finish within two seconds over 30 days. A 98.7% result misses the objective even if today's median is fast.",
+    "stages": [
+      {"label": "Define service signal", "detail": "Completed map lookups under two seconds count as good."},
+      {"label": "Set target: 99%", "detail": "The objective states the required good-event proportion."},
+      {"label": "Measure 30-day window", "detail": "Performance is aggregated over the declared period."},
+      {"label": "Compare actual: 98.7%", "detail": "The measured proportion falls below the promise."}
+    ]
+  },
+  "The timetable changes every morning": {
+    "example": "A daily harbor feed supplies current departures, while three examples teach the assistant to answer in 'pier, time, source' format. Fine-tuning is considered only if held-out tests show that format still fails repeatedly.",
+    "stages": [
+      {"label": "Refresh daily facts", "detail": "An external feed updates changing timetable knowledge."},
+      {"label": "Show answer examples", "detail": "Prompt examples establish the desired response shape."},
+      {"label": "Test held-out cases", "detail": "Unseen examples measure whether behavior is reliable."},
+      {"label": "Tune repeated behavior", "detail": "Fine-tuning is reserved for a measured persistent behavior gap."}
+    ]
+  },
+  "A model too large for one engine": {
+    "example": "A 48-block model cannot fit on a 32-block GPU, so tensors split across two GPUs. The design also reserves KV-cache space and measures cross-GPU communication before adding a second two-GPU replica.",
+    "stages": [
+      {"label": "Measure 48 blocks", "detail": "The weights exceed one engine's thirty-two-block capacity."},
+      {"label": "Shard model tensors", "detail": "Two GPUs each hold part of the model computation."},
+      {"label": "Reserve cache blocks", "detail": "Runtime sequence state also consumes device memory."},
+      {"label": "Measure communication", "detail": "Cross-GPU transfers affect token latency."},
+      {"label": "Plan second replica", "detail": "Another replica requires another complete GPU group."}
+    ]
+  },
+  "The apprentice model": {
+    "example": "A small apprentice answers routine pier hours after learning from a larger teacher. It serves those requests only after held-out rare-cancellation quality, latency, and coin cost meet the routing policy.",
+    "stages": [
+      {"label": "Collect teacher targets", "detail": "The larger model supplies training signals for selected tasks."},
+      {"label": "Train apprentice", "detail": "The smaller model learns a compact approximation."},
+      {"label": "Test rare cases", "detail": "Cancellation examples expose quality that averages may hide."},
+      {"label": "Compare speed and cost", "detail": "Latency and serving expense are measured with quality."},
+      {"label": "Route allowed traffic", "detail": "Only request classes meeting policy go to the apprentice."}
+    ]
+  },
+  "The small adapter": {
+    "example": "The ferry and bakery teams share frozen base weights but train separate low-rank adapters for formal and playful announcements. Versioned evaluation sets prevent one team's style from silently affecting the other.",
+    "stages": [
+      {"label": "Freeze base weights", "detail": "The shared foundation model remains unchanged."},
+      {"label": "Train ferry adapter", "detail": "Small low-rank updates learn the formal style."},
+      {"label": "Train bakery adapter", "detail": "A separate adapter learns the playful style."},
+      {"label": "Evaluate each version", "detail": "Team-specific held-out sets verify quality independently."}
+    ],
+    "parallel": [1, 2]
+  },
+  "The search party": {
+    "example": "Three cats search north, east, and market piers for a blue satchel with the same evidence template and two-look budget. A coordinator merges their independent reports; a sequential customs task stays with one worker.",
+    "stages": [
+      {"label": "Define search contract", "detail": "Areas, evidence format, and budgets are explicit."},
+      {"label": "Fan out three areas", "detail": "Three workers independently search north, east, and market piers."},
+      {"label": "Return evidence cards", "detail": "Each worker reports observations in the shared format."},
+      {"label": "Merge search reports", "detail": "The coordinator compares evidence and produces one result."}
+    ]
+  },
+  "The canary at the dock": {
+    "example": "Pier C receives the new route agent while similar piers keep the current version. After enough matched requests, a correctness drop below 97% triggers the predefined rollback even if latency improves.",
+    "stages": [
+      {"label": "Define rollback gate", "detail": "Correctness below ninety-seven percent requires reversal."},
+      {"label": "Route canary traffic", "detail": "One pier receives the new version under limited exposure."},
+      {"label": "Keep control traffic", "detail": "Comparable piers continue using the current version."},
+      {"label": "Compare enough samples", "detail": "Correctness, errors, and latency are compared on similar traffic."},
+      {"label": "Promote or rollback", "detail": "The predefined gate determines the release action."}
+    ]
+  }
+}
