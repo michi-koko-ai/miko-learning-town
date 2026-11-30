@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fbf4e2">
+<meta name="description" content="Walk through Pawprint Plaza with Michi and Koko. Bake pastries, pack a tea tray and run a postal crew while you learn how AI agents work.">
+<title>Pawprint Plaza · Miko Learning Town</title><link rel="icon" href="assets/paw.png">
+<link rel="preload" as="image" href="assets/playhouse-street.webp"><link rel="stylesheet" href="playhouse.css"><link rel="stylesheet" href="learning-flow.css">
+<script defer src="learning-flow.js"></script><script defer src="playhouse-data.js"></script><script defer src="playhouse.js"></script>
+</head><body>
+<a class="skip" href="#game-main">Skip to game</a>
+<header class="mast"><div class="mast-inner">
+<a href="playhouse.html" class="brand"><span class="brand-paw"><img src="assets/paw.png" alt=""></span>Miko Town</a>
+<nav aria-label="Town navigation"><a href="playhouse.html" aria-current="page">Playrooms</a><a href="index.html#quests">Quest log</a><a href="harbor.html#sail">Harbor</a><a href="index.html#guide">Field guide</a></nav>
+<button class="toggle-sound" id="sound" aria-pressed="false">Sound off</button></div></header>
+<main id="game-main"><div class="titleline"><div><p class="kicker"><span class="green-dot" aria-hidden="true"></span>Miko Learning Town</p><h1 id="title">Pawprint Plaza</h1><p id="subtitle">Pick a door and play an AI agent adventure with Michi and Koko.</p></div><button id="home" hidden>‹ Back to plaza</button></div>
+<div class="layout"><section class="game-shell" aria-label="Game and controls">
+<div class="scene" id="scene" tabindex="0" aria-label="Walk around the plaza using arrow keys, WASD, or tap. Enter uses the nearest station."><img class="scenery" id="backdrop" src="assets/playhouse-street.webp" alt="Three cottages around an open cobbled square."><div id="weather" aria-hidden="true"></div><div class="location"><i></i><span id="where">Town square</span></div><div class="skytime" id="time"><span aria-hidden="true">☀</span> Daytime</div><div id="mail-crew" aria-hidden="true"></div><div id="stations"></div><div class="sprite" id="buddy" aria-hidden="true"><i></i></div><div class="sprite" id="lead" aria-hidden="true"><i></i><span id="carrying" hidden></span></div><div id="effects" aria-hidden="true"></div></div>
+<div class="game-foot"><span id="move-help">Tap to walk · WASD or arrow keys</span><button id="use">Use nearest door</button><button id="pat" aria-label="Pet your cat">♡ Pet</button></div>
+<section class="dialogue" aria-label="Companion dialogue"><span id="portrait" class="portrait" aria-hidden="true"></span><div><div class="speaker" id="speaker">Koko</div><p id="talk" role="status">I can smell the berry buns! Shall we ring the bakery bell?</p></div></section>
+<div id="bench"></div></section>
+<aside class="notebook"><div class="notebook-head"><span class="book-icon" aria-hidden="true">✎</span><h2 id="book-title">Town passport</h2></div><div id="notes"></div></aside></div>
+<footer><a href="index.html#map">Explore the six-district map</a><a href="harbor.html#benches">Compare agent harnesses</a><a href="field-note-04.html">Letters from Miko Town</a></footer>
+</main></body></html>
