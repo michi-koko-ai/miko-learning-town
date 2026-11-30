@@ -75,6 +75,37 @@ const TownCourses = (() => {
         ],
       ],
     },
+    cache: {
+      name: 'Cache barista',
+      image: 'cache-cafe.webp',
+      summary:
+        'Take a pair of orders from prompt prefill to shared pages and a busy serving window.',
+      project:
+        'Export a shift ledger showing physical page ownership and the queue cost that changed your routing decision.',
+      steps: [
+        [
+          'cafe.html#press',
+          'Move the changing guest ticket to the end of the stable prompt cards.',
+        ],
+        [
+          'index.html#play/q21',
+          'Separate the work to read a prompt from the work to generate a reply.',
+        ],
+        [
+          'cafe.html#garden',
+          'Split a radix edge and keep a brewing guest’s path through eviction.',
+        ],
+        ['index.html#play/q23', 'Fit logical token sequences into fixed physical blocks.'],
+        [
+          'midway.html#rail/3',
+          'Schedule requests while keeping their outstanding cache blocks within budget.',
+        ],
+        [
+          'cafe.html#windows',
+          'Fork a shared tail and route guests after inspecting the actual worker cache.',
+        ],
+      ],
+    },
     serving: {
       name: 'Inference engineer',
       image: 'midway-rail.webp',

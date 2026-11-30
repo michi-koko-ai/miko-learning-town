@@ -211,6 +211,17 @@ const TownTrail = (() => {
         () => raw('miko-trace-v1/badge/' + id) === true,
       );
     }
+    for (const [id, desk] of Object.entries(CafeBook)) {
+      add(
+        desk.name,
+        desk.topic,
+        'Mochi Cache Café',
+        ranks.indexOf(desk.rank),
+        ['Serving'],
+        'cafe.html#' + id,
+        () => raw('miko-cafe-v1/badge/' + id) === true,
+      );
+    }
     return entries;
   }
   return { ranks, collect };
