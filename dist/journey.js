@@ -118,6 +118,17 @@
       () => raw('miko-lantern-trials-1/seal/' + id) === true,
     );
   }
+  for (const [id, bench] of Object.entries(MakerBook)) {
+    add(
+      bench.title,
+      bench.topic,
+      'Cat Circuit Workshop',
+      ranks.indexOf(bench.rank),
+      ['Harnesses'],
+      'maker.html#' + id,
+      () => raw('miko-maker-v1/seal/' + id) === true,
+    );
+  }
   function render() {
     const route =
       names.find((n) => n.toLowerCase() === location.hash.slice(1).toLowerCase()) || 'All';

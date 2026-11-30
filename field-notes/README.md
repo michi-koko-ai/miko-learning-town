@@ -20,3 +20,5 @@ A short learning series about agents and the systems that run them. Each letter 
 [07 · A postcard with two protocols](07-a-postcard-with-two-protocols.md) sends a timetable and a finished postcard across different protocol boundaries.
 
 [08 · The loudest chorus](08-the-loudest-chorus.md) separates sample agreement from an independently checked answer.
+
+[09 · The ink that survived](09-the-ink-that-survived.md) follows one printer receipt across a lost reply and a replayed graph node.

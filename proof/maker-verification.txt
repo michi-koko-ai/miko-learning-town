@@ -1,0 +1,4 @@
+PASS Built and dragged conditional edges. Declined and approved review branches obey the recorded decision; exported Node program returned all four case traces.
+PASS The bounded planner stopped at three turns. With a sufficient budget it consumed a failed test, adjusted again, verified pitch and reported. All three downloaded JS fixtures passed.
+PASS Reproduced duplicate receipts and cross-parcel key collisions, recovered a lost reply after reload, and confirmed one receipt per parcel in both the browser and the exported Node program.
+PASS Touch patching and a complete case suite fit the phone. Three earned badges feed the town trail, and letter 09 links the replay diagram to the game.
