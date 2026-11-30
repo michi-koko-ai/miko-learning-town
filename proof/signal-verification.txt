@@ -1,0 +1,3 @@
+PASS Searched all 63 destinations and filtered by topic/level. Legacy and modern MCP lanes preserve the correct envelopes; local resource and tool receipts match their inputs.
+PASS All 18 deliveries complete; wrong port, missing version metadata, opaque cursor, interrupted A2A task and separate artifact routes give recoverable feedback.
+PASS Five unique postmarks appear in the cross-town trail, unfinished filtering works, and a full touch-only routing contract fits the phone.

@@ -52,6 +52,8 @@ shutil.copyfile(ROOT / 'examples' / 'harbor_swarm.py',DIST / 'examples' / 'harbo
 payload = dict(quests=quests, readings=readings, sources=list(links.items()), examples=examples)
 packed = json.dumps(payload, ensure_ascii=False, separators=(',',':')).replace('<','\\u003c')
 (DIST/'index.html').write_text((ROOT/'index.template.html').read_text().replace('__LEARNING_DATA__',packed))
+trail = [{k: q[k] for k in ('id','title','concept','district')} for q in quests]
+(DIST/'journey.html').write_text((ROOT/'src/journey/journey.template.html').read_text().replace('__TRAIL_DATA__', json.dumps(trail, ensure_ascii=False).replace('<', r'\u003c')))
 letters = sorted((ROOT/'field-notes').glob('[0-9]*.md'))
 for path in letters:
     def inline(line):
@@ -64,7 +66,7 @@ for path in letters:
                 url='field-note-'+url[:2]+'.html'
             if url.startswith('https://michi-koko-ai.github.io/miko-learning-town/#'):
                 url='index.html#'+url.split('#',1)[1]
-            if url.startswith(('https://michi-koko-ai.github.io/miko-learning-town/harbor.html', 'https://michi-koko-ai.github.io/miko-learning-town/playhouse.html', 'https://michi-koko-ai.github.io/miko-learning-town/midway.html', 'https://michi-koko-ai.github.io/miko-learning-town/dream.html')):
+            if url.startswith(('https://michi-koko-ai.github.io/miko-learning-town/harbor.html', 'https://michi-koko-ai.github.io/miko-learning-town/playhouse.html', 'https://michi-koko-ai.github.io/miko-learning-town/midway.html', 'https://michi-koko-ai.github.io/miko-learning-town/dream.html', 'https://michi-koko-ai.github.io/miko-learning-town/signal.html')):
                 url=url.split('/miko-learning-town/',1)[1]
             return '<a href="'+url+'">'+label+'</a>'
         return re.sub(r'\[([^\]]+)\]\(([^)]+)\)',link,line)
