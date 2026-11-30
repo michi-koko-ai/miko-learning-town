@@ -1,6 +1,15 @@
 (() => {
   const $ = (id) => document.getElementById(id),
-    names = ['All', 'Foundations', 'Memory', 'Harnesses', 'Evaluation', 'Serving', 'Protocols'];
+    names = [
+      'All',
+      'Foundations',
+      'Memory',
+      'Harnesses',
+      'Evaluation',
+      'Serving',
+      'Protocols',
+      'Planning',
+    ];
   const ranks = ['Beginner', 'Intermediate', 'Advanced', 'Expert'];
   const entries = [],
     quests = JSON.parse($('trail-quests').textContent);
@@ -98,6 +107,17 @@
       () => raw('miko-signal-1/' + m.id + '/badge') === true,
     ),
   );
+  for (const [id, trial] of Object.entries(TrialBook)) {
+    add(
+      trial.name,
+      trial.topic + ' · ' + trial.goal,
+      'Lantern Trials',
+      ranks.indexOf(trial.rank),
+      id === 'verify' ? ['Planning', 'Evaluation'] : ['Planning'],
+      'trials.html#' + id + '/1',
+      () => raw('miko-lantern-trials-1/seal/' + id) === true,
+    );
+  }
   function render() {
     const route =
       names.find((n) => n.toLowerCase() === location.hash.slice(1).toLowerCase()) || 'All';

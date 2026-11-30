@@ -1,0 +1,4 @@
+PASS Game Trail opens the four planning games. Branch exploration, undo, bookmark, reload, clue, exact target, replayable seed and interactive diagram work through visible controls.
+PASS Sorted scout slips with drag and click, rejected wrong placements, audited both a wrong majority and a correct majority, and submitted the independent count by keyboard.
+PASS Recovered an interrupted reflection, transferred the rule to a changed crossing, graded four equations independently and saw four durable planning seals in Game Trail.
+PASS A phone player completed a same-condition transfer by touch. The eighth field letter opens an interactive flow. No first-party HTTP or page errors.

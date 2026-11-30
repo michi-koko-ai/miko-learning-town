@@ -30,9 +30,15 @@ Each act includes a worked example and an interactive flow. The [reading tent](h
 
 ## Canal Signal House and the game trail
 
-[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 63 playable destinations across six topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
+[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 67 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
 
 [Switch the canal rails](https://michi-koko-ai.github.io/miko-learning-town/signal.html) to dispatch 18 envelopes across five contracts. Compare two MCP revisions, route resources/prompts/tools, carry an opaque catalog cursor, resume an A2A task, and pick up the output artifact. The diagrams and fixture envelopes use version-pinned references. [Field letter](field-notes/07-a-postcard-with-two-protocols.md) · [Playthrough results](proof/signal-verification.txt) · [Gameplay film](proof/signal.mp4)
+
+## Lantern Trials
+
+[Start a replayable planning board](https://michi-koko-ai.github.io/miko-learning-town/trials.html). Four stations turn Tree of Thoughts, Self-Consistency, Reflexion and process supervision into games. Try alternative arithmetic branches with exact rational numbers, group sampled answers, transfer an episodic rule to another crossing, or check two derivations with the same final answer. The earlier worked example and the scored board use separate inputs.
+
+A board number fixes its inputs. Link a friend to the same board, or select **New board** to try another hand. The search game includes undo, branch bookmarks and an optional exact-solver hint. Replaying a station preserves its one research seal. [Field letter](field-notes/08-the-loudest-chorus.md) · [Verification record](proof/trials-verification.txt) · [Gameplay recording](proof/trials.mp4)
 
 ## Pick a journey
 
@@ -64,7 +70,7 @@ Open [the local game](http://127.0.0.1:8197) and visit a playroom, or use the si
 
 ## Build and check
 
-Python 3 rebuilds the index, harbor and seven field notes from the source curriculum. Browser verification uses Node.js, Playwright, and Chromium.
+Python 3 rebuilds the index, harbor and eight field notes from the source curriculum. Browser verification uses Node.js, Playwright, and Chromium.
 
 ```sh
 python3 build.py

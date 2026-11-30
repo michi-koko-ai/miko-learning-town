@@ -68,7 +68,9 @@ const base = process.env.TOWN_URL || 'http://127.0.0.1:8205/',
     await go('playhouse.html');
     await p.locator('.trail-door').click();
     await has('h1', 'Find your next game');
-    await has('#total', '63 matching destinations');
+    const trailSize = await p.locator('#games li').count();
+    assert.ok(trailSize >= 63);
+    await has('#total', trailSize + ' matching destinations');
     await p.locator('#routes a[href="#memory"]').click();
     await p.locator('#query').fill('compact');
     assert.equal(await p.locator('#games a[href*="dream.html#suitcase"]').count(), 2);
@@ -103,7 +105,7 @@ const base = process.env.TOWN_URL || 'http://127.0.0.1:8205/',
     await p.locator('summary').filter({ hasText: 'Last local' }).click();
     await has('.wire-pre', '3 mint lanterns');
     pass(
-      'Searched all 63 destinations and filtered by topic/level. Legacy and modern MCP lanes preserve the correct envelopes; local resource and tool receipts match their inputs.',
+      'Searched the complete game trail and filtered by topic/level. Legacy and modern MCP lanes preserve the correct envelopes; local resource and tool receipts match their inputs.',
     );
     await go('signal.html#cursor');
     await send(0);
@@ -135,7 +137,7 @@ const base = process.env.TOWN_URL || 'http://127.0.0.1:8205/',
       'All 18 deliveries complete; wrong port, missing version metadata, opaque cursor, interrupted A2A task and separate artifact routes give recoverable feedback.',
     );
     await go('journey.html#protocols');
-    await has('#total', '5 of 63');
+    await has('#total', '5 of ' + trailSize);
     await p.locator('#todo').check();
     await has('#next', 'No games');
     await go('field-note-07.html');

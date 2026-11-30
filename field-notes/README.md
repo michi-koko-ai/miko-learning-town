@@ -18,3 +18,5 @@ A short learning series about agents and the systems that run them. Each letter 
 [06 · The seed count at dawn](06-the-seed-count-at-dawn.md) compares useful overnight work with an estimate that expires before breakfast.
 
 [07 · A postcard with two protocols](07-a-postcard-with-two-protocols.md) sends a timetable and a finished postcard across different protocol boundaries.
+
+[08 · The loudest chorus](08-the-loudest-chorus.md) separates sample agreement from an independently checked answer.
