@@ -36,3 +36,5 @@ A short learning series about agents and the systems that run them. Each letter 
 15. [Would you book it twice?](15-would-you-book-it-twice.md) — Guest consent, three graders, and two ways to read a pair of tickets.
 
 16. [What was in the pattern envelope?](16-what-was-in-the-pattern-envelope.md) — Follow a cape from discovery through on-demand resources and a portable skill package.
+
+17. [The fare for a second answer](17-the-fare-for-a-second-answer.md) — Query routing, local-first cascades and risk among accepted answers.

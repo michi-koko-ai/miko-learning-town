@@ -1,0 +1,4 @@
+PASS Rode four stations and matched every Game Trail URL to exactly one platform. All 15 game pages kept a clickable return ticket, including the modal island quests.
+PASS A pre-generation departure hid the answer until dispatch. The cascade paid its sunk costs, carried a half-finished trip through reload, exposed an express miss and a confident local error, and served four correct answers for 148 bells on replay.
+PASS Froze a policy before revealing test answers, audited the confident seat-count mistake and all four risk denominators. An exploratory replay changed the strong-call fraction while preserving the first policy in the exported JSON. The trail and letter registered the results.
+PASS Rode by touch and dispatched the first passenger on a phone. The map and controls fit within the viewport and produced no browser or first-party request errors.

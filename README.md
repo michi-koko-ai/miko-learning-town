@@ -30,7 +30,7 @@ Each act includes a worked example and an interactive flow. The [reading tent](h
 
 ## Canal Signal House and the game trail
 
-[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 91 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
+[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 94 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
 
 [Switch the canal rails](https://michi-koko-ai.github.io/miko-learning-town/signal.html) to dispatch 18 envelopes across five contracts. Compare two MCP revisions, route resources/prompts/tools, carry an opaque catalog cursor, resume an A2A task, and pick up the output artifact. The diagrams and fixture envelopes use version-pinned references. [Field letter](field-notes/07-a-postcard-with-two-protocols.md) · [Playthrough results](proof/signal-verification.txt) · [Gameplay film](proof/signal.mp4)
 
@@ -153,3 +153,7 @@ The first two commands return the same three facts. The third withholds publicat
 ## Costume Workshop
 
 [Take a fitting order](https://michi-koko-ai.github.io/miko-learning-town/costume.html). Read a catalog, draw the right reference, run a real size checker and finish a cape with the returned evidence. Assemble a portable skill ZIP with your own description, then try the project discovery and invocation rules of three coding assistants in a local simulator. [Field letter 16](field-notes/16-what-was-in-the-pattern-envelope.md) · [Browser checks](proof/costume-verification.txt) · [Walkthrough](proof/costume.mp4).
+
+## Catmint Tram
+
+[Ride the four-stop railway](https://michi-koko-ai.github.io/miko-learning-town/tram.html). Its platforms use the same destination and completion records as Game Trail. Dispatch a request from its query score, inspect a cheap answer before escalating, then freeze a threshold and build a held-out risk–coverage curve. [Field letter 17](field-notes/17-the-fare-for-a-second-answer.md) · [Browser checks](proof/tram-verification.txt) · [Walkthrough](proof/tram.mp4).
