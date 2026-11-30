@@ -1,0 +1,10 @@
+# Letters from Miko Town
+
+A short learning series about agents and the systems that run them. Each letter gives you a scene with Michi and Koko, a move to make before you see the outcome, and a question to take back to your own work.
+
+| Letter | Journey | Decision |
+| --- | --- | --- |
+| [01 · The bell that needed evidence](01-the-ferry-bell.md) | Beginner | Which observation justifies ending an agent run? |
+| [02 · One seat, two tickets](02-one-seat-two-tickets.md) | Advanced | How can a retry recover an acknowledgement without reserving a second seat? |
+
+[Visit the town](https://michi-koko-ai.github.io/miko-learning-town/)

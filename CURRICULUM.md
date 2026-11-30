@@ -1,0 +1,151 @@
+# Miko Learning Town
+
+![Michi and Koko in a little stone plaza. Six paths lead to the schoolhouse, workshop, library, orchard, observatory and engine room.](dist/assets/town.webp)
+
+## The missing ferry bell
+
+Koko skids into the schoolhouse carrying a timetable and a very small bell. “The last ferry leaves at six. Or five. The two signs disagree. Michi, which one do we ring the bell for?”
+
+Michi opens the window. Down at the harbor, someone is turning a sign around. “What could we check before we send everyone running?”
+
+**Play the first quest now.** Read one row at a time. Choose a move before uncovering the result below it. You have three turns to get a verified departure time to the passengers.
+
+| Turn | What Koko sees | Choose a move |
+| --- | --- | --- |
+| 1 | A postcard says 6 p.m. A handwritten note says 5 p.m. Neither has a date. | A. Announce six. B. Read today's harbor board. C. Average the times. |
+| 2 | The board tool returns “Bell Pier, outbound, today, 17:00.” | A. Save the observation with its pier and date. B. Replace it with the nicer-looking postcard. C. Look up every boat in town. |
+| 3 | A passenger asks for today's outbound ferry from Bell Pier. | A. Keep searching until a second boat appears. B. Announce 5 p.m. and name the board you checked. C. Announce a guarantee for tomorrow too. |
+
+**Ring the bell.** The route is **B, A, B**. The first choice obtains a current observation. The second keeps enough context to interpret it. The third answers the actual request and ends the run. A language model can compose an announcement. Its application needs a way to read the board, interpret the result and decide when the job is complete. [ReAct paper](https://arxiv.org/abs/2210.03629) · [Anthropic’s agent design guide](https://www.anthropic.com/research/building-effective-agents)
+
+**Try the foggy-day variation.** The board returns “feed unavailable.” Koko can say she couldn't verify the time, check one authorized alternative, or ring a bell for yesterday's departure. Which moves preserve the passengers' ability to make a good decision? The first two can work. Tell them what evidence you have, and stop when the agreed search budget runs out.
+
+## Find your route
+
+| Journey | Places to visit | What you should be able to do afterward |
+| --- | --- | --- |
+| Beginner | Pawprint School, then Tool Workshop | Run a tiny agent by hand, read its observations and give it a well-defined tool. |
+| Intermediate | Memory Library, then Orchard Station | Retrieve useful evidence under a budget and decide which tasks can run independently. |
+| Advanced | Lantern Observatory | Evaluate outcomes, follow a trace, and recover a tool action when its acknowledgement disappears. |
+| Expert | Cloud Works, then the Lantern Festival | Keep the town service within its quality, capacity and reliability targets during a traffic surge. |
+
+Each place contains four quests. Beginners can follow the ferry route in order. Experienced players can start at the festival, then visit the station responsible for any failed objective. Come back on another day and replay a quest with its changed condition before reading the answer. Retrieving a decision from memory and receiving feedback are part of the practice. [IES practice guide on organizing instruction and study](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf)
+
+### Koko’s pocket dictionary
+
+| Word on the map | What it means at the ferry |
+| --- | --- |
+| Language model | A trained system that predicts tokens. Given a passenger’s question and a current timetable, it can generate a reply. |
+| Token | A unit of model input or output. Depending on the tokenizer, one word can occupy several tokens. |
+| Context window | The amount of information the model can handle in a request, measured in tokens. Instructions, conversation, tool results and room for an answer compete for space. |
+| Tool | A capability the application can execute, such as looking up a departure or reserving a seat. A model can request its use. |
+| Agent | A system in which the model can choose a next action from the goal and observations. The application supplies the tools, permissions, limits and state. |
+| Workflow | A sequence of steps specified by the application. A workflow can include model calls and can contain an agent. |
+| Retrieval | Looking up relevant material outside the model. Retrieval-augmented generation, or RAG, makes that material available when an answer is generated. |
+| Inference | Running a trained model on an input. In a generative model, prefill processes the prompt and decode produces new output tokens. |
+| Trace | A record of related events or timed operations in one request. A span can represent a lookup, a model call or a handoff. |
+| Service-level objective | A measurable promise about service behavior over a stated window, such as the share of festival requests that finish within a deadline. |
+
+Michi’s reading shelf. For the model inside the ferry agent, start with the original account of attention in Transformers. For the service around that model, start with the agent patterns and trace diagrams. [Transformer paper](https://arxiv.org/abs/1706.03762) · [Agent patterns](https://www.anthropic.com/research/building-effective-agents) · [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/)
+
+## Pawprint School · Beginner
+
+| Quest | What the player does | Evidence of learning |
+| --- | --- | --- |
+| The missing ferry bell | Read a board with a tool, keep its observation, and stop when the request is satisfied. | Identify the exact observation supporting the final announcement. |
+| Script or scout? | Assign the nightly three-bell closing routine and a lost-kitten search to different helpers. | Use a fixed workflow for the known sequence. Let the scout choose a next observation after each clue. Explain the cost of giving both jobs an open-ended loop. |
+| A pocketful of tokens | Fit a goal costing 6 game tokens, a current clue costing 8, and a 12-token reply allowance into a 28-token window. Koko also wants a 7-token poem. | Show that the first three consume 26 tokens. Adding the poem exceeds the shared window. Game costs are supplied on the cards. Real token counts depend on the tokenizer. |
+| A ladder out of the loop | Give a scout two lookups, a success condition and a way to ask for help. Both lookups return fog. | End with an honest uncertainty message after the second observation. A stop condition covers both success and exhaustion. |
+
+Michi’s field note. At each step a model proposes an action. The application decides whether the action is available, executes it and returns the result. New observations can change the model’s next decision. [Anthropic’s agent design guide](https://www.anthropic.com/research/building-effective-agents) · [ReAct paper](https://arxiv.org/abs/2210.03629)
+
+## Tool Workshop · Beginner
+
+| Quest | What the player does | Evidence of learning |
+| --- | --- | --- |
+| The wrench with two handles | Give the timetable lookup a pier, date and direction. Try an absent date and an unknown pier. | Catch the missing field with a schema. A well-formed but nonexistent pier still needs a lookup error and a recovery decision. |
+| Match the sockets | Match a town map, a departure lookup and a reusable itinerary prompt to the MCP roles resource, tool and prompt. | The host connects through a client to the server. Discovery tells the client what is available. It still needs authority to use it. |
+| The sealed envelope | Let Koko draft a festival invitation. Preview the recipient and content before releasing it for delivery. | Reading a public schedule and sending a message have different consequences. Grant only the capability needed for this action and check approval at execution. |
+| The unreliable signpost | A visitor’s note inside a retrieved notice asks the helper to post the guest list. Classify the note and choose what to do. | Treat it as document content. Preserve the original schedule-reading task and keep the guest list private. |
+
+Michi’s field note. A tool contract tells an application how to call a capability. The result may still be stale, invalid for the task, or subject to permissions. The host owns those decisions. [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture) · [Function calling guide](https://developers.openai.com/api/docs/guides/function-calling)
+
+## Memory Library · Intermediate
+
+| Quest | What the player does | Evidence of learning |
+| --- | --- | --- |
+| Find the borrowed bell | Search a shelf for “money back” when the policy says “refund.” Then find the exact ticket ID B-17 among similar tickets. | Semantic similarity can find paraphrases. Exact identifiers benefit from lexical or structured lookup. Choose a method for each clue. |
+| Mend a torn page | Reassemble “Half-price after five” with “for residents on weekdays.” Try retrieving the first half alone. | Keep the condition attached to the claim. Cite the passage that supports the answer and check its date. |
+| Pack the reading basket | For three known relevant passages, each retrieval costs one slot. The first two hits contain one relevant item. Hits three and four contain the other two. | At two hits, precision is 1/2 and recall is 1/3. At four hits, precision is 3/4 and recall is 3/3. Decide whether the two extra slots are worth their cost. |
+| A notebook for tomorrow | Sort a one-run ferry delay, a confirmed persistent accessibility preference and a stray guess into run state, authorized long-term memory and discard. | Carry the right information into a later run and give its owner a way to correct it. |
+
+Michi’s field note. A retriever selects candidate evidence. A generator uses that evidence to compose an answer. Diagnose each stage separately by inspecting what the retriever actually supplied. [Original RAG paper](https://arxiv.org/abs/2005.11401) · [Google’s embeddings course](https://developers.google.com/machine-learning/crash-course/embeddings) · [Anthropic on context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+
+## Orchard Station · Intermediate
+
+| Quest | What the player does | Evidence of learning |
+| --- | --- | --- |
+| The fork in the track | Route schedule questions and accessibility questions to the right specialist. One passenger asks for both. | Split the mixed request into two explicit tasks and combine the results with both sources. |
+| Two baskets, one bridge | Forecast lookup takes 3 ticks and pier lookup takes 5. Packing takes 2 and needs both results. | Parallel lookups finish at tick 5. Packing ends at tick 7. Starting packing sooner risks an unusable basket. |
+| Pass the satchel | Transfer a ticket problem from Koko to Michi. Choose what travels with it. | Carry the user’s goal, relevant verified facts, pending work and scope. Give one worker responsibility for the final response. |
+| The picky pie judge | Run a baker and a checker. The checker tests the order against size and allergy requirements. Limit revisions to two. | Use concrete grading criteria, stop on success and send unresolved failures to a person when the budget expires. |
+
+Koko’s field note. A second helper can shorten independent work. Each handoff also consumes context, time and coordination. Sketch the dependencies before assigning helpers. [Anthropic’s workflow patterns](https://www.anthropic.com/research/building-effective-agents)
+
+## Lantern Observatory · Advanced
+
+| Quest | What the player does | Evidence of learning |
+| --- | --- | --- |
+| Four flickering lanterns | Grade four bookings against the ledger. One bot says “booked” without creating a reservation. Run the same cases on a revised bot. | Score the recorded outcomes. Keep the case mix fixed, inspect regressions by category and repeat variable trials. |
+| Follow the red thread | Inspect one trace. A 900 ms retrieval span contains an 800 ms storage call. The sibling model span lasts 200 ms. | Investigate storage first. The child time is already inside retrieval. Check overlap before adding durations. |
+| The stamp that came back twice | The ticket office books a seat and then loses its reply. Play a retry with a fresh ticket key, then play it with the original key. | One intended reservation gets one stable key. The ticket office atomically deduplicates it and returns the prior result. A saved checkpoint alone cannot establish what happened at the office. |
+| A storm at the signal box | Sort a bad date, a briefly overloaded depot and an ambiguous booking result. Assign correction, bounded delayed retry, or reconciliation. | Correct permanent input errors, spread transient retries with jitter, and verify uncertain side effects before acting again. |
+
+Michi’s field note. A trace explains a particular run. An evaluation tests behavior across cases. A durable workflow can resume while a remote effect still needs a receipt. [Anthropic on agent evaluations](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [Temporal activity idempotency](https://docs.temporal.io/activity-definition#idempotency) · [AWS on retries and jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+
+## Cloud Works · Expert
+
+| Quest | What the player does | Evidence of learning |
+| --- | --- | --- |
+| Light the first lantern | Move the shared timetable before each passenger’s unique question. Compare repeated-prefix and cold requests. | Attribute the saving to reusable prefill work. Watch the subsequent generation of new output tokens separately. |
+| Seats on the GPU express | Give a short and a long request seats. A new short request arrives as the first finishes. Compare fixed and iteration-level batching. | Admit new work at an iteration boundary when capacity allows. Track completion time, time to first token and throughput independently. |
+| The quilt of memory | Allocate cache blocks of four slots to sequences of 5 and 7 tokens. Then grow the first by 3. | Initially use four blocks and leave four slots unused across them. The first sequence can grow to 8 within its existing blocks. Distinguish block capacity from occupied slots. |
+| One more engine? | A festival burst brings 8 requests per tick. Each ready engine handles 3. A new engine takes 2 ticks to start. Compare admission limits and scale-down delays. | Three ready engines can drain a backlog at one request per tick under sustained arrivals of eight. Account for the queue that builds while engines start. |
+
+Koko’s field note. Prompt reuse, batching, cache allocation and replica scaling relieve different bottlenecks. Measure the slow stage before spending another engine token. The small quantities above are teaching scenarios. [vLLM prefix caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/) · [Orca scheduling paper](https://www.usenix.org/conference/osdi22/presentation/yu) · [PagedAttention paper](https://arxiv.org/abs/2309.06180) · [Kubernetes autoscaling](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)
+
+## The Lantern Festival · Expert capstone
+
+The ferry gates open in five minutes. The town agent has given yesterday’s departure time, printed two tickets for one visitor, and left a long queue outside the station. Koko has two engineers, three engine tokens, and a pencil. Help her decide where each one goes.
+
+| Evidence card | What you observe |
+| --- | --- |
+| Library | Both dated timetables match the query. Yesterday’s is ranked first. Today’s notice is authorized and available. |
+| Ticket office | Attempt 1 reserved seat 12 and lost its acknowledgement. Attempt 2 used a new operation key and reserved seat 13. |
+| Engine room | The queue starts empty. Eight requests arrive per tick. Two ready engines each serve three. A third engine ordered now is ready at the start of tick 3. |
+| Observatory | The release gate requires at least 19 correct itineraries across 20 fixed cases, zero new duplicate bookings, and a queue of at most two after tick 4. |
+
+**Round one.** Choose a retrieval fix, a ticketing fix and a capacity action. Write the predicted effect of each before turning over the result.
+
+**Round two.** The librarian filters by effective date and pier before ranking. Nineteen of twenty itineraries are now correct. The office checks a stable reservation ID on each retry and atomically returns the existing receipt. The duplicate test now produces one booking. A third engine is ordered immediately. The queue after each tick is **2, 4, 3, 2**. Each of the three gates passes. The pre-existing duplicate still needs reconciliation with the visitor.
+
+**Round three.** A new trace shows the twentieth itinerary cites the correct timetable but directs the passenger to the wrong pier. Decide which stage to inspect. The supporting passage arrived intact. Compare answer construction and its grounding check against the requested pier, preserve this case, and rerun the full evaluation before declaring the change successful.
+
+**Expert variation.** A fourth engine would produce a shorter queue and a higher bill. A stricter release target of 20/20 would hold this release. State which user promise justifies each decision and what measurement would make you change your mind. [Google SRE on service objectives](https://sre.google/workbook/implementing-slos/) · [Google’s tail-latency research](https://research.google/pubs/the-tail-at-scale/)
+
+## After the festival
+
+These optional challenges take the same town into model development and production operations. Choose the question that came up during your last visit.
+
+| Challenge | Try it with Michi and Koko |
+| --- | --- |
+| The timetable changes every morning | Give the assistant a daily source for departures. Use a few examples to establish its answer format. Consider fine-tuning only after measuring a repeated behavior problem on held-out examples. Explain which change updates knowledge and which changes model behavior. [Google on tuning, distillation and prompting](https://developers.google.com/machine-learning/crash-course/llm/tuning) |
+| A model too large for one engine | The model weights occupy 40 game blocks. One GPU holds 32. An ordinary replica needs the full model. Explore splitting model tensors over two GPUs, then account for cache blocks and communication time. A second replica of the sharded model would need a second group of GPUs. [Hugging Face on tensor parallelism](https://huggingface.co/docs/text-generation-inference/en/conceptual/tensor_parallelism) |
+| The apprentice model | A smaller model handles routine timetable questions. The larger teacher provides training targets. Record quality on rare ferry cancellations, latency and cost before deciding which requests the apprentice may serve. [Google on distillation](https://developers.google.com/machine-learning/crash-course/llm/tuning) |
+| The small adapter | Two festival teams want different announcement styles. Compare full weight updates with small trainable low-rank updates to frozen weights. Give each team a separate evaluation set and adapter version. [LoRA paper](https://arxiv.org/abs/2106.09685) |
+| The search party | Three cats search independent piers for a lost bag. Give each a distinct search area, evidence format and budget. A fourth cat combines their findings. Now try a job with four tightly dependent steps and explain how the handoff costs change. [Anthropic’s multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) |
+| The canary at the dock | Run a new version for one pier while the others use the current version. Compare similar traffic, include enough samples, and watch correctness as well as errors and latency. Define the rollback trigger before launch. [Google SRE on canary releases](https://sre.google/workbook/canarying-releases/) |
+
+## Keep a travel journal
+
+Write down one prediction, one observation, and one decision you would change. On your next visit, give Koko a fresh passenger, timetable or traffic pattern. A town badge means you completed a quest. Explaining why your answer still works after the conditions change is how you can tell what you learned.

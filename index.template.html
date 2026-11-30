@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#19192c"><meta name="description" content="A cozy pixel-art island where Michi and Koko teach AI agents and infrastructure through playable quests.">
+<title>Miko Learning Town</title>
+<link rel="icon" href="assets/paw.png"><link rel="stylesheet" href="town.css">
+<script defer src="assets/three.min.js"></script><script defer src="world.js"></script><script defer src="festival.js"></script><script defer src="town.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to game</a>
+<header class="topbar"><div class="topinner">
+<a class="brand" href="#map"><span class="brandmark" aria-hidden="true"><img src="assets/paw.png" alt=""></span><span>Miko Town</span></a>
+<nav aria-label="Game navigation"><a href="#map" data-nav="map"><i data-icon="map"></i>Town Map</a><a href="#quests" data-nav="quests"><i data-icon="scroll"></i>Quest Log</a><a href="#guide" data-nav="guide"><i data-icon="book"></i>Field Guide</a></nav>
+<div class="hud"><span class="xp"><i data-icon="star"></i><b id="xp">0 XP</b></span><button id="sound" class="square" aria-label="Turn sound on" aria-pressed="false"></button></div>
+</div></header>
+<main id="main" tabindex="-1">
+<section id="map-view">
+<div class="view-heading"><div><div class="eyebrow"><i data-icon="spark"></i> Miko Learning Town</div><h1>Town Map</h1><p>Pick a landmark and learn AI agents with Michi and Koko.</p></div><div id="rank" class="rank"></div></div>
+<div class="dashboard">
+<section class="map-panel panel" aria-label="Interactive island map">
+<div class="mapbar"><span><i data-icon="compass"></i> Overworld</span><span class="day"><i data-icon="sun"></i> Daytime</span></div>
+<div id="map-window" tabindex="0" aria-label="Town map. Use arrow keys to explore landmarks, and Enter to visit."><div id="plane"><img class="terrain" src="assets/town.webp" alt="Six colorful buildings surround a plaza on a forested island." draggable="false"><div id="webgl" aria-hidden="true"></div><div id="pins"></div></div></div>
+<div class="mapfoot"><span><i data-icon="pin"></i> Select a landmark to visit</span><div class="zoom"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-reset" aria-label="Reset zoom"><span id="zoom-value">1×</span></button><button id="zoom-in" aria-label="Zoom in">+</button></div></div>
+</section>
+<aside class="right-col"><section class="companion panel">
+<div class="comp-picture"><img src="assets/companions.webp" alt="Michi the calico and Koko the dark tabby in their explorer scarves."><div class="cat-title"><span class="eyebrow">Your guides</span><strong>Michi &amp; Koko</strong></div></div>
+<div class="next-body"><div class="eyebrow amber"><i data-icon="flag"></i> <span id="up-label">Up next</span></div><h2 id="up-title"></h2><p id="up-desc"></p><div class="quest-meta" id="up-meta"></div><button class="primary" id="play-next"><i data-icon="play"></i><span>Start quest</span></button></div>
+</section><section class="progress panel"><div class="progress-title"><span><i data-icon="crystal"></i> Your journey</span><b id="progress-count"></b></div><div class="meter"><div id="progress-bar"></div></div><div class="muted" id="journey-note"></div></section></aside>
+</div>
+<section class="district-section"><div class="section-title"><div><div class="eyebrow">Learning journey</div><h2>The districts</h2></div><a href="#quests">View quest log <span aria-hidden="true">↗</span></a></div><div id="district-cards"></div></section>
+</section>
+<section id="quests-view" hidden><div class="view-heading"><div><div class="eyebrow"><i data-icon="scroll"></i> Adventure journal</div><h1>Quest Log</h1><p>Choose a route, revisit a lesson, or try the festival challenge.</p></div></div><div class="filters"><label>Journey <select id="level-filter"><option>All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></label><label>Progress <select id="status-filter"><option>All quests</option><option>Unfinished</option><option>Completed</option></select></label></div><div id="journal"></div></section>
+<section id="guide-view" hidden><div class="view-heading"><div><div class="eyebrow"><i data-icon="book"></i> Michi’s bookshelf</div><h1>Field Guide</h1><p>Look up a concept, read the research, or follow the town’s learning diary.</p></div></div><div id="reading-link" class="series-link"><i data-icon="scroll"></i><div><strong>Letters from Miko Town</strong><p>Field note 01 · The bell that needed evidence</p></div><a href="field-note-01.html">Read the letter ↗</a></div><label class="search">Find a concept or source <input id="guide-search" type="search" placeholder="Try retrieval, batching, or retries"></label><div id="guide-results"></div></section>
+</main>
+<footer><span><img src="assets/paw.png" alt=""> Miko Learning Town</span><span id="save-note">Progress saved on this device</span></footer>
+<dialog id="game-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><span class="eyebrow" id="dialog-kind"></span><button class="square" id="close-dialog" aria-label="Close and return">×</button></div><div id="dialog-body"></div></dialog>
+<div id="live" role="status" aria-live="polite" class="sr-only"></div>
+<script type="application/json" id="learning-data">__LEARNING_DATA__</script>
+</body></html>
