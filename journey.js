@@ -155,6 +155,17 @@
       () => raw('miko-orchard-v1/badge/' + id) === true,
     );
   }
+  for (const [id, shift] of Object.entries(OvenBook)) {
+    add(
+      shift.name,
+      shift.topic,
+      'Speculation Oven',
+      ranks.indexOf(shift.rank),
+      ['Serving'],
+      'oven.html#' + id,
+      () => raw('miko-oven-v1/badge/' + id) === true,
+    );
+  }
   function render() {
     const passport = location.hash === '#passport';
     $('passport-view').hidden = !passport;
