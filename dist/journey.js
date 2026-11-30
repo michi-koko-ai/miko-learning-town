@@ -177,6 +177,17 @@
       () => raw('miko-archive-v1/badge/' + id) === true,
     );
   }
+  for (const [id, desk] of Object.entries(TicketBook)) {
+    add(
+      desk.name,
+      desk.topic,
+      'Firefly Ticket Office',
+      ranks.indexOf(desk.rank),
+      ['Evaluation', 'Harnesses'],
+      'ticket.html#' + id,
+      () => raw('miko-ticket-v1/badge/' + id) === true,
+    );
+  }
   function render() {
     const passport = location.hash === '#passport';
     const courseMode = location.hash === '#courses' || location.hash.startsWith('#course-');

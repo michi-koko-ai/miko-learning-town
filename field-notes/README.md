@@ -32,3 +32,5 @@ A short learning series about agents and the systems that run them. Each letter 
 [13 · The bun that failed inspection](13-the-bun-that-failed-inspection.md) mixes the correction distribution after a rejected draft token.
 
 [14 · Where did the memory go?](14-where-did-the-memory-go.md) swaps evidence and readers to trace a missing picnic receipt.
+
+15. [Would you book it twice?](15-would-you-book-it-twice.md) — Guest consent, three graders, and two ways to read a pair of tickets.

@@ -1,0 +1,4 @@
+PASS Booked the express, moved one existing cabin and waitlisted a party. The correct booking without consent and the incorrect guest reply failed their own signals. Undo, guest switching and reload preserved the intended ledger.
+PASS Sorted all ten unordered fares into zero-, one- and two-success drawers, inspected a failing trace, and recovered the partial rack after reload. The independent pair counts reached 9/10 for any and 3/10 for both.
+PASS Compared pooled, pair-weighted and task-weighted dials, rejected an unsupported production claim, and exported all ten actual traces. All three punches appeared in Game Trail and the illustrated letter worked.
+PASS Completed a mobile express booking and punched a trial pair by touch without horizontal overflow or browser errors.
