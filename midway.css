@@ -6,3 +6,5 @@
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.stamps span{width:100%}.prop:disabled{opacity:.78}.stamp-counter i{font-size:.93rem}
+
+.garden-ticket{display:flex;align-items:center;gap:9px;margin-top:11px;padding:10px 12px;text-decoration:none;border:1px solid #789286;border-radius:8px;background:#284744}.garden-ticket>span:first-child{font-size:31px;color:#cadba3}.garden-ticket b,.garden-ticket small{display:block}.garden-ticket b{font:700 20px var(--pixel)}.garden-ticket small{color:#d0e0d3}
