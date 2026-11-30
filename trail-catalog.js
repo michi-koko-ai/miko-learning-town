@@ -222,6 +222,17 @@ const TownTrail = (() => {
         () => raw('miko-cafe-v1/badge/' + id) === true,
       );
     }
+    for (const [id, booth] of Object.entries(CinemaBook)) {
+      add(
+        booth.name,
+        booth.topic,
+        'Rewind Ribbon Cinema',
+        ranks.indexOf(booth.rank),
+        ['Harnesses', 'Memory'],
+        'cinema.html#' + id,
+        () => raw('miko-cinema-v1/badge/' + id) === true,
+      );
+    }
     return entries;
   }
   return { ranks, collect };

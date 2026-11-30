@@ -106,6 +106,31 @@ const TownCourses = (() => {
         ],
       ],
     },
+    projection: {
+      name: 'Session projectionist',
+      image: 'ribbon-cinema.webp',
+      summary:
+        'Compare the conversation, working files, and external effects of three coding-agent harnesses.',
+      project:
+        'Export a forked session and replay its event log locally to verify the winning preview.',
+      steps: [
+        ['harbor.html#sail/pi', 'Steer the next turn after collecting the current Pi tool result.'],
+        [
+          'cinema.html#splice',
+          'Trace a selected Pi leaf and carry a summary into a parallel take.',
+        ],
+        ['harbor.html#sail/claude', 'Follow a repair through a Claude Code-style work session.'],
+        [
+          'cinema.html#rewind',
+          'Choose a restore mode and recover a later user edit from a clipping.',
+        ],
+        ['harbor.html#sail/codex', 'Connect a Codex-style command, observation and next turn.'],
+        [
+          'cinema.html#twins',
+          'Compare same-directory and worktree forks, then export a replayable event log.',
+        ],
+      ],
+    },
     serving: {
       name: 'Inference engineer',
       image: 'midway-rail.webp',
