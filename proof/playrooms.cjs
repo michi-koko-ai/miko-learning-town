@@ -11,13 +11,13 @@ async function spot(p,id){await p.locator('[data-spot="'+id+'"]').click();}
 async function screen(p,name){if(!live){await p.evaluate(()=>window.scrollTo(0,0));await p.screenshot({path:path.join(__dirname,name+'.png'), fullPage:name==='teacup-library'});}}
 function monitor(p){p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(new URL(r.url()).origin===new URL(base).origin&&r.status()>=400)errors.push(r.status()+' '+r.url());});}
 (async()=>{
- const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+ const browser=await chromium.launch();
  try {
  const ctx=await browser.newContext({viewport:{width:1360,height:915},reducedMotion:'reduce'});
  const p=await ctx.newPage();monitor(p);p.setDefaultTimeout(7000);
  await p.goto(base);await checkText(p,'h1','Pawprint Plaza');await p.evaluate(()=>document.fonts.ready);await p.locator('#backdrop').evaluate(i=>i.decode());
  await p.waitForFunction(()=>document.getElementById('lead').style.left.length>0);await screen(p,'plaza');
- const x=await p.locator('#lead').evaluate(e=>parseFloat(e.style.left));await p.locator('#scene').focus();await p.keyboard.down('ArrowLeft');await p.waitForTimeout(210);await p.keyboard.up('ArrowLeft');
+ const x=await p.locator('#lead').evaluate(e=>parseFloat(e.style.left));await p.locator('#scene').focus();await p.keyboard.down('ArrowLeft');await p.waitForFunction(start=>parseFloat(document.querySelector('#lead').style.left)<start-1,x,{polling:35,timeout:3500});await p.keyboard.up('ArrowLeft');
  assert.ok(await p.locator('#lead').evaluate((e,x)=>parseFloat(e.style.left)<x-1,x));
  await act(p,'guide','Koko').click();await p.locator('#pat').click();await checkText(p,'#talk','head bump');await sound(p).click();assert.equal(await sound(p).getAttribute('aria-pressed'),'true');
  await p.reload();assert.equal(await act(p,'guide','Koko').getAttribute('aria-pressed'),'true');assert.equal(await sound(p).getAttribute('aria-pressed'),'true');
