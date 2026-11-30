@@ -188,6 +188,17 @@
       () => raw('miko-ticket-v1/badge/' + id) === true,
     );
   }
+  for (const [id, desk] of Object.entries(CostumeBook)) {
+    add(
+      desk.name,
+      desk.topic,
+      'Costume Workshop',
+      ranks.indexOf(desk.rank),
+      ['Harnesses'],
+      'costume.html#' + id,
+      () => raw('miko-costume-v1/badge/' + id) === true,
+    );
+  }
   function render() {
     const passport = location.hash === '#passport';
     const courseMode = location.hash === '#courses' || location.hash.startsWith('#course-');
