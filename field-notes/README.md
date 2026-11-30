@@ -30,3 +30,5 @@ A short learning series about agents and the systems that run them. Each letter 
 [12 · Who holds the speaking bell?](12-who-holds-the-speaking-bell.md) follows the owner of the final reply across two orchestration patterns.
 
 [13 · The bun that failed inspection](13-the-bun-that-failed-inspection.md) mixes the correction distribution after a rejected draft token.
+
+[14 · Where did the memory go?](14-where-did-the-memory-go.md) swaps evidence and readers to trace a missing picnic receipt.

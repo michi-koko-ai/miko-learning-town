@@ -1,0 +1,5 @@
+PASS Collected two original stock records, rejected a post-cutoff fact, guest mismatch and copied reminder, resumed the satchel, and correctly abstained on a missing locker number.
+PASS Compared twelve actual reader receipts, diagnosed a retrieval miss, a reader miss and a case requiring both repairs, then restored the opened shutters after reload.
+PASS A six-correct configuration with a foreign read failed audit. A clean run qualified and exported both baseline and candidate JSON receipts. All three seals registered in the trail.
+PASS Four six-stop apprenticeships read actual game progress, link back from each destination, and resume the next uncleared job after a reload.
+PASS Completed the evidence desk on a phone by touch. Interactive field-letter diagram, local assets and deep links loaded without browser errors.
