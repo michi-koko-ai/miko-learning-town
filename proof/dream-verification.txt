@@ -1,0 +1,4 @@
+PASS Two night-compute experiments, irrelevant prep, fresh reuse, stale rejection, measured work and mid-run reload.
+PASS Private/crew separation, evidence stamp, scope rejection, explicit supersession and current-record lookup.
+PASS Drag and tap packing, retained tail, missing pointer, missed constraint, durable lookup and safe resumption after reload.
+PASS Six unique saved moonseeds, sixth illustrated field letter, keyboard diagram and mobile touchscreen completion without page errors.

@@ -22,6 +22,12 @@ Each room has three rotating shifts, a worked example, an interactive flow, a pr
 
 Each act includes a worked example and an interactive flow. The [reading tent](https://michi-koko-ai.github.io/miko-learning-town/midway.html#shelf) links research papers, engineering articles, API documentation, two timestamped conference talks and two author or team X posts. The candidate lists, tool calls and evaluation scores are deterministic teaching fixtures. Local toy tools execute entirely in the browser. Completed acts earn one ticket each, saved on this device. [Desktop and phone verification](proof/midway-verification.txt) · [Gameplay video](proof/midway.mp4) · [Midway map](proof/midway.png)
 
+## Moonseed Conservatory
+
+[Enter the greenhouse](https://michi-koko-ai.github.io/miko-learning-town/dream.html). Six experiments trace an agent’s memory across three boundaries. At the loom, prepare a future answer and track foreground and background work when the source changes. At the ledger, publish a scoped observation with provenance and supersede it after a second test. In the suitcase room, pack a summary, retain the recent event and resume from a source pointer. Rewind any experiment to compare another path. The game saves an experiment’s actions on this device so you can return mid-shift.
+
+[Read the sixth field letter](field-notes/06-the-seed-count-at-dawn.md) · [Conservatory test record](proof/dream-verification.txt) · [Gameplay film](proof/dream.mp4)
+
 ## Pick a journey
 
 | Level | Districts | What you play |
@@ -52,7 +58,7 @@ Open [the local game](http://127.0.0.1:8197) and visit a playroom, or use the si
 
 ## Build and check
 
-Python 3 rebuilds the index, harbor and five field notes from the source curriculum. Browser verification uses Node.js, Playwright, and Chromium.
+Python 3 rebuilds the index, harbor and six field notes from the source curriculum. Browser verification uses Node.js, Playwright, and Chromium.
 
 ```sh
 python3 build.py

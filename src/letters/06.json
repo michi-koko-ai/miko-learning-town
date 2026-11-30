@@ -1,0 +1,8 @@
+{
+  "example": "The night crew prepares West revision 4, three seeds. A dawn delivery revises West to five seeds at r5.",
+  "stages": [
+    {"label":"Weave r4","detail":"Two illustrative background beats turn the two West trays into a count of three."},
+    {"label":"Compare revisions","detail":"At dawn the request still concerns West, but the source now says revision 5."},
+    {"label":"Read r5","detail":"Refresh from the current trays and deliver five. Report the background effort alongside foreground latency."}
+  ]
+}
