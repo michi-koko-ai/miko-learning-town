@@ -30,7 +30,7 @@ Each act includes a worked example and an interactive flow. The [reading tent](h
 
 ## Canal Signal House and the game trail
 
-[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 79 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
+[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 82 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
 
 [Switch the canal rails](https://michi-koko-ai.github.io/miko-learning-town/signal.html) to dispatch 18 envelopes across five contracts. Compare two MCP revisions, route resources/prompts/tools, carry an opaque catalog cursor, resume an A2A task, and pick up the output artifact. The diagrams and fixture envelopes use version-pinned references. [Field letter](field-notes/07-a-postcard-with-two-protocols.md) · [Playthrough results](proof/signal-verification.txt) · [Gameplay film](proof/signal.mp4)
 
@@ -133,3 +133,7 @@ The first two commands return the same three facts. The third withholds publicat
 ## Swarm Orchard
 
 [Walk Michi and Koko through three orchard outings](https://michi-koko-ai.github.io/miko-learning-town/orchard.html). Transfer the speaking bell, dispatch two scouts on a shared clock, and trace repeated claims to their original source. Use arrow keys, WASD, station buttons or touch. [Play the paper version](examples/swarm-orchard-trailbook.md) · [Letter 12](field-notes/12-who-holds-the-speaking-bell.md) · [Browser checks](proof/orchard-verification.txt) · [Gameplay video](proof/orchard.mp4).
+
+## Speculation Oven
+
+[Run seven batches and shifts at Bell Bakery](https://michi-koko-ai.github.io/miko-learning-town/oven.html). Verify greedy drafts, mix the probability correction jar and compare the elapsed ticks of different draft depths. Toy timing results belong to the supplied workloads. [Field letter 13](field-notes/13-the-bun-that-failed-inspection.md) · [Browser checks](proof/oven-verification.txt) · [Walkthrough](proof/oven.mp4).

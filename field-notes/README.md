@@ -28,3 +28,5 @@ A short learning series about agents and the systems that run them. Each letter 
 [11 · The letter that comes back](11-the-letter-that-comes-back.md) follows one changed repair problem through the town post office. [Browse the illustrated collection](https://michi-koko-ai.github.io/miko-learning-town/letters.html).
 
 [12 · Who holds the speaking bell?](12-who-holds-the-speaking-bell.md) follows the owner of the final reply across two orchestration patterns.
+
+[13 · The bun that failed inspection](13-the-bun-that-failed-inspection.md) mixes the correction distribution after a rejected draft token.

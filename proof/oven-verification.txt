@@ -1,0 +1,4 @@
+PASS Compared greedy proposals at the correct prefix, discarded the suffix after a mismatch, and served the extra target prediction on a full match.
+PASS Solved all three sampled trays: rejected an over-represented proposal, mixed one-flavor and two-flavor correction jars, sampled a target bonus, and resumed a partially filled jar.
+PASS Compared both nine-token workloads across three configurations. The draft oven won the morning and plain decoding won the evening. All three ribbons appear in the passport.
+PASS A phone player served both greedy batches by touch. The bakery entrance, illustrated letter, diagrams and hosted assets loaded successfully.
