@@ -51,6 +51,30 @@ const TownCourses = (() => {
         ],
       ],
     },
+    observer: {
+      name: 'Trace keeper',
+      image: 'trace-observatory.webp',
+      summary: 'Follow a successful reply back through a failed tool call and a parallel read.',
+      project:
+        'Collect two complete traces and export their spans, timing, status and links in OTLP JSON.',
+      steps: [
+        ['ticket.html#counter', 'Inspect the final state, action history and guest message.'],
+        [
+          'observatory.html#stars',
+          'Connect the spans of one request and find both inputs to its join.',
+        ],
+        ['index.html#play/q17', 'Catch a regression across four repeatable guest cases.'],
+        ['index.html#play/q18', 'Read a trace to find the operation delaying delivery.'],
+        [
+          'observatory.html#clock',
+          'Predict how a faster tool or a slower weather reader changes the reply time.',
+        ],
+        [
+          'observatory.html#shutter',
+          'Budget collector space and time to preserve a late error and a slow request.',
+        ],
+      ],
+    },
     serving: {
       name: 'Inference engineer',
       image: 'midway-rail.webp',

@@ -38,3 +38,5 @@ A short learning series about agents and the systems that run them. Each letter 
 16. [What was in the pattern envelope?](16-what-was-in-the-pattern-envelope.md) — Follow a cape from discovery through on-demand resources and a portable skill package.
 
 17. [The fare for a second answer](17-the-fare-for-a-second-answer.md) — Query routing, local-first cascades and risk among accepted answers.
+
+18. [The firefly that arrived late](18-the-firefly-that-arrived-late.md) follows a failed attempt from the telescope’s glass plate into a two-jar trace sample.

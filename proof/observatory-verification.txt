@@ -1,0 +1,5 @@
+PASS Connected one request despite a reused span ID, recovered a half-built plate after reload, distinguished parentage from links, and justified the blocking join with its recorded attributes.
+PASS Scrubbed overlapping spans, measured the 90 ms join, shortened the blocking branch to deliver in 104 ms, and identified why the storm delivered in 139 ms.
+PASS Compared an ID-based head sample with a tail sample, observed overflow and a successful root with a missing child, and downloaded the complete T1 and T3 traces.
+PASS Decoded with OpenTelemetry Collector pdata. Traces 2, spans 12, roots 2, errors 1, links 5.
+PASS Verified all three passport entries, the six-stop course, field letter diagram, touch input and viewport fit on a phone. No browser exceptions or failed first-party responses.

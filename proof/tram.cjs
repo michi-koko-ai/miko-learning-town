@@ -51,7 +51,7 @@ const base = process.env.TOWN_URL || 'http://127.0.0.1:8205/',
     const trail = await p
       .locator('#games li a')
       .evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-    assert.ok(trail.length >= 94);
+    assert.ok(trail.length >= 97);
     await go('index.html');
     await p.getByRole('link', { name: 'Town tram', exact: true }).click();
     const fromMap = [],
@@ -83,7 +83,9 @@ const base = process.env.TOWN_URL || 'http://127.0.0.1:8205/',
       }
     }
     pass(
-      'Rode four stations and matched every Game Trail URL to exactly one platform. All 15 game pages kept a clickable return ticket, including the modal island quests.',
+      'Rode four stations and matched every Game Trail URL to exactly one platform. All ' +
+        doors.size +
+        ' game pages kept a clickable return ticket, including the modal island quests.',
     );
     await p.locator('.shift-cards [href="#switch"]').click();
     await has(p, '.paper-job', 'P1');

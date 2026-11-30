@@ -30,7 +30,7 @@ Each act includes a worked example and an interactive flow. The [reading tent](h
 
 ## Canal Signal House and the game trail
 
-[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 94 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
+[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 97 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
 
 [Switch the canal rails](https://michi-koko-ai.github.io/miko-learning-town/signal.html) to dispatch 18 envelopes across five contracts. Compare two MCP revisions, route resources/prompts/tools, carry an opaque catalog cursor, resume an A2A task, and pick up the output artifact. The diagrams and fixture envelopes use version-pinned references. [Field letter](field-notes/07-a-postcard-with-two-protocols.md) · [Playthrough results](proof/signal-verification.txt) · [Gameplay film](proof/signal.mp4)
 
@@ -142,7 +142,7 @@ The first two commands return the same three facts. The third withholds publicat
 
 [Try three memory evaluation desks](https://michi-koko-ai.github.io/miko-learning-town/archive.html). Choose original evidence, swap search and reader independently, then score a six-case synthetic benchmark. Export the receipts to inspect what each reader received. [Field letter 14](field-notes/14-where-did-the-memory-go.md) · [Browser checks](proof/archive-verification.txt) · [Walkthrough](proof/archive.mp4).
 
-[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Harness builder, Memory keeper, Scout captain and Inference engineer each connect six games. Your next stop follows the completion records already in your passport.
+[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Harness builder, Memory keeper, Scout captain, Inference engineer and Trace keeper each connect six games. Your next stop follows the completion records already in your passport.
 
 
 ## Firefly Ticket Office
@@ -157,3 +157,16 @@ The first two commands return the same three facts. The third withholds publicat
 ## Catmint Tram
 
 [Ride the four-stop railway](https://michi-koko-ai.github.io/miko-learning-town/tram.html). Its platforms use the same destination and completion records as Game Trail. Dispatch a request from its query score, inspect a cheap answer before escalating, then freeze a threshold and build a held-out risk–coverage curve. [Field letter 17](field-notes/17-the-fare-for-a-second-answer.md) · [Browser checks](proof/tram-verification.txt) · [Walkthrough](proof/tram.mp4).
+
+## Firefly Trace Observatory
+
+[Visit the observatory](https://michi-koko-ai.github.io/miko-learning-town/observatory.html). Connect the spans of Michi’s request on glass plates, move the eyepiece across a parallel tool-call waterfall, and collect two complete traces under a sampling budget. The final desk exports the selected synthetic traces as OTLP JSON. [Take the six-stop Trace keeper course](https://michi-koko-ai.github.io/miko-learning-town/journey.html#course-observer) · [Field letter 18](field-notes/18-the-firefly-that-arrived-late.md) · [Browser checks](proof/observatory-verification.txt) · [Walkthrough](proof/observatory.mp4).
+
+To inspect your own download with the OpenTelemetry Collector’s Go decoder, run the following from the repository root with Go 1.24.2 or later. The first run fetches the pinned dependencies.
+
+```sh
+cd examples/trace-reader
+go run . ~/Downloads/firefly-traces.otlp.json
+```
+
+The night watch exports two traces containing twelve spans, two roots, one failed attempt and five links.
