@@ -24,3 +24,5 @@ A short learning series about agents and the systems that run them. Each letter 
 [09 · The ink that survived](09-the-ink-that-survived.md) follows one printer receipt across a lost reply and a replayed graph node.
 
 [10 · The book that never made the cart](10-the-book-that-never-made-the-cart.md) measures what a reranker can recover from its candidate pool.
+
+[11 · The letter that comes back](11-the-letter-that-comes-back.md) follows one changed repair problem through the town post office. [Browse the illustrated collection](https://michi-koko-ai.github.io/miko-learning-town/letters.html).

@@ -145,6 +145,17 @@
     });
   }
   function render() {
+    const passport = location.hash === '#passport';
+    $('passport-view').hidden = !passport;
+    $('trail-view').hidden = passport;
+    $('trail-nav').setAttribute('aria-current', passport ? 'false' : 'page');
+    $('passport-nav').setAttribute('aria-current', passport ? 'page' : 'false');
+    if (passport) {
+      document.title = 'Your learning passport · Miko Town';
+      TownPostOffice.render(entries);
+      return;
+    }
+    document.title = 'Game trail · Miko Learning Town';
     const route =
       names.find((n) => n.toLowerCase() === location.hash.slice(1).toLowerCase()) || 'All';
     $('routes').innerHTML = names

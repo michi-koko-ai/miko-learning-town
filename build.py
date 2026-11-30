@@ -55,7 +55,8 @@ packed = json.dumps(payload, ensure_ascii=False, separators=(',',':')).replace('
 trail = [{k: q[k] for k in ('id','title','concept','district')} for q in quests]
 (DIST/'journey.html').write_text((ROOT/'src/journey/journey.template.html').read_text().replace('__TRAIL_DATA__', json.dumps(trail, ensure_ascii=False).replace('<', r'\u003c')))
 letters = sorted((ROOT/'field-notes').glob('[0-9]*.md'))
-for path in letters:
+series_cards = []
+for letter_index, path in enumerate(letters):
     def inline(line):
         line=html.escape(line)
         line=re.sub(r'`([^`]+)`',r'<code>\1</code>',line)
@@ -66,7 +67,7 @@ for path in letters:
                 url='field-note-'+url[:2]+'.html'
             if url.startswith('https://michi-koko-ai.github.io/miko-learning-town/#'):
                 url='index.html#'+url.split('#',1)[1]
-            if url.startswith(('https://michi-koko-ai.github.io/miko-learning-town/harbor.html', 'https://michi-koko-ai.github.io/miko-learning-town/playhouse.html', 'https://michi-koko-ai.github.io/miko-learning-town/midway.html', 'https://michi-koko-ai.github.io/miko-learning-town/dream.html', 'https://michi-koko-ai.github.io/miko-learning-town/signal.html', 'https://michi-koko-ai.github.io/miko-learning-town/trials.html', 'https://michi-koko-ai.github.io/miko-learning-town/maker.html', 'https://michi-koko-ai.github.io/miko-learning-town/stacks.html')):
+            if url.startswith(('https://michi-koko-ai.github.io/miko-learning-town/harbor.html', 'https://michi-koko-ai.github.io/miko-learning-town/playhouse.html', 'https://michi-koko-ai.github.io/miko-learning-town/midway.html', 'https://michi-koko-ai.github.io/miko-learning-town/dream.html', 'https://michi-koko-ai.github.io/miko-learning-town/signal.html', 'https://michi-koko-ai.github.io/miko-learning-town/trials.html', 'https://michi-koko-ai.github.io/miko-learning-town/maker.html', 'https://michi-koko-ai.github.io/miko-learning-town/stacks.html', 'https://michi-koko-ai.github.io/miko-learning-town/journey.html')):
                 url=url.split('/miko-learning-town/',1)[1]
             return '<a href="'+url+'">'+label+'</a>'
         return re.sub(r'\[([^\]]+)\]\(([^)]+)\)',link,line)
@@ -97,7 +98,18 @@ for path in letters:
     diagram = '<town-flow data-model="' + quote(json.dumps(model),safe='') + '"></town-flow>'
     header = header.replace('<main ', '<link rel="stylesheet" href="learning-flow.css"><script defer src="learning-flow.js"></script><main ')
     result.insert(3,diagram)
-    (DIST/('field-note-'+number+'.html')).write_text(header+''.join(result)+'</main></html>')
+    nav = ['<a href="letters.html">All letters</a>']
+    if letter_index:
+        nav.insert(0, '<a href="field-note-'+letters[letter_index-1].name[:2]+'.html">Previous letter</a>')
+    if letter_index+1 < len(letters):
+        nav.append('<a href="field-note-'+letters[letter_index+1].name[:2]+'.html">Next letter</a>')
+    (DIST/('field-note-'+number+'.html')).write_text(header+''.join(result)+'<nav aria-label="Series navigation">'+' · '.join(nav)+'</nav></main></html>')
+    headline=path.read_text().splitlines()[0].split(' · ',1)[-1]
+    series_cards.append('<li><a href="field-note-'+number+'.html"><span>Letter '+number+'</span><strong>'+html.escape(headline)+'</strong><p>'+html.escape(model['example'])+'</p></a></li>')
+
+series_template = (ROOT/'src/letters/index.template.html').read_text()
+(DIST/'letters.html').write_text(series_template.replace('__LETTER_CARDS__',''.join(series_cards)))
+
 
 # Keep the public Markdown companion in sync with the game’s research data.
 runpy.run_path(str(harbor_source/'build_handbook.py'), run_name='__main__')

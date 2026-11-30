@@ -1,0 +1,3 @@
+PASS Played all sixteen transfer scenarios across two local dates including a daylight-saving transition. A wrong answer exposed the correction, a draft survived reload, and each delivered card earned a single recorded visit.
+PASS The downloadable postcard reports actual game completion, levels and practiced topics. Recall postmarks leave the destination count intact.
+PASS Navigated the illustrated letter shelf and adjacent letters, completed a new postcard by touch, and checked phone width and first-party request health.

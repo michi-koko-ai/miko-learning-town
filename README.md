@@ -125,3 +125,7 @@ The first two commands return the same three facts. The third withholds publicat
 ## The Hidden Stacks
 
 [Walk into the Teacup Library annex](https://michi-koko-ai.github.io/miko-learning-town/stacks.html). Six shifts compare lexical and dense retrieval, fuse partial rankings, rerank candidate notes, and measure Recall@2 and reciprocal rank@2. Each shift includes a worked example, interactive diagram and primary sources. [Field letter](field-notes/10-the-book-that-never-made-the-cart.md) · [Browser checks](proof/stacks-verification.txt) · [Walkthrough](proof/stacks.mp4).
+
+## Learning passport
+
+[Open your town passport](https://michi-koko-ai.github.io/miko-learning-town/journey.html#passport). Pick up to three recall postcards, try each before opening the worked explanation, and return to a changed problem on a later day. The passport reads the same local completion records as Game Trail and downloads a plain-text progress postcard. [Read all town letters](https://michi-koko-ai.github.io/miko-learning-town/letters.html) · [Browser checks](proof/passport-verification.txt) · [Gameplay video](proof/passport.mp4).
