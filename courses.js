@@ -1,0 +1,183 @@
+const TownCourses = (() => {
+  const courses = {
+    harness: {
+      name: 'Harness builder',
+      image: 'maker-workshop.webp',
+      summary: 'Take one request through a model loop, a tool, a retry and a durable receipt.',
+      project:
+        'Download a JavaScript harness that survives a lost reply without repeating its side effect.',
+      steps: [
+        ['index.html#play/q01', 'Wait for an observation before answering the ferry guest.'],
+        ['index.html#play/q05', 'Match a tool call to its input and result contract.'],
+        ['harbor.html#sail/pi', 'Trace a message through Pi’s model and tool loop.'],
+        ['harbor.html#sail/claude', 'Follow a repair through a Claude Code-style work session.'],
+        ['harbor.html#sail/codex', 'Trace a Codex-style tool response before the next turn.'],
+        ['maker.html#relay', 'Wire and export a harness that recovers the original receipt.'],
+      ],
+    },
+    memory: {
+      name: 'Memory keeper',
+      image: 'lantern-archive.webp',
+      summary: 'Follow a guest’s note from retrieval through an evidence audit.',
+      project:
+        'Export a six-case scorecard and explain an answer that passes while its guest-boundary check fails.',
+      steps: [
+        ['archive.html#pack', 'Choose a dated original or leave the answer unknown.'],
+        ['index.html#play/q09', 'Try lexical, semantic and structured ways to find a note.'],
+        ['index.html#play/q11', 'Choose which retrieved evidence fits in the reading basket.'],
+        ['stacks.html#fuse/1', 'Combine rankings from two different shelves.'],
+        ['archive.html#lenses', 'Change one stage at a time to localize a wrong answer.'],
+        ['archive.html#regatta', 'Run and export the benchmark on a configuration you audited.'],
+      ],
+    },
+    swarm: {
+      name: 'Scout captain',
+      image: 'swarm-orchard.webp',
+      summary: 'Practice handoffs, fan-out, and evidence-based joins with Michi and Koko.',
+      project:
+        'Choose solo or parallel scouting for a new request and justify the cost of coordination.',
+      steps: [
+        ['orchard.html#handoff', 'Transfer the speaking bell and just enough context.'],
+        ['index.html#play/q13', 'Route independent parts of a request.'],
+        [
+          'harbor.html#sail/three-piers',
+          'Start three independent scouts and collect all three receipts.',
+        ],
+        ['orchard.html#crew', 'Keep ownership with a manager as specialists return results.'],
+        ['orchard.html#board', 'Trace repeated claims to the original observation.'],
+        [
+          'harbor.html#sail/one-pier',
+          'Compare the cost of parallel scouting for a one-source task.',
+        ],
+      ],
+    },
+    serving: {
+      name: 'Inference engineer',
+      image: 'midway-rail.webp',
+      summary: 'Operate an inference service under time, token and cache limits.',
+      project:
+        'Compare decoding configurations for two workloads and explain the difference using their timing receipts.',
+      steps: [
+        ['oven.html#greedy', 'Check proposed tokens at the accepted prefix.'],
+        ['midway.html#rail/1', 'Admit a new request when a decode seat opens.'],
+        ['midway.html#rail/2', 'Serve a late arrival under a first-token deadline.'],
+        ['oven.html#clock', 'Compare equal-length orders under different draft costs.'],
+        ['midway.html#rail/3', 'Fit outstanding requests into a fixed pool of cache blocks.'],
+        ['oven.html#sample', 'Preserve the target distribution when a draft token is rejected.'],
+      ],
+    },
+  };
+  const ranks = ['Beginner', 'Intermediate', 'Advanced', 'Expert'],
+    saveKey = 'miko-course-v1',
+    clean = MikoFlow.clean;
+  function selected() {
+    try {
+      return localStorage.getItem(saveKey) || '';
+    } catch {
+      return '';
+    }
+  }
+  function start(id) {
+    try {
+      localStorage.setItem(saveKey, id);
+    } catch {}
+  }
+  const route = (k) => '#course-' + k;
+  function resume() {
+    const k = selected();
+    return courses[k]
+      ? '<a href="' + route(k) + '">Resume ' + courses[k].name + '</a>'
+      : '<a href="#courses">Choose a guided course</a>';
+  }
+  function link(url, k) {
+    const [page, fragment] = url.split('#');
+    return page + '?course=' + k + (fragment ? '#' + fragment : '');
+  }
+  function render(host, entries, k) {
+    const byUrl = new Map(entries.map((g) => [g.url, g]));
+    if (!Object.hasOwn(courses, k)) {
+      host.innerHTML =
+        '<div class="heading"><div><span class="kicker">Town apprenticeships</span><h1>Choose a guided course</h1><p>Six connected games take each apprentice from a first job to an expert challenge.</p></div></div><div class="course-list">' +
+        Object.entries(courses)
+          .map(([id, c]) => {
+            const n = c.steps.filter(([url]) => byUrl.get(url).done()).length;
+            return (
+              '<a href="' +
+              route(id) +
+              '"><img src="assets/' +
+              c.image +
+              '" alt=""><div><span class="mini">' +
+              n +
+              ' of ' +
+              c.steps.length +
+              ' cleared</span><h2>' +
+              c.name +
+              '</h2><p>' +
+              c.summary +
+              '</p></div></a>'
+            );
+          })
+          .join('') +
+        '</div>';
+      return;
+    }
+    const c = courses[k],
+      steps = c.steps.map(([url, why]) => ({ game: byUrl.get(url), why })),
+      passed = steps.filter((x) => x.game.done()).length,
+      next = steps.find((x) => !x.game.done());
+    host.innerHTML =
+      '<div class="heading"><div><span class="kicker">Town apprenticeship</span><h1>' +
+      c.name +
+      '</h1><p>' +
+      c.summary +
+      '</p></div><a href="#courses" class="head-link">All courses</a></div><div class="project-card"><img src="assets/' +
+      c.image +
+      '" alt=""><div><span class="mini">' +
+      passed +
+      ' / ' +
+      steps.length +
+      ' completed on this device</span><h2>' +
+      (next ? 'Your next job' : 'Course complete') +
+      '</h2><p>' +
+      clean(next ? next.why : c.project) +
+      '</p>' +
+      (next
+        ? '<a data-follow="' +
+          k +
+          '" class="bigbutton" href="' +
+          link(next.game.url, k) +
+          '">Play ' +
+          clean(next.game.title) +
+          '</a>'
+        : '<a class="bigbutton" href="#passport">Open your passport</a>') +
+      '</div></div><ol class="course-stops">' +
+      steps
+        .map(
+          ({ game: g, why }) =>
+            '<li><div><span class="mini">' +
+            ranks[g.level] +
+            ' · ' +
+            clean(g.area) +
+            '</span><strong>' +
+            clean(g.title) +
+            '</strong><p>' +
+            clean(why) +
+            '</p></div><a data-follow="' +
+            k +
+            '" href="' +
+            link(g.url, k) +
+            '">' +
+            (g.done() ? 'Revisit ✓' : 'Play') +
+            '</a></li>',
+        )
+        .join('') +
+      '</ol><p class="course-outcome"><b>At graduation</b> · ' +
+      clean(c.project) +
+      '</p>';
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-follow]');
+    if (a && Object.hasOwn(courses, a.dataset.follow)) start(a.dataset.follow);
+  });
+  return { render, resume };
+})();

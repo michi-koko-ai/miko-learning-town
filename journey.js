@@ -166,12 +166,32 @@
       () => raw('miko-oven-v1/badge/' + id) === true,
     );
   }
+  for (const [id, desk] of Object.entries(ArchiveBook)) {
+    add(
+      desk.name,
+      desk.topic,
+      'Lantern Archive',
+      ranks.indexOf(desk.rank),
+      ['Memory', 'Evaluation'],
+      'archive.html#' + id,
+      () => raw('miko-archive-v1/badge/' + id) === true,
+    );
+  }
   function render() {
     const passport = location.hash === '#passport';
+    const courseMode = location.hash === '#courses' || location.hash.startsWith('#course-');
+    $('courses-view').hidden = !courseMode;
+    $('course-nav').setAttribute('aria-current', courseMode ? 'page' : 'false');
     $('passport-view').hidden = !passport;
-    $('trail-view').hidden = passport;
-    $('trail-nav').setAttribute('aria-current', passport ? 'false' : 'page');
+    $('trail-view').hidden = passport || courseMode;
+    $('trail-nav').setAttribute('aria-current', passport || courseMode ? 'false' : 'page');
     $('passport-nav').setAttribute('aria-current', passport ? 'page' : 'false');
+    if (courseMode) {
+      document.title = 'Guided courses · Miko Town';
+      TownCourses.render($('courses-view'), entries, location.hash.slice('#course-'.length));
+      return;
+    }
+    $('course-resume').innerHTML = TownCourses.resume();
     if (passport) {
       document.title = 'Your learning passport · Miko Town';
       TownPostOffice.render(entries);
