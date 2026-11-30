@@ -114,3 +114,11 @@ series_template = (ROOT/'src/letters/index.template.html').read_text()
 
 # Keep the public Markdown companion in sync with the game’s research data.
 runpy.run_path(str(harbor_source/'build_handbook.py'), run_name='__main__')
+
+
+# Embed the actual portable example so the pattern table also exports offline.
+cape_root = DIST / 'examples' / 'cape-fit'
+cape_files = {file.relative_to(cape_root).as_posix(): file.read_text()
+              for file in sorted(cape_root.rglob('*')) if file.is_file()}
+(DIST / 'costume-pattern.js').write_text(
+    cape_files['scripts/check-fit.cjs'] + '\nconst CapePatternFiles = ' + json.dumps(cape_files, ensure_ascii=False) + ';\n')

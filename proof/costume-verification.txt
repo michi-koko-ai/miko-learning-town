@@ -1,0 +1,4 @@
+PASS Finished three garments from an actual reference, helper result and copied stencil. Wrong skill, missing evidence, wrong trim and context overflow gave recoverable feedback. A partial fitting survived reload.
+PASS Exported a four-file ZIP with the player’s Unicode catalog description, unpacked it, checked every referenced file and executed its Node helper on four sizes and an unsupported length.
+PASS Traced implicit and explicit requests in all three host simulations. Directory and invocation failures stayed visible, the three rosettes registered in the trail, and the illustrated field letter loaded.
+PASS A phone player fitted the parade cloak by touch without horizontal overflow. No first-party request or page errors were observed.
