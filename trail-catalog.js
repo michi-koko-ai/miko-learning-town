@@ -200,6 +200,17 @@ const TownTrail = (() => {
         () => raw('miko-tram-v1/badge/' + id) === true,
       );
     }
+    for (const [id, lesson] of Object.entries(TraceBook)) {
+      add(
+        lesson.name,
+        lesson.topic,
+        'Firefly Trace Observatory',
+        ranks.indexOf(lesson.rank),
+        ['Evaluation', 'Harnesses'],
+        'observatory.html#' + id,
+        () => raw('miko-trace-v1/badge/' + id) === true,
+      );
+    }
     return entries;
   }
   return { ranks, collect };

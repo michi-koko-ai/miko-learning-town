@@ -25,7 +25,7 @@ const TramBook = {
       x: 83,
       y: 82,
       angle: 43,
-      pages: ['midway', 'trials', 'ticket'],
+      pages: ['midway', 'trials', 'ticket', 'observatory'],
     },
     plaza: {
       name: 'Pawprint Plaza',
