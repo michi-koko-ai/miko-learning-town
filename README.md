@@ -4,7 +4,17 @@
 
 Two cats, six districts, and a ferry timetable that disagrees with itself. Explore a pixel-art island with Michi the calico and Koko the dark tabby as you learn how agents choose tools, use evidence, recover from failures, and serve a town full of passengers.
 
-![The Miko Learning Town world map](proof/town-map.png)
+Start in **Pawprint Plaza**. Click or tap the floor to walk, or use WASD or the arrow keys while the scene is focused. Select a sign to walk to its door. Enter or Space uses the nearest station. Switch the lead cat in the passport, pet them, or turn on the little bells.
+
+| Playroom | What you do | What the game teaches |
+| --- | --- | --- |
+| [Bell Bakery](https://michi-koko-ai.github.io/miko-learning-town/playhouse.html#bakery) | Read a guest ticket, mix a filling, turn the hourglass and deliver a golden bun. | Ground actions in an observation and verify completion. |
+| [Teacup Library](https://michi-koko-ai.github.io/miko-learning-town/playhouse.html#tea) | Pack evidence for three guests, leave reply space and brew an answer. | Context selection and input/output budgeting. |
+| [Star Post](https://michi-koko-ai.github.io/miko-learning-town/playhouse.html#post) | Dispatch two routes, advance the clock, and bring both receipts to the desk. | Parallel workers, a join and a dependent route. |
+
+Each room has three rotating shifts, a worked example, an interactive flow, a primary source and a link into the longer curriculum. Passport stamps and the lead cat are saved on this device. A shift in progress stays available while you visit the other playrooms in the same page session.
+
+![Michi and Koko on Pawprint Plaza](proof/plaza.png)
 
 ## Pick a journey
 
@@ -32,15 +42,16 @@ Open `dist/index.html` directly or serve the `dist` directory with Python. All g
 python3 -m http.server 8197 --bind 127.0.0.1 --directory dist
 ```
 
-Open [the local game](http://127.0.0.1:8197). Pick a landmark by mouse or touch. On the focused map, arrow keys move between landmarks and Enter visits one. All quests are also available from the Quest Log. Use Escape to return from a quest. Sound starts muted.
+Open [the local game](http://127.0.0.1:8197) and visit a playroom, or use the six-district map link. On the focused district map, arrow keys move between landmarks and Enter visits one. All quests are also available from the Quest Log. Use Escape to return from a quest. Sound starts muted.
 
 ## Build and check
 
-Python 3 rebuilds the index and two field notes from the source curriculum. Browser verification uses Node.js, Playwright, and Chromium.
+Python 3 rebuilds the index, harbor and four field notes from the source curriculum. Browser verification uses Node.js, Playwright, and Chromium.
 
 ```sh
 python3 build.py
 python3 proof/quality.py
+node --check dist/playhouse.js
 node --check dist/town.js
 node --check dist/world.js
 node --check dist/festival.js
@@ -48,7 +59,9 @@ node --check dist/festival.js
 
 With the local server running, use an installed Playwright package and run `node proof/check.cjs`. Set `NODE_PATH` if Playwright is installed outside this checkout. The check plays all 52 rounds, runs multiple festival scenarios, reloads progress, tests mobile without WebGL, and exercises both letters. [Verification results](proof/verification.txt) · [Gameplay recording](proof/demo.mp4) · [Mobile screenshot](proof/mobile.png)
 
-The `dist/assets` directory contains the Three.js MIT license and the Nunito and Pixelify Sans font licenses. The town and companion illustrations were generated for this game.
+The playroom browser check uses `TOWN_URL=http://127.0.0.1:8197/ node proof/playrooms.cjs` with that server. It exercises all nine shifts, recovery, saved stamps and touchscreen play. [Playroom test results](proof/playrooms-verification.txt) · [Playroom video](proof/playrooms.mp4) · [Mobile plaza](proof/plaza-mobile.png)
+
+The `dist/assets` directory contains the Three.js MIT license and the Nunito and Pixelify Sans font licenses. The plaza and the interiors are original generated illustrations. The walking and waving sprites reuse the Michi and Koko character art from Miko Fun.
 
 ## Harbor Dispatch
 

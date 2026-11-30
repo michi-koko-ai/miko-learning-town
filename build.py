@@ -64,7 +64,7 @@ for path in letters:
                 url='field-note-'+url[:2]+'.html'
             if url.startswith('https://michi-koko-ai.github.io/miko-learning-town/#'):
                 url='index.html#'+url.split('#',1)[1]
-            if url.startswith('https://michi-koko-ai.github.io/miko-learning-town/harbor.html'):
+            if url.startswith(('https://michi-koko-ai.github.io/miko-learning-town/harbor.html', 'https://michi-koko-ai.github.io/miko-learning-town/playhouse.html')):
                 url=url.split('/miko-learning-town/',1)[1]
             return '<a href="'+url+'">'+label+'</a>'
         return re.sub(r'\[([^\]]+)\]\(([^)]+)\)',link,line)
@@ -81,7 +81,11 @@ for path in letters:
             result.append('<p>'+inline(block)+'</p>')
     header='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+html.escape(title)+' · Miko Town</title><link rel="stylesheet" href="town.css"><main class="article"><a href="index.html#guide">‹ Field Guide</a>'
     number = path.name[:2]
-    model = {'01':examples['q01'],'02':examples['q19'],'03':harbor_examples['three-piers']}[number]
+    tea_tray = dict(example='Pip asks for caffeine-free tea. Fit the request, today’s menu and a reply into four spaces.', stages=[
+        dict(label='Question · 1', detail='Pip asks which tea on the current menu is caffeine-free.'),
+        dict(label='Menu · 2', detail='The current menu lists mint as caffeine-free.'),
+        dict(label='Reply · 1', detail='With one space left, Michi can give the answer and name its source.')])
+    model = {'01':examples['q01'],'02':examples['q19'],'03':harbor_examples['three-piers'],'04':tea_tray}[number]
     from urllib.parse import quote
     diagram = '<town-flow data-model="' + quote(json.dumps(model),safe='') + '"></town-flow>'
     header = header.replace('<main ', '<link rel="stylesheet" href="learning-flow.css"><script defer src="learning-flow.js"></script><main ')

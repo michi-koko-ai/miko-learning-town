@@ -1,0 +1,5 @@
+PASS Plaza movement, cat swap, pet, saved sound, three bakery orders, a failed bake, wrong delivery and a resumed basket.
+PASS Three tea requests, missing evidence, over-budget packing, full output window, card removal and grounded tea service.
+PASS Three postal schedules, duplicate dispatch, missed deadline, retry, manual and automatic clock, address dependency, joined receipts, persistent unique stamps.
+PASS Phone touchscreen completes a tea shift, all controls fit, fourth illustrated letter and curriculum navigation work.
+PASS No uncaught browser errors or failed same-origin asset requests.

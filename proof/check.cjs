@@ -16,7 +16,7 @@ function pass(note){report.push('PASS '+note);console.log(report.at(-1));}
   const context=await browser.newContext({viewport:{width:1440,height:980},deviceScaleFactor:1,recordVideo:{dir:temporary,size:{width:1176,height:800}}});
   const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(8000);
-  await page.goto(url);await page.evaluate(()=>document.fonts.ready);await page.locator('#pins button').first().waitFor();
+  await page.goto(url+'#map');await page.evaluate(()=>document.fonts.ready);await page.locator('#pins button').first().waitFor();
   await page.waitForFunction(()=>[...document.images].every(img=>img.complete&&img.naturalWidth>0));
   assert.equal(await page.locator('#pins button').count(),6);
   assert.equal(await page.locator('#map-window').getAttribute('data-renderer'),'three');
@@ -46,7 +46,7 @@ function pass(note){report.push('PASS '+note);console.log(report.at(-1));}
   assert.equal(await page.locator('#xp').textContent(),'140 XP');pass('Festival simulation reproduces three capacity policies; 3D replay, failed diagnosis, and expert badge verified.');
   assert.deepEqual(errors,[]);const video=page.video();await context.close();await video.saveAs(path.join(__dirname,'demo.webm'));
   const full=await browser.newContext({viewport:{width:1140,height:820},reducedMotion:'reduce'});const run=await full.newPage();run.on('pageerror',e=>errors.push(e.message));
-  await run.goto(url);
+  await run.goto(url+'#map');
   for(const quest of data){
    await run.goto(url+'#play/'+quest.id);
    for(const round of quest.rounds){
@@ -77,7 +77,7 @@ function pass(note){report.push('PASS '+note);console.log(report.at(-1));}
   await full.close();
   const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   await mobile.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(type.includes('webgl'))return null;return original.call(this,type,...args);};});
-  const phone=await mobile.newPage();await phone.goto(url);await phone.evaluate(()=>document.fonts.ready);await phone.locator('.pin').first().waitFor();
+  const phone=await mobile.newPage();await phone.goto(url+'#map');await phone.evaluate(()=>document.fonts.ready);await phone.locator('.pin').first().waitFor();
   assert.equal(await phone.locator('#map-window').getAttribute('data-renderer'),'illustrated');
   assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await screenshot(phone,'mobile');
   await phone.locator('#pins [data-district="0"]').tap();await phone.locator('dialog [data-quest="q01"]').tap();await phone.locator('[data-option="1"]').tap();await phone.locator('#next-round').tap();await phone.locator('#close-dialog').tap();

@@ -8,7 +8,7 @@ const notes=[];const pass=x=>{notes.push('PASS '+x);console.log(notes.at(-1));};
  try{
  const ctx=await browser.newContext({viewport:{width:1360,height:920},reducedMotion:'reduce'});
  const page=await ctx.newPage();page.setDefaultTimeout(8000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base);await page.locator('.harbor-gate').click();await page.getByRole('heading',{name:'Harbor Dispatch',exact:true}).waitFor();await page.evaluate(()=>document.fonts.ready);await page.locator('#mission-title').waitFor();
+ await page.goto(base+'#map');await page.locator('.harbor-gate').click();await page.getByRole('heading',{name:'Harbor Dispatch',exact:true}).waitFor();await page.evaluate(()=>document.fonts.ready);await page.locator('#mission-title').waitFor();
  assert.equal(await page.locator('#mission-list .mission-link').count(),12);await page.screenshot({path:path.join(__dirname,'harbor.png')});
  await page.locator('[data-tool="announce"]').click();await page.locator('#launch').click();assert.match(await page.locator('#run-outcome').textContent(),/filed observation/);
  await page.locator('#undo').click();await page.locator('[data-tool="read"]').click();await page.reload();assert.match(await page.locator('.program').textContent(),/Read harbor board/);

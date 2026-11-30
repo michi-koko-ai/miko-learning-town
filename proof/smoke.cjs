@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
   for(const base of process.argv.slice(2)){
    const ctx=await browser.newContext({reducedMotion:'reduce'});
    const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
-   const response=await p.goto(base);if(response)assert.ok(response.ok(),String(response.status()));
+   const response=await p.goto(base+'#map');if(response)assert.ok(response.ok(),String(response.status()));
    await p.locator('#pins button').first().waitFor();
    assert.equal(await p.locator('#pins button').count(),6);
    await p.locator('#play-next').click();await p.locator('[data-option="1"]').click();
