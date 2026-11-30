@@ -30,7 +30,7 @@ Each act includes a worked example and an interactive flow. The [reading tent](h
 
 ## Canal Signal House and the game trail
 
-[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 70 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
+[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 76 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
 
 [Switch the canal rails](https://michi-koko-ai.github.io/miko-learning-town/signal.html) to dispatch 18 envelopes across five contracts. Compare two MCP revisions, route resources/prompts/tools, carry an opaque catalog cursor, resume an A2A task, and pick up the output artifact. The diagrams and fixture envelopes use version-pinned references. [Field letter](field-notes/07-a-postcard-with-two-protocols.md) · [Playthrough results](proof/signal-verification.txt) · [Gameplay film](proof/signal.mp4)
 
@@ -121,3 +121,7 @@ The first two commands return the same three facts. The third withholds publicat
 ## Cat Circuit Workshop
 
 [Build a pocket harness](https://michi-koko-ai.github.io/miko-learning-town/maker.html). Wire a conditional parcel sorter, a bounded bell-repair loop, or a checkpointed receipt printer. Step through the interpreter and run the case suite. Download JavaScript from any bench and run it with Node to inspect the same traces offline. [Field letter](field-notes/09-the-ink-that-survived.md) · [Browser verification](proof/maker-verification.txt) · [Gameplay video](proof/maker.mp4).
+
+## The Hidden Stacks
+
+[Walk into the Teacup Library annex](https://michi-koko-ai.github.io/miko-learning-town/stacks.html). Six shifts compare lexical and dense retrieval, fuse partial rankings, rerank candidate notes, and measure Recall@2 and reciprocal rank@2. Each shift includes a worked example, interactive diagram and primary sources. [Field letter](field-notes/10-the-book-that-never-made-the-cart.md) · [Browser checks](proof/stacks-verification.txt) · [Walkthrough](proof/stacks.mp4).

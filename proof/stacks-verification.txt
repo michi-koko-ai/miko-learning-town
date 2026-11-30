@@ -1,0 +1,4 @@
+PASS Walked from the Teacup Library into its annex, predicted both rankers on two requests, rejected an unsupported citation and delivered the relevant note.
+PASS Bound two partial rankings with missing-note contributions and deterministic exact ties. Incorrect orders can be unwoven, and a half-filled ribbon survives reload.
+PASS Measured recall and reciprocal rank on two narrow pools, widened and reranked both, and verified six persistent shift stamps in Game Trail.
+PASS A phone player completed ribbon fusion by touch and followed letter 10’s interactive diagram. No first-party request or page errors.

@@ -129,6 +129,21 @@
       () => raw('miko-maker-v1/seal/' + id) === true,
     );
   }
+  for (const [id, shift] of Object.entries(StackBook)) {
+    const cases = { find: StackCases, fuse: StackRibbons, judge: StackJudgments }[id];
+    cases.forEach((c, i) => {
+      const key = id + '/' + (i + 1);
+      add(
+        c.name,
+        shift.topic + ' · ' + shift.name,
+        'The Hidden Stacks',
+        ranks.indexOf(shift.rank),
+        id === 'judge' ? ['Memory', 'Evaluation'] : ['Memory'],
+        'stacks.html#' + key,
+        () => raw('miko-stacks-v1/done/' + key) === true,
+      );
+    });
+  }
   function render() {
     const route =
       names.find((n) => n.toLowerCase() === location.hash.slice(1).toLowerCase()) || 'All';

@@ -22,3 +22,5 @@ A short learning series about agents and the systems that run them. Each letter 
 [08 · The loudest chorus](08-the-loudest-chorus.md) separates sample agreement from an independently checked answer.
 
 [09 · The ink that survived](09-the-ink-that-survived.md) follows one printer receipt across a lost reply and a replayed graph node.
+
+[10 · The book that never made the cart](10-the-book-that-never-made-the-cart.md) measures what a reranker can recover from its candidate pool.
