@@ -1,0 +1,5 @@
+PASS Predicted both live-token masks, rejected a dead token and early EOS, resumed the partial mold after reload, and sealed three guest orders.
+PASS Tested both recognizers at depths one and two and repaired a preloaded incomplete strip one closer at a time.
+PASS Sorted six packets, exercised a VIP denial, a stock conflict, a pre-commit failure, a successful retry and a same-receipt replay. Downloaded and parsed the actual schema.
+PASS Three progress stamps reached the six-stop course. The field-letter diagram responded and all three stations fit a touch phone.
+PASS No first-party HTTP failures or uncaught browser exceptions occurred during the walkthrough.
