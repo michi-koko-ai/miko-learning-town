@@ -14,6 +14,20 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    gardener: {
+      name: 'Agent training gardener',
+      image: 'reward-garden.webp',
+      summary: 'Grow a batch of agent rollouts and train three watering policies for Michi’s dinner herbs.',
+      project: 'Download the gradient steps and held-out harvests for all three experiments, then replay the ledger locally.',
+      steps: [
+        ['ticket.html#counter', 'Check whether the environment actually fulfilled the guest order.'],
+        ['reward.html#basil', 'Plant four action tapes and weigh a group-relative advantage.'],
+        ['reward.html#mint', 'Lift each pot out of its own baseline and try paying for meter readings.'],
+        ['index.html#play/q17', 'Inspect how an evaluation scores a result.'],
+        ['reward.html#almanac', 'Mark tool observations and audit all launched attempts.'],
+        ['reward.html#greenhouse', 'Train three small policies and compare their harvests on new soil.'],
+      ],
+    },
     keeper: {
       name: 'Social simulation keeper',
       image: 'lantern-picnic.webp',

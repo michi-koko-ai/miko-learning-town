@@ -248,6 +248,11 @@ const TownTrail = (() => {
         ['Harnesses', 'Serving'], 'radio.html#' + id,
         () => raw('miko-radio-v1/badge/' + id) === true);
     }
+    for (const [id, bed] of Object.entries(RewardBook)) {
+      add(bed.name, bed.topic, 'Reward Garden', ranks.indexOf(bed.rank),
+        ['Evaluation', 'Harnesses'], 'reward.html#' + id,
+        () => raw('miko-reward-v1/badge/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };
