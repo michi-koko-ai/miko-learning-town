@@ -293,6 +293,11 @@ const TownTrail = (() => {
         ['Serving', 'Foundations'], 'port.html#' + id,
         () => raw('miko-port-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(LanternBook)) {
+      add(room.name, room.topic, 'Lucky Lantern Arcade', ranks.indexOf(room.rank),
+        ['Evaluation', 'Harnesses'], 'lantern.html#' + id,
+        () => raw('miko-lantern-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };

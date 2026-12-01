@@ -161,6 +161,12 @@ const WalkTown = (() => {
     'newsroom.html#brake': 'Cancellation races',
     'newsroom.html#socket': 'Client state repair',
     'newsroom.html#edition': 'Agent harness loops',
+    'lantern.html#draw': 'Logged tool choices',
+    'lantern.html#mail': 'Delayed feedback',
+    'lantern.html#weights': 'Inverse propensity scoring',
+    'lantern.html#mirror': 'Doubly robust estimation',
+    'lantern.html#bridge': 'Policy support and cost',
+    'lantern.html#duel': 'Off-policy evaluation',
     'port.html#launch': 'Prefill and decode',
     'port.html#cargo': 'KV cache size',
     'port.html#hangar': 'Chunked prefill',
@@ -175,7 +181,7 @@ const WalkTown = (() => {
     'catacomb.html#chorus': 'Community summarization',
   };
   const front = [
-    ['playhouse.html#bakery', 'index.html#play/q02', 'catacomb.html#links'],
+    ['playhouse.html#bakery', 'index.html#play/q02', 'catacomb.html#links', 'lantern.html#draw'],
     ['playhouse.html#tea', 'harbor.html#sail/pi', 'catacomb.html#moths'],
     ['playhouse.html#post', 'harbor.html#sail/claude', 'harbor.html#sail/codex'],
     ['newsroom.html#edition', 'orchard.html#board', 'catacomb.html#chorus'],
