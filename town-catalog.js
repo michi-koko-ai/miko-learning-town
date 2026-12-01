@@ -1512,7 +1512,7 @@ const TramBook = {
       x: 18,
       y: 82,
       angle: 137,
-      pages: ['index', 'playhouse', 'oven', 'tram', 'cafe', 'mill', 'prism', 'port', 'bento', 'school', 'teahouse', 'karuta', 'dojo', 'wisteria', 'koinobori', 'bellwright', 'temari', 'delivery', 'ember'],
+      pages: ['index', 'playhouse', 'oven', 'tram', 'cafe', 'mill', 'prism', 'port', 'bento', 'school', 'teahouse', 'karuta', 'dojo', 'wisteria', 'koinobori', 'bellwright', 'temari', 'delivery', 'ember', 'bentobook'],
     },
   },
   games: {
@@ -5469,6 +5469,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Bento Recipe Workshop', 'Build, resume, hand off and safely retry one delivery agent', 'Bento Recipe Workshop', 0,
+      ['Foundations', 'Harnesses'], 'bentobook.html#workshop', () => raw('miko-bento-workshop-v1')?.stamps?.length === 4);
     add('Ember Bun Kiln', 'Prefix reuse, score parity and serving order', 'Ember Bun Kiln', 3,
       ['Serving', 'Harnesses'], 'ember.html#kiln', () => raw('miko-ember-kiln-v1')?.medals?.length === 2);
     add('Ume Cloakroom', 'Session files, visit keys and model input selection', 'Ume Cloakroom', 1,

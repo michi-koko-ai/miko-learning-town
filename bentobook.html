@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bento Recipe Workshop · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Build one delivery agent with Michi and Koko. Learn what its model, harness, tools and runtime do, then teach it to remember, hand off and retry."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="bentobook.css" />
+    <script type="module" src="bentobook.mjs"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#bench">Skip to the recipe bench</a>
+    <header>
+      <a href="walk.html"
+        ><img src="assets/paw.png" alt="" /> Miko Learning Town</a
+      >
+      <nav>
+        <a href="walk.html#at/bentobook.html%23workshop">Bakery Lane</a
+        ><a href="school.html#path">Study path</a>
+      </nav>
+    </header>
+    <main id="workshop">
+      <section class="cover">
+        <div>
+          <p class="eyebrow">Bakery Lane · Michi &amp; Koko’s recipe book</p>
+          <h1>Bento Recipe Workshop</h1>
+          <p>
+            <strong
+              >How do you build an agent that can actually deliver
+              lunch?</strong
+            >
+            Give Michi a goal, build a helper that checks the order, and follow
+            the parcel all the way to its receipt.
+          </p>
+          <a class="button" href="#bench">Open my recipe book ↓</a>
+        </div>
+        <img
+          src="assets/bento-workshop.webp"
+          alt="Michi opens a green recipe book while Koko wraps a lunch parcel by the bakery window."
+        />
+      </section>
+      <section id="bench" class="book">
+        <div class="book-top">
+          <span class="eyebrow">My delivery agent</span
+          ><strong id="stamps">0 / 4 charms</strong>
+        </div>
+        <p id="course-entry" hidden></p>
+        <nav id="chapters" aria-label="Recipe chapters"></nav>
+        <div class="spread">
+          <div class="page">
+            <span class="eyebrow" id="tier"></span>
+            <h2 id="chapter" tabindex="-1">Ring the morning bell</h2>
+            <p id="problem"></p>
+            <p id="goal"></p>
+            <p id="transfer"></p>
+            <details id="example">
+              <summary>See a worked example</summary>
+              <p id="worked"></p>
+            </details>
+            <div class="order">
+              <span class="eyebrow" id="bell-name"></span>
+              <h3 id="job"></h3>
+              <p id="forecast"></p>
+            </div>
+            <fieldset id="parts">
+              <legend>Choose a recipe piece</legend>
+            </fieldset>
+            <button class="button" id="run">Ring the bell &amp; run</button>
+          </div>
+          <div class="page log">
+            <h3>The parcel trail</h3>
+            <div class="flow" aria-label="Agent loop">
+              <b>Goal</b><i>→</i><b>Model</b><i>→</i><b>Harness</b><i>→</i
+              ><b>Tool</b>
+            </div>
+            <p class="return">
+              ↳ The observation returns to the model. The runtime keeps the loop
+              moving.
+            </p>
+            <div id="result" aria-live="polite"></div>
+            <div id="trail"></div>
+            <div id="evidence"></div>
+            <p id="message" role="status"></p>
+            <button class="button" id="advance" hidden></button>
+          </div>
+        </div>
+      </section>
+      <section class="back">
+        <div>
+          <p class="eyebrow">Take your agent home</p>
+          <h2>Your runnable recipe</h2>
+          <p>
+            This teaching model follows a small written policy. The tool calls,
+            handoff messages and receipt checks run in JavaScript. The receiver
+            and the simulated restart live in memory for each bell.
+          </p>
+          <p>
+            Download your current choices, run
+            <code>node my-bento-agent.mjs</code>, and inspect eight order
+            traces. Edit the four recipe pieces near the top to try another
+            design.
+          </p>
+          <button id="download">Download my agent (.mjs)</button>
+          <p id="download-status" role="status"></p>
+        </div>
+        <div>
+          <p class="eyebrow">From town to practice</p>
+          <h2>Study this chapter</h2>
+          <p id="reading"></p>
+          <a href="field-note-81.html"
+            >Read Michi’s illustrated field letter →</a
+          >
+          <p>
+            <a href="school.html#path"
+              >Continue through the 13-unit curriculum →</a
+            >
+          </p>
+        </div>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

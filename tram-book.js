@@ -34,7 +34,7 @@ const TramBook = {
       x: 18,
       y: 82,
       angle: 137,
-      pages: ['index', 'playhouse', 'oven', 'tram', 'cafe', 'mill', 'prism', 'port', 'bento', 'school', 'teahouse', 'karuta', 'dojo', 'wisteria', 'koinobori', 'bellwright', 'temari', 'delivery', 'ember'],
+      pages: ['index', 'playhouse', 'oven', 'tram', 'cafe', 'mill', 'prism', 'port', 'bento', 'school', 'teahouse', 'karuta', 'dojo', 'wisteria', 'koinobori', 'bellwright', 'temari', 'delivery', 'ember', 'bentobook'],
     },
   },
   games: {

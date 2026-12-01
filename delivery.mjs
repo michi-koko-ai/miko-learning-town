@@ -193,7 +193,7 @@ function render(focus = false) {
               '</button>',
           )
           .join('') +
-        '</div><a class="forward" href="walk.html?lesson=bell">Next lesson · Follow a clue through town</a></section>';
+        '</div><a class="forward" href="walk.html?lesson=bell">Next lesson · Follow a clue through town</a><p><a href="bentobook.html#workshop">Grow this idea into a four-chapter agent and download your recipe →</a></p></section>';
   $('lesson').innerHTML =
     '<p class="ticket">' +
     run.world.order.name +
