@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#343343" />
+    <title>Moonbell Parcel Switchyard · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <link rel="stylesheet" href="parcels.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="parcel-book.js"></script>
+    <script defer src="parcel-model.js"></script>
+    <script defer src="parcels.js"></script>
+    <link rel="stylesheet" href="school-brief.css"><script defer src="school-guides.js"></script><script defer src="school-brief.js"></script><script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Switchyard navigation">
+        <a href="school.html#unit/route-02">Tool-agent unit</a
+        ><a href="ryokan.html#inn">Rulebook Ryokan</a><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main>
+      <section class="parcel-intro">
+        <p class="eyebrow">Bakery Lane · First tool agent</p>
+        <h1>Moonbell Parcel Switchyard</h1>
+        <p>
+          One parcel. Three tracks. Find the slip that shows what the tool actually saw, then throw
+          the switch for Koko.
+        </p>
+      </section>
+      <div class="parcel-floor">
+        <section class="parcel-scene">
+          <div class="parcel-yard" aria-label="Track switches">
+            <button data-lane="Maple" type="button">Maple box</button
+            ><button data-lane="Hold" type="button">Hold here</button
+            ><button data-lane="Cedar" type="button">Cedar box</button
+            ><span class="parcel-token" id="parcel-token" aria-hidden="true">✉</span>
+          </div>
+          <div class="signal">
+            <b>Switch</b><strong id="lane-read">Choose a track</strong><span id="clock"></span>
+          </div>
+        </section>
+        <section class="parcel-counter" aria-labelledby="shift-title">
+          <p id="shift-number" class="eyebrow"></p>
+          <h2 id="shift-title" tabindex="-1"></h2>
+          <p id="shift-story"></p>
+          <div id="desk-choice"></div>
+          <div id="slips" aria-label="SDK records"></div>
+          <div id="next-slip"></div>
+          <div id="audit"></div>
+          <p id="feedback" role="status" aria-live="polite"></p>
+          <div id="send"></div>
+        </section>
+      </div>
+      <div class="parcel-lower">
+        <details class="paper-panel">
+          <summary>Inside the next model turn</summary>
+          <div id="inside"></div>
+        </details>
+        <details class="paper-panel" id="lab">
+          <summary>Replay both counters with a different board</summary>
+          <p>
+            Choose a measured pair. The same scripted policy runs inside each SDK. All twelve native
+            runs used one local tool and two model turns.
+          </p>
+          <div class="compare-fields">
+            <label
+              >Collection board
+              <select id="lab-shift">
+                <option value="morning">Morning</option>
+                <option value="afternoon">Afternoon</option>
+                <option value="rain">Rain closure</option>
+              </select></label
+            ><label
+              >Model policy
+              <select id="lab-policy">
+                <option value="board">Follow the tool receipt</option>
+                <option value="postcard">Always repeat “Maple”</option>
+              </select></label
+            >
+          </div>
+          <div id="lab-result"></div>
+        </details>
+        <section class="paper-panel">
+          <h2>How a tool result reaches an agent</h2>
+          <div id="parcel-flow"></div>
+          <p>
+            The browser replays measurements from OpenAI Agents SDK 0.26.1 and Google ADK 2.15.1.
+            The parcel animation is a town simulation. The Python example runs both SDKs locally
+            with scripted model adapters and records each real tool invocation.
+          </p>
+          <a href="examples/run_parcel_counters.py" download
+            >Download the runnable counter experiment</a
+          >
+          · <a href="field-note-55.html">Read the switchyard letter</a>
+          <ul id="parcel-references"></ul>
+        </section>
+      </div>
+    </main>
+    <footer><a href="walk.html">Return to Bakery Lane</a></footer>
+  </body>
+</html>

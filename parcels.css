@@ -1,0 +1,327 @@
+body {
+  color: #353344;
+  background: #f1eadb;
+}
+header {
+  background: #393648;
+}
+.parcel-intro h1 {
+  font-size: clamp(2.35rem, 6.2vw, 4.8rem);
+  line-height: 1.03;
+  color: #493a48;
+  margin: 0.25rem 0 0.5rem;
+}
+.parcel-intro p:last-child {
+  max-width: 52rem;
+}
+.parcel-floor {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+.parcel-scene,
+.parcel-counter,
+.paper-panel {
+  background: #fff9e8;
+  border: 1px solid #bbab90;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 0 #b2a58d;
+}
+.parcel-yard {
+  position: relative;
+  aspect-ratio: 1.45;
+  background: #5d4446 url(assets/moonbell-parcel-yard.webp) center/cover;
+}
+.parcel-yard button,
+.paper-button,
+.desk-tabs button {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  border-radius: 0.55rem;
+}
+.parcel-yard button {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 0 #513726;
+  border: 2px solid #8d7651;
+  background: #fff1cf;
+  color: #483a34;
+  padding: 0.38rem 0.55rem;
+}
+.parcel-yard [data-lane='Maple'] {
+  left: 19%;
+  top: 57%;
+}
+.parcel-yard [data-lane='Hold'] {
+  left: 50%;
+  top: 42%;
+}
+.parcel-yard [data-lane='Cedar'] {
+  left: 82%;
+  top: 57%;
+}
+.parcel-yard [aria-pressed='true'] {
+  background: #40594d;
+  color: #fff2ca;
+  border-color: #ffe39f;
+}
+.parcel-token {
+  position: absolute;
+  top: 82%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.3rem;
+  height: 1.75rem;
+  display: grid;
+  place-content: center;
+  color: #734124;
+  border: 2px solid #996532;
+  border-radius: 5px;
+  background: #ffdfa0;
+  font-size: 1.5rem;
+  box-shadow: 0 2px 5px #35271c;
+  transition:
+    left 0.65s ease-in-out,
+    top 0.65s ease-in-out;
+}
+.signal {
+  padding: 0.55rem 0.75rem;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.signal b,
+.slip-kind,
+.eyebrow {
+  color: #795130;
+}
+.signal span {
+  margin-left: auto;
+  font-size: 0.85rem;
+}
+.parcel-counter,
+.paper-panel {
+  padding: clamp(0.8rem, 1.5vw, 1.15rem);
+}
+.parcel-counter h2,
+.paper-panel h2 {
+  margin: 0.12rem 0 0.45rem;
+  color: #51404a;
+}
+.parcel-counter p,
+.paper-panel p {
+  line-height: 1.4;
+  margin: 0.42rem 0;
+}
+.desk-tabs,
+.compare-fields {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+.desk-tabs button,
+.paper-button {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #a39778;
+  background: #f5eaca;
+  color: #4e4234;
+}
+.desk-tabs [aria-pressed='true'],
+.paper-button.strong,
+.paper-button[aria-pressed='true'] {
+  background: #4c4e64;
+  color: #fff7e0;
+  border-color: #494256;
+}
+.parcel-lower {
+  margin-top: 0.8rem;
+}
+.paper-panel {
+  margin: 0.6rem 0;
+}
+.paper-panel summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: #4d445e;
+}
+.paper-button {
+  margin: 0.22rem 0.27rem 0.16rem 0;
+}
+.parcel-slip {
+  border: 1px solid #cbb991;
+  border-left: 4px solid #b58151;
+  border-radius: 7px;
+  background: #fff2d7;
+  margin: 0.35rem 0;
+  padding: 0.4rem 0.6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 0.4rem;
+  align-items: center;
+}
+.parcel-slip b,
+.parcel-slip small {
+  display: block;
+}
+.parcel-slip small {
+  font-size: 0.79rem;
+  overflow-wrap: anywhere;
+  color: #61524a;
+}
+.parcel-slip.stamped {
+  border-color: #729185;
+  background: #e4edda;
+}
+.parcel-slip .paper-button {
+  font-size: 0.81rem;
+}
+.parcel-counter #feedback {
+  font-weight: 750;
+  color: #80472d;
+}
+.parcel-counter #feedback:empty {
+  display: none;
+}
+.desk-title {
+  font-weight: 800;
+  color: #4b445d;
+}
+.compare-fields label {
+  font-weight: 750;
+}
+.compare-fields select {
+  font: inherit;
+  border: 1px solid #b19d7b;
+  border-radius: 5px;
+  padding: 0.25rem;
+  background: #fff5dc;
+}
+.lab-row {
+  margin: 0.45rem 0;
+  padding: 0.55rem;
+  background: #efe9d9;
+  border-radius: 7px;
+}
+.lab-row code,
+.paper-panel pre {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.paper-panel pre {
+  padding: 0.7rem;
+  border-radius: 7px;
+  background: #383a42;
+  color: #fff4d5;
+}
+.parcel-intro,
+.paper-panel a {
+  color: #414348;
+}
+.parcel-cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.paper-panel summary:focus-visible,
+.parcel-floor button:focus-visible {
+  outline: 3px solid #ab5472;
+  outline-offset: 2px;
+}
+.parcel-counter #next-slip .hint {
+  display: block;
+  font-size: 0.81rem;
+  color: #625748;
+}
+.parcel-earned {
+  background: #ffe1a2;
+  border: 2px double #bd8443;
+  border-radius: 20px;
+  padding: 0.21rem 0.5rem;
+  font-weight: 800;
+  color: #6b422e;
+}
+.parcel-counter #audit {
+  margin-top: 0.4rem;
+}
+.parcel-yard button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+@media (max-width: 760px) {
+  .parcel-floor {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    background: #fff9e8;
+    border: 1px solid #bbab90;
+    border-radius: 13px;
+    padding: 0.7rem;
+    align-items: stretch;
+  }
+  .parcel-scene,
+  .parcel-counter {
+    display: contents;
+  }
+  .parcel-counter #shift-number {
+    order: 0;
+  }
+  .parcel-counter #shift-title {
+    order: 1;
+  }
+  .parcel-counter #shift-story {
+    order: 2;
+  }
+  .parcel-yard {
+    order: 3;
+    aspect-ratio: 1.95;
+    border-radius: 9px;
+  }
+  .signal {
+    order: 4;
+    padding: 0.15rem;
+  }
+  .parcel-counter #desk-choice {
+    order: 5;
+  }
+  .parcel-counter #slips {
+    order: 6;
+  }
+  .parcel-counter #next-slip {
+    order: 7;
+  }
+  .parcel-counter #audit {
+    order: 8;
+  }
+  .parcel-counter #feedback {
+    order: 9;
+  }
+  .parcel-counter #send {
+    order: 10;
+  }
+  .parcel-counter p {
+    margin: 0.12rem 0;
+  }
+  .parcel-yard button {
+    font-size: 0.82rem;
+    padding: 0.28rem 0.4rem;
+  }
+  .parcel-slip .paper-button {
+    min-height: 34px;
+  }
+  .parcel-intro h1 {
+    font-size: 2.45rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .parcel-token {
+    transition: none;
+  }
+}

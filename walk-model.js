@@ -161,6 +161,7 @@ const WalkTown = (() => {
     'newsroom.html#brake': 'Cancellation races',
     'newsroom.html#socket': 'Client state repair',
     'newsroom.html#edition': 'Agent harness loops',
+    'parcels.html#yard': 'Tool calls, observations and final replies',
     'ryokan.html#inn': 'How a coding harness finds project instructions',
     'shrine.html#shrine': 'Scoped forgetting across an agent’s memory stores',
     'ink.html#book': 'Filtering examples that teach a model to use tools',
