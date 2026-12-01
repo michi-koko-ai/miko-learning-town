@@ -56,6 +56,9 @@ def build_school(script_tags, trail):
             if not lesson[field]:
                 raise ValueError(f"Missing {field} in {key}")
     for level, tier in enumerate(path["tiers"]):
+        plan = tier["lessonPlan"]
+        if not plan["prior"] or not plan["assignment"] or any(plan[k] not in path["sources"] for k in ("course", "reference")):
+            raise ValueError(f"Incomplete course assignment for {tier['name']}")
         project = tier["apprenticeship"]
         if not all(project.get(k) for k in ("title", "problem", "check")) or any(
             project[k] not in path["sources"] for k in ("course", "companion")

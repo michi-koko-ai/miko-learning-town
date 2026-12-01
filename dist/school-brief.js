@@ -97,7 +97,7 @@
         target +
         '">' +
         (graduate ? 'Continue your study path' : 'Visit first agent school') +
-        ' →</a> · <a href="walk.html?lesson=first-shift">Play the first picnic shift</a> · <a href="delivery.html#counter">Build a first delivery agent</a> · <a href="walk.html?lesson=bell">Play the bell hunt</a>';
+        ' →</a> · <a href="walk.html?lesson=workbench">Build the lunchbox agent</a> · <a href="walk.html?lesson=first-shift">Play the first picnic shift</a> · <a href="delivery.html#counter">Build a first delivery agent</a> · <a href="walk.html?lesson=bell">Play the bell hunt</a>';
     } else if (started) {
       document.querySelector('.first-cta').textContent = 'Continue building your first agent →';
     }

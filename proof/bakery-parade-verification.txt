@@ -1,0 +1,24 @@
+Bakery Lane first-agent workbench and Shigure Drum Parade · 1 December 2026
+
+Normal town entry. Fresh desktop Chromium at 1140 × 820 and touch Chromium at 375 × 812. The goal, learning outcome, current problem, interactive first-agent link and Bakery Lane are visible at arrival. Seven decisions per case. Tested incorrect goals, unsupported guesses, denied permissions, restored clues, a wrong shop, a confirmed return and an unresolved handoff. All three stamped cases persist in the same browser. Also followed the button into the original picnic lesson.
+
+Curriculum. Four prerequisite and course assignments, thirteen study units and 215 source entries. The school regression exercised both first-agent outcomes, the real Python download, all 78 core unit placements and the independent town arrival script. The door suite visited all 270 physical door cards. The tram suite matched each game trail entry to a station and checked every one of the 91 game pages for its return link.
+
+Parade. Pulled a split UTF-8 character, read complete JSON before dispatch, struck the three instruments, replayed missing and duplicate cues, tested expired history and earned seven charms across five rehearsals and the policy lab. Verified saved progress after reload, unit context on return, field-letter navigation and the physical street stamp.
+
+Native evidence. The player’s downloaded recovery settings matched the audited policy. Ran the exported Python, reopened SQLite between steps and matched the JavaScript result. Opened the downloaded program’s localhost EventSource experiment in Chromium. Automatic reconnects sent Last-Event-ID 1 after the partial frame and 2 after the dispatched event. A new explicit request after saved position 1 repaired the missing beat. Every one of the 48 policies matched SQLite in all eight interruptions.
+
+Local commands passed
+python3 build.py
+python3 proof/quality.py
+node proof/school-engine.cjs
+node proof/shigure-engine.mjs
+ruff check --no-cache dist/examples/shigure_score.py
+node proof/bakery-parade.cjs
+node proof/first-shift.cjs --live
+node proof/study-doors.cjs --live
+node proof/school.cjs --live
+node proof/tram.cjs --live
+git diff --check
+
+The Playwright scripts use NODE_PATH for the installed Playwright package and TOWN_URL for the local or published root. The MP4 records the desktop browser and captions. The lesson uses a scripted model and a local register. The native SQLite and EventSource probes run locally without a provider key.

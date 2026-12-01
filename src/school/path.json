@@ -20,6 +20,12 @@
         "companion": "fsdl_augmented",
         "check": "Identify the model proposal, the checked tool call, and the receipt that proves the pastry arrived.",
         "bridge": "guild.html#ferry"
+      },
+      "lessonPlan": {
+        "prior": "Bring only a question. You can play every core practice in your browser.",
+        "course": "hf_what_agent",
+        "reference": "fsdl_augmented",
+        "assignment": "Read Unit 1 on agents and tools. In the lunchbox game, point to the instant the register supplies evidence. Play a second shift and predict the new destination."
       }
     },
     {
@@ -42,6 +48,12 @@
         "companion": "memgpt",
         "check": "Recover one reservation after an interruption, then test the sold-out branch without inventing a booking.",
         "bridge": "guild.html#ticket"
+      },
+      "lessonPlan": {
+        "prior": "First, explain one model proposal, one tool result and the rule that ended your first case.",
+        "course": "google_agents",
+        "reference": "lg_checkpoints",
+        "assignment": "Use Days 3 and 4 on memory and quality. At the drum parade, compare the cue the stand received with the entry the scorekeeper saved. Reconnect after each and explain the difference."
       }
     },
     {
@@ -64,6 +76,12 @@
         "companion": "anthropic_research_crew",
         "check": "Race one runner against a crew on the same orders. Explain one gain, one coordination cost, and how you handled a repeated action.",
         "bridge": "guild.html#scouts"
+      },
+      "lessonPlan": {
+        "prior": "First, recover one interrupted job and show what happened on a repeated tool call.",
+        "course": "berkeley_f25",
+        "reference": "berkeley_team_lecture",
+        "assignment": "Pair Berkeley’s agent evaluation session with the multi-agent lecture. Race the same orchard orders with one runner and with a crew. Count useful deliveries, duplicate work and handoffs."
       }
     },
     {
@@ -86,6 +104,12 @@
         "companion": "agents_that_matter",
         "check": "Test the exact candidate on an unseen case. Use a failure trace and a cost measurement to defend your release decision.",
         "bridge": "guild.html#memory"
+      },
+      "lessonPlan": {
+        "prior": "First, compare one agent with a crew on the same workload and trace one failure.",
+        "course": "stanford_production",
+        "reference": "agents_that_matter",
+        "assignment": "Read Stanford’s deployment and monitoring classes, then the paper on cost and accuracy. At the Moonseal Vault, name the tested revision, keep a fresh case and decide whether the observed failures justify release."
       }
     }
   ],
@@ -1337,6 +1361,48 @@
       "type": "video lecture",
       "url": "https://www.youtube.com/watch?v=2pWv7GOvuf0",
       "learn": "Watch the first DeepMind lecture and label state, action, reward and policy for one boat stroke. Then identify the independent receipt that the numeric score misses."
+    },
+    "parade_sse": {
+      "title": "Server-sent events · WHATWG HTML Standard",
+      "type": "protocol specification",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "learn": "Cut a frame before its blank line. Inspect the event ID on the next automatic reconnect."
+    },
+    "parade_bg": {
+      "title": "Background mode · OpenAI Responses API",
+      "type": "API guide",
+      "url": "https://developers.openai.com/api/docs/guides/background",
+      "learn": "Find the response ID and the stored-event sequence number used for resumption. Compare with a connection heartbeat."
+    },
+    "parade_resume": {
+      "title": "Resuming chat streams · Vercel AI SDK",
+      "type": "engineering guide",
+      "url": "https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-resume-streams",
+      "learn": "Locate the active stream for a chat and reattach to it after a page reload."
+    },
+    "parade_sql": {
+      "title": "SQLite is transactional",
+      "type": "database documentation",
+      "url": "https://www.sqlite.org/transactional.html",
+      "learn": "Put a cue and its saved position in one transaction. Predict what survives an interruption before commit."
+    },
+    "parade_helland": {
+      "title": "Life beyond Distributed Transactions · Pat Helland",
+      "type": "research paper",
+      "url": "https://www.cidrdb.org/cidr2007/papers/cidr07p15.pdf",
+      "learn": "Read the discussion of duplicate delivery and identify the durable change that repeating one message would cause."
+    },
+    "berkeley_team_lecture": {
+      "title": "Multi-Agent AI · Noam Brown at Berkeley",
+      "type": "recorded lecture",
+      "url": "https://www.youtube.com/watch?v=SrLcGdVOb9w",
+      "learn": "Use the October 20 course recording alongside a trial that compares one worker with a crew."
+    },
+    "google_intensive_guide": {
+      "title": "How the Google and Kaggle intensive is organized",
+      "type": "course overview",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/ai-agents-intensive/",
+      "learn": "Follow the path from tools to state, evaluation and deployment. Use one order to test the change at each stage."
     }
   },
   "units": [
@@ -1718,7 +1784,10 @@
         "tea_claude_server",
         "tea_google_auto",
         "suirin_openhands",
-        "suirin_gemini"
+        "suirin_gemini",
+        "parade_sse",
+        "parade_bg",
+        "parade_resume"
       ],
       "labs": [
         {
@@ -1764,6 +1833,10 @@
         {
           "url": "suirin.html#lift",
           "title": "Take the wheel at Suirin Tile Lift and decide when the runtime should step in"
+        },
+        {
+          "url": "shigure.html#stage",
+          "title": "Recover the missing cue at Shigure Drum Parade"
         }
       ],
       "reading": {
@@ -1855,7 +1928,8 @@
         "hoshi_pro",
         "hoshi_benchmark",
         "ambient_course",
-        "kasane_agentcl"
+        "kasane_agentcl",
+        "google_intensive_guide"
       ],
       "labs": [
         {
@@ -2199,7 +2273,8 @@
         "adk_team_patterns",
         "hidden_group",
         "hidden_llm",
-        "debate_protocol"
+        "debate_protocol",
+        "berkeley_team_lecture"
       ],
       "labs": [
         {
@@ -2380,7 +2455,10 @@
         "crane_lecture",
         "hoshi_course",
         "hoshi_timers",
-        "hoshi_field"
+        "hoshi_field",
+        "parade_sse",
+        "parade_sql",
+        "parade_helland"
       ],
       "labs": [
         {
@@ -2422,6 +2500,10 @@
         {
           "url": "hoshi.html#grove",
           "title": "Keep a future wish through three busy festival nights"
+        },
+        {
+          "url": "shigure.html#stage",
+          "title": "Recover the missing cue at Shigure Drum Parade"
         }
       ],
       "reading": {

@@ -358,5 +358,9 @@
   "minamo.html": {
     "problem": "A support agent might earn a high activity score for repeated carrier lookups without finding a customer’s pickup location.",
     "transfer": "Write down the customer outcome and what record would prove it. Check auxiliary rewards on both a genuinely successful run and a busy run that fails."
+  },
+  "shigure.html": {
+    "problem": "A web chat reconnects after the server sent a tool result and before the client stored it.",
+    "transfer": "Store a run identifier and the event position applied by the client. Ask for retained events after that position. If the gap has expired, flag the missing result for recovery."
   }
 }

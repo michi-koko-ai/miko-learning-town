@@ -367,6 +367,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Shigure Drum Parade', 'Recover a streamed agent result from its saved position', 'Shigure Drum Parade', 1,
+      ['Harnesses', 'Evaluation'], 'shigure.html#stage', () => raw('miko-shigure-parade-v1')?.earned?.includes('gap'));
     add('Minamo Moonboat Rally', 'Steer an agent toward its real goal and test the reward it follows', 'Minamo Moonboat Rally', 0,
       ['Foundations', 'Evaluation'], 'minamo.html#river', () => raw('miko-minamo-rally-v1')?.earned?.includes('firefly'));
     add('Suirin Tile Lift', 'Tell useful repetitions from a stalled agent loop', 'Suirin Tile Lift', 1,

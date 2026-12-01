@@ -2427,5 +2427,14 @@
     "problem": "Koko can earn points for passing an arch while Michi waits at the tea house for her parcel.",
     "mechanism": "Paddle two routes, read the delivery receipt and compare what each scoring rule rewards. Give every final state zero potential and test whether the guiding light preserves the ranking of all routes.",
     "example": "Three eastward strokes deliver the parcel for 7 delivery points. Six strokes that revisit the arch three times can earn 36 festival points while the parcel stays aboard."
+  },
+  "shigure.html#stage": {
+    "name": "Shigure Drum Parade",
+    "goal": "Recover a streamed agent result from its saved position",
+    "area": "Shigure Drum Parade",
+    "level": 1,
+    "problem": "Michi’s stand dispatches the second drum cue just before the score writer loses power. Which beat can Koko safely play next?",
+    "mechanism": "Check the last saved score entry, resume the same run from that position and recognize a cue ID if it arrives twice.",
+    "example": "The stand received cue 2, but the score ends at 1. Resume after 1 to get cue 2 again. If 2 already has a receipt, use it once and advance the saved position."
   }
 }

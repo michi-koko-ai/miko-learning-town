@@ -1,0 +1,25 @@
+{
+  "example": "Koko’s ticket names a plum lunchbox. Yesterday it was on the bakery shelf. Where should Michi look today?",
+  "stages": [
+    {
+      "label": "Goal",
+      "detail": "Return Koko’s plum box. A keeper’s matching receipt proves it arrived."
+    },
+    {
+      "label": "Model and harness",
+      "detail": "The model proposes readSlip(Koko). The harness checks the guest and the permitted action, then invokes the bakery tool."
+    },
+    {
+      "label": "Observation",
+      "detail": "The returned entry names the bookshop. That changes which keeper the next turn checks."
+    },
+    {
+      "label": "Runtime",
+      "detail": "Save the case and its clue. Koko can take over the same search after Michi leaves."
+    },
+    {
+      "label": "Finish",
+      "detail": "Match the guest and tag on the bookshop receipt and stop. With a blank keeper field, ask the baker and leave the return unresolved."
+    }
+  ]
+}
