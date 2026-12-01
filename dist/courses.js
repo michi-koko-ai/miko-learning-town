@@ -14,6 +14,19 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    archivist: {
+      name: 'Moon key archivist', image: 'catacomb-lost-clues.webp',
+      summary: 'Descend a six-floor memory dungeon with Michi and Koko and collect a relic for each graph skill.',
+      project: 'Build a treasure map for a friend and return a dated source from a walkable archive.',
+      steps: [
+        ['catacomb.html#links', 'Separate mentions, entities and the query seeds.'],
+        ['catacomb.html#moths', 'Recover the dangling mass and run a personalized walk.'],
+        ['catacomb.html#well', 'Pin the evidence span that supports each answer.'],
+        ['catacomb.html#mend', 'Repair one derived edge and check the old source.'],
+        ['catacomb.html#time', 'Answer from the world date and the knowledge date.'],
+        ['catacomb.html#chorus', 'Map separate community reports and reduce recurring themes.'],
+      ],
+    },
     editor: {
       name: 'Moonbeam press editor',
       image: 'moonbeam-newsroom.webp',

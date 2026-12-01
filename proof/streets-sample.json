@@ -1,0 +1,52 @@
+{
+  "schema": "miko-clue-map/v1",
+  "config": [
+    1,
+    2,
+    1,
+    1
+  ],
+  "actions": [
+    "answer/Bell Station",
+    "right",
+    "right",
+    "right",
+    "read",
+    "pin",
+    "left",
+    "left",
+    "left",
+    "file"
+  ],
+  "ranks": [
+    {
+      "id": "V1",
+      "score": 0.752662722
+    },
+    {
+      "id": "V2",
+      "score": 0.624852071
+    },
+    {
+      "id": "V4",
+      "score": 0.298224852
+    },
+    {
+      "id": "V3",
+      "score": 0.076923077
+    }
+  ],
+  "state": {
+    "position": [
+      4,
+      4
+    ],
+    "read": [
+      "V1"
+    ],
+    "pinned": "V1",
+    "answer": "Bell Station",
+    "delivered": true,
+    "steps": 6
+  }
+}

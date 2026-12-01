@@ -64,3 +64,5 @@ A short learning series about agents and the systems that run them. Each letter 
 29. [The firefly that couldn’t turn](29-the-firefly-that-couldnt-turn.md) follows a missing recovery move through an apprentice’s first windy flight.
 
 30. [The press that kept its receipt](30-the-press-that-kept-its-receipt.md) follows one call from a flickering preview to an interrupted turn with two printed sheets.
+
+31. [The key beneath the Moon Bell](31-the-key-beneath-the-moon-bell.md) follows a memory thread through six monster floors to the original source.

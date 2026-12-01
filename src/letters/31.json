@@ -1,0 +1,17 @@
+{
+  "example": "Koko starts with 48 of 64 grains and Poster with 16. Twelve follow-grains reach a dead end. Return them in the original three-to-one seed ratio.",
+  "stages": [
+    {
+      "label": "Restart",
+      "detail": "A quarter of 64 is 16. Restart 12 grains at Koko and four at Poster."
+    },
+    {
+      "label": "Follow",
+      "detail": "Koko’s remaining 36 split between Station and Bell. Poster has 12 follow-grains and no outgoing edge."
+    },
+    {
+      "label": "Recover",
+      "detail": "Return nine to Koko and three to Poster. The four new piles are 21, 18, 18 and 7, totaling 64."
+    }
+  ]
+}

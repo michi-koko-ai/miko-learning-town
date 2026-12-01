@@ -2,9 +2,9 @@
 
 [Play the town](https://michi-koko-ai.github.io/miko-learning-town/) · [Start with the ferry bell](https://michi-koko-ai.github.io/miko-learning-town/#play/q01) · [Play Harbor Dispatch](https://michi-koko-ai.github.io/miko-learning-town/harbor.html) · [Read Letters from Miko Town](field-notes/README.md)
 
-Two cats, six districts, and a ferry timetable that disagrees with itself. Explore a pixel-art island with Michi the calico and Koko the dark tabby as you learn how agents choose tools, use evidence, recover from failures, and serve a town full of passengers.
+Begin on a sunny street with Michi and Koko. Every learning stop has an address and a primary concept. Visit the houses, walk across the river bridges and follow the four districts from beginner to expert.
 
-Start in **Pawprint Plaza**. Click or tap the floor to walk, or use WASD or the arrow keys while the scene is focused. Select a sign to walk to its door. Enter or Space uses the nearest station. Switch the lead cat in the passport, pet them, or turn on the little bells.
+Start on **Bakery Lane**. Click a house sign or walk with WASD, the arrow keys or the touch pad. Press E at the door or use its entrance button. Every game entered from the street has a return ticket. The town map can find a particular concept and the passport shows earned stamps. Inside the original Pawprint Plaza playrooms you can also switch the lead cat, pet them or turn on the little bells.
 
 | Playroom | What you do | What the game teaches |
 | --- | --- | --- |
@@ -243,3 +243,7 @@ Run `node examples/check-puppet-show.cjs miko-puppet-receipts.json` to replay th
 ## Moonbeam Newsroom
 
 [Clock in with Michi and Koko](https://michi-koko-ai.github.io/miko-learning-town/newsroom.html). Sort a streamed tool call, patch two out-of-order receipt tubes and schedule Pi's steering and follow-up notes. Pull a mechanical press brake before and after a commit, then repair a Codex-style client view. At the print desk choose your own headline, ink and shift, send the committed bundle across the rooftops, and download the front page and ledger. Replay the downloaded file with `node examples/replay-newsroom.cjs moonbeam-edition.json`. [Run the sample night shift](https://michi-koko-ai.github.io/miko-learning-town/newsroom.html#dispatch/n1-11123) · [Press editor course](https://michi-koko-ai.github.io/miko-learning-town/journey.html#course-editor) · [Field letter 30](field-notes/30-the-press-that-kept-its-receipt.md) · [Browser verification](proof/news-verification.txt) · [Walkthrough](proof/news.mp4) · [Sample front page](proof/news-front-page.png)
+
+## Town streets and the Catacomb of Lost Clues
+
+[Walk the town](https://michi-koko-ai.github.io/miko-learning-town/) through Bakery Lane, Willow Quarter, Canal Works and Lantern Heights. The three named bridges teach dependency barriers, critical paths and expert communication. Each house opens a specific learning challenge. At the [Catacomb](https://michi-koko-ai.github.io/miko-learning-town/catacomb.html), fight six original anime-inspired monsters by linking entities, balancing a personalized graph walk, citing evidence, repairing a mistaken edge, setting two temporal clocks and combining community reports. Collect the six relics to make a walkable treasure hunt. [Play a visiting map](https://michi-koko-ai.github.io/miko-learning-town/catacomb.html#hunt/m1-1211) · [Field letter 31](field-notes/31-the-key-beneath-the-moon-bell.md) · [Browser checks](proof/streets-verification.txt) · [Walkthrough](proof/streets.mp4) · [Expedition replay](examples/replay-clue-map.cjs)
