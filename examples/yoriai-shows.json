@@ -1,0 +1,579 @@
+{
+  "practice": [
+    {
+      "id": "curtain",
+      "title": "The first curtain",
+      "spec": {
+        "base": [
+          2,
+          1,
+          0
+        ],
+        "tickets": [
+          {
+            "name": "Sound",
+            "points": 2,
+            "options": [
+              "plum",
+              "reed"
+            ]
+          }
+        ],
+        "owners": [
+          0,
+          0,
+          0
+        ]
+      },
+      "sealed": [
+        "reed"
+      ],
+      "answer": "reed",
+      "budget": 3,
+      "lesson": "Use one scout\u2019s signed field slip to choose a stage. Copies of the same slip all describe one inspection."
+    },
+    {
+      "id": "unanimous",
+      "title": "Three plum votes",
+      "spec": {
+        "base": [
+          4,
+          1,
+          0
+        ],
+        "tickets": [
+          {
+            "name": "Sound",
+            "points": 2,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          },
+          {
+            "name": "Shade",
+            "points": 2,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          },
+          {
+            "name": "Seats",
+            "points": 2,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          }
+        ],
+        "owners": [
+          0,
+          1,
+          2
+        ]
+      },
+      "sealed": [
+        "reed",
+        "reed",
+        "reed"
+      ],
+      "answer": "reed",
+      "budget": 6,
+      "lesson": "See how three honest local votes can miss the venue favored by the combined evidence."
+    },
+    {
+      "id": "echo",
+      "title": "The copied seal",
+      "spec": {
+        "base": [
+          1,
+          2,
+          0
+        ],
+        "tickets": [
+          {
+            "name": "Sound",
+            "points": 2,
+            "options": [
+              "plum",
+              "moon"
+            ]
+          },
+          {
+            "name": "Shade",
+            "points": 2,
+            "options": [
+              "reed",
+              "moon"
+            ]
+          }
+        ],
+        "owners": [
+          0,
+          0,
+          1
+        ]
+      },
+      "sealed": [
+        "plum",
+        "reed"
+      ],
+      "answer": "reed",
+      "budget": 4,
+      "lesson": "Trace two messengers to the same source. A physical inspection earns its points once."
+    },
+    {
+      "id": "last",
+      "title": "The last lantern",
+      "spec": {
+        "base": [
+          1,
+          1,
+          1
+        ],
+        "tickets": [
+          {
+            "name": "Sound",
+            "points": 1,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          },
+          {
+            "name": "Shade",
+            "points": 6,
+            "options": [
+              "reed",
+              "moon"
+            ]
+          },
+          {
+            "name": "Seats",
+            "points": 1,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          }
+        ],
+        "owners": [
+          0,
+          1,
+          2
+        ]
+      },
+      "sealed": [
+        "plum",
+        "moon",
+        "reed"
+      ],
+      "answer": "moon",
+      "budget": 1,
+      "lesson": "You have one reply left. Choose a question that can settle the show in every allowed case."
+    }
+  ],
+  "audit": [
+    {
+      "id": "clear",
+      "title": "Clear sky",
+      "spec": {
+        "base": [
+          8,
+          0,
+          0
+        ],
+        "tickets": [
+          {
+            "name": "Sound",
+            "points": 2,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          },
+          {
+            "name": "Shade",
+            "points": 2,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          },
+          {
+            "name": "Seats",
+            "points": 2,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          }
+        ],
+        "owners": [
+          0,
+          1,
+          2
+        ]
+      },
+      "sealed": [
+        "moon",
+        "moon",
+        "reed"
+      ],
+      "answer": "plum",
+      "budget": 3,
+      "lesson": ""
+    },
+    {
+      "id": "hush",
+      "title": "Quiet chorus",
+      "spec": {
+        "base": [
+          4,
+          1,
+          0
+        ],
+        "tickets": [
+          {
+            "name": "Sound",
+            "points": 2,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          },
+          {
+            "name": "Shade",
+            "points": 2,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          },
+          {
+            "name": "Seats",
+            "points": 2,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          }
+        ],
+        "owners": [
+          0,
+          1,
+          2
+        ]
+      },
+      "sealed": [
+        "reed",
+        "reed",
+        "reed"
+      ],
+      "answer": "reed",
+      "budget": 3,
+      "lesson": ""
+    },
+    {
+      "id": "reprint",
+      "title": "Two couriers",
+      "spec": {
+        "base": [
+          1,
+          2,
+          0
+        ],
+        "tickets": [
+          {
+            "name": "Sound",
+            "points": 2,
+            "options": [
+              "plum",
+              "moon"
+            ]
+          },
+          {
+            "name": "Shade",
+            "points": 2,
+            "options": [
+              "reed",
+              "moon"
+            ]
+          }
+        ],
+        "owners": [
+          0,
+          0,
+          1
+        ]
+      },
+      "sealed": [
+        "plum",
+        "reed"
+      ],
+      "answer": "reed",
+      "budget": 3,
+      "lesson": ""
+    },
+    {
+      "id": "drum",
+      "title": "Drum rehearsal",
+      "spec": {
+        "base": [
+          1,
+          1,
+          1
+        ],
+        "tickets": [
+          {
+            "name": "Sound",
+            "points": 1,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          },
+          {
+            "name": "Shade",
+            "points": 6,
+            "options": [
+              "reed",
+              "moon"
+            ]
+          },
+          {
+            "name": "Seats",
+            "points": 1,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          }
+        ],
+        "owners": [
+          0,
+          1,
+          2
+        ]
+      },
+      "sealed": [
+        "moon",
+        "reed",
+        "plum"
+      ],
+      "answer": "reed",
+      "budget": 3,
+      "lesson": ""
+    },
+    {
+      "id": "shared",
+      "title": "Shared finale",
+      "spec": {
+        "base": [
+          2,
+          2,
+          0
+        ],
+        "tickets": [
+          {
+            "name": "Sound",
+            "points": 2,
+            "options": [
+              "plum",
+              "reed"
+            ]
+          },
+          {
+            "name": "Shade",
+            "points": 2,
+            "options": [
+              "plum",
+              "reed"
+            ]
+          }
+        ],
+        "owners": [
+          0,
+          1,
+          1
+        ]
+      },
+      "sealed": [
+        "reed",
+        "plum"
+      ],
+      "answer": "jury",
+      "budget": 3,
+      "lesson": ""
+    },
+    {
+      "id": "reed",
+      "title": "Reed crossing",
+      "spec": {
+        "base": [
+          0,
+          1,
+          2
+        ],
+        "tickets": [
+          {
+            "name": "Sound",
+            "points": 3,
+            "options": [
+              "plum",
+              "moon"
+            ]
+          },
+          {
+            "name": "Shade",
+            "points": 2,
+            "options": [
+              "reed",
+              "moon"
+            ]
+          },
+          {
+            "name": "Seats",
+            "points": 2,
+            "options": [
+              "plum",
+              "reed"
+            ]
+          }
+        ],
+        "owners": [
+          0,
+          1,
+          2
+        ]
+      },
+      "sealed": [
+        "plum",
+        "reed",
+        "plum"
+      ],
+      "answer": "plum",
+      "budget": 3,
+      "lesson": ""
+    },
+    {
+      "id": "lights",
+      "title": "Night lights",
+      "spec": {
+        "base": [
+          1,
+          0,
+          4
+        ],
+        "tickets": [
+          {
+            "name": "Sound",
+            "points": 2,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          },
+          {
+            "name": "Shade",
+            "points": 2,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          },
+          {
+            "name": "Seats",
+            "points": 2,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          }
+        ],
+        "owners": [
+          0,
+          1,
+          2
+        ]
+      },
+      "sealed": [
+        "reed",
+        "moon",
+        "plum"
+      ],
+      "answer": "moon",
+      "budget": 3,
+      "lesson": ""
+    },
+    {
+      "id": "pond",
+      "title": "Pond duet",
+      "spec": {
+        "base": [
+          2,
+          1,
+          1
+        ],
+        "tickets": [
+          {
+            "name": "Sound",
+            "points": 1,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          },
+          {
+            "name": "Shade",
+            "points": 5,
+            "options": [
+              "plum",
+              "moon"
+            ]
+          },
+          {
+            "name": "Seats",
+            "points": 1,
+            "options": [
+              "plum",
+              "reed",
+              "moon"
+            ]
+          }
+        ],
+        "owners": [
+          2,
+          0,
+          1
+        ]
+      },
+      "sealed": [
+        "reed",
+        "moon",
+        "plum"
+      ],
+      "answer": "moon",
+      "budget": 3,
+      "lesson": ""
+    }
+  ]
+}

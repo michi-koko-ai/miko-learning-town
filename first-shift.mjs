@@ -91,7 +91,7 @@ function draw(focus = false) {
   const data = {
     sign: [
       "What can a model do?",
-      "Koko wants a short picnic sign. The place and time are already known.",
+      "First write a sign, then pack the picnic, then find the missing box. You’ll learn which job needs one model call, which follows fixed steps, and which needs an agent.",
       "A language model learns patterns during training and generates an answer from its input. Try giving Michi the invitation.",
       "Koko’s note says “Lunch with the cats at Lantern Park at noon.”",
       button("write", "Ask the model to write the sign"),
@@ -219,6 +219,7 @@ function draw(focus = false) {
     "</h2><p>" +
     data[1] +
     "</p></div></div>" +
+    (s === "sign" ? '<section class="shift-prologue"><h3>Why build an agent?</h3><p>Koko’s lunchbox has moved. A model can write the picnic sign from known facts. Finding the box takes a lookup, a decision based on the result, and a check that the right box came back.</p><details><summary>See the same problem with a real parcel</summary><ol><li><b>Goal.</b> Find where the customer can collect order B17.</li><li><b>Model.</b> Propose looking up B17.</li><li><b>Harness and tool.</b> Check access, call the carrier, and return its scan.</li><li><b>Runtime.</b> Keep the order and scan together across turns.</li><li><b>Next decision.</b> If the scan names a pickup desk, look up its hours. Stop when the customer has a verified place and time.</li></ol></details></section>' : "") +
     diagram +
     (batch === 3
       ? '<div class="shift-runtime' +

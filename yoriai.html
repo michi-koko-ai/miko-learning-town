@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#24243e" />
+    <meta
+      name="description"
+      content="Help Koko choose a puppet stage. Ask three cat scouts what they saw and discover what a team can lose when it votes."
+    />
+    <title>Yoriai Lantern Council · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="yoriai.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="yoriai.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#table">Skip to the council table</a>
+    <header>
+      <a href="walk.html"
+        ><img src="assets/paw.png" alt="" width="28" height="28" />Miko Town</a
+      >
+      <nav>
+        <a href="walk.html?lesson=first-shift">First agent lesson</a
+        ><a href="school.html#unit/route-08">Swarm course</a>
+      </nav>
+    </header>
+    <main>
+      <section class="poster" id="council">
+        <img
+          src="assets/yoriai-lantern-council.webp"
+          width="1180"
+          height="787"
+          alt="Michi, Koko and two scouts gather around three miniature puppet stages under orchard lanterns."
+        />
+        <div>
+          <small>Swarm Orchard · Puppet festival</small>
+          <h1>Yoriai Lantern Council</h1>
+          <blockquote>
+            “Three votes for Plum. Did anyone bring their field notes?”<cite
+              >— Koko, tonight’s chair</cite
+            >
+          </blockquote>
+          <p>
+            <b>You’ll learn how a team of agents combines evidence.</b> Each
+            scout inspects one part of the festival. Ask what they saw, work out
+            which stage can win, and open the curtain.
+          </p>
+          <a class="gold" href="#table">Take Koko’s seat ↓</a>
+        </div>
+      </section>
+      <section id="table" class="panel">
+        <div class="row">
+          <div>
+            <small>Practice with Michi</small>
+            <h2>The council table</h2>
+          </div>
+          <b id="stamps">0 / 5 charms</b>
+        </div>
+        <div id="shows" class="buttons" aria-label="Choose a rehearsal"></div>
+        <div id="brief"></div>
+        <ol class="ribbon" aria-label="Council message flow">
+          <li>Scout inspects</li>
+          <li>Vote or slip</li>
+          <li>Koko joins clues</li>
+          <li>Stage or hold</li>
+        </ol>
+        <div id="board"></div>
+        <div id="scouts"></div>
+        <section class="evidence">
+          <h3>Koko’s notebook</h3>
+          <div id="notebook" role="status" aria-live="polite"></div>
+          <details id="world-detail">
+            <summary>What else could fit these messages?</summary>
+            <div id="worlds"></div>
+          </details>
+        </section>
+        <div id="choice"></div>
+        <p id="storage" hidden>
+          Progress is available in this tab. Browser storage is unavailable.
+        </p>
+      </section>
+      <section class="panel" id="festival">
+        <small>Expert · Test a swarm protocol</small>
+        <h2>Run the festival week</h2>
+        <p>
+          Build a rule for Koko and test it on eight different shows. Each scout
+          process in the Python version receives one inspection. The chair
+          receives only the messages it requests. Compare how often the evidence
+          proves the answer and how many replies it costs.
+        </p>
+        <form id="experiment">
+          <label
+            >How should the chair decide?<select id="mode">
+              <option value="vote">Take two matching votes</option>
+              <option value="copies">Add every slip, including copies</option>
+              <option value="ledger">
+                Ask in seat order and check the originals
+              </option>
+              <option value="adaptive">
+                Ask the most decisive original next
+              </option>
+            </select></label
+          ><label
+            >Maximum replies per show<select id="budget">
+              <option>0</option>
+              <option>1</option>
+              <option>2</option>
+              <option selected>3</option>
+            </select></label
+          ><button class="gold">Run eight shows</button>
+        </form>
+        <div id="report" aria-live="polite"></div>
+        <button type="button" id="download" hidden>
+          Download this three-scout Python council
+        </button>
+        <p id="download-status" role="status"></p>
+      </section>
+      <section class="panel reading">
+        <small>From the stage to a real system</small>
+        <h2>What should a scout send?</h2>
+        <p>
+          Imagine three research agents recommending a venue for a
+          wheelchair-accessible event. One checked entrances, one checked the
+          route from transit, and one checked seating. Ask each for its
+          observation and source. The chair can then apply the actual
+          accessibility requirements and request any missing check.
+        </p>
+        <p>
+          The game uses fixed point rules so you can check every outcome. In a
+          real investigation the team must also check whether each observation
+          is accurate and current.
+        </p>
+        <a href="field-note-93.html"
+          >Read the worked example, papers and course →</a
+        >
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+    <footer>
+      <a href="orchard.html#board">Visit Swarm Orchard</a> ·
+      <a href="walk.html">Walk back to town</a> ·
+      <a href="school.html#path">Study path</a>
+    </footer>
+  </body>
+</html>
