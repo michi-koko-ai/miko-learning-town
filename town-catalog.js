@@ -1485,7 +1485,7 @@ const TramBook = {
       x: 21,
       y: 25,
       angle: -138,
-      pages: ['dream', 'stacks', 'archive', 'picnic', 'lighthouse', 'catacomb', 'post', 'vector', 'shrine', 'tsukimi', 'furin', 'washi', 'ume', 'echoden', 'hoshi', 'kasane', 'hyakume', 'hotarubi'],
+      pages: ['dream', 'stacks', 'archive', 'picnic', 'lighthouse', 'catacomb', 'post', 'vector', 'shrine', 'tsukimi', 'furin', 'washi', 'ume', 'echoden', 'hoshi', 'kasane', 'hyakume', 'hotarubi', 'kanzashi'],
     },
     works: {
       name: 'Bluebell Works',
@@ -5469,6 +5469,10 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Kanzashi Hairpin Atelier', 'Diversify a memory search under a two-note budget', 'Kanzashi Hairpin Atelier', 1,
+      ['Memory', 'Foundations'], 'kanzashi.html#atelier', () => has(raw('miko-kanzashi-v1')?.seals, 'score'));
+    add('Kanzashi Moth Commission', 'Compare full-set redundancy and check evidence coverage', 'Kanzashi Hairpin Atelier', 3,
+      ['Memory', 'Evaluation'], 'kanzashi.html#moth', () => has(raw('miko-kanzashi-v1')?.seals, 'order'));
     add('Hotarubi Guestbook', 'Probabilistic membership and verified agent memory', 'Hotarubi Guestbook', 1,
       ['Memory', 'Foundations'], 'hotarubi.html#gate', () => has(raw('miko-hotarubi-v1')?.seals, 'proof'));
     add('Hotarubi Night Gate', 'Safe negative lookups under late writes and deletion', 'Hotarubi Guestbook', 3,
