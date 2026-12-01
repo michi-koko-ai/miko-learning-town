@@ -43,7 +43,16 @@
             it helps or harms, and choose when it should ask for fresh
             instructions.
           </p>
-          <a class="cta" id="begin" href="#game">Enter the den ↓</a>
+          <a
+            class="cta"
+            id="begin"
+            href="#game"
+            onclick="
+              document.getElementById('game').focus();
+              return false;
+            "
+            >Enter the den ↓</a
+          >
         </div>
         <figure class="cover-art">
           <img
@@ -57,7 +66,13 @@
           <span class="overline">Koko’s field book</span>
           <ol id="floors" aria-label="Dungeon floors"></ol>
         </div>
-        <div id="board"></div>
+        <div id="board">
+          <p>Opening Koko’s field book…</p>
+          <noscript
+            >This game uses JavaScript. The worked example and field letter
+            below can be read here.</noscript
+          >
+        </div>
         <p id="save-status" role="status"></p>
       </section>
       <details class="reading">

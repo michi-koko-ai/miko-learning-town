@@ -5,6 +5,7 @@ node proof/echoden-engine.mjs
 PASS learned actions, terminal states, all 27 recall rules on ten rooms, three-way paired outcomes, four budget interventions and CLI parity.
 
 node proof/echoden.cjs
+PASS slow module arrival kept the dungeon entrance and the first playable move.
 PASS Desktop keyboard and pointer · fresh town arrival, all five floors, failures and retries, pause and resume, award and replay, course return, field diagram, standalone download.
 PASS 375px touch · fresh town arrival, all five floors, failures and retries, pause and resume, award and replay, course return, field diagram, standalone download.
 

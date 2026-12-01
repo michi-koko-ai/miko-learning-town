@@ -10,6 +10,38 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "echoden-"));
 (async () => {
   const browser = await chromium.launch();
   try {
+    const cold = await browser.newContext();
+    const first = await cold.newPage();
+    let resume;
+    const hold = new Promise((resolve) => {
+      resume = resolve;
+    });
+    await first.route("**/echoden.mjs", async (route) => {
+      await hold;
+      await route.continue();
+    });
+    try {
+      await first.goto(new URL("echoden.html#den", base).href, {
+        waitUntil: "commit",
+      });
+      await first.locator("#begin").click();
+      assert.ok(
+        first.url().endsWith("#den"),
+        "an early click must keep the course lesson address",
+      );
+      assert.equal(
+        await first.evaluate(() => document.activeElement.id),
+        "game",
+      );
+      resume();
+      await first.locator('[data-do="play-wind"]').waitFor();
+      console.log(
+        "PASS slow module arrival kept the dungeon entrance and the first playable move.",
+      );
+    } finally {
+      resume();
+      await cold.close();
+    }
     for (const phone of [false, true]) {
       const film = !phone && !live,
         ctx = await browser.newContext({
