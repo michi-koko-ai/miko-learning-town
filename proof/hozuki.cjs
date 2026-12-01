@@ -97,9 +97,28 @@ const { chromium } = require('playwright');
       await hit('#tool-cavern a');
       await has('#door-name', 'Hozuki Lantern Cavern');
       if (phone) assert.ok(await p.locator('#mobile-workbench').isHidden());
+      let releaseLedger;
+      if (!phone) {
+        const gate = new Promise((resolve) => {
+          releaseLedger = resolve;
+        });
+        await p.route(
+          '**/hozuki-runs.json',
+          async (route) => {
+            await gate;
+            await route.continue();
+          },
+          { times: 1 },
+        );
+      }
       await hit('#door-enter');
       await has('.learn-goal', 'what a tool contributes');
       await has('#goal', 'A tool is a function');
+      if (releaseLedger) {
+        assert.ok(await p.locator('#list').isDisabled());
+        await has('#list', 'Opening the keeper');
+        releaseLedger();
+      }
       assert.ok(await p.locator('[data-map="2"]').isDisabled());
       await hit('#list');
       await hit('[data-tool="describe_lantern"]');
