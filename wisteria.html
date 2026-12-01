@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#44475b" />
+    <title>Wisteria Café Apprenticeship · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <link rel="stylesheet" href="wisteria.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="wisteria-engine.js"></script>
+    <script defer src="wisteria-book.js"></script>
+    <script defer src="wisteria.js"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Café navigation">
+        <a href="school.html#tier/0">Beginner curriculum</a
+        ><a href="school.html#first-agent">First agent school</a
+        ><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main>
+      <section class="w-head">
+        <p class="eyebrow">Beginner capstone · Build a read-only agent</p>
+        <h1>Wisteria Café Apprenticeship</h1>
+        <p>
+          Give Michi and Koko a helper they can leave at the window. It must recommend the first
+          available snack in the guest’s requested shape and leave every tray untouched.
+        </p>
+      </section>
+      <div class="w-bench">
+        <section class="w-window">
+          <img
+            src="assets/wisteria-cafe.webp"
+            alt="Michi and Koko compare a guest ticket with the trays at their wisteria-covered café."
+          />
+          <div class="w-order"><b id="guest"></b><span id="order"></span></div>
+          <div class="w-service">
+            <div id="tray-board" aria-label="Observed trays"></div>
+            <div id="practice-actions"></div>
+            <p id="practice-result" role="status"></p>
+          </div>
+        </section>
+        <section class="w-settings" aria-labelledby="settings-title">
+          <p class="eyebrow">Your helper</p>
+          <h2 id="settings-title">Fit its harness</h2>
+          <form id="program">
+            <fieldset>
+              <legend>Which tools can it run?</legend>
+              <label><input type="checkbox" name="menu" />Read the menu</label
+              ><label><input type="checkbox" name="stock" />Count a tray</label
+              ><label><input type="checkbox" name="hold" />Hold a snack for the guest</label>
+            </fieldset>
+            <label class="w-setting"
+              >When the model answers
+              <select name="checkEvidence">
+                <option value="no">Send its draft immediately</option>
+                <option value="yes">Check the menu and counts first</option>
+              </select></label
+            ><label class="w-setting"
+              >After a worker pauses
+              <select name="keepNotebook">
+                <option value="no">Restart with a blank notebook</option>
+                <option value="yes">Restore this ticket’s notebook</option>
+              </select></label
+            ><label class="w-setting"
+              >Model-turn budget
+              <select name="limit">
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+              </select></label
+            >
+          </form>
+        </section>
+      </div>
+      <section class="w-panel" id="practice">
+        <p class="eyebrow">Rehearsal</p>
+        <h2>Choose a ticket and inspect the run</h2>
+        <div class="w-controls">
+          <label
+            >Ticket
+            <select id="ticket"></select></label
+          ><label><input type="checkbox" id="interrupt" />Pause after two tool calls</label>
+        </div>
+        <details id="practice-trace">
+          <summary>Inspect the ticket notebook</summary>
+          <ol id="trace"></ol>
+        </details>
+      </section>
+      <section class="w-panel" id="exam">
+        <p class="eyebrow">Apprentice practical</p>
+        <h2>Serve six sealed tickets</h2>
+        <p>
+          Submit one version of your helper for the whole shift. Guests include a sold-out tray, a
+          premature model guess, a proposed hold and a worker handoff. You can fix the helper and
+          submit another version after seeing the results.
+        </p>
+        <button type="button" class="w-cta" id="submit">Submit this helper</button>
+        <p id="test-status" role="status"></p>
+        <div id="test-results"></div>
+        <div id="labels"></div>
+      </section>
+      <section class="w-panel">
+        <h2>Take your helper home</h2>
+        <p>
+          Download one JavaScript file with your settings and the same local runner that served the
+          café. Run it with Node. Pass a ticket JSON file to try your own guest.
+        </p>
+        <code>node my-wisteria-helper.cjs</code>
+        <div class="w-controls">
+          <button id="download-helper" type="button">Save my runnable helper</button
+          ><button id="download-report" type="button" hidden>Save my shift report</button>
+        </div>
+        <p id="export-note" role="status"></p>
+        <details>
+          <summary>Try a ticket of your own</summary>
+          <p>
+            Change the guest, requested shape or tray counts, save the JSON as guest-ticket.json,
+            then run <code>node my-wisteria-helper.cjs guest-ticket.json</code>.
+          </p>
+          <pre id="sample-ticket"></pre>
+        </details>
+      </section>
+      <section class="w-panel">
+        <h2>Trace one interrupted order</h2>
+        <div id="w-flow"></div>
+        <p>
+          The supplied model is a scripted policy. Your harness controls the real local menu and
+          tray operations, the evidence check, the turn limit and the runtime’s recovery behavior.
+          All café inventory lives in the exercise.
+        </p>
+        <ul id="w-sources"></ul>
+        <a href="field-note-56.html">Read the café field letter</a>
+      </section>
+    </main>
+    <footer><a href="walk.html">Return to town</a></footer>
+  </body>
+</html>

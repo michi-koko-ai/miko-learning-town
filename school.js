@@ -303,7 +303,9 @@
         tierNames[tier] +
         '</h2><p><b>Capstone</b> ' +
         esc(t.capstone) +
-        '</p></div>';
+        '</p>' +
+        (t.project ? '<a class="subcta" href="' + esc(t.project.url) + '">' + (byUrl.get(t.project.url)?.done() ? '✓ ' : '') + esc(t.project.title) + ' →</a>' : '') +
+        '</div>';
       for (const u of P.units.filter((u) => u.tier === tier)) {
         const n = unitProgress(u);
         html +=
