@@ -156,7 +156,7 @@
         '</p><p><b>How it helps</b> ' +
         esc(b.mechanism) +
         '</p></div><p><b>Real-world use</b> ' +
-        esc(group.transfer) +
+        esc(b.transfer || group.transfer) +
         '</p><details><summary>See a worked example</summary><p>' +
         esc(b.example) +
         '</p></details>' +
