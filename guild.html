@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#283e4c" />
+    <meta
+      name="description"
+      content="Run bridge trials with Michi and Koko. Prove your agent reads the current ferry board, repairs a lost receipt, joins its scouts and remembers the right guest."
+    />
+    <title>Pawprint Bridge Guild · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="guild.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="guild.mjs"></script>
+  </head>
+  <body>
+    <a
+      class="skip"
+      href="#desk"
+      onclick="
+        document.getElementById('desk').focus();
+        return false;
+      "
+      >Skip to the current commission</a
+    >
+    <header>
+      <a href="walk.html"
+        ><img src="assets/paw.png" alt="" /> Miko Learning Town</a
+      >
+      <nav aria-label="Town navigation">
+        <a href="walk.html">Town streets</a
+        ><a href="school.html#path">Study path</a
+        ><a href="field-note-86.html">Field letter</a>
+      </nav>
+    </header>
+    <main>
+      <section class="cover">
+        <img
+          src="assets/pawprint-bridge-guild.webp"
+          alt="Michi and Koko keep a little stamp counter on a lantern-lit stone bridge."
+        />
+        <div>
+          <p class="eyebrow">Michi &amp; Koko’s passport desk</p>
+          <h1>Pawprint Bridge Guild</h1>
+          <p>
+            <strong>Would you trust this helper when the town changes?</strong>
+            <span id="cover-job"
+              >A helper that repeats yesterday’s sign looks clever while the
+              ferry stays put.</span
+            >
+          </p>
+          <p>
+            <b
+              >Today’s concept ·
+              <span id="cover-concept"
+                >Model, harness, tool and stopping rule</span
+              >.</b
+            >
+            Build a small test, catch the faulty helpers, then judge two new
+            arrivals. Each stamp records the evidence you used.
+          </p>
+          <a
+            class="button primary"
+            href="#desk"
+            onclick="
+              document.getElementById('desk').focus();
+              return false;
+            "
+            >Open my commission ↓</a
+          >
+          <details class="tutorial">
+            <summary>Watch Koko’s first ferry shift · 39 seconds</summary>
+            <video
+              controls
+              playsinline
+              preload="none"
+              aria-label="Captioned ferry walkthrough"
+            >
+              <source src="assets/guild-tutorial.webm" type="video/webm" />
+              <source src="assets/guild-tutorial.mp4" type="video/mp4" />
+              Watch the ferry shift in the field letter.
+            </video>
+            <a href="field-note-86.html">Read the worked example</a>
+          </details>
+        </div>
+      </section>
+      <nav id="map" class="map" aria-label="Guild commissions">
+        <a href="#ferry">Ferry</a><a href="#ticket">Parcel</a
+        ><a href="#scouts">Scouts</a><a href="#memory">Tea ledger</a>
+      </nav>
+      <section id="desk" tabindex="-1">
+        <p>Opening Koko’s field book…</p>
+      </section>
+      <section class="album">
+        <div>
+          <p class="eyebrow">My town passport</p>
+          <h2>Guild field notes</h2>
+          <p id="album-summary">Your stamps stay on this device.</p>
+        </div>
+        <ol id="album"></ol>
+        <button type="button" id="export" disabled>
+          Download my field notes
+        </button>
+        <p id="saved" role="status"></p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>
