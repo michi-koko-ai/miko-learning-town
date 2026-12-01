@@ -193,7 +193,7 @@ function render(focus = false) {
               '</button>',
           )
           .join('') +
-        '</div><a class="forward" href="walk.html?lesson=bell">Next lesson · Follow a clue through town</a><p><a href="bentobook.html#workshop">Grow this idea into a four-chapter agent and download your recipe →</a></p></section>';
+        '</div><a class="forward" href="walk.html?lesson=bell">Next lesson · Follow a clue through town</a><p><b>What if the register has no answer?</b> At the rainy stand, Koko can tell you something the stock tool cannot. <a href="umbrella.html#stand">Ask Koko which umbrella fits →</a></p><p><a href="bentobook.html#workshop">Grow this idea into a four-chapter agent and download your recipe →</a></p></section>';
   $('lesson').innerHTML =
     '<p class="ticket">' +
     run.world.order.name +

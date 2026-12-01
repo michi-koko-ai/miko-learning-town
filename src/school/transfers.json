@@ -322,5 +322,9 @@
   "bellrelay.html": {
     "problem": "A support agent needs a current read from a replicated inventory tool. A stalled replica can dominate the whole turn.",
     "transfer": "Set a shared deadline, measure extra attempts and worker time, and check the returned revision. Test independent replicas separately from replicas that wait on the same dependency."
+  },
+  "umbrella.html": {
+    "problem": "A support customer requests a replacement. Inventory has two sizes, but the customer knows which will fit their cupboard.",
+    "transfer": "Read the stock tool, ask for the missing measurement when it affects the choice, and reopen the same case when the customer replies."
   }
 }

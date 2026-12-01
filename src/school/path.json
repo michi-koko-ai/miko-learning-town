@@ -1109,6 +1109,12 @@
       "type": "course lesson",
       "url": "https://kitchingroup.cheme.cmu.edu/f26-06763/lectures/l21/notes.html",
       "learn": "Study the operational meaning of a latency distribution and how serving choices trade response time for resources."
+    },
+    "clarify_preferences": {
+      "title": "Asking Clarifying Questions for Preference Elicitation with Large Language Models",
+      "type": "research paper",
+      "url": "https://research.google/pubs/asking-clarifying-questions-for-preference-elicitation-with-large-language-models/",
+      "learn": "Compare how candidate user profiles change after each answer. Decide whether a narrower profile permits a different action."
     }
   },
   "units": [
@@ -1183,6 +1189,10 @@
         {
           "url": "delivery.html#counter",
           "title": "Build your first delivery agent"
+        },
+        {
+          "url": "umbrella.html#stand",
+          "title": "Ask a guest the question that changes the loan"
         },
         {
           "url": "bentobook.html#workshop",
@@ -1618,7 +1628,10 @@
         "anthropic_agents",
         "bridge_vpi",
         "bridge_lookahead",
-        "bridge_lecture"
+        "bridge_lecture",
+        "clarify_preferences",
+        "lg_interrupt",
+        "lg_interrupt_video"
       ],
       "reading": {
         "source": "react",
@@ -1629,6 +1642,10 @@
         {
           "url": "mistbridge.html#gate",
           "title": "Draw a two-clue delivery policy at Mistbell Bridge"
+        },
+        {
+          "url": "umbrella.html#stand",
+          "title": "Ask a guest the question that changes the loan"
         }
       ]
     },

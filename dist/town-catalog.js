@@ -1512,7 +1512,7 @@ const TramBook = {
       x: 18,
       y: 82,
       angle: 137,
-      pages: ['index', 'playhouse', 'oven', 'tram', 'cafe', 'mill', 'prism', 'port', 'bento', 'school', 'teahouse', 'karuta', 'dojo', 'wisteria', 'koinobori', 'bellwright', 'temari', 'delivery', 'ember', 'bentobook', 'bellrelay'],
+      pages: ['index', 'playhouse', 'oven', 'tram', 'cafe', 'mill', 'prism', 'port', 'bento', 'school', 'teahouse', 'karuta', 'dojo', 'wisteria', 'koinobori', 'bellwright', 'temari', 'delivery', 'ember', 'bentobook', 'bellrelay', 'umbrella'],
     },
   },
   games: {
@@ -5469,6 +5469,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Maneki Umbrella Stand', 'Ask a guest for the missing fact that changes the action', 'Maneki Umbrella Stand', 0,
+      ['Foundations', 'Planning'], 'umbrella.html#stand', () => raw('miko-maneki-umbrella-v1')?.stamps?.includes('UM-12'));
     add('Tanuki Bell Relay', 'Race a spare tool read against a shared ferry deadline and a worker budget', 'Tanuki Bell Relay', 2,
       ['Serving', 'Harnesses'], 'bellrelay.html#roof', () => Boolean(raw('miko-tanuki-relay-v1')?.winner));
     add('Find the ferry', 'Read a live tool observation before acting', 'Pawprint Bridge Guild', 0,

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173e45" />
+    <title>Maneki Umbrella Stand · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="umbrella.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="umbrella.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#counter">Skip to the loan counter</a>
+    <header>
+      <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a>
+      <nav>
+        <a href="school.html#unit/route-01">Study path</a
+        ><a href="walk.html#at/umbrella.html%23stand">Bakery Lane</a>
+      </nav>
+    </header>
+    <main>
+      <section id="stand" class="hero">
+        <img
+          src="assets/maneki-umbrella.webp"
+          alt="Michi and Koko shelter at a lantern-lit umbrella stand by a rainy canal."
+        />
+        <div>
+          <p class="eyebrow">Bakery Lane · Rainy afternoon</p>
+          <h1>Maneki <br />Umbrella Stand</h1>
+          <p class="lead">When should an agent ask its user a question?</p>
+          <p>
+            The rack knows which umbrellas are available. Only the guest knows
+            where they are going. Lend them a canopy that fits their trip.
+          </p>
+          <a class="go" href="#counter">Open the stand ↓</a>
+        </div>
+      </section>
+      <section id="counter" class="paper">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Apprentice counter</p>
+            <h2>Match a guest to a canopy</h2>
+          </div>
+          <span id="stamps"></span>
+        </div>
+        <div
+          class="badges"
+          id="tickets"
+          aria-label="Choose a practice guest"
+        ></div>
+        <div id="slip"></div>
+        <div id="live" role="status" aria-live="polite"></div>
+      </section>
+      <section class="paper" id="policy">
+        <p class="eyebrow">Advanced &amp; expert · Rehearsal ledger</p>
+        <h2>Write Michi’s counter rule</h2>
+        <p>
+          Ten guests arrive. A good loan earns 4 bells, each question costs 1, a
+          hold earns 0, and a wrong loan loses 8. Earn a rain charm by finding
+          the highest score with zero wrong loans on that shift.
+        </p>
+        <div class="badges" id="shifts"></div>
+        <p id="forecast"></p>
+        <form id="rules">
+          <label
+            >When the ticket names the outing<select name="clear">
+              <option value="use">Use the rack tags</option>
+              <option value="route">Ask about the outing</option>
+              <option value="hold">Hold the ticket</option>
+            </select></label
+          ><label
+            >When the ticket leaves the outing blank<select name="mixed">
+              <option value="use">Use the rack tags</option>
+              <option value="route">Ask about the outing</option>
+              <option value="charm">Ask about the lucky charm</option>
+              <option value="hold">Hold the ticket</option>
+            </select></label
+          ><label
+            >If two loans still fit<select name="fallback">
+              <option value="moon">Try Moonfold</option>
+              <option value="maple">Try Maplewing</option>
+              <option value="hold">Hold the ticket</option>
+            </select></label
+          ><button class="go" type="submit">Ring the shift bell</button>
+        </form>
+        <div id="results" aria-live="polite"></div>
+      </section>
+      <section class="paper" id="lesson">
+        <p class="eyebrow">Inside the agent</p>
+        <h2>Who knows the answer?</h2>
+        <ol class="flow">
+          <li><b>Model</b>Proposes a rack lookup or a question.</li>
+          <li><b>Harness</b>Checks the ticket and allowed action.</li>
+          <li><b>Runtime</b>Saves the question on UM-12 while Koko is away.</li>
+          <li>
+            <b>Observation</b>Koko says “two-cat picnic.” Only Maplewing fits.
+          </li>
+          <li><b>Tool</b>Records the loan and returns its receipt.</li>
+        </ol>
+        <p>
+          At a real support desk, an inventory tool knows the replacement sizes.
+          The shopper knows whether a compact handle fits their cupboard. The
+          agent can carry that answer into its next decision. This game uses
+          scripted guests and a local rule engine.
+        </p>
+        <p>
+          <a href="examples/umbrella_counter.py" download
+            >Download the runnable Python and SQLite counter</a
+          >
+          · <a href="field-note-88.html">Read the research letter</a>
+        </p>
+        <details>
+          <summary>Study this concept</summary>
+          <ul>
+            <li>
+              Learn how a model and tools form an agent.
+              <a
+                href="https://huggingface.co/learn/agents-course/en/unit1/what-are-agents"
+                >Hugging Face Agents Course, Unit 1</a
+              >
+            </li>
+            <li>
+              Study how a sequence of questions can uncover a user’s
+              preferences.
+              <a
+                href="https://research.google/pubs/asking-clarifying-questions-for-preference-elicitation-with-large-language-models/"
+                >Montazer and colleagues, 2025</a
+              >
+            </li>
+            <li>
+              Trace a paused thread through a human reply.
+              <a href="https://academy.langchain.com/courses/intro-to-langgraph"
+                >LangChain Academy, Module 3</a
+              >
+              ·
+              <a
+                href="https://docs.langchain.com/oss/python/langgraph/interrupts"
+                >LangGraph interrupts</a
+              >
+              ·
+              <a href="https://www.youtube.com/watch?v=6t7YJcEFUIY"
+                >Watch the LangChain demonstration</a
+              >
+            </li>
+          </ul>
+        </details>
+        <div data-lesson-guide></div>
+      </section>
+      <footer>
+        <a href="delivery.html#counter">Build the first agent at the bakery</a>
+        · <a href="school.html#path">Choose your next course</a>
+      </footer>
+    </main>
+  </body>
+</html>

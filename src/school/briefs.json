@@ -2338,5 +2338,14 @@
     "problem": "A ferry assistant needs a current board before the gate closes. Repeating a slow read too early consumes workers, and two readers in the same fog can both miss the gate.",
     "mechanism": "Start Michi first, give Koko a different route when a reply is late, check the board edition and recall the unfinished reader. Count worker time as well as correct deliveries.",
     "example": "Michi starts on bell 0 and is still waiting at bell 2. Send Koko to the ridge. Her current board arrives on bell 4. The two readers together spent six worker-bells."
+  },
+  "umbrella.html#stand": {
+    "name": "Maneki Umbrella Stand",
+    "area": "Maneki Umbrella Stand",
+    "level": 0,
+    "goal": "Decide when a tool can answer a question and when the agent needs the guest.",
+    "problem": "The rack has two umbrella sizes. A blank loan ticket gives no outing.",
+    "mechanism": "Read the rack, compare the actions still possible, and save a ticket-scoped question until its answer arrives.",
+    "example": "A fish charm fits both outings. A two-cat picnic requires Maplewing. An undecided outing keeps the ticket open."
   }
 }

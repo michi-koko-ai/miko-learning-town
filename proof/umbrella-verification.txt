@@ -1,0 +1,24 @@
+Maneki Umbrella Stand · local release checks
+
+python3 build.py
+python3 proof/quality.py
+PASS 24 quests, 52 rounds, six districts, four mechanics, embedded curriculum, local assets and article links.
+
+node proof/umbrella-engine.mjs
+PASS ticket-scoped pause and restore, two equally sized card splits, three resolved practice cases, two scored rosters and unsafe fallback.
+
+ruff check --isolated --no-cache dist/examples/umbrella_counter.py
+PASS. Python 3 regenerated dist/umbrella-receipts.json byte for byte. A wrong question ID was rejected, a repeated valid answer retained one SQLite loan, and an unknown outing produced zero loans.
+
+node proof/umbrella.cjs
+PASS Desktop and 375px touch. Started in town, finished the bakery, followed its umbrella lesson link, tried wrong moves, paused and reloaded a question, earned three guest stamps and two policy charms, opened the linked letter, and executed the downloaded Python example. Both browser contexts reported zero page errors or failing first-party requests.
+
+node proof/delivery.cjs --live
+node proof/school.cjs --live
+PASS four tier projects, 13 units and the full reference shelf. Fresh desktop and touch players could complete the delivery lesson through the normal entry point. First-visit definitions and links worked before the larger guide loaded.
+
+node proof/streets.cjs --doors --live
+node proof/tram.cjs --live
+PASS 261 lesson doors with a return ticket and verified lesson information. All 82 game pages had a unique tram platform and a working return ticket.
+
+Playback and screenshots are in this directory under umbrella*. Browser tests used the local build on 127.0.0.1:8316. External course enrollment and the hosted release are separate from these checks.

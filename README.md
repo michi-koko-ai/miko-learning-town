@@ -2,6 +2,16 @@
 
 **First time in town? [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/) and choose “Build my first delivery agent.”** Michi has a pastry and yesterday’s address. Try the model on its own, connect its tools, and use a saved slip to finish the order. Then follow a clue with Koko, build the bakery agent in Python, and choose the next stage from the [four-stage study map](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap). [Field letter](field-notes/77-kokos-changing-address.md) · [Gameplay](proof/delivery.mp4).
 
+[Visit Maneki Umbrella Stand](https://michi-koko-ai.github.io/miko-learning-town/umbrella.html#stand). Learn when an agent should read a tool, ask a guest or park a ticket. Two questions can rule out the same number of guests while supporting different loans. [Research letter](field-notes/88-the-question-under-the-awning.md) · [Runnable SQLite counter](dist/examples/umbrella_counter.py) · [Gameplay](proof/umbrella.mp4).
+
+<details><summary>Maneki Umbrella Stand artwork</summary>
+
+ImageGen painted the [umbrella stand](dist/assets/maneki-umbrella.webp) from this prompt.
+
+> Original Japanese anime picture book gouache and ink illustration, landscape 3:2. In a tiny rainy Kyoto umbrella-loan kiosk, Michi a small round cream calico cat in a plum apron behind a cedar counter, Koko a charcoal tabby with moss scarf arrives with a dripping ticket, a tiny shy frog under a wet leaf. Two distinctive open paper parasols hanging side by side overhead: small indigo moon parasol painted with a golden crescent, large vermilion maple parasol painted with a leaf. View from inside looking into a turquoise rain-soaked lane across a canal with lantern reflections. Painted cel shading, charming expressive faces, warm amber light, crisp natural composition conveying an actual story. No lettering, labels, writing, UI, photorealism or typography.
+
+</details>
+
 [Race the ferry clock at Tanuki Bell Relay](https://michi-koko-ai.github.io/miko-learning-town/bellrelay.html#roof). Give Michi a head start, send Koko over the roofs when the board is late, and catch the tanuki’s stale pennant. Set one dispatch rule for a hundred passengers and see how many extra workers it costs. [Research letter](field-notes/87-two-bells-one-ferry.md) · [Two-server gRPC lab](dist/examples/bell_relay.py) · [Game film](proof/bellrelay.mp4).
 
 <details><summary>Tanuki Bell Relay artwork</summary>
