@@ -1,0 +1,18 @@
+{
+  "diagnostic": "The pipe keeper opened the register.",
+  "firstReply": 41,
+  "frameIds": [
+    1,
+    2,
+    3
+  ],
+  "printed": "猫 · Willow Bridge\nMeet at four.",
+  "protocol": "2025-11-25",
+  "receipts": {
+    "40": "Bookshop",
+    "41": "Ferry",
+    "42": "open"
+  },
+  "testedWidths": 1187,
+  "ticketWire": "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"猫 · Willow Bridge\\nMeet at four.\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":\"猫 · Willow Bridge\\nMeet at four.\"}}}\n"
+}
