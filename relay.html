@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#263e3a" />
+    <title>Swarm Orchard Relay · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <link rel="stylesheet" href="relay.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="relay-engine.js"></script>
+    <script defer src="relay-book.js"></script>
+    <script defer src="relay.js"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Orchard relay">
+        <a href="orchard.html">Swarm Orchard</a><a href="school.html#tier/2">Advanced curriculum</a
+        ><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main>
+      <p class="eyebrow">Advanced practical · Agent orchestration</p>
+      <h1>Swarm Orchard Relay</h1>
+      <p class="lead">
+        The harvest parade needs its seals before dusk. Send three crews through the same groves.
+        Pick the simplest one that can bring back all the evidence in time.
+      </p>
+      <div class="race">
+        <section class="card scene">
+          <div class="orchard" id="orchard" aria-label="Orchard courier route">
+            <div class="baskets" id="baskets"></div>
+            <span class="cat michi" id="michi" aria-hidden="true"></span
+            ><span class="cat koko" id="koko" aria-hidden="true"></span>
+          </div>
+          <div class="pad">
+            <label for="job">Festival contract</label>
+            <select id="job"></select>
+            <p id="guest"></p>
+            <p class="limits" id="limits"></p>
+          </div>
+        </section>
+        <section class="card pad">
+          <p class="eyebrow">At the starting gate</p>
+          <h2>Send a crew</h2>
+          <label for="crew">Crew on the trail</label>
+          <select id="crew">
+            <option value="workflow">Clockwork workflow</option>
+            <option value="solo">Michi alone</option>
+            <option value="team">Michi and Koko</option>
+          </select>
+          <p id="description"></p>
+          <div class="buttons">
+            <button id="step">Start a batch</button
+            ><button id="finish" class="quiet">Finish this run</button>
+          </div>
+          <p id="move" role="status"></p>
+          <div id="mail"></div>
+          <p id="hint" role="status"></p>
+          <details>
+            <summary>Inspect pending request IDs</summary>
+            <ul id="pending"></ul>
+          </details>
+        </section>
+      </div>
+      <section class="card pad">
+        <p class="eyebrow">The timekeeper’s ribbon</p>
+        <h2>Watch work overlap</h2>
+        <p>
+          A scripted model turn costs one tick. A notice occupies a shared bridge slot for two
+          ticks. Excess reads wait their turn. The next wave starts once this wave’s replies have
+          been filed. Two scouts can work at the same time. The team also spends a lead turn to
+          dispatch and another to join.
+        </p>
+        <div id="timeline"></div>
+        <details id="wire">
+          <summary>Open the request and reply log</summary>
+          <ol id="messages"></ol>
+        </details>
+      </section>
+      <section class="card pad">
+        <h2>Choose a crew for the parade</h2>
+        <p>
+          Compare all three on this contract. A crew qualifies when it returns every seal with the
+          correct source and stays within all three limits. When several qualify, choose the one
+          with fewer agents. If no crew qualifies, enter the fastest time among crews that returned
+          all seals.
+        </p>
+        <button id="race-all">Run the three crews</button>
+        <div class="tablewrap">
+          <table>
+            <caption class="sr">
+              Runs on the current contract
+            </caption>
+            <thead>
+              <tr>
+                <th>Crew</th>
+                <th>Seals</th>
+                <th>Reads</th>
+                <th>Model turns</th>
+                <th>Ticks</th>
+                <th>Qualified?</th>
+              </tr>
+            </thead>
+            <tbody id="scores"></tbody>
+          </table>
+        </div>
+        <form id="defend">
+          <label
+            >My crew<select name="pick">
+              <option value="">Choose a crew</option>
+              <option value="workflow">Clockwork workflow</option>
+              <option value="solo">Michi alone</option>
+              <option value="team">Michi and Koko</option>
+              <option value="none">Decline the deadline</option>
+            </select></label
+          ><label
+            >Evidence time in ticks<input
+              name="ticks"
+              type="number"
+              min="0"
+              max="200"
+              step="1"
+              required /></label
+          ><label
+            >Why it fits<select name="reason">
+              <option value="">Choose evidence</option>
+              <option value="dependent">Each new address depends on the last reply.</option>
+              <option value="batch">
+                One worker now has enough batch width for all four groves.
+              </option>
+              <option value="posted">The first notices already contain every seal.</option>
+              <option value="capacity">The shared bridge queues reads beyond the deadline.</option>
+              <option value="overlap">Two scouts can cover the narrow batches before dusk.</option>
+            </select></label
+          ><button>Pin my recommendation</button>
+        </form>
+        <p id="verdict" role="status"></p>
+        <div id="pins"></div>
+      </section>
+      <section class="card pad finals" id="finals">
+        <p class="eyebrow">Final gate · Runtime recovery</p>
+        <h2>The Satchel Tanuki</h2>
+        <div id="challenge"></div>
+        <p id="challenge-note" role="status"></p>
+      </section>
+      <section class="card pad">
+        <h2>Carry your field notebook home</h2>
+        <p>
+          Save the three runs, their actual JSON-RPC packets, time ribbons, and your recommendation.
+          The Node replay runs the same local reader and includes all five contracts.
+        </p>
+        <div class="buttons">
+          <button id="report">Save this comparison</button
+          ><button id="helper" class="quiet">Save runnable relay</button>
+        </div>
+        <code>node orchard-relay.cjs</code>
+        <p id="download-note" role="status"></p>
+      </section>
+      <section class="card pad">
+        <h2>Follow four groves through one race</h2>
+        <div id="flow"></div>
+        <p>
+          The race measures its own deterministic rules. Its ticks are simulated. The tool reads and
+          message matching execute locally. A live model and network would add different costs and
+          failure modes.
+        </p>
+        <ul>
+          <li>
+            <a href="https://arxiv.org/abs/2512.08296"
+              >Research paper · Towards a Science of Scaling Agent Systems</a
+            >
+          </li>
+          <li>
+            <a href="https://www.anthropic.com/research/multi-agent-research-system"
+              >Anthropic engineering · How a research lead uses parallel subagents</a
+            >
+          </li>
+          <li>
+            <a href="https://microsoft.github.io/ai-agents-for-beginners/08-multi-agent/"
+              >Microsoft course · Multi-agent design patterns</a
+            >
+          </li>
+          <li>
+            <a href="https://www.jsonrpc.org/specification"
+              >JSON-RPC 2.0 · Matching responses in a batch</a
+            >
+          </li>
+        </ul>
+        <a href="field-note-59.html">Read the relay field letter</a>
+      </section>
+    </main>
+    <footer><a href="orchard.html">Back to Swarm Orchard</a></footer>
+  </body>
+</html>
