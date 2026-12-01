@@ -350,5 +350,9 @@
   "kasane.html": {
     "problem": "A support agent learns a shop-specific exchange rule. Its success rate at that shop improves while established shops may receive the wrong advice.",
     "transfer": "Track task-specific scores after each memory update. Test both previously learned stores and unseen stores before their lessons. Keep the probe set fixed and separate evaluation from writes."
+  },
+  "suirin.html": {
+    "problem": "A support agent can request four different pages of shipment records or keep receiving the first page.",
+    "transfer": "Track a stable progress measure such as new records and cursor movement. Give active exports a bounded wait and hand off the job ID if the pickup desk will close first."
   }
 }

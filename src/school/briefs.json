@@ -2409,5 +2409,14 @@
     "problem": "A fox likes a different move for the same mark as a moth. Learning the fox’s custom can undo an old skill.",
     "mechanism": "Retest every floor with memory frozen after each lesson. Compare earlier skills with their own post-training checkpoints and upcoming skills with the empty-book baseline.",
     "example": "The moth floor starts at 1/4 and reaches 2/4 after its own lesson. Moss teaches a new shared knot, bringing the moth to 4/4. Overwriting the shared ribbon with fox customs drops it to 0/4."
+  },
+  "suirin.html#lift": {
+    "name": "Suirin Tile Lift",
+    "area": "Suirin Tile Lift",
+    "level": 1,
+    "goal": "Choose when to continue, recover, wait or hand off a repeated agent action.",
+    "problem": "The wheel can turn four times while delivering four tiles or while a single tile stays stuck. Each turn spends the shift budget.",
+    "mechanism": "Compare requested tools and their observations, follow intermediate progress, and check verified wait handles against the deadline. Try the spare belt when the work stalls.",
+    "example": "Two press turns lift and align a tile. The rack still reads zero, but the progress mark advances from zero to two. The third turn seats the tile."
   }
 }

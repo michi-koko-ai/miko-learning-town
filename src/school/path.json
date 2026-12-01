@@ -1283,6 +1283,24 @@
       "type": "course and lecture",
       "url": "https://course.continualai.org/lectures/evaluation-protocols-and-metrics",
       "learn": "Follow the lecture on continual evaluation. Sketch a row for the empty agent and another after each task, then explain how one measurement can conceal interference."
+    },
+    "suirin_openhands": {
+      "title": "OpenHands SDK · StuckDetector",
+      "type": "runtime source",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/43397c94230a128934d117f2c03d03b20a469837/openhands-sdk/openhands/sdk/conversation/stuck_detector.py",
+      "learn": "Trace the checks for repeated actions with observations, repeated errors, and alternating action–observation patterns."
+    },
+    "suirin_gemini": {
+      "title": "Gemini CLI · LoopDetectionService",
+      "type": "runtime source",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/e98c23e8a77afc4fea24b014a37a8d38d4483169/packages/core/src/services/loopDetectionService.ts",
+      "learn": "Compare the repeated-tool heuristic with repeated response content and model-based loop assessment. Ask which signs might also occur during useful work."
+    },
+    "suirin_route": {
+      "title": "Yu et al. · Stop Going in Circles",
+      "type": "research preprint",
+      "url": "https://arxiv.org/abs/2611.25363",
+      "learn": "Read how recurring state–action pairs trigger temporary assistance from a different policy. Compare the cost of a false alarm with the cost of a missed stall."
     }
   },
   "units": [
@@ -1656,7 +1674,9 @@
         "noren_aci",
         "noren_locator",
         "tea_claude_server",
-        "tea_google_auto"
+        "tea_google_auto",
+        "suirin_openhands",
+        "suirin_gemini"
       ],
       "labs": [
         {
@@ -1698,6 +1718,10 @@
         {
           "url": "hojicha.html#windows",
           "title": "Carry a mixed or twice-paused turn through the tea windows"
+        },
+        {
+          "url": "suirin.html#lift",
+          "title": "Take the wheel at Suirin Tile Lift and decide when the runtime should step in"
         }
       ],
       "reading": {
@@ -1993,7 +2017,8 @@
         "anthropic_tools",
         "kasane_gem",
         "kasane_course",
-        "kasane_agentcl"
+        "kasane_agentcl",
+        "suirin_route"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -2039,6 +2064,10 @@
         {
           "url": "kasane.html#stair",
           "title": "Read the shrine scorecard and compare transfer across all six routes"
+        },
+        {
+          "url": "suirin.html#lift",
+          "title": "Test a stall rule on eight different tile orders"
         }
       ],
       "question": "How can you tell whether a change really helped?",

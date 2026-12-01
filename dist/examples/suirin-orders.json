@@ -1,0 +1,20 @@
+{
+  "practice": [
+    {"id":"blue","title":"Four blue tiles","kind":"feed","tiles":4,"deadline":5,"limit":5,"goal":"Recognize useful repetitions. Look at the rack after each identical crank call."},
+    {"id":"peach","title":"The slipping gear","kind":"jam","tiles":3,"deadline":8,"limit":7,"goal":"Distinguish a fresh receipt number from new work. Choose when to engage the spare belt."},
+    {"id":"ribbon","title":"East, then west","kind":"cycle","tiles":3,"deadline":10,"limit":9,"goal":"Spot a repeating two-state route. A moving gate can leave the same three tiles in the hopper."},
+    {"id":"stamp","title":"The three-stroke press","kind":"press","tiles":2,"deadline":6,"limit":6,"goal":"Follow useful intermediate work. A raised or aligned tile is closer to the rack even while the finished count stays fixed."},
+    {"id":"glaze","title":"Wait for the glaze","kind":"kiln","tiles":3,"due":4,"deadline":8,"limit":5,"goal":"Read the kiln’s verified timer and wait for its signal without spending a decision on every poll."},
+    {"id":"moon","title":"After the closing bell","kind":"kiln","tiles":2,"due":13,"deadline":7,"limit":5,"goal":"Recognize a live job that will finish too late. Hand the order to the keeper with the timer evidence."}
+  ],
+  "night": [
+    {"id":"arch","title":"The bridge arch","kind":"feed","tiles":5,"deadline":6,"limit":6},
+    {"id":"vine","title":"Wisteria border","kind":"jam","tiles":2,"deadline":7,"limit":6},
+    {"id":"cedar","title":"Cedar zigzag","kind":"cycle","tiles":3,"deadline":10,"limit":9},
+    {"id":"pearl","title":"Pearl inlay","kind":"press","tiles":2,"deadline":6,"limit":6},
+    {"id":"mint","title":"Mint glaze","kind":"kiln","tiles":2,"due":5,"deadline":8,"limit":4},
+    {"id":"stone","title":"The cracked axle","kind":"broken","tiles":2,"deadline":10,"limit":8},
+    {"id":"pine","title":"Pine switchback","kind":"cycle","tiles":3,"deadline":8,"limit":7},
+    {"id":"matcha","title":"Late matcha glaze","kind":"kiln","tiles":2,"due":11,"deadline":7,"limit":5}
+  ]
+}

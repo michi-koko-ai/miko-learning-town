@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#174e4e" />
+    <meta
+      name="description"
+      content="Turn a ceramic mill with Michi and Koko. Learn to tell when an agent is making progress, waiting for a real job, or stuck in a loop."
+    />
+    <title>Suirin Tile Lift · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="suirin.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="suirin.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workbench">Skip to the mill controls</a>
+    <header>
+      <a href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav>
+        <a href="walk.html?lesson=first-shift">First agent lesson</a
+        ><a href="school.html#unit/route-04">Harness course</a>
+      </nav>
+    </header>
+    <main>
+      <section class="cover" id="lift">
+        <div>
+          <small>Mosaic Mill · Runtime workshop</small>
+          <h1>Suirin Tile Lift</h1>
+          <p>
+            <strong>When should an agent keep going?</strong> Michi hears the
+            same crank four times. Four tiles might reach the bridge, or one
+            tile might still be slipping.
+          </p>
+          <p>
+            <b>You’ll learn</b> to read a tool result, measure progress, and
+            decide when to continue, switch tools, wait or ask for help.
+          </p>
+          <a class="primary" href="#workbench">Turn the wheel ↓</a>
+        </div>
+        <img
+          src="assets/mosaic-mill.webp"
+          width="960"
+          height="640"
+          alt="Michi and Koko work the waterwheel and ferry bright ceramic tiles across the mill canal."
+        />
+      </section>
+      <section id="workbench" aria-labelledby="order-title">
+        <div class="section-head">
+          <div>
+            <small>Day shift · Six orders</small>
+            <h2 id="order-title">Loading the mill order…</h2>
+          </div>
+          <output id="charms">0 / 7 charms</output>
+        </div>
+        <nav id="orders" aria-label="Choose a practice order"></nav>
+        <p id="assignment"></p>
+        <div class="millboard">
+          <div class="machine">
+            <div class="sign">
+              <span>Michi’s wheel</span><span id="belt">Main belt</span>
+            </div>
+            <button
+              class="wheel-action"
+              data-move="step"
+              aria-label="Turn the wheel for one agent turn"
+            >
+              <span class="flywheel"><i></i></span><b>Turn the wheel</b></button
+            ><i class="cat michi" aria-hidden="true"></i
+            ><i class="cat koko" aria-hidden="true"></i>
+            <div class="water"></div>
+          </div>
+          <div class="rackside">
+            <small>Bridge order</small>
+            <h3 id="rack-count"></h3>
+            <div id="tiles" aria-hidden="true"></div>
+            <p id="position"></p>
+            <div class="budgets">
+              <span id="clock"></span><span id="decisions"></span>
+            </div>
+          </div>
+        </div>
+        <div class="moves">
+          <button data-move="switch">
+            Engage spare belt <small>2 ticks</small></button
+          ><button data-move="wait">
+            Wait for kiln <small>1 decision</small></button
+          ><button data-move="hand">Call the keeper</button>
+        </div>
+        <div id="signal" role="status" aria-live="polite"></div>
+        <div class="moves page-moves">
+          <button id="retry">Restart this order</button
+          ><button id="advance" hidden>Next order →</button>
+        </div>
+        <section class="receipt" aria-label="One agent turn">
+          <h3>Follow the last turn</h3>
+          <ol class="flow">
+            <li>
+              <small>Harness dispatches</small><b id="trace-tool">Ready</b>
+            </li>
+            <li>
+              <small>Tool returns</small
+              ><b id="trace-result">Waiting for first move</b>
+            </li>
+            <li>
+              <small>Runtime measures</small
+              ><b id="trace-progress">0 progress marks</b>
+            </li>
+          </ol>
+          <p id="ticket"></p>
+        </section>
+        <details class="gauges" open>
+          <summary>Which rule would ring the stall bell?</summary>
+          <p>
+            Each lamp watches the same receipts. Two identical calls can fill
+            two slots. A two-step cycle needs four turns to repeat twice.
+          </p>
+          <ul id="lamps"></ul>
+        </details>
+        <details class="receipts">
+          <summary>Open the receipt book</summary>
+          <ol id="history"></ol>
+        </details>
+      </section>
+      <section id="night">
+        <div class="section-head">
+          <div>
+            <small>Night shift · Expert challenge</small>
+            <h2>Write Koko’s mill rulebook</h2>
+          </div>
+        </div>
+        <p>
+          Choose one policy for eight different orders. Earn the brass wheel by
+          delivering all six reachable orders and handing the two unfinishable
+          jobs to the keeper before either budget expires.
+        </p>
+        <form id="rulebook">
+          <label>Ring the alarm for<select id="detector"></select></label
+          ><label
+            >Patience<select id="patience">
+              <option value="2">2 repetitions or turns</option>
+              <option value="3">3 repetitions or turns</option>
+              <option value="4">4 repetitions or turns</option>
+            </select></label
+          ><label>At an alarm<select id="response"></select></label
+          ><label>With a live kiln ticket<select id="waiting"></select></label
+          ><button class="primary">Run the night shift</button>
+        </form>
+        <div id="audit" aria-live="polite"></div>
+        <button id="download" hidden>Download this Python rulebook</button>
+        <p id="file-status" role="status"></p>
+      </section>
+      <section class="lesson">
+        <small>Outside the mill</small>
+        <h2>A customer is waiting for a parcel</h2>
+        <p>
+          A support agent calls <code>read_next_page</code> four times. Page
+          numbers 1, 2, 3 and 4 with new shipments are progress. Four copies of
+          page 1 leave the search stuck. Compare the cursor and the new records
+          before spending another turn.
+        </p>
+        <p>
+          A tracking export can also return a job ID. If the pickup desk closes
+          at tick 7 and the export is due at 13, hand the case to the next shift
+          with its job ID. A valid ticket answers “Is there a job?” Its due time
+          helps answer “Can we finish this shift?”
+        </p>
+        <div data-lesson-guide></div>
+        <p>
+          <a href="field-note-96.html"
+            >Read the illustrated field letter and sources →</a
+          >
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="mill.html">Mosaic Mill yard</a
+      ><a href="school.html#roadmap">Beginner to expert curriculum</a
+      ><a href="letters.html">Field letters</a>
+    </footer>
+  </body>
+</html>

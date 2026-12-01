@@ -85,6 +85,23 @@ const loop = [
   "Decide or stop",
 ];
 
+// Let a new player follow the same parcel through each component before the picnic.
+const wantsParcelTrace = () => new URLSearchParams(location.search).get("example") === "parcel";
+const parcelSteps = [
+  ["Goal", "Koko asks where to collect parcel B17. Success means giving her a verified pickup place and time.", "Give the goal to the model"],
+  ["Model", "The language model receives the goal and available tools. It proposes read_scan(B17). Someone still needs to run that function.", "Send the proposed call to the harness"],
+  ["Harness", "The code around the model checks that B17 belongs to Koko and read_scan is allowed. It dispatches that call.", "Run the carrier tool"],
+  ["Tool and observation", "The carrier tool returns a scan: “B17 is at Willow Desk.” The observation gives the next turn a place to look.", "Checkpoint the case"],
+  ["Runtime", "The runtime stores the order, goal and scan. Koko can resume this same case after Michi’s shift ends.", "Reopen B17 for the next turn"],
+  ["Next decision", "The model can now propose read_hours(Willow Desk). The tool returns “open until 17:00.” Koko has both the place and time, so the run can stop.", "Trace the parcel again"],
+];
+function parcelTrace(index) {
+  const [role, example, next] = parcelSteps[index];
+  return '<div class="parcel-parts" aria-label="Agent components">' +
+    parcelSteps.map(([name], i) => '<span' + (i === index ? ' aria-current="step"' : '') + '>' + name + '</span>').join('<i aria-hidden="true"> → </i>') +
+    '</div><p id="parcel-observation" role="status"><b>' + role + '.</b> ' + example +
+    '</p><button type="button" data-parcel="' + ((index + 1) % parcelSteps.length) + '">' + next + '</button>';
+}
 function draw(focus = false) {
   const s = scenes[step],
     d = days[day];
@@ -219,7 +236,7 @@ function draw(focus = false) {
     "</h2><p>" +
     data[1] +
     "</p></div></div>" +
-    (s === "sign" ? '<section class="shift-prologue"><h3>Why build an agent?</h3><p>Koko’s lunchbox has moved. A model can write the picnic sign from known facts. Finding the box takes a lookup, a decision based on the result, and a check that the right box came back.</p><details><summary>See the same problem with a real parcel</summary><ol><li><b>Goal.</b> Find where the customer can collect order B17.</li><li><b>Model.</b> Propose looking up B17.</li><li><b>Harness and tool.</b> Check access, call the carrier, and return its scan.</li><li><b>Runtime.</b> Keep the order and scan together across turns.</li><li><b>Next decision.</b> If the scan names a pickup desk, look up its hours. Stop when the customer has a verified place and time.</li></ol></details></section>' : "") +
+    (s === "sign" || wantsParcelTrace() ? '<section class="shift-prologue"><h3>Why build an agent?</h3><p>Koko’s lunchbox has moved. A model can write the picnic sign from known facts. Finding the box takes a lookup, a decision based on the result, and a check that the right box came back.</p><details id="parcel-blueprint"' + (wantsParcelTrace() ? ' open' : '') + '><summary>Trace the agent through a parcel pickup</summary><div id="parcel-trace">' + parcelTrace(0) + '</div></details></section>' : "") +
     diagram +
     (batch === 3
       ? '<div class="shift-runtime' +
@@ -263,6 +280,13 @@ function openShift() {
   draw(true);
 }
 stage.addEventListener("click", (event) => {
+  const parcelButton = event.target.closest("[data-parcel]");
+  if (parcelButton) {
+    const trace = stage.querySelector("#parcel-trace");
+    trace.innerHTML = parcelTrace(Number(parcelButton.dataset.parcel));
+    trace.querySelector("button").focus({ preventScroll: true });
+    return;
+  }
   const action = event.target.closest("[data-shift]")?.dataset.shift;
   if (!action) return;
   const d = days[day];
@@ -304,6 +328,11 @@ stage.addEventListener("click", (event) => {
     stage.querySelector(".shift-message").textContent = message;
     return;
   }
+  if (wantsParcelTrace()) {
+    const url = new URL(location.href);
+    url.searchParams.delete("example");
+    history.replaceState(null, "", url);
+  }
   message = "";
   if (action === "replay") {
     day = 1 - day;
@@ -328,6 +357,7 @@ dialog.addEventListener("close", () => {
   const url = new URL(location.href);
   if (url.searchParams.get("lesson") === "first-shift") {
     url.searchParams.delete("lesson");
+    url.searchParams.delete("example");
     history.replaceState(null, "", url);
   }
   if (start.offsetParent) start.focus({ preventScroll: true });

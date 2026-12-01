@@ -260,9 +260,9 @@
 .shift-prologue {margin: .65rem 0; padding: .65rem .9rem; border-left: 4px solid #ad763a; background: #fff0cc; border-radius: .4rem;}
 .shift-prologue h3, .shift-prologue p {margin: 0 0 .35rem;}
 .shift-prologue summary {font-weight: 750; cursor: pointer; color: #3d5544;}
-.shift-prologue ol {padding-left: 1.35rem; margin-bottom: .25rem;}
 
-.shift-prologue ol {list-style:none;counter-reset:parcel;padding-left:0;}
-.shift-prologue li {position:relative;counter-increment:parcel;padding:0 0 .45rem 1.8rem;}
-.shift-prologue li::before {content: counter(parcel);position:absolute;left:0;top:0;width:1.3rem;height:1.3rem;border-radius:50%;text-align:center;line-height:1.3rem;font-weight:bold;font-size:.82rem;background:#48634c;color:white;}
-.shift-prologue li:not(:last-child)::after {content:"";position:absolute;left:.6rem;top:1.32rem;bottom:.06rem;border-left:2px solid #b4b88a;}
+
+.parcel-parts {display:flex;flex-wrap:wrap;align-items:center;gap:.22rem;margin:.6rem 0;color:#554530;font-size:.8rem}
+.parcel-parts span {border:1px solid #b9aa8a;border-radius:5px;background:#fff7e1;padding:.15rem .35rem}
+.parcel-parts [aria-current=step] {background:#345649;color:white;font-weight:800}
+#parcel-trace button {margin:.25rem 0;min-height:36px}

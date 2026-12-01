@@ -1,0 +1,9 @@
+Release 96 · Suirin Tile Lift and the first parcel trace
+
+PASS python3 build.py and python3 proof/quality.py. The build validates the thirteen-unit curriculum, course links and game placements.
+PASS ruff check --isolated --no-cache dist/examples/suirin_wheel.py; node --check on the new browser game and the first picnic shift; git diff --check.
+PASS node proof/suirin-engine.mjs. All 90 rulebooks and 720 night orders match the independently executed Python filesystem mill, including every call, observation, timer, mark, end state and total. Checked rejected waits, deadlines, decision limits, positive press progress, alternating gates and post-recovery alarm reset.
+PASS proof/suirin.cjs, local Chromium desktop keyboard and 375 px touch. Six-step first parcel diagram, direct-link entry and return, physical street door, six day orders, two kinds of false alarm, failed polling and retry, reload mid-cycle, seven rewards, eight night traces, exact downloaded source and native execution, field letter, two study routes, neighbor and town stamp.
+PASS proof/first-shift.cjs --live and proof/school.cjs --live on the local server. Both first-shift routes, model/workflow/agent distinctions, four component definitions, restart, changed pickup location, four tiers, 13 units and the source library.
+PASS proof/study-doors.cjs --live, 268 lesson doors checked locally. PASS proof/tram.cjs --live, 89 game destinations and all four platforms.
+Reviewed the illustrated desktop and phone scenes, component trace, detector lamps, press and night shift. Five desktop and five phone screenshots. Captioned H.264 film, 1140 × 820, 19.1 seconds.

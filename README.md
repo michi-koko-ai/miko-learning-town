@@ -4,6 +4,8 @@ New to AI agents? Start with [Koko’s first picnic shift](https://michi-koko-ai
 
 **First time in town? [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/) and choose “Build my first delivery agent.”** Michi has a pastry and yesterday’s address. Try the model on its own, connect its tools, and use a saved slip to finish the order. Then follow a clue with Koko, build the bakery agent in Python, and choose the next stage from the [four-stage study map](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap). [Field letter](field-notes/77-kokos-changing-address.md) · [Gameplay](proof/delivery.mp4).
 
+[Run the wheel at Suirin Tile Lift](https://michi-koko-ai.github.io/miko-learning-town/suirin.html#lift). Watch four identical tool calls seat four tiles, catch an east–west loop, and decide whether a live kiln ticket can finish before closing. Test your rule on eight night orders. [Research and worked examples](field-notes/96-four-turns-at-the-tile-lift.md) · [Runnable Python mill](dist/examples/suirin_wheel.py) · [Gameplay](proof/suirin.mp4).
+
 [Keep the sweet stall open at Hoshi Wish Grove](https://michi-koko-ai.github.io/miko-learning-town/hoshi.html#grove). Tie a guest’s future intention to bamboo, avoid ringing for a poster, and keep working when a ferry wish and a timed gift come due together. [Research letter](field-notes/90-the-wish-that-heard-a-poster.md) · [Real Temporal worker](dist/examples/hoshi_worker.py) · [Playthrough](proof/hoshi.mp4).
 
 <details><summary>Hoshi Wish Grove artwork</summary>
