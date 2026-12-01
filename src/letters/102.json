@@ -1,0 +1,25 @@
+{
+  "example": "The plum box moved, the register closes at shift change and Koko needs the clue Michi saw. Unplug one part and predict what she can recover.",
+  "stages": [
+    {
+      "label": "Set the goal",
+      "detail": "Return the lunchbox whose owner and plum tag match Koko’s ticket."
+    },
+    {
+      "label": "Propose a move",
+      "detail": "The model proposes readSlip(Koko). A proposal alone leaves the shelf unchanged."
+    },
+    {
+      "label": "Check and read",
+      "detail": "The harness approves the scoped request. The register tool returns the Bookshop slip."
+    },
+    {
+      "label": "Save the case",
+      "detail": "The runtime checkpoints the clue so Koko’s new shift can recover it after the register closes."
+    },
+    {
+      "label": "Choose and stop",
+      "detail": "Koko follows the Bookshop clue and checks the receipt. When the keeper is missing, the baker takes over the investigation."
+    }
+  ]
+}

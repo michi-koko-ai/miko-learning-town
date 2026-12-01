@@ -1,0 +1,25 @@
+Four parts and a lost lunchbox · release 102
+
+The first town panel, the component inspector and the first playable case follow Koko's lunchbox. The bench uses the same move, propose and register functions as the main game. Its shift-change experiment serializes and reloads an in-memory case. The model is a deterministic stand-in. The browser stores earned repairs and commissions locally.
+
+Local acceptance
+  python3 build.py
+  python3 proof/quality.py
+  node --check dist/picnic-parts.mjs
+  node --check dist/picnic-bench.mjs
+  git diff --check
+
+  node proof/picnic-parts.cjs
+    1100 × 820 keyboard and 375 × 812 touch. Entered from the canonical town and curriculum. Verified all four live component definitions, prediction before trace reveal, feedback after a wrong answer, the four distinct failure points and their repaired controls, progress across a reload, three new commissions, earned mechanic bell and links to the illustrated field letter.
+    Fifteen configurations across three case days. Four missing parts each lost the receipt. Intact cases returned the plum box at Bookshop, the moon box at Ferry, or a human handoff for the blank keeper field.
+
+  node proof/bakery-parade.cjs --live
+    Existing first workshop retained all three endings, saved progress and changed-register play. Four course plans and 13 units verified. Both viewport checks passed.
+  node proof/school.cjs --live
+    Four tiers, 13 first readings, 78 core placements, full source shelf, course return, cold-start component definitions and Python download passed.
+  node proof/echoden.cjs --live
+    Town component links, five dungeon floors, retry, resume, reward, return and downloadable example passed at both viewport sizes.
+
+Browser commands used TOWN_URL pointing to the local static server and NODE_PATH pointing to an installed Playwright. The --live option disables recording during regression checks.
+Demo: proof/picnic-parts.mp4, H.264, 1100 × 820, 23.92 seconds with captions.
+Seven frames per viewport show arrival, bench, stalled dispatch, lost clue, restored run, an unfamiliar job and the bell. The desktop film and mobile evidence were visually reviewed.

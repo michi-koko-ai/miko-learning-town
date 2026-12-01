@@ -1,3 +1,5 @@
+import { createPartsTray } from "./picnic-parts.mjs?v=102";
+
 // The stand-in model proposes a call. Only the harness can dispatch the local town tools.
 const shifts = [
   { tag: "plum", keeper: "bookshop", desk: "Bookshop" },
@@ -114,6 +116,56 @@ export function move(state, action) {
   next.stage++;
   return { state: next, feedback: "" };
 }
+// A trial reuses the playable agent's decisions and tools. Each shift has one register read.
+export function runPartsTrial(day, unplugged = null) {
+  let state = move(startCase(day), "match").state;
+  const trace = ["Goal pinned · find Koko’s matching lunchbox."];
+  const stop = (end, note) => ({ end, trace: [...trace, note], receipt: null });
+  if (unplugged === "model")
+    return stop(
+      "goal",
+      "The goal is here. The empty model socket supplies no proposed move.",
+    );
+  state = move(state, "propose").state;
+  trace.push("Model → readSlip(Koko) proposed.");
+  if (unplugged === "harness")
+    return stop(
+      "proposal",
+      "The call is on paper. With the harness unplugged, nobody checks or dispatches it.",
+    );
+  state = move(state, "scope").state;
+  trace.push("Harness → Koko’s ticket is allowed. Dispatch the lookup.");
+  if (unplugged === "tool")
+    return stop(
+      "missing",
+      "The register tool is unplugged. The lookup has no reader to return a slip.",
+    );
+  state = move(state, "run").state;
+  trace.push("Tool → " + state.observation.text);
+  // The next worker starts with only the persisted case, after the register has closed.
+  const checkpoint =
+    unplugged === "checkpoint"
+      ? null
+      : JSON.stringify(move(state, "save").state);
+  if (!checkpoint)
+    return stop(
+      "lost",
+      "Shift change → the new worker finds no saved clue and the register has closed.",
+    );
+  state = JSON.parse(checkpoint);
+  trace.push(
+    "Runtime → restored this case and its clue after the shift change.",
+  );
+  const action = propose(state);
+  state = move(state, action.keeper || "askBaker").state;
+  state = move(state, action.keeper ? "close" : "handoff").state;
+  trace.push("Stop → " + state.receipt);
+  return {
+    end: action.keeper ? "returned" : "handoff",
+    trace,
+    receipt: state.receipt,
+  };
+}
 const scripts = [
   [
     "Give your agent a goal",
@@ -209,6 +261,7 @@ function restore() {
 export function createBench(stage, enterPractice) {
   let { state, earned, history } = restore(),
     stored = true;
+  const tray = createPartsTray(stage, runPartsTrial);
   function persist() {
     try {
       localStorage.setItem(
@@ -316,6 +369,8 @@ export function createBench(stage, enterPractice) {
           " · Local simulation with a scripted model</p>") +
       (stored ? "" : "<p>Checkpoint available for this tab only.</p>") +
       "</section>";
+    const board = stage.querySelector(".bench-board");
+    tray.mount(board, day);
     stage.querySelector("#shift-title").focus({ preventScroll: true });
     stage.closest("dialog").scrollTop = 0;
   }

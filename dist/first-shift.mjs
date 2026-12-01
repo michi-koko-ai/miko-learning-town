@@ -1,4 +1,4 @@
-import { createBench } from "./picnic-bench.mjs?v=99";
+import { createBench } from "./picnic-bench.mjs?v=102";
 const key = "miko-picnic-first-shift-v1";
 const dialog = document.querySelector("#first-shift");
 const stage = document.querySelector("#shift-stage");
@@ -367,6 +367,7 @@ const benchStart = document.getElementById("bench-start");
 const bench = createBench(stage, () => {
   const url = new URL(location.href);
   url.searchParams.set("lesson", "first-shift");
+  url.searchParams.delete("lab");
   history.replaceState(null, "", url);
   draw(true);
 });
@@ -396,6 +397,7 @@ dialog.addEventListener("close", () => {
   const url = new URL(location.href);
   if (url.searchParams.get("lesson") !== "workbench") return;
   url.searchParams.delete("lesson");
+  url.searchParams.delete("lab");
   history.replaceState(null, "", url);
   if (benchStart?.offsetParent) benchStart.focus({preventScroll:true});
 });
