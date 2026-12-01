@@ -303,6 +303,11 @@ const TownTrail = (() => {
         ['Harnesses', 'Foundations'], 'bazaar.html#' + id,
         () => raw('miko-bazaar-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(OnsenBook)) {
+      add(room.name, room.topic, 'Patchwork Onsen', ranks.indexOf(room.rank),
+        ['Harnesses', 'Evaluation'], 'onsen.html#' + id,
+        () => raw('miko-onsen-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };

@@ -1,0 +1,280 @@
+body {
+  background: #f8f0df;
+  color: #3d3438;
+}
+header,
+footer {
+  background: #48364b;
+}
+main {
+  max-width: 1060px;
+}
+.hero {
+  background: #987576 url('assets/patchwork-onsen.webp') 50% 49% / cover;
+  border-radius: 20px;
+}
+.hero-box {
+  background: linear-gradient(transparent, rgba(52, 35, 49, 0.9) 48%);
+  padding-top: 90px;
+}
+.hero .btn {
+  display: inline-flex;
+  background: #ffdfa1;
+  color: #4e3540;
+}
+.room-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+}
+.room-head h1 {
+  font-size: clamp(32px, 5vw, 55px);
+}
+.room-head img {
+  width: clamp(74px, 12vw, 132px);
+}
+.rooms {
+  margin: 6px 0;
+}
+.rooms a {
+  padding: 7px 13px;
+}
+.overline,
+.rank {
+  font-size: 0.82rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: bold;
+  color: #794757;
+}
+.board {
+  box-shadow: 0 4px 0 #d5bda7;
+  margin-bottom: 16px;
+}
+.board h2 {
+  font-size: clamp(21px, 3.5vw, 32px);
+}
+.slip,
+.status {
+  background: #fae6d4;
+  border-left: 4px solid #b35d57;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 10px 0;
+}
+.echo {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin: 0.8rem 0;
+  padding: 14px;
+  border: 2px solid #a66355;
+  border-radius: 12px;
+  background: linear-gradient(125deg, #f1ddbb, #f6e5de);
+}
+.echo img {
+  width: clamp(54px, 10vw, 105px);
+  height: auto;
+}
+.echo button {
+  background: #fff6d9;
+}
+.echo h3 {
+  color: #81483f;
+}
+.slip strong {
+  display: block;
+}
+.status {
+  background: #e8f0df;
+  border-color: #567763;
+  min-height: 45px;
+}
+.benches,
+.ledger,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 12px 0;
+}
+.benches article,
+.ledger span {
+  flex: 1 1 120px;
+  background: #eee4da;
+  border-radius: 10px;
+  padding: 10px;
+}
+.ledger b {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+}
+.testlist div {
+  border-bottom: 1px solid #ddc9b4;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px;
+}
+.testlist span {
+  margin-left: auto;
+}
+.cards a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.ticket:hover {
+  background: #faecda;
+}
+.ticket .rank {
+  display: block;
+}
+.ticket h3 {
+  margin: 0.22em 0;
+}
+.field,
+.side {
+  margin: 14px 0;
+}
+.gift {
+  background: #f6db9f;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+.bath-stage {
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid #a18c79;
+  background: #b9dbd1;
+  border-radius: 12px;
+}
+.bath-stage canvas {
+  display: block;
+  max-width: 100%;
+  touch-action: manipulation;
+}
+.bath-stage [hidden] {
+  display: none;
+}
+.bath-grid {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  background: #88c0bc;
+  align-items: stretch;
+}
+.bath-grid > * {
+  min-width: 0;
+  aspect-ratio: 1.22;
+  line-height: 1;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: clamp(12px, 2.4vw, 25px);
+}
+.bath-grid .land {
+  background: #bdc9a2;
+}
+.bath-grid .bridge {
+  background: #d8a572;
+}
+.bath-grid .current {
+  background: #ffe197;
+}
+.bath-grid .water {
+  background: linear-gradient(165deg, #8fc5bf, #9ed0c5);
+}
+.stationbar,
+.pad,
+.settings,
+.commands {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0.65rem 0;
+}
+.pad button {
+  min-width: 42px;
+}
+.settings label {
+  display: grid;
+  font-size: 0.87rem;
+  font-weight: bold;
+}
+.settings select {
+  font: inherit;
+  padding: 6px;
+  border-radius: 6px;
+  background: #fff9ec;
+  color: #443a3b;
+}
+.meterline {
+  background: #4c3d50;
+  color: #fff0d3;
+  padding: 8px 12px;
+  border-radius: 7px;
+  margin-bottom: 8px;
+}
+.actions button,
+.commands button,
+.stationbar button {
+  padding: 7px 10px;
+}
+.quilt {
+  width: min(100%, 460px);
+  display: block;
+  margin: 12px auto;
+  border-radius: 8px;
+}
+.side a {
+  display: inline-block;
+}
+.board a:focus-visible,
+.rooms a:focus-visible {
+  outline: 3px solid #854328;
+}
+code {
+  word-break: break-all;
+}
+.shift {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 650px) {
+  header {
+    align-items: flex-start;
+  }
+  .rooms a {
+    padding: 6px 8px;
+  }
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .room-head img {
+    width: 67px;
+  }
+  .ticket {
+    padding: 12px;
+  }
+  .board {
+    padding: 12px;
+  }
+  .settings {
+    gap: 8px;
+  }
+  .stationbar button {
+    font-size: 0.88rem;
+  }
+  .ledger span {
+    flex: 1 1 73px;
+  }
+}
+@media (max-width: 385px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
