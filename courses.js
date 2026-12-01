@@ -14,6 +14,20 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    puppeteer: {
+      name: 'Computer-use puppeteer',
+      image: 'puppet-arcade.webp',
+      summary: 'Move from a picture of a puppet string to an observed effect and a sealed four-beat performance.',
+      project: 'Print an animated puppet show and inspect its version-bound approvals, ambiguous replies and reconciled booth receipts.',
+      steps: [
+        ['index.html#play/q01', 'Observe conflicting information before deciding what to do.'],
+        ['puppet.html#pins', 'Aim in a model image and map the point into the executor’s coordinate space.'],
+        ['puppet.html#wings', 'Distinguish painted props from actionable tree references.'],
+        ['puppet.html#cue', 'Wait for a scene change, discard an obsolete cue and observe the bow.'],
+        ['ticket.html#counter', 'Compare a guest’s request with the actual recorded side effect.'],
+        ['puppet.html#press', 'Direct a show and reconcile two booths with different outcomes after a lost reply.'],
+      ],
+    },
     keeperlight: {
       name: 'Lighthouse keeper',
       image: 'long-scroll-lighthouse.webp',
