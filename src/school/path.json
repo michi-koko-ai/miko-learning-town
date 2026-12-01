@@ -311,6 +311,24 @@
       "type": "first-party model card",
       "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M",
       "learn": "Inspect the model used for the dungeon’s teacher-forced token measurements and its published training scope."
+    },
+    "mem0_memory": {
+      "title": "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2504.19413",
+      "learn": "Background on agent memory extraction and updates. The shrine’s revision and cleanup protocol is its own teaching design."
+    },
+    "sqlite_fts5": {
+      "title": "SQLite FTS5 · Maintaining consistent content and indexes",
+      "type": "official documentation",
+      "url": "https://sqlite.org/fts5.html#external_content_table_pitfalls",
+      "learn": "An index and the source it represents can disagree if writes are not synchronized. The shrine uses a separate contentful FTS5 table to make that gap visible."
+    },
+    "prov_derivation": {
+      "title": "W3C PROV-DM · Derivation",
+      "type": "official documentation",
+      "url": "https://www.w3.org/TR/prov-dm/#term-derivation",
+      "learn": "Trace which source entities contributed to a derived item. The shrine records source IDs and revisions for each summary."
     }
   },
   "units": [
@@ -549,7 +567,16 @@
         "google_agents",
         "anthropic_context",
         "memgpt",
-        "memgpt_talk"
+        "memgpt_talk",
+        "mem0_memory",
+        "sqlite_fts5",
+        "prov_derivation"
+      ],
+      "labs": [
+        {
+          "url": "shrine.html#shrine",
+          "title": "Trace a forgotten nickname at Forget-Me-Not Paper Shrine"
+        }
       ]
     },
     {

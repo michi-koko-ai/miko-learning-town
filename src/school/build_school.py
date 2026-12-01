@@ -44,7 +44,7 @@ def build_school(script_tags, trail):
     (DIST / "school-path.js").write_text("window.StudyPath = " + pack(path) + ";\n")
     template = (SRC / "school.template.html").read_text()
     (DIST / "school.html").write_text(template.replace("__CATALOG_SCRIPTS__", script_tags).replace("__TRAIL_DATA__", pack(trail)))
-    for example in ("bakery_agent.py", "fold_chat_ribbon.py", "clocktower_runtime.py", "lantern_trio.py", "score_ink_runes.py"):
+    for example in ("bakery_agent.py", "fold_chat_ribbon.py", "clocktower_runtime.py", "lantern_trio.py", "score_ink_runes.py", "forget_me_not.py"):
         shutil.copyfile(ROOT / "examples" / example, DIST / "examples" / example)
     # Each game has its own layout. Load the shared orientation before the return-ticket controller.
     marker = '<script defer src="course-ticket.js"></script>'

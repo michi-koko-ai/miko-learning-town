@@ -6,6 +6,8 @@ New to agents? [Build your first bakery agent](https://michi-koko-ai.github.io/m
 
 Begin on a sunny street with Michi and Koko. Every learning stop has an address and a primary concept. Visit the houses, walk across the river bridges and follow the four districts from beginner to expert.
 
+[Walk through Forget-Me-Not Paper Shrine](https://michi-koko-ai.github.io/miko-learning-town/shrine.html#shrine). Run real SQLite searches, protect Fig’s rabbit, and race a delayed memory update in two orders. [Field letter](field-notes/52-two-beans-and-one-paper-crane.md) · [Runnable Python memory store](examples/forget_me_not.py).
+
 [Descend the Inkcap Spellbook Dungeon](https://michi-koko-ai.github.io/miko-learning-town/ink.html#book). Visit three creatures, inspect real token scores, and decide which tool examples earn a page in the ink dragon’s book. [Field letter](field-notes/51-the-dragon-that-already-knew-red.md) · [Reproduce the measurements](examples/score_ink_runes.py).
 
 [Conduct the Orchard Lantern Trio](https://michi-koko-ai.github.io/miko-learning-town/trio.html#stage). Cue three scouts and see how a failed worker changes its siblings under three real Python concurrency policies. [Field letter](field-notes/50-three-scouts-and-one-borrowed-lamp.md) · [Runnable rehearsal](examples/lantern_trio.py).

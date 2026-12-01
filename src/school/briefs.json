@@ -2023,5 +2023,14 @@
     "problem": "A register returns the right color, but the call already contains the word red. Should a model learn from that tool-call annotation?",
     "mechanism": "Score the same known continuation with no call, an empty call and the answered call. Keep the annotation when the result reduces weighted token loss enough beyond the stronger baseline.",
     "example": "The red-lantern story scores 2.888 nats with no call, 2.289 with an empty call and 2.376 with the result. The result does worse than the empty call and fails the 0.200-nat cutoff."
+  },
+  "shrine.html#shrine": {
+    "name": "Forget-Me-Not Paper Shrine",
+    "area": "Forget-Me-Not Paper Shrine",
+    "level": 2,
+    "goal": "Remove a guest memory from live agent recall",
+    "problem": "Koko asks the town to forget her former nickname, Bean. The memory has a search copy and a derived summary. Fig has a rabbit called Bean, and an indexing worker still carries an old copy of Koko’s note.",
+    "mechanism": "Retire a specific fact, check search hits against its current revision, rebuild dependent summaries, and reject delayed writes that still carry an older revision.",
+    "example": "After K-1 is retired, the search index can still return Bean for Koko. Guarded recall finds no match. Fig’s separate rabbit record and Koko’s plum-tea preference survive."
   }
 }

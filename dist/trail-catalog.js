@@ -361,6 +361,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Planning'], 'trio.html#stage', () => raw('miko-orchard-trio-v1/stamp/stage') === true);
     add('Inkcap Spellbook Dungeon', 'Toolformer-style training-example filtering with measured token losses', 'Inkcap Spellbook Dungeon', 3,
       ['Harnesses', 'Evaluation'], 'ink.html#book', () => raw('miko-ink-dungeon-v1/stamp/book') === true);
+    add('Forget-Me-Not Paper Shrine', 'Scoped forgetting, summary provenance and delayed memory writes', 'Forget-Me-Not Paper Shrine', 2,
+      ['Memory', 'Harnesses'], 'shrine.html#shrine', () => raw('miko-shrine-v1/stamp/shrine') === true);
     return entries;
   }
   return { ranks, collect };

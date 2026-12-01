@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Forget-Me-Not Paper Shrine · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <link rel="stylesheet" href="shrine.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="vendor/sqlite-3510000/sqlite3.js"></script>
+    <script defer src="shrine-store.js"></script>
+    <script defer src="shrine-game.js"></script>
+    <script defer src="shrine-lesson.js"></script>
+    <script defer src="shrine.js"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Shrine navigation">
+        <a href="school.html#unit/route-05">Memory unit</a
+        ><a href="post.html">Twin Moon Post Office</a><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main>
+      <section class="shrine-title">
+        <p class="eyebrow">Advanced · Agent memory</p>
+        <h1>Forget-Me-Not Paper Shrine</h1>
+        <p>
+          “Could you forget my old nickname, Bean?” Koko asks. Fig’s rabbit is called Bean too. Find
+          the right slip, follow its copies across the garden, and earn a paper-crane charm.
+        </p>
+      </section>
+      <div class="grounds">
+        <section class="map" id="map" aria-label="Walkable shrine grounds">
+          <button type="button" data-walk="desk">Guestbook</button
+          ><button type="button" data-walk="garden">Search garden</button
+          ><button type="button" data-walk="bridge">Courier bridge</button
+          ><span class="cats"><i></i><i></i></span><span id="charm"></span>
+        </section>
+        <section class="panel mission">
+          <p class="eyebrow" id="chapter">Opening the guestbook</p>
+          <h2 tabindex="-1" id="task">Unfolding the shrine papers…</h2>
+          <p id="prompt"></p>
+          <div id="moves"></div>
+          <form id="probe" hidden>
+            <fieldset>
+              <legend>Search the town notes</legend>
+              <label
+                >Guest
+                <select name="guest">
+                  <option>Koko</option>
+                  <option>Fig</option>
+                </select></label
+              ><label
+                >Word or phrase <input name="term" maxlength="70" value="Bean" required /></label
+              ><label
+                >Reader
+                <select name="channel">
+                  <option value="index">Index only</option>
+                  <option value="recall">Agent recall</option>
+                </select></label
+              ><button type="submit">Search the petals</button>
+            </fieldset>
+          </form>
+          <p id="feedback" role="status" aria-live="polite"></p>
+          <div id="stamps" aria-label="Collected evidence"></div>
+        </section>
+      </div>
+      <section class="panel">
+        <h2>Follow the memory</h2>
+        <p id="sqlite-version"></p>
+        <div id="ledgers"></div>
+      </section>
+      <details class="panel">
+        <summary>Walk through one forgetting request</summary>
+        <div id="shrine-flow"></div>
+      </details>
+      <section class="panel">
+        <h2>Build the memory store</h2>
+        <p>
+          SQLite runs in this browser tab. The search garden has a separate FTS5 index, and each
+          summary records its source IDs and revisions. A queued job carries the revision it read.
+          You can run a second implementation in Python and inspect the same request.
+          <a href="examples/forget_me_not.py" download>Download the standalone example</a>
+        </p>
+        <pre>python3 forget_me_not.py</pre>
+        <p>
+          The shrine tests live recall, queued work, summary rebuilding, and search-index cleanup.
+          Backups, database-file erasure, and model weights are outside the shrine’s measured scope.
+        </p>
+        <ul id="references"></ul>
+      </section>
+    </main>
+    <footer>
+      <a href="school.html#unit/route-05">Return to the memory unit</a
+      ><a href="field-note-52.html">Letter from the shrine</a>
+    </footer>
+  </body>
+</html>

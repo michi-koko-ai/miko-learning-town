@@ -1,0 +1,21 @@
+{
+  "example": "Koko’s guestbook slip K-1 and Fig’s rabbit slip F-1 both contain Bean. A paper crane is carrying an old copy of K-1.",
+  "stages": [
+    {
+      "label": "Scope the request",
+      "detail": "Match Koko and K-1. Advance the source revision to 2 and retire its text. Fig's independent rabbit slip stays live."
+    },
+    {
+      "label": "Read two ways",
+      "detail": "The raw index still finds Koko's old nickname. The agent checks the source and excludes the stale revision."
+    },
+    {
+      "label": "Rebuild",
+      "detail": "Follow each summary's ingredients. Rebuild Koko's summary from K-2, which still says she likes plum tea."
+    },
+    {
+      "label": "Check the courier",
+      "detail": "The queued job carries revision 1. Compare it with revision 2 and discard the outdated write. Verify both guests' surviving records."
+    }
+  ]
+}

@@ -194,5 +194,9 @@
   "ink.html": {
     "problem": "A team wants to fine-tune an assistant on tool traces. Some returns help predict the target answer, while others repeat hints that were already in the arguments.",
     "transfer": "Build matched comparisons with the same target tokens and model. Record each baseline and the filtering threshold, then evaluate the trained agent’s real task outcomes separately."
+  },
+  "shrine.html": {
+    "problem": "A support assistant stops reading an old customer preference from the main record, but a cached summary or delayed index update can still reintroduce it.",
+    "transfer": "Follow the specific fact through live reads, derived records and asynchronous writers. Check affected and unaffected guests separately, and state exactly which stores the receipt covers."
   }
 }

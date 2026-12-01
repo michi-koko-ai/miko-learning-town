@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[52 · Two Beans and one paper crane](52-two-beans-and-one-paper-crane.md) follows one nickname through live recall, derived summaries and a delayed index update.
+
 [51 · The dragon that already knew red](51-the-dragon-that-already-knew-red.md) compares three real language-model readings of the same dungeon page.
 
 [50 · Three scouts and one borrowed lamp](50-three-scouts-and-one-borrowed-lamp.md) compares who keeps working when a parallel worker fails.
