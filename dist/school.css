@@ -94,7 +94,7 @@ p {
   margin: 0.4rem 0 0.85rem;
 }
 .eyebrow,
-.unit summary small {
+.unit > summary small {
   display: block;
   color: #7d5329;
   font-size: 0.76rem;
@@ -201,7 +201,7 @@ summary:focus-visible {
 .rolegrid small,
 .intro small,
 .note,
-.unit summary small {
+.unit > summary small {
   color: #535a45;
 }
 .note {
@@ -271,7 +271,7 @@ summary:focus-visible {
   border-top: 1px solid #d3c3a0;
   padding: 0.25rem 0;
 }
-.unit summary {
+.unit > summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -279,14 +279,14 @@ summary:focus-visible {
   cursor: pointer;
   padding: 0.55rem 0.2rem;
 }
-.unit summary strong {
+.unit > summary strong {
   font-size: 1.14rem;
 }
-.unit summary > span:last-child {
+.unit > summary > span:last-child {
   white-space: nowrap;
   font-size: 0.82rem;
 }
-.unit summary > span:last-child:after {
+.unit > summary > span:last-child:after {
   content: ' ▾';
 }
 .unitbody {
@@ -395,7 +395,7 @@ pre {
   .unitbody {
     padding: 0.2rem;
   }
-  .unit summary strong {
+  .unit > summary strong {
     font-size: 1rem;
   }
   .flowstrip {
@@ -406,3 +406,29 @@ pre {
     font-size: 0.79rem;
   }
 }
+
+.unit-reader {
+  background: #f1edd6;
+  border-left: 3px solid #a27c43;
+  border-radius: 7px;
+  padding: 0.65rem 0.8rem;
+  margin: 0.8rem 0;
+}
+.unit-reader > b {
+  display: block;
+  color: #6b4f2b;
+}
+.unit-reader .ref {
+  display: inline-block;
+  margin: 0.32rem 0;
+}
+.unit-reader p {
+  margin: 0.15rem 0;
+}
+.extra-reading > summary {
+  cursor: pointer;
+  font-weight: 750;
+  padding: 0.5rem 0;
+}
+
+.unit-reader p strong {display:block;}

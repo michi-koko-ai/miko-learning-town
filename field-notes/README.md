@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[54 · Three guests at one inn](54-three-guests-at-one-inn.md) compares the project files three coding harnesses give their models.
+
 [53 · What counts as breakfast?](53-what-counts-as-breakfast.md) follows a first-time player from a model proposal to a bakery receipt.
 
 [52 · Two Beans and one paper crane](52-two-beans-and-one-paper-crane.md) follows one nickname through live recall, derived summaries and a delayed index update.

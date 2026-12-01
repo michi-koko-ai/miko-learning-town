@@ -21,7 +21,7 @@
     "hf_agents": {
       "title": "Hugging Face Agents Course",
       "type": "course",
-      "url": "https://huggingface.co/agents-course",
+      "url": "https://huggingface.co/learn/agents-course/en/unit0/introduction",
       "learn": "A practical introduction to models, messages, tools, actions, observations, frameworks, and a final agent project."
     },
     "openai_academy": {
@@ -335,6 +335,48 @@
       "type": "course lesson",
       "url": "https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure",
       "learn": "Follow one weather request from a proposed tool call through an observation to a grounded answer. At the bakery, compare two different tray observations for the same request."
+    },
+    "codex_project_files": {
+      "title": "OpenAI · Project instruction discovery",
+      "type": "official documentation",
+      "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+      "learn": "Trace root-to-working-directory precedence and configurable fallback names."
+    },
+    "pi_project_files": {
+      "title": "Pi 0.79.3 · Project context loader",
+      "type": "first-party source code",
+      "url": "https://github.com/earendil-works/pi/blob/v0.79.3/packages/coding-agent/src/core/resource-loader.ts",
+      "learn": "Inspect the versioned context loader and its ordered list of filenames."
+    },
+    "claude_project_files": {
+      "title": "Anthropic · How Claude Code loads instructions",
+      "type": "official documentation",
+      "url": "https://code.claude.com/docs/en/memory#how-claudemd-files-load",
+      "learn": "Distinguish startup instructions from files loaded when work reaches a subdirectory; check the documented AGENTS.md settings."
+    },
+    "langgraph_academy": {
+      "title": "Introduction to LangGraph · State and Memory",
+      "type": "course",
+      "url": "https://academy.langchain.com/courses/intro-to-langgraph",
+      "learn": "Module 2 follows a state schema through message filtering and summaries. Module 5 compares short-term state with a long-term store."
+    },
+    "dlai_agentic": {
+      "title": "DeepLearning.AI · Agentic AI",
+      "type": "course",
+      "url": "https://www.deeplearning.ai/courses/agentic-ai",
+      "learn": "Follow Andrew Ng’s research workflow and its component-level evaluation lab. Use the results to choose the step that needs attention."
+    },
+    "ms_multi": {
+      "title": "Microsoft AI Agents for Beginners · Multi-agent design patterns",
+      "type": "course lesson",
+      "url": "https://microsoft.github.io/ai-agents-for-beginners/08-multi-agent/",
+      "learn": "Identify tasks that benefit from several agents, then design a customer-support team and trace the interactions between its members."
+    },
+    "pagedattention": {
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "learn": "Study how fixed-size blocks store a sequence’s attention keys and values. Compare free capacity, block fragmentation, and the number of sequences the server can admit."
     }
   },
   "units": [
@@ -346,7 +388,7 @@
       "outcome": "Choose between a single model response, a fixed workflow and an agent. Draw the loop from a user goal to an observed tool result.",
       "example": "A support team can answer a fixed FAQ from a known page. A damaged-order investigation may need the helper to ask for a photo, read the order and choose its next action from that evidence.",
       "prerequisite": "Start with Michi’s First Agent School. The town exercises need no prior coding. For the optional Python build, know what a function and a dictionary are.",
-      "mastery": "Given three real tasks, choose workflow, agent, or no automation; justify each choice and label every event in a six-event read-only trace.",
+      "mastery": "For three new tasks, choose a single model response, a fixed workflow or an agent and explain your choice. Label the goal, model proposal, tool call, observation and stopping decision in a read-only trace.",
       "stops": [
         {
           "url": "index.html#play/q02",
@@ -396,7 +438,11 @@
           "url": "dojo.html#mat",
           "title": "Train an action policy at Rain Bell Dojo"
         }
-      ]
+      ],
+      "reading": {
+        "source": "hf_action_cycle",
+        "question": "Koko asks for one bun. Which event first tells her something the old menu could not tell her?"
+      }
     },
     {
       "id": "route-02",
@@ -438,7 +484,11 @@
         "openai_sdk",
         "anthropic_tools",
         "mcp"
-      ]
+      ],
+      "reading": {
+        "source": "anthropic_tools",
+        "question": "A tool reports “success.” What fields would Koko need to verify which guest and order it changed?"
+      }
     },
     {
       "id": "route-03",
@@ -480,7 +530,11 @@
         "berkeley_agents",
         "anthropic_context",
         "memgpt"
-      ]
+      ],
+      "reading": {
+        "source": "anthropic_context",
+        "question": "Two ferry notices disagree. Which details would you keep so the agent can tell which sailing each notice describes?"
+      }
     },
     {
       "id": "route-04",
@@ -526,14 +580,25 @@
         "openai_sdk",
         "hf_template",
         "sclar_format",
-        "pi_author"
+        "pi_author",
+        "codex_project_files",
+        "pi_project_files",
+        "claude_project_files"
       ],
       "labs": [
         {
           "url": "origami.html#pier",
           "title": "Fold a conversation aboard Origami Ferry"
+        },
+        {
+          "url": "ryokan.html#inn",
+          "title": "Pack measured project instructions at Rulebook Ryokan"
         }
-      ]
+      ],
+      "reading": {
+        "source": "codex_loop",
+        "question": "Follow one tool request. Which part proposes it, which part executes it, and how does its result reach the next model call?"
+      }
     },
     {
       "id": "route-05",
@@ -577,14 +642,19 @@
         "memgpt_talk",
         "mem0_memory",
         "sqlite_fts5",
-        "prov_derivation"
+        "prov_derivation",
+        "langgraph_academy"
       ],
       "labs": [
         {
           "url": "shrine.html#shrine",
           "title": "Trace a forgotten nickname at Forget-Me-Not Paper Shrine"
         }
-      ]
+      ],
+      "reading": {
+        "source": "langgraph_academy",
+        "question": "Read the state and memory module. If Koko changes her nickname, which current messages, summaries and stored facts might still contain the old one?"
+      }
     },
     {
       "id": "route-06",
@@ -626,7 +696,11 @@
         "react",
         "react_talk",
         "anthropic_agents"
-      ]
+      ],
+      "reading": {
+        "source": "react",
+        "question": "A locked gate interrupts a plan. Which observation would make the next action change? Find the corresponding turn in a town trace."
+      }
     },
     {
       "id": "route-07",
@@ -667,8 +741,13 @@
         "google_agents",
         "anthropic_evals",
         "tau_bench",
-        "tau_talk"
-      ]
+        "tau_talk",
+        "dlai_agentic"
+      ],
+      "reading": {
+        "source": "dlai_agentic",
+        "question": "Look for the component-level evaluation lab. If the helper gave the wrong answer, what independent check could separate a failed lookup from a failed reading of the result?"
+      }
     },
     {
       "id": "route-08",
@@ -712,14 +791,19 @@
         "berkeley_agents",
         "asyncio_tasks",
         "structured_concurrency",
-        "pycon_groups"
+        "pycon_groups",
+        "ms_multi"
       ],
       "labs": [
         {
           "url": "trio.html#stage",
           "title": "Conduct three parallel workers at Orchard Lantern Trio"
         }
-      ]
+      ],
+      "reading": {
+        "source": "ms_multi",
+        "question": "Two scouts return different sightings. Who owns the combined answer, and which parts of the search can run at the same time?"
+      }
     },
     {
       "id": "route-09",
@@ -761,7 +845,11 @@
         "mcp",
         "a2a",
         "claude_skills"
-      ]
+      ],
+      "reading": {
+        "source": "mcp",
+        "question": "A new bakery tool appears. Which messages discover its schema and invoke it, and which component decides whether the call is allowed?"
+      }
     },
     {
       "id": "route-10",
@@ -816,7 +904,11 @@
           "url": "hanami.html#cart",
           "title": "Recover two shop reservations at Hanami Picnic Cart"
         }
-      ]
+      ],
+      "reading": {
+        "source": "aws_idempotency",
+        "question": "The bakery recorded a hold, but the reply went missing. Which identifier should the caller reuse, and what result should the shop return?"
+      }
     },
     {
       "id": "route-11",
@@ -856,8 +948,13 @@
       "sources": [
         "stanford_cs336",
         "google_agents",
-        "openai_trace"
-      ]
+        "openai_trace",
+        "pagedattention"
+      ],
+      "reading": {
+        "source": "pagedattention",
+        "question": "Two guests generate replies of different lengths. When their key/value blocks share a fixed-size pool, what space can another request actually use?"
+      }
     },
     {
       "id": "route-12",
@@ -910,7 +1007,11 @@
           "url": "forge.html#gate",
           "title": "Spend twelve lanterns in Tanuki Patch Forge"
         }
-      ]
+      ],
+      "reading": {
+        "source": "swe_agent",
+        "question": "A coding agent proposes a patch. Which interface gives it feedback about the change, and what evidence would convince you the issue is fixed?"
+      }
     },
     {
       "id": "route-13",
@@ -959,7 +1060,11 @@
           "url": "ink.html#book",
           "title": "Filter training examples inside Inkcap Spellbook Dungeon"
         }
-      ]
+      ],
+      "reading": {
+        "source": "toolformer_filter",
+        "question": "A tool returns a correct fact. If the model already predicted the next words confidently, how much did the tool example improve their loss?"
+      }
     }
   ]
 }

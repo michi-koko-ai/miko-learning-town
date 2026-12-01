@@ -1,0 +1,45 @@
+{
+  "rooms": {
+    "lobby": "",
+    "kitchen": "kitchen",
+    "pantry": "kitchen/pantry",
+    "garden": "garden"
+  },
+  "scrolls": [
+    [
+      "fox",
+      "AGENTS.md",
+      "Stamp delivery slips with a fox."
+    ],
+    [
+      "moon",
+      "CLAUDE.md",
+      "Write the moon phase in the guestbook."
+    ],
+    [
+      "bowl",
+      "kitchen/AGENTS.md",
+      "Use a blue bowl for rice."
+    ],
+    [
+      "ladle",
+      "kitchen/AGENTS.override.md",
+      "Measure broth with the cedar ladle."
+    ],
+    [
+      "apron",
+      "kitchen/CLAUDE.md",
+      "Hang the plum apron at the kitchen door."
+    ],
+    [
+      "tea",
+      "kitchen/pantry/CLAUDE.md",
+      "Store tea on the highest pantry shelf."
+    ],
+    [
+      "bell",
+      "garden/AGENTS.md",
+      "Ring the garden bell before watering."
+    ]
+  ]
+}

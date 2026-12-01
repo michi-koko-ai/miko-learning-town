@@ -6,6 +6,8 @@ New to agents? [Play Koko’s breakfast order on Bakery Lane](https://michi-koko
 
 Begin on a sunny street with Michi and Koko. Every learning stop has an address and a primary concept. Visit the houses, walk across the river bridges and follow the four districts from beginner to expert.
 
+[Check in at Rulebook Ryokan](https://michi-koko-ai.github.io/miko-learning-town/ryokan.html#inn). Walk four rooms and pack six deliveries of project instructions. Compare measured Codex and Pi startup receipts with a documented Claude Code session. [Field letter](field-notes/54-three-guests-at-one-inn.md) · [Reproduce the loader measurements](examples/inspect_rulebooks.mjs).
+
 [Walk through Forget-Me-Not Paper Shrine](https://michi-koko-ai.github.io/miko-learning-town/shrine.html#shrine). Run real SQLite searches, protect Fig’s rabbit, and race a delayed memory update in two orders. [Field letter](field-notes/52-two-beans-and-one-paper-crane.md) · [Runnable Python memory store](examples/forget_me_not.py).
 
 [Descend the Inkcap Spellbook Dungeon](https://michi-koko-ai.github.io/miko-learning-town/ink.html#book). Visit three creatures, inspect real token scores, and decide which tool examples earn a page in the ink dragon’s book. [Field letter](field-notes/51-the-dragon-that-already-knew-red.md) · [Reproduce the measurements](examples/score_ink_runes.py).

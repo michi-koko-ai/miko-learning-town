@@ -1,0 +1,43 @@
+{
+  "codex": {
+    "version": "codex-cli 0.160.0",
+    "rooms": {
+      "lobby": [
+        "fox"
+      ],
+      "kitchen": [
+        "fox",
+        "ladle"
+      ],
+      "pantry": [
+        "fox",
+        "ladle"
+      ],
+      "garden": [
+        "fox",
+        "bell"
+      ]
+    }
+  },
+  "pi": {
+    "version": "0.79.3",
+    "rooms": {
+      "lobby": [
+        "fox"
+      ],
+      "kitchen": [
+        "fox",
+        "bowl"
+      ],
+      "pantry": [
+        "fox",
+        "bowl",
+        "tea"
+      ],
+      "garden": [
+        "fox",
+        "bell"
+      ]
+    }
+  }
+}

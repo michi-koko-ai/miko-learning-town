@@ -198,5 +198,9 @@
   "shrine.html": {
     "problem": "A support assistant stops reading an old customer preference from the main record, but a cached summary or delayed index update can still reintroduce it.",
     "transfer": "Follow the specific fact through live reads, derived records and asynchronous writers. Check affected and unaffected guests separately, and state exactly which stores the receipt covers."
+  },
+  "ryokan.html": {
+    "problem": "A coding helper misses a project convention that its owner expected to apply.",
+    "transfer": "Record the launch directory, harness version, settings and instruction files that actually entered context. Then test the resulting work against the convention."
   }
 }

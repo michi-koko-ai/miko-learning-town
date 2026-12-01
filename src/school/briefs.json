@@ -2032,5 +2032,14 @@
     "problem": "Koko asks the town to forget her former nickname, Bean. The memory has a search copy and a derived summary. Fig has a rabbit called Bean, and an indexing worker still carries an old copy of Koko’s note.",
     "mechanism": "Retire a specific fact, check search hits against its current revision, rebuild dependent summaries, and reject delayed writes that still carry an older revision.",
     "example": "After K-1 is retired, the search index can still return Bean for Koko. Guarded recall finds no match. Fig’s separate rabbit record and Koko’s plum-tea preference survive."
+  },
+  "ryokan.html#inn": {
+    "name": "Rulebook Ryokan",
+    "area": "Rulebook Ryokan",
+    "level": 1,
+    "goal": "Predict which project instructions enter a coding agent’s context",
+    "problem": "Koko left different cooking rules in the inn lobby, kitchen and pantry. Two coding agents start in the same pantry but receive different instructions.",
+    "mechanism": "Follow the launch directory and the harness’s filename rules. For an on-demand loader, also track the files the agent actually opens during the session.",
+    "example": "Codex loads the lobby AGENTS.md and the kitchen override. Pi loads the lobby and ordinary kitchen AGENTS.md files, then the pantry CLAUDE.md. The fixture starts with no configured Codex fallback filenames."
   }
 }

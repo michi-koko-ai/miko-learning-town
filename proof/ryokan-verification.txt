@@ -1,0 +1,2 @@
+PASS Desktop entered from the street, packed six ordered deliveries, rejected wrong files and ordering, resumed a half-packed bag, triggered two scoped reads, checked all four startup rooms, and exported the receipt book.
+PASS Touch entered from the street, packed six ordered deliveries, rejected wrong files and ordering, resumed a half-packed bag, triggered two scoped reads, checked all four startup rooms, and exported the receipt book.

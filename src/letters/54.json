@@ -1,0 +1,21 @@
+{
+  "example": "Koko left three kitchen notes. Codex and Pi both start in the pantry. Each harness discovers files before a model is asked to help with dinner.",
+  "stages": [
+    {
+      "label": "Choose a starting room",
+      "detail": "The inn lobby is the repository root. The pantry is inside the kitchen. The garden is a sibling of the kitchen."
+    },
+    {
+      "label": "Collect ancestor files",
+      "detail": "Start in the pantry. Codex 0.160.0 included the lobby’s AGENTS.md and the kitchen’s AGENTS.override.md. The pantry’s CLAUDE.md was outside its configured filename list."
+    },
+    {
+      "label": "Switch harness",
+      "detail": "In this same pantry Pi 0.79.3 chose AGENTS.md at the lobby and kitchen, then CLAUDE.md in the pantry. This is its startup context-file loader."
+    },
+    {
+      "label": "Follow a file read",
+      "detail": "With the inn’s root CLAUDE.md present and default project instructions, the documented Claude Code session starts at the lobby with the moon scroll. Reading a kitchen file brings the apron scroll into context. Reading a pantry file then brings in tea."
+    }
+  ]
+}

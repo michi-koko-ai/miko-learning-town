@@ -327,7 +327,10 @@
           esc(u.example) +
           '</p><p><b>Before you start</b> ' +
           esc(u.prerequisite) +
-          '</p><ol class="stops">' +
+          '</p><section class="unit-reader"><b>Start with one reading</b>' +
+          reference(u.reading.source) +
+          '<p><strong>Take this question into the game</strong> ' + esc(u.reading.question) +
+          '</p></section><ol class="stops">' +
           u.stops
             .map((s) => {
               const e = byUrl.get(s.url);
@@ -347,9 +350,9 @@
           esc(u.mastery) +
           '</p>' +
           (u.labs || []).map(lab => '<a class="subcta" href="' + esc(lab.url) + '">' + esc(lab.title) + ' →</a>').join(' ') +
-          '</div><p class="refs">' +
-          u.sources.map(reference).join(' ') +
-          '</p></div></details>';
+          '</div><details class="extra-reading"><summary>More courses and original sources</summary><p class="refs">' +
+          u.sources.filter(source => source !== u.reading.source).map(reference).join(' ') +
+          '</p></details></div></details>';
       }
       html += '</section>';
     }

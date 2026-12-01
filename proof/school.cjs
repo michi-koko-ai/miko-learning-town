@@ -89,17 +89,35 @@ const course = require('../src/school/path.json'),
       'A fresh player learned the model, harness, tool and runtime on Bakery Lane, chose three task types, wired four roles, recovered one confirmed reservation after reload, and passed the empty-tray case.',
     );
     await p.getByRole('link', { name: /Continue to the curriculum/ }).click();
-    await has(p,'h1','Learn to build AI agents');
+    await has(p, 'h1', 'Learn to build AI agents');
     assert.equal(await p.locator('.tier').count(), 4);
     assert.equal(await p.locator('.unit').count(), 13);
+    assert.deepEqual(
+      await p.locator('.unit-reader a').evaluateAll((links) => links.map((a) => a.href)),
+      course.units.map((u) => new URL(course.sources[u.reading.source].url).href),
+    );
+    for (const unit of course.units)
+      assert.ok(
+        (await p.locator('#unit-' + unit.id + ' .unit-reader').textContent()).includes(
+          unit.reading.question,
+        ),
+      );
     const targets = await p.locator('.stops a').evaluateAll((xs) => xs.map((x) => x.href));
     assert.equal(targets.length, 78);
     const expected = course.units.flatMap((u) =>
       u.stops.map((s) => new URL(s.url.replace('#', '?study=' + u.id + '#'), base).href),
     );
     assert.deepEqual(targets, expected);
-    await p.locator('#unit-route-01 summary').click();
+    await p.locator('#unit-route-01 > summary').click();
     await snap(p, 'path', '#unit-route-01');
+    const firstUnit = p.locator('#unit-route-01');
+    await firstUnit.locator('.extra-reading > summary').click();
+    assert.equal(
+      await firstUnit.locator('.extra-reading[open] a').count(),
+      course.units[0].sources.length - 1,
+    );
+    await snap(p, 'reading', '#unit-route-01 .unit-reader');
+    await firstUnit.locator('.extra-reading > summary').click();
     await p.locator('#unit-route-01 .stops a').first().click();
     await has(p, 'dialog[open] .lesson-purpose', 'Learning goal');
     await has(p, '.learn-facts', 'How it helps');
@@ -109,7 +127,7 @@ const course = require('../src/school/path.json'),
     await p.locator('.brief-nav a').first().click();
     await p.locator('#unit-route-01[open]').waitFor();
     await p.getByRole('link', { name: 'Courses & sources', exact: true }).click();
-    await has(p,'h1','Courses and original sources');
+    await has(p, 'h1', 'Courses and original sources');
     assert.equal(await p.locator('.books article').count(), Object.keys(course.sources).length);
     const sources = await p.locator('.books h3 a').evaluateAll((xs) => xs.map((a) => a.href));
     for (const source of Object.values(course.sources))
@@ -119,7 +137,7 @@ const course = require('../src/school/path.json'),
     await p.locator('.school-resume a').click();
     await p.locator('#unit-route-01[open]').waitFor();
     pass(
-      'Verified four tiers, thirteen units, all 78 curriculum game placements, the full source shelf, modal lesson explanations, and a return link to the learner’s active unit.',
+      'Verified four tiers, thirteen first readings and practice questions, all 78 curriculum game placements, additional readings, the full source shelf, modal lesson explanations, and a return link to the learner’s active unit.',
     );
     const phone = await browser.newContext({
         viewport: { width: 390, height: 830 },
@@ -138,7 +156,7 @@ const course = require('../src/school/path.json'),
     await m.locator('[data-flow="2"]').tap();
     await has(m, '#flow-text', 'checks');
     await m.getByRole('link', { name: 'Study path', exact: true }).tap();
-    await m.locator('#unit-route-10 summary').tap();
+    await m.locator('#unit-route-10 > summary').tap();
     assert.ok(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await go(m, 'field-note-43.html');
     await m.locator('town-flow [data-step="2"]').tap();

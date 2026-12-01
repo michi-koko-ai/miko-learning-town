@@ -1,0 +1,8 @@
+PASS codex codex-cli 0.160.0 at lobby: fox
+PASS codex codex-cli 0.160.0 at kitchen: fox, ladle
+PASS codex codex-cli 0.160.0 at pantry: fox, ladle
+PASS codex codex-cli 0.160.0 at garden: fox, bell
+PASS pi 0.79.3 at lobby: fox
+PASS pi 0.79.3 at kitchen: fox, bowl
+PASS pi 0.79.3 at pantry: fox, bowl, tea
+PASS pi 0.79.3 at garden: fox, bell

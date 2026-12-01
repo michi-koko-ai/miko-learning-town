@@ -134,6 +134,14 @@ picnic = json.loads((ROOT / 'src/hanami/picnic.json').read_text())
 (DIST / 'hanami-lesson.js').write_text('const HanamiLesson = ' + json.dumps(picnic, ensure_ascii=False).replace('<', r'\u003c') + ';\n')
 shrine = json.loads((ROOT / 'src/shrine/lesson.json').read_text())
 (DIST / 'shrine-lesson.js').write_text('const ShrineLesson = ' + json.dumps(shrine, ensure_ascii=False).replace('<', r'\u003c') + ';\n')
+ryokan = {
+    'fixture': json.loads((ROOT / 'examples/ryokan-fixture.json').read_text()),
+    'measured': json.loads((ROOT / 'src/ryokan/readbacks.json').read_text()),
+    'lesson': json.loads((ROOT / 'src/ryokan/lesson.json').read_text()),
+}
+(DIST / 'ryokan-book.js').write_text('const RyokanBook = ' + json.dumps(ryokan, ensure_ascii=False).replace('<', r'\u003c') + ';\n')
+for filename in ('inspect_rulebooks.mjs', 'ryokan-fixture.json'):
+    shutil.copyfile(ROOT / 'examples' / filename, DIST / 'examples' / filename)
 ink = json.loads((ROOT / 'src/ink/results.json').read_text())
 (DIST / 'ink-scores.js').write_text('/* Recorded token losses from the pinned SmolLM2 base model. */\nconst InkScores = ' +
     json.dumps(ink, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c') +
