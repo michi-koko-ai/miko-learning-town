@@ -30,7 +30,7 @@ Each act includes a worked example and an interactive flow. The [reading tent](h
 
 ## Canal Signal House and the game trail
 
-[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 136 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
+[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 142 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
 
 [Switch the canal rails](https://michi-koko-ai.github.io/miko-learning-town/signal.html) to dispatch 18 envelopes across five contracts. Compare two MCP revisions, route resources/prompts/tools, carry an opaque catalog cursor, resume an A2A task, and pick up the output artifact. The diagrams and fixture envelopes use version-pinned references. [Field letter](field-notes/07-a-postcard-with-two-protocols.md) · [Playthrough results](proof/signal-verification.txt) · [Gameplay film](proof/signal.mp4)
 
@@ -142,7 +142,7 @@ The first two commands return the same three facts. The third withholds publicat
 
 [Try three memory evaluation desks](https://michi-koko-ai.github.io/miko-learning-town/archive.html). Choose original evidence, swap search and reader independently, then score a six-case synthetic benchmark. Export the receipts to inspect what each reader received. [Field letter 14](field-notes/14-where-did-the-memory-go.md) · [Browser checks](proof/archive-verification.txt) · [Walkthrough](proof/archive.mp4).
 
-[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Harness builder, Memory keeper, Scout captain, Inference engineer, Trace keeper, Cache barista, Session projectionist, Tool contract smith, Social simulation keeper, Voice engineer, Agent training gardener, Lighthouse keeper, Computer-use puppeteer, Expert miller and Precision glazier each connect six games. Your next stop follows the completion records already in your passport.
+[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Harness builder, Memory keeper, Scout captain, Inference engineer, Trace keeper, Cache barista, Session projectionist, Tool contract smith, Social simulation keeper, Voice engineer, Agent training gardener, Lighthouse keeper, Computer-use puppeteer, Expert miller, Precision glazier and Firefly flight instructor each connect six games. Your next stop follows the completion records already in your passport.
 
 
 ## Firefly Ticket Office
@@ -235,3 +235,7 @@ Run `node examples/check-puppet-show.cjs miko-puppet-receipts.json` to replay th
 ## Prism Glassworks
 
 [Enter the glasshouse](https://michi-koko-ai.github.io/miko-learning-town/prism.html) with Michi and Koko to cut quantized shards, compare calibration lamps, preserve outliers, pack signed codes, admit growing KV histories and repair a bell courier’s tool calls. Freeze a fallback rule for four unseen harbor orders and diagnose a stuck clapper using strike receipts. Light and rotate a six-sided lantern in the atelier. Share its fired colors, download the packed file, or print the foldable net. Run `node examples/read-prism.cjs` with the downloaded lantern, weight parcel or bell receipts to replay it. [Precision glazier course](https://michi-koko-ai.github.io/miko-learning-town/journey.html#course-glazier) · [Field letter 28](field-notes/28-the-bell-behind-the-glass.md) · [Browser verification](proof/prism-verification.txt) · [Walkthrough](proof/prism.mp4) · [Turn the sample lantern](https://michi-koko-ai.github.io/miko-learning-town/prism.html#light/UEcBBBg6vpOXtac6vpNac6vsXEXpPsVac6uXvEU6s6vEXEXsVaeXvsU) · [Printable lantern net](proof/prism-paper-lantern.png)
+
+## Firefly Flight School
+
+[Fly with Michi, Koko and Pip](https://michi-koko-ai.github.io/miko-learning-town/flight.html). Record calm demonstrations, collect DAgger-style labels on learner-visited states, pilot a three-lane regatta and train a student lamp on soft action targets. Weave weighted trajectory ribbons and repair a training tape using real tool observations. In the six-gate airshow, build a wind course for a friend, set a ghost policy and fly by keyboard, touch or timed beats. Download a flight postcard and replay the race with `node examples/replay-firefly.cjs miko-firefly-race.json`. [Instructor course](https://michi-koko-ai.github.io/miko-learning-town/journey.html#course-instructor) · [Field letter 29](field-notes/29-the-firefly-that-couldnt-turn.md) · [Browser checks](proof/flight-verification.txt) · [Walkthrough](proof/flight.mp4) · [Fly the sample race](https://michi-koko-ai.github.io/miko-learning-town/flight.html#race/v1-221011110) · [Flight postcard](proof/flight-postcard.png)

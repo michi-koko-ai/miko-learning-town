@@ -273,6 +273,11 @@ const TownTrail = (() => {
         ['Serving', 'Evaluation'], 'prism.html#' + id,
         () => raw('miko-prism-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(FlightBook)) {
+      add(room.name, room.topic, 'Firefly Flight School', ranks.indexOf(room.rank),
+        ['Harnesses', 'Evaluation'], 'flight.html#' + id,
+        () => raw('miko-flight-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };

@@ -1,0 +1,180 @@
+{
+  "format": "firefly-flight-v1",
+  "course": "v1-221011110",
+  "moves": [
+    0,
+    -1,
+    -1,
+    0,
+    1,
+    0
+  ],
+  "player": {
+    "rows": [
+      {
+        "t": 0,
+        "x": 0,
+        "action": 0,
+        "gust": 1,
+        "next": 1,
+        "teacher": 0
+      },
+      {
+        "t": 1,
+        "x": 1,
+        "action": -1,
+        "gust": 1,
+        "next": 1,
+        "teacher": -1
+      },
+      {
+        "t": 2,
+        "x": 1,
+        "action": -1,
+        "gust": 0,
+        "next": 0,
+        "teacher": -1
+      },
+      {
+        "t": 3,
+        "x": 0,
+        "action": 0,
+        "gust": -1,
+        "next": -1,
+        "teacher": 0
+      },
+      {
+        "t": 4,
+        "x": -1,
+        "action": 1,
+        "gust": 0,
+        "next": 0,
+        "teacher": 1
+      },
+      {
+        "t": 5,
+        "x": 0,
+        "action": 0,
+        "gust": 0,
+        "next": 0,
+        "teacher": 0
+      }
+    ],
+    "x": 0,
+    "crash": false,
+    "finished": true,
+    "success": true
+  },
+  "ghost": {
+    "rows": [
+      {
+        "t": 0,
+        "x": 0,
+        "action": 0,
+        "gust": 1,
+        "next": 1,
+        "teacher": 0
+      },
+      {
+        "t": 1,
+        "x": 1,
+        "action": -1,
+        "gust": 1,
+        "next": 1,
+        "teacher": -1
+      },
+      {
+        "t": 2,
+        "x": 1,
+        "action": -1,
+        "gust": 0,
+        "next": 0,
+        "teacher": -1
+      },
+      {
+        "t": 3,
+        "x": 0,
+        "action": 0,
+        "gust": -1,
+        "next": -1,
+        "teacher": 0
+      },
+      {
+        "t": 4,
+        "x": -1,
+        "action": 0,
+        "gust": 0,
+        "next": -1,
+        "teacher": 1
+      },
+      {
+        "t": 5,
+        "x": -1,
+        "action": 0,
+        "gust": 0,
+        "next": -1,
+        "teacher": 1
+      }
+    ],
+    "x": -1,
+    "crash": false,
+    "finished": true,
+    "success": false
+  },
+  "instructor": {
+    "rows": [
+      {
+        "t": 0,
+        "x": 0,
+        "action": 0,
+        "gust": 1,
+        "next": 1,
+        "teacher": 0
+      },
+      {
+        "t": 1,
+        "x": 1,
+        "action": -1,
+        "gust": 1,
+        "next": 1,
+        "teacher": -1
+      },
+      {
+        "t": 2,
+        "x": 1,
+        "action": -1,
+        "gust": 0,
+        "next": 0,
+        "teacher": -1
+      },
+      {
+        "t": 3,
+        "x": 0,
+        "action": 0,
+        "gust": -1,
+        "next": -1,
+        "teacher": 0
+      },
+      {
+        "t": 4,
+        "x": -1,
+        "action": 1,
+        "gust": 0,
+        "next": 0,
+        "teacher": 1
+      },
+      {
+        "t": 5,
+        "x": 0,
+        "action": 0,
+        "gust": 0,
+        "next": 0,
+        "teacher": 0
+      }
+    ],
+    "x": 0,
+    "crash": false,
+    "finished": true,
+    "success": true
+  }
+}

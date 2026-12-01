@@ -14,6 +14,20 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    instructor: {
+      name: 'Firefly flight instructor',
+      image: 'firefly-flight-school.webp',
+      summary: 'Teach Pip to fly, measure drift, and turn a corrected tool trajectory into supervised practice.',
+      project: 'Build a six-gate airshow with a ghost policy and replay the gold and blue flights from the exported ledger.',
+      steps: [
+        ['flight.html#roost', 'Fit a steering table from calm demonstrations and open four windy exams.'],
+        ['flight.html#radio', 'Collect expert labels on the lanes the learner actually visited.'],
+        ['flight.html#gusts', 'Fly the policy yourself and inspect an unrecoverable last-beat gust.'],
+        ['flight.html#glow', 'Train a student lantern from a temperature-softened action distribution.'],
+        ['flight.html#ribbons', 'Compare a top sequence, a retained pair and prefix-conditioned action mass.'],
+        ['flight.html#hangar', 'Repair missing evidence, mask a wrong turn and replay a corrected delivery.'],
+      ],
+    },
     glazier: {
       name: 'Precision glazier',
       image: 'prism-glassworks.webp',

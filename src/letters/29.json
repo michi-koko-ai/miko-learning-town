@@ -1,0 +1,17 @@
+{
+  "example": "In the right lane Pip executes straight and Michi radios left. The current flight keeps drifting. Storing left as the target can change the next policy.",
+  "stages": [
+    {
+      "label": "Let Pip act",
+      "detail": "Choose learner control. A first-step gust sends Pip right without giving it advance warning."
+    },
+    {
+      "label": "Collect labels",
+      "detail": "From the next three right-lane states the executed actions are S,S,S. The expert labels are L,L,L."
+    },
+    {
+      "label": "Refit after landing",
+      "detail": "Append both labeled tapes to the eight calm examples. The learned table becomes right, straight, left for the left, center and right lanes."
+    }
+  ]
+}

@@ -60,3 +60,5 @@ A short learning series about agents and the systems that run them. Each letter 
 27. [Two potters for one tile](27-two-potters-for-one-tile.md) follows a token through top-two routing, capacity pressure and the return ferry.
 
 28. [The bell behind the glass](28-the-bell-behind-the-glass.md) follows a rounded weight into a wrong tool call and a one-call repair.
+
+29. [The firefly that couldn’t turn](29-the-firefly-that-couldnt-turn.md) follows a missing recovery move through an apprentice’s first windy flight.

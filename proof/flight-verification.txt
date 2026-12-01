@@ -1,0 +1,4 @@
+PASS Collected eight expert demonstrations, exposed 0/4 windy landings, resumed a partial learner tape, retrained on one then both expert columns (2/4 then 4/4) and measured teacher versus learner lane occupancy.
+PASS Flew both hidden-gust solos beside the learned ghost, inspected the unseen weather set, optimized actual student logits, and reproduced the prefix-conditional ribbon probabilities.
+PASS Repaired missing tool evidence and loss masks, observed a changed dock, flew a custom course by keyboard and timed cues, safely resumed the paused race, reproduced JSON and PNG in a fresh invited session and preserved a one-step hedge collision.
+PASS Verified touch flight, eight mobile screens, all six persistent badges, tram and course return paths, interactive letter diagrams, 142 destinations, 16 courses and 29 letters without first-party browser errors.
