@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#223e48" />
+    <title>Hoshi Wish Grove · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="hoshi.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="hoshi.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#papers">Skip to the wish papers</a>
+    <header>
+      <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a>
+      <nav>
+        <a href="delivery.html#counter">First agent lesson</a
+        ><a href="school.html#unit/route-05">Memory course</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" id="grove">
+        <img
+          src="assets/hoshi-wish-grove.webp"
+          alt="Michi ties a wish to the bamboo while Koko tends the star-sugar stall beside the blue ferry."
+        />
+        <div>
+          <p class="kicker">Willow Quarter · Star festival</p>
+          <h1>Hoshi Wish Grove</h1>
+          <p class="lead">“Ring for me when the blue ferry docks.”</p>
+          <p>
+            <b>Learn prospective memory</b> · Keep a promise for later, notice
+            its cue, and act while another job is underway. A ferry poster
+            mentions the boat. An arrival at the right pier is the moment to
+            ring.
+          </p>
+          <a class="go" href="#papers">Tie your first wish ↓</a>
+        </div>
+      </section>
+      <section class="panel" id="papers">
+        <p class="kicker">First visit · Memory has a purpose</p>
+        <h2>Where does this paper belong?</h2>
+        <div id="sorting"></div>
+        <p id="sort-note" role="status"></p>
+      </section>
+      <section class="panel" id="stall">
+        <div class="line">
+          <div>
+            <p class="kicker">Night-market game</p>
+            <h2>Keep the sweet stall open</h2>
+          </div>
+          <b id="tally"></b>
+        </div>
+        <p>
+          Pick the customer’s sweet, add any wish due now, then serve. Each turn
+          advances one festival bell. You can pause between bells or come back
+          on this device.
+        </p>
+        <div id="nights" class="actions"></div>
+        <div id="board"></div>
+        <p id="message" role="status"></p>
+        <details>
+          <summary>Open the festival ledger</summary>
+          <ol id="history"></ol>
+        </details>
+        <button type="button" id="reset">Rewind this night</button>
+      </section>
+      <section class="panel" id="keeper">
+        <p class="kicker">Expert · Firefly keeper’s trial</p>
+        <h2>Build a watcher for three other nights</h2>
+        <p>
+          Guests have already left their wishes. No new chat messages arrive.
+          Give the runtime a way to wake, choose what makes a cue count, and
+          decide which version of a wish to read. After each run you can inspect
+          and replay the same three nights.
+        </p>
+        <form id="policy">
+          <label
+            >Wake the watcher on<select name="wake">
+              <option value="chat">A new chat message</option>
+              <option value="feed">A harbor or guest event</option>
+              <option value="both">A harbor event or a due timer</option>
+            </select></label
+          ><label
+            >Recognize the ferry by<select name="cue">
+              <option value="word">Any blue ferry mention</option>
+              <option value="exact">Docking at the requested pier</option>
+            </select></label
+          ><label
+            >Read wishes from<select name="memory">
+              <option value="first">The original slips every time</option>
+              <option value="live">Current slips and action receipts</option>
+            </select></label
+          ><button class="go">Release the fireflies</button>
+        </form>
+        <div id="audit" aria-live="polite"></div>
+      </section>
+      <section class="panel">
+        <p class="kicker">Inside the harness</p>
+        <h2>How a wish becomes an action</h2>
+        <ol class="flow">
+          <li>
+            <b>Model</b>Turn “when it docks” into a pending action and a
+            concrete cue.
+          </li>
+          <li>
+            <b>Memory</b>Save this guest, this pier, the action, and whether it
+            is still pending.
+          </li>
+          <li>
+            <b>Runtime</b>Wake on an event or a timer even if nobody sends
+            another chat.
+          </li>
+          <li>
+            <b>Harness</b>Check the latest wish and the observed cue before
+            calling the bell tool.
+          </li>
+          <li>
+            <b>Receipt</b>Record the issued action so a repeated notice cannot
+            ring twice.
+          </li>
+        </ol>
+        <p>
+          A delivery assistant can notify a customer when a parcel is ready for
+          pickup. A shipping advertisement is irrelevant. A cancellation retires
+          the notice, and a repeated pickup scan should leave one notification.
+        </p>
+        <details id="native">
+          <summary>Follow a real worker across a restart</summary>
+          <p>
+            The Python experiment stops a Temporal worker, delivers signals or
+            lets a timer fire, and starts another worker on its queue. Each
+            activity writes a receipt to a local SQLite ledger.
+          </p>
+          <label>Recorded workflow<select id="sample"></select></label>
+          <div id="sample-result"></div>
+          <p>
+            <a href="examples/hoshi_worker.py" download
+              >Download the Python experiment</a
+            >
+            ·
+            <a href="hoshi-runs.json" download
+              >Read the three sets of history counts and receipts</a
+            >
+          </p>
+        </details>
+        <div data-lesson-guide></div>
+        <p>
+          <a href="field-note-90.html">Read the research letter</a> ·
+          <a href="https://arxiv.org/abs/2607.12385">PM-Bench</a> ·
+          <a href="https://arxiv.org/abs/2611.05731">Pro-Memory</a> ·
+          <a
+            href="https://learn.temporal.io/tutorials/ai/building-durable-ai-applications/human-in-the-loop/"
+            >Temporal’s hands-on course</a
+          >
+        </p>
+      </section>
+      <footer>
+        <a href="walk.html#at/hoshi.html%23grove"
+          >Return to the festival door</a
+        >
+        · <a href="school.html#path">Beginner to expert study path</a>
+      </footer>
+    </main>
+  </body>
+</html>
