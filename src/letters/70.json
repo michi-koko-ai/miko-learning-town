@@ -1,0 +1,11 @@
+{
+  "example": "Koko sees the score rise from ten to sixteen correct orders. Why does only one fair earn a pilot?",
+  "stages": [
+    {"label":"Freeze an order","detail":"L-07 signs for yuzu. The grader keeps that revision while both helpers work on the same customer request."},
+    {"label":"Run both helpers","detail":"Paper reads the current counter card and packs yuzu. Ribbon reads its older knotted slip and packs sesame."},
+    {"label":"Pair the boxes","detail":"Both receipts say L-07. Paper passes and Ribbon fails. Ribbon’s paired difference is −1 for this customer."},
+    {"label":"Count all customers","detail":"Lantern has ten improvements and four regressions. Blossom has six improvements and zero regressions. Both gain six correct orders."},
+    {"label":"Check the unit","detail":"Eighty printed Lantern pairs still represent twenty orders. Grouping them by order restores the 17.9-percentage-point standard error."},
+    {"label":"Seal the verdict","detail":"Blossom meets the posted pilot rule. Lantern’s four regressions require investigation before that fair can advance."}
+  ]
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#503044">
+  <title>Mochitsuki Moon Jury · Miko Learning Town</title><meta name="description" content="Pair two agents’ mochi deliveries, measure what changed for each customer, and catch a spirit copying evaluation receipts.">
+  <link rel="icon" href="assets/paw.png"><link rel="stylesheet" href="mochi.css"><script type="module" src="mochi.mjs"></script><link rel="stylesheet" href="school-brief.css"><script defer src="school-guides.js"></script><script defer src="school-brief.js"></script><script defer src="course-ticket.js"></script>
+</head><body>
+  <a class="skip" href="#jury">Skip to the festival jury</a>
+  <header><a class="brand" href="walk.html"><img src="assets/paw.png" alt=""> Miko Town</a><nav><a href="school.html#unit/route-07">Evaluation course</a><a href="tram.html#ride/fair">Festival tram</a></nav></header>
+  <main id="jury">
+    <p class="overline">Willow Quarter · Moon festival</p><h1>Mochitsuki Moon Jury</h1>
+    <nav id="stations" aria-label="Jury stations"></nav>
+    <div class="stall">
+      <aside class="poster"><img src="assets/mochi-jury.webp" alt="Michi and Koko compare mochi order slips while a flour-dusted spirit clutches a stack of copies."><div><strong>Michi’s question</strong><p>“Our new helper packed sixteen orders correctly. The old one got ten. Did any customer lose a dessert they used to get right?”</p></div></aside>
+      <section class="desk" aria-labelledby="room"><p id="step" class="overline"></p><h2 id="room" tabindex="-1"></h2>
+        <p id="objective" class="objective"></p><div id="table"></div><p id="message" role="status"></p><div id="actions"></div>
+      </section>
+    </div>
+    <section class="sheet" id="ledger" hidden><h2>Look inside a delivery</h2><p>Each customer signed a new flavor. Both helpers use the same scripted model and pack tool. Paper reads the counter card. Ribbon reads the knotted slip. Either copy can arrive late.</p>
+      <label>Customer order <select id="inspect-order"></select></label><div id="trace"></div>
+    </section>
+    <section class="sheet prize" id="apron" hidden><p class="overline">Festival reward</p><h2>Moon Rabbit Jury Seal</h2>
+      <p>Restage the evening yourself. Each step makes one Ribbon copy arrive late for a customer Paper served correctly, and one arrive on time for a customer both missed. The jury reruns both helpers after every change.</p>
+      <label for="late">How many pairs of arrival times will you swap?</label> <input type="range" id="late" min="0" max="4" step="1" value="0"><output for="late" id="late-count"></output>
+      <div id="custom" aria-live="polite"></div>
+      <section id="sieve" aria-labelledby="sieve-title"><h2 id="sieve-title">Mend the two-counter harness</h2>
+        <p>Every guest signed exactly one amendment. Revision 2 is current. If you read both counters, the helper packs the newest copy it saw. Keep all of Ribbon’s correct Blossom orders, fill all twenty Lantern orders and spend at most fifty lookups across the original forty customers.</p>
+        <div class="recipe"><label>Read first <select id="primary-slip"><option value="paper">Paper counter</option><option value="ribbon">Ribbon counter</option></select></label>
+          <label>Read the other counter <select id="fallback"><option value="single">Never</option><option value="always">Every time</option><option value="stale">Only after revision 1</option></select></label>
+          <button id="test-recipe">Test this harness</button></div>
+        <div id="fit" aria-live="polite"></div>
+        <div id="rain-desk" hidden><h3>Rain-market transfer</h3><p>The night shift has eight fresh orders and ten lookup tokens. It needs at least seven correct boxes. Your first qualifying recipe is sealed before you see these customers.</p><button id="rain-test">Open rain orders with the sealed recipe</button><div id="rain-slip" aria-live="polite"></div></div>
+      </section>
+      <p><a href="field-note-70.html">Read Koko’s field letter →</a></p>
+    </section>
+    <details class="sheet reader"><summary>The math, a runnable jury and the original sources</summary>
+      <p>For each order, subtract Paper’s pass (0 or 1) from Ribbon’s pass. Average those paired differences to get the gain. To estimate its standard error for independently sampled orders, divide their sample standard deviation by the square root of the number of orders. Expressing that number in percentage points puts it on the same scale as the gain.</p>
+      <p>These festival customers are deliberately constructed teaching cases. The standard errors illustrate an independent-order sampling model. The displayed counts are exact for each frozen sheet. Generalizing to actual customers requires representative fresh orders.</p>
+      <p>The optional coin calculation is the exact two-sided McNemar test. Under its null, independent discordant pairs favor either helper with equal probability. Count assignments with an imbalance at least as extreme as the observed one. That tail probability describes the null model. It does not say how likely Ribbon is to be better.</p>
+      <p>Download the same JavaScript module this stall uses and run <code>node mochi-jury.mjs</code>. Its JSON includes paired deliveries, tool traces, grades and the first recipe’s rain-market transfer. <a href="mochi-jury.mjs" download>Download the runnable jury</a></p>
+      <ul><li>Use the differences between paired questions, and identify related groups before estimating uncertainty. <a href="https://arxiv.org/html/2411.00640v1">Evan Miller’s paper, sections 2.2 and 4.2</a> · <a href="https://www.anthropic.com/research/statistical-approach-to-model-evals">Anthropic’s illustrated explanation</a> · <a href="https://x.com/AnthropicAI/status/1858976458330505639">Research announcement on X</a></li>
+        <li>Study benchmark noise with the October 27 class. <a href="https://rdi.berkeley.edu/agentic-ai/f25">UC Berkeley Agentic AI course</a> · <a href="https://www.youtube.com/watch?v=HV8pugcFVO0">Sida Wang’s recorded lecture</a></li>
+        <li>Check a task’s grader and the outcome the system actually produced. <a href="https://huggingface.co/blog/agentic-evals">Hugging Face’s worked agent-evaluation guide</a></li>
+        <li>Check the exact test for a matched binary table. <a href="https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html">statsmodels reference</a></li></ul>
+    </details>
+  </main>
+<script type="module" src="mochi-repair.mjs"></script></body></html>

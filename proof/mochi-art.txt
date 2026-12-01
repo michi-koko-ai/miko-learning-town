@@ -1,0 +1,5 @@
+Built-in ImageGen illustration for Mochitsuki Moon Jury
+Game asset: dist/assets/mochi-jury.webp
+Web export: square, 800 pixels, WebP quality 84.
+
+Use case: illustration-story. One square game illustration for Miko Learning Town, the Mochitsuki Moon Jury. In a charming Japanese anime storybook festival at dusk, Michi a cream calico cat with orange and black patches and Koko a charcoal gray tabby cat with green eyes are tiny bakers at a wooden mochi stall. Both wear small indigo aprons. Michi carefully lines up two tiny matching paw-stamped order slips beside green and pink rice cakes. Koko looks quizzically at a mischievous round white mochi spirit holding copies of one order slip. Warm lanterns, rice flour, a wooden mochi mortar, muted mulberry and matcha accents, round harvest moon and cozy village roofs behind. Compose as one square richly painted scene with large readable faces and expressive paws, gently textured watercolor backgrounds, clean hand-drawn outlines, no text, no lettering, no numbers, no logo, no border.

@@ -699,6 +699,30 @@
       "type": "video lecture",
       "url": "https://www.youtube.com/watch?v=SQ3fZ1sAqXI",
       "learn": "Follow Percy Liang from a text string to model input IDs, then try the same operation at the carp loom."
+    },
+    "miller_pairs": {
+      "title": "Adding Error Bars to Evals · Evan Miller",
+      "type": "research paper",
+      "url": "https://arxiv.org/html/2411.00640v1",
+      "learn": "Use task-level paired differences and inspect clustered questions. At the festival, calculate why equal aggregate gains have different standard errors."
+    },
+    "hf_eval_build": {
+      "title": "How to build and maintain an agentic evaluation",
+      "type": "engineering guide",
+      "url": "https://huggingface.co/blog/agentic-evals",
+      "learn": "Follow a claim through frozen tasks, independent checks, traces, scores and comparison. At the jury, inspect the flavor actually packed."
+    },
+    "wang_noise": {
+      "title": "Predictable Noise in LLM · Sida Wang",
+      "type": "university lecture",
+      "url": "https://www.youtube.com/watch?v=HV8pugcFVO0",
+      "learn": "Watch the Berkeley lecture alongside its assigned error-bars paper. Identify the independent unit before comparing the two jury reports."
+    },
+    "miller_post": {
+      "title": "Adding Error Bars to Evals · Anthropic research announcement",
+      "type": "research-team post",
+      "url": "https://x.com/AnthropicAI/status/1858976458330505639",
+      "learn": "Find the original public announcement and companion explanation for reporting uncertainty in model evaluations."
     }
   },
   "units": [
@@ -1148,7 +1172,11 @@
         "tau_talk",
         "dlai_agentic",
         "attention_interpretation",
-        "shortcut_learning"
+        "shortcut_learning",
+        "miller_pairs",
+        "hf_eval_build",
+        "wang_noise",
+        "miller_post"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -1158,6 +1186,10 @@
         {
           "url": "karuta.html#mat",
           "title": "Play three hands with a trained Transformer at Firefly Karuta"
+        },
+        {
+          "url": "mochi.html#jury",
+          "title": "Pair two agents’ deliveries and judge their gains at the Mochitsuki Moon Jury"
         }
       ]
     },
@@ -1500,12 +1532,18 @@
         "stanford_cs336",
         "anthropic_evals",
         "toolformer_filter",
-        "smollm2_base"
+        "smollm2_base",
+        "miller_pairs",
+        "hf_eval_build"
       ],
       "labs": [
         {
           "url": "ink.html#book",
           "title": "Filter training examples inside Inkcap Spellbook Dungeon"
+        },
+        {
+          "url": "mochi.html#jury",
+          "title": "Check whether a proposed optimization preserves previously correct orders"
         }
       ],
       "reading": {

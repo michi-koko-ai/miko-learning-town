@@ -2,6 +2,8 @@
 
 **First time in town? Start with [Koko’s lost bell](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=bell).** Help Michi follow a clue, learn what each part of an AI agent does, and decide when there is enough evidence to stop. Then build the bakery agent and follow the [thirteen-unit study path](https://michi-koko-ai.github.io/miko-learning-town/school.html#path). [Field letter 66](field-notes/66-the-bell-on-the-red-ribbon.md) · [Watch the opening case](proof/bell-gate.mp4).
 
+[Join the Mochitsuki Moon Jury](https://michi-koko-ai.github.io/miko-learning-town/mochi.html#jury). Tie receipts to the same customer, sort improved and regressed orders, catch a mochi spirit copying the evidence, and open a small pilot at the qualifying fair. [Field letter](field-notes/70-the-mochi-spirit-who-made-copies.md) · [Runnable jury](dist/mochi-jury.mjs) · [Watch the festival playthrough](proof/mochi.mp4).
+
 [Build your first helper at the Bellwright’s Pocket Workshop](https://michi-koko-ai.github.io/miko-learning-town/bellwright.html#bench). Fill four beginner orders using the same bell and shop records. Compare a written notice, fixed rounds, an agent that follows a changing clue, and a new worker who needs the last shift’s notebook. [Field letter](field-notes/69-the-bell-between-shifts.md) · [Playthrough](proof/bellwright.mp4).
 
 [Visit Koinobori Token Tailor](https://michi-koko-ai.github.io/miko-learning-town/koinobori.html#loom). Stitch a tiny tokenizer, mend the ink spirit’s cat sign with two real vocabularies, and fly an agent’s tool receipt across the canal. [Field letter](field-notes/68-the-cat-sign-in-three-scraps.md) · [Native tokenizer lab](examples/koinobori_tailor.py) · [Gameplay video](proof/koinobori.mp4).

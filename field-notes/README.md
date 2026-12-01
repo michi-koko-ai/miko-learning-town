@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[70 · The mochi spirit who made copies](70-the-mochi-spirit-who-made-copies.md) uncovers four regressions behind a higher score and tests what changes when a helper reruns one customer order.
+
 [69 · The bell between shifts](69-the-bell-between-shifts.md) compares a single response, fixed rounds, an agent loop and a saved checkpoint on four town jobs.
 
 [68 · The cat sign in three scraps](68-the-cat-sign-in-three-scraps.md) follows one Japanese sign through two token vocabularies and a context budget.

@@ -243,6 +243,10 @@
     "problem": "A support agent pauses a booking for human review. A later worker may resume it, and an old pending request can be delivered again.",
     "transfer": "Separate permission, invocation and commitment. Bind the decision to its request. Use a stable booking key with matching intent and query the service receipt after a retry."
   },
+  "mochi.html": {
+    "problem": "Two support-agent configurations both gain thirty percentage points on a small release test. A high average can hide bookings the previous version handled correctly.",
+    "transfer": "Pair the two outcomes on each frozen booking, inspect regressions and keep repeated runs tied to their task when estimating uncertainty across customers."
+  },
   "bellwright.html": {
     "problem": "A customer asks where a parcel went after a transfer. The next depot depends on the current carrier scan.",
     "transfer": "Give a parcel helper a tracking tool. A scan can choose its next depot, and a saved observation lets another worker continue the case."

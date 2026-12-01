@@ -2132,6 +2132,15 @@
     "mechanism": "Rearrange the graph counter, approve or decline one pending SDK call, and compare SQLite receipts after reopening the same saved state.",
     "example": "The early graph stamp leaves two rows after a decline. Guarding the write leaves zero. On repeated SDK approval, a stable wish key returns S-1 twice and keeps one row."
   },
+  "mochi.html#jury": {
+    "name": "Mochitsuki Moon Jury",
+    "area": "Mochitsuki Moon Jury",
+    "level": 1,
+    "goal": "Compare agent harnesses on the same tasks and explain which customers gained or lost.",
+    "problem": "Ribbon fills sixteen of twenty revised orders correctly. Paper fills ten. Koko needs to know whether the switch breaks orders Paper used to get right.",
+    "mechanism": "Join deliveries by order ID, grade the packed boxes and count improvements and regressions. Fold copied slips back into the customer who produced them.",
+    "example": "Both fairs gain six correct orders. Blossom fixes six and breaks none. Lantern fixes ten and breaks four. Only Blossom meets the festival’s zero-regression pilot rule."
+  },
   "bellwright.html#bench": {
     "name": "Bellwright’s Pocket Workshop",
     "area": "Bellwright’s Pocket Workshop",
