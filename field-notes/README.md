@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[32 · The kite that waited](32-the-kite-that-waited.md) follows one delayed token from Michi’s launch tower to Koko’s decode hangar.
+
 A short learning series about agents and the systems that run them. Each letter gives you a scene with Michi and Koko, a move to make before you see the outcome, and a question to take back to your own work.
 
 | Letter | Journey | Decision |

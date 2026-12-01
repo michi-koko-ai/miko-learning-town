@@ -4,6 +4,8 @@
 
 Begin on a sunny street with Michi and Koko. Every learning stop has an address and a primary concept. Visit the houses, walk across the river bridges and follow the four districts from beginner to expert.
 
+[Fly through Cloudberry Balloon Port](https://michi-koko-ai.github.io/miko-learning-town/port.html) to load a KV cache, race two GPU layouts and beat Nimbus for the Sunrise Compass. A [field letter](field-notes/32-the-kite-that-waited.md) follows one delayed token across the cable.
+
 Start on **Bakery Lane**. Click a house sign or walk with WASD, the arrow keys or the touch pad. Press E at the door or use its entrance button. Every game entered from the street has a return ticket. The town map can find a particular concept and the passport shows earned stamps. Inside the original Pawprint Plaza playrooms you can also switch the lead cat, pet them or turn on the little bells.
 
 | Playroom | What you do | What the game teaches |

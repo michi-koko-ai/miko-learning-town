@@ -14,6 +14,19 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    aeronaut: {
+      name: 'Cloudberry aeronaut', image: 'cloudberry-balloon-port.webp',
+      summary: 'Fly a model reply across two GPUs with Michi and Koko, from the first token to a completed convoy.',
+      project: 'Bring home the Sunrise Compass and share a replayable Nimbus Sky Rally flight ledger.',
+      steps: [
+        ['port.html#launch', 'Launch a reply and close a one-token order.'],
+        ['port.html#cargo', 'Pack two cache sizes for the flight.'],
+        ['port.html#hangar', 'Dispatch a festival convoy and a quiet passenger.'],
+        ['port.html#cable', 'Reconcile a delayed token on two cables.'],
+        ['port.html#weather', 'Read the passing offer and normalize by GPU count.'],
+        ['port.html#rally', 'Choose three routes and fly the timeline beacons.'],
+      ],
+    },
     archivist: {
       name: 'Moon key archivist', image: 'catacomb-lost-clues.webp',
       summary: 'Descend a six-floor memory dungeon with Michi and Koko and collect a relic for each graph skill.',

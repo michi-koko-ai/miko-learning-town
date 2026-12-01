@@ -1,0 +1,3 @@
+PASS Launched two replies, packed both KV manifests, compared two-GPU boards, reconciled the 9 and 5 ms gaps, and identified passing and zero-passing loads.
+PASS Flew all three Nimbus legs, recovered from zero hearts after reload, earned six keepsakes and reproduced the host’s PNG and event ledger with a fresh mobile guest.
+PASS Verified the earned apprenticeship, exact town return address, worked field-letter diagram and seven mobile views without first-party browser errors.

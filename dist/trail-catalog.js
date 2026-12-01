@@ -288,6 +288,11 @@ const TownTrail = (() => {
         ['Memory', 'Evaluation'], 'catacomb.html#' + id,
         () => raw('miko-clue-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(PortBook)) {
+      add(room.name, room.topic, 'Cloudberry Balloon Port', ranks.indexOf(room.rank),
+        ['Serving', 'Foundations'], 'port.html#' + id,
+        () => raw('miko-port-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };

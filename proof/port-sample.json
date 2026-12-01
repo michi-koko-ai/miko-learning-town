@@ -1,0 +1,195 @@
+{
+  "schema": "miko-cloudberry-flight/v1",
+  "flag": "b1-1110",
+  "config": [
+    1,
+    1,
+    1,
+    0
+  ],
+  "commands": [
+    0,
+    0,
+    0,
+    "refit",
+    2,
+    0,
+    0,
+    0,
+    2,
+    0,
+    2,
+    2,
+    0,
+    0,
+    1,
+    2
+  ],
+  "events": [
+    {
+      "leg": 1,
+      "action": "route",
+      "lane": 0,
+      "hit": false,
+      "hearts": 2
+    },
+    {
+      "leg": 1,
+      "action": "route",
+      "lane": 0,
+      "hit": false,
+      "hearts": 1
+    },
+    {
+      "leg": 1,
+      "action": "route",
+      "lane": 0,
+      "hit": false,
+      "hearts": 0
+    },
+    {
+      "leg": 1,
+      "action": "refit"
+    },
+    {
+      "leg": 1,
+      "action": "route",
+      "lane": 2,
+      "hit": true,
+      "hearts": 3
+    },
+    {
+      "leg": 1,
+      "action": "beacon",
+      "lane": 0,
+      "hit": true,
+      "hearts": 3,
+      "label": "L · token 1",
+      "resource": "G0",
+      "time": 4
+    },
+    {
+      "leg": 1,
+      "action": "beacon",
+      "lane": 0,
+      "hit": true,
+      "hearts": 3,
+      "label": "L · token 1",
+      "resource": "G0",
+      "time": 4
+    },
+    {
+      "leg": 1,
+      "action": "beacon",
+      "lane": 0,
+      "hit": true,
+      "hearts": 3,
+      "label": "L · token 2",
+      "resource": "G0",
+      "time": 5
+    },
+    {
+      "leg": 2,
+      "action": "route",
+      "lane": 2,
+      "hit": true,
+      "hearts": 3
+    },
+    {
+      "leg": 2,
+      "action": "beacon",
+      "lane": 0,
+      "hit": true,
+      "hearts": 3,
+      "label": "X · token 1",
+      "resource": "G0",
+      "time": 32
+    },
+    {
+      "leg": 2,
+      "action": "beacon",
+      "lane": 2,
+      "hit": true,
+      "hearts": 3,
+      "label": "Y · token 1",
+      "resource": "G1",
+      "time": 2
+    },
+    {
+      "leg": 2,
+      "action": "beacon",
+      "lane": 2,
+      "hit": true,
+      "hearts": 3,
+      "label": "Y · token 2",
+      "resource": "G1",
+      "time": 3
+    },
+    {
+      "leg": 3,
+      "action": "route",
+      "lane": 0,
+      "hit": true,
+      "hearts": 3
+    },
+    {
+      "leg": 3,
+      "action": "beacon",
+      "lane": 0,
+      "hit": true,
+      "hearts": 3,
+      "label": "A · token 1",
+      "resource": "P",
+      "time": 2
+    },
+    {
+      "leg": 3,
+      "action": "beacon",
+      "lane": 1,
+      "hit": true,
+      "hearts": 3,
+      "label": "B · KV arrival",
+      "resource": "Link",
+      "time": 4.5
+    },
+    {
+      "leg": 3,
+      "action": "beacon",
+      "lane": 2,
+      "hit": true,
+      "hearts": 3,
+      "label": "B · token 5",
+      "resource": "D",
+      "time": 8.5
+    }
+  ],
+  "state": {
+    "leg": 2,
+    "gate": 3,
+    "layout": "split",
+    "hearts": 3,
+    "cleared": 3,
+    "repairs": 1,
+    "landed": true,
+    "course": [
+      {
+        "leg": 0,
+        "pattern": "quiet",
+        "layout": "local",
+        "qualified": 1
+      },
+      {
+        "leg": 1,
+        "pattern": "queue",
+        "layout": "local",
+        "qualified": 1
+      },
+      {
+        "leg": 2,
+        "pattern": "festival",
+        "layout": "split",
+        "qualified": 3
+      }
+    ]
+  }
+}

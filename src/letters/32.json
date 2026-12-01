@@ -1,0 +1,17 @@
+{
+  "example": "At 2 KiB/ms, Y sends 512 bytes and spends only 0.25 ms transmitting. Its second token arrives nine milliseconds after its first.",
+  "stages": [
+    {
+      "label": "Queue",
+      "detail": "Y enters at 33 ms and waits for X’s cache until 40 ms."
+    },
+    {
+      "label": "Transfer",
+      "detail": "Y’s own payload travels from 40 to 40.25 ms."
+    },
+    {
+      "label": "Decode",
+      "detail": "D starts Y at 41 ms and emits at 42 ms. Waiting, transfer and compute sum to the observed gap."
+    }
+  ]
+}
