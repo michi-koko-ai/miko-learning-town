@@ -30,7 +30,7 @@ Each act includes a worked example and an interactive flow. The [reading tent](h
 
 ## Canal Signal House and the game trail
 
-[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 121 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
+[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 125 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
 
 [Switch the canal rails](https://michi-koko-ai.github.io/miko-learning-town/signal.html) to dispatch 18 envelopes across five contracts. Compare two MCP revisions, route resources/prompts/tools, carry an opaque catalog cursor, resume an A2A task, and pick up the output artifact. The diagrams and fixture envelopes use version-pinned references. [Field letter](field-notes/07-a-postcard-with-two-protocols.md) · [Playthrough results](proof/signal-verification.txt) · [Gameplay film](proof/signal.mp4)
 
@@ -142,7 +142,7 @@ The first two commands return the same three facts. The third withholds publicat
 
 [Try three memory evaluation desks](https://michi-koko-ai.github.io/miko-learning-town/archive.html). Choose original evidence, swap search and reader independently, then score a six-case synthetic benchmark. Export the receipts to inspect what each reader received. [Field letter 14](field-notes/14-where-did-the-memory-go.md) · [Browser checks](proof/archive-verification.txt) · [Walkthrough](proof/archive.mp4).
 
-[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Harness builder, Memory keeper, Scout captain, Inference engineer, Trace keeper, Cache barista, Session projectionist, Tool contract smith, Social simulation keeper, Voice engineer, Agent training gardener and Lighthouse keeper each connect six games. Your next stop follows the completion records already in your passport.
+[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Harness builder, Memory keeper, Scout captain, Inference engineer, Trace keeper, Cache barista, Session projectionist, Tool contract smith, Social simulation keeper, Voice engineer, Agent training gardener, Lighthouse keeper and Computer-use puppeteer each connect six games. Your next stop follows the completion records already in your passport.
 
 
 ## Firefly Ticket Office
@@ -221,3 +221,9 @@ node examples/lighthouse-reader.cjs score voyage-answers.jsonl 4187
 ```
 
 A custom reader takes one JSON line with an opaque ID, question, route and input slips. Return the same ID and two string arrays, `answer` and `evidence`. Keep the evaluator and key outside the reader’s workspace when running a model. Missing receipts and records with invalid answer fields count against the fixed number of attempts. Duplicate and unknown IDs reject the evaluation. Replace `edges` with `full` for the full-window baseline. Both baselines run offline.
+
+## Pawprint Puppet Arcade
+
+[Enter the arcade](https://michi-koko-ai.github.io/miko-learning-town/puppet.html) and direct Michi and Koko’s miniature marionette theatre. Aim in three different camera frames, find the prop missing from the simulated accessibility tree, recover a stale bow cue and choreograph four beats for a moon, a koi and a star. Reconcile two local print booths, then export the performance as a looping 320 × 180 animated PNG and download its JSON receipts. The audience link carries the four beats and backdrop so a friend can play the same production on a fresh device.
+
+Run `node examples/check-puppet-show.cjs miko-puppet-receipts.json` to replay the pointer conversions and check the two booth effects against your choreography. The local stage has a fixed CSS viewport, explicit capture transforms and a virtual clock in the cue relay. [Computer-use puppeteer course](https://michi-koko-ai.github.io/miko-learning-town/journey.html#course-puppeteer) · [Field letter 26](field-notes/26-the-string-that-didnt-move.md) · [Browser verification](proof/puppet-verification.txt) · [Walkthrough](proof/puppet.mp4) · [Watch the sample matinee](https://michi-koko-ai.github.io/miko-learning-town/puppet.html#show/v1-d-100020003000) · [Sample animated PNG](proof/puppet-show.png)

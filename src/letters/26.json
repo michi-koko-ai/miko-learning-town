@@ -1,0 +1,17 @@
+{
+  "example": "A bluebell centered at CSS (240, 120) appears at (360, 180) in the sent frame. Trace the return trip before the harness pulls its string.",
+  "stages": [
+    {
+      "label": "Place the pin",
+      "detail": "The model receives 960 × 540 pixels. Its bluebell pin lands at (360, 180) in that image."
+    },
+    {
+      "label": "Map to the driver",
+      "detail": "Undo the resize to get device (480, 240). Divide by DPR 2 for a CSS executor, giving (240, 120)."
+    },
+    {
+      "label": "Observe the effect",
+      "detail": "Read back which string actually moved. A point in the correct box can still leave a latched puppet motionless."
+    }
+  ]
+}

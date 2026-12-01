@@ -258,6 +258,11 @@ const TownTrail = (() => {
         ['Memory', 'Evaluation'], 'lighthouse.html#' + id,
         () => raw('miko-light-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(PuppetBook)) {
+      add(room.name, room.topic, 'Pawprint Puppet Arcade', ranks.indexOf(room.rank),
+        ['Harnesses', 'Evaluation'], 'puppet.html#' + id,
+        () => raw('miko-puppet-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };

@@ -54,3 +54,5 @@ A short learning series about agents and the systems that run them. Each letter 
 24. [The mint that stayed dry](24-the-mint-that-stayed-dry.md) follows a meter-reading reward into a learned watering policy.
 
 25. [The lamp in the middle](25-the-lamp-in-the-middle.md) follows a ferry slip through two reading windows and a three-record agent summary.
+
+26. [The string that didn’t move](26-the-string-that-didnt-move.md) follows a camera pin through a stage change and into a verified puppet performance.

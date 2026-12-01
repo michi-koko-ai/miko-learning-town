@@ -1,0 +1,6 @@
+PASS Mapped a Retina capture, a padded crop and a stretched image. Rejected padding and a copied pin, observed the latched koi despite a hit, and verified movement after releasing the catch.
+PASS Classified six props from paired observations, rejected blocked and offstage references, raised the curtain via N5 and made a canvas-only koi swim by pointing at it.
+PASS Held v42 still through the real state transition, bounded a wait at 100 ms, reached the open condition after 300 more, rejected a stale and a mis-aimed cue, then verified the bow on v45.
+PASS Opened the audience link in an empty browser, decoded the identical 24 animation frames, inspected beat two, handled an invalid score, and kept the spectator passport empty.
+PASS Directed a personalized show, invalidated an old approval after a scenery edit, recovered one applied and one absent seal, replayed the JSON receipts in Node and decoded all 24 frames of the looping APNG.
+PASS Counted 125 destinations, 13 courses and 26 letters. Course and tram returns, letter diagram and touch targeting worked on the public game path without first-party errors.
