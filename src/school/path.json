@@ -209,6 +209,18 @@
       "type": "course",
       "url": "https://huggingface.co/learn/llm-course/en/chapter1/1",
       "learn": "Study how language models and tokenizers work before using a model as the decision-making component of an agent."
+    },
+    "ngram_chapter": {
+      "title": "N-gram language models",
+      "type": "textbook chapter",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
+      "learn": "Build a small predictor by counting next tokens after a matching prefix and inspect the effect of sparse evidence."
+    },
+    "makemore_lecture": {
+      "title": "The spelled-out intro to language modeling: building makemore",
+      "type": "author lecture",
+      "url": "https://www.youtube.com/watch?v=PaCmpygFfXo",
+      "learn": "Watch Karpathy build a character-level bigram language model from counts and then from a neural network."
     }
   },
   "units": [
@@ -254,8 +266,14 @@
         "claude_101",
         "anthropic_agents",
         "react",
-        "react_talk"
-      ]
+        "react_talk",
+        "ngram_chapter",
+        "makemore_lecture"
+      ],
+      "lab": {
+        "url": "teahouse.html#counter",
+        "title": "Train a tiny language model at Koko’s Teahouse"
+      }
     },
     {
       "id": "route-02",

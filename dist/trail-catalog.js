@@ -347,6 +347,8 @@ const TownTrail = (() => {
       ['Foundations','Harnesses'],'school.html#first-agent',()=>raw('miko-agent-school-v1/graduated')===true);
     add('Tanuki Patch Forge', 'Budget candidate generation and verify a coding-agent patch', 'Tanuki Patch Forge', 3,
       ['Harnesses', 'Evaluation'], 'forge.html#gate', () => raw('miko-forge-v1/stamp/gate') === true);
+    add('Koko’s Token Teahouse', 'Next-token prediction, training examples and live tool observations', 'Token Teahouse', 0,
+      ['Foundations', 'Harnesses'], 'teahouse.html#counter', () => raw('miko-tea-v1/stamp/counter') === true);
     return entries;
   }
   return { ranks, collect };

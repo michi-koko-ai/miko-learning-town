@@ -166,5 +166,9 @@
   "forge.html": {
     "problem": "A coding assistant generated several passing patches, and its harness must choose one to submit.",
     "transfer": "Reproduce a software issue, test candidate changes against existing behavior and run a held-back acceptance suite on the selected change."
+  },
+  "teahouse.html": {
+    "problem": "An assistant can predict a plausible package status without any evidence about this specific delivery.",
+    "transfer": "Use training patterns to propose a next step. Let the support agent read the current carrier record before it claims a parcel arrived."
   }
 }

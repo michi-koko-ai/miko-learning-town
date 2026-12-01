@@ -1,0 +1,17 @@
+{
+  "example": "The same model predicts ready for both plum guests. Their actual kettle readings differ.",
+  "stages": [
+    {
+      "label": "Count tickets",
+      "detail": "Using only kettle gives four ready endings among six. With plum kettle, only one of the three original tickets ends in ready."
+    },
+    {
+      "label": "Train again",
+      "detail": "Add two ready plum examples. The new prefix count is three ready among five."
+    },
+    {
+      "label": "Check kettle",
+      "detail": "The live tool reads zero cups in the morning and one in the afternoon. The second guest receives receipt TEA-02."
+    }
+  ]
+}

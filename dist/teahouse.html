@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#27483e" />
+    <title>Koko’s Token Teahouse · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <link rel="stylesheet" href="tea.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="tea-model.js"></script>
+    <script defer src="tea-shift.js"></script>
+    <script defer src="tea.js"></script>
+    <link rel="stylesheet" href="school-brief.css"><script defer src="school-guides.js"></script><script defer src="school-brief.js"></script><script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Teahouse navigation">
+        <a href="school.html#first-agent">First agent school</a
+        ><a href="school.html#unit/route-01">My study unit</a><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main>
+      <div class="tea-title">
+        <div>
+          <span class="eyebrow">Bakery Lane · Beginner</span>
+          <h1>Koko’s Token Teahouse</h1>
+        </div>
+        <a href="walk.html">Return to town</a>
+      </div>
+      <div class="tea-layout">
+        <section aria-label="Walk around the teahouse" class="tea-window">
+          <div class="tea-scene" id="scene">
+            <p id="location">Tea room</p>
+            <button class="stop model-stop" data-spot="window">Model mill</button
+            ><button class="stop book-stop" data-spot="book">Recipe shelf</button
+            ><button class="stop kettle-stop" data-spot="counter">Live kettle</button>
+            <span class="cat michi" role="img" aria-label="Michi"></span
+            ><span class="cat koko" role="img" aria-label="Koko"></span>
+          </div>
+          <div class="tea-dialog">
+            <strong id="speaker">Koko</strong>
+            <p id="speech">Can I promise the next guest a cup?</p>
+          </div>
+          <div class="tea-road" aria-label="Game progress">
+            <span data-mark="window">Predict</span><span data-mark="book">Train</span
+            ><span data-mark="counter">Serve</span>
+          </div>
+        </section>
+        <section class="tea-desk" aria-labelledby="lesson">
+          <span class="eyebrow" id="chapter"></span>
+          <h2 id="lesson" tabindex="-1">Open the recipe book</h2>
+          <div id="controls"></div>
+          <p role="status" id="status" aria-live="polite"></p>
+        </section>
+      </div>
+      <details class="tea-notes">
+        <summary>Follow the prediction and the agent in a diagram</summary>
+        <div id="tea-flow"></div>
+      </details>
+      <section class="tea-notes">
+        <h2>What did we build?</h2>
+        <p>
+          A language model learns patterns in sequences. This tiny model counts words that followed
+          a matching prefix. Today’s kettle has its own state. When Koko asks for a cup, the agent
+          needs a tool observation, a choice about what to do next, and evidence that the guest’s
+          cup was poured.
+        </p>
+        <p>
+          A modern language model usually splits text into smaller tokens and learns neural-network
+          parameters. The teahouse uses one word per token so you can check every count by hand. A
+          shop assistant checking today’s inventory faces the same practical question.
+        </p>
+        <ul>
+          <li>
+            Learn the count-based method with the authors’ worked examples.
+            <a href="https://web.stanford.edu/~jurafsky/slp3/3.pdf"
+              >Jurafsky and Martin’s n-gram chapter</a
+            >
+          </li>
+          <li>
+            See how modern models train on next-token prediction.
+            <a href="https://huggingface.co/learn/llm-course/chapter1/4">Hugging Face LLM Course</a>
+            ·
+            <a href="https://www.youtube.com/watch?v=PaCmpygFfXo"
+              >Andrej Karpathy’s bigram model lecture</a
+            >
+          </li>
+          <li>
+            Connect an action to the evidence it returns.
+            <a href="https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure"
+              >Hugging Face Agents Course</a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <a href="school.html#unit/route-01">Back to the beginner curriculum</a
+      ><a href="field-note-45.html">Koko’s tea letter</a>
+    </footer>
+  </body>
+</html>

@@ -1960,5 +1960,14 @@
     "goal": "Choose a coding-agent patch using a fixed test budget",
     "area": "Tanuki Patch Forge",
     "level": 3
+  },
+  "teahouse.html#counter": {
+    "problem": "Koko wants to promise a guest a cup. Yesterday’s tickets describe patterns, and the kettle can empty or refill during today’s shift.",
+    "mechanism": "Count matching next words, change the training examples, then check live stock before choosing to pour or report sold out.",
+    "example": "Ready follows kettle on four of six tickets. Empty follows plum kettle on two of three. After adding two plum-ready tickets, both plum guests get the same prediction but only the afternoon guest gets a cup.",
+    "name": "Koko’s Token Teahouse",
+    "goal": "Explain how a language model predicts and how an agent checks the world",
+    "area": "Token Teahouse",
+    "level": 0
   }
 }

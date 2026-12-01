@@ -6,6 +6,8 @@ New to agents? [Build your first bakery agent](https://michi-koko-ai.github.io/m
 
 Begin on a sunny street with Michi and Koko. Every learning stop has an address and a primary concept. Visit the houses, walk across the river bridges and follow the four districts from beginner to expert.
 
+[Train a tiny model at Koko’s Token Teahouse](https://michi-koko-ai.github.io/miko-learning-town/teahouse.html#counter). Count next words, change the training examples, and help three guests using live kettle readings. [Field letter](field-notes/45-the-kettle-that-changed-its-answer.md).
+
 [Spend twelve lanterns at Tanuki Patch Forge](https://michi-koko-ai.github.io/miko-learning-town/forge.html#gate). Reproduce a broken booking rule, run tests on executable patches and compare two ways to spend the same budget. [Field letter](field-notes/44-the-gate-that-admitted-zero-cats.md).
 
 [Paddle Mirror Koi Lake](https://michi-koko-ai.github.io/miko-learning-town/lake.html). Read Anthropic and Pi event streams as you steer around the koi. Recover a failed attempt, match two return addresses and earn the illustrated tide bookmark. [Field letter](field-notes/42-two-mirrors-one-lantern.md) · [Inspect an event stream](examples/read-mirror-stream.cjs) · [Watch the crossing](proof/lake.mp4).

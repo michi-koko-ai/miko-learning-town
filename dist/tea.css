@@ -1,0 +1,286 @@
+body {
+  background: #fbf3e4;
+  color: #263e34;
+}
+.tea-title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.4rem 0 0.85rem;
+}
+.tea-title h1 {
+  font-size: clamp(2.1rem, 4.8vw, 3.7rem);
+  margin: 0;
+}
+.tea-title > a {
+  font-weight: 850;
+}
+.tea-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.tea-window,
+.tea-desk,
+.tea-notes {
+  border: 2px solid #b7aa82;
+  border-radius: 16px;
+  background: #fffaec;
+  box-shadow: 0 4px #e6d6b8;
+}
+.tea-window {
+  overflow: hidden;
+}
+.tea-scene {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.48;
+  background: url(assets/playhouse-tea.webp) center/cover;
+}
+.tea-scene #location {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  margin: 0;
+  background: #2d4f41;
+  color: #fff5d3;
+  padding: 0.25rem 0.56rem;
+  border-radius: 8px;
+  font-weight: 850;
+}
+.stop {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  border: 2px solid #564b34;
+  background: #fff0c6;
+  color: #3e412b;
+  box-shadow: 0 3px #725f48;
+  font-size: clamp(0.83rem, 1.4vw, 1.05rem);
+  white-space: nowrap;
+  padding: 0.42rem 0.5rem;
+}
+.stop[aria-pressed='true'] {
+  background: #ffe282;
+  color: #37331d;
+  outline: 3px solid #fff6cd;
+  outline-offset: 1px;
+}
+.model-stop {
+  left: 24%;
+  top: 57%;
+}
+.book-stop {
+  left: 50%;
+  top: 30%;
+}
+.kettle-stop {
+  left: 78%;
+  top: 58%;
+}
+.cat {
+  position: absolute;
+  bottom: 5%;
+  height: auto;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: left 0.45s ease;
+  filter: drop-shadow(0 3px 2px #3b302c6b);
+}
+.cat.michi {
+  left: 20%;
+  width: 16%;
+  background: url(assets/michi-idle.webp) 0 center/400% 100%;
+}
+.cat.koko {
+  left: 33%;
+  width: 16%;
+  background: url(assets/koko-idle.webp) 0 center/400% 100%;
+}
+.tea-scene[data-area='book'] .michi {
+  left: 47%;
+}
+.tea-scene[data-area='book'] .koko {
+  left: 60%;
+}
+.tea-scene[data-area='counter'] .michi {
+  left: 70%;
+}
+.tea-scene[data-area='counter'] .koko {
+  left: 83%;
+}
+.tea-dialog {
+  padding: 0.8rem 1rem;
+  min-height: 5.4rem;
+}
+.tea-dialog p {
+  margin: 0.15rem 0;
+}
+.tea-dialog strong,
+.tea-notes a {
+  color: #2a5a45;
+}
+.tea-road {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid #d1c59e;
+  background: #f5edd6;
+  padding: 0.45rem;
+  font-weight: 850;
+}
+.tea-road span[aria-current] {
+  color: #674517;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tea-desk {
+  padding: clamp(14px, 2.3vw, 27px);
+  scroll-margin: 1rem;
+}
+.tea-desk h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+.tea-desk h3 {
+  margin: 0.85rem 0 0.3rem;
+}
+.tea-prob {
+  margin: 1rem 0;
+}
+.tea-bar {
+  display: grid;
+  grid-template-columns: 4.2rem 1fr 3rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+.tea-bar b {
+  text-align: right;
+}
+.track {
+  border-radius: 8px;
+  background: #e4ddc6;
+  overflow: hidden;
+  height: 0.8rem;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: #4e8869;
+}
+.tea-bar:nth-child(2) .track i {
+  background: #aa7659;
+}
+.tiles,
+.tea-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin: 0.8rem 0;
+}
+.tiles button,
+.tea-actions button,
+.tea-desk button {
+  background: #335c4c;
+  color: #fff8df;
+}
+.tiles button {
+  border-radius: 5px;
+  background: #fff4d1;
+  color: #463d2e;
+  border: 1px dashed #94815a;
+  text-align: left;
+}
+.tiles button[aria-pressed='true'] {
+  background: #cae1bb;
+  color: #213f2c;
+  opacity: 1;
+  border: 2px solid #3d7152;
+}
+.tea-desk button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.tea-notes {
+  padding: 1rem 1.25rem;
+  margin: 1.2rem 0;
+}
+.tea-notes summary,
+.tea-desk summary {
+  cursor: pointer;
+  font-weight: 850;
+}
+.tea-desk ul {
+  padding-left: 1.3rem;
+}
+.tea-desk details {
+  margin: 0.65rem 0;
+}
+.mint-label {
+  padding: 0.22rem 0.48rem;
+  background: #e2edd9;
+  border-radius: 6px;
+  font-weight: 900;
+}
+.tea-desk #status {
+  color: #674923;
+  font-weight: 800;
+  margin: 0.65rem 0 0;
+}
+.receipt {
+  padding: 0.7rem 0.85rem;
+  background: #f7efda;
+  border-inline-start: 4px solid #427357;
+}
+.receipt p {
+  margin: 0.2rem 0;
+}
+.stamp {
+  background: #e6ead1;
+  border: 2px dashed #69805a;
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+}
+.tea-desk button:focus-visible,
+.stop:focus-visible {
+  outline: 3px solid #94640c;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .tea-layout {
+    grid-template-columns: 1fr;
+  }
+  .tea-scene {
+    aspect-ratio: 1.9;
+    background-position: center 60%;
+  }
+  .tea-title > a {
+    display: none;
+  }
+  .tea-dialog {
+    min-height: 0;
+  }
+  .tea-title {
+    margin: 0.9rem 0 0.65rem;
+  }
+  .tea-notes {
+    padding: 0.9rem;
+  }
+  .stop {
+    font-size: 0.84rem;
+  }
+  .tea-desk {
+    padding: 15px;
+  }
+  .cat.michi,
+  .cat.koko {
+    width: 13%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cat {
+    transition: none;
+  }
+}
