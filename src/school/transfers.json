@@ -346,5 +346,9 @@
   "hojicha.html": {
     "problem": "A travel assistant uses a private booking database and a provider’s search tool. A trace viewer shows calls for both, and an extra dispatcher could re-run work or submit a result against the wrong request.",
     "transfer": "Define which runtime owns each tool. Correlate custom function outputs with the original request, consume completed hosted observations, and resume unfinished provider turns according to their protocol."
+  },
+  "kasane.html": {
+    "problem": "A support agent learns a shop-specific exchange rule. Its success rate at that shop improves while established shops may receive the wrong advice.",
+    "transfer": "Track task-specific scores after each memory update. Test both previously learned stores and unseen stores before their lessons. Keep the probe set fixed and separate evaluation from writes."
   }
 }

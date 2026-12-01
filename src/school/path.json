@@ -1265,6 +1265,24 @@
       "type": "API guide",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools",
       "learn": "Read a paused response and a mixed client/server turn. List the original blocks, remaining work and allowed outgoing results."
+    },
+    "kasane_gem": {
+      "title": "Lopez-Paz and Ranzato · Gradient Episodic Memory",
+      "type": "paper",
+      "url": "https://proceedings.neurips.cc/paper/2017/hash/f87522788a2be2d171666752f97ddebb-Abstract.html",
+      "learn": "Use the test-accuracy matrix in section 2 to compute final accuracy, backward transfer and forward transfer. Compare the reference checkpoint in each subtraction."
+    },
+    "kasane_agentcl": {
+      "title": "AgentCL · Continual learning in language agents",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2606.02461",
+      "learn": "Study how task relationships, held-out tasks and the ordering of a stream affect evidence about an agent’s reusable experience."
+    },
+    "kasane_course": {
+      "title": "ContinualAI · Evaluation and Metrics, lecture 4",
+      "type": "course and lecture",
+      "url": "https://course.continualai.org/lectures/evaluation-protocols-and-metrics",
+      "learn": "Follow the lecture on continual evaluation. Sketch a row for the empty agent and another after each task, then explain how one measurement can conceal interference."
     }
   },
   "units": [
@@ -1770,7 +1788,8 @@
         "hoshi_pm",
         "hoshi_pro",
         "hoshi_benchmark",
-        "ambient_course"
+        "ambient_course",
+        "kasane_agentcl"
       ],
       "labs": [
         {
@@ -1812,6 +1831,10 @@
         {
           "url": "hoshi.html#grove",
           "title": "Keep a future wish through three busy festival nights"
+        },
+        {
+          "url": "kasane.html#stair",
+          "title": "Walk back through Kasane Echo Stair after changing the notebook"
         }
       ],
       "reading": {
@@ -1967,7 +1990,10 @@
         "guild_transfer",
         "ambient_course",
         "noren_talk",
-        "anthropic_tools"
+        "anthropic_tools",
+        "kasane_gem",
+        "kasane_course",
+        "kasane_agentcl"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -2009,6 +2035,10 @@
         {
           "url": "noren.html#stall",
           "title": "Compare eight independent pickup receipts and the size of the tool responses"
+        },
+        {
+          "url": "kasane.html#stair",
+          "title": "Read the shrine scorecard and compare transfer across all six routes"
         }
       ],
       "question": "How can you tell whether a change really helped?",

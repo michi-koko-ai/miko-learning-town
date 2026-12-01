@@ -7,7 +7,7 @@ const TramBook = {
       x: 21,
       y: 25,
       angle: -138,
-      pages: ['dream', 'stacks', 'archive', 'picnic', 'lighthouse', 'catacomb', 'post', 'vector', 'shrine', 'tsukimi', 'furin', 'washi', 'ume', 'echoden', 'hoshi'],
+      pages: ['dream', 'stacks', 'archive', 'picnic', 'lighthouse', 'catacomb', 'post', 'vector', 'shrine', 'tsukimi', 'furin', 'washi', 'ume', 'echoden', 'hoshi', 'kasane'],
     },
     works: {
       name: 'Bluebell Works',

@@ -467,3 +467,13 @@ The built-in ImageGen tool produced `dist/assets/yoriai-lantern-council.webp`. T
 ## Hojicha Tea Exchange
 
 At the Wisteria Café annex, trace a tea order through an app-run function, a Python SDK callback, and a provider-run search. Route a mixed turn, recover two paused pages, and test your rulebook on eight more orders. The downloadable lab replays the real OpenAI, Google Gen AI and Anthropic SDKs with in-memory transports. [Play the tea exchange](https://michi-koko-ai.github.io/miko-learning-town/hojicha.html#windows) · [Read letter 94](field-notes/94-who-opened-the-tea-tin.md) · [Run the SDK lab](dist/examples/hojicha_windows.py).
+
+## Kasane Echo Stair
+
+Michi and Koko walk three shrine landings, learn seven guardian customs, and revisit the old halls to see what their notebook remembers. Probe each checkpoint, repair the conflicting fox notes and race all six teaching orders. [Enter the shrine](https://michi-koko-ai.github.io/miko-learning-town/kasane.html#stair) · [Read letter 95](field-notes/95-the-fox-who-woke-the-moths.md) · [SQLite notebook agent](dist/examples/kasane_notebook.py).
+
+<details><summary>Shrine artwork and generation prompt</summary>
+
+The built-in ImageGen tool created [the shrine illustration](dist/assets/kasane-echo-stair.webp). The prompt was “Use case: illustration-story. Original hand-painted Japanese fantasy anime storybook key art, landscape 3:2. Inside a beautiful underground mountain shrine with a spiraling stone staircase and three successive torii landings, warm lantern light against teal and violet cave shadows. At the front Michi is a cream calico cat with a rust red scarf carrying a little open wooden notebook; Koko is a dark tuxedo cat in a golden scarf ringing a small brass bell. A curious plush-looking blue moth hovers at the lowest landing, a round leaf-crowned moss spirit waits across the bridge, and a gentle silver fox with two tails and a red braided cord guards the upper moon door. Show a visiting-back path so we can feel the places belong to one coherent dungeon. Tender faces, dynamic adventurous composition, finely inked outlines, watercolor and gouache textures. No lettering, no numeric labels, no interface, no charts.”
+
+</details>

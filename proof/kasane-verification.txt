@@ -1,0 +1,31 @@
+Kasane Echo Stair — local release checks
+
+python3 build.py
+python3 proof/quality.py
+PASS 24 quests, 52 rounds, six districts, four mechanics, embedded curriculum, local assets and article links.
+
+node proof/kasane-engine.mjs
+PASS shared, scoped and exception recall; frozen read-only probes; separate training data; complete worked transfer matrix and order reversal.
+PASS all 162 combinations matched an independently executed SQLite notebook, checkpoint counts, record contents and transfer metrics.
+
+ruff check --isolated --no-cache dist/examples/kasane_notebook.py
+All checks passed!
+
+Default teaching order, shared binding at every floor:
+Empty notebook 1/1/2; after moth 2/3/1; after moss 4/4/0; after fox 0/0/4. Columns are moth, moss, fox; each has four test guards.
+Final accuracy 1/3, backward transfer -0.75, forward transfer 0.0.
+Rebinding only the fox lesson as family exceptions changes the last row to 4/4/4, backward transfer to +0.25 and final accuracy to 1.0. The pre-training scores are unchanged.
+
+node proof/study-doors.cjs --live
+PASS 267 door arrivals, worked examples, real-world uses, study questions and every elective link.
+
+node proof/tram.cjs --live
+PASS the four stations cover the trail, all 88 game pages have working return tickets, and touch controls and policy exercises passed.
+
+node proof/kasane.cjs
+Desktop keyboard travel and 375px touch travel. Each run plays seven demonstrations, deliberately fails a guardian, resumes a saved mark, walks between unlocked floors, overwrites shared memory, revisits the original task, restores a checkpoint and opens all three wards. The browser checks all five charms, selects matrix cells, compares two teaching orders, tests a forecast across six routes, downloads and executes the selected SQLite agent, and verifies street, letter and study links.
+Screenshots: kasane-{shrine,fox,forgotten,restored,routes}.png and kasane-phone-*.png.
+Film: kasane.mp4, five captioned scenes, H.264.
+PASS final desktop and mobile runs. The reviewed 19.28-second film is 1140 × 820.
+node proof/school.cjs --live
+PASS fresh arrival, four agent components, the first-agent build, four tiers, thirteen course units, source shelf, mobile setup and study returns.

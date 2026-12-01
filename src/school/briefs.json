@@ -2400,5 +2400,14 @@
     "problem": "Koko sees tool activity in a response. The café must decide whether to run a local lookup, accept a hosted result, or continue a paused turn.",
     "mechanism": "Read the block type, the pending call ID and the loop owner. Send the local observation once. Preserve the paused assistant content and tools when the provider needs to continue.",
     "example": "The model requests read_order for Hana on call_tin. Michi opens the local tin and finds plum tea. Koko sends that observation on call_tin. For a completed hosted search, she can already read the provider’s notice."
+  },
+  "kasane.html#stair": {
+    "name": "Kasane Echo Stair",
+    "area": "Kasane Echo Stair",
+    "level": 1,
+    "goal": "Measure what an agent’s new memory changes on earlier and upcoming tasks.",
+    "problem": "A fox likes a different move for the same mark as a moth. Learning the fox’s custom can undo an old skill.",
+    "mechanism": "Retest every floor with memory frozen after each lesson. Compare earlier skills with their own post-training checkpoints and upcoming skills with the empty-book baseline.",
+    "example": "The moth floor starts at 1/4 and reaches 2/4 after its own lesson. Moss teaches a new shared knot, bringing the moth to 4/4. Overwriting the shared ribbon with fox customs drops it to 0/4."
   }
 }
