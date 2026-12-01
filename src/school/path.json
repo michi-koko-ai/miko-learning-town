@@ -1320,7 +1320,10 @@
         "source": "hf_action_cycle",
         "question": "Koko asks for one bun. Which event first tells her something the old menu could not tell her?"
       },
-      "question": "When does a job need a model, a fixed recipe or an agent?"
+      "question": "When does a job need a model, a fixed recipe or an agent?",
+      "electives": [
+        "school.html#first-agent"
+      ]
     },
     {
       "id": "route-02",
@@ -1402,7 +1405,13 @@
           "title": "Wind two agents’ turns and protect the last moon seat"
         }
       ],
-      "question": "How can a proposed tool call become one authorized action?"
+      "question": "How can a proposed tool call become one authorized action?",
+      "electives": [
+        "harbor.html#sail/seal",
+        "jelly.html#rings",
+        "jelly.html#inspect",
+        "bazaar.html#counter"
+      ]
     },
     {
       "id": "route-03",
@@ -1458,7 +1467,23 @@
           "title": "Repair the torn notices at Washi Ferry Archive"
         }
       ],
-      "question": "Where did this answer come from, and is the source current?"
+      "question": "Where did this answer come from, and is the source current?",
+      "electives": [
+        "index.html#play/q09",
+        "stacks.html#fuse/1",
+        "stacks.html#fuse/2",
+        "stacks.html#judge/1",
+        "stacks.html#judge/2",
+        "lighthouse.html#relay",
+        "catacomb.html#links",
+        "catacomb.html#moths",
+        "catacomb.html#well",
+        "catacomb.html#chorus",
+        "vector.html#metric",
+        "vector.html#cells",
+        "vector.html#bridge",
+        "vector.html#tray"
+      ]
     },
     {
       "id": "route-04",
@@ -1567,7 +1592,24 @@
         "source": "codex_loop",
         "question": "Follow one tool request. Which part proposes it, which part executes it, and how does its result reach the next model call?"
       },
-      "question": "What happens between the model asking and a tool running?"
+      "question": "What happens between the model asking and a tool running?",
+      "electives": [
+        "harbor.html#sail/pi",
+        "harbor.html#sail/codex",
+        "costume.html#fitting",
+        "costume.html#tour",
+        "radio.html#turn",
+        "radio.html#cut",
+        "puppet.html#pins",
+        "puppet.html#wings",
+        "bazaar.html#signs",
+        "bazaar.html#fold",
+        "bazaar.html#search",
+        "koi.html#ripple",
+        "koi.html#tails",
+        "lake.html#reeds",
+        "lake.html#bells"
+      ]
     },
     {
       "id": "route-05",
@@ -1682,7 +1724,22 @@
         "source": "langgraph_academy",
         "question": "Read the state and memory module. If Koko changes her nickname, which current messages, summaries and stored facts might still contain the old one?"
       },
-      "question": "What should this run remember, and what should another run retrieve?"
+      "question": "What should this run remember, and what should another run retrieve?",
+      "electives": [
+        "harbor.html#sail/satchel",
+        "playhouse.html#tea",
+        "midway.html#pond/1",
+        "dream.html#ledger/2",
+        "cinema.html#splice",
+        "picnic.html#basket",
+        "picnic.html#ribbons",
+        "lighthouse.html#beam",
+        "lighthouse.html#bottle",
+        "catacomb.html#time",
+        "post.html#tray",
+        "post.html#notices",
+        "vector.html#clock"
+      ]
     },
     {
       "id": "route-06",
@@ -1745,6 +1802,16 @@
           "url": "umbrella.html#stand",
           "title": "Ask a guest the question that changes the loan"
         }
+      ],
+      "electives": [
+        "index.html#play/q16",
+        "maker.html#sorter",
+        "picnic.html#bell",
+        "dome.html#shadows",
+        "dome.html#orrery",
+        "dome.html#gears",
+        "dome.html#fog",
+        "dome.html#comet"
       ]
     },
     {
@@ -1844,7 +1911,25 @@
           "title": "Guard the tea ledger at the Pawprint Bridge Guild"
         }
       ],
-      "question": "How can you tell whether a change really helped?"
+      "question": "How can you tell whether a change really helped?",
+      "electives": [
+        "midway.html#bells/2",
+        "midway.html#bells/3",
+        "tram.html#depot",
+        "reward.html#almanac",
+        "lighthouse.html#fog",
+        "puppet.html#cue",
+        "prism.html#bells",
+        "flight.html#gusts",
+        "catacomb.html#mend",
+        "lantern.html#draw",
+        "lantern.html#mail",
+        "lantern.html#weights",
+        "lantern.html#mirror",
+        "lantern.html#bridge",
+        "lantern.html#duel",
+        "vector.html#atlas"
+      ]
     },
     {
       "id": "route-08",
@@ -1940,7 +2025,14 @@
         "source": "ms_multi",
         "question": "Two scouts return different sightings. Who owns the combined answer, and which parts of the search can run at the same time?"
       },
-      "question": "Which tasks can a swarm split, and who checks the joined answer?"
+      "question": "Which tasks can a swarm split, and who checks the joined answer?",
+      "electives": [
+        "index.html#play/q15",
+        "harbor.html#sail/three-piers",
+        "harbor.html#sail/bridge",
+        "harbor.html#sail/parade",
+        "playhouse.html#post"
+      ]
     },
     {
       "id": "route-09",
@@ -2003,7 +2095,12 @@
           "title": "Build a read-only stock call and guide four parties across Hozuki Lantern Cavern"
         }
       ],
-      "question": "How do tools and independent agents agree on messages?"
+      "question": "How do tools and independent agents agree on messages?",
+      "electives": [
+        "bazaar.html#pages",
+        "bazaar.html#rail",
+        "lake.html#twins"
+      ]
     },
     {
       "id": "route-10",
@@ -2117,7 +2214,19 @@
         "source": "aws_idempotency",
         "question": "The bakery recorded a hold, but the reply went missing. Which identifier should the caller reuse, and what result should the shop return?"
       },
-      "question": "How do you recover a lost receipt without doing the job twice?"
+      "question": "How do you recover a lost receipt without doing the job twice?",
+      "electives": [
+        "harbor.html#sail/receipt",
+        "puppet.html#press",
+        "post.html#counter",
+        "post.html#windows",
+        "post.html#cables",
+        "post.html#moonshot",
+        "bento.html#tea",
+        "koi.html#kiln",
+        "koi.html#dragon",
+        "lake.html#eclipse"
+      ]
     },
     {
       "id": "route-11",
@@ -2183,6 +2292,45 @@
           "url": "bellrelay.html#roof",
           "title": "Race two read-only tool calls at Tanuki Bell Relay"
         }
+      ],
+      "electives": [
+        "index.html#play/q18",
+        "index.html#play/festival",
+        "midway.html#rail/1",
+        "midway.html#rail/2",
+        "midway.html#rail/3",
+        "oven.html#greedy",
+        "oven.html#sample",
+        "oven.html#clock",
+        "tram.html#switch",
+        "tram.html#relay",
+        "observatory.html#stars",
+        "cafe.html#press",
+        "cafe.html#garden",
+        "cafe.html#windows",
+        "radio.html#patch",
+        "radio.html#duet",
+        "mill.html#gate",
+        "mill.html#glaze",
+        "mill.html#racks",
+        "mill.html#aprons",
+        "mill.html#ferry",
+        "prism.html#kiln",
+        "prism.html#sun",
+        "prism.html#rows",
+        "prism.html#parcel",
+        "prism.html#cache",
+        "port.html#launch",
+        "port.html#cargo",
+        "port.html#hangar",
+        "port.html#cable",
+        "port.html#weather",
+        "port.html#rally",
+        "bento.html#gate",
+        "bento.html#ledger",
+        "bento.html#rail",
+        "bento.html#rounds",
+        "bento.html#rush"
       ]
     },
     {
@@ -2255,7 +2403,13 @@
         "source": "swe_agent",
         "question": "A coding agent proposes a patch. Which interface gives it feedback about the change, and what evidence would convince you the issue is fixed?"
       },
-      "question": "How do you know which code a coding agent actually tested?"
+      "question": "How do you know which code a coding agent actually tested?",
+      "electives": [
+        "harbor.html#sail/claude",
+        "costume.html#pattern",
+        "cinema.html#rewind",
+        "cinema.html#twins"
+      ]
     },
     {
       "id": "route-13",
@@ -2330,7 +2484,19 @@
         "source": "toolformer_filter",
         "question": "A tool returns a correct fact. If the model already predicted the next words confidently, how much did the tool example improve their loss?"
       },
-      "question": "When is another attempt worth the time and compute?"
+      "question": "When is another attempt worth the time and compute?",
+      "electives": [
+        "dream.html#loom/1",
+        "dream.html#loom/2",
+        "reward.html#mint",
+        "flight.html#roost",
+        "flight.html#radio",
+        "flight.html#glow",
+        "flight.html#ribbons",
+        "flight.html#hangar",
+        "kite.html#ribbons",
+        "kite.html#workshop"
+      ]
     }
   ]
 }

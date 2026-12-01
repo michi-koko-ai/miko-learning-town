@@ -24,3 +24,6 @@ Take a correction to Ribbon Bell Post while a tool is already running. Follow wh
 4. Expert. A coding helper claims it repaired a run. Determine which revision ran, what it cost, and which test could falsify the claim. Then decide whether to spend more inference time on a second attempt. [Berkeley Advanced LLM Agents course and recorded lectures](https://rdi.berkeley.edu/adv-llm-agents/sp25).
 
 Open any stage on the course map to see its units, the question each one answers, its prerequisites and its capstone. The stage project gives you a fresh problem to solve. [Town curriculum](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap).
+
+
+Each of the 263 town doors now has a matching study unit. Open the example outside a house to see the problem in town, its real-world use, and the question its unit answers. The 13 units have 78 core practice placements. Another 140 games appear as optional practice with their own difficulty labels. For example, Pi’s steering exercise at the harbor links to Harness engineer, where you can return to the core route after the detour.

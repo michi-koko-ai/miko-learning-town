@@ -408,7 +408,13 @@
           esc(u.mastery) +
           '</p>' +
           (u.labs || []).map(lab => '<a class="subcta" href="' + esc(lab.studyUrl || lab.url) + '">' + esc(lab.title) + ' →</a>').join(' ') +
-          '</div><details class="extra-reading"><summary>More courses and original sources</summary><p class="refs">' +
+          '</div>' + (u.electives?.length ?
+            '<details class="unit-electives"><summary>Optional town games (' + u.electives.length + ')</summary><p>Choose a game at your level. The six core stops above count toward this unit.</p><ul>' +
+            u.electives.map(lesson => {
+              return '<li><a href="' + esc(lesson.url.replace('#', '?study=' + u.id + '#')) + '">' +
+                esc(lesson.title) + '</a> · <b>' + esc(tierNames[lesson.level]) + ' game</b> · ' + esc(lesson.goal) + '</li>';
+            }).join('') + '</ul></details>' : '') +
+          '<details class="extra-reading"><summary>More courses and original sources</summary><p class="refs">' +
           u.sources.filter(source => source !== u.reading.source).map(reference).join(' ') +
           '</p></details></div></details>';
       }

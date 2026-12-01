@@ -90,8 +90,20 @@ def build_school(script_tags, trail):
         for source in unit["sources"]:
             if source not in path["sources"]:
                 raise ValueError(f"Missing source {source}")
-        routes[unit["id"]] = dict(title=unit["title"], stops=stops,
+        routes[unit["id"]] = dict(title=unit["title"], question=unit["question"], stops=stops,
                                  labs=[lab["url"] for lab in unit.get("labs", [])])
+    for unit in path["units"]:
+        for key in unit.get("electives", []):
+            if key not in briefs or key in placements:
+                raise ValueError(f"Unknown or already assigned elective {key}")
+            placements[key] = unit["id"]
+        unit["electives"] = [
+            {"url": key, "title": briefs[key]["name"], "goal": briefs[key]["goal"], "level": briefs[key]["level"]}
+            for key in unit.get("electives", [])
+        ]
+    unmapped = briefs.keys() - placements.keys()
+    if unmapped:
+        raise ValueError(f"Town doors missing a curriculum unit: {sorted(unmapped)}")
     (DIST / "school-guides.js").write_text("window.SchoolGuides = " + pack(dict(lessons=briefs, pages=pages, units=placements, routes=routes)) + ";\n")
     (DIST / "school-path.js").write_text("window.StudyPath = " + pack(path) + ";\n")
     template = (SRC / "school.template.html").read_text()

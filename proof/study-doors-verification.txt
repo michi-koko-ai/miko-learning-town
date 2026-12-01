@@ -1,0 +1,22 @@
+Town curriculum connections
+
+python3 build.py
+python3 proof/quality.py
+node proof/study-doors.cjs
+node proof/school.cjs --live
+node proof/first-shift.cjs
+node proof/delivery.cjs --live
+node proof/umbrella.cjs --live
+
+The build requires every playable door to belong to a course unit. The six core
+stops in each of the 13 units and their stamp requirements are preserved. 140
+additional games are mapped by their learning goal and labeled with their own
+game difficulty. A room's difficulty can differ from the tier that introduces
+its foundational concept.
+
+The browser navigates to each of the 263 physical doors using the street route,
+opens the example and checks the game example, real-world application, unit
+question and link. It checks the exact URLs for all 140 electives. Desktop and
+375px touch runs also traverse the Pi harbor example into Harness engineer,
+play the optional game and verify the return link to that unit. The native
+details control stays open when the same door card refreshes.

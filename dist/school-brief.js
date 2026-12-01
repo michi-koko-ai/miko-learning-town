@@ -9,7 +9,6 @@
       .replaceAll('<', '&lt;')
       .replaceAll('>', '&gt;')
       .replaceAll('"', '&quot;');
-  const grades = ['Beginner', 'Intermediate', 'Advanced', 'Expert'];
   const requested = new URLSearchParams(location.search).get('study');
   function unitFor(key) {
     const route = data.routes[requested];
@@ -43,13 +42,20 @@
   }
   function door(el, key) {
     const b = data.lessons[key];
-    if (!el || !b) return;
+    if (!el || !b || el.dataset.lesson === key) return;
+    el.dataset.lesson = key;
+    const route = data.routes[unitFor(key)];
+    const group = data.pages[key.split('#')[0]];
     el.innerHTML =
       '<p class="door-why"><b>Problem</b> ' +
       esc(b.problem) +
       '</p><p class="door-why"><b>How it helps</b> ' +
       esc(b.mechanism) +
-      '</p>';
+      '</p><details class="door-example"><summary>See an example and its study unit</summary>' +
+      '<p><b>In the game</b> ' + esc(b.example) + '</p><p><b>Outside town</b> ' +
+      esc(b.transfer || group.transfer) + '</p><p><a href="' + guideHref(key) + '">' +
+      esc(route ? 'Study unit · ' + route.title : 'Town study path') + '</a></p><p>' +
+      esc(route?.question || '') + '</p></details>';
   }
   function arrival(scene, e) {
     const panel = document.querySelector('.school-arrival');
