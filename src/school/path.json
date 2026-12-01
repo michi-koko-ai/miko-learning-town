@@ -233,6 +233,18 @@
       "type": "research paper",
       "url": "https://arxiv.org/abs/2310.11324",
       "learn": "Distinguish exact prompt serialization from measuring how meaning-preserving formatting affects task performance."
+    },
+    "chubby": {
+      "title": "The Chubby lock service for loosely-coupled distributed systems",
+      "type": "research paper",
+      "url": "https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/",
+      "learn": "Read section 2.4 on passing sequencers to a service that must detect stale lock holders."
+    },
+    "aws_idempotency": {
+      "title": "Making retries safe with idempotent APIs",
+      "type": "engineering article",
+      "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+      "learn": "Follow caller request identifiers, atomically recorded outcomes, repeated requests and different intent under a reused identifier."
     }
   },
   "units": [
@@ -669,8 +681,14 @@
       "sources": [
         "anthropic_harness",
         "openai_sdk",
-        "openai_trace"
-      ]
+        "openai_trace",
+        "chubby",
+        "aws_idempotency"
+      ],
+      "lab": {
+        "url": "clocktower.html#bell",
+        "title": "Race two workers at Plum Bell Clocktower"
+      }
     },
     {
       "id": "route-11",

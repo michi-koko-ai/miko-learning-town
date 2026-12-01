@@ -1,0 +1,21 @@
+{
+  "example": "Michi’s plum bell command is delayed. Koko receives the next lease for the same order.",
+  "stages": [
+    {
+      "label": "Claim lease",
+      "detail": "The queue assigns an epoch and a deadline. A timely heartbeat extends the deadline."
+    },
+    {
+      "label": "Race seals",
+      "detail": "The bell can reject seal 1 once it knows about seal 2. Before it sees 2, the delayed command can still ring."
+    },
+    {
+      "label": "Recover receipt",
+      "detail": "Both attempts use the same stable order and tone. Matching retries recover CHIME-1, and a different tone conflicts."
+    },
+    {
+      "label": "Acknowledge",
+      "detail": "The live lease holder returns the matching receipt to complete the queue job."
+    }
+  ]
+}

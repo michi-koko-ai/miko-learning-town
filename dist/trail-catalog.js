@@ -351,6 +351,8 @@ const TownTrail = (() => {
       ['Foundations', 'Harnesses'], 'teahouse.html#counter', () => raw('miko-tea-v1/stamp/counter') === true);
     add('Origami Ferry', 'Chat templates, control tokens and reply boundaries', 'Origami Ferry', 1,
       ['Harnesses', 'Serving'], 'origami.html#pier', () => raw('miko-origami-v1/stamp/pier') === true);
+    add('Plum Bell Clocktower', 'Worker leases, fencing tokens and idempotent tool effects', 'Plum Bell Clocktower', 2,
+      ['Harnesses', 'Serving'], 'clocktower.html#bell', () => raw('miko-clocktower-v1/stamp/bell') === true);
     return entries;
   }
   return { ranks, collect };

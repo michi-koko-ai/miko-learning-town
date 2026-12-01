@@ -129,4 +129,5 @@ cape_files = {file.relative_to(cape_root).as_posix(): file.read_text()
 (DIST / 'costume-pattern.js').write_text(
     cape_files['scripts/check-fit.cjs'] + '\nconst CapePatternFiles = ' + json.dumps(cape_files, ensure_ascii=False) + ';\n')
 
+runpy.run_path(str(ROOT / 'src/clocktower/build_tower.py'), run_name='__main__')
 runpy.run_path(str(ROOT / 'src/school/build_school.py'))['build_school'](script_tags, trail)

@@ -1978,5 +1978,14 @@
     "goal": "Turn chat messages into the input a particular model expects",
     "area": "Origami Ferry",
     "level": 1
+  },
+  "clocktower.html#bell": {
+    "problem": "The first bell worker pauses after sending a command. A second worker gets the job and both may reach the bell.",
+    "mechanism": "Separate the queue lease from the resource fence. Deduplicate the logical order, check its intent and return a matching receipt before acknowledging the job.",
+    "example": "Koko holds seal 2. If the bell has seen 2, it rejects Michi’s delayed seal 1. If Michi arrives first, her command can ring and Koko later recovers the same CHIME-1 receipt.",
+    "name": "Plum Bell Clocktower",
+    "goal": "Recover a worker lease and keep one effect across retries",
+    "area": "Plum Bell Clocktower",
+    "level": 2
   }
 }
