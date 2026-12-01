@@ -1,0 +1,387 @@
+:root {
+  color-scheme: light;
+  --ink: #292f30;
+  --spruce: #195e50;
+  --teal: #287868;
+  --line: #d1c8b6;
+  --paper: #fffdf4;
+  --berry: #883c4a;
+  --muted: #565c55;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #f3ecdc;
+  font:
+    17px/1.48 "Nunito",
+    "Avenir Next",
+    system-ui,
+    sans-serif;
+}
+a {
+  color: var(--spruce);
+  text-underline-offset: 0.2em;
+}
+button,
+.button {
+  font: inherit;
+  font-weight: 750;
+  color: var(--spruce);
+  cursor: pointer;
+  border: 1px solid var(--spruce);
+  background: #f8fff4;
+  padding: 0.58rem 0.9rem;
+  border-radius: 0.65rem;
+}
+button:disabled {
+  color: #595a50;
+  border-color: var(--line);
+  background: #f2efe4;
+  cursor: default;
+}
+button:not(:disabled):hover,
+.button:hover {
+  box-shadow: 0 0 0 2px #72a38b;
+}
+.button {
+  display: inline-block;
+  background: var(--spruce);
+  color: white;
+  text-decoration: none;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 3px solid #a64020;
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  left: 6px;
+  top: -90px;
+  background: white;
+  padding: 0.6rem;
+  z-index: 2;
+}
+.skip:focus {
+  top: 5px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--paper);
+  padding: 0.65rem max(4vw, calc((100vw - 1090px) / 2));
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+header a {
+  font-weight: 750;
+  text-decoration: none;
+}
+header img {
+  width: 30px;
+  vertical-align: middle;
+}
+nav {
+  display: flex;
+  gap: 1rem;
+}
+main {
+  max-width: 1160px;
+  margin: auto;
+  padding: 1.4rem 3vw 3rem;
+}
+.cover,
+.book,
+.back {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.cover {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  background: #f7f6e5;
+}
+.cover > div {
+  padding: clamp(1.2rem, 3.7vw, 3.4rem);
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  max-height: 392px;
+  object-fit: cover;
+}
+.eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--berry);
+}
+h1,
+h2,
+h3 {
+  font-family: "Baskervville", Georgia, serif;
+  line-height: 1.12;
+  margin: 0.45em 0;
+}
+h1 {
+  font-size: clamp(2.6rem, 5.3vw, 4.7rem);
+  letter-spacing: -0.042em;
+}
+h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.55rem);
+}
+h3 {
+  font-size: 1.45rem;
+}
+p {
+  margin: 0.6rem 0 1rem;
+}
+.book,
+.back {
+  margin-top: 1.35rem;
+}
+.book-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.25rem;
+  background: #e3eedb;
+}
+.book-top strong {
+  color: var(--spruce);
+}
+#chapters {
+  gap: 0.4rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+#chapters button {
+  font-size: 0.88rem;
+}
+#chapters button[aria-current="step"] {
+  background: var(--spruce);
+  color: white;
+}
+.spread,
+.back {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.page,
+.back > div {
+  padding: clamp(1rem, 2.5vw, 2rem);
+  min-width: 0;
+}
+.log {
+  border-left: 1px dashed var(--line);
+  background: #f7f7ec;
+}
+.order {
+  border-left: 4px solid #c79053;
+  background: #f6ebd7;
+  margin: 1.2rem 0;
+  padding: 0.8rem 1rem;
+  border-radius: 4px 12px 12px 4px;
+}
+.order p {
+  margin-bottom: 0.25rem;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+legend {
+  font-weight: 800;
+  margin-bottom: 0.45rem;
+}
+label {
+  display: block;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 0.53rem 0.7rem;
+  border-radius: 8px;
+  margin: 0.4rem 0;
+  cursor: pointer;
+}
+input {
+  accent-color: var(--spruce);
+  margin-right: 0.6rem;
+}
+label:has(:checked) {
+  border-color: var(--teal);
+  background: #e6f4e7;
+}
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+.flow b {
+  border: 1px solid #aab9a4;
+  background: white;
+  padding: 0.3rem 0.45rem;
+  border-radius: 7px;
+}
+.flow i {
+  color: var(--teal);
+}
+.return {
+  font-size: 0.9rem;
+  color: #475541;
+}
+.receipt {
+  padding: 0.8rem;
+  border-radius: 9px;
+  background: #e7efdc;
+  border: 1px solid #a6b896;
+}
+.receipt.fail {
+  background: #faeadb;
+  border-color: #d8ad92;
+}
+.receipt p:last-child,
+.return:last-child {
+  margin-bottom: 0;
+}
+#trail ol {
+  padding-left: 1.6rem;
+}
+#trail li {
+  padding: 0.16rem 0;
+  overflow-wrap: anywhere;
+}
+#evidence button {
+  display: block;
+  text-align: left;
+  margin: 0.5rem 0;
+  width: 100%;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#message {
+  font-weight: 700;
+  color: var(--berry);
+}
+summary {
+  cursor: pointer;
+  color: var(--spruce);
+  font-weight: 750;
+}
+code {
+  overflow-wrap: anywhere;
+}
+button[hidden],
+div[hidden] {
+  display: none;
+}
+.back {
+  background: #f7f3e7;
+}
+.back a {
+  font-weight: 700;
+}
+@media (max-width: 740px) {
+  body {
+    font-size: 16px;
+  }
+  header {
+    align-items: flex-start;
+  }
+  header nav {
+    font-size: 0.85rem;
+    gap: 0.7rem;
+    align-self: center;
+  }
+  main {
+    padding: 0.75rem 0.65rem 2rem;
+  }
+  .cover,
+  .spread,
+  .back {
+    grid-template-columns: 1fr;
+  }
+  .cover img {
+    max-height: 208px;
+    object-position: center 47%;
+  }
+  .cover > div {
+    padding: 1rem;
+  }
+  .cover h1 {
+    font-size: 2.4rem;
+  }
+  .log {
+    border-left: 0;
+    border-top: 1px dashed var(--line);
+  }
+  #chapters {
+    gap: 0.3rem;
+    padding: 0.6rem;
+  }
+  #chapters button {
+    padding: 0.42rem 0.55rem;
+  }
+  .page,
+  .back > div {
+    padding: 1.05rem;
+  }
+  .book-top {
+    padding: 0.65rem 1rem;
+  }
+}
+.parcel-board {
+  border: 1px solid #c8cbb5;
+  background: #fffef6;
+  padding: 0.7rem;
+  margin: 0.8rem 0;
+  border-radius: 10px;
+}
+.stops {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+}
+.stops span {
+  display: grid;
+  justify-items: center;
+  border-bottom: 3px dotted #a4b290;
+  border-radius: 6px 6px 0 0;
+}
+.stops .here {
+  border-bottom: 3px solid var(--spruce);
+  background: #dcefd5;
+}
+.stops b {
+  font-size: 1.55rem;
+}
+.parcel-board p {
+  overflow-wrap: anywhere;
+  font-size: 0.94rem;
+}
+.board-controls {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.board-controls button {
+  font-size: 0.86rem;
+}
+
+#course-entry {
+  margin: 0;
+  padding: 0.7rem 1.2rem;
+  background: #eef2df;
+}

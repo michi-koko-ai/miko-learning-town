@@ -1,0 +1,10 @@
+{
+  "example": "Two customers want a pear lunch at the Ferry. The echo tanuki hides each first receipt. How can Koko deliver exactly two parcels?",
+  "stages": [
+    {"label":"Read the goal","detail":"The model proposes reading F31. The harness invokes the register and returns the current ticket."},
+    {"label":"Save the order","detail":"The runtime saves F31 and reopens the same case after a shift change. It considers only amendments for this order."},
+    {"label":"Cross the bridge","detail":"Koko accepts a complete F31 ticket or reads the exact version identified by a shorter reference."},
+    {"label":"Recover P1","detail":"The receiver records the first parcel under deliver/F31. When the reply disappears, the same key returns P1 and the shelf still holds one parcel."},
+    {"label":"Serve F32","detail":"A second customer wants the same pear lunch. The key deliver/F32 records P2. A retry returns P2, leaving two customers and two parcels."}
+  ]
+}

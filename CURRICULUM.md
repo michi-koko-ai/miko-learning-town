@@ -4,6 +4,19 @@ Begin on [Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Bui
 
 ![Michi and Koko in a little stone plaza. Six paths lead to the schoolhouse, workshop, library, orchard, observatory and engine room.](dist/assets/town.webp)
 
+## Build one agent across four chapters
+
+Follow Michi’s lunch order from a bakery window to a receiver’s shelf. Pick a recipe piece, run the order, then point to the event that proves what happened. Each chapter gives you a second customer to check whether your design still works. [Play the Bento Recipe Workshop](https://michi-koko-ai.github.io/miko-learning-town/bentobook.html#workshop).
+
+| Chapter | What goes wrong? | What will you build and check? |
+| --- | --- | --- |
+| Beginner | Yesterday’s poster sends B17 to the old mill. | Connect a register read and trace the model’s next decision. A closed desk should leave zero parcels. |
+| Intermediate | A stray ticket arrives after B23’s change from plum to pear. | Reopen the order by ID and revision. Check that late copies cannot erase an amendment. |
+| Advanced | Koko takes over with a greeting and no ticket. | Try a complete envelope and a versioned reference. Compare the actual bytes and reads for the same delivery. |
+| Expert | The echo tanuki hides the first receipt. | Give each intended delivery one stable key. Verify that retries for two customers leave exactly two parcels. |
+
+The download contains your four pieces and the engine used in the game. Run all eight orders and inspect which observation changed the next action. For courses, research papers and the authors’ talks behind these chapters, read [Four bells, one bakery](field-notes/81-four-bells-one-bakery.md).
+
 ## The missing ferry bell
 
 Koko skids into the schoolhouse carrying a timetable and a very small bell. “The last ferry leaves at six. Or five. The two signs disagree. Michi, which one do we ring the bell for?”

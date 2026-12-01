@@ -2,6 +2,16 @@
 
 **First time in town? [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/) and choose “Build my first delivery agent.”** Michi has a pastry and yesterday’s address. Try the model on its own, connect its tools, and use a saved slip to finish the order. Then follow a clue with Koko, build the bakery agent in Python, and choose the next stage from the [four-stage study map](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap). [Field letter](field-notes/77-kokos-changing-address.md) · [Gameplay](proof/delivery.mp4).
 
+[Grow one agent through the Bento Recipe Workshop](https://michi-koko-ai.github.io/miko-learning-town/bentobook.html#workshop). Build a helper with Michi, recover an amended order, hand the parcel to Koko and outwit a tanuki who hides delivery receipts. Earn four charms across eight orders and download the exact JavaScript recipe you built. [Read field letter 81](field-notes/81-four-bells-one-bakery.md).
+
+<details><summary>Bento Recipe Workshop artwork and prompt</summary>
+
+The built-in ImageGen tool painted the [bakery workbench](dist/assets/bento-workshop.webp) from this prompt.
+
+> Original cozy Japanese RPG key art, landscape 3:2, overhead three-quarter view of a traveling bento workshop in miniature. Two cute expressive cats in aprons: Michi, cream calico with orange patches, lays an open small green recipe notebook next to four colorful kitchen tools; Koko, charcoal tabby in a moss scarf, ties a furoshiki around a peach-colored delivery box. A tiny sparrow courier on the windowsill, spring bakery street seen through an open mint-blue window. Hand painted watercolor, delicate anime ink, warm wooden worktable, little pots of plum and matcha, paper parcels with blank stamps. Feature the cats, open book and parcel as a single clear composition with generous crop margins. No writing, no lettering, no interface, no watermarks.
+
+</details>
+
 [Fire the Ember Bun Kiln](https://michi-koko-ai.github.io/miko-learning-town/ember.html#kiln). Test which token prefix a real Transformer can reuse, inspect the kiln fox’s counterfeit score vector and serve three guests from one warm shelf. Pack the same cache cut into two different containers to see how much storage each references. [Field letter](field-notes/80-the-fox-with-the-right-seal.md) · [Runnable CPU lab](dist/examples/ember_kiln.py) · [Gameplay](proof/ember.mp4).
 
 <details><summary>Ember Bun Kiln artwork and prompt</summary>

@@ -2248,5 +2248,14 @@
     "problem": "Michi edited an earlier token. The old cache is quick to use and can even produce the expected winning token for the wrong input.",
     "mechanism": "Choose the last bun to keep and fire the remaining positions. Compare recorded layer work, tensor bytes and all sixteen logits before serving.",
     "example": "Plum changes to cherry at the third position. Keeping all four warm tokens yields the same red winner but a score error around 0.0168. Keeping the first two and processing the last three matches the reference."
+  },
+  "bentobook.html#workshop": {
+    "name": "Bento Recipe Workshop",
+    "area": "Bento Recipe Workshop",
+    "level": 0,
+    "goal": "Build one delivery agent and explain why each new component solves a different problem.",
+    "problem": "Michi needs to deliver a real lunch while orders change, workers hand off the parcel and receipts get lost.",
+    "mechanism": "Choose a source, recovery rule, handoff message and retry key. Ring two bells per chapter and inspect what the receiver actually did.",
+    "example": "A delivery reply disappears. Retrying with deliver/F31 returns the existing receipt and leaves a single pear lunch on the shelf. A second customer F32 gets a separate receipt."
   }
 }

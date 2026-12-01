@@ -294,5 +294,9 @@
   "ember.html": {
     "problem": "A tool-using agent can append a result, change an earlier tool definition, or switch model configuration between calls.",
     "transfer": "Keep compatible repeated prefixes warm. Compare a cached continuation with a full reference and measure serving work and deadlines on the actual workload."
+  },
+  "bentobook.html": {
+    "problem": "An order agent can use old evidence, lose an amendment or repeat a completed delivery when its reply disappears.",
+    "transfer": "Trace the read and checkpoint, give the next worker a versioned ticket, and have the receiver record one effect per intended delivery. Test a second legitimate order as well as a retry."
   }
 }

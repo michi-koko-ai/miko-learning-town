@@ -1073,6 +1073,10 @@
           "title": "Build your first delivery agent"
         },
         {
+          "url": "bentobook.html#workshop",
+          "title": "Build a four-chapter delivery agent and download your recipe"
+        },
+        {
           "url": "bellwright.html#bench",
           "title": "Build three helpers for Koko and see which problems they can solve"
         },
@@ -1399,6 +1403,10 @@
           "url": "ume.html#counter"
         },
         {
+          "url": "bentobook.html#workshop",
+          "title": "Reopen the Bento Recipe Workshop and recover an amended ticket"
+        },
+        {
           "url": "shrine.html#shrine",
           "title": "Trace a forgotten nickname at Forget-Me-Not Paper Shrine"
         },
@@ -1609,6 +1617,10 @@
           "title": "Conduct three parallel workers at Orchard Lantern Trio"
         },
         {
+          "url": "bentobook.html#workshop",
+          "title": "Compare passing a complete bento ticket with a versioned reference"
+        },
+        {
           "url": "relay.html#race",
           "title": "Race three architectures on identical orchard trails"
         },
@@ -1748,6 +1760,10 @@
         {
           "url": "clocktower.html#bell",
           "title": "Race two workers at Plum Bell Clocktower"
+        },
+        {
+          "url": "bentobook.html#workshop",
+          "title": "Test the bento receiver on lost replies and identical lunches"
         },
         {
           "url": "hanami.html#cart",
