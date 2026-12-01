@@ -238,6 +238,11 @@ const TownTrail = (() => {
         ['Harnesses', 'Serving'], 'jelly.html#' + id,
         () => raw('miko-jelly-v1/badge/' + id) === true);
     }
+    for (const [id, outing] of Object.entries(PicnicBook)) {
+      add(outing.name, outing.topic, 'Lantern Picnic', ranks.indexOf(outing.rank),
+        id === 'bell' ? ['Memory', 'Planning'] : ['Memory', 'Harnesses'], 'picnic.html#' + id,
+        () => raw('miko-picnic-v1/badge/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };

@@ -1,5 +1,19 @@
 const TownCourses = (() => {
   const courses = {
+    keeper: {
+      name: 'Social simulation keeper',
+      image: 'lantern-picnic.webp',
+      summary: 'Follow a simulated cat’s observation into a memory, a revised plan and a conversation.',
+      project: 'Export two town journals and trace exactly which cat learned about the gazebo when one conversation changed.',
+      steps: [
+        ['index.html#play/q09', 'Try three ways of finding a remembered fact.'],
+        ['picnic.html#basket', 'Weigh recency, importance and relevance, then cite the record that answers.'],
+        ['dream.html#ledger/1', 'Track the source of a scoped observation.'],
+        ['picnic.html#bell', 'Reflect on three observations and fit the rain plan into 40 minutes.'],
+        ['orchard.html#board', 'Check whether repeated reports share an original observation.'],
+        ['picnic.html#ribbons', 'Trace an invitation and replay one meeting with different dialogue.'],
+      ],
+    },
     smith: {
       name: 'Tool contract smith',
       image: 'jelly-key-factory.webp',

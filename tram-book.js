@@ -7,7 +7,7 @@ const TramBook = {
       x: 21,
       y: 25,
       angle: -138,
-      pages: ['dream', 'stacks', 'archive'],
+      pages: ['dream', 'stacks', 'archive', 'picnic'],
     },
     works: {
       name: 'Bluebell Works',
