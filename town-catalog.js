@@ -1503,7 +1503,7 @@ const TramBook = {
       x: 83,
       y: 82,
       angle: 43,
-      pages: ['midway', 'trials', 'ticket', 'observatory', 'reward', 'flight', 'lantern', 'dome', 'kite', 'forge', 'ink', 'moonvault', 'mochi', 'yukimi'],
+      pages: ['midway', 'trials', 'ticket', 'observatory', 'reward', 'flight', 'lantern', 'dome', 'kite', 'forge', 'ink', 'moonvault', 'mochi', 'yukimi', 'mistbridge'],
     },
     plaza: {
       name: 'Pawprint Plaza',
@@ -5469,6 +5469,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Mistbell Bridge', 'Plan two clues ahead and stop early on a known route', 'Mistbell Bridge', 1,
+      ['Planning', 'Evaluation'], 'mistbridge.html#gate', () => raw('miko-mistbell-v1')?.earned?.length === 5);
     add('Bento Recipe Workshop', 'Build, resume, hand off and safely retry one delivery agent', 'Bento Recipe Workshop', 0,
       ['Foundations', 'Harnesses'], 'bentobook.html#workshop', () => raw('miko-bento-workshop-v1')?.stamps?.length === 4);
     add('Ember Bun Kiln', 'Prefix reuse, score parity and serving order', 'Ember Bun Kiln', 3,
