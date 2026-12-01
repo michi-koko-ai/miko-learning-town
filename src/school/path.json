@@ -281,6 +281,24 @@
       "type": "author post",
       "url": "https://x.com/bcherny/status/2007179861115511237",
       "learn": "A practitioner’s example of giving a coding agent a way to check its work. In the patch forge, name a test whose result could disprove the candidate repair."
+    },
+    "asyncio_tasks": {
+      "title": "Python 3.11 · Coroutines and tasks",
+      "type": "official documentation",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html",
+      "learn": "Compare TaskGroup cancellation and cleanup with the two error-reporting behaviors of gather."
+    },
+    "structured_concurrency": {
+      "title": "Notes on structured concurrency · Nathaniel J. Smith",
+      "type": "engineering article",
+      "url": "https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/",
+      "learn": "Reason about a child task’s lifetime and the resources that should stay inside its parent’s scope."
+    },
+    "pycon_groups": {
+      "title": "Exception groups and except* · Irit Katriel",
+      "type": "author talk",
+      "url": "https://www.youtube.com/watch?v=uARIj9eAZcQ",
+      "learn": "Hear the PEP 654 co-author explain how Python groups independent failures and why it added exception-group syntax."
     }
   },
   "units": [
@@ -645,7 +663,16 @@
         "anthropic_agents",
         "openai_sdk",
         "google_agents",
-        "berkeley_agents"
+        "berkeley_agents",
+        "asyncio_tasks",
+        "structured_concurrency",
+        "pycon_groups"
+      ],
+      "labs": [
+        {
+          "url": "trio.html#stage",
+          "title": "Conduct three parallel workers at Orchard Lantern Trio"
+        }
       ]
     },
     {

@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[50 · Three scouts and one borrowed lamp](50-three-scouts-and-one-borrowed-lamp.md) compares who keeps working when a parallel worker fails.
+
 [49 · The charm that guessed the ferry](49-the-charm-that-guessed-the-ferry.md) follows three misleading demonstrations into a corrected decision tree and two verified crossings.
 
 [48 · The picnic that left Fig’s lunch alone](48-the-picnic-that-left-figs-lunch-alone.md) follows a failed two-shop booking and a missing reply through the spring market.

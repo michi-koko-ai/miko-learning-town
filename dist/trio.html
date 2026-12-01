@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Orchard Lantern Trio · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <link rel="stylesheet" href="trio.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="trio-cues.js"></script>
+    <script defer src="trio-rehearsal.js"></script>
+    <script defer src="trio.js"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Lantern theater navigation">
+        <a href="orchard.html#crew">Swarm Orchard</a
+        ><a href="school.html#unit/route-08">Multi-agent unit</a
+        ><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main>
+      <section class="trio-intro">
+        <p class="eyebrow">Advanced · Parallel agent workers</p>
+        <h1>Orchard Lantern Trio</h1>
+        <p>
+          Three scouts borrow three lanterns to check the festival notices. When Gold’s notice is
+          missing, do the other scouts keep working? Direct the same cast under three different
+          Python coordination rules.
+        </p>
+      </section>
+      <div class="theater">
+        <section class="stage" aria-label="Scout rehearsal stage">
+          <div class="marquee">
+            <small>Michi’s orchard theater</small><b id="beat">Before the curtain</b>
+          </div>
+          <div id="cast" aria-label="Three scouts"></div>
+        </section>
+        <section class="trio-panel conductor">
+          <p class="eyebrow" id="round"></p>
+          <h2 tabindex="-1" id="task"></h2>
+          <p id="request"></p>
+          <p id="prompt"></p>
+          <div id="controls"></div>
+          <p id="feedback" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+      <section class="trio-panel">
+        <h2>The conductor’s notebook</h2>
+        <div id="ledgers"></div>
+        <div id="stamps"></div>
+      </section>
+      <details class="trio-panel">
+        <summary>Trace one missing market notice</summary>
+        <div id="trio-flow"></div>
+      </details>
+      <section class="trio-panel">
+        <h2>Build the same rehearsal with Python</h2>
+        <p>
+          Each scout is a separate read-only coroutine. Python events let you release the blue scout
+          before or after the gold scout fails. The browser plays snapshots taken from all six real
+          runs. A lamp represents a resource the worker returns in <code>finally</code>. A slip is
+          an observation the scout has already recorded.
+        </p>
+        <pre>
+python3.11 lantern_trio.py --policy group --timing late
+python3.11 lantern_trio.py --policy gather --timing late
+python3.11 lantern_trio.py --policy collect --timing early</pre>
+        <a class="subcta" href="examples/lantern_trio.py" download
+          >Download the standalone rehearsal</a
+        >
+        <ul>
+          <li>
+            Check how exceptions and cancellation affect siblings.
+            <a href="https://docs.python.org/3.11/library/asyncio-task.html#task-groups"
+              >Python task groups</a
+            >
+            ·
+            <a
+              href="https://docs.python.org/3.11/library/asyncio-task.html#running-tasks-concurrently"
+              >Python gather</a
+            >
+          </li>
+          <li>
+            Follow how child lifetimes fit inside a parent’s scope.
+            <a
+              href="https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/"
+              >Nathaniel J. Smith on structured concurrency</a
+            >
+          </li>
+          <li>
+            Learn how multiple child failures can travel together.
+            <a href="https://peps.python.org/pep-0654/">PEP 654</a> ·
+            <a href="https://www.youtube.com/watch?v=uARIj9eAZcQ">Irit Katriel’s PyCon UK talk</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <a href="school.html#unit/route-08">Return to multi-agent orchestration</a
+      ><a href="field-note-50.html">Letter from the orchard</a>
+    </footer>
+  </body>
+</html>

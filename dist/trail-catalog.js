@@ -357,6 +357,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Planning'], 'hanami.html#cart', () => raw('miko-hanami-v1/stamp/cart') === true);
     add('Rain Bell Dojo', 'Learn a policy from examples and run it in an agent loop', 'Rain Bell Dojo', 0,
       ['Foundations', 'Harnesses'], 'dojo.html#mat', () => raw('miko-rain-dojo-v1/stamp/mat') === true);
+    add('Orchard Lantern Trio', 'Parallel worker failures, sibling cancellation and partial results', 'Orchard Lantern Trio', 2,
+      ['Harnesses', 'Planning'], 'trio.html#stage', () => raw('miko-orchard-trio-v1/stamp/stage') === true);
     return entries;
   }
   return { ranks, collect };

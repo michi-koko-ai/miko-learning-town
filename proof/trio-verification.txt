@@ -1,0 +1,2 @@
+PASS Desktop played five rehearsals, retried a mismatched booking, distinguished an early parent error from a live sibling, resumed mid-show and verified four seals, the Python download and exported runtime frames.
+PASS Touch played five rehearsals, retried a mismatched booking, distinguished an early parent error from a live sibling, resumed mid-show and verified four seals, the Python download and exported runtime frames.

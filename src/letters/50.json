@@ -1,0 +1,21 @@
+{
+  "example": "Three festival scouts borrow three lamps. Red returns a notice. Gold cannot find one. Blue is still waiting for a cue.",
+  "stages": [
+    {
+      "label": "Send the scouts",
+      "detail": "The coordinator starts three tasks. Each worker borrows a lamp and returns it during cleanup."
+    },
+    {
+      "label": "Miss one notice",
+      "detail": "Gold raises LookupError. A task group requests cancellation of a waiting sibling and waits for cleanup before reporting the grouped error."
+    },
+    {
+      "label": "Change the baton",
+      "detail": "Default gather propagates the first error. A live Blue can still return later. Collecting exceptions instead waits for every result or failure."
+    },
+    {
+      "label": "Change the cue",
+      "detail": "Let Blue finish before Gold fails. Even a task group cannot remove the red and blue observations that the scouts already recorded."
+    }
+  ]
+}

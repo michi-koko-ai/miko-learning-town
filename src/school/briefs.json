@@ -2005,5 +2005,14 @@
     "problem": "Pip wants the fastest open crossing. Three demonstrations accidentally teach the guide to pick a route from a charm on Pip’s bag.",
     "mechanism": "A model learns a proposal from examples. The harness checks that proposal, the tool reads the river, and the runtime sends the observation back for the next decision.",
     "example": "A blossom charm with an unread board leads to a ferry proposal. The harness blocks it. Teach the guide to read the board in that same state, retrain it, and see what changes."
+  },
+  "trio.html#stage": {
+    "name": "Orchard Lantern Trio",
+    "area": "Orchard Lantern Trio",
+    "level": 2,
+    "goal": "Choose how an agent coordinator handles a failed parallel worker",
+    "problem": "Three scouts read independent market notices. One fails while a sibling is still using a borrowed lamp. Can the conductor close the show?",
+    "mechanism": "Use a task group for linked lifetimes, or collect independent results and explicitly label failures. Check whether the coordinator is done and whether each worker has actually finished.",
+    "example": "Red files a notice, Gold fails, and Blue is waiting. Default gather raises while Blue still holds a lamp. A task group requests Blue’s cancellation and waits for cleanup."
   }
 }

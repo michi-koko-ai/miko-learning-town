@@ -186,5 +186,9 @@
   "dojo.html": {
     "problem": "A booking agent learns that one kind of customer usually buys a certain ticket. A new customer carries the same label while live availability is unknown.",
     "transfer": "Teach the policy to look up the evidence it needs. Check tool prerequisites in the harness and evaluate on combinations of customer cues and observations held out of training."
+  },
+  "trio.html": {
+    "problem": "A research coordinator sees one search worker fail while another still has an open connection. A missing source can invalidate the whole report or leave a useful partial bulletin.",
+    "transfer": "Give the run an explicit completion policy. Await cleanup for required sibling work, and label each optional result with its success or error before publishing a partial answer."
   }
 }
