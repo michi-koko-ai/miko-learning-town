@@ -452,3 +452,7 @@ pre {
   font-weight: 650;
   line-height: 1.32;
 }
+
+.stage-syllabus {padding-left:1.5rem;margin:.7rem 0}
+.stage-syllabus li {padding:.25rem 0}
+.stage-syllabus small {display:block;color:#425345}

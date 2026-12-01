@@ -91,7 +91,7 @@
         target +
         '">' +
         (graduate ? 'Continue your study path' : 'Visit first agent school') +
-        ' →</a> · <a href="delivery.html#counter">Build a first delivery agent</a> · <a href="walk.html?lesson=bell">Play the bell hunt</a>';
+        ' →</a> · <a href="walk.html?lesson=first-shift">Play the first picnic shift</a> · <a href="delivery.html#counter">Build a first delivery agent</a> · <a href="walk.html?lesson=bell">Play the bell hunt</a>';
     } else if (started) {
       document.querySelector('.first-cta').textContent = 'Continue building your first agent →';
     }
@@ -99,17 +99,9 @@
   window.SchoolBrief = { door, arrival };
   const workbench = document.getElementById('agent-components');
   if (workbench) {
-    const narrow = matchMedia('(max-width: 760px)');
-    const dock = document.getElementById('mobile-workbench');
-    const intro = document.querySelector('.welcome-copy');
-    function placeWorkbench() {
-      const previous = workbench.contains(document.activeElement) ? document.activeElement : null;
-      if (narrow.matches) dock.append(workbench);
-      else intro.after(workbench);
-      if (previous) previous.focus({ preventScroll: true });
-    }
-    placeWorkbench();
-    narrow.addEventListener('change', placeWorkbench);
+    const previous = workbench.contains(document.activeElement) ? document.activeElement : null;
+    document.getElementById('mobile-workbench').append(workbench);
+    if (previous) previous.focus({ preventScroll: true });
   }
   if (file === 'walk.html' || file === 'school.html' || !data.pages[file]) return;
   const first = data.pages[file].first,
