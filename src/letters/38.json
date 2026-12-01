@@ -1,0 +1,17 @@
+{
+  "example": "A1 needs eight work units. Its queue earns two deficit coins per visit. Queue B serves four one-unit bentos before A1 builds enough credit. A2 still waits behind A1.",
+  "stages": [
+    {
+      "label": "Visit",
+      "detail": "Add the active tenant’s quantum to its retained deficit. The carousel meters work units."
+    },
+    {
+      "label": "Serve a head",
+      "detail": "While the ready head fits, subtract its cost and serve it. Jobs within a tenant stay in arrival order."
+    },
+    {
+      "label": "Carry or reset",
+      "detail": "Retain unused credit while that tenant stays backlogged. Reset its deficit when its ready queue drains."
+    }
+  ]
+}

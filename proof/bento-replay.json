@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "flag": "s1-212",
+  "commands": [
+    "serve",
+    "serve",
+    "serve",
+    "serve",
+    "serve",
+    "serve",
+    "switch",
+    "serve",
+    "serve",
+    "serve",
+    "serve",
+    "serve",
+    "serve",
+    "guest:B1",
+    "guest:B1",
+    "guest:B1",
+    "tea",
+    "guest:A2",
+    "align:1",
+    "left",
+    "align:1",
+    "lift",
+    "align:0",
+    "lift",
+    "align:2",
+    "lift",
+    "tick",
+    "tick",
+    "tick",
+    "refund:1",
+    "lift",
+    "align:3",
+    "tick",
+    "refund:3",
+    "delay:4",
+    "repeat",
+    "file",
+    "lift",
+    "tick",
+    "refund:1",
+    "tick",
+    "refund:0",
+    "tick",
+    "tick",
+    "align:0",
+    "lift",
+    "tick",
+    "tick",
+    "tick",
+    "tick",
+    "refund:1"
+  ],
+  "clock": 12,
+  "menu": "Moon-viewing tea",
+  "topping": "Yuzu moon",
+  "wards": [
+    "Train bell",
+    "Receipt seal",
+    "Kitchen key"
+  ],
+  "experiments": {
+    "fifo": [
+      {
+        "id": "A1",
+        "tenant": "A",
+        "start": 0,
+        "end": 8,
+        "queueWait": 0,
+        "met": true,
+        "work": 8
+      },
+      {
+        "id": "A2",
+        "tenant": "A",
+        "start": 8,
+        "end": 9,
+        "queueWait": 8,
+        "met": true,
+        "work": 1
+      },
+      {
+        "id": "B1",
+        "tenant": "B",
+        "start": 9,
+        "end": 10,
+        "queueWait": 9,
+        "met": false,
+        "work": 1
+      },
+      {
+        "id": "B2",
+        "tenant": "B",
+        "start": 10,
+        "end": 11,
+        "queueWait": 9,
+        "met": false,
+        "work": 1
+      },
+      {
+        "id": "B3",
+        "tenant": "B",
+        "start": 11,
+        "end": 12,
+        "queueWait": 9,
+        "met": false,
+        "work": 1
+      },
+      {
+        "id": "B4",
+        "tenant": "B",
+        "start": 12,
+        "end": 13,
+        "queueWait": 9,
+        "met": false,
+        "work": 1
+      }
+    ],
+    "drr": [
+      {
+        "id": "B1",
+        "tenant": "B",
+        "start": 0,
+        "end": 1,
+        "queueWait": 0,
+        "met": true,
+        "work": 1
+      },
+      {
+        "id": "B2",
+        "tenant": "B",
+        "start": 1,
+        "end": 2,
+        "queueWait": 0,
+        "met": true,
+        "work": 1
+      },
+      {
+        "id": "B3",
+        "tenant": "B",
+        "start": 2,
+        "end": 3,
+        "queueWait": 0,
+        "met": true,
+        "work": 1
+      },
+      {
+        "id": "B4",
+        "tenant": "B",
+        "start": 3,
+        "end": 4,
+        "queueWait": 0,
+        "met": true,
+        "work": 1
+      },
+      {
+        "id": "A1",
+        "tenant": "A",
+        "start": 4,
+        "end": 12,
+        "queueWait": 4,
+        "met": true,
+        "work": 8
+      },
+      {
+        "id": "A2",
+        "tenant": "A",
+        "start": 12,
+        "end": 13,
+        "queueWait": 12,
+        "met": false,
+        "work": 1
+      }
+    ]
+  },
+  "deliveries": [
+    {
+      "id": "B1",
+      "attemptId": "B1-1",
+      "start": 0,
+      "end": 3,
+      "reserved": 2,
+      "busy": false,
+      "actual": 1,
+      "refund": 1,
+      "settled": 3,
+      "met": true
+    },
+    {
+      "id": "A1",
+      "attemptId": "A1-1",
+      "start": 0,
+      "end": 4,
+      "reserved": 3,
+      "busy": true,
+      "actual": 0,
+      "refund": 3,
+      "settled": 4,
+      "met": false
+    },
+    {
+      "id": "A2",
+      "attemptId": "A2-1",
+      "start": 3,
+      "end": 5,
+      "reserved": 2,
+      "busy": false,
+      "actual": 1,
+      "refund": 1,
+      "settled": 5,
+      "met": true
+    },
+    {
+      "id": "B2",
+      "attemptId": "B2-1",
+      "start": 4,
+      "end": 6,
+      "reserved": 1,
+      "busy": false,
+      "actual": 1,
+      "refund": 0,
+      "settled": 6,
+      "met": true
+    },
+    {
+      "id": "A1",
+      "attemptId": "A1-2",
+      "start": 8,
+      "end": 12,
+      "reserved": 3,
+      "busy": false,
+      "actual": 2,
+      "refund": 1,
+      "settled": 12,
+      "met": true
+    }
+  ],
+  "retries": [
+    {
+      "kind": "retry scheduled",
+      "id": "A1",
+      "receipt": "A1-1",
+      "at": 8
+    }
+  ],
+  "won": true
+}

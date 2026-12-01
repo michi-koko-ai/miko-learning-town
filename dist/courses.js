@@ -14,6 +14,19 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    bentochef: {
+      name: 'Sakura bento chef', image: 'sakura-bento.webp',
+      summary: 'Run a two-lamp kitchen for agents that share one model endpoint. Follow each lunch from a request bead to a train receipt.',
+      project: 'Operate the conveyor, reconcile a busy attempt, and export a recipe card and reproducible shift.',
+      steps: [
+        ['bento.html#gate', 'Distinguish a full heat lamp from an empty request bucket.'],
+        ['bento.html#ledger', 'Reserve three ledgers and settle actual output.'],
+        ['bento.html#rail', 'Switch two tickets and measure each guest’s finish time.'],
+        ['bento.html#rounds', 'Serve head trays with retained deficit coins.'],
+        ['bento.html#tea', 'Wind the retry timer and file a duplicate receipt.'],
+        ['bento.html#rush', 'Break three chef shields and close the lunch service.'],
+      ],
+    },
     skykeeper: {
       name: 'Starbell skykeeper', image: 'starbell-dome.webp',
       summary: 'Trace a noisy bell from a hidden telescope fault through a Bayesian belief ring and an observation-conditioned plan.',
