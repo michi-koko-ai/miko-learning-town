@@ -367,6 +367,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Noren Lunchbox Carousel', 'Design a tool response and stage the right box after a belt turn', 'Noren Lunchbox Carousel', 0,
+      ['Foundations', 'Harnesses'], 'noren.html#stall', () => raw('miko-noren-carousel-v1')?.stamps?.includes('twins'));
     add('Hoshi Wish Grove', 'Prospective memory, event cues and durable timers', 'Hoshi Wish Grove', 1,
       ['Memory', 'Harnesses'], 'hoshi.html#grove', () => raw('miko-hoshi-grove-v1')?.charms?.includes('night1'));
     add('Paper Crane Clocktower', 'Conditional tool writes and decisions over shared state', 'Paper Crane Clocktower', 1,

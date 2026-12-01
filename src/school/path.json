@@ -1199,6 +1199,30 @@
       "type": "engineering guide",
       "url": "https://developers.googleblog.com/en/developers-guide-to-multi-agent-patterns-in-adk/",
       "learn": "Compare a fixed sequential pipeline, parallel fan-out, and delegated decisions. Draw who owns the result after two workers finish."
+    },
+    "noren_aci": {
+      "title": "SWE-agent · Designing agent tools",
+      "type": "project guide",
+      "url": "https://swe-agent.com/latest/background/aci/",
+      "learn": "Look for informative feedback and simple commands. Change a tool result while keeping the town policy fixed."
+    },
+    "noren_talk": {
+      "title": "John Yang and Carlos Jimenez · SWE-agent interface and tools",
+      "type": "author interview",
+      "url": "https://www.youtube.com/watch?v=8rwHAR4fsFg&t=470s",
+      "learn": "Start at 7:50 for the discussion of the interface and tools used by a software engineering agent."
+    },
+    "noren_locator": {
+      "title": "Playwright · Locators and strictness",
+      "type": "official documentation",
+      "url": "https://playwright.dev/docs/locators#strictness",
+      "learn": "Compare selecting an exact element with selecting the nth matching element after the page changes."
+    },
+    "noren_course": {
+      "title": "Hugging Face Agents Course · What are tools?",
+      "type": "course lesson",
+      "url": "https://huggingface.co/learn/agents-course/en/unit1/tools",
+      "learn": "Identify the action, inputs and tool response. What should a later call be able to do with the result?"
     }
   },
   "units": [
@@ -1377,7 +1401,11 @@
         "structured_openai",
         "xgrammar_talk",
         "smollm2_base",
-        "hf_bpe"
+        "hf_bpe",
+        "noren_course",
+        "noren_locator",
+        "noren_aci",
+        "swe_agent"
       ],
       "reading": {
         "source": "anthropic_tools",
@@ -1403,6 +1431,10 @@
         {
           "url": "cranegate.html#loft",
           "title": "Wind two agents’ turns and protect the last moon seat"
+        },
+        {
+          "url": "noren.html#stall",
+          "title": "Design a lunchbox search slip and prove which box was staged"
         }
       ],
       "question": "How can a proposed tool call become one authorized action?",
@@ -1552,7 +1584,10 @@
         "ribbon_pi",
         "ribbon_codex",
         "ribbon_cc",
-        "ambient_course"
+        "ambient_course",
+        "noren_talk",
+        "noren_aci",
+        "noren_locator"
       ],
       "labs": [
         {
@@ -1586,6 +1621,10 @@
         {
           "url": "ribbon.html#post",
           "title": "Deliver a correction through Pi, Codex and Claude Code at Ribbon Bell Post"
+        },
+        {
+          "url": "noren.html#stall",
+          "title": "Carry a box reference and recheck a moving carousel"
         }
       ],
       "reading": {
@@ -1871,7 +1910,9 @@
         "voyager",
         "guild_adk",
         "guild_transfer",
-        "ambient_course"
+        "ambient_course",
+        "noren_talk",
+        "anthropic_tools"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -1909,6 +1950,10 @@
         {
           "url": "guild.html#memory",
           "title": "Guard the tea ledger at the Pawprint Bridge Guild"
+        },
+        {
+          "url": "noren.html#stall",
+          "title": "Compare eight independent pickup receipts and the size of the tool responses"
         }
       ],
       "question": "How can you tell whether a change really helped?",

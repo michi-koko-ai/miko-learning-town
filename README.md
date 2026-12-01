@@ -443,3 +443,13 @@ Run `node examples/check-puppet-show.cjs miko-puppet-receipts.json` to replay th
 ## Town streets and the Catacomb of Lost Clues
 
 [Walk the town](https://michi-koko-ai.github.io/miko-learning-town/) through Bakery Lane, Willow Quarter, Canal Works and Lantern Heights. The three named bridges teach dependency barriers, critical paths and expert communication. Each house opens a specific learning challenge. At the [Catacomb](https://michi-koko-ai.github.io/miko-learning-town/catacomb.html), fight six original anime-inspired monsters by linking entities, balancing a personalized graph walk, citing evidence, repairing a mistaken edge, setting two temporal clocks and combining community reports. Collect the six relics to make a walkable treasure hunt. [Play a visiting map](https://michi-koko-ai.github.io/miko-learning-town/catacomb.html#hunt/m1-1211) · [Field letter 31](field-notes/31-the-key-beneath-the-moon-bell.md) · [Browser checks](proof/streets-verification.txt) · [Walkthrough](proof/streets.mp4) · [Expedition replay](examples/replay-clue-map.cjs)
+
+## Noren Lunchbox Carousel
+
+After the first picnic shift, design the list and pickup tools that help Michi tell two plum lunchboxes apart. Play four orders, try eight new cases and download your tested SQLite counter. [Enter the carousel](https://michi-koko-ai.github.io/miko-learning-town/noren.html#stall) · [Read letter 92](field-notes/92-the-box-that-changed-trays.md).
+
+<details><summary>Carousel artwork</summary>
+
+The built-in ImageGen tool produced the illustration in `dist/assets/noren-lunchbox-carousel.webp`. The generation prompt was “Use case: illustration-story. A warm original Japanese storybook anime game background, landscape 3:2. A little wooden lunchbox carousel beneath an indigo noren curtain in a sunny Japanese cat town. In the foreground three clearly separated lacquer bento boxes wrapped in plum and teal furoshiki cloth ride on round wooden trays. Two very similar plum boxes have different small paper tags tied to the knots. Michi, a cream calico cat in a red scarf, leans over the counter comparing tags. Koko, a small dark tuxedo cat in an ochre scarf, watches the carousel turn. Expressive intelligent cats, fine ink outlines, soft gouache textures, wistful warm summer light, beautiful readable mid-shot composition. No lettering, no logos, no interface or text. This artwork will sit beside HTML gameplay controls.”
+
+</details>

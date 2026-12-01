@@ -64,8 +64,9 @@ const course = require("../src/school/path.json");
       await snap("harbor");
       await hit(unitLink);
       await page.locator("#unit-route-04[open]").waitFor();
-      assert.equal(await page.locator(".unit-electives a").count(), 140);
-      assert.equal(await page.locator(".unit-electives li b").count(), 140);
+      const optional = course.units.reduce((n, u) => n + u.electives.length, 0);
+      assert.equal(await page.locator(".unit-electives a").count(), optional);
+      assert.equal(await page.locator(".unit-electives li b").count(), optional);
       const extra = page.locator("#unit-route-04 .unit-electives");
       await hit(extra.locator("summary"));
       const game = extra.locator(
@@ -141,7 +142,7 @@ const course = require("../src/school/path.json");
       }
       return keys.length;
     });
-    assert.equal(count, 263);
+    assert.equal(count, Object.keys(require("../src/school/briefs.json")).length);
     await page.goto(new URL("school.html#path", base).href);
     for (const u of course.units) {
       const links = await page
@@ -155,7 +156,7 @@ const course = require("../src/school/path.json");
     console.log(
       "PASS " +
         count +
-        " physical door arrivals, examples, real-world uses and exact unit questions. Verified all 140 elective links across 13 units.",
+        " physical door arrivals, examples, real-world uses and exact unit questions. Verified every elective link across the curriculum.",
     );
   } finally {
     await browser.close();

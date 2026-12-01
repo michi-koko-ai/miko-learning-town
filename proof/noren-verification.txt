@@ -1,0 +1,32 @@
+Noren Lunchbox Carousel · Release 92
+
+python3 build.py
+python3 proof/quality.py
+ruff check --isolated --no-cache dist/examples/noren_counter.py
+node proof/noren-engine.mjs
+node proof/noren.cjs
+node proof/first-shift.cjs --live
+node proof/study-doors.cjs --live
+node proof/school.cjs --live
+node proof/tram.cjs --live
+
+The native Python counter uses only the standard library and SQLite. For each
+of 48 configurations, the browser policy and native counter produced identical
+rows, matches, questions, clips, receipts, outcome grades and byte counts on all
+eight authored orders. The baseline staged two correct and six wrong boxes.
+Printing the charm and box reference, asking on ties and staging by reference
+yielded six correct boxes, two safe holds, two questions and 1,227 list bytes.
+The verbose packing note increased those bytes to 2,499 with the same outcomes.
+
+Desktop and 375px touch sessions opened the physical town door and completed four
+practice shifts. The browser checked a lucky guess, a stale position, an absent
+target, a counterfoil, two reloads, three expert configurations, five charms and
+the town stamp. The downloadable policy source matched the trusted local source
+plus the selected configuration and cases. Running the downloaded Python file
+produced the same eight records. The course and research links were exercised.
+
+The town route test visited 264 physical doors, checked their examples and unit
+links, and followed the optional Pi harbor detour. The tram test checked 85 game
+pages. To reproduce the browser tests, set TOWN_URL to the deployed or local site
+and provide Playwright and Chromium. Use --live to preserve recorded screenshots
+and video. The study materials describe a deterministic policy and a town fixture.

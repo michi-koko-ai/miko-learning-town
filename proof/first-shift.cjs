@@ -152,6 +152,8 @@ const course = require("../src/school/path.json");
       await see("#question", "What is an AI agent");
       await p.goto(new URL("walk.html?lesson=first-shift", base).href);
       await see("#shift-title", "badge earned");
+      await hit('#shift-stage a[href="noren.html#stall"]');
+      await see("h1", "Noren Lunchbox Carousel");
       assert.deepEqual(errors, []);
       const video = p.video();
       await ctx.close();
