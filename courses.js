@@ -14,6 +14,20 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    miller: {
+      name: 'Expert miller',
+      image: 'mosaic-mill.webp',
+      summary: 'Follow one request into a model and trace one token through its expert benches.',
+      project: 'Compare the two ferry manifests and fire a personal mosaic from 36 tokens and their weighted expert colors.',
+      steps: [
+        ['mill.html#gate', 'Separate whole agent requests from token-level decisions.'],
+        ['mill.html#glaze', 'Weigh a top-two route and change the second expert.'],
+        ['mill.html#racks', 'Compare branch coverage and the slowest expert on the same batch.'],
+        ['mill.html#aprons', 'Update training clips, freeze them and merge the original affinity.'],
+        ['oven.html#greedy', 'Follow a separate serving optimization through a draft-and-verify round.'],
+        ['mill.html#ferry', 'Change an assignment and read the equal-work, lower-traffic manifest.'],
+      ],
+    },
     puppeteer: {
       name: 'Computer-use puppeteer',
       image: 'puppet-arcade.webp',
