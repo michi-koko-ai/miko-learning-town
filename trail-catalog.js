@@ -328,6 +328,11 @@ const TownTrail = (() => {
         ['Memory', 'Evaluation'], 'vector.html#' + id,
         () => raw('miko-vector-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(KiteBook)) {
+      add(room.name, room.topic, 'Kitsune Kite Derby', ranks.indexOf(room.rank),
+        ['Harnesses', 'Evaluation'], 'kite.html#' + id,
+        () => raw('miko-kite-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };

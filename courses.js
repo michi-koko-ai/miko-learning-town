@@ -14,6 +14,19 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    kitepilot: {
+      name: 'Kitsune kite pilot', image: 'kitsune-kite-derby.webp',
+      summary: 'Tune instructions and examples under a fixed development budget, then fly one held-out championship.',
+      project: 'Steer a champion kite through three moon gates and export its prompt, separate model costs, and printable paper sail.',
+      steps: [
+        ['kite.html#bench','Pin a fixed evaluator and score the seed program.'],
+        ['kite.html#ribbons','Predict what one example and a contrasting pair teach.'],
+        ['kite.html#tunnel','Race the minibatch winner on the full development course.'],
+        ['kite.html#workshop','Fit instruction spars and demo ribbons under a call budget.'],
+        ['kite.html#roost','Read two failed traces and revise the rule order.'],
+        ['kite.html#derby','Steer the held-out championship and earn the fox’s seals.'],
+      ],
+    },
     cartographer: {
       name: 'Firefly cartographer', image: 'vector-terraces.webp',
       summary: 'Carry a query through exact search, two coarse lists, a graph frontier and a canonical memory check.',
