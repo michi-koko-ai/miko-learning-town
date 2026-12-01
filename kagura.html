@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Direct Michi and Koko in a mask play about agents as tools, handoffs and who owns the next user turn."
+    />
+    <title>Kagura Mask Stage · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="kagura.css" />
+    <link rel="preload" href="assets/kagura-stage.webp" as="image" />
+    <script type="module" src="kagura.mjs"></script>
+    <link rel="stylesheet" href="school-brief.css"><script defer src="school-guides.js"></script><script defer src="school-brief.js"></script><script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <a href="#prompt" class="skip">Skip to stage directions</a>
+    <header>
+      <a class="brand" href="walk.html"
+        ><img src="assets/paw.png" alt="" /> Miko Town</a
+      >
+      <nav aria-label="Town navigation">
+        <a href="walk.html#at/kagura.html%23stage">Canal Works</a
+        ><a href="school.html#unit/route-08">Multi-agent course</a>
+      </nav>
+    </header>
+    <main>
+      <div class="mast">
+        <p>Canal Works / Advanced</p>
+        <h1>Kagura Mask Stage</h1>
+        <p>
+          <b>Direct a two-cat mask fitting.</b> Decide who advises
+          backstage, who speaks to the guest, and who answers when the guest
+          comes back.
+        </p>
+      </div>
+      <div class="production">
+        <section class="booth" aria-label="Theater and spotlight">
+          <div class="scenery" id="scenery">
+            <img
+              src="assets/kagura-stage.webp"
+              alt="Michi holds a gold microphone. Koko waits behind the curtain beside the festival masks."
+            /><span id="prop" aria-hidden="true" hidden></span>
+            <div id="lights" hidden role="group" aria-label="Aim at the cat you expect to speak next"><button type="button" data-light="Michi">Spotlight Michi</button><button type="button" data-light="Koko">Spotlight Koko</button></div>
+          </div>
+          <div class="line" aria-live="polite">
+            <b id="speaker">Guest</b>
+            <p id="spoken">
+              “What is stitched on the indigo mask? My seat is Pine 8.”
+            </p>
+          </div>
+        </section>
+        <section
+          class="prompt"
+          id="prompt"
+          aria-label="Stage directions"
+          tabindex="-1"
+        >
+          <p>Opening the director’s call sheet…</p>
+        </section>
+      </div>
+      <section class="flow" aria-labelledby="flow-title">
+        <h2 id="flow-title">Who has the microphone?</h2>
+        <ol id="flow"></ol>
+        <p id="flow-note">
+          A question card brings an answer back. A microphone hands over the
+          conversation.
+        </p>
+      </section>
+      <section id="encore" class="encore" hidden>
+        <h2 id="desk-title" tabindex="-1">Director’s rehearsal desk</h2>
+        <div class="prize"><span class="rabbit" aria-hidden="true"></span><p><b>Silver Rabbit Mask earned</b><br>Try the director’s three guest requests. Choose an arrangement and test it against the actual call sheet.</p></div>
+        <label for="contract">Guest request<select id="contract"></select></label>
+        <p id="contract-goal"></p><div id="selectors"></div>
+        <button type="button" id="grade">Test this arrangement</button><p id="grade-report" role="status"></p><p id="seals"></p>
+        <p>Open a recorded call below to see which guest lines or supplied brief appeared in the model input.</p>
+        <div id="record"></div><nav id="rehearse" aria-label="Rehearse a completed act"></nav>
+      </section>
+      <details class="sourcebook">
+        <summary>Build this with two real agent runners</summary>
+        <p>
+          These call sheets come from OpenAI Agents SDK 0.26.1 and Google ADK
+          2.15.1. Each SDK routes the messages and selects the actor. Scripted
+          local models supply the lines; the Python experiment blocks network
+          connections. The seat is fictional.
+        </p>
+        <p><b>OpenAI</b> Give the host <code>tools=[koko.as_tool(...)]</code> for a consultation or <code>handoffs=[koko]</code> for a transfer. In this local-transcript example the next call uses <code>first.last_agent</code> and <code>first.to_input_list()</code> plus the new question.</p>
+        <p><b>Google ADK</b> Attach Koko under <code>sub_agents=[koko]</code>. Use <code>mode="single_turn"</code> for the short brief or <code>mode="chat"</code> for the transfer. Supply the same session ID on the second guest turn to continue the rehearsal.</p>
+        <pre><code>python -m pip install openai-agents==0.26.1 google-adk==2.15.1
+python kagura_stage.py</code></pre>
+        <p>
+          Use Python 3.12. The program checks the speaker on all sixteen guest
+          turns and prints the calls behind the stage.
+        </p>
+        <a href="examples/kagura_stage.py" download
+          >Download the runnable Python</a
+        >
+        ·
+        <a href="examples/kagura-runs.json" download
+          >Download all eight call sheets</a
+        >
+      </details>
+      <div data-lesson-guide></div>
+      <footer>
+        <a href="field-note-78.html">Read Koko’s field letter and sources</a
+        ><a href="school.html#unit/route-08">Return to the multi-agent unit</a>
+      </footer>
+    </main>
+  </body>
+</html>
