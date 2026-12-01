@@ -282,3 +282,12 @@ dialog .lesson-purpose {
     background: url(assets/bakery-agent-school.webp) 70% 57% / cover;
   }
 }
+
+.door-example {margin-top:.5rem;font-size:.88rem}
+.door-example summary {cursor:pointer;font-weight:850;color:#295943}
+#door-lesson .door-example p {margin:.4rem 0;line-height:1.4}
+.under-street:has(.door-example[open]) {align-items:start}
+@media (max-width:530px) {
+  .door-card:has(.door-example[open]) {display:grid;grid-template-columns:minmax(0,1fr)}
+  .door-card:has(.door-example[open]) a.primary {justify-self:start;max-width:none;margin-left:0}
+}

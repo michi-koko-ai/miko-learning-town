@@ -425,7 +425,7 @@ pre {
 .unit-reader p {
   margin: 0.15rem 0;
 }
-.extra-reading > summary {
+:is(.extra-reading, .unit-electives) > summary {
   cursor: pointer;
   font-weight: 750;
   padding: 0.5rem 0;
