@@ -63,7 +63,10 @@ const live = process.argv.includes("--live"),
         await page
           .locator("main img")
           .first()
-          .evaluate((el) => el.complete && el.naturalWidth > 300),
+          .evaluate(async (el) => {
+            await el.decode();
+            return el.naturalWidth > 300;
+          }),
         true,
       );
       await shot("workshop", ".cover");
