@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#304842" />
+    <title>Firefly Karuta Pavilion · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <link rel="stylesheet" href="karuta.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="karuta-flow.js"></script>
+    <script defer src="karuta-engine.js"></script>
+    <script defer src="karuta.js"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Pavilion navigation">
+        <a href="school.html#unit/route-01">Beginner curriculum</a
+        ><a href="school.html#first-agent">Build your first agent</a
+        ><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main>
+      <p class="eyebrow">Beginner · Models and agent harnesses</p>
+      <h1>Firefly Karuta Pavilion</h1>
+      <p class="lead">
+        Michi reads a notice. Koko watches the bridge. The model predicts a card. The harness checks
+        the evidence and runs the tool. Tap the card that the evidence supports, even when the model
+        picks a different one.
+      </p>
+      <p id="loading" role="status">Opening the trained card decks…</p>
+      <button id="retry" hidden>Try opening the decks again</button>
+      <div id="game" hidden>
+        <section class="pavilion">
+          <div class="art">
+            <img
+              src="assets/karuta-pavilion.webp"
+              alt="Michi and Koko play karuta on a lantern-lit pavilion beside the footbridge."
+            />
+            <div class="pins" id="pins"></div>
+          </div>
+          <div class="ticket">
+            <span class="eyebrow" id="number"></span>
+            <h2 id="hand-title"></h2>
+            <p id="objective"></p>
+            <div class="clues">
+              <div>Painted notice<b id="poster"></b></div>
+              <div>Live tool receipt<b id="live"></b></div>
+            </div>
+            <p id="proposal"></p>
+            <button id="follow">Play the model’s card</button>
+          </div>
+        </section>
+        <section class="mat" aria-labelledby="mat-title">
+          <h2 id="mat-title">Play a card</h2>
+          <div id="cards">
+            <button data-card="inspect">
+              <i aria-hidden="true"></i><b>Inspect</b><small>Ask the bridge</small></button
+            ><button data-card="cross">
+              <i aria-hidden="true"></i><b>Cross</b><small>Use the open receipt</small></button
+            ><button data-card="wait">
+              <i aria-hidden="true"></i><b>Wait</b><small>Use the shut receipt</small>
+            </button>
+          </div>
+          <p id="feedback" role="status"></p>
+          <div class="tools">
+            <button id="next" hidden>Deal the next hand</button
+            ><button id="again" hidden>Replay this hand</button
+            ><button id="take">Inspect this ribbon in the card reader</button>
+          </div>
+          <nav id="hands" aria-label="Choose a hand"></nav>
+          <details id="notebook">
+            <summary>Run notebook</summary>
+            <ol id="trace"></ol>
+          </details>
+        </section>
+        <section class="lab" id="reader">
+          <span class="eyebrow">Inside the model</span>
+          <h2>Change one clue</h2>
+          <p>
+            The game runs a trained Transformer in your browser. It reads nine tokens and assigns
+            probabilities to seventeen possible next tokens. Inspect, Cross and Wait are the three
+            playable action tokens. Hold the ribbon and weights fixed, then change one clue to see
+            its effect.
+          </p>
+          <div class="controls">
+            <label
+              >Training deck<select id="deck">
+                <option value="matching">Matching posters</option>
+                <option value="mixed">Mixed posters</option>
+              </select></label
+            ><label>Starting seed<select id="seed"></select></label
+            ><label
+              >Held-out ribbon<select id="ribbon">
+                <option value="0">Michi · dawn · leaf · blue</option>
+                <option value="1">Koko · dusk · bell · plum</option>
+              </select></label
+            ><label
+              >Painted notice<select id="lab-poster">
+                <option>open</option>
+                <option>shut</option>
+              </select></label
+            ><label
+              >Live token<select id="lab-live">
+                <option>unknown</option>
+                <option>open</option>
+                <option>shut</option>
+              </select></label
+            ><label
+              >Change in the second reading<select id="edit">
+                <option value="poster">Flip only the painted notice</option>
+                <option value="open">Set the live token to open</option>
+                <option value="shut">Set the live token to shut</option>
+                <option value="unknown">Remove the live observation</option>
+              </select></label
+            >
+          </div>
+          <div id="pair"></div>
+          <p id="delta" role="status"></p>
+          <details class="training">
+            <summary>How did training change this prediction?</summary>
+            <p>
+              During training, the model predicts a target such as Wait for a shut signal. The
+              optimizer adjusts its weights using the error on labeled training cards. During play
+              the weights stay fixed and your new tokens change the prediction.
+            </p>
+            <div id="training"></div>
+          </details>
+          <h3>Where can this token look?</h3>
+          <p>
+            Pick a token from the first reading. Its row shows the share of attention this head
+            gives each position. Later positions are masked. The model also carries information
+            through its residual and feed-forward paths.
+          </p>
+          <div id="tokens" aria-label="Choose the query token"></div>
+          <div id="weights"></div>
+        </section>
+        <section class="lab">
+          <h2>Did the training change the result?</h2>
+          <p>
+            For each seed, two identical starting models saw 84 labeled rows and took 160 training
+            steps. In one deck every known live signal agreed with the poster. The other deck
+            included conflicting clues. The two unseen ribbons make twelve test cases, including
+            four disagreements. Select a run to inspect its predictions.
+          </p>
+          <div id="scores"></div>
+          <p id="explain-scores"></p>
+        </section>
+        <section class="lab">
+          <h2>Follow the Painted Echo’s request</h2>
+          <div id="flow"></div>
+          <p>
+            <a href="field-note-63.html">Read the illustrated field letter</a> ·
+            <a href="school.html#unit/route-01">Continue the beginner course</a>
+          </p>
+        </section>
+        <section class="lab">
+          <h2>Keep or reproduce your game</h2>
+          <button id="download">Save my ribbon and run notebook</button>
+          <p>
+            <a href="examples/karuta-engine.cjs" download>Node inference lab</a> ·
+            <a href="examples/karuta-models.json" download>Ten trained weight sets</a> ·
+            <a href="examples/train-karuta.py" download>PyTorch trainer</a>
+          </p>
+          <pre>
+node karuta-engine.cjs karuta-models.json karuta-ribbon.json
+python train-karuta.py --out new-models.json</pre>
+          <p>
+            The Node lab checks native PyTorch scores before replaying your choices. The trainer
+            uses PyTorch on CPU. No API key is needed.
+          </p>
+          <p>
+            <a href="https://arxiv.org/abs/1706.03762">Transformer paper</a> ·
+            <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY"
+              >Build a GPT, with Andrej Karpathy</a
+            >
+            · <a href="https://cs336.stanford.edu/">Stanford language modeling course</a> ·
+            <a href="https://aclanthology.org/N19-1357/">Research on interpreting attention</a>
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <a href="walk.html">Back to town</a
+      ><a href="teahouse.html#counter">Visit Koko’s Token Teahouse</a>
+    </footer>
+  </body>
+</html>

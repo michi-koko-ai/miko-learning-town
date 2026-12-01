@@ -367,6 +367,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Firefly Karuta Pavilion', 'Trained model predictions and checked agent actions', 'Firefly Karuta Pavilion', 0,
+      ['Foundations', 'Evaluation'], 'karuta.html#mat', () => raw('miko-karuta-v1/stamp/mat') === true);
     add('Tsukimi Lost-and-Found', 'Workflow memory from demonstrations', 'Tsukimi Lost-and-Found', 1,
       ['Memory', 'Evaluation'], 'tsukimi.html#counter', () => raw('miko-tsukimi-v1/stamp/counter') === true);
     add('Wisteria Café Apprenticeship', 'Build and evaluate a read-only café agent', 'Wisteria Café Apprenticeship', 0,
