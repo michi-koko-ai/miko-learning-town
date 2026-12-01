@@ -1512,7 +1512,7 @@ const TramBook = {
       x: 18,
       y: 82,
       angle: 137,
-      pages: ['index', 'playhouse', 'oven', 'tram', 'cafe', 'mill', 'prism', 'port', 'bento', 'school', 'teahouse', 'karuta', 'dojo', 'wisteria', 'koinobori', 'bellwright', 'temari', 'delivery'],
+      pages: ['index', 'playhouse', 'oven', 'tram', 'cafe', 'mill', 'prism', 'port', 'bento', 'school', 'teahouse', 'karuta', 'dojo', 'wisteria', 'koinobori', 'bellwright', 'temari', 'delivery', 'ember'],
     },
   },
   games: {
@@ -5469,6 +5469,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Ember Bun Kiln', 'Prefix reuse, score parity and serving order', 'Ember Bun Kiln', 3,
+      ['Serving', 'Harnesses'], 'ember.html#kiln', () => raw('miko-ember-kiln-v1')?.medals?.length === 2);
     add('Ume Cloakroom', 'Session files, visit keys and model input selection', 'Ume Cloakroom', 1,
       ['Memory', 'Harnesses'], 'ume.html#counter', () => raw('miko-ume-cloakroom-v1')?.marks?.[4]?.includes('festival') === true);
     add('Kagura Mask Stage', 'Specialist consultation, handoffs and next-turn ownership', 'Kagura Mask Stage', 2,

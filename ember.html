@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ember Bun Kiln · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Play with a tiny Transformer's actual KV cache. Find the reusable prefix, catch the kiln fox and serve three bakery orders from one warm shelf."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="ember.css" />
+    <link rel="preload" as="image" href="assets/ember-kiln.webp" />
+    <script type="module" src="ember.mjs"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#bench">Skip to the oven</a>
+    <header>
+      <a href="walk.html"
+        ><img src="assets/paw.png" alt="" /> Miko Learning Town</a
+      >
+      <nav>
+        <a href="walk.html#at/ember.html%23kiln">Lantern Heights</a
+        ><a href="school.html#unit/route-11">Serving course</a>
+      </nav>
+    </header>
+    <main id="kiln">
+      <section class="welcome">
+        <img
+          class="art"
+          src="assets/ember-kiln.webp"
+          alt="Koko examines a tray of jam buns while Michi watches a fox spirit curled inside the copper kiln."
+        />
+        <div class="intro">
+          <p class="over">Lantern Heights · Agent infrastructure</p>
+          <h1>Ember Bun Kiln</h1>
+          <p>
+            <strong
+              >How much of yesterday’s work can an agent reuse when today’s
+              order changes?</strong
+            >
+          </p>
+          <p>
+            A model reads a prompt in pieces called tokens. Each bun here stands
+            for one token. Keep the matching start of a tray, bake the rest, and
+            see if the new answer agrees with a fresh bake.
+          </p>
+          <p>
+            A tool-using agent faces this after each tool reply. Its next call
+            often repeats an earlier conversation prefix.
+          </p>
+          <a class="action" href="#bench">Light the kiln ↓</a>
+        </div>
+      </section>
+      <section class="bench" id="bench" aria-labelledby="title">
+        <div class="over status">
+          <span id="number">Opening the kiln…</span><span id="stamps"></span>
+        </div>
+        <h2 id="title" tabindex="-1">The warm hearth</h2>
+        <p id="story"></p>
+        <p class="goal" id="goal"></p>
+        <p id="loading" role="status"></p>
+        <div id="work" hidden>
+          <div class="oven">
+            <div class="counterline">
+              <b>Warm shelf</b><span id="old-model"></span>
+            </div>
+            <ol class="rack" id="old"></ol>
+            <div class="counterline">
+              <b>Today’s order</b><span id="new-model"></span>
+            </div>
+            <ol class="rack" id="order"></ol>
+          </div>
+          <fieldset class="seam">
+            <legend>Set the last bun to keep</legend>
+            <p>
+              Tap a bun on the warm shelf, or start cold. All later positions go
+              back into the oven.
+            </p>
+            <button type="button" id="cold">Start cold · keep 0</button
+            ><output id="setting" aria-live="polite"></output>
+          </fieldset>
+          <button type="button" class="fire" id="fire">
+            Fire the remaining buns
+          </button>
+          <section class="receipt" id="receipt" hidden>
+            <h3 id="receipt-title" tabindex="-1">Michi’s test bake</h3>
+            <div class="cards" id="readings"></div>
+            <p id="comparison"></p>
+            <section id="fox-slips" hidden aria-labelledby="fox-title">
+              <img
+                src="assets/foe-kitsune.webp"
+                alt="The kiln fox curls its tail around its red seal."
+                width="86"
+                height="86"
+              />
+              <div>
+                <h4 id="fox-title">The fox’s seal challenge</h4>
+                <p>
+                  “Both winners are red!” The fox wants evidence. Pin the score
+                  slip with the largest change to your return ticket.
+                </p>
+                <div id="samples"></div>
+                <p id="pin-status" role="status"></p>
+              </div>
+            </section>
+            <details id="spectrum">
+              <summary>Inspect all sixteen next-token scores</summary>
+              <p>
+                A logit is a score before the model converts scores into
+                probabilities. The largest absolute difference is highlighted.
+                Displayed numbers are rounded.
+              </p>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Token</th>
+                      <th>Fresh bake</th>
+                      <th>Your bake</th>
+                      <th>Difference</th>
+                    </tr>
+                  </thead>
+                  <tbody id="scores"></tbody>
+                </table>
+              </div>
+            </details>
+            <div class="two">
+              <button type="button" id="serve">Serve this tray</button
+              ><button type="button" id="send-back">Send it back</button>
+            </div>
+          </section>
+          <p id="verdict" role="status"></p>
+          <button type="button" class="action" id="next" hidden>
+            Climb to the next floor
+          </button>
+        </div>
+        <section id="festival" hidden>
+          <p>
+            Koko can warm one shelf at a time. It starts with
+            <strong>order · bake · plum · brush</strong>. Each delivery replaces
+            it with that guest’s whole order. Pick who comes next.
+          </p>
+          <div class="two" id="contracts"></div>
+          <p class="goal" id="contract-goal"></p>
+          <div id="guests"></div>
+          <ol id="served"></ol>
+          <p id="fuel" role="status"></p>
+          <div class="two">
+            <button type="button" id="undo">Undo last guest</button
+            ><button type="button" id="reset">Reopen this shift</button>
+          </div>
+          <p id="ornament" role="status"></p>
+          <details class="tin" id="tin" open>
+            <summary>Bonus cellar · The glass bento tin</summary>
+            <p>
+              The orchard order changed from plum to pear. Pack the longest
+              correct prefix for delivery. Koko’s allowance is
+              <b>384 bytes of backing storage</b> before the suffix is
+              processed.
+            </p>
+            <label for="tin-count">Positions to keep</label
+            ><input
+              id="tin-count"
+              type="range"
+              min="0"
+              max="4"
+              step="1"
+              value="2"
+            /><output id="tin-n" for="tin-count"></output>
+            <div class="two">
+              <button type="button" id="view">Slice the old tray</button
+              ><button type="button" id="copy">Copy into a fitted tin</button>
+            </div>
+            <div class="tin-row">
+              <b>Visible tensor data</b><span id="logical"></span
+              ><meter id="logical-gauge" min="0" max="768"></meter>
+            </div>
+            <div class="tin-row">
+              <b>Referenced storage</b><span id="backing"></span
+              ><meter id="backing-gauge" min="0" max="768"></meter>
+            </div>
+            <p id="tin-reading"></p>
+            <button class="action" id="pack" type="button">
+              Weigh and pack
+            </button>
+            <p id="tin-verdict" role="status"></p>
+            <p id="tin-prize"></p>
+          </details>
+        </section>
+        <nav id="floors" aria-label="Return to an unlocked floor"></nav>
+      </section>
+      <section class="primer">
+        <h2>What did the oven save?</h2>
+        <ol class="flow">
+          <li>
+            <b>Read a prefix</b
+            ><span
+              >Each layer saves a key and a value for each past position. A new
+              token compares its query with those keys and mixes their
+              values.</span
+            >
+          </li>
+          <li>
+            <b>Keep a matching start</b
+            ><span
+              >The runner can reuse those arrays for the same token positions
+              and model configuration.</span
+            >
+          </li>
+          <li>
+            <b>Process the suffix</b
+            ><span
+              >A new token computes its own key and value and uses earlier
+              entries in attention.</span
+            >
+          </li>
+          <li>
+            <b>Check the result</b
+            ><span
+              >Compare the new score vector with a full pass on the edited
+              order.</span
+            >
+          </li>
+        </ol>
+        <p>
+          <b>Agent example.</b> A bakery agent appends a new stock receipt to
+          its existing conversation. An unchanged beginning can stay warm. If an
+          earlier tool description changes, find the first changed token before
+          reusing that prefix.
+        </p>
+        <a href="ume.html#counter"
+          >Play Ume Cloakroom to see how conversation history reaches the
+          model</a
+        >
+      </section>
+      <details class="source">
+        <summary>Build Koko’s two-layer kiln in Python</summary>
+        <p>
+          The lab trains two tiny Llama models on CPU from different seeds. Both
+          learn to seal pear buns in gold, plum and cherry buns in red. Each has
+          one vocabulary of sixteen tokens, two layers and two key/value heads
+          per layer. Every option in the game was fired with Hugging Face
+          DynamicCache.
+        </p>
+        <pre><code>python -m pip install torch==2.7.1 transformers==4.52.4
+python ember_kiln.py --floor fox --keep 4
+python ember_kiln.py --floor fox --keep 2</code></pre>
+        <p>
+          Compare both trials with their fresh reference scores. The program
+          counts the positions entering each layer’s key projection and the
+          logical tensor bytes and the unique CPU storage buffers the cache
+          references. Kernel timing, memory allocator overhead and API billing
+          are outside this experiment. The cached shelf was paid for when first
+          created.
+        </p>
+        <p>
+          <a href="examples/ember_kiln.py" download>Download the experiment</a>
+          ·
+          <a href="examples/ember-runs.json" download
+            >Download the recorded runs</a
+          >
+        </p>
+      </details>
+      <div data-lesson-guide></div>
+      <footer>
+        <a href="field-note-80.html"
+          >Read the kiln fox’s field letter and references</a
+        ><a href="school.html#unit/route-11"
+          >Return to serving and observability</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
