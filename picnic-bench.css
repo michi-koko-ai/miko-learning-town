@@ -167,11 +167,42 @@
   font-weight: 850;
   text-decoration: none;
 }
-.school-arrival .arrival-wire {
-  font-size: 0.87rem;
-  color: #47553a;
-  margin: 0.52rem 0;
+.arrival-trace {
+  display: flow-root;
+  margin: .65rem 0;
+  max-width: 41rem;
+  font-size: .88rem;
 }
+.arrival-trace ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0 0 .5rem;
+  gap: .5rem;
+}
+.arrival-trace li {
+  padding-left: .55rem;
+  border-left: 3px solid #97b29a;
+  line-height: 1.28;
+}
+.arrival-trace li b, .arrival-trace li span { display: block; }
+.arrival-trace li b { color: #194d3a; margin-bottom: .1rem; }
+.arrival-trace fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: .15rem .6rem .4rem;
+  border: 1px dashed #91a687;
+  border-radius: .45rem;
+  background: #f5f1dc;
+}
+.arrival-trace legend { font-weight: 750; padding: 0 .3rem; }
+.arrival-trace label { cursor: pointer; display: inline-block; padding: .22rem .4rem .22rem 0; }
+.arrival-trace input { accent-color: #245742; }
+.arrival-trace input:focus-visible { outline: 2px solid #285641; outline-offset: 2px; }
+.school-arrival .arrival-trace p { font-size: inherit; margin: .1rem 0 0; line-height: 1.3; }
+.arrival-trace .blank-answer, #slip-blank:checked ~ .ferry-answer { display: none; }
+#slip-blank:checked ~ .blank-answer { display: block; }
 .picnic-bench {
   color: #294336;
 }
@@ -374,7 +405,5 @@
   .bench-board li {
     font-size: 0.83rem;
   }
-  .arrival-wire {
-    line-height: 1.28;
-  }
+  .arrival-trace ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
