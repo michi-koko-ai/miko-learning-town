@@ -84,7 +84,7 @@
         target +
         '">' +
         (graduate ? 'Continue your study path' : 'Visit first agent school') +
-        ' →</a>';
+        ' →</a> · <a href="walk.html?lesson=bell">Play the bell hunt</a>';
     } else if (started) {
       panel.querySelector('.first-cta').textContent = 'Continue building your first agent →';
     }
@@ -92,12 +92,12 @@
   window.SchoolBrief = { door, arrival };
   const roleText = {
     model:
-      'The model is trained to predict outputs. Given Koko’s request, it can propose “check stock.” The bakery has not been contacted yet.',
+      'A language model learns patterns from training data and predicts what to generate next. It can suggest checking the bakery. The shop record opens when the tool runs.',
     harness:
-      'The harness is the code around the model. It checks the proposed tool and arguments, runs the stock lookup and returns the result to the model.',
-    tool: 'The stock tool reads the real tray and returns a number. The reservation tool changes the bakery ledger and returns a receipt.',
+      'The harness is the code around the model. It checks that the proposed place exists, calls the inspect tool, and gives the clue back to the model.',
+    tool: 'A tool is a function the program can call. Here the inspect tool reads a lost-property record and returns what the baker saw.',
     runtime:
-      'The runtime manages the executing job. If the baker disconnects after holding a bun, it resumes the same order and recovers the receipt.',
+      'The runtime manages a running job and its state. Leave after the bakery gives you a clue. Reopen the same case and the clue is still in your notebook.',
   };
   document.querySelector('.role-tabs')?.addEventListener('click', (e) => {
     const b = e.target.closest('[data-role-demo]');

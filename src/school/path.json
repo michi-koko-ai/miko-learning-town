@@ -6,6 +6,12 @@
       "project": {
         "url": "wisteria.html#window",
         "title": "Build the Wisteria Café helper"
+      },
+      "study": {
+        "question": "How does an idea turn into an action?",
+        "source": "hf_what_agent",
+        "assignment": "After Unit 1’s introduction, play the bell hunt and the bakery. Label one proposal, one real tool result and the evidence that lets the agent stop.",
+        "unit": "route-01"
       }
     },
     {
@@ -14,6 +20,12 @@
       "project": {
         "url": "starlit.html#booth",
         "title": "Build the Starlit Theatre ticket helper"
+      },
+      "study": {
+        "question": "What should the agent remember on its next turn?",
+        "source": "langgraph_academy",
+        "assignment": "Work through Module 2 on state and Module 5 on long-term memory. At the town’s memory games, predict what survives a resumed thread and what a new thread must retrieve.",
+        "unit": "route-05"
       }
     },
     {
@@ -22,6 +34,12 @@
       "project": {
         "url": "relay.html#race",
         "title": "Captain the Swarm Orchard Relay"
+      },
+      "study": {
+        "question": "When does a team help more than one agent?",
+        "source": "berkeley_f25",
+        "assignment": "Pair the October 6 evaluation class with either multi-agent lecture. Race the same parcels with one worker and a crew. Record one case where coordination costs more than it saves.",
+        "unit": "route-08"
       }
     },
     {
@@ -30,6 +48,12 @@
       "project": {
         "url": "moonvault.html#door",
         "title": "Repair the Moonseal Memory Vault"
+      },
+      "study": {
+        "question": "What evidence earns a production release?",
+        "source": "stanford_production",
+        "assignment": "Start with offline evaluation, deployment and monitoring. In the serving unit measure a quality failure and a latency cost. Explain which metric would make you hold a release.",
+        "unit": "route-11"
       }
     }
   ],
@@ -591,6 +615,42 @@
       "type": "author post",
       "url": "https://x.com/KentonVarda/status/1971564015282421909",
       "learn": "Read the author’s account of exposing MCP tools as a typed API callable from code. Compare it with the fuller engineering article."
+    },
+    "hf_what_agent": {
+      "title": "What is an agent? · Hugging Face Agents Course",
+      "type": "course",
+      "url": "https://huggingface.co/learn/agents-course/en/unit1/what-are-agents",
+      "learn": "Start with the model and its available tools. In the bell hunt, point to the exact moment a suggestion turns into a lookup."
+    },
+    "ms_first_video": {
+      "title": "AI Agents for Beginners · Microsoft Developer",
+      "type": "talk",
+      "url": "https://www.youtube.com/watch?v=OhI005_aJkA",
+      "learn": "Watch the opening introduction, then jump to 19:35 for tool use. Trace one proposed action to its actual result."
+    },
+    "stanford_engineering": {
+      "title": "Stanford CS329Z · Engineering AI Agents",
+      "type": "course",
+      "url": "https://cs329z.stanford.edu/",
+      "learn": "Use the Oct 5 tool-use class and Oct 7 frameworks class to compare a handwritten loop, a framework graph and a harness around a coding agent."
+    },
+    "stanford_scaffolds": {
+      "title": "Stanford CS329Z · Agent design patterns and scaffolds",
+      "type": "talk",
+      "url": "https://www.youtube.com/watch?v=JC_pLC5EX_w",
+      "learn": "Follow the companion syllabus on workflows, ReAct, CodeAct and context management. Locate the part of the Pi harness responsible for returning an observation."
+    },
+    "berkeley_f25": {
+      "title": "Berkeley CS294/194-196 · Agentic AI",
+      "type": "course",
+      "url": "https://rdi.berkeley.edu/agentic-ai/f25",
+      "learn": "Use the Oct 6 agent evaluation session and the Oct 20 and Nov 17 multi-agent sessions to plan a matched comparison with one worker."
+    },
+    "stanford_production": {
+      "title": "Stanford CS329S · Machine Learning Systems Design",
+      "type": "course",
+      "url": "https://stanford-cs329s.github.io/syllabus.html",
+      "learn": "Read the offline evaluation, deployment and monitoring classes. Decide which quality and serving measurements would justify releasing a new agent."
     }
   },
   "units": [
@@ -647,7 +707,9 @@
         "stanford_cs336",
         "matching_networks",
         "few_shot_brown",
-        "valiant_icl"
+        "valiant_icl",
+        "hf_what_agent",
+        "ms_first_video"
       ],
       "labs": [
         {
@@ -832,7 +894,9 @@
         "hf_code_agents",
         "codeact_actions",
         "openai_program",
-        "claude_program"
+        "claude_program",
+        "stanford_engineering",
+        "stanford_scaffolds"
       ],
       "labs": [
         {
@@ -1075,7 +1139,8 @@
         "ms_multi",
         "agent_scaling",
         "anthropic_research_crew",
-        "jsonrpc_spec"
+        "jsonrpc_spec",
+        "berkeley_f25"
       ],
       "labs": [
         {
@@ -1245,7 +1310,8 @@
         "stanford_cs336",
         "google_agents",
         "openai_trace",
-        "pagedattention"
+        "pagedattention",
+        "stanford_production"
       ],
       "reading": {
         "source": "pagedattention",

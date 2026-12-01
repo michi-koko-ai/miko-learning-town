@@ -47,7 +47,7 @@ const { chromium } = require('playwright');
       };
       await go('');
       await see('h1', 'Bakery Lane');
-      await see('#learn-title', 'reserve the last bun');
+      await see('#learn-title', 'What is an AI agent?');
       await snap('lane');
       if (phone) await hit('#breakfast-launch');
       else {

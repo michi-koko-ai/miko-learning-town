@@ -432,3 +432,7 @@ pre {
 }
 
 .unit-reader p strong {display:block;}
+
+.tier-study {margin:.75rem 0; padding:.7rem .95rem; background:#fff9e8; color:#284939; border:1px solid #b8b99b; border-radius:10px}
+.tier-study h3 {margin:.1rem 0 .4rem;font-size:1.05rem}
+.tier-study p {margin:.4rem 0}

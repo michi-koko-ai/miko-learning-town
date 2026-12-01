@@ -1,0 +1,25 @@
+{
+  "example": "The same missing bell sends the cats to different places on different days.",
+  "stages": [
+    {
+      "label": "Goal",
+      "detail": "Koko last wore a brass bell with a red ribbon and white plum charm at the bakery."
+    },
+    {
+      "label": "Model proposes",
+      "detail": "The teaching model proposes inspecting the bakery. The town has not been read yet."
+    },
+    {
+      "label": "Harness calls tool",
+      "detail": "The harness accepts a known place. The inspect tool returns the baker’s clue."
+    },
+    {
+      "label": "Observation changes action",
+      "detail": "On Blossom morning the clue leads to Red Bridge. On Lantern evening it leads to the Post Office."
+    },
+    {
+      "label": "Stop",
+      "detail": "Return the bell when its tag matches. After two unsuccessful reads, pass the casebook to the keeper."
+    }
+  ]
+}

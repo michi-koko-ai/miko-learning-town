@@ -134,7 +134,7 @@ const course = require('../src/school/path.json'),
       assert.ok(sources.includes(new URL(source.url).href));
     await go(p, 'walk.html');
     await has(p, '.school-resume', 'First-agent badge earned');
-    await p.locator('.school-resume a').click();
+    await p.getByRole('link', {name:'Continue your study path'}).click();
     await p.locator('#unit-route-01[open]').waitFor();
     pass(
       'Verified four tiers, thirteen first readings and practice questions, all 78 curriculum game placements, additional readings, the full source shelf, modal lesson explanations, and a return link to the learner’s active unit.',
@@ -150,7 +150,7 @@ const course = require('../src/school/path.json'),
     watch(m);
     await go(m, '');
     await m.locator('[data-role-demo=runtime]').tap();
-    await has(m, '#role-demo-text', 'same order');
+    await has(m, '#role-demo-text', 'same case');
     await snap(m, 'phone', '.school-arrival');
     await m.locator('.first-cta').tap();
     await m.locator('[data-flow="2"]').tap();
