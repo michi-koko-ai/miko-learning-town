@@ -456,10 +456,6 @@ function progress(n) {
   persist();
   render(true);
 }
-document.getElementById("begin").addEventListener("click", (e) => {
-  e.preventDefault();
-  document.getElementById("game").focus();
-});
 board.addEventListener("change", (e) => {
   if (e.target.matches("[data-fog]")) {
     s.fog = Number(e.target.value);
