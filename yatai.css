@@ -1,0 +1,170 @@
+body {
+  background: #f3eddf;
+  color: #383146;
+}
+header {
+  background: #40324c;
+  border-color: #d9a65b;
+}
+h1,
+h2,
+h3,
+a,
+.poster strong {
+  color: #523b58;
+}
+header a {
+  color: #fff3d9;
+}
+.poster {
+  background: #f0dfc9;
+}
+.poster img {
+  aspect-ratio: 3/2;
+  object-fit: cover;
+}
+.objective {
+  border-left-color: #a56b34;
+}
+button.primary,
+button[aria-pressed='true'] {
+  background: #503b58;
+  color: #fff7e0;
+}
+button.primary:hover,
+button[aria-pressed='true']:hover {
+  background: #412d49;
+}
+#board label {
+  display: grid;
+  gap: 0.15rem;
+  font-weight: 800;
+}
+#board select {
+  max-width: 100%;
+  min-width: 0;
+}
+.switches,
+.choices,
+.track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.45rem;
+  margin: 0.55rem 0;
+}
+.switches label {
+  flex: 1 1 7rem;
+}
+.track {
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+}
+.track span {
+  border: 1px solid #ccbda1;
+  background: #faf1dc;
+  padding: 0.24rem 0.45rem;
+  border-radius: 0.4rem;
+}
+.ledger {
+  background: #fffbf2;
+  border: 1px solid #c5ad98;
+  border-radius: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  margin: 0.55rem 0;
+}
+.ledger h3,
+.ledger p {
+  margin: 0.25rem 0;
+}
+.ledger summary {
+  font-weight: 800;
+  cursor: pointer;
+}
+.ledger ol {
+  margin: 0.45rem 0;
+  padding-left: 1.25rem;
+}
+.tray {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-height: 2.7rem;
+  background: #783f36;
+  border-bottom: 5px solid #482c36;
+  border-radius: 0.55rem;
+  margin: 0.4rem 0;
+  padding: 0.4rem 0.6rem;
+  width: fit-content;
+  min-width: 8rem;
+}
+.tray i {
+  width: 1.57rem;
+  height: 1.36rem;
+  display: inline-block;
+  border: 1px solid #c7a28b;
+  background: radial-gradient(at 40% 28%, #fffdee, #f2dfc8 65%, #cbb198);
+  border-radius: 53% 55% 45% 48%;
+}
+.tray i.empty {
+  background: transparent;
+  border: 1px dashed #ebc7a5;
+}
+.tray i.extra {
+  background: radial-gradient(at 40% 28%, #fce0c9, #d69b92);
+  border: 2px solid #6b2c32;
+}
+.boardpair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+.crew {
+  padding: 0.6rem;
+  border: 1px solid #c8b69c;
+  border-radius: 0.6rem;
+  background: #f5ecda;
+}
+.crew p {
+  margin: 0.3rem 0;
+}
+.crew button {
+  width: 100%;
+}
+#practice {
+  background: #edeeda;
+  border: 1px solid #bac2aa;
+  border-radius: 0.55rem;
+  padding: 0.5rem 0.65rem;
+}
+#message {
+  color: #704225;
+}
+@media (max-width: 670px) {
+  .poster img {
+    width: 34%;
+    align-self: stretch;
+    object-fit: cover;
+  }
+  .switches select,
+  .crew button {
+    font-size: 0.91rem;
+  }
+  .tray i {
+    width: 1.35rem;
+    height: 1.15rem;
+  }
+}
+.snippet {
+  padding: 0.4rem 0.65rem;
+  background: #efe8d8;
+  border-radius: 0.45rem;
+  margin: 0.5rem 0;
+}
+.snippet pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  font-size: 0.86rem;
+}
