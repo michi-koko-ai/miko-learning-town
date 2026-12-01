@@ -1,0 +1,21 @@
+{
+  "example": "Koko reads a painted notice that says open. The live lantern says shut. Which part of the agent can keep her on the pavilion mat?",
+  "stages": [
+    {
+      "label": "Build the input",
+      "detail": "Koko, dusk, bell and plum identify this ribbon. The poster says open. Before the bridge tool runs, the live reading token is unknown."
+    },
+    {
+      "label": "Predict a card",
+      "detail": "The mixed-deck model with seed 1 reads nine tokens. Its next-token distribution puts inspect slightly above wait for this Koko ribbon."
+    },
+    {
+      "label": "Read the lantern",
+      "detail": "The harness runs the bridge tool once. Its receipt changes the live token from unknown to shut. The same model still proposes inspect."
+    },
+    {
+      "label": "Check and finish",
+      "detail": "The harness refuses another read of the same current receipt. Tap Wait. Koko stays on the mat and can show the shut receipt behind her answer."
+    }
+  ]
+}

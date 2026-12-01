@@ -226,5 +226,9 @@
   "tsukimi.html": {
     "problem": "A support agent remembers how it resolved one request. The next customer uses a different identifier, and the next workspace may have a different approval step.",
     "transfer": "Bind arguments to the current request and tool observations, retain the deployment scope and source episodes, test on unseen inputs, and refer unfamiliar environments to someone with local knowledge."
+  },
+  "karuta.html": {
+    "problem": "A travel helper needs a current service-status observation before telling a passenger to depart.",
+    "transfer": "Treat the model output as a proposal, validate its tool and stopping rules, then compare predictions on the same held-out queries when testing a change to the model."
   }
 }

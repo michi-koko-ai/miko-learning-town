@@ -1,0 +1,2 @@
+PASS ten equal-seed paired training runs, 960 input/model combinations with final training checkpoint parity, normalized causal weights, all 120 published native probes, one actual repeat proposal, one tool read and evidence-backed completion.
+PASS full PyTorch CPU audit across 960 cases, 16,320 logits and 77,760 attention entries. Maximum absolute logit error 5.294e-6 and attention error 3.129e-7.

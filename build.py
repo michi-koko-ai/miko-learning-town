@@ -146,6 +146,12 @@ parcels = {key: json.loads((ROOT / 'src/parcels' / filename).read_text())
            for key, filename in [('data', 'traces.json'), ('lesson', 'lesson.json')]}
 (DIST / 'parcel-book.js').write_text('const ParcelBook = ' + json.dumps(parcels, ensure_ascii=False).replace('<', r'\u003c') + ';\n')
 shutil.copyfile(ROOT / 'examples/run_parcel_counters.py', DIST / 'examples/run_parcel_counters.py')
+for filename in ('karuta-engine.cjs', 'train-karuta.py'):
+    shutil.copyfile(ROOT / 'examples' / filename, DIST / 'examples' / filename)
+shutil.copyfile(ROOT / 'examples/karuta-engine.cjs', DIST / 'karuta-engine.js')
+shutil.copyfile(ROOT / 'src/karuta/models.json', DIST / 'examples/karuta-models.json')
+karuta_flow = json.loads((ROOT / 'src/letters/63.json').read_text())
+(DIST / 'karuta-flow.js').write_text('const KarutaFlow = ' + json.dumps(karuta_flow, ensure_ascii=False).replace('<', r'\u003c') + ';\n')
 shutil.copyfile(ROOT / 'examples/tsukimi-runbook.cjs', DIST / 'examples/tsukimi-runbook.cjs')
 shutil.copyfile(ROOT / 'examples/tsukimi-runbook.cjs', DIST / 'tsukimi-engine.js')
 tsukimi_flow = json.loads((ROOT / 'src/letters/62.json').read_text())

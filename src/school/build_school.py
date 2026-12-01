@@ -69,13 +69,16 @@ def build_school(script_tags, trail):
             lab = activity["url"]
             if lab not in briefs:
                 raise ValueError(f"Unknown capstone lab {lab}")
-            placements.setdefault(lab, unit["id"])
+            primary = placements.setdefault(lab, unit["id"])
+            if primary != unit["id"]:
+                activity["studyUrl"] = lab.replace("#", "?study=" + unit["id"] + "#", 1)
         if unit["reading"]["source"] not in unit["sources"] or not unit["reading"]["question"]:
             raise ValueError(f"Missing first reading or practice question for {unit['id']}")
         for source in unit["sources"]:
             if source not in path["sources"]:
                 raise ValueError(f"Missing source {source}")
-        routes[unit["id"]] = dict(title=unit["title"], stops=stops)
+        routes[unit["id"]] = dict(title=unit["title"], stops=stops,
+                                 labs=[lab["url"] for lab in unit.get("labs", [])])
     (DIST / "school-guides.js").write_text("window.SchoolGuides = " + pack(dict(lessons=briefs, pages=pages, units=placements, routes=routes)) + ";\n")
     (DIST / "school-path.js").write_text("window.StudyPath = " + pack(path) + ";\n")
     template = (SRC / "school.template.html").read_text()

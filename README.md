@@ -1,5 +1,7 @@
 # Miko Learning Town
 
+[Play Firefly Karuta](https://michi-koko-ai.github.io/miko-learning-town/karuta.html#mat). Tap a bridge action card, inspect a real Transformer’s attention, and use the tool receipt to handle the Painted Echo. [Field letter](field-notes/63-the-card-that-asked-twice.md) · [Train the ten tiny models](examples/train-karuta.py) · [Watch the game](proof/karuta.mp4).
+
 [Work a shift at Tsukimi Lost-and-Found](https://michi-koko-ai.github.io/miko-learning-town/tsukimi.html#counter). Help four guests, teach the moon sprite a routine, then test which arguments and local rules transfer. [Field letter](field-notes/62-the-umbrella-in-a-different-cubby.md) · [Runnable Node lab](examples/tsukimi-runbook.cjs) · [Watch the walkthrough](proof/tsukimi.mp4).
 
 [Preview all four stages with Michi’s lantern postcards](https://michi-koko-ai.github.io/miko-learning-town/school.html#postcards). Read a tray, recover a ticket, dispatch two scouts and judge a real repair receipt. Each stop pairs two playable examples with its course reading and full town project. [Field letter](field-notes/61-eight-postmarks-for-koko.md) · [Watch the postcard walkthrough](proof/postcards.mp4).

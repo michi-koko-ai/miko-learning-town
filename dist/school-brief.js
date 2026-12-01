@@ -12,7 +12,8 @@
   const grades = ['Beginner', 'Intermediate', 'Advanced', 'Expert'];
   const requested = new URLSearchParams(location.search).get('study');
   function unitFor(key) {
-    return data.routes[requested]?.stops.includes(key) ? requested : data.units[key];
+    const route = data.routes[requested];
+    return route?.stops?.includes(key) || route?.labs?.includes(key) ? requested : data.units[key];
   }
   function guideHref(key) {
     const u = unitFor(key);
@@ -23,7 +24,7 @@
       r = data.routes[u];
     if (!r) return '<p><a href="school.html#path">See the full learning path</a></p>';
     const i = r.stops.indexOf(key),
-      n = r.stops[i + 1];
+      n = i >= 0 ? r.stops[i + 1] : null;
     const next = n ? n.replace('#', '?study=' + u + '#') : null;
     return (
       '<div class="brief-nav"><a href="' +

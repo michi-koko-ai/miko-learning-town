@@ -2095,5 +2095,14 @@
     "problem": "Yesterday’s ticket and cubby belong to a different guest. Even a reusable routine can fail at a window with different rules.",
     "mechanism": "Carry the actual lookup result to the next tool, compare two successful traces, bind changing arguments, select a routine by window and test its transfer.",
     "example": "Willow needs a lookup and return. Moon adds a seal. On four new tickets, literal replay returns zero umbrellas, one bound Willow routine returns two, and matching both window routines returns four."
+  },
+  "karuta.html#mat": {
+    "name": "Firefly Karuta Pavilion",
+    "area": "Firefly Karuta Pavilion",
+    "level": 0,
+    "goal": "Trace a trained model’s next-token prediction into a checked agent action",
+    "problem": "An old bridge sign can disagree with the live lamp. A model can also ask to inspect the bridge again after the tool already answered.",
+    "mechanism": "Read nine tokens with a trained causal Transformer, inspect the actual lamp through a local tool, and check the proposed action against the saved receipt.",
+    "example": "Koko’s mixed-deck seed 1 predicts Inspect after the live token becomes shut. The harness refuses a second tool call. Playing Wait finishes with the existing receipt."
   }
 }

@@ -495,6 +495,30 @@
       "type": "research project",
       "url": "https://xiaowu0162.github.io/longmemeval-v2/",
       "learn": "Study workflow knowledge and premise awareness across agent trajectories. Ask which local rule might change on a new counter."
+    },
+    "transformer_attention": {
+      "title": "Attention Is All You Need",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "learn": "Read the scaled dot-product attention and masking sections. In the pavilion choose a token and inspect which positions can contribute to its value mixture."
+    },
+    "gpt_lecture": {
+      "title": "Andrej Karpathy · Build GPT from scratch",
+      "type": "video lecture",
+      "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+      "learn": "Work from next-token prediction to a causal self-attention block. Compare a trained action-token distribution with the operation its harness actually permits."
+    },
+    "attention_interpretation": {
+      "title": "Attention is not Explanation",
+      "type": "paper",
+      "url": "https://aclanthology.org/N19-1357/",
+      "learn": "Distinguish a weight visualization from evidence about output sensitivity. Change one clue on the same card and measure the difference."
+    },
+    "shortcut_learning": {
+      "title": "Shortcut Learning in Deep Neural Networks",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2004.07780",
+      "learn": "Look for predictive rules that might fail when inputs change. Use held-out conflicts and multiple seeds when assessing a suspected shortcut."
     }
   },
   "units": [
@@ -545,7 +569,10 @@
         "ngram_chapter",
         "makemore_lecture",
         "mit_tree",
-        "id3"
+        "id3",
+        "transformer_attention",
+        "gpt_lecture",
+        "stanford_cs336"
       ],
       "labs": [
         {
@@ -555,6 +582,10 @@
         {
           "url": "dojo.html#mat",
           "title": "Train an action policy at Rain Bell Dojo"
+        },
+        {
+          "url": "karuta.html#mat",
+          "title": "Play three hands with a trained Transformer at Firefly Karuta"
         }
       ],
       "reading": {
@@ -890,12 +921,20 @@
         "anthropic_evals",
         "tau_bench",
         "tau_talk",
-        "dlai_agentic"
+        "dlai_agentic",
+        "attention_interpretation",
+        "shortcut_learning"
       ],
       "reading": {
         "source": "dlai_agentic",
         "question": "Look for the component-level evaluation lab. If the helper gave the wrong answer, what independent check could separate a failed lookup from a failed reading of the result?"
-      }
+      },
+      "labs": [
+        {
+          "url": "karuta.html#mat",
+          "title": "Play three hands with a trained Transformer at Firefly Karuta"
+        }
+      ]
     },
     {
       "id": "route-08",
