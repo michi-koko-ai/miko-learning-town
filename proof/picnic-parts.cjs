@@ -169,7 +169,7 @@ const parts = [
       await see("#shift-title", "Give your agent a goal");
       assert.equal(await page.locator(".kit-tray[open]").count(), 0);
       const trace = await page.evaluate(async () => {
-        const { runPartsTrial } = await import("./picnic-bench.mjs?v=102");
+        const { runPartsTrial } = await import("./picnic-bench.mjs?v=105");
         return [0, 1, 2].map((day) =>
           ["model", "harness", "tool", "checkpoint", null].map((part) =>
             runPartsTrial(day, part),

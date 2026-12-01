@@ -1,0 +1,23 @@
+# Three tickets, one agent
+
+Koko is standing at an empty bakery shelf with a very convincing label. Yesterday her lunchbox was here. Today she needs to find it. Before you play, make one prediction. Could a model that has seen only yesterday’s label know who has the box now? [Open Koko’s ticket window on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=tickets).
+
+## What makes this an agent?
+
+A model can generate a sentence or propose a tool call. An agent uses a model to choose actions toward a goal and uses observations to decide what to do next. In this game a scripted stand-in proposes reading Koko’s ticket. The harness checks the guest and dispatches the call. The register tool returns a clue. The runtime manages the turns and can save the clue when workers change. Now the next decision has information the first one lacked. For an invitation whose wording Koko already supplied, a single model reply could finish the job. A printer with a fixed rule can label three shelves each morning. [Hugging Face’s introductory agent lesson](https://huggingface.co/learn/agents-course/en/unit1/what-are-agents) · [Anthropic on choosing workflows and agents](https://www.anthropic.com/research/building-effective-agents).
+
+## Play through a changed observation
+
+1. Ask the model for a lookup. The proposed `readSlip(Koko)` is enough to name the tool. The keeper’s name still hasn’t arrived.
+2. Let the harness check permission and call the register. On the first shift the tool reports the Bookshop. Save the clue. When the next worker reopens that case, she can follow it even if the register has closed.
+3. Draw the second ticket. The same lookup reads a Ferry slip. The next turn goes to the ferry. On the third ticket the keeper field is blank. Give the baker the investigation and keep the location unknown.
+4. Try the parcel counter. A carrier scan says that a parcel left the sorting shed. The destination and signature fields are empty. Request a trace. A successful delivery claim would need more evidence.
+
+The same program produced two successful returns and one human handoff. In a real deployment a model may choose tools differently on repeated runs. Our three fixed examples let you isolate what changing the observation does. The ReAct authors studied agents that act, receive evidence and use that evidence in later decisions. Full Stack Deep Learning’s recorded lecture covers how retrieval and tools supply information beyond a model’s input. [ReAct paper](https://arxiv.org/abs/2210.03629) · [Augmented Language Models lecture](https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/augmented-language-models/).
+
+## Grow the same idea from beginner to expert
+
+1. **Beginner.** Build the lunchbox helper. Show a friend the proposed lookup, the actual result and the return receipt. Then choose between a single reply, a written workflow and a tool-using agent for a new bakery job. [Build on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=workbench) · [Model, workflow, agent course](https://michi-koko-ai.github.io/miko-learning-town/school.html#unit/route-01).
+2. **Intermediate.** The next shift needs this case’s slip. A future order might benefit from a standing dietary preference. Decide where each belongs and try reopening each from a fresh run. LangChain Academy covers state and memory in Module 2 and cross-thread memory in Module 5. [Town memory course](https://michi-koko-ai.github.io/miko-learning-town/school.html#unit/route-05) · [LangChain Academy course](https://academy.langchain.com/courses/intro-to-langgraph).
+3. **Advanced.** Two scouts can read independent registers. Give them separate assignments, then have one keeper reconcile conflicting slips. Compare their receipts and elapsed time with a single scout. Berkeley’s course includes sessions on agent evaluation and multi-agent systems. [Town orchestration course](https://michi-koko-ai.github.io/miko-learning-town/school.html#unit/route-08) · [Berkeley Agentic AI lectures](https://rdi.berkeley.edu/agentic-ai/f25).
+4. **Expert.** Let a slow screen consume the run’s stream. Check whether a small queue still delivers the complete answer and final receipt. Then evaluate a coding-agent change with a frozen case before releasing it. [Goldfish stream lab](https://michi-koko-ai.github.io/miko-learning-town/kingyo.html#pond) · [Coding-agent verification course](https://michi-koko-ai.github.io/miko-learning-town/school.html#unit/route-12) · [All thirteen units and their projects](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap).

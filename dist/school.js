@@ -346,7 +346,7 @@
         return '<details><summary><span>' + esc(t.name) + '</span> ' + esc(task.title) +
           '</summary><div><p>' + esc(task.problem) + '</p><p><b>Before this stage</b> ' + esc(lesson.prior) + '</p><p><b>Course assignment</b> ' + esc(lesson.assignment) + '</p><p>' + reference(lesson.course) + ' · ' + reference(lesson.reference) + '</p>' +
           (further.length ? '<p><b>Further study</b> ' + further.map(reference).join(' · ') + '</p>' : '') +
-          (i === 0 ? '<p><a href="walk.html?lesson=workbench">Build the missing-box helper →</a> · <a href="walk.html?lesson=workbench&amp;lab=parts">Unplug a part and predict the trace</a> · <a href="walk.html?lesson=first-shift">Compare the three picnic jobs</a></p>' : '') +
+          (i === 0 ? '<p><a href="walk.html?lesson=tickets">Start with three tickets at Koko’s window</a> · <a href="walk.html?lesson=workbench">Build the missing-box helper →</a> · <a href="walk.html?lesson=workbench&amp;lab=parts">Unplug a part and predict the trace</a> · <a href="walk.html?lesson=first-shift">Compare the three picnic jobs</a></p>' : '') +
           '<ol class="stage-syllabus">' + syllabus + '</ol>' +
           '<p><b>Show you can do it</b> ' + esc(task.check) + '</p>' + commission +
           '<a href="#tier/' + i + '">Open the ' + esc(t.name.toLowerCase()) + ' units</a> · ' +

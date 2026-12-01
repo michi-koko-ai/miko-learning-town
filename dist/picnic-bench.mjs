@@ -48,6 +48,37 @@ function propose(state) {
     ? { tool: "readKeeper", keeper: state.observation.keeper }
     : { tool: "askBaker" };
 }
+// A register clue and a keeper's signed return are separate pieces of evidence.
+const keeperReturns = {
+  bookshop: { desk: "Bookshop", guest: "Koko", tag: "plum" },
+  ferry: { desk: "Ferry", guest: "Koko", tag: "moon" },
+};
+function resolveCall(call, observation, day) {
+  if (call.tool === "readKeeper" && call.keeper === observation.keeper) {
+    const record =
+      Object.hasOwn(keeperReturns, call.keeper) && keeperReturns[call.keeper];
+    if (record && record.guest === "Koko" && record.tag === observation.tag) {
+      return {
+        outcome: "returned",
+        receipt:
+          "Keeper returned the " +
+          record.tag +
+          " box to " +
+          record.guest +
+          " at the " +
+          record.desk +
+          ".",
+      };
+    }
+  }
+  return {
+    outcome: "handoff",
+    receipt:
+      "Baker accepted case PIC-" +
+      (day + 1) +
+      " for investigation. Location still unknown.",
+  };
+}
 export function move(state, action) {
   const next = { ...state },
     phase = stages[state.stage],
@@ -97,18 +128,14 @@ export function move(state, action) {
           : "The keeper field is blank. Ask the baker for the missing lead before claiming a pickup.",
       );
     next.call = call;
-    next.receipt =
-      call.tool === "askBaker"
-        ? "Baker accepted case PIC-3 for investigation. Location still unknown."
-        : "Keeper returned the " +
-          shift.tag +
-          " box to Koko at the " +
-          shift.desk +
-          ".";
+    Object.assign(next, resolveCall(call, state.observation, state.day));
   }
-  if (phase === "finish" && action !== (shift.keeper ? "close" : "handoff"))
+  if (
+    phase === "finish" &&
+    action !== (state.outcome === "returned" ? "close" : "handoff")
+  )
     return mistake(
-      shift.keeper
+      state.outcome === "returned"
         ? "The keeper’s receipt matches the guest and tag. Check it and stop."
         : "The baker accepted the investigation. There is still no receipt for a returned box.",
     );
@@ -158,10 +185,10 @@ export function runPartsTrial(day, unplugged = null) {
   );
   const action = propose(state);
   state = move(state, action.keeper || "askBaker").state;
-  state = move(state, action.keeper ? "close" : "handoff").state;
+  state = move(state, state.outcome === "returned" ? "close" : "handoff").state;
   trace.push("Stop → " + state.receipt);
   return {
-    end: action.keeper ? "returned" : "handoff",
+    end: state.outcome,
     trace,
     receipt: state.receipt,
   };
@@ -278,7 +305,7 @@ export function createBench(stage, enterPractice) {
     const done = i === 7,
       next = scripts[i];
     const heading = done
-      ? shift.keeper
+      ? state.outcome === "returned"
         ? "Koko has her lunchbox!"
         : "The baker takes the case"
       : next[0];
@@ -307,7 +334,8 @@ export function createBench(stage, enterPractice) {
           )
           .join("");
     const onStreet = i === 5 || i === 6 || done;
-    const place = receipt && shift.keeper ? shift.keeper : "askBaker";
+    const place =
+      state.outcome === "returned" ? observation.keeper : "askBaker";
     const walk =
       '<div class="bench-street" aria-label="Bakery Lane search map"><span class="bench-koko" data-place="' +
       place +

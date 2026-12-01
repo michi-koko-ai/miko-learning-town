@@ -1,0 +1,25 @@
+{
+  "example": "Use three bakery tickets to find out which part of an agent decides, which part acts, and what changes when new evidence arrives.",
+  "stages": [
+    {
+      "label": "Give a goal",
+      "detail": "Koko needs her matching box back. Yesterday’s shelf label is the starting evidence."
+    },
+    {
+      "label": "Model proposes",
+      "detail": "The proposal names readSlip and guest Koko. It contains no current keeper."
+    },
+    {
+      "label": "Harness and tool",
+      "detail": "Check the permission, then run the register tool. The plum slip names the Bookshop."
+    },
+    {
+      "label": "Runtime resumes",
+      "detail": "Reopen the saved case after the register closes. The new worker can read the saved slip."
+    },
+    {
+      "label": "Decide or stop",
+      "detail": "Follow the Bookshop or Ferry receipt. If the keeper is missing, ask for human help and leave the location unknown."
+    }
+  ]
+}
