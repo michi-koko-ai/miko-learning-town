@@ -222,5 +222,9 @@
   "moonvault.html": {
     "problem": "A coding agent proposes a memory-store repair. A team needs reproducible evidence of the exact patch, regression coverage and execution cost before accepting it.",
     "transfer": "Run the candidate in isolation, preserve a failing case, check separate acceptance cases on the exact source and commit, then publish the evidence and measured costs together."
+  },
+  "tsukimi.html": {
+    "problem": "A support agent remembers how it resolved one request. The next customer uses a different identifier, and the next workspace may have a different approval step.",
+    "transfer": "Bind arguments to the current request and tool observations, retain the deployment scope and source episodes, test on unseen inputs, and refer unfamiliar environments to someone with local knowledge."
   }
 }

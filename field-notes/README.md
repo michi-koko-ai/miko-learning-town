@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[62 · The umbrella in a different cubby](62-the-umbrella-in-a-different-cubby.md) follows two counter procedures from demonstrated tool calls into held-out tests.
+
 [61 · Eight postmarks for Koko](61-eight-postmarks-for-koko.md) previews the four study stages with paired cases that change the answer.
 
 [60 · The plum that Koko erased](60-the-plum-that-koko-erased.md) publishes the failure, accepted Git revision, test outcomes and timing from a coding-agent repair lab.

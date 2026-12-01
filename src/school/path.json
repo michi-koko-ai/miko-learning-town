@@ -465,6 +465,36 @@
       "type": "tool documentation",
       "url": "https://git-scm.com/docs/git-worktree",
       "learn": "Create isolated working trees and distinguish their checked-out revisions from the shared repository objects."
+    },
+    "awm": {
+      "title": "Agent Workflow Memory",
+      "type": "paper",
+      "url": "https://proceedings.mlr.press/v267/wang25bx.html",
+      "learn": "Study how past action sequences can be abstracted into workflows that guide new tasks. At Tsukimi, identify the source of each changing argument."
+    },
+    "awm_interview": {
+      "title": "Automating Monotony · Zora Wang on Agent Workflow Memory",
+      "type": "researcher interview",
+      "url": "https://www.youtube.com/watch?v=lvebVU0dsNU",
+      "learn": "Hear the first author discuss workflow memory. Compare carrying one past example with deriving a reusable instruction."
+    },
+    "voyager": {
+      "title": "Voyager · An open-ended embodied agent",
+      "type": "research project",
+      "url": "https://voyager.minedojo.org/",
+      "learn": "Inspect how Voyager stores executable skills and uses feedback. Compare its library with the town’s short executable counter routines."
+    },
+    "voyager_post": {
+      "title": "Jim Fan introduces Voyager",
+      "type": "author post",
+      "url": "https://x.com/DrJimFan/status/1662115266933972993",
+      "learn": "Public announcement linked by the Voyager project. Read alongside the project’s description of its skill library."
+    },
+    "longmemeval_v2": {
+      "title": "LongMemEval-V2 · Long-term agent memory",
+      "type": "research project",
+      "url": "https://xiaowu0162.github.io/longmemeval-v2/",
+      "learn": "Study workflow knowledge and premise awareness across agent trajectories. Ask which local rule might change on a new counter."
     }
   },
   "units": [
@@ -752,12 +782,21 @@
         "mem0_memory",
         "sqlite_fts5",
         "prov_derivation",
-        "langgraph_academy"
+        "langgraph_academy",
+        "awm",
+        "awm_interview",
+        "voyager",
+        "voyager_post",
+        "longmemeval_v2"
       ],
       "labs": [
         {
           "url": "shrine.html#shrine",
           "title": "Trace a forgotten nickname at Forget-Me-Not Paper Shrine"
+        },
+        {
+          "url": "tsukimi.html#counter",
+          "title": "Learn a new window routine at Tsukimi Lost-and-Found"
         }
       ],
       "reading": {

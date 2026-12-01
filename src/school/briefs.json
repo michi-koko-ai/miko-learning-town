@@ -2086,5 +2086,14 @@
     "problem": "A memory reader passes an ordinary example while reviving an erased preference. A passing test on a previous revision can also be attached to the wrong patch.",
     "mechanism": "Isolate patches in Git worktrees, run fresh test workers, diagnose failed events, apply a bounded edit, and bind three independent suite receipts and a measured cost trace to a revision.",
     "example": "Koko deletes plum on revision two. A reader that drops deletion events first resurrects plum. Keeping the deletion and ordering events by revision and sequence returns null."
+  },
+  "tsukimi.html#counter": {
+    "name": "Tsukimi Lost-and-Found",
+    "area": "Tsukimi Lost-and-Found",
+    "level": 1,
+    "goal": "Turn two successful agent episodes into a scoped procedure and test it on unseen guests",
+    "problem": "Yesterday’s ticket and cubby belong to a different guest. Even a reusable routine can fail at a window with different rules.",
+    "mechanism": "Carry the actual lookup result to the next tool, compare two successful traces, bind changing arguments, select a routine by window and test its transfer.",
+    "example": "Willow needs a lookup and return. Moon adds a seal. On four new tickets, literal replay returns zero umbrellas, one bound Willow routine returns two, and matching both window routines returns four."
   }
 }

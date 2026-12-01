@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#263d53" />
+    <title>Tsukimi Lost-and-Found · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="tsukimi.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="tsukimi-flow.js"></script>
+    <script defer src="tsukimi-engine.js"></script>
+    <script defer src="tsukimi.js"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Lost-and-found navigation">
+        <a href="school.html#unit/route-05">Memory curriculum</a
+        ><a href="shrine.html#shrine">Paper Shrine</a><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main>
+      <p class="eyebrow">Intermediate · Procedural memory</p>
+      <h1>Tsukimi Lost-and-Found</h1>
+      <p class="lead">
+        “Yesterday’s umbrella was in Maple,” says Michi. “Where’s mine?” asks Koko. Work a shift at
+        both windows and teach the moon sprite how to help the next guest.
+      </p>
+      <section class="counterroom" aria-labelledby="shift-title">
+        <div class="night">
+          <img
+            src="assets/tsukimi-window.webp"
+            alt="Michi and Koko visit two lantern-lit umbrella counters. The Willow window has a branch emblem and the Moon window has a crescent."
+          />
+          <div class="windows" aria-label="Choose a counter">
+            <button data-desk="willow">Willow Window</button
+            ><button data-desk="moon">Moon Window</button>
+          </div>
+          <span id="satchel"></span>
+        </div>
+        <div class="countercard">
+          <span class="eyebrow">First · Collect episodes</span>
+          <h2 id="shift-title">Work a counter shift</h2>
+          <div id="guests" class="buttons" aria-label="Practice guests"></div>
+          <div id="claim"></div>
+          <div id="rack" hidden>
+            <p>Pick a cubby for the next tool call.</p>
+            <div id="cubbies" aria-label="Umbrella cubbies"></div>
+          </div>
+          <div class="buttons" id="actions">
+            <button data-tool="find">Read claim ticket</button
+            ><button data-tool="seal">Stamp Moon seal</button
+            ><button data-tool="return">Return umbrella</button>
+          </div>
+          <p id="feedback" role="status"></p>
+          <button id="next-guest" class="quiet" hidden></button>
+        </div>
+      </section>
+      <section class="desk">
+        <h2>Your shift record</h2>
+        <p>
+          An <strong>episode</strong> keeps one guest’s actual request, tool calls and replies. A
+          <strong>procedure</strong> describes how to repeat the work with a new guest’s inputs.
+          Compare the argument passed to each tool with the preceding observation.
+        </p>
+        <div id="record"></div>
+      </section>
+      <section class="desk workbench" id="workbench">
+        <span class="eyebrow">Second · Bind the arguments</span>
+        <h2>Stitch a handbook for the moon sprite</h2>
+        <p>
+          Michi’s W-11 led to Maple. Koko’s W-22 can point somewhere else. Decide which pieces of
+          those examples the sprite should copy and which pieces it should read afresh.
+        </p>
+        <form id="settings">
+          <label
+            >Ticket used by lookup<select name="ticket">
+              <option value="copy">Copy the first example’s ticket</option>
+              <option value="request">Read this guest’s ticket</option>
+            </select></label
+          ><label
+            >Cubby used by later steps<select name="cubby">
+              <option value="copy">Copy the first example’s cubby</option>
+              <option value="reply">Take the cubby from the lookup reply</option>
+            </select></label
+          ><label
+            >Which routine runs?<select name="scope">
+              <option value="willow">Use Willow for every window</option>
+              <option value="desk">Match the guest’s window</option>
+            </select></label
+          ><label
+            >Window with no examples<select name="missing">
+              <option value="borrow">Try Willow’s routine</option>
+              <option value="refer">Refer the guest to the local clerk</option>
+            </select></label
+          >
+        </form>
+        <div id="recipes"></div>
+      </section>
+      <section class="desk festival" id="festival">
+        <span class="eyebrow">Third · Test transfer</span>
+        <h2>Ring the festival bell</h2>
+        <p>
+          The same four new guests visit on each run. Open a guest’s record to see the exact call
+          that returned an umbrella or stopped the run. A fifth visitor at Mist Kiosk tests what the
+          sprite does at an unfamiliar counter.
+        </p>
+        <button id="dispatch">Run the festival shift</button>
+        <p id="guidance" role="status"></p>
+        <div id="result"></div>
+        <div id="ledger"></div>
+      </section>
+      <section class="desk" id="sprite">
+        <span class="eyebrow">Final challenge · The umbrella sprite</span>
+        <h2>Two tickets for the Moon Mimic</h2>
+        <p>
+          A little umbrella spirit copied the first Moon cubby into its handbook. Its next two
+          guests bring different tickets. Can one repair return both umbrellas?
+        </p>
+        <button id="inspect">Inspect the mixed-up routine</button>
+        <div id="sprite-trace"></div>
+        <div id="fixes" class="buttons" hidden>
+          <button data-fix="sora">Write the first visitor’s Sora cubby into the routine</button
+          ><button data-fix="willow">Use Willow’s bound routine for both guests</button
+          ><button data-fix="reply">Pass each lookup reply through Moon’s seal and return</button>
+        </div>
+        <div id="reward" role="status"></div>
+      </section>
+      <section class="desk">
+        <h2>Bring your own umbrella</h2>
+        <p>Try a new ticket and cubby with the handbook currently on the workbench.</p>
+        <form id="custom">
+          <label
+            >Window<select name="desk">
+              <option value="willow">Willow</option>
+              <option value="moon">Moon</option>
+              <option value="mist">Mist</option>
+            </select></label
+          ><label>Ticket<input name="ticket" value="K-55" required maxlength="40" /></label
+          ><label>Cubby<input name="cubby" value="Lotus" required maxlength="40" /></label
+          ><button>Serve this guest</button>
+        </form>
+        <div id="custom-result" role="status"></div>
+        <button class="quiet" id="export">Download my investigation</button>
+      </section>
+      <section class="desk">
+        <h2>Follow one memory into a new shift</h2>
+        <div id="diagram"></div>
+      </section>
+      <section class="desk">
+        <h2>How researchers reuse experience</h2>
+        <p>
+          <strong>Agent Workflow Memory</strong> extracts reusable workflows to guide later agent
+          decisions. <strong>Voyager</strong> builds a library of executable skills.
+          <strong>LongMemEval-V2</strong> tests whether an agent can recall local workflows and
+          recognize assumptions that fail in a new environment. This game uses a small rule-based
+          inducer and local counter tools. You can reproduce every call with Node 18 or later.
+        </p>
+        <pre>node tsukimi-runbook.cjs --json
+node tsukimi-runbook.cjs --replay tsukimi-handbook.json</pre>
+        <p>
+          <a href="examples/tsukimi-runbook.cjs" download>Download the runnable lab</a> ·
+          <a href="field-note-62.html">Read the illustrated field letter</a>
+        </p>
+        <p>
+          <a href="https://proceedings.mlr.press/v267/wang25bx.html">Agent Workflow Memory paper</a>
+          · <a href="https://www.youtube.com/watch?v=lvebVU0dsNU">First-author interview</a> ·
+          <a href="https://voyager.minedojo.org/">Voyager project</a> ·
+          <a href="https://xiaowu0162.github.io/longmemeval-v2/">LongMemEval-V2</a>
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="walk.html">Back to town</a
+      ><a href="school.html#unit/route-05">Context and memory engineer</a>
+    </footer>
+  </body>
+</html>

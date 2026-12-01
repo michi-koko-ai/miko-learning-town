@@ -167,6 +167,7 @@ const WalkTown = (() => {
     'wisteria.html#window': 'Build a read-only café helper and test its evidence',
     'parcels.html#yard': 'Tool calls, observations and final replies',
     'ryokan.html#inn': 'How a coding harness finds project instructions',
+    'tsukimi.html#counter': 'Turn umbrella shifts into reusable agent procedures',
     'shrine.html#shrine': 'Scoped forgetting across an agent’s memory stores',
     'ink.html#book': 'Filtering examples that teach a model to use tools',
     'trio.html#stage': 'Parallel worker lifetimes and cleanup',
