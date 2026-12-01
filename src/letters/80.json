@@ -1,0 +1,10 @@
+{
+  "example":"Michi changed plum to cherry. Both orders get a red seal. Can Koko prove the warm shelf still belongs to the new prompt?",
+  "stages":[
+    {"label":"Warm the shelf","detail":"Read order, bake, plum and brush in kiln A. Four cached positions hold 768 bytes across the two attention layers."},
+    {"label":"Change one token","detail":"Replace the third token with cherry and append serve. The first two tokens form the unchanged prefix."},
+    {"label":"Inspect a false match","detail":"Using all four old positions yields red, like the fresh cherry run. The largest difference across the sixteen scores is about 0.0168."},
+    {"label":"Crop and continue","detail":"Keep two positions and process cherry, brush and serve. The resulting vector agrees with the fresh reference within the experiment’s absolute tolerance."},
+    {"label":"Serve the queue","detail":"Starting with the plum shelf, Festival then Basket then Picnic costs five new positions per layer. If Picnic must be first, schedule it before Basket and finish with Festival for seven."}
+  ]
+}

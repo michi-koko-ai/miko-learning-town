@@ -2239,5 +2239,14 @@
     "problem": "Koko’s coat moved and the bakery closed. A new worker can open the wrong visit or miss the updated ticket.",
     "mechanism": "Change the storage, visit key and history selection. Inspect the drawer and the recorded input side by side.",
     "example": "Koko’s winter file holds six messages. Reading the latest two sends a greeting and an acknowledgment. Selecting her newest desk ticket sends Plum 7 alongside the question."
+  },
+  "ember.html#kiln": {
+    "name": "Ember Bun Kiln",
+    "area": "Ember Bun Kiln",
+    "level": 3,
+    "goal": "Find the longest reusable token prefix and verify its next-token scores against a fresh model call.",
+    "problem": "Michi edited an earlier token. The old cache is quick to use and can even produce the expected winning token for the wrong input.",
+    "mechanism": "Choose the last bun to keep and fire the remaining positions. Compare recorded layer work, tensor bytes and all sixteen logits before serving.",
+    "example": "Plum changes to cherry at the third position. Keeping all four warm tokens yields the same red winner but a score error around 0.0168. Keeping the first two and processing the last three matches the reference."
   }
 }

@@ -290,5 +290,9 @@
   "ume.html": {
     "problem": "A support helper needs the revised pickup desk when a customer returns after a worker restart.",
     "transfer": "Reopen the authorized conversation in persistent storage. Inspect the exact history the runtime supplies and check that it includes the latest relevant update."
+  },
+  "ember.html": {
+    "problem": "A tool-using agent can append a result, change an earlier tool definition, or switch model configuration between calls.",
+    "transfer": "Keep compatible repeated prefixes warm. Compare a cached continuation with a full reference and measure serving work and deadlines on the actual workload."
   }
 }

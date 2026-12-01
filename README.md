@@ -2,6 +2,16 @@
 
 **First time in town? [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/) and choose “Build my first delivery agent.”** Michi has a pastry and yesterday’s address. Try the model on its own, connect its tools, and use a saved slip to finish the order. Then follow a clue with Koko, build the bakery agent in Python, and choose the next stage from the [four-stage study map](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap). [Field letter](field-notes/77-kokos-changing-address.md) · [Gameplay](proof/delivery.mp4).
 
+[Fire the Ember Bun Kiln](https://michi-koko-ai.github.io/miko-learning-town/ember.html#kiln). Test which token prefix a real Transformer can reuse, inspect the kiln fox’s counterfeit score vector and serve three guests from one warm shelf. Pack the same cache cut into two different containers to see how much storage each references. [Field letter](field-notes/80-the-fox-with-the-right-seal.md) · [Runnable CPU lab](dist/examples/ember_kiln.py) · [Gameplay](proof/ember.mp4).
+
+<details><summary>Ember Bun Kiln artwork and prompt</summary>
+
+The built-in ImageGen tool painted the [kiln illustration](dist/assets/ember-kiln.webp) from this prompt.
+
+> Original Japanese cozy fantasy RPG background illustration, 3:2 landscape. At dusk inside a hillside bakery kiln, Michi, a cream calico cat apprentice, holds a long bread peel with five round decorative buns. Koko, charcoal tabby with moss scarf, squints at the jam inside one bun. A tiny playful fox spirit peeks out of the copper oven's red firelight. Tiled navy wall, flour dust floating, indigo mountains beyond the window, warm persimmon and copper glazes. Anime watercolor with delicate ink lines, natural paws and appealing expressive faces. Feature the two cats and their tray as a single readable composition, generous margins safe to crop. No writing, symbols, digits, labels, logo, game UI or border.
+
+</details>
+
 [Open Ume Cloakroom](https://michi-koko-ai.github.io/miko-learning-town/ume.html#counter). Help Michi find Koko’s winter coat after a restart. Test a cabinet, two visit keys and four reading frames against sixteen recorded SDK runs. Earn the Plum Key by returning the spring coat with a one-slip allowance. Resize the moth’s paper frame to discover exactly when the winter update first reaches the model. [Field letter](field-notes/79-six-slips-in-the-plum-drawer.md) · [Python experiment](dist/examples/ume_sessions.py) · [Gameplay](proof/ume.mp4).
 
 <details><summary>Ume Cloakroom artwork and prompt</summary>

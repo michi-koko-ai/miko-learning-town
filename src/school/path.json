@@ -979,6 +979,24 @@
       "type": "course lesson",
       "url": "https://huggingface.co/learn/agents-course/en/unit1/messages-and-special-tokens",
       "learn": "Follow a user message and assistant reply into a conversation. Count items before investigating how a model tokenizes them."
+    },
+    "hf_kv_cache": {
+      "title": "How caching works · Hugging Face Transformers",
+      "type": "official guide",
+      "url": "https://huggingface.co/docs/transformers/cache_explanation",
+      "learn": "Trace the per-layer keys and values carried into the next attention step."
+    },
+    "vllm_prefix_blocks": {
+      "title": "Automatic prefix caching · vLLM",
+      "type": "implementation guide",
+      "url": "https://docs.vllm.ai/en/latest/design/prefix_caching/",
+      "learn": "Identify the parent, token block and extra inputs behind a reusable cache key."
+    },
+    "vllm_serving_talk": {
+      "title": "vLLM · Woosuk Kwon and Xiaoxuan Liu",
+      "type": "author talk",
+      "url": "https://www.youtube.com/watch?v=9ih0EmcXRHE",
+      "learn": "Connect a fixed-size classroom cache to the memory-management problems of serving many requests."
     }
   },
   "units": [
@@ -1794,13 +1812,22 @@
         "google_agents",
         "openai_trace",
         "pagedattention",
-        "stanford_production"
+        "stanford_production",
+        "hf_kv_cache",
+        "vllm_prefix_blocks",
+        "vllm_serving_talk"
       ],
       "reading": {
         "source": "pagedattention",
         "question": "Two guests generate replies of different lengths. When their key/value blocks share a fixed-size pool, what space can another request actually use?"
       },
-      "question": "Which queue, cache or model call is slowing the service down?"
+      "question": "Which queue, cache or model call is slowing the service down?",
+      "labs": [
+        {
+          "title": "Fire a cache cut and verify the scores at Ember Bun Kiln",
+          "url": "ember.html#kiln"
+        }
+      ]
     },
     {
       "id": "route-12",
