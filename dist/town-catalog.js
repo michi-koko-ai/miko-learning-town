@@ -1494,7 +1494,7 @@ const TramBook = {
       x: 79,
       y: 24,
       angle: -43,
-      pages: ['harbor', 'maker', 'costume', 'orchard', 'signal', 'cinema', 'jelly', 'radio', 'puppet', 'newsroom', 'bazaar', 'onsen', 'koi', 'lake', 'origami', 'clocktower', 'hanami', 'trio', 'ryokan', 'parcels', 'starlit', 'relay', 'tengu', 'tanabata', 'yatai', 'aizome', 'hozuki', 'kagura', 'ribbon', 'cascade', 'cranegate', 'noren', 'yoriai', 'hojicha', 'suirin', 'shigure'],
+      pages: ['harbor', 'maker', 'costume', 'orchard', 'signal', 'cinema', 'jelly', 'radio', 'puppet', 'newsroom', 'bazaar', 'onsen', 'koi', 'lake', 'origami', 'clocktower', 'hanami', 'trio', 'ryokan', 'parcels', 'starlit', 'relay', 'tengu', 'tanabata', 'yatai', 'aizome', 'hozuki', 'kagura', 'ribbon', 'cascade', 'cranegate', 'noren', 'yoriai', 'hojicha', 'suirin', 'shigure', 'karakuri'],
     },
     fair: {
       name: 'Lantern Fair',
@@ -5469,6 +5469,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Karakuri Repair Shop', 'Find the broken agent component using a trace and a checked receipt', 'Karakuri Repair Shop', 0,
+      ['Foundations', 'Evaluation'], 'karakuri.html#bench', () => raw('miko-karakuri-repair-v1')?.earned?.includes('dispatch'));
     add('Shigure Drum Parade', 'Recover a streamed agent result from its saved position', 'Shigure Drum Parade', 1,
       ['Harnesses', 'Evaluation'], 'shigure.html#stage', () => raw('miko-shigure-parade-v1')?.earned?.includes('gap'));
     add('Minamo Moonboat Rally', 'Steer an agent toward its real goal and test the reward it follows', 'Minamo Moonboat Rally', 0,

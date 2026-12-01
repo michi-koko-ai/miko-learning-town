@@ -1403,6 +1403,42 @@
       "type": "course overview",
       "url": "https://blog.google/innovation-and-ai/technology/developers-tools/ai-agents-intensive/",
       "learn": "Follow the path from tools to state, evaluation and deployment. Use one order to test the change at each stage."
+    },
+    "karakuri_rx": {
+      "title": "AgentRx · Diagnosing AI Agent Failures from Execution Trajectories",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2602.02475",
+      "learn": "Distinguish the first critical failure from its later symptoms, then inspect the supporting trace step."
+    },
+    "karakuri_ms": {
+      "title": "Microsoft Research · Systematic debugging for AI agents",
+      "type": "research blog",
+      "url": "https://www.microsoft.com/en-us/research/blog/systematic-debugging-for-ai-agents-introducing-the-agentrx-framework/",
+      "learn": "Trace a failed action to a checkable constraint and an entry in the run record."
+    },
+    "karakuri_loop": {
+      "title": "OpenAI Cookbook · Agent improvement loop",
+      "type": "worked engineering example",
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop",
+      "learn": "Connect a trace finding to feedback, an evaluation case and a candidate change."
+    },
+    "karakuri_queries": {
+      "title": "Robert Nowak · Generalized Binary Search",
+      "type": "research paper",
+      "url": "https://nowak.ece.wisc.edu/gbs.pdf",
+      "learn": "Choose a query that divides a finite set of explanations. Compare the binary setting with the workshop’s multi-outcome receipts."
+    },
+    "karakuri_fading": {
+      "title": "Atkinson, Renkl and Merrill · Fading worked-out steps",
+      "type": "learning research",
+      "url": "https://asu.elsevierpure.com/en/publications/transitioning-from-studying-examples-to-solving-problems-effects-/",
+      "learn": "Try a complete example before diagnosing a new ticket. Explain which step supports your answer."
+    },
+    "karakuri_track": {
+      "title": "OpenAI · Building agents learning track",
+      "type": "hands-on learning track",
+      "url": "https://developers.openai.com/tracks/building-agents",
+      "learn": "Trace instructions, tool access and execution boundaries in a provider-backed agent after trying the local courier."
     }
   },
   "units": [
@@ -1474,7 +1510,9 @@
         "bair_compound",
         "codex_loop",
         "minamo_hf",
-        "minamo_silver"
+        "minamo_silver",
+        "karakuri_track",
+        "karakuri_fading"
       ],
       "labs": [
         {
@@ -1524,6 +1562,10 @@
         {
           "url": "minamo.html#river",
           "title": "Deliver a parcel and decide what proves the goal was met"
+        },
+        {
+          "url": "karakuri.html#bench",
+          "title": "Diagnose a clockwork courier at Karakuri Repair Shop"
         }
       ],
       "reading": {
@@ -2136,7 +2178,11 @@
         "kasane_agentcl",
         "suirin_route",
         "minamo_race",
-        "minamo_spec"
+        "minamo_spec",
+        "karakuri_rx",
+        "karakuri_ms",
+        "karakuri_loop",
+        "karakuri_queries"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -2190,6 +2236,10 @@
         {
           "url": "minamo.html#river",
           "title": "Steer for the festival score and inspect the missing delivery"
+        },
+        {
+          "url": "karakuri.html#bench",
+          "title": "Diagnose a clockwork courier at Karakuri Repair Shop"
         }
       ],
       "question": "How can you tell whether a change really helped?",

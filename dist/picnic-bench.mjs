@@ -308,7 +308,7 @@ export function createBench(stage, enterPractice) {
       (i === 5 ? "" : '<div class="bench-picks">' + choices + "</div>") +
       '<p class="bench-feedback" role="status"></p>' +
       (done
-        ? '<p class="bench-next"><b>Outside town</b> A parcel helper can use a carrier scan to choose a pickup desk. If the scan has no desk, it can hand the investigation to a person.</p><p class="bench-next"><a href="school.html#roadmap">See the four-stage curriculum</a> · <a href="school.html#first-agent">Build the bakery agent in code</a> · <a href="field-note-98.html">Read the worked example and sources</a></p>'
+        ? '<p class="bench-next"><a href="karakuri.html#bench">Take your helper to Karakuri Repair Shop →</a> Wind the wooden courier and find the first step where its ticket goes wrong.</p><p class="bench-next"><b>Outside town</b> A parcel helper can use a carrier scan to choose a pickup desk. If the scan has no desk, it can hand the investigation to a person.</p><p class="bench-next"><a href="school.html#roadmap">See the four-stage curriculum</a> · <a href="school.html#first-agent">Build the bakery agent in code</a> · <a href="field-note-98.html">Read the worked example and sources</a></p>'
         : '<p class="bench-foot">Step ' +
           (i + 1) +
           " of 7 · " +

@@ -4,6 +4,8 @@
 
 [Play Shigure Drum Parade](https://michi-koko-ai.github.io/miko-learning-town/shigure.html#stage) to take the runtime further. Strike a cue, lose the connection and recover a missing beat. Compare eight storms in the score ledger. [Runnable SQLite and browser experiment](dist/examples/shigure_score.py) · [Parade artwork and prompt](proof/shigure-art.txt).
 
+[Wind the courier at Karakuri Repair Shop](https://michi-koko-ai.github.io/miko-learning-town/karakuri.html#bench). Inspect a proposed call, a real lookup and a lost checkpoint. Fix the rule that signed for the wrong fan and check a fresh ticket. The two mystery cabinets let you test which gear settings can be distinguished from their receipts. [Research and worked example](field-notes/99-the-fan-with-the-wrong-number.md) · [Python courier](dist/examples/karakuri_courier.py) · [Gameplay](proof/karakuri.mp4) · [Original artwork and prompt](proof/karakuri-art.txt).
+
 Next, try [Koko’s first picnic shift](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=first-shift). Write a picnic sign with a model, pack one rice ball per guest with a fixed rule, then search for a lunchbox by following a changing clue. Reopen the saved case after the shift changes. Take the same idea into parcel support before building your own delivery helper. The [four-stage syllabus](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap) shows the question, project and evidence for each stage. [Letter 91 and course references](field-notes/91-one-picnic-three-jobs.md).
 
 

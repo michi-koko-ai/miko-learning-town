@@ -1,0 +1,26 @@
+Karakuri Repair Shop · 1 December 2026
+
+Playthrough. Chromium desktop 1140 × 820 and phone touch 375 × 812. From a fresh visit, graduated the first lunchbox helper and followed its link into the shop. On the phone, walked to the physical shop door from the map. Stepped the courier, filtered by station, pinned a slip, reloaded and retained that evidence and the active model part.
+
+Diagnosis and repair. Exercised the old-drawer, preview-only, lost-checkpoint, wrong-serial and healthy-handoff tickets. Checked wrong evidence, an unchanged broken machine, two changed gears that passed the sample, and the isolated one-gear repair. The three first-diagnosis records separately identify an unprompted correct answer, a revision and an answer with a requested hint. Tested both the original and fresh ticket for every repair.
+
+Active tests. Sixteen finite gear settings. The Kingfisher cabinet retains four, two and one candidate after the fan, drum and twin tickets. Four settings fit the Cicada no-read handoff, and each of the eight tickets produces the same observation on each of those four settings. Verified incorrect conclusions, reload and replay with all seven seals intact.
+
+Native check. Downloaded the player's actual Python courier with the incorrect paint rule and ran it. Its receipt shows the false F61 return and the L24 return. Separately compared all sixteen gear settings on all eight cases with a SQLite implementation using real reads, receipt rows and a closed/reopened connection on a shift change. Equal world, goal and pass fields for all 128 pairs.
+
+Integration. Checked primary and secondary course links, field-letter flow, adjacent letter, saved street stamp and town returns. 271 physical lesson doors with examples and study assignments, four tram stations, 92 game pages with return tickets, 13 course units and 221 curated source entries. Previous Bakery Lane and Shigure Drum Parade browser suites passed.
+
+Commands passed
+python3 build.py
+python3 proof/quality.py
+ruff check --no-cache dist/examples/karakuri_courier.py
+node --check dist/karakuri.mjs
+node proof/karakuri-engine.mjs
+node proof/karakuri.cjs
+node proof/bakery-parade.cjs --live
+node proof/study-doors.cjs --live
+node proof/school.cjs --live
+node proof/tram.cjs --live
+git diff --check
+
+The browser scripts accept TOWN_URL and use the installed Playwright package. The public game runs a scripted model. Its browser simulation and downloadable SQLite implementation need no provider keys. The captioned H.264 clip and eight desktop/phone screenshots show the playthrough.

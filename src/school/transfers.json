@@ -362,5 +362,9 @@
   "shigure.html": {
     "problem": "A web chat reconnects after the server sent a tool result and before the client stored it.",
     "transfer": "Store a run identifier and the event position applied by the client. Ask for retained events after that position. If the gap has expired, flag the missing result for recovery."
+  },
+  "karakuri.html": {
+    "problem": "A support agent announces a pickup after printing a tool call, or loses the actual pickup desk when another worker takes over.",
+    "transfer": "Use an execution trace to locate the failed step, then check the real reservation or handoff record. Test the repair again on a different customer case."
   }
 }

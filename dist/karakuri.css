@@ -1,0 +1,381 @@
+@font-face {
+  font-family: Nunito;
+  src: url(assets/nunito.ttf);
+  font-weight: 200 1000;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: auto;
+}
+body {
+  margin: 0;
+  background: #f6edda;
+  color: #2e3630;
+  font:
+    630 16px/1.45 Nunito,
+    system-ui,
+    sans-serif;
+}
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 1rem clamp(0.8rem, 3vw, 2.3rem) 3rem;
+}
+header {
+  background: #24474a;
+  color: #fff7d9;
+  border-bottom: 3px solid #bd9650;
+  padding: 0.65rem max(1rem, calc((100% - 1040px) / 2));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+}
+header a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 850;
+}
+header img {
+  vertical-align: middle;
+  width: 30px;
+}
+header nav,
+footer,
+.actions,
+#repairs {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+a {
+  color: #245b59;
+  font-weight: 800;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0.35rem 0 0.6rem;
+}
+h1,
+h2 {
+  font-family: Georgia, serif;
+  color: #233b36;
+  line-height: 1.1;
+}
+h1 {
+  font-size: clamp(2.05rem, 5vw, 3.7rem);
+}
+h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+small,
+label {
+  font-weight: 850;
+}
+button,
+select {
+  font:
+    760 0.95rem/1.2 Nunito,
+    system-ui,
+    sans-serif;
+  padding: 0.52rem 0.68rem;
+  min-height: 40px;
+  border-radius: 6px;
+  border: 1px solid #9b8f71;
+  color: #293e36;
+  background: #fff8e5;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.57;
+  cursor: default;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+select:focus-visible {
+  outline: 3px solid #a64f38;
+  outline-offset: 2px;
+}
+.primary,
+[aria-pressed="true"] {
+  color: #fff7df;
+  background: #2a5650;
+  border-color: #254945;
+}
+.mast,
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+#seals {
+  white-space: nowrap;
+  background: #e2e8ce;
+  border: 1px solid #83967c;
+  padding: 0.3rem 0.7rem;
+  border-radius: 1rem;
+  font-weight: 850;
+}
+.lead {
+  max-width: 78ch;
+}
+.primer {
+  margin: 0.3rem 0 0.85rem;
+}
+.primer summary,
+.cabinet summary {
+  font-weight: 850;
+  color: #315a50;
+}
+.primer ol {
+  margin: 0.4rem 0;
+  padding-left: 1.6rem;
+}
+.worktop {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  background: #fff9e8;
+  border: 2px solid #827455;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0.7rem 0;
+}
+.painting {
+  position: relative;
+  background: #715136;
+  align-self: stretch;
+  min-height: 255px;
+}
+.painting img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+.crank {
+  position: absolute;
+  bottom: 25%;
+  right: 5%;
+  background: #fff1bc;
+  color: #523515;
+  border: 2px solid #916e32;
+  box-shadow: 0 3px #614829;
+  font-weight: 900;
+}
+.crank span {
+  display: inline-block;
+}
+.crank:disabled {
+  opacity: 0.8;
+}
+.crank.turn span {
+  animation: turn-key 0.45s ease-out;
+}
+.pins button[data-latest="true"]::before {
+  content: "◆ ";
+  color: #9c4b19;
+}
+.pins button[aria-pressed="true"][data-latest="true"]::before {
+  color: #ffda89;
+}
+@keyframes turn-key {
+  to {
+    transform: rotate(180deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crank.turn span {
+    animation: none;
+  }
+}
+.pins {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 0.45rem;
+  background: #293d37db;
+}
+.pins button {
+  font-size: 0.8rem;
+  min-height: 37px;
+  padding: 0.2rem;
+}
+.pins [data-latest="true"] {
+  box-shadow: inset 0 -4px #c67e28;
+}
+.job {
+  padding: 1rem;
+}
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-wrap: wrap;
+}
+[data-part][aria-current="step"] {
+  box-shadow: inset 0 -3px #bb7727;
+}
+.rail[aria-current="step"] {
+  background: #ece1bd;
+}
+.flow span {
+  background: #dfead8;
+  border: 1px solid #a5b599;
+  border-radius: 4px;
+  padding: 0.12rem 0.3rem;
+  font-size: 0.83rem;
+  font-weight: 800;
+}
+.rail,
+#gears-read {
+  font-size: 0.85rem;
+}
+#machine-status,
+#pinned,
+#outcome,
+#candidates {
+  font-weight: 800;
+}
+.paper,
+.slips,
+.cabinet {
+  padding: clamp(0.7rem, 2vw, 1.2rem);
+  margin: 1rem 0;
+  border: 1px solid #b9ac8c;
+  background: #fff9e9;
+  border-radius: 8px;
+}
+.slips {
+  border-left: 5px solid #ac783e;
+}
+#events {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+#events button {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  text-align: left;
+  gap: 0.55rem;
+  align-items: baseline;
+}
+#events button strong {
+  font-size: 0.8rem;
+}
+.paper label,
+.cabinet label {
+  display: block;
+  margin: 0.45rem 0;
+}
+#dials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 0.8rem;
+  margin: 0.5rem 0;
+}
+#dials select {
+  display: block;
+  width: 100%;
+  margin-top: 0.2rem;
+}
+#results article {
+  border-left: 4px solid #768b67;
+  padding: 0.15rem 0.65rem;
+  margin: 0.65rem 0;
+  background: #f0f1db;
+}
+#results article[data-pass="false"] {
+  border-color: #a9634f;
+  background: #f7e4d7;
+}
+.cabinet {
+  background: #e7ede0;
+  border-color: #99a88d;
+}
+#probes {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin: 0.6rem 0;
+}
+#splits p,
+#rows p {
+  margin: 0.2rem 0;
+  font-size: 0.9rem;
+}
+.cabinet .actions {
+  margin: 0.6rem 0;
+}
+footer {
+  margin: 1rem 0;
+  justify-content: space-between;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 720px) {
+  .worktop {
+    grid-template-columns: 1fr;
+  }
+  .painting {
+    min-height: 0;
+    aspect-ratio: 1.94;
+  }
+  .job {
+    padding: 0.8rem;
+  }
+  .pins button {
+    min-height: 36px;
+  }
+  #events button {
+    grid-template-columns: 1fr;
+    gap: 0.05rem;
+  }
+  header nav a {
+    font-size: 0.85rem;
+  }
+  #repairs button {
+    font-size: 0.83rem;
+    min-height: 38px;
+  }
+  .mast {
+    align-items: flex-start;
+  }
+  #seals {
+    font-size: 0.82rem;
+  }
+  .paper select {
+    max-width: 100%;
+  }
+}
+@media (max-width: 440px) {
+  #dials {
+    grid-template-columns: 1fr;
+  }
+  main {
+    padding: 0.6rem 0.55rem 1.5rem;
+  }
+  .primer {
+    font-size: 0.9rem;
+  }
+  .worktop {
+    margin: 0.45rem 0;
+  }
+  .lead {
+    font-size: 0.95rem;
+  }
+}

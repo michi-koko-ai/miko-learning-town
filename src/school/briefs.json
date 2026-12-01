@@ -2436,5 +2436,14 @@
     "problem": "Michi’s stand dispatches the second drum cue just before the score writer loses power. Which beat can Koko safely play next?",
     "mechanism": "Check the last saved score entry, resume the same run from that position and recognize a cue ID if it arrives twice.",
     "example": "The stand received cue 2, but the score ends at 1. Resume after 1 to get cue 2 again. If 2 already has a receipt, use it once and advance the saved position."
+  },
+  "karakuri.html#bench": {
+    "name": "Karakuri Repair Shop",
+    "goal": "Find the broken agent component using a trace and a checked receipt",
+    "area": "Karakuri Repair Shop",
+    "level": 0,
+    "problem": "Koko requests fan F16 and the courier signs for red fan F61. A signed delivery can still leave the guest holding the wrong prop.",
+    "mechanism": "Follow the model decision, tool invocation, saved observation and receipt check. Pin an observed step, change one rule and compare the original and fresh outcomes.",
+    "example": "The register names Plum. The drawer contains F61, which shares the requested red paint. Change the receipt check to compare serials. The courier now leaves F61 with the keeper and records a mismatch."
   }
 }

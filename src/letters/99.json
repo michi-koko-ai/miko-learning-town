@@ -1,0 +1,25 @@
+{
+  "example": "Michi winds a courier for red fan F16. The stamp looks official. The guest is holding F61.",
+  "stages": [
+    {
+      "label": "Goal",
+      "detail": "The guest asked for F16. Match that serial before signing for a return."
+    },
+    {
+      "label": "Observe",
+      "detail": "The model proposed a register lookup. The harness ran it. The register named Plum and the drawer scan found red F61."
+    },
+    {
+      "label": "Locate",
+      "detail": "The next slip shows the harness approving a match on paint. That explains why a different fan reached the guest."
+    },
+    {
+      "label": "Repair",
+      "detail": "Keep the same model, tool and runtime. Change only the match rule to use the serial. The incorrect fan stays in the drawer."
+    },
+    {
+      "label": "Transfer",
+      "detail": "Run a fresh lantern ticket after a shift change. The serial check also refuses gold L24 when the guest needs L44."
+    }
+  ]
+}
