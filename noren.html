@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#333956" />
+    <meta
+      name="description"
+      content="Build a search tool at a cat-town lunchbox carousel. Find the right box after the trays move and test your design on eight new orders."
+    />
+    <title>Noren Lunchbox Carousel · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="noren.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="noren.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workshop">Skip to the carousel</a>
+    <header>
+      <a href="walk.html"
+        ><img src="assets/paw.png" width="28" height="28" alt="" /> Miko Town</a
+      >
+      <nav>
+        <a href="walk.html?lesson=first-shift">First picnic shift</a
+        ><a href="school.html#unit/route-02">Tool course</a>
+      </nav>
+    </header>
+    <main>
+      <section class="mast" id="stall">
+        <img
+          src="assets/noren-lunchbox-carousel.webp"
+          width="1180"
+          height="787"
+          alt="Michi compares the tags on two plum lunchboxes as Koko watches the wooden carousel."
+        />
+        <div>
+          <small>Bakery Lane · Tool workshop</small>
+          <h1>Noren Lunchbox Carousel</h1>
+          <blockquote>
+            “Mine is the plum wrap with the swallow charm. Which tray is it?”
+            <cite>— Koko</cite>
+          </blockquote>
+          <p>
+            <b>You’ll learn to design an agent’s tool.</b> Choose which details
+            it returns, follow one box as the belt turns, and check what the
+            pickup tool actually staged.
+          </p>
+          <a class="primary" href="#workshop">Print my first slip ↓</a>
+        </div>
+      </section>
+      <section id="workshop" class="panel">
+        <div class="line">
+          <div>
+            <small>Michi’s practice counter</small>
+            <h2>Four lunch orders</h2>
+          </div>
+          <b id="charms">0 / 5 charms</b>
+        </div>
+        <div id="days" class="buttons" aria-label="Practice orders"></div>
+        <div id="order"></div>
+        <div id="play"></div>
+        <p id="practice-hint" class="notice" role="status"></p>
+      </section>
+      <section class="panel" id="keeper">
+        <small>Koko’s counter test · Expert</small>
+        <h2>Build a helper for the next shift</h2>
+        <p>
+          Choose what the list tool prints and how the helper picks a box. Run
+          the same helper on eight other orders. Six have a box to stage. Two
+          require an empty staging shelf. The helper follows your rules using
+          the printed rows and any counterfoil it requests.
+        </p>
+        <form id="policy">
+          <fieldset id="policy-fields">
+            <legend>What does the tool print?</legend>
+          </fieldset>
+          <div class="choices">
+            <label
+              >When more than one box matches<select id="tie">
+                <option value="first">Pick the first match</option>
+                <option value="hold">Hold the order</option>
+                <option value="ask">
+                  Ask for a counterfoil if references are printed
+                </option>
+              </select></label
+            ><label
+              >What does the pickup tool receive?<select id="clip">
+                <option value="slot">Tray position</option>
+                <option value="ref">Box reference</option>
+              </select></label
+            >
+          </div>
+          <button class="primary" type="submit">Run eight new orders</button>
+        </form>
+        <div id="audit" aria-live="polite"></div>
+        <div id="inspect"></div>
+      </section>
+      <section class="panel">
+        <h2>Take the tool home</h2>
+        <p>
+          The Python version creates an in-memory SQLite shelf, moves the boxes
+          between lookup and pickup, then reads an independent staging table.
+          Download the policy you tested and run
+          <code>python3 noren_run.py</code>. Add <code>--all</code> to compare
+          all 48 policies.
+        </p>
+        <button id="download" disabled>
+          Download my tested Python counter
+        </button>
+        <a href="field-note-92.html"
+          >Read the paper, course and engineering notes →</a
+        >
+        <p id="download-note" role="status">
+          Run eight orders to prepare your copy.
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+    <footer>
+      <a href="walk.html">Back to town</a> ·
+      <a href="school.html#path">Study path</a> ·
+      <a href="letters.html">Letters from town</a>
+    </footer>
+  </body>
+</html>

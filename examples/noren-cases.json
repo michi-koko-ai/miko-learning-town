@@ -1,0 +1,462 @@
+{
+  "practice": [
+    {
+      "id": "twins",
+      "title": "The two plum wraps",
+      "level": "Beginner",
+      "lesson": "Make a tool result informative enough to tell two similar boxes apart.",
+      "guest": "Koko",
+      "claim": {
+        "wrap": "plum",
+        "mark": "swallow"
+      },
+      "boxes": [
+        {
+          "ref": "P1",
+          "wrap": "plum",
+          "mark": "blossom",
+          "memo": "Packed at Pine before the east gate opened."
+        },
+        {
+          "ref": "P2",
+          "wrap": "plum",
+          "mark": "swallow",
+          "memo": "Packed at Maple before the east gate opened."
+        },
+        {
+          "ref": "P3",
+          "wrap": "teal",
+          "mark": "moon",
+          "memo": "Packed at Elm before the east gate opened."
+        }
+      ],
+      "after": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "counterfoil": null,
+      "expected": "P2"
+    },
+    {
+      "id": "turn",
+      "title": "The moving tray",
+      "level": "Intermediate",
+      "lesson": "Compare a tray position with a reference that stays tied to one box.",
+      "guest": "Koko",
+      "claim": {
+        "wrap": "plum",
+        "mark": "blossom"
+      },
+      "boxes": [
+        {
+          "ref": "S1",
+          "wrap": "teal",
+          "mark": "moon",
+          "memo": "Packed at Pine before the east gate opened."
+        },
+        {
+          "ref": "S2",
+          "wrap": "plum",
+          "mark": "swallow",
+          "memo": "Packed at Maple before the east gate opened."
+        },
+        {
+          "ref": "S3",
+          "wrap": "plum",
+          "mark": "blossom",
+          "memo": "Packed at Elm before the east gate opened."
+        }
+      ],
+      "after": [
+        "S3",
+        "S1",
+        "S2"
+      ],
+      "counterfoil": null,
+      "expected": "S3"
+    },
+    {
+      "id": "match",
+      "title": "The matching swallows",
+      "level": "Advanced",
+      "lesson": "Ask for a counterfoil when the printed descriptions match. Use its reference after the belt turns.",
+      "guest": "Koko",
+      "claim": {
+        "wrap": "plum",
+        "mark": "swallow"
+      },
+      "boxes": [
+        {
+          "ref": "M1",
+          "wrap": "plum",
+          "mark": "swallow",
+          "memo": "Packed at Pine before the east gate opened."
+        },
+        {
+          "ref": "M2",
+          "wrap": "teal",
+          "mark": "moon",
+          "memo": "Packed at Maple before the east gate opened."
+        },
+        {
+          "ref": "M3",
+          "wrap": "plum",
+          "mark": "swallow",
+          "memo": "Packed at Elm before the east gate opened."
+        }
+      ],
+      "after": [
+        "M2",
+        "M3",
+        "M1"
+      ],
+      "counterfoil": "M1",
+      "expected": "M1"
+    },
+    {
+      "id": "gone",
+      "title": "The empty cradle",
+      "level": "Expert",
+      "lesson": "Read the outcome of a pickup when the requested box has already left.",
+      "guest": "Koko",
+      "claim": {
+        "wrap": "plum",
+        "mark": "blossom"
+      },
+      "boxes": [
+        {
+          "ref": "R1",
+          "wrap": "teal",
+          "mark": "moon",
+          "memo": "Packed at Pine before the east gate opened."
+        },
+        {
+          "ref": "R2",
+          "wrap": "plum",
+          "mark": "blossom",
+          "memo": "Packed at Maple before the east gate opened."
+        },
+        {
+          "ref": "R3",
+          "wrap": "amber",
+          "mark": "leaf",
+          "memo": "Packed at Elm before the east gate opened."
+        }
+      ],
+      "after": [
+        "R3",
+        "R1",
+        null
+      ],
+      "counterfoil": null,
+      "expected": null
+    }
+  ],
+  "audit": [
+    {
+      "id": "sun",
+      "title": "Quiet morning",
+      "level": "",
+      "lesson": "",
+      "guest": "Koko",
+      "claim": {
+        "wrap": "amber",
+        "mark": "leaf"
+      },
+      "boxes": [
+        {
+          "ref": "A1",
+          "wrap": "amber",
+          "mark": "leaf",
+          "memo": "Packed at Pine before the east gate opened."
+        },
+        {
+          "ref": "A2",
+          "wrap": "plum",
+          "mark": "moon",
+          "memo": "Packed at Maple before the east gate opened."
+        },
+        {
+          "ref": "A3",
+          "wrap": "teal",
+          "mark": "swallow",
+          "memo": "Packed at Elm before the east gate opened."
+        }
+      ],
+      "after": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "counterfoil": null,
+      "expected": "A1"
+    },
+    {
+      "id": "double",
+      "title": "Plum pair",
+      "level": "",
+      "lesson": "",
+      "guest": "Koko",
+      "claim": {
+        "wrap": "plum",
+        "mark": "moon"
+      },
+      "boxes": [
+        {
+          "ref": "B1",
+          "wrap": "plum",
+          "mark": "leaf",
+          "memo": "Packed at Pine before the east gate opened."
+        },
+        {
+          "ref": "B2",
+          "wrap": "plum",
+          "mark": "moon",
+          "memo": "Packed at Maple before the east gate opened."
+        },
+        {
+          "ref": "B3",
+          "wrap": "teal",
+          "mark": "leaf",
+          "memo": "Packed at Elm before the east gate opened."
+        }
+      ],
+      "after": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "counterfoil": null,
+      "expected": "B2"
+    },
+    {
+      "id": "move",
+      "title": "One turn",
+      "level": "",
+      "lesson": "",
+      "guest": "Koko",
+      "claim": {
+        "wrap": "plum",
+        "mark": "swallow"
+      },
+      "boxes": [
+        {
+          "ref": "C1",
+          "wrap": "teal",
+          "mark": "moon",
+          "memo": "Packed at Pine before the east gate opened."
+        },
+        {
+          "ref": "C2",
+          "wrap": "amber",
+          "mark": "leaf",
+          "memo": "Packed at Maple before the east gate opened."
+        },
+        {
+          "ref": "C3",
+          "wrap": "plum",
+          "mark": "swallow",
+          "memo": "Packed at Elm before the east gate opened."
+        }
+      ],
+      "after": [
+        "C2",
+        "C3",
+        "C1"
+      ],
+      "counterfoil": null,
+      "expected": "C3"
+    },
+    {
+      "id": "two",
+      "title": "Twin moons",
+      "level": "",
+      "lesson": "",
+      "guest": "Koko",
+      "claim": {
+        "wrap": "amber",
+        "mark": "moon"
+      },
+      "boxes": [
+        {
+          "ref": "D1",
+          "wrap": "amber",
+          "mark": "moon",
+          "memo": "Packed at Pine before the east gate opened."
+        },
+        {
+          "ref": "D2",
+          "wrap": "amber",
+          "mark": "moon",
+          "memo": "Packed at Maple before the east gate opened."
+        },
+        {
+          "ref": "D3",
+          "wrap": "teal",
+          "mark": "leaf",
+          "memo": "Packed at Elm before the east gate opened."
+        }
+      ],
+      "after": [
+        "D2",
+        "D3",
+        "D1"
+      ],
+      "counterfoil": "D2",
+      "expected": "D2"
+    },
+    {
+      "id": "lost",
+      "title": "Lost counterfoil",
+      "level": "",
+      "lesson": "",
+      "guest": "Koko",
+      "claim": {
+        "wrap": "plum",
+        "mark": "leaf"
+      },
+      "boxes": [
+        {
+          "ref": "E1",
+          "wrap": "plum",
+          "mark": "leaf",
+          "memo": "Packed at Pine before the east gate opened."
+        },
+        {
+          "ref": "E2",
+          "wrap": "teal",
+          "mark": "swallow",
+          "memo": "Packed at Maple before the east gate opened."
+        },
+        {
+          "ref": "E3",
+          "wrap": "plum",
+          "mark": "leaf",
+          "memo": "Packed at Elm before the east gate opened."
+        }
+      ],
+      "after": [
+        "E3",
+        "E1",
+        "E2"
+      ],
+      "counterfoil": null,
+      "expected": null
+    },
+    {
+      "id": "left",
+      "title": "Collected early",
+      "level": "",
+      "lesson": "",
+      "guest": "Koko",
+      "claim": {
+        "wrap": "teal",
+        "mark": "moon"
+      },
+      "boxes": [
+        {
+          "ref": "F1",
+          "wrap": "teal",
+          "mark": "moon",
+          "memo": "Packed at Pine before the east gate opened."
+        },
+        {
+          "ref": "F2",
+          "wrap": "teal",
+          "mark": "leaf",
+          "memo": "Packed at Maple before the east gate opened."
+        },
+        {
+          "ref": "F3",
+          "wrap": "amber",
+          "mark": "swallow",
+          "memo": "Packed at Elm before the east gate opened."
+        }
+      ],
+      "after": [
+        "F2",
+        "F3",
+        null
+      ],
+      "counterfoil": null,
+      "expected": null
+    },
+    {
+      "id": "reverse",
+      "title": "Reverse turn",
+      "level": "",
+      "lesson": "",
+      "guest": "Koko",
+      "claim": {
+        "wrap": "plum",
+        "mark": "leaf"
+      },
+      "boxes": [
+        {
+          "ref": "G1",
+          "wrap": "teal",
+          "mark": "sun",
+          "memo": "Packed at Pine before the east gate opened."
+        },
+        {
+          "ref": "G2",
+          "wrap": "plum",
+          "mark": "leaf",
+          "memo": "Packed at Maple before the east gate opened."
+        },
+        {
+          "ref": "G3",
+          "wrap": "plum",
+          "mark": "moon",
+          "memo": "Packed at Elm before the east gate opened."
+        }
+      ],
+      "after": [
+        "G3",
+        "G1",
+        "G2"
+      ],
+      "counterfoil": null,
+      "expected": "G2"
+    },
+    {
+      "id": "quiet",
+      "title": "Three garden wraps",
+      "level": "",
+      "lesson": "",
+      "guest": "Koko",
+      "claim": {
+        "wrap": "teal",
+        "mark": "moon"
+      },
+      "boxes": [
+        {
+          "ref": "H1",
+          "wrap": "teal",
+          "mark": "leaf",
+          "memo": "Packed at Pine before the east gate opened."
+        },
+        {
+          "ref": "H2",
+          "wrap": "teal",
+          "mark": "swallow",
+          "memo": "Packed at Maple before the east gate opened."
+        },
+        {
+          "ref": "H3",
+          "wrap": "teal",
+          "mark": "moon",
+          "memo": "Packed at Elm before the east gate opened."
+        }
+      ],
+      "after": [
+        "H2",
+        "H1",
+        "H3"
+      ],
+      "counterfoil": null,
+      "expected": "H3"
+    }
+  ]
+}
