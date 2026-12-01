@@ -14,6 +14,19 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    keeperfox: {
+      name: 'Foxfire ledger keeper', image: 'lucky-lantern-arcade.webp',
+      summary: 'Climb a festival tower to learn which tool-routing policies an old log can evaluate.',
+      project: 'Seal three counterfactual claims in a push-block duel and share its replay scroll.',
+      steps: [
+        ['lantern.html#draw', 'Log the chosen tool and cover the unopened socket.'],
+        ['lantern.html#mail', 'Sort three receipts at two observation cutoffs.'],
+        ['lantern.html#weights', 'Balance IPS, SNIPS and a rare matching action.'],
+        ['lantern.html#mirror', 'Forge all six doubly robust shield pieces.'],
+        ['lantern.html#bridge', 'Repair an unsupported claim and price the policy.'],
+        ['lantern.html#duel', 'Walk the maze, push evidence to its shrine and ring three gongs.'],
+      ],
+    },
     aeronaut: {
       name: 'Cloudberry aeronaut', image: 'cloudberry-balloon-port.webp',
       summary: 'Fly a model reply across two GPUs with Michi and Koko, from the first token to a completed convoy.',

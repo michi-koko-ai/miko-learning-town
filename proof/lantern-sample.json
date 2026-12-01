@@ -1,0 +1,115 @@
+{
+  "schema": "miko-lucky-lantern/v1",
+  "flag": "f1-001",
+  "commands": [
+    "up",
+    "right",
+    "right",
+    "up",
+    "up",
+    "up",
+    "right",
+    "up",
+    "left",
+    "left",
+    "left",
+    "left",
+    "strike",
+    "strike",
+    "strike",
+    "rest",
+    "rewind",
+    "up",
+    "up",
+    "up",
+    "up",
+    "right",
+    "up",
+    "left",
+    "left",
+    "strike",
+    "right",
+    "right",
+    "down",
+    "down",
+    "down",
+    "down",
+    "right",
+    "up",
+    "up",
+    "up",
+    "right",
+    "up",
+    "left",
+    "left",
+    "strike",
+    "down",
+    "down",
+    "down",
+    "down",
+    "left",
+    "left",
+    "left",
+    "left",
+    "up",
+    "right",
+    "down",
+    "right",
+    "up",
+    "up",
+    "left",
+    "up",
+    "right",
+    "right",
+    "right",
+    "down",
+    "right",
+    "up",
+    "right",
+    "up",
+    "strike"
+  ],
+  "claims": [
+    {
+      "shrine": "IPS",
+      "tile": "Bell",
+      "value": "2/3"
+    },
+    {
+      "shrine": "DR",
+      "tile": "Fan",
+      "value": "67/90"
+    },
+    {
+      "shrine": "Full IPS",
+      "tile": "Moon",
+      "value": "?"
+    }
+  ],
+  "final": {
+    "player": 16,
+    "crates": [
+      {
+        "id": 2,
+        "pos": 15,
+        "locked": true
+      },
+      {
+        "id": 0,
+        "pos": 11,
+        "locked": true
+      },
+      {
+        "id": 1,
+        "pos": 13,
+        "locked": true
+      }
+    ],
+    "hearts": 3,
+    "hits": 3,
+    "steps": 46,
+    "pushes": 17,
+    "rests": 1,
+    "won": true
+  }
+}

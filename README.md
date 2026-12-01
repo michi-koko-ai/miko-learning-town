@@ -4,6 +4,8 @@
 
 Begin on a sunny street with Michi and Koko. Every learning stop has an address and a primary concept. Visit the houses, walk across the river bridges and follow the four districts from beginner to expert.
 
+[Climb Lucky Lantern Arcade](https://michi-koko-ai.github.io/miko-learning-town/lantern.html) to fight five festival spirits and push evidence crates into the lantern fox’s shrines. Each replayable duel asks what a recorded sample of tool choices can establish about a different routing policy. [Read the festival letter](field-notes/33-the-fox-and-the-unopened-door.md).
+
 [Fly through Cloudberry Balloon Port](https://michi-koko-ai.github.io/miko-learning-town/port.html) to load a KV cache, race two GPU layouts and beat Nimbus for the Sunrise Compass. A [field letter](field-notes/32-the-kite-that-waited.md) follows one delayed token across the cable.
 
 Start on **Bakery Lane**. Click a house sign or walk with WASD, the arrow keys or the touch pad. Press E at the door or use its entrance button. Every game entered from the street has a return ticket. The town map can find a particular concept and the passport shows earned stamps. Inside the original Pawprint Plaza playrooms you can also switch the lead cat, pet them or turn on the little bells.
@@ -144,7 +146,7 @@ The first two commands return the same three facts. The third withholds publicat
 
 [Try three memory evaluation desks](https://michi-koko-ai.github.io/miko-learning-town/archive.html). Choose original evidence, swap search and reader independently, then score a six-case synthetic benchmark. Export the receipts to inspect what each reader received. [Field letter 14](field-notes/14-where-did-the-memory-go.md) · [Browser checks](proof/archive-verification.txt) · [Walkthrough](proof/archive.mp4).
 
-[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Harness builder, Memory keeper, Scout captain, Inference engineer, Trace keeper, Cache barista, Session projectionist, Tool contract smith, Social simulation keeper, Voice engineer, Agent training gardener, Lighthouse keeper, Computer-use puppeteer, Expert miller, Precision glazier and Firefly flight instructor each connect six games. Your next stop follows the completion records already in your passport.
+[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Each of the twenty apprenticeships connects six games. Start as a Harness builder or Memory keeper, investigate graph evidence as a Moon key archivist, or evaluate tool choices as a Foxfire ledger keeper. Your next stop follows the completion records already in your passport.
 
 
 ## Firefly Ticket Office

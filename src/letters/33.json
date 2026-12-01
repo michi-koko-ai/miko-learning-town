@@ -1,0 +1,17 @@
+{
+  "example": "For row 3, the direct prediction is 3/5, the reward is 0 and the matching weight is 4/3. The corrected piece is 3/5 − 4/5 = −1/5.",
+  "stages": [
+    {
+      "label": "Predict",
+      "detail": "Start with the target tool’s reward prediction on every row. Use predictions fit independently of these evaluation outcomes."
+    },
+    {
+      "label": "Correct",
+      "detail": "For a logged match, add its importance weight times the observed reward minus the prediction for the logged tool."
+    },
+    {
+      "label": "Average",
+      "detail": "The six corrected pieces sum to 67/15. Divide by six for 67/90. Keep negative and above-one pieces intact."
+    }
+  ]
+}

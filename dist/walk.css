@@ -246,15 +246,20 @@ input:focus-visible,
 }
 .cat.moving {
   background-image: url(assets/michi-walk.webp);
-  animation: stride 0.46s steps(4) infinite;
+  background-size: 300% 200%;
+  aspect-ratio: 24 / 19;
+  animation: stride 0.54s step-end infinite;
 }
 .cat.buddy.moving {
   background-image: url(assets/koko-walk.webp);
 }
 @keyframes stride {
-  to {
-    background-position: 133.333% 0;
-  }
+  0%,100% { background-position: 0 0; }
+  16.666% { background-position: 50% 0; }
+  33.333% { background-position: 100% 0; }
+  50% { background-position: 0 100%; }
+  66.666% { background-position: 50% 100%; }
+  83.333% { background-position: 100% 100%; }
 }
 .under-street {
   display: grid;
