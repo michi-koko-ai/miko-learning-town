@@ -367,6 +367,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Paper Crane Clocktower', 'Conditional tool writes and decisions over shared state', 'Paper Crane Clocktower', 1,
+      ['Harnesses', 'Planning'], 'cranegate.html#loft', () => raw('miko-paper-crane-clock-v1')?.earned?.includes('seat'));
     add('Maneki Umbrella Stand', 'Ask a guest for the missing fact that changes the action', 'Maneki Umbrella Stand', 0,
       ['Foundations', 'Planning'], 'umbrella.html#stand', () => raw('miko-maneki-umbrella-v1')?.stamps?.includes('UM-12'));
     add('Tanuki Bell Relay', 'Race a spare tool read against a shared ferry deadline and a worker budget', 'Tanuki Bell Relay', 2,

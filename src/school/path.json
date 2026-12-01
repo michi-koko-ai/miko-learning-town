@@ -1115,6 +1115,42 @@
       "type": "research paper",
       "url": "https://research.google/pubs/asking-clarifying-questions-for-preference-elicitation-with-large-language-models/",
       "learn": "Compare how candidate user profiles change after each answer. Decide whether a narrower profile permits a different action."
+    },
+    "crane_http": {
+      "title": "RFC 9110 · If-Match",
+      "type": "protocol specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-if-match",
+      "learn": "Follow a strong entity tag from a read into a conditional change. Locate the service’s 412 conflict."
+    },
+    "crane_occ": {
+      "title": "Kung and Robinson · On Optimistic Methods for Concurrency Control",
+      "type": "research paper",
+      "url": "https://www.cs.cmu.edu/~natassa/courses/15-721/papers/p213-kung.pdf",
+      "learn": "Identify where validation fits between a private read and a visible write."
+    },
+    "crane_course": {
+      "title": "MIT 6.830 · Optimistic concurrency control",
+      "type": "course reading",
+      "url": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/pages/readings/lec11/",
+      "learn": "Trace two readers through validation and predict which change can commit."
+    },
+    "crane_isolation": {
+      "title": "A Critique of ANSI SQL Isolation Levels",
+      "type": "research paper",
+      "url": "https://www.microsoft.com/en-us/research/publication/a-critique-of-ansi-sql-isolation-levels/",
+      "learn": "Trace write skew across two objects and identify the shared condition that concurrent changes can break."
+    },
+    "crane_aws": {
+      "title": "AWS Database Blog · Handling conditional write errors",
+      "type": "engineering blog",
+      "url": "https://aws.amazon.com/blogs/database/handle-conditional-write-errors-in-high-concurrency-scenarios-with-amazon-dynamodb/",
+      "learn": "Compare the toy seat conflict with real concurrent updates to a shared DynamoDB item."
+    },
+    "crane_lecture": {
+      "title": "CMU Database Group · Timestamp Ordering Concurrency Control",
+      "type": "university lecture",
+      "url": "https://www.youtube.com/watch?v=risHwKeWbBM",
+      "learn": "Work through the optimistic concurrency example. Predict which private observation is still usable at validation."
     }
   },
   "units": [
@@ -1311,6 +1347,10 @@
         {
           "url": "hozuki.html#cavern",
           "title": "Build a read-only stock call and guide four parties across Hozuki Lantern Cavern"
+        },
+        {
+          "url": "cranegate.html#loft",
+          "title": "Wind two agents’ turns and protect the last moon seat"
         }
       ],
       "question": "How can a proposed tool call become one authorized action?"
@@ -1959,7 +1999,13 @@
         "lg_pending",
         "lg_cloud_post",
         "relay_grpc",
-        "relay_cancel"
+        "relay_cancel",
+        "crane_http",
+        "crane_occ",
+        "crane_course",
+        "crane_isolation",
+        "crane_aws",
+        "crane_lecture"
       ],
       "labs": [
         {
@@ -1993,6 +2039,10 @@
         {
           "url": "bellrelay.html#roof",
           "title": "Race two read-only tool calls at Tanuki Bell Relay"
+        },
+        {
+          "url": "cranegate.html#loft",
+          "title": "Wind two agents’ turns and protect the last moon seat"
         }
       ],
       "reading": {

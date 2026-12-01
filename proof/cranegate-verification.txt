@@ -1,0 +1,23 @@
+Paper Crane Clocktower · local release checks
+
+python3 build.py
+python3 proof/quality.py
+PASS 24 quests, 52 rounds, six districts, four mechanics, embedded curriculum, local assets and article links.
+
+node proof/cranegate-engine.mjs
+PASS 36 two-cat schedules and recovery policies. Exercised all four overlapping orders per race, single-seat receipts, different-object write skew, fresh-tag failure and saved-run replay.
+
+ruff check --isolated --no-cache dist/examples/crane_counter.py
+PASS. The loopback Python HTTP experiment reproduced the recorded JSON byte for byte. Five schedules covered a seat conflict, missing precondition, two independent lamp writes, a rejected shared-bridge patch and a fresh-tag retry based on an old decision.
+
+node proof/cranegate.cjs
+PASS desktop and 375px touch. Began at Bakery Lane, finished a delivery, followed the normal lesson link, wound serial and overlapping turns, reloaded an unresolved 412, tested both recovery strategies, checked every schedule, earned five charms, ran the downloaded Python experiment, and followed the research letter and curriculum link. No failing first-party requests or uncaught page errors. Captioned gameplay and desktop/phone images are in this directory.
+
+node proof/delivery.cjs --live; node proof/school.cjs --live
+node proof/umbrella.cjs --live; node proof/bellrelay.cjs --live
+PASS earlier bakery, curriculum, umbrella and relay flows on desktop and phone.
+
+node proof/streets.cjs --doors --live; node proof/tram.cjs --live
+PASS 262 lesson URLs with a return ticket and learning information. All 83 game pages mapped to a tram platform and retained a clickable return ticket.
+
+The local browser suite ran against http://127.0.0.1:8316/. The six-order result describes two readers with one decision each and the displayed recovery schedule.

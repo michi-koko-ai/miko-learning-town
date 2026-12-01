@@ -326,5 +326,9 @@
   "umbrella.html": {
     "problem": "A support customer requests a replacement. Inventory has two sizes, but the customer knows which will fit their cupboard.",
     "transfer": "Read the stock tool, ask for the missing measurement when it affects the choice, and reopen the same case when the customer replies."
+  },
+  "cranegate.html": {
+    "problem": "Two scheduling agents look up the last available 10 a.m. appointment.",
+    "transfer": "Carry the observed slot version into a conditional booking. After a conflict, fetch current availability and choose another time that fits the user’s request."
   }
 }

@@ -2347,5 +2347,14 @@
     "problem": "The rack has two umbrella sizes. A blank loan ticket gives no outing.",
     "mechanism": "Read the rack, compare the actions still possible, and save a ticket-scoped question until its answer arrives.",
     "example": "A fish charm fits both outings. A two-cat picnic requires Maplewing. An undecided outing keeps the ticket open."
+  },
+  "cranegate.html#loft": {
+    "name": "Paper Crane Clocktower",
+    "area": "Paper Crane Clocktower",
+    "level": 1,
+    "goal": "Keep an agent’s tool write consistent with the facts used to decide it.",
+    "problem": "Both cats see a free seat. The board can change after either model has read it.",
+    "mechanism": "Wind each cat’s read and decision separately. Check the observed version at the service and reconsider a rejected proposal.",
+    "example": "Koko books seat v1. Michi’s v1 write gets 412 and her new read leads to the waitlist. On the roof both lamp decisions depend on the paired bridge state."
   }
 }

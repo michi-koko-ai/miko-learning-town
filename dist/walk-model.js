@@ -175,6 +175,7 @@ const WalkTown = (() => {
     'clocktower.html#bell': 'Worker leases and fencing tokens',
     'origami.html#pier': 'Chat templates and reply boundaries',
     'dojo.html#mat': 'Learning a model’s action policy from demonstrations',
+    'cranegate.html#loft': 'What if the world changes before the agent acts?',
     'umbrella.html#stand': 'When an agent should ask its user a question',
     'bellrelay.html#roof': 'Hedged tool reads, shared delays and worker cost',
     'guild.html#ferry': 'Read a live tool observation before acting',

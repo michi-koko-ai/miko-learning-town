@@ -2,6 +2,16 @@
 
 **First time in town? [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/) and choose “Build my first delivery agent.”** Michi has a pastry and yesterday’s address. Try the model on its own, connect its tools, and use a saved slip to finish the order. Then follow a clue with Koko, build the bakery agent in Python, and choose the next stage from the [four-stage study map](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap). [Field letter](field-notes/77-kokos-changing-address.md) · [Gameplay](proof/delivery.mp4).
 
+[Wind the bells at Paper Crane Clocktower](https://michi-koko-ai.github.io/miko-learning-town/cranegate.html#loft). Give Michi and Koko two free-seat slips, catch the extra receipt, and help an origami crane keep a bridge lit in all six turn orders. [Research letter](field-notes/89-two-receipts-for-the-moon-seat.md) · [Real HTTP experiment](dist/examples/crane_counter.py) · [Playthrough](proof/cranegate.mp4).
+
+<details><summary>Paper Crane Clocktower artwork</summary>
+
+ImageGen painted the [railway loft](dist/assets/crane-clocktower.webp) from this prompt.
+
+> Original Japanese anime watercolor and cel ink landscape picture book illustration 3:2, warm moonlit clockwork railway station inside a whimsical wooden pagoda tower. A small cream calico Michi in a plum conductor jacket stands by a little vermilion ticket press, a charcoal tabby Koko in a moss-green scarf reaches for the brass winding handle. A single jade velvet train seat sits in a tiny moon tram outside the window, two big amber lanterns hang on opposite ends of a little footbridge, an origami crane spirit with curious eyes perches on a gear. Charming lively compositions, expressive cats, teal and midnight indigo background, apricot paper and brass accents. No words, letters, UI, labels or typography.
+
+</details>
+
 [Visit Maneki Umbrella Stand](https://michi-koko-ai.github.io/miko-learning-town/umbrella.html#stand). Learn when an agent should read a tool, ask a guest or park a ticket. Two questions can rule out the same number of guests while supporting different loans. [Research letter](field-notes/88-the-question-under-the-awning.md) · [Runnable SQLite counter](dist/examples/umbrella_counter.py) · [Gameplay](proof/umbrella.mp4).
 
 <details><summary>Maneki Umbrella Stand artwork</summary>

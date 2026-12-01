@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#283b54" />
+    <title>Paper Crane Clocktower · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="cranegate.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="cranegate.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#clock">Skip to the clock</a>
+    <header>
+      <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a>
+      <nav>
+        <a href="delivery.html#counter">First agent lesson</a
+        ><a href="school.html#unit/route-10">Study path</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" id="loft">
+        <img
+          src="assets/crane-clocktower.webp"
+          alt="Michi and Koko work the brass ticket press beneath the origami crane’s clock."
+        />
+        <div>
+          <p class="kicker">The moon railway</p>
+          <h1>Paper Crane Clocktower</h1>
+          <p class="lead">Can two helpers promise the same seat?</p>
+          <p>
+            <b>You’ll learn</b> how an agent checks that the world still matches
+            its plan before a tool changes anything. At the bakery one cat
+            placed an order. Here you control both cats and the order of their
+            turns.
+          </p>
+          <a class="play" href="#clock">Wind the first bell ↓</a>
+        </div>
+      </section>
+      <section id="clock" class="panel">
+        <div class="row">
+          <div>
+            <p class="kicker">Clockwork dungeon</p>
+            <h2>Wind a cat’s next turn</h2>
+          </div>
+          <span id="tally"></span>
+        </div>
+        <div id="floors" class="buttons" aria-label="Floors"></div>
+        <div id="mission"></div>
+        <div id="gate"></div>
+        <div id="board" aria-label="Clockwork play board"></div>
+        <p id="event" role="status"></p>
+        <div id="reward"></div>
+        <details id="history">
+          <summary>Unroll the clock tape</summary>
+          <ol id="tape"></ol>
+        </details>
+        <button id="reset" type="button">Rewind this floor</button>
+      </section>
+      <section id="auditor" class="panel">
+        <p class="kicker">Expert · Crane keeper’s seal</p>
+        <h2>Test your rule on six turn orders</h2>
+        <p>
+          Each keeper reads once and decides once. Place the two Michi turns
+          among four bells. Koko takes the remaining two. That gives six
+          schedules. A conflict adds a recovery step after the first four bells.
+        </p>
+        <form id="policy">
+          <label
+            >What gets a version stamp?<select name="guard">
+              <option value="resource">Each lantern separately</option>
+              <option value="bridge">The pair of bridge lanterns</option>
+            </select></label
+          ><label
+            >After the counter rejects a slip<select name="recovery">
+              <option value="retag">
+                Copy the fresh tag onto the old plan
+              </option>
+              <option value="replan">
+                Read again and make a fresh decision
+              </option>
+            </select></label
+          ><button class="play">Send six paper cranes</button>
+        </form>
+        <div id="audit-result" aria-live="polite"></div>
+      </section>
+      <section class="panel">
+        <p class="kicker">From clockwork to code</p>
+        <h2>A proposal has a lifetime</h2>
+        <ol class="flow">
+          <li><b>Model</b>Propose booking the seat after reading “free.”</li>
+          <li>
+            <b>Harness</b>Attach the opaque tag from the read to the write
+            request.
+          </li>
+          <li>
+            <b>Tool service</b>At the point of change, compare the tag and
+            update the seat together.
+          </li>
+          <li>
+            <b>Runtime</b>Return the conflict to the model. A new read can lead
+            to a waitlist.
+          </li>
+        </ol>
+        <p>
+          For example, two scheduling agents see Tuesday at 10 open. The
+          calendar service accepts one reservation, then rejects the old
+          version. The second helper can offer 10:30 after checking
+          availability.
+        </p>
+        <details id="native">
+          <summary>Inspect the real HTTP experiment</summary>
+          <p>
+            Two Python clients take turns using a local HTTP server. Choose a
+            run to see the request, response and state. The browser game uses a
+            separate deterministic simulation.
+          </p>
+          <label
+            >Recorded run
+            <select id="sample"></select
+          ></label>
+          <ol id="native-tape"></ol>
+          <p>
+            <a href="examples/crane_counter.py" download
+              >Download and run the Python server experiment</a
+            >
+            ·
+            <a href="crane-http.json" download
+              >Download the recorded exchanges</a
+            >
+          </p>
+        </details>
+        <div data-lesson-guide></div>
+        <p>
+          <a href="field-note-89.html"
+            >Read the research letter and follow the example</a
+          >
+          ·
+          <a
+            href="https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/pages/readings/lec11/"
+            >MIT course reading</a
+          >
+          ·
+          <a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-if-match"
+            >HTTP conditional writes</a
+          >
+        </p>
+      </section>
+      <footer>
+        <a href="walk.html#at/cranegate.html%23loft"
+          >Return to the clocktower door</a
+        >
+        · <a href="school.html#path">Four-stage curriculum</a>
+      </footer>
+    </main>
+  </body>
+</html>
