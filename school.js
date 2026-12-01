@@ -296,12 +296,16 @@
       }
     }
     if (!introDone) next = { url: '#first-agent', title: 'Start with the first agent' };
+    if (route === 'resume') {
+      location.replace(next.url);
+      return;
+    }
     let html =
       '<section class="pathhead"><span class="eyebrow">Michi’s course map</span><h1>Learn to build AI agents</h1><p>Start with the bakery agent, then follow thirteen units from a single tool call to reliable multi-agent systems. Every unit pairs a real problem with playable practice, an assessment and original sources.</p><div class="choices"><a class="cta" href="' +
       esc(next.url) +
       '">' +
       esc(next.title) +
-      ' →</a><a class="subcta" href="#library">Browse sources</a></div><p class="course-count">' +
+      ' →</a><a class="subcta" href="#postcards">Preview the four stages</a><a href="#library">Browse sources</a></div><p class="course-count">' +
       completeUnits.size + '/' + P.units.length + ' units with all practice stops stamped · ' +
       earnedProjects.size + '/' + projects.length + ' capstone rewards earned on this device.</p></section><nav class="jump" aria-label="Curriculum tiers">' +
       tierNames.map((n, i) => '<a href="#tier/' + i + '">' + n + '</a>').join('') +
@@ -317,6 +321,7 @@
         '</h2><p><b>Capstone</b> ' +
         esc(t.capstone) +
         '</p>' +
+        '<a class="subcta" href="#postcards/' + esc(P.postcards[tier].key) + '">Try a ' + tierNames[tier].toLowerCase() + ' postcard</a> ' +
         (t.project ? '<a class="subcta" href="' + esc(t.project.url) + '">' + (byUrl.get(t.project.url)?.done() ? '✓ ' : '') + esc(t.project.title) + ' →</a>' : '') +
         '</div>';
       for (const u of P.units.filter((u) => u.tier === tier)) {
@@ -417,7 +422,13 @@
       library();
       return;
     }
-    if (route === 'path' || route.startsWith('unit/') || route.startsWith('tier/')) {
+    if (route === 'postcards' || route.startsWith('postcards/')) {
+      navTitle('postcards');
+      document.title = 'Michi’s lantern postcards · Miko Town';
+      SchoolPostcards.show(root, route.split('/')[1]);
+      return;
+    }
+    if (route === 'resume' || route === 'path' || route.startsWith('unit/') || route.startsWith('tier/')) {
       path(route.startsWith('unit/') ? route.slice(5) : '');
       if (route.startsWith('tier/'))
         requestAnimationFrame(() =>

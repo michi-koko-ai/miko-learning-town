@@ -50,7 +50,7 @@
       esc(b.mechanism) +
       '</p>';
   }
-  function arrival(scene, e, entries) {
+  function arrival(scene, e) {
     const panel = document.querySelector('.school-arrival');
     if (!panel) return;
     let graduate = false,
@@ -69,19 +69,14 @@
       panel.append(next);
     }
     if (compact) {
-      const done = new Map(entries.map((x) => [x.url, x]));
-      const nextUnit = Object.entries(data.routes).find(([, u]) =>
-        u.stops.some((k) => !done.get(k)?.done()),
-      );
-      const target =
-        graduate && nextUnit ? 'school.html#unit/' + nextUnit[0] : 'school.html#first-agent';
+      const target = graduate ? 'school.html#resume' : 'school.html#first-agent';
       next.innerHTML =
         '<strong>' +
         esc(exploring ? 'Now learning · ' + e.topic : 'First-agent badge earned') +
         '</strong><p>' +
         esc(
-          graduate && nextUnit
-            ? 'Next study unit · ' + nextUnit[1].title
+          graduate
+            ? 'Your next unit or stage project is saved in the study path.'
             : 'Build the bakery agent to see how goals, model calls, tools and the runtime fit together.',
         ) +
         '</p><a href="' +
