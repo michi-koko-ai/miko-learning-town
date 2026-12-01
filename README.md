@@ -6,6 +6,8 @@ New to agents? [Play Koko’s breakfast order on Bakery Lane](https://michi-koko
 
 Begin on a sunny street with Michi and Koko. Every learning stop has an address and a primary concept. Visit the houses, walk across the river bridges and follow the four districts from beginner to expert.
 
+[Route Koko’s parcels at Moonbell Switchyard](https://michi-koko-ai.github.io/miko-learning-town/parcels.html#yard). Stamp observations from two actual agent SDKs, catch a faulty final answer, and work all three tracks. [Learning letter](field-notes/55-the-postcard-that-missed-the-rain.md) · [Run both counters](examples/run_parcel_counters.py).
+
 [Check in at Rulebook Ryokan](https://michi-koko-ai.github.io/miko-learning-town/ryokan.html#inn). Walk four rooms and pack six deliveries of project instructions. Compare measured Codex and Pi startup receipts with a documented Claude Code session. [Field letter](field-notes/54-three-guests-at-one-inn.md) · [Reproduce the loader measurements](examples/inspect_rulebooks.mjs).
 
 [Walk through Forget-Me-Not Paper Shrine](https://michi-koko-ai.github.io/miko-learning-town/shrine.html#shrine). Run real SQLite searches, protect Fig’s rabbit, and race a delayed memory update in two orders. [Field letter](field-notes/52-two-beans-and-one-paper-crane.md) · [Runnable Python memory store](examples/forget_me_not.py).

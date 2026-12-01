@@ -2041,5 +2041,14 @@
     "problem": "Koko left different cooking rules in the inn lobby, kitchen and pantry. Two coding agents start in the same pantry but receive different instructions.",
     "mechanism": "Follow the launch directory and the harness’s filename rules. For an on-demand loader, also track the files the agent actually opens during the session.",
     "example": "Codex loads the lobby AGENTS.md and the kitchen override. Pi loads the lobby and ordinary kitchen AGENTS.md files, then the pantry CLAUDE.md. The fixture starts with no configured Codex fallback filenames."
+  },
+  "parcels.html#yard": {
+    "name": "Moonbell Parcel Switchyard",
+    "area": "Moonbell Parcel Switchyard",
+    "level": 0,
+    "goal": "Tell a tool request, its observation, and a final model reply apart",
+    "problem": "Koko must route a parcel using today’s collection board. A convincing reply can point to yesterday’s box, even after the agent looked at the current board.",
+    "mechanism": "Unfold the request, stamp the tool result, and compare it with the final reply. Set the switch using the board’s open flag and destination.",
+    "example": "The rain board returns revision 3, collection closed, box null. An old postcard policy still replies Maple in both SDKs. The correct action in this station is Hold."
   }
 }

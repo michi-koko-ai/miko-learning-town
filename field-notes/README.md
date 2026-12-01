@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[55 · The postcard that missed the rain](55-the-postcard-that-missed-the-rain.md) compares two SDK runs and a wrong answer that reached the final message.
+
 [54 · Three guests at one inn](54-three-guests-at-one-inn.md) compares the project files three coding harnesses give their models.
 
 [53 · What counts as breakfast?](53-what-counts-as-breakfast.md) follows a first-time player from a model proposal to a bakery receipt.

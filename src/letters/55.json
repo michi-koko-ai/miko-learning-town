@@ -1,0 +1,21 @@
+{
+  "example": "A rainstorm closes the collection board at revision 3. The model still says “Maple.” Which slip tells Koko where the parcel can actually go?",
+  "stages": [
+    {
+      "label": "Ask the board",
+      "detail": "The model requests read_postbox for today. Its arguments identify the lookup. The request contains no answer about the open box."
+    },
+    {
+      "label": "Read the result",
+      "detail": "The local tool returns revision 3, open false, and no box. The runner puts this result in the input to the next model turn."
+    },
+    {
+      "label": "Hear the reply",
+      "detail": "A deliberately faulty scripted policy always answers Maple. The same policy can do this inside either SDK, even after receiving the closure."
+    },
+    {
+      "label": "Move the switch",
+      "detail": "The game’s dispatch rule uses today’s authoritative board. Stamp its receipt, mark the unsupported reply, and hold the parcel."
+    }
+  ]
+}

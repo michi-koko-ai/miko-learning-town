@@ -377,6 +377,36 @@
       "type": "research paper",
       "url": "https://arxiv.org/abs/2309.06180",
       "learn": "Study how fixed-size blocks store a sequence’s attention keys and values. Compare free capacity, block fragmentation, and the number of sequences the server can admit."
+    },
+    "openai_run_items": {
+      "title": "OpenAI Agents SDK · What a run returns",
+      "type": "official documentation",
+      "url": "https://openai.github.io/openai-agents-python/results/",
+      "learn": "Inspect run items and distinguish tool calls, tool outputs and final answers."
+    },
+    "adk_events": {
+      "title": "Google ADK · Reading invocation events",
+      "type": "official documentation",
+      "url": "https://adk.dev/events/",
+      "learn": "Identify function calls, function responses and final text in the event stream."
+    },
+    "adk_tools_video": {
+      "title": "Google Cloud Tech · Tool calling at 6:16",
+      "type": "developer talk",
+      "url": "https://www.youtube.com/watch?v=bLYbL3d5MwQ&t=376s",
+      "learn": "At 6:16, see where a callable tool fits in a Google ADK agent."
+    },
+    "adk_tools_lab": {
+      "title": "Google Codelabs · Build a multi-tool agent",
+      "type": "course lesson",
+      "url": "https://codelabs.developers.google.com/multi-tool-ai-agent-adk",
+      "learn": "Build a multi-tool agent and connect external lookups to its answers."
+    },
+    "openai_sdk_launch": {
+      "title": "OpenAI Developers · Original Agents SDK announcement",
+      "type": "team post",
+      "url": "https://x.com/OpenAIDevs/status/1899531857143972051",
+      "learn": "The original OpenAI Developers announcement introduces the open-source Agents SDK and its relationship to Swarm."
     }
   },
   "units": [
@@ -483,12 +513,23 @@
         "claude_101",
         "openai_sdk",
         "anthropic_tools",
-        "mcp"
+        "mcp",
+        "openai_run_items",
+        "adk_events",
+        "adk_tools_video",
+        "adk_tools_lab",
+        "openai_sdk_launch"
       ],
       "reading": {
         "source": "anthropic_tools",
         "question": "A tool reports “success.” What fields would Koko need to verify which guest and order it changed?"
-      }
+      },
+      "labs": [
+        {
+          "url": "parcels.html#yard",
+          "title": "Inspect two real agent runners at Moonbell Parcel Switchyard"
+        }
+      ]
     },
     {
       "id": "route-03",

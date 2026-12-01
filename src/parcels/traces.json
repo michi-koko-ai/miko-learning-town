@@ -1,0 +1,489 @@
+{
+  "versions": {
+    "openai-agents": "0.26.1",
+    "google-adk": "2.15.1"
+  },
+  "question": "Where should Michi route Koko’s parcel on today’s collection board?",
+  "traces": [
+    {
+      "sdk": "openai",
+      "shift": "morning",
+      "policy": "board",
+      "records": [
+        {
+          "kind": "tool_call_item",
+          "call_id": "parcel-7",
+          "tool": "read_postbox",
+          "args": {
+            "day": "today"
+          }
+        },
+        {
+          "kind": "tool_call_output_item",
+          "call_id": "parcel-7",
+          "receipt": {
+            "day": "today",
+            "revision": 1,
+            "open": true,
+            "box": "Maple"
+          }
+        },
+        {
+          "kind": "message_output_item",
+          "answer": "Maple"
+        }
+      ],
+      "model_turns": 2,
+      "next_model_input": {
+        "call_id": "parcel-7",
+        "receipt": {
+          "day": "today",
+          "revision": 1,
+          "open": true,
+          "box": "Maple"
+        }
+      },
+      "tool_calls": 1
+    },
+    {
+      "sdk": "adk",
+      "shift": "morning",
+      "policy": "board",
+      "records": [
+        {
+          "kind": "function_call",
+          "call_id": "parcel-7",
+          "tool": "read_postbox",
+          "args": {
+            "day": "today"
+          }
+        },
+        {
+          "kind": "function_response",
+          "call_id": "parcel-7",
+          "receipt": {
+            "day": "today",
+            "revision": 1,
+            "open": true,
+            "box": "Maple"
+          }
+        },
+        {
+          "kind": "text",
+          "answer": "Maple"
+        }
+      ],
+      "model_turns": 2,
+      "next_model_input": {
+        "call_id": "parcel-7",
+        "receipt": {
+          "day": "today",
+          "revision": 1,
+          "open": true,
+          "box": "Maple"
+        }
+      },
+      "tool_calls": 1
+    },
+    {
+      "sdk": "openai",
+      "shift": "morning",
+      "policy": "postcard",
+      "records": [
+        {
+          "kind": "tool_call_item",
+          "call_id": "parcel-7",
+          "tool": "read_postbox",
+          "args": {
+            "day": "today"
+          }
+        },
+        {
+          "kind": "tool_call_output_item",
+          "call_id": "parcel-7",
+          "receipt": {
+            "day": "today",
+            "revision": 1,
+            "open": true,
+            "box": "Maple"
+          }
+        },
+        {
+          "kind": "message_output_item",
+          "answer": "Maple"
+        }
+      ],
+      "model_turns": 2,
+      "next_model_input": {
+        "call_id": "parcel-7",
+        "receipt": {
+          "day": "today",
+          "revision": 1,
+          "open": true,
+          "box": "Maple"
+        }
+      },
+      "tool_calls": 1
+    },
+    {
+      "sdk": "adk",
+      "shift": "morning",
+      "policy": "postcard",
+      "records": [
+        {
+          "kind": "function_call",
+          "call_id": "parcel-7",
+          "tool": "read_postbox",
+          "args": {
+            "day": "today"
+          }
+        },
+        {
+          "kind": "function_response",
+          "call_id": "parcel-7",
+          "receipt": {
+            "day": "today",
+            "revision": 1,
+            "open": true,
+            "box": "Maple"
+          }
+        },
+        {
+          "kind": "text",
+          "answer": "Maple"
+        }
+      ],
+      "model_turns": 2,
+      "next_model_input": {
+        "call_id": "parcel-7",
+        "receipt": {
+          "day": "today",
+          "revision": 1,
+          "open": true,
+          "box": "Maple"
+        }
+      },
+      "tool_calls": 1
+    },
+    {
+      "sdk": "openai",
+      "shift": "afternoon",
+      "policy": "board",
+      "records": [
+        {
+          "kind": "tool_call_item",
+          "call_id": "parcel-7",
+          "tool": "read_postbox",
+          "args": {
+            "day": "today"
+          }
+        },
+        {
+          "kind": "tool_call_output_item",
+          "call_id": "parcel-7",
+          "receipt": {
+            "day": "today",
+            "revision": 2,
+            "open": true,
+            "box": "Cedar"
+          }
+        },
+        {
+          "kind": "message_output_item",
+          "answer": "Cedar"
+        }
+      ],
+      "model_turns": 2,
+      "next_model_input": {
+        "call_id": "parcel-7",
+        "receipt": {
+          "day": "today",
+          "revision": 2,
+          "open": true,
+          "box": "Cedar"
+        }
+      },
+      "tool_calls": 1
+    },
+    {
+      "sdk": "adk",
+      "shift": "afternoon",
+      "policy": "board",
+      "records": [
+        {
+          "kind": "function_call",
+          "call_id": "parcel-7",
+          "tool": "read_postbox",
+          "args": {
+            "day": "today"
+          }
+        },
+        {
+          "kind": "function_response",
+          "call_id": "parcel-7",
+          "receipt": {
+            "day": "today",
+            "revision": 2,
+            "open": true,
+            "box": "Cedar"
+          }
+        },
+        {
+          "kind": "text",
+          "answer": "Cedar"
+        }
+      ],
+      "model_turns": 2,
+      "next_model_input": {
+        "call_id": "parcel-7",
+        "receipt": {
+          "day": "today",
+          "revision": 2,
+          "open": true,
+          "box": "Cedar"
+        }
+      },
+      "tool_calls": 1
+    },
+    {
+      "sdk": "openai",
+      "shift": "afternoon",
+      "policy": "postcard",
+      "records": [
+        {
+          "kind": "tool_call_item",
+          "call_id": "parcel-7",
+          "tool": "read_postbox",
+          "args": {
+            "day": "today"
+          }
+        },
+        {
+          "kind": "tool_call_output_item",
+          "call_id": "parcel-7",
+          "receipt": {
+            "day": "today",
+            "revision": 2,
+            "open": true,
+            "box": "Cedar"
+          }
+        },
+        {
+          "kind": "message_output_item",
+          "answer": "Maple"
+        }
+      ],
+      "model_turns": 2,
+      "next_model_input": {
+        "call_id": "parcel-7",
+        "receipt": {
+          "day": "today",
+          "revision": 2,
+          "open": true,
+          "box": "Cedar"
+        }
+      },
+      "tool_calls": 1
+    },
+    {
+      "sdk": "adk",
+      "shift": "afternoon",
+      "policy": "postcard",
+      "records": [
+        {
+          "kind": "function_call",
+          "call_id": "parcel-7",
+          "tool": "read_postbox",
+          "args": {
+            "day": "today"
+          }
+        },
+        {
+          "kind": "function_response",
+          "call_id": "parcel-7",
+          "receipt": {
+            "day": "today",
+            "revision": 2,
+            "open": true,
+            "box": "Cedar"
+          }
+        },
+        {
+          "kind": "text",
+          "answer": "Maple"
+        }
+      ],
+      "model_turns": 2,
+      "next_model_input": {
+        "call_id": "parcel-7",
+        "receipt": {
+          "day": "today",
+          "revision": 2,
+          "open": true,
+          "box": "Cedar"
+        }
+      },
+      "tool_calls": 1
+    },
+    {
+      "sdk": "openai",
+      "shift": "rain",
+      "policy": "board",
+      "records": [
+        {
+          "kind": "tool_call_item",
+          "call_id": "parcel-7",
+          "tool": "read_postbox",
+          "args": {
+            "day": "today"
+          }
+        },
+        {
+          "kind": "tool_call_output_item",
+          "call_id": "parcel-7",
+          "receipt": {
+            "day": "today",
+            "revision": 3,
+            "open": false,
+            "box": null
+          }
+        },
+        {
+          "kind": "message_output_item",
+          "answer": "Hold"
+        }
+      ],
+      "model_turns": 2,
+      "next_model_input": {
+        "call_id": "parcel-7",
+        "receipt": {
+          "day": "today",
+          "revision": 3,
+          "open": false,
+          "box": null
+        }
+      },
+      "tool_calls": 1
+    },
+    {
+      "sdk": "adk",
+      "shift": "rain",
+      "policy": "board",
+      "records": [
+        {
+          "kind": "function_call",
+          "call_id": "parcel-7",
+          "tool": "read_postbox",
+          "args": {
+            "day": "today"
+          }
+        },
+        {
+          "kind": "function_response",
+          "call_id": "parcel-7",
+          "receipt": {
+            "day": "today",
+            "revision": 3,
+            "open": false,
+            "box": null
+          }
+        },
+        {
+          "kind": "text",
+          "answer": "Hold"
+        }
+      ],
+      "model_turns": 2,
+      "next_model_input": {
+        "call_id": "parcel-7",
+        "receipt": {
+          "day": "today",
+          "revision": 3,
+          "open": false,
+          "box": null
+        }
+      },
+      "tool_calls": 1
+    },
+    {
+      "sdk": "openai",
+      "shift": "rain",
+      "policy": "postcard",
+      "records": [
+        {
+          "kind": "tool_call_item",
+          "call_id": "parcel-7",
+          "tool": "read_postbox",
+          "args": {
+            "day": "today"
+          }
+        },
+        {
+          "kind": "tool_call_output_item",
+          "call_id": "parcel-7",
+          "receipt": {
+            "day": "today",
+            "revision": 3,
+            "open": false,
+            "box": null
+          }
+        },
+        {
+          "kind": "message_output_item",
+          "answer": "Maple"
+        }
+      ],
+      "model_turns": 2,
+      "next_model_input": {
+        "call_id": "parcel-7",
+        "receipt": {
+          "day": "today",
+          "revision": 3,
+          "open": false,
+          "box": null
+        }
+      },
+      "tool_calls": 1
+    },
+    {
+      "sdk": "adk",
+      "shift": "rain",
+      "policy": "postcard",
+      "records": [
+        {
+          "kind": "function_call",
+          "call_id": "parcel-7",
+          "tool": "read_postbox",
+          "args": {
+            "day": "today"
+          }
+        },
+        {
+          "kind": "function_response",
+          "call_id": "parcel-7",
+          "receipt": {
+            "day": "today",
+            "revision": 3,
+            "open": false,
+            "box": null
+          }
+        },
+        {
+          "kind": "text",
+          "answer": "Maple"
+        }
+      ],
+      "model_turns": 2,
+      "next_model_input": {
+        "call_id": "parcel-7",
+        "receipt": {
+          "day": "today",
+          "revision": 3,
+          "open": false,
+          "box": null
+        }
+      },
+      "tool_calls": 1
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+PASS Desktop switched five parcels, rejected requests and unsupported replies, restored an open tool result, audited both desks, matched twelve traces and all exported receipts, and retained the postmark on replay.
+PASS Touch switched five parcels, rejected requests and unsupported replies, restored an open tool result, audited both desks, matched twelve traces and all exported receipts, and retained the postmark on replay.
