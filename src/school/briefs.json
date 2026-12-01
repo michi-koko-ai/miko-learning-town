@@ -2454,5 +2454,23 @@
     "problem": "Koko delivered a lantern to Pine. The live register now says Willow. Replaying yesterday’s job could send a second lantern.",
     "mechanism": "Move the stage cue to inspect a checkpoint, replay before or after lookup, or edit a branch. Ring each tool into the scene and check the audience’s receipt rail.",
     "example": "Replay after lookup. The saved page still says Pine, so only delivery runs. An append-only counter hangs a second Pine receipt. A counter matching the same order and desk returns the original receipt."
+  },
+  "inari.html#counter": {
+    "name": "Inari Mask Atelier",
+    "area": "Inari Mask Atelier",
+    "level": 0,
+    "goal": "Carry a missing user choice from a tool to the guest and back",
+    "problem": "Two guests say exactly the same thing about a fox mask and want different pickup desks.",
+    "mechanism": "Set the pickup argument from the guest’s words. Inspect stock, pass a form through the interface and read the final reservation.",
+    "example": "The guest leaves pickup blank. The tool finds two open desks. The guest chooses Hill through the form. One reservation appears at Hill."
+  },
+  "inari.html#night": {
+    "name": "Two-tailed Fox Night Shift",
+    "area": "Inari Mask Atelier",
+    "level": 3,
+    "goal": "Place a tool effect where a retried form request produces one voucher per reservation",
+    "problem": "The fox prints two vouchers for an order with one mask, and prints vouchers when a guest declines.",
+    "mechanism": "Move the punch between tool entry, returned form and successful reservation. Predict three counts, then compare all twenty final orders.",
+    "example": "On the 2026 route a guest accepts once but the reservation tool starts twice. An entry punch creates two vouchers. Punching the successful reservation creates one. A decline then creates zero."
   }
 }

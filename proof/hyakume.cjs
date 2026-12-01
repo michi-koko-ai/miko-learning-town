@@ -264,12 +264,13 @@ const solutions = [
       const urls = await p
         .locator("li a")
         .evaluateAll((es) => es.map((e) => e.getAttribute("href")));
-      assert.deepEqual(urls.slice(-3), [
+      assert.deepEqual(urls.slice(97, 100), [
         "field-note-98.html",
         "field-note-99.html",
         "field-note-100.html",
       ]);
-      assert.equal(new Set(urls).size, 100);
+      assert.ok(urls.length >= 100);
+      assert.equal(new Set(urls).size, urls.length);
       await go("field-note-10.html");
       assert.doesNotMatch(
         await p.locator("h1").innerText(),

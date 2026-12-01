@@ -1,0 +1,11 @@
+Inari Mask Atelier · release 101
+
+Local acceptance
+- MCP Python SDK 2.3.0, in-process client and server. Ten isolated guest orders ran on the negotiated revisions 2025-11-25 and 2026-07-28, each with three voucher placements.
+- node proof/inari-engine.mjs with MCP_PYTHON set to the SDK interpreter matched all 60 native traces against the browser engine. Checked tool starts, guest questions, pickup desk, reservations, vouchers and responses. Checked 40 pickup argument grades.
+- node proof/inari.cjs with TOWN_URL set to the local site passed at 1140 × 820 (drag and drop) and 375 × 812 (touch). The checks cover the cold first lesson before JavaScript, ten order slips, guessing, decline and cancel, both tool routes, actual Python source in the code window, save/resume, all three voucher placements, twenty night records, fox reward and downloads.
+- python3 build.py, python3 proof/quality.py, JavaScript syntax checks, Ruff and git diff --check passed.
+- Town regression covered 274 lesson entrances, 94 tram pages, 13 curricular units, Bakery Lane onboarding and the preceding Hundred Lantern Playhouse.
+- proof/inari.mp4 is a 25.32-second desktop demonstration. proof/inari-*.jpg contains desktop and phone frames, including both source inspectors.
+
+The browser game uses scripted guest decisions and fixed stock for each order. The companion Python program exercises an actual in-memory MCP session. Neither path invokes a live language model or an outside reservation service.

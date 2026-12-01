@@ -175,6 +175,8 @@ const WalkTown = (() => {
     'clocktower.html#bell': 'Worker leases and fencing tokens',
     'origami.html#pier': 'Chat templates and reply boundaries',
     'dojo.html#mat': 'Learning a model’s action policy from demonstrations',
+    'inari.html#counter': 'Who knows where the festival guest wants to collect a fox mask?',
+    'inari.html#night': 'Can one answer produce two stock vouchers?',
     'hyakume.html#stage': 'Can Koko replay the job without hanging a second delivery receipt?',
     'karakuri.html#bench': 'The courier carried a red fan. Was it the one on Koko’s ticket?',
     'shigure.html#stage': 'The rain cut the music after cue two. Which beats did Koko actually save?',

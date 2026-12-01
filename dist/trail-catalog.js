@@ -367,6 +367,10 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Inari Mask Atelier', 'Carry a missing pickup choice between a tool and its guest', 'Inari Mask Atelier', 0,
+      ['Foundations', 'Harnesses'], 'inari.html#counter', () => raw('miko-inari-mask-v1')?.earned?.includes('A'));
+    add('Two-tailed Fox Night Shift', 'Place a tool effect across two MCP elicitation flows', 'Inari Mask Atelier', 3,
+      ['Harnesses', 'Evaluation'], 'inari.html#night', () => raw('miko-inari-mask-v1')?.win === true);
     add('Hundred Lantern Playhouse', 'Inspect, replay and fork an agent checkpoint without losing track of tool effects', 'Hundred Lantern Playhouse', 1,
       ['Memory', 'Harnesses'], 'hyakume.html#stage', () => raw('miko-hyakume-stage-v1')?.earned?.includes('reader'));
     add('Karakuri Repair Shop', 'Find the broken agent component using a trace and a checked receipt', 'Karakuri Repair Shop', 0,

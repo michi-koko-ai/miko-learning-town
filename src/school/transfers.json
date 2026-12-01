@@ -370,5 +370,9 @@
   "hyakume.html": {
     "problem": "A support agent resumes a ticket after a depot change. A repeated dispatch might ship a second box or carry a stale depot address.",
     "transfer": "Check which operations follow the checkpoint. Compare their arguments with the original operation and inspect the external dispatch receipt before issuing an amendment."
+  },
+  "inari.html": {
+    "problem": "A pickup agent knows which stores have stock. Two customers can want different locations even when their requests use the same words.",
+    "transfer": "Inspect inventory with a tool, collect an unspecified preference through the client, and attach one voucher to the actual fulfilled reservation."
   }
 }

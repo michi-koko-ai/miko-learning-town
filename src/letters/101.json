@@ -1,0 +1,25 @@
+{
+  "example": "Two visitors both say “reserve a fox mask.” A stock reader sees two desks. Only the visitor knows which one they want.",
+  "stages": [
+    {
+      "label": "Read the order",
+      "detail": "The slip names a mask and leaves pickup blank. Fill only the arguments the guest supplied."
+    },
+    {
+      "label": "Inspect stock",
+      "detail": "The tool finds masks at River and Hill. Both pickups are possible."
+    },
+    {
+      "label": "Ask the guest",
+      "detail": "The tool requests a form through the client. This guest submits Hill. A different guest with the same words can choose River."
+    },
+    {
+      "label": "Return the choice",
+      "detail": "The 2025 client replies to the waiting tool. The 2026 client includes the answer with its retried call."
+    },
+    {
+      "label": "Count the effect",
+      "detail": "One successful reservation at Hill needs one voucher. Count the reservation book separately from calls and questions."
+    }
+  ]
+}

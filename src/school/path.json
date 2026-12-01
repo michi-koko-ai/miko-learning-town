@@ -1469,6 +1469,48 @@
       "type": "API documentation",
       "url": "https://docs.stripe.com/api/idempotent_requests",
       "learn": "Inspect API v1 key retention and how the server responds to changed parameters."
+    },
+    "inari_when": {
+      "title": "Zhang and Choi · Clarify When Necessary",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2311.09469",
+      "learn": "Decide whether to ask, choose a useful question, and use the answer. Try two guests with the same first sentence."
+    },
+    "inari_slots": {
+      "title": "Suri et al. · Structured Uncertainty guided Clarification for LLM Agents",
+      "type": "research paper",
+      "url": "https://aclanthology.org/2026.findings-acl.2028/",
+      "learn": "Separate uncertainty about a tool parameter from uncertainty about the world. Identify infeasible requests."
+    },
+    "inari_nested": {
+      "title": "MCP · November 2025 elicitation",
+      "type": "protocol specification",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation",
+      "learn": "Trace a form request through a client and inspect the three response actions."
+    },
+    "inari_returned": {
+      "title": "MCP · July 2026 elicitation",
+      "type": "protocol specification",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation",
+      "learn": "Trace an input-required result and the form response included with the retried request."
+    },
+    "inari_course": {
+      "title": "Microsoft · MCP for Beginners",
+      "type": "open course",
+      "url": "https://github.com/microsoft/mcp-for-beginners",
+      "learn": "Locate a host, client and server in a hands-on example before tracing the mask counter."
+    },
+    "inari_talk": {
+      "title": "Microsoft Developer · MCP for Beginners",
+      "type": "recorded course",
+      "url": "https://www.youtube.com/watch?v=VfZlglOWWZw",
+      "learn": "Start with core concepts at 05:04 and the server-building lesson at 15:07."
+    },
+    "inari_host": {
+      "title": "Microsoft Learn · Collect structured input with elicitation forms",
+      "type": "implementation guide",
+      "url": "https://learn.microsoft.com/en-us/copilot/cowork/cowork-elicitation-forms",
+      "learn": "Compare the atelier’s scripted guest interaction with a host that renders an actual user form."
     }
   },
   "units": [
@@ -1666,7 +1708,10 @@
         "swe_agent",
         "tea_openai_fn",
         "tea_openai_web",
-        "tea_google_auto"
+        "tea_google_auto",
+        "inari_when",
+        "inari_course",
+        "inari_talk"
       ],
       "reading": {
         "source": "anthropic_tools",
@@ -1700,6 +1745,10 @@
         {
           "url": "hojicha.html#windows",
           "title": "Serve the local, hosted and SDK tea orders at Hojicha Tea Exchange"
+        },
+        {
+          "url": "inari.html#counter",
+          "title": "Carry the missing pickup form at Inari Mask Atelier"
         }
       ],
       "question": "How can a proposed tool call become one authorized action?",
@@ -2122,7 +2171,8 @@
         "bridge_lecture",
         "clarify_preferences",
         "lg_interrupt",
-        "lg_interrupt_video"
+        "lg_interrupt_video",
+        "inari_slots"
       ],
       "reading": {
         "source": "react",
@@ -2137,6 +2187,10 @@
         {
           "url": "umbrella.html#stand",
           "title": "Ask a guest the question that changes the loan"
+        },
+        {
+          "url": "inari.html#counter",
+          "title": "Separate inventory facts from a guest’s pickup choice"
         }
       ],
       "electives": [
@@ -2462,7 +2516,10 @@
         "varda_code_post",
         "mcp_typed_tools",
         "mcp_creator_talk",
-        "adk_team_patterns"
+        "adk_team_patterns",
+        "inari_nested",
+        "inari_returned",
+        "inari_host"
       ],
       "reading": {
         "source": "mcp",
@@ -2476,6 +2533,10 @@
         {
           "url": "hozuki.html#cavern",
           "title": "Build a read-only stock call and guide four parties across Hozuki Lantern Cavern"
+        },
+        {
+          "url": "inari.html#night",
+          "title": "Follow a guest reply across two MCP form protocols"
         }
       ],
       "question": "How do tools and independent agents agree on messages?",
@@ -2552,7 +2613,8 @@
         "hoshi_field",
         "parade_sse",
         "parade_sql",
-        "parade_helland"
+        "parade_helland",
+        "inari_returned"
       ],
       "labs": [
         {
@@ -2598,6 +2660,10 @@
         {
           "url": "shigure.html#stage",
           "title": "Recover the missing cue at Shigure Drum Parade"
+        },
+        {
+          "url": "inari.html#night",
+          "title": "Catch the two-tailed fox’s duplicate stock voucher"
         }
       ],
       "reading": {

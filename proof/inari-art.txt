@@ -1,0 +1,8 @@
+Inari Mask Atelier · built-in ImageGen
+Counter: dist/assets/inari-counter.webp
+
+Original anime storybook illustration for a Japanese summer festival game, wide landscape 16:9. A little open-front fox-mask atelier seen straight on, warmly lit on a teal twilight lane. Left: Michi, a lively calico cat with apricot scarf beside a rack decorated with blue river-wave cloth. Right: Koko, a charcoal tabby with indigo scarf wearing a gold bell, beside a second mask rack decorated with moss-green mountain cloth. Between them a small cream-colored bunny guest presents a folded blank ticket, behind a wood counter with an unmistakable ivory fox festival mask, red brushwork, ruby cord and a little red stamp. Distinct readable cats and both pickup windows, hand-painted woodblock and gouache texture, bold cel shapes, cream paper, vermilion and dark pine palette, welcoming and playful. Include a footbridge over a stream on the left and a rising hill behind the right side. Medium-wide composition; both cats well inside the edges. No letters, words, numbers, UI, map or logos.
+
+Two-tailed keeper: dist/assets/inari-two-tails.webp
+
+Original cute Japanese anime storybook paper puppet, single full-body two-tailed kitsune fox festival spirit in side three-quarter view, isolated on a truly transparent background. Little vermilion-and-cream fox with precisely two distinct large curling tails, each tail holding one small blank yellow festival voucher. Playful guilty smile, tiny brass ticket punch in one paw, little teal happi coat. Bold smooth silhouettes and warm screenprinted gouache texture, ivory/gold accents, readable as a thumbnail, fully inside frame. No lettering, typography, shadows on ground, additional characters or background.
