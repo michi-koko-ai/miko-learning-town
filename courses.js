@@ -14,6 +14,20 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    glazier: {
+      name: 'Precision glazier',
+      image: 'prism-glassworks.webp',
+      summary: 'Follow a number from a glass cutter through storage, a cache shelf and a three-call agent route.',
+      project: 'Read the six bell receipts and pack your own three-channel, 24-pane travel lantern.',
+      steps: [
+        ['prism.html#kiln', 'Fit a clipped or rounded value to the cutter rail.'],
+        ['prism.html#sun', 'Test a threshold under two different input distributions.'],
+        ['prism.html#parcel', 'Build signed bytes and pack a real 564-byte weight parcel.'],
+        ['prism.html#rows', 'Separate channel scale and outlier-path decisions.'],
+        ['prism.html#cache', 'Admit two token histories while paying for one copy of the weights.'],
+        ['prism.html#bells', 'Inspect valid tool calls and repair the observed delivery within budget.'],
+      ],
+    },
     miller: {
       name: 'Expert miller',
       image: 'mosaic-mill.webp',
