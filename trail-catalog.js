@@ -367,6 +367,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Tengu Ledger Dungeon', 'Direct, parallel and programmatic tool calling', 'Tengu Ledger Dungeon', 1,
+      ['Harnesses', 'Evaluation'], 'tengu.html#gate', () => raw('miko-tengu-v1/stamp/gate') === true);
     add('Fūrin Wind-Chime School', 'In-context examples, trained weights and stored agent memory', 'Fūrin Wind-Chime School', 0,
       ['Foundations', 'Memory'], 'furin.html#stand', () => raw('miko-furin-v1/stamp/stand') === true);
     add('Firefly Karuta Pavilion', 'Trained model predictions and checked agent actions', 'Firefly Karuta Pavilion', 0,
