@@ -238,5 +238,9 @@
   "tengu.html": {
     "problem": "A support agent needs an auditable total from several independent shop systems. One shop may time out.",
     "transfer": "Dispatch independent reads together, aggregate structured data close to the tools, retain source IDs and mark missing shops. Retry the failed shop before calling the total complete."
+  },
+  "tanabata.html": {
+    "problem": "A support agent pauses a booking for human review. A later worker may resume it, and an old pending request can be delivered again.",
+    "transfer": "Separate permission, invocation and commitment. Bind the decision to its request. Use a stable booking key with matching intent and query the service receipt after a retry."
   }
 }

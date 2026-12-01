@@ -651,6 +651,18 @@
       "type": "course",
       "url": "https://stanford-cs329s.github.io/syllabus.html",
       "learn": "Read the offline evaluation, deployment and monitoring classes. Decide which quality and serving measurements would justify releasing a new agent."
+    },
+    "lg_interrupt": {
+      "title": "LangGraph · Interrupts and node re-entry",
+      "type": "official documentation",
+      "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+      "learn": "Follow one interrupt through a persisted thread. Identify which statements execute again when a fresh worker resumes the node."
+    },
+    "lg_interrupt_video": {
+      "title": "LangChain · Interrupting an agent for human review",
+      "type": "developer talk",
+      "url": "https://www.youtube.com/watch?v=6t7YJcEFUIY",
+      "learn": "Watch LangChain’s introduction to interrupt. Place the approval gate in the wish workshop and inspect the declined run."
     }
   },
   "units": [
@@ -1254,7 +1266,11 @@
         "chubby",
         "aws_idempotency",
         "sagas",
-        "temporal_cleanup"
+        "temporal_cleanup",
+        "lg_interrupt",
+        "lg_interrupt_video",
+        "openai_approval",
+        "langgraph_academy"
       ],
       "labs": [
         {
@@ -1264,6 +1280,10 @@
         {
           "url": "hanami.html#cart",
           "title": "Recover two shop reservations at Hanami Picnic Cart"
+        },
+        {
+          "url": "tanabata.html#tree",
+          "title": "Guard the Tanabata wish stamp and replay a stale approval"
         }
       ],
       "reading": {

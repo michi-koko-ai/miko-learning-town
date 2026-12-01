@@ -1,0 +1,298 @@
+{
+    "graph-early-approve": [
+        {
+            "phase": "pause",
+            "paused": true,
+            "request": {
+                "wish": "wish-7",
+                "guest": "Koko"
+            },
+            "decision": null,
+            "version": "1.2.24",
+            "saver": "3.1.3",
+            "receipts": [
+                "S-1"
+            ],
+            "events": [
+                "enter window",
+                "stamp paper"
+            ]
+        },
+        {
+            "phase": "resume",
+            "paused": false,
+            "request": null,
+            "decision": true,
+            "version": "1.2.24",
+            "saver": "3.1.3",
+            "receipts": [
+                "S-1",
+                "S-2"
+            ],
+            "events": [
+                "enter window",
+                "stamp paper",
+                "enter window",
+                "stamp paper"
+            ]
+        }
+    ],
+    "graph-early-decline": [
+        {
+            "phase": "pause",
+            "paused": true,
+            "request": {
+                "wish": "wish-7",
+                "guest": "Koko"
+            },
+            "decision": null,
+            "version": "1.2.24",
+            "saver": "3.1.3",
+            "receipts": [
+                "S-1"
+            ],
+            "events": [
+                "enter window",
+                "stamp paper"
+            ]
+        },
+        {
+            "phase": "resume",
+            "paused": false,
+            "request": null,
+            "decision": false,
+            "version": "1.2.24",
+            "saver": "3.1.3",
+            "receipts": [
+                "S-1",
+                "S-2"
+            ],
+            "events": [
+                "enter window",
+                "stamp paper",
+                "enter window",
+                "stamp paper"
+            ]
+        }
+    ],
+    "graph-guarded-approve": [
+        {
+            "phase": "pause",
+            "paused": true,
+            "request": {
+                "wish": "wish-7",
+                "guest": "Koko"
+            },
+            "decision": null,
+            "version": "1.2.24",
+            "saver": "3.1.3",
+            "receipts": [],
+            "events": [
+                "enter window"
+            ]
+        },
+        {
+            "phase": "resume",
+            "paused": false,
+            "request": null,
+            "decision": true,
+            "version": "1.2.24",
+            "saver": "3.1.3",
+            "receipts": [
+                "S-1"
+            ],
+            "events": [
+                "enter window",
+                "enter window",
+                "stamp paper"
+            ]
+        }
+    ],
+    "graph-guarded-decline": [
+        {
+            "phase": "pause",
+            "paused": true,
+            "request": {
+                "wish": "wish-7",
+                "guest": "Koko"
+            },
+            "decision": null,
+            "version": "1.2.24",
+            "saver": "3.1.3",
+            "receipts": [],
+            "events": [
+                "enter window"
+            ]
+        },
+        {
+            "phase": "resume",
+            "paused": false,
+            "request": null,
+            "decision": false,
+            "version": "1.2.24",
+            "saver": "3.1.3",
+            "receipts": [],
+            "events": [
+                "enter window",
+                "enter window"
+            ]
+        }
+    ],
+    "sdk-plain-approve": [
+        {
+            "phase": "pause",
+            "paused": true,
+            "request": {
+                "tool": "stamp_star",
+                "call": "call-7",
+                "arguments": {
+                    "guest": "Koko"
+                }
+            },
+            "answer": null,
+            "version": "0.26.1",
+            "client": "3.61.0",
+            "receipts": [],
+            "events": []
+        },
+        {
+            "phase": "resume",
+            "paused": false,
+            "request": null,
+            "answer": "S-1",
+            "version": "0.26.1",
+            "client": "3.61.0",
+            "receipts": [
+                "S-1"
+            ],
+            "events": [
+                "invoke stamp_star",
+                "stamp paper"
+            ]
+        },
+        {
+            "phase": "replay",
+            "paused": false,
+            "request": null,
+            "answer": "S-2",
+            "version": "0.26.1",
+            "client": "3.61.0",
+            "receipts": [
+                "S-1",
+                "S-2"
+            ],
+            "events": [
+                "invoke stamp_star",
+                "stamp paper",
+                "invoke stamp_star",
+                "stamp paper"
+            ]
+        }
+    ],
+    "sdk-plain-decline": [
+        {
+            "phase": "pause",
+            "paused": true,
+            "request": {
+                "tool": "stamp_star",
+                "call": "call-7",
+                "arguments": {
+                    "guest": "Koko"
+                }
+            },
+            "answer": null,
+            "version": "0.26.1",
+            "client": "3.61.0",
+            "receipts": [],
+            "events": []
+        },
+        {
+            "phase": "resume",
+            "paused": false,
+            "request": null,
+            "answer": "The guest declined",
+            "version": "0.26.1",
+            "client": "3.61.0",
+            "receipts": [],
+            "events": []
+        }
+    ],
+    "sdk-keyed-approve": [
+        {
+            "phase": "pause",
+            "paused": true,
+            "request": {
+                "tool": "stamp_star",
+                "call": "call-7",
+                "arguments": {
+                    "guest": "Koko"
+                }
+            },
+            "answer": null,
+            "version": "0.26.1",
+            "client": "3.61.0",
+            "receipts": [],
+            "events": []
+        },
+        {
+            "phase": "resume",
+            "paused": false,
+            "request": null,
+            "answer": "S-1",
+            "version": "0.26.1",
+            "client": "3.61.0",
+            "receipts": [
+                "S-1"
+            ],
+            "events": [
+                "invoke stamp_star",
+                "stamp paper"
+            ]
+        },
+        {
+            "phase": "replay",
+            "paused": false,
+            "request": null,
+            "answer": "S-1",
+            "version": "0.26.1",
+            "client": "3.61.0",
+            "receipts": [
+                "S-1"
+            ],
+            "events": [
+                "invoke stamp_star",
+                "stamp paper",
+                "invoke stamp_star",
+                "return prior receipt"
+            ]
+        }
+    ],
+    "sdk-keyed-decline": [
+        {
+            "phase": "pause",
+            "paused": true,
+            "request": {
+                "tool": "stamp_star",
+                "call": "call-7",
+                "arguments": {
+                    "guest": "Koko"
+                }
+            },
+            "answer": null,
+            "version": "0.26.1",
+            "client": "3.61.0",
+            "receipts": [],
+            "events": []
+        },
+        {
+            "phase": "resume",
+            "paused": false,
+            "request": null,
+            "answer": "The guest declined",
+            "version": "0.26.1",
+            "client": "3.61.0",
+            "receipts": [],
+            "events": []
+        }
+    ]
+}

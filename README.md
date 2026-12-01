@@ -2,6 +2,8 @@
 
 **First time in town? Start with [Koko’s lost bell](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=bell).** Help Michi follow a clue, learn what each part of an AI agent does, and decide when there is enough evidence to stop. Then build the bakery agent and follow the [thirteen-unit study path](https://michi-koko-ai.github.io/miko-learning-town/school.html#path). [Field letter 66](field-notes/66-the-bell-on-the-red-ribbon.md) · [Watch the opening case](proof/bell-gate.mp4).
 
+[Tie a wish at Tanabata Wish Workshop](https://michi-koko-ai.github.io/miko-learning-town/tanabata.html#tree). Catch the ink imp, approve or decline a pending tool call, and keep an origami fox from stamping the same wish twice. Compare eight measured LangGraph and OpenAI Agents SDK cases with their SQLite receipts. [Field letter](field-notes/67-the-wish-that-got-two-stars.md) · [Runnable workshop](examples/tanabata_workshop.py) · [Gameplay video](proof/tanabata.mp4).
+
 [Enter Tengu Ledger Dungeon](https://michi-koko-ai.github.io/miko-learning-town/tengu.html#gate). Outwit three paper keepers, inspect real worker messages, and build an auditable tool-calling program. [Field letter](field-notes/65-the-moth-that-weighed-a-receipt.md) · [Runnable lab](https://michi-koko-ai.github.io/miko-learning-town/examples/tengu-kit.zip) · [Gameplay video](proof/tengu.mp4).
 
 [Play Fūrin Wind-Chime School](https://michi-koko-ai.github.io/miko-learning-town/furin.html#stand). Hear a fox sing the same tune at two festivals, change its label with examples, and bring the right memory into the encore. [Field letter](field-notes/64-the-tune-that-moved-to-another-bell.md) · [Runnable matching lab](examples/furin-choir.cjs) · [Watch the concert](proof/furin.mp4).

@@ -2122,5 +2122,14 @@
     "problem": "Four festival ledgers contain 96 slips. Passing every row to the clerk costs space, while a bare total hides missing or incorrect rows.",
     "mechanism": "Run serial, parallel and programmatic reads on the same fixture. Compare decision count, actual tool calls and result bytes. Inspect call IDs and retry a missing read.",
     "example": "Direct parallel reads return 10,068 bytes to the clerk. A local program returns the same 66 fox fans with all 32 matching slip IDs in a 542-byte report."
+  },
+  "tanabata.html#tree": {
+    "name": "Tanabata Wish Workshop",
+    "area": "Tanabata Wish Workshop",
+    "level": 2,
+    "goal": "Place an approval gate, resume a pending tool call and verify the number of committed effects.",
+    "problem": "Koko declines a wish, yet two stars appear. A copied approval envelope can also stamp the same wish twice.",
+    "mechanism": "Rearrange the graph counter, approve or decline one pending SDK call, and compare SQLite receipts after reopening the same saved state.",
+    "example": "The early graph stamp leaves two rows after a decline. Guarding the write leaves zero. On repeated SDK approval, a stable wish key returns S-1 twice and keeps one row."
   }
 }

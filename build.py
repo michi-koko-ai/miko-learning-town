@@ -1,9 +1,11 @@
 """Embed the curriculum for buildless, browser-local play and render the letters."""
 from pathlib import Path
+import ast
 import html
 import json
 import re
 import shutil
+import textwrap
 import runpy
 import zipfile
 
@@ -147,6 +149,21 @@ parcels = {key: json.loads((ROOT / 'src/parcels' / filename).read_text())
            for key, filename in [('data', 'traces.json'), ('lesson', 'lesson.json')]}
 (DIST / 'parcel-book.js').write_text('const ParcelBook = ' + json.dumps(parcels, ensure_ascii=False).replace('<', r'\u003c') + ';\n')
 shutil.copyfile(ROOT / 'examples/run_parcel_counters.py', DIST / 'examples/run_parcel_counters.py')
+# Derive the code shown at each counter from the exact downloadable program.
+wish_script = ROOT / 'examples/tanabata_workshop.py'
+wish_lines = wish_script.read_text().splitlines()
+wish_recipes = {}
+for item in ast.walk(ast.parse(wish_script.read_text())):
+    if isinstance(item, ast.FunctionDef) and item.name in ('wish_window', 'stamp_star', 'stamp'):
+        first = min([item.lineno] + [d.lineno for d in item.decorator_list])
+        key = {'wish_window': 'graph', 'stamp_star': 'sdk', 'stamp': 'shop'}[item.name]
+        wish_recipes[key] = textwrap.dedent('\n'.join(wish_lines[first-1:item.end_lineno]))
+wish_records = ROOT / 'src/tanabata/receipts.json'
+wish_book = dict(cases=json.loads(wish_records.read_text()), recipes=wish_recipes,
+                 flow=json.loads((ROOT / 'src/letters/67.json').read_text()))
+(DIST / 'tanabata-book.js').write_text('const WishWorkshop = ' + json.dumps(wish_book, ensure_ascii=False).replace('<', r'\u003c') + ';\n')
+shutil.copyfile(wish_script, DIST / 'examples' / wish_script.name)
+shutil.copyfile(wish_records, DIST / 'examples/tanabata-receipts.json')
 tengu_files = ('tengu-market.mjs', 'tengu-dispatch.mjs', 'play-tengu.mjs', 'check-tengu.py')
 with zipfile.ZipFile(DIST / 'examples/tengu-kit.zip', 'w') as archive:
     for name in tengu_files:

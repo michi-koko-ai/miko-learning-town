@@ -1,0 +1,25 @@
+{
+  "example": "Koko has one paper wish. Two workers can reopen the same saved envelope. How many stars does the shop actually hang?",
+  "stages": [
+    {
+      "label": "Propose a stamp",
+      "detail": "The local clerk requests stamp_star for Koko. Its call ID is call-7."
+    },
+    {
+      "label": "Pause for Koko",
+      "detail": "The SDK returns a pending approval item. A separate SQLite read finds zero shop receipts."
+    },
+    {
+      "label": "Approve and run",
+      "detail": "A fresh process reopens the saved run state and approves the item. The shop writes S-1."
+    },
+    {
+      "label": "Reopen old copy",
+      "detail": "A third process deliberately reopens the original pending state and approves it again."
+    },
+    {
+      "label": "Check the ledger",
+      "detail": "The plain counter writes S-2. With a stable wish-7 key and matching guest, the shop returns S-1 again and keeps one row."
+    }
+  ]
+}

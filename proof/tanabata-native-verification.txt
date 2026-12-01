@@ -1,0 +1,9 @@
+PASS graph-early-decline [1, 2]
+PASS graph-early-approve [1, 2]
+PASS graph-guarded-decline [0, 0]
+PASS graph-guarded-approve [0, 1]
+PASS sdk-plain-decline [0, 0]
+PASS sdk-plain-approve [0, 1, 2]
+PASS sdk-keyed-decline [0, 0]
+PASS sdk-keyed-approve [0, 1, 1]
+PASS 18 worker processes matched the published receipts. Two concurrent requests shared one receipt. A changed guest was refused.
