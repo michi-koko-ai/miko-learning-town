@@ -210,3 +210,9 @@ dialog .lesson-purpose {
     max-width: 100%;
   }
 }
+.town-syllabus { margin-top: .65rem; }
+.town-syllabus summary { cursor: pointer; font-weight: 850; color: #284e40; }
+.town-syllabus[open] { border-top: 1px solid #d3c8a0; padding-top: .55rem; }
+.town-syllabus ol { padding-left: 1.4rem; }
+.town-syllabus li { margin: .45rem 0; }
+.town-syllabus a { color: #285442; font-weight: 800; }
