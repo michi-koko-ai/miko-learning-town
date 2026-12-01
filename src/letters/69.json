@@ -1,0 +1,11 @@
+{
+  "example": "The evening baker points to the Post Office. How can a new worker finish the search with one shop read left?",
+  "stages": [
+    {"label":"Goal","detail":"Koko wants her brass bell back. Her description gives the model a red ribbon and a white plum charm to look for."},
+    {"label":"Proposal","detail":"With no observations yet, the scripted model requests the Bakery record."},
+    {"label":"Harness and tool","detail":"The harness checks the shop key and the two-read allowance. The inspect tool returns the baker’s clue pointing to the Post Office."},
+    {"label":"Runtime","detail":"The worker leaves. A checkpoint for the same evening case carries the clue to a fresh worker. One shop read remains."},
+    {"label":"New proposal","detail":"The model now requests the Post Office. Its found-item tag matches the bell, ribbon and charm."},
+    {"label":"Stop","detail":"Michi can return the bell. Without a saved clue the same model would start again at the Bakery and spend the last read there."}
+  ]
+}

@@ -2132,6 +2132,15 @@
     "mechanism": "Rearrange the graph counter, approve or decline one pending SDK call, and compare SQLite receipts after reopening the same saved state.",
     "example": "The early graph stamp leaves two rows after a decline. Guarding the write leaves zero. On repeated SDK approval, a stable wish key returns S-1 twice and keeps one row."
   },
+  "bellwright.html#bench": {
+    "name": "Bellwright’s Pocket Workshop",
+    "area": "Bellwright’s Pocket Workshop",
+    "level": 0,
+    "goal": "Build a town helper and explain what each part does.",
+    "problem": "Koko can describe her lost bell. She needs outside evidence to find it.",
+    "mechanism": "Choose who decides the next step. Give the harness a shop tool and the runtime a notebook. Run the same setup on different days.",
+    "example": "The fixed round goes to Red Bridge every morning. On lantern evening the baker names the Post Office. The agent takes that clue there and returns with the matching tag."
+  },
   "koinobori.html#loom": {
     "name": "Koinobori Token Tailor",
     "area": "Koinobori Token Tailor",

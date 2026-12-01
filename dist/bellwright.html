@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#244c40">
+  <title>Bellwright’s Pocket Workshop · Miko Learning Town</title>
+  <link rel="icon" href="assets/paw.png"><link rel="stylesheet" href="bellwright.css">
+  <script type="module" src="bellwright.mjs"></script><link rel="stylesheet" href="school-brief.css"><script defer src="school-guides.js"></script><script defer src="school-brief.js"></script><script defer src="course-ticket.js"></script>
+</head><body>
+<a class="skip" href="#bench">Skip to the workbench</a>
+<header><a href="walk.html"><img src="assets/paw.png" alt=""> Miko Town</a><nav aria-label="Workshop navigation"><a href="walk.html?lesson=bell">Bell hunt</a><a href="school.html#unit/route-01">Study path</a></nav></header>
+<main id="bench">
+  <p class="eyebrow">Bakery Lane · Beginner workshop</p><h1>Bellwright’s Pocket Workshop</h1>
+  <nav aria-label="Work orders" id="orders"></nav>
+  <div class="workshop">
+    <aside class="postcard">
+      <div class="scene" role="img" id="scene"></div>
+      <div class="request"><p class="eyebrow">Koko’s work order</p><h2 id="title"></h2><p id="problem"></p></div>
+    </aside>
+    <section class="desk" aria-labelledby="setup-title">
+      <p class="eyebrow">What you’re learning</p><p id="learn"></p>
+      <h2 id="setup-title">Pack Michi’s satchel</h2>
+      <fieldset><legend>Who chooses the next step?</legend><div class="gears" id="helpers"></div></fieldset>
+      <fieldset id="equipment"><legend>What can your helper use?</legend>
+        <label><input type="checkbox" id="tool"> <span><b>Shop key</b> · Let the harness call the inspect tool to read a shop record.</span></label>
+        <label><input type="checkbox" id="save"> <span><b>Case notebook</b> · Let the runtime save the last observation for a new worker.</span></label>
+      </fieldset>
+      <div class="target"><strong>Earn this stamp</strong><span id="target"></span></div>
+      <button class="primary" id="run"></button><button id="cancel" hidden>Repack and start over</button>
+      <p id="message" role="status"></p><button id="next-order" hidden></button>
+    </section>
+  </div>
+  <section id="receipts" aria-label="Results for each day" hidden></section>
+  <aside id="prize" hidden><b>✿ Bellwright’s Apron</b><p>You wrote a notice, ran the clerk’s rounds, followed a changing clue and resumed a case.</p>
+    <section id="guest-book" aria-labelledby="guest-title">
+      <h2 id="guest-title">Write a festival-day clue</h2>
+      <p>Can a workflow follow a clue too? Both helpers get a shop name in a field called <code>next</code>. The branching workflow follows a rule you can read: open the bakery, visit the named shop, then check its tag.</p>
+      <label>The baker points to <select id="custom-lead"><option value="bridge">Red Bridge</option><option value="post">Post Office</option></select></label>
+      <label>That shop has <select id="custom-tag"><option value="match">the matching bell</option><option value="empty">no matching tag</option></select></label>
+      <button id="compare">Race the two helpers</button>
+      <div id="race-result" aria-live="polite"></div>
+    </section>
+    <a href="walk.html?lesson=breakfast">Next · Give the bakery agent a booking tool →</a>
+  </aside>
+  <details class="reader"><summary>Follow a real-world example and the original lessons</summary>
+    <p>A customer asks where their parcel went. A model can draft a reply from information you give it. A nightly workflow can copy the same two carrier registers. An agent can read a scan, follow its forwarding depot, and end with a verified location or a request for help. A runtime checkpoint can keep that first scan for the next shift.</p>
+    <p>The helper here is a scripted stand-in for a model. The page actually dispatches local lookups, counts calls and restores the chosen notebook. Model providers can make different proposals on repeated runs.</p>
+    <ul><li>Build the vocabulary for models, tools and observations. <a href="https://huggingface.co/learn/agents-course/en/unit1/what-are-agents">Hugging Face Agents Course</a></li>
+    <li>Compare predefined workflows with model-directed agents. <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic’s engineering guide</a></li>
+    <li>Study how observations steer a sequence of actions. <a href="https://arxiv.org/abs/2210.03629">ReAct paper</a> · <a href="https://www.youtube.com/watch?v=RM6ZArd2nVc">Shunyu Yao’s Berkeley lecture</a></li>
+    <li>See how a graph runtime persists state for an individual thread. <a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph’s persistence guide</a></li>
+    <li>Follow a production example in which a replacement harness can read a durable session log. <a href="https://www.anthropic.com/research/managed-agents">Anthropic’s managed agent architecture</a></li></ul>
+    <p><a href="bellwright-engine.mjs">Read the workshop engine</a> · <a href="bell-search.mjs">Read the shared model and shop tools</a> · <a href="field-note-69.html">Koko’s field letter</a></p>
+  </details>
+</main></body></html>

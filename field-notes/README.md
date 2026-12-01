@@ -1,5 +1,13 @@
 # Letters from Miko Town
 
+[69 · The bell between shifts](69-the-bell-between-shifts.md) compares a single response, fixed rounds, an agent loop and a saved checkpoint on four town jobs.
+
+[68 · The cat sign in three scraps](68-the-cat-sign-in-three-scraps.md) follows one Japanese sign through two token vocabularies and a context budget.
+
+[67 · The wish that got two stars](67-the-wish-that-got-two-stars.md) follows a paper wish through approval, restart and duplicate delivery.
+
+[66 · The bell on the red ribbon](66-the-bell-on-the-red-ribbon.md) introduces the model, harness and runtime through Koko’s first lost-bell case.
+
 [65 · The moth that weighed a receipt](65-the-moth-that-weighed-a-receipt.md) compares direct, batched and programmatic reads using four local ledgers and a targeted retry.
 
 [64 · The tune that moved to another bell](64-the-tune-that-moved-to-another-bell.md) follows three musical performances through a trained few-shot matcher, two scoped pages and a new session.

@@ -243,6 +243,10 @@
     "problem": "A support agent pauses a booking for human review. A later worker may resume it, and an old pending request can be delivered again.",
     "transfer": "Separate permission, invocation and commitment. Bind the decision to its request. Use a stable booking key with matching intent and query the service receipt after a retry."
   },
+  "bellwright.html": {
+    "problem": "A customer asks where a parcel went after a transfer. The next depot depends on the current carrier scan.",
+    "transfer": "Give a parcel helper a tracking tool. A scan can choose its next depot, and a saved observation lets another worker continue the case."
+  },
   "koinobori.html": {
     "problem": "An agent reads multilingual tool outputs under a fixed context limit. A character count can misestimate its input, and cutting a result can separate it from its call.",
     "transfer": "Measure with the model’s tokenizer, budget for the reply, and retain the matching call ID and the evidence used in the answer. Account for provider framing in a deployed system."
