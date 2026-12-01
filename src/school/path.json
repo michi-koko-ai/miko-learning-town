@@ -801,6 +801,48 @@
       "type": "recorded lecture",
       "url": "https://www.youtube.com/watch?v=4y656idl8ZU",
       "learn": "Arrange two workers’ reads and writes on a timeline and compare the outcome with a serial order."
+    },
+    "lg_pregel": {
+      "title": "LangGraph · Runtime",
+      "type": "framework documentation",
+      "url": "https://docs.langchain.com/oss/python/langgraph/pregel",
+      "learn": "Locate the planning, execution and update phases. Trace which state a sibling worker can read."
+    },
+    "google_pregel": {
+      "title": "Malewicz and colleagues · Pregel",
+      "type": "paper",
+      "url": "https://research.google/pubs/pregel-a-system-for-large-scale-graph-processing/",
+      "learn": "Follow a superstep and ask when a message produced in it is available to another computation."
+    },
+    "academy_parallel": {
+      "title": "LangChain Academy · Parallelization notebook",
+      "type": "course lab",
+      "url": "https://github.com/langchain-ai/langchain-academy/blob/main/module-4/parallelization.ipynb",
+      "learn": "Build a fork and join and choose a reducer for concurrent state updates."
+    },
+    "lg_runtime_design": {
+      "title": "Nuno Campos · Building LangGraph",
+      "type": "engineering blog",
+      "url": "https://www.langchain.com/blog/building-langgraph",
+      "learn": "Connect latency and costly retries to the design of a production agent runtime."
+    },
+    "lg_pending": {
+      "title": "LangGraph checkpoint library · Pending writes",
+      "type": "framework documentation",
+      "url": "https://github.com/langchain-ai/langgraph/blob/main/libs/checkpoint/README.md",
+      "learn": "Explain how work from a successful sibling survives when another task in the same step fails."
+    },
+    "lg_cloud_post": {
+      "title": "LangChain · LangGraph Cloud launch, June 2024",
+      "type": "research-team post",
+      "url": "https://x.com/LangChain/status/1806371717084025165",
+      "learn": "Read the original announcement for the fault-tolerant hosting use case, then test local recovery in the dye house."
+    },
+    "lg_academy_video": {
+      "title": "LangChain Academy · Introduction to LangGraph course announcement",
+      "type": "course introduction video",
+      "url": "https://www.youtube.com/watch?v=29XE10U6ooc",
+      "learn": "Preview the course before running the module 4 parallelization notebook."
     }
   },
   "units": [
@@ -1353,7 +1395,11 @@
         "agent_scaling",
         "anthropic_research_crew",
         "jsonrpc_spec",
-        "berkeley_f25"
+        "berkeley_f25",
+        "lg_pregel",
+        "google_pregel",
+        "academy_parallel",
+        "lg_academy_video"
       ],
       "labs": [
         {
@@ -1363,6 +1409,10 @@
         {
           "url": "relay.html#race",
           "title": "Race three architectures on identical orchard trails"
+        },
+        {
+          "url": "aizome.html#house",
+          "title": "Coordinate the crest and dye benches at Aizome Dye House"
         }
       ],
       "reading": {
@@ -1475,7 +1525,10 @@
         "managed_session",
         "lg_checkpoints",
         "linearizable",
-        "cmu_cc_talk"
+        "cmu_cc_talk",
+        "lg_runtime_design",
+        "lg_pending",
+        "lg_cloud_post"
       ],
       "labs": [
         {
@@ -1493,6 +1546,10 @@
         {
           "url": "yatai.html#cart",
           "title": "Protect the shared tray when two agents check at once"
+        },
+        {
+          "url": "aizome.html#house",
+          "title": "Recover a finished sibling write in a real SQLite checkpoint"
         }
       ],
       "reading": {

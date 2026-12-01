@@ -1,0 +1,244 @@
+body {
+  background: #f5f1e7;
+  color: #263c49;
+}
+header {
+  background: #203e55;
+  border-color: #d4aa63;
+}
+h1,
+h2,
+h3,
+a {
+  color: #25465c;
+}
+header a {
+  color: #fff6df;
+}
+main {
+  max-width: 75rem;
+}
+#stations {
+  margin: 0.7rem 0;
+}
+.objective {
+  border-left: 4px solid #6b8d9a;
+  background: #e7edde;
+  padding: 0.65rem 0.8rem;
+  max-width: 75ch;
+}
+.workshop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+.scene,
+.bench {
+  border: 1px solid #acb8b1;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  background: #fffaf0;
+}
+.scene {
+  box-shadow: 0 0.34rem 0 #dcd4bd;
+}
+.courtyard {
+  position: relative;
+  isolation: isolate;
+}
+.courtyard img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+}
+#places {
+  position: absolute;
+  inset: 0;
+}
+.place {
+  position: absolute;
+  bottom: 9%;
+  transform: translateX(-50%);
+  min-height: 44px;
+  max-width: 46%;
+  padding: 0.35rem 0.6rem;
+  border: 2px solid #fbf2ce;
+  box-shadow: 0 2px 6px #132f38bb;
+  border-radius: 0.5rem;
+  background: #274c62;
+  color: #fff7d9;
+  line-height: 1.15;
+}
+.place:first-child {
+  left: 27%;
+}
+.place:nth-child(2) {
+  left: 75%;
+}
+.place:hover:not(:disabled),
+.place[aria-pressed='true'] {
+  background: #713e39;
+  color: #fff6d5;
+}
+.place:disabled {
+  background: #4b605c;
+  color: #fff7da;
+  opacity: 0.94;
+  cursor: default;
+}
+.scene-foot {
+  padding: 0.7rem 1rem;
+  background: #e5e9df;
+}
+.scene-foot p {
+  margin: 0.15rem 0;
+}
+.bench {
+  padding: clamp(0.7rem, 1.8vw, 1.15rem);
+}
+.bench h3 {
+  margin: 0.2rem 0;
+}
+.bench p {
+  margin: 0.45rem 0;
+}
+button.primary,
+button[aria-pressed='true'] {
+  background: #31566c;
+  color: #fff6d7;
+}
+.flow,
+.choices,
+#actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.6rem 0;
+}
+.flow {
+  font-size: 0.9rem;
+}
+.flow span {
+  padding: 0.3rem 0.48rem;
+  background: #eaf0e4;
+  border: 1px solid #b9c4b1;
+  border-radius: 0.35rem;
+}
+.slots {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+.swatch {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  border: 2px dashed #9fbcc3;
+  border-radius: 0.2rem 0.18rem 0.52rem 0.12rem;
+  padding: 0.35rem 0.6rem;
+  background: #264b65;
+  color: #fff9e5;
+  font-size: 0.9rem;
+  font-weight: 800;
+  box-shadow: 1px 2px 0 #a5a69a;
+}
+.swatch.crest {
+  background: #e5e8d7;
+  color: #294762;
+  border-color: #7e98a4;
+}
+.swatch.blank {
+  color: #746e5f;
+  background: #ebe6d7;
+  border-color: #b3aa97;
+}
+.record {
+  background: #faf2dd;
+  border: 1px solid #c8b999;
+  border-radius: 0.5rem;
+  margin: 0.5rem 0;
+  padding: 0.55rem 0.7rem;
+}
+.record dl {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.74fr) 1.4fr;
+  gap: 0.25rem 0.5rem;
+  margin: 0.4rem 0;
+}
+.record dt {
+  font-weight: 800;
+}
+.record dd {
+  margin: 0;
+}
+.spools button,
+.drawers button {
+  min-height: 42px;
+}
+.drawers {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.35rem;
+}
+.drawers button {
+  line-height: 1.15;
+  padding: 0.4rem 0.25rem;
+}
+#message {
+  color: #71442e;
+  font-weight: 800;
+}
+.reader code {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 730px) {
+  .workshop {
+    grid-template-columns: 1fr;
+  }
+  .courtyard img {
+    max-height: 17rem;
+  }
+  .scene-foot {
+    padding: 0.45rem 0.7rem;
+  }
+  .place {
+    font-size: 0.9rem;
+  }
+  .bench {
+    padding: 0.8rem;
+  }
+  .workshop {
+    gap: 0.65rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .swatch {
+    animation: unfold 0.25s ease-out;
+  }
+  @keyframes unfold {
+    from {
+      transform: translateY(-0.2rem) rotate(-2deg);
+      opacity: 0.55;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
+#blueprint pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #243e51;
+  color: #f7f1da;
+  padding: 0.8rem;
+  border-radius: 0.45rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}

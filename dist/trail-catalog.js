@@ -367,6 +367,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Aizome Dye House', 'Parallel supersteps, reducers and checkpoint recovery', 'Aizome Dye House', 1,
+      ['Harnesses', 'Memory'], 'aizome.html#house', () => raw('miko-aizome-v1/stamp/house') === true);
     add('Maneki Yatai', 'Tool hooks, effect ordering and shared reservations', 'Maneki Yatai', 1,
       ['Harnesses', 'Serving'], 'yatai.html#cart', () => raw('miko-yatai-v1/stamp/cart') === true);
     add('Temari Capsule Counter', 'Next-token prediction, nucleus sampling and observed facts', 'Temari Capsule Counter', 0,

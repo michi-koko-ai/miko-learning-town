@@ -109,6 +109,8 @@
     if (toy) toy.hidden = b.dataset.roleDemo !== 'model';
     const stall = document.getElementById('harness-stall');
     if (stall) stall.hidden = b.dataset.roleDemo !== 'harness';
+    const house = document.getElementById('runtime-house');
+    if (house) house.hidden = b.dataset.roleDemo !== 'runtime';
   });
   if (file === 'walk.html' || file === 'school.html' || !data.pages[file]) return;
   const first = data.pages[file].first,

@@ -1,0 +1,11 @@
+{
+  "example":"Koko’s dye rack fails after Michi finishes a crane. What survives and who has to work again?",
+  "stages":[
+    {"label":"Open the round","detail":"The runtime gives both workers the same empty patch list. The two benches are eligible to run in parallel."},
+    {"label":"Return a patch","detail":"Michi returns a crane crest. A sibling in this round still reads the original empty board."},
+    {"label":"Merge the writes","detail":"A list reducer preserves every submission. A design-name union retains one copy of each design for the display."},
+    {"label":"Inspect the storm","detail":"The raw channel is empty, a pending write holds the successful crest, and the inspected state lists dye as the unfinished task."},
+    {"label":"Reopen parade","detail":"A new process reopens the same thread. The dye task reads the original round input and retries. Michi’s successful crest task stays finished."},
+    {"label":"Hang the banner","detail":"The join receives crane crest and indigo cloth in the following step. It runs once and both patches reach the festival."}
+  ]
+}

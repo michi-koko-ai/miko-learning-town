@@ -2185,5 +2185,14 @@
     "problem": "Koko gets a slip saying to hold the order, yet three dumplings are sitting on a tray built for two.",
     "mechanism": "Move the check across the tool call and compare the model’s observation with the kitchen ledger. Then reserve space while plating concurrent orders.",
     "example": "A post-tool warning changes the returned slip after three pieces land. A pre-tool veto leaves the tray empty. Two simultaneous checks still need an atomic reservation at the shared tray."
+  },
+  "aizome.html#house": {
+    "name": "Aizome Dye House",
+    "area": "Aizome Dye House",
+    "level": 1,
+    "goal": "Explain how an agent runtime schedules parallel tasks, merges their results and recovers after one fails.",
+    "problem": "Two cats work on one parade banner. A storm stops one bench after the other finishes. Which result can the runtime keep?",
+    "mechanism": "Run both benches from one snapshot, choose how their writes combine, then examine a saved SQLite checkpoint and reopen the same thread.",
+    "example": "The dye rack fails while the crane crest succeeds. The crest is a pending write. Reopening parade in a new process retries the dye worker and hangs both patches."
   }
 }

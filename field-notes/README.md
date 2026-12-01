@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[74 · The crest that waited out the rain](74-the-crest-that-waited-out-the-rain.md) follows two workers through a parallel round, a reducer and a SQLite restart.
+
 [73 · One message, two trays](73-one-message-two-trays.md) compares real before- and after-tool callbacks and two cooks sharing a tray.
 
 [72 · The gold stamp that came out green](72-the-gold-stamp-that-came-out-green.md) follows a token prediction through a sampler and a receipt-checking harness.

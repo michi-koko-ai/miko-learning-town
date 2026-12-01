@@ -266,5 +266,9 @@
   "yatai.html": {
     "problem": "An assistant can report that a booking was held even though a booking tool already changed inventory.",
     "transfer": "A booking agent checks party size before attempting a reservation. The inventory service must claim the remaining seats atomically when several agents book at once."
+  },
+  "aizome.html": {
+    "problem": "A research agent gathers evidence in parallel and one supplier lookup fails just before the join.",
+    "transfer": "Persist successful sibling results, retry the unfinished lookup on the same thread and allow the report writer to read the merged evidence at the next step."
   }
 }

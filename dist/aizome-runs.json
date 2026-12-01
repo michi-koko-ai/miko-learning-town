@@ -1,0 +1,377 @@
+{
+  "versions": {
+    "langgraph": "1.2.24",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3"
+  },
+  "code": {
+    "wire": "def wire(state, workers, finish=None):\n    builder = StateGraph(state)\n    for name, node in workers.items():\n        builder.add_node(name, node)\n        builder.add_edge(START, name)\n    if finish is None:\n        for name in workers:\n            builder.add_edge(name, END)\n    else:\n        builder.add_node(\"hang\", finish)\n        builder.add_edge(list(workers), \"hang\")\n        builder.add_edge(\"hang\", END)\n    return builder",
+    "tag": "class OneTag(TypedDict):\n    patches: list[str]",
+    "list": "class Banner(TypedDict):\n    patches: Annotated[list[str], operator.add]\n    final: str",
+    "design": "def combine_designs(left, right):\n    \"\"\"Each string identifies one design; duplicate submissions represent the same design.\"\"\"\n    return sorted(set(left).union(right))\n\nclass ByDesign(TypedDict):\n    patches: Annotated[list[str], combine_designs]",
+    "resume": "def invoke_order(graph, phase, config):\n    initial = None if phase == \"resume\" else {\"patches\": [], \"final\": \"\"}\n    return graph.invoke(initial, config, durability=\"sync\")"
+  },
+  "round": {
+    "crest": {
+      "reads": {
+        "crest": [],
+        "dye": [],
+        "hang": [
+          "crane crest",
+          "indigo cloth"
+        ]
+      },
+      "updates": [
+        {
+          "crest": {
+            "patches": [
+              "crane crest"
+            ]
+          }
+        },
+        {
+          "dye": {
+            "patches": [
+              "indigo cloth"
+            ]
+          }
+        },
+        {
+          "hang": {
+            "final": "crane crest + indigo cloth"
+          }
+        }
+      ],
+      "banner": "crane crest + indigo cloth"
+    },
+    "dye": {
+      "reads": {
+        "dye": [],
+        "crest": [],
+        "hang": [
+          "crane crest",
+          "indigo cloth"
+        ]
+      },
+      "updates": [
+        {
+          "dye": {
+            "patches": [
+              "indigo cloth"
+            ]
+          }
+        },
+        {
+          "crest": {
+            "patches": [
+              "crane crest"
+            ]
+          }
+        },
+        {
+          "hang": {
+            "final": "crane crest + indigo cloth"
+          }
+        }
+      ],
+      "banner": "crane crest + indigo cloth"
+    }
+  },
+  "seams": {
+    "tag": {
+      "parade": {
+        "writes": [
+          "crane crest",
+          "indigo cloth"
+        ],
+        "patches": null,
+        "error": "InvalidUpdateError"
+      },
+      "twins": {
+        "writes": [
+          "crane crest",
+          "crane crest"
+        ],
+        "patches": null,
+        "error": "InvalidUpdateError"
+      }
+    },
+    "list": {
+      "parade": {
+        "writes": [
+          "crane crest",
+          "indigo cloth"
+        ],
+        "patches": [
+          "crane crest",
+          "indigo cloth"
+        ],
+        "error": null
+      },
+      "twins": {
+        "writes": [
+          "crane crest",
+          "crane crest"
+        ],
+        "patches": [
+          "crane crest",
+          "crane crest"
+        ],
+        "error": null
+      }
+    },
+    "design": {
+      "parade": {
+        "writes": [
+          "crane crest",
+          "indigo cloth"
+        ],
+        "patches": [
+          "crane crest",
+          "indigo cloth"
+        ],
+        "error": null
+      },
+      "twins": {
+        "writes": [
+          "crane crest",
+          "crane crest"
+        ],
+        "patches": [
+          "crane crest"
+        ],
+        "error": null
+      }
+    }
+  },
+  "storms": {
+    "crest": {
+      "rain": {
+        "thread": "parade",
+        "channel": [],
+        "pending": [
+          "indigo cloth"
+        ],
+        "visible": {
+          "patches": [
+            "indigo cloth"
+          ],
+          "final": ""
+        },
+        "next": [
+          "crest"
+        ],
+        "tasks": {
+          "crest": {
+            "error": true,
+            "result": null
+          },
+          "dye": {
+            "error": false,
+            "result": {
+              "patches": [
+                "indigo cloth"
+              ]
+            }
+          }
+        },
+        "visits": [
+          {
+            "worker": "crest",
+            "saw": []
+          },
+          {
+            "worker": "dye",
+            "saw": []
+          }
+        ]
+      },
+      "resume": {
+        "thread": "parade",
+        "channel": [
+          "crane crest",
+          "indigo cloth"
+        ],
+        "pending": [],
+        "visible": {
+          "patches": [
+            "crane crest",
+            "indigo cloth"
+          ],
+          "final": "crane crest + indigo cloth"
+        },
+        "next": [],
+        "tasks": {},
+        "visits": [
+          {
+            "worker": "crest",
+            "saw": []
+          },
+          {
+            "worker": "dye",
+            "saw": []
+          },
+          {
+            "worker": "crest",
+            "saw": []
+          },
+          {
+            "worker": "hang",
+            "saw": [
+              "crane crest",
+              "indigo cloth"
+            ]
+          }
+        ]
+      },
+      "fresh": {
+        "thread": "new-parade",
+        "channel": [
+          "crane crest",
+          "indigo cloth"
+        ],
+        "pending": [],
+        "visible": {
+          "patches": [
+            "crane crest",
+            "indigo cloth"
+          ],
+          "final": "crane crest + indigo cloth"
+        },
+        "next": [],
+        "tasks": {},
+        "visits": [
+          {
+            "worker": "crest",
+            "saw": []
+          },
+          {
+            "worker": "dye",
+            "saw": []
+          },
+          {
+            "worker": "hang",
+            "saw": [
+              "crane crest",
+              "indigo cloth"
+            ]
+          }
+        ]
+      }
+    },
+    "dye": {
+      "rain": {
+        "thread": "parade",
+        "channel": [],
+        "pending": [
+          "crane crest"
+        ],
+        "visible": {
+          "patches": [
+            "crane crest"
+          ],
+          "final": ""
+        },
+        "next": [
+          "dye"
+        ],
+        "tasks": {
+          "crest": {
+            "error": false,
+            "result": {
+              "patches": [
+                "crane crest"
+              ]
+            }
+          },
+          "dye": {
+            "error": true,
+            "result": null
+          }
+        },
+        "visits": [
+          {
+            "worker": "crest",
+            "saw": []
+          },
+          {
+            "worker": "dye",
+            "saw": []
+          }
+        ]
+      },
+      "resume": {
+        "thread": "parade",
+        "channel": [
+          "crane crest",
+          "indigo cloth"
+        ],
+        "pending": [],
+        "visible": {
+          "patches": [
+            "crane crest",
+            "indigo cloth"
+          ],
+          "final": "crane crest + indigo cloth"
+        },
+        "next": [],
+        "tasks": {},
+        "visits": [
+          {
+            "worker": "crest",
+            "saw": []
+          },
+          {
+            "worker": "dye",
+            "saw": []
+          },
+          {
+            "worker": "dye",
+            "saw": []
+          },
+          {
+            "worker": "hang",
+            "saw": [
+              "crane crest",
+              "indigo cloth"
+            ]
+          }
+        ]
+      },
+      "fresh": {
+        "thread": "new-parade",
+        "channel": [
+          "crane crest",
+          "indigo cloth"
+        ],
+        "pending": [],
+        "visible": {
+          "patches": [
+            "crane crest",
+            "indigo cloth"
+          ],
+          "final": "crane crest + indigo cloth"
+        },
+        "next": [],
+        "tasks": {},
+        "visits": [
+          {
+            "worker": "crest",
+            "saw": []
+          },
+          {
+            "worker": "dye",
+            "saw": []
+          },
+          {
+            "worker": "hang",
+            "saw": [
+              "crane crest",
+              "indigo cloth"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
