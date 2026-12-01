@@ -519,6 +519,36 @@
       "type": "paper",
       "url": "https://arxiv.org/abs/2004.07780",
       "learn": "Look for predictive rules that might fail when inputs change. Use held-out conflicts and multiple seeds when assessing a suspected shortcut."
+    },
+    "matching_networks": {
+      "title": "Matching Networks for One Shot Learning",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/1606.04080",
+      "learn": "Learn how a classifier uses a labeled support set to assign a label to a new example."
+    },
+    "few_shot_brown": {
+      "title": "Language Models are Few-Shot Learners",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2005.14165",
+      "learn": "Trace the few-shot setting in which demonstrations enter a prompt and model weights stay fixed."
+    },
+    "garg_icl": {
+      "title": "What Can Transformers Learn In-Context?",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2208.01066",
+      "learn": "Study controlled function families and how researchers test transfer to a new function using examples in the input."
+    },
+    "valiant_icl": {
+      "title": "Gregory Valiant on in-context learning",
+      "type": "author talk",
+      "url": "https://simons.berkeley.edu/talks/gregory-valiant-stanford-university-2023-08-18",
+      "learn": "Follow a worked research setting for measuring what a model learns from demonstrations."
+    },
+    "lg_memory_scope": {
+      "title": "LangChain memory overview",
+      "type": "official documentation",
+      "url": "https://docs.langchain.com/oss/python/concepts/memory",
+      "learn": "Distinguish a resumed thread from retrieval of namespaced information across threads."
     }
   },
   "units": [
@@ -572,7 +602,10 @@
         "id3",
         "transformer_attention",
         "gpt_lecture",
-        "stanford_cs336"
+        "stanford_cs336",
+        "matching_networks",
+        "few_shot_brown",
+        "valiant_icl"
       ],
       "labs": [
         {
@@ -586,6 +619,10 @@
         {
           "url": "karuta.html#mat",
           "title": "Play three hands with a trained Transformer at Firefly Karuta"
+        },
+        {
+          "url": "furin.html#stand",
+          "title": "Hear the same tune change labels at Fūrin Wind-Chime School"
         }
       ],
       "reading": {
@@ -818,7 +855,9 @@
         "awm_interview",
         "voyager",
         "voyager_post",
-        "longmemeval_v2"
+        "longmemeval_v2",
+        "lg_memory_scope",
+        "garg_icl"
       ],
       "labs": [
         {
@@ -828,6 +867,10 @@
         {
           "url": "tsukimi.html#counter",
           "title": "Learn a new window routine at Tsukimi Lost-and-Found"
+        },
+        {
+          "url": "furin.html#stand",
+          "title": "Recover the correct rehearsal page in a fresh session"
         }
       ],
       "reading": {

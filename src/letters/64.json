@@ -1,0 +1,21 @@
+{
+  "example": "The fox plays up three semitones and then up two. Why does Koko ring Leaf at the brook and Koi under the lanterns?",
+  "stages": [
+    {
+      "label": "Hear the request",
+      "detail": "The same three notes arrive in both performances. The matcher reads the two pitch jumps, the starting pitch and the tempo."
+    },
+    {
+      "label": "Supply examples",
+      "detail": "At the brook, Michi labels the rising example Leaf. At the lantern festival, she labels it Koi. Each rehearsal page supplies four labeled examples."
+    },
+    {
+      "label": "Retrieve a page",
+      "detail": "The encore starts a new session with an empty stand. Koko can retrieve the saved Lantern rehearsal from the notebook. A stale Brook page can produce a confident proposal."
+    },
+    {
+      "label": "Ring and verify",
+      "detail": "The harness checks the page’s festival stamp before sending the bell command. The fox reaches its perch when the keeper hears the correct bell, and the keeper returns a performance receipt."
+    }
+  ]
+}

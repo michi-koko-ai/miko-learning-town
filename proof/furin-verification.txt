@@ -1,0 +1,3 @@
+PASS Desktop played three concerts with sound and visual notation, changed a label without changing weights, blocked a stale page, recalled a saved page in a new session and earned the charm. Saved progress, sources, field letter, study route and street worked. Downloaded lab replayed the notebook and rejected a changed receipt.
+PASS Touch played three concerts with sound and visual notation, changed a label without changing weights, blocked a stale page, recalled a saved page in a new session and earned the charm. Saved progress, sources, field letter, study route and street worked.
+PASS 1,920 native score comparisons, maximum absolute error 1.160e-5. Six held-out assignments and 240 paired label rotations checked.

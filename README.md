@@ -1,5 +1,7 @@
 # Miko Learning Town
 
+[Play Fūrin Wind-Chime School](https://michi-koko-ai.github.io/miko-learning-town/furin.html#stand). Hear a fox sing the same tune at two festivals, change its label with examples, and bring the right memory into the encore. [Field letter](field-notes/64-the-tune-that-moved-to-another-bell.md) · [Runnable matching lab](examples/furin-choir.cjs) · [Watch the concert](proof/furin.mp4).
+
 [Play Firefly Karuta](https://michi-koko-ai.github.io/miko-learning-town/karuta.html#mat). Tap a bridge action card, inspect a real Transformer’s attention, and use the tool receipt to handle the Painted Echo. [Field letter](field-notes/63-the-card-that-asked-twice.md) · [Train the ten tiny models](examples/train-karuta.py) · [Watch the game](proof/karuta.mp4).
 
 [Work a shift at Tsukimi Lost-and-Found](https://michi-koko-ai.github.io/miko-learning-town/tsukimi.html#counter). Help four guests, teach the moon sprite a routine, then test which arguments and local rules transfer. [Field letter](field-notes/62-the-umbrella-in-a-different-cubby.md) · [Runnable Node lab](examples/tsukimi-runbook.cjs) · [Watch the walkthrough](proof/tsukimi.mp4).

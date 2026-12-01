@@ -2104,5 +2104,14 @@
     "problem": "An old bridge sign can disagree with the live lamp. A model can also ask to inspect the bridge again after the tool already answered.",
     "mechanism": "Read nine tokens with a trained causal Transformer, inspect the actual lamp through a local tool, and check the proposed action against the saved receipt.",
     "example": "Koko’s mixed-deck seed 1 predicts Inspect after the live token becomes shut. The harness refuses a second tool call. Playing Wait finishes with the existing receipt."
+  },
+  "furin.html#stand": {
+    "name": "Fūrin Wind-Chime School",
+    "area": "Fūrin Wind-Chime School",
+    "level": 0,
+    "goal": "Distinguish examples in the current input, stored agent memory and trained model weights",
+    "problem": "The same three-note call leads to different bells at two festivals. The next session opens with no examples on its stand.",
+    "mechanism": "Supply a labeled rehearsal, compare its melodies with a trained distance model, save the page and retrieve the one stamped for the current festival.",
+    "example": "Up three then up two calls Leaf at the brook and Koi at the lantern festival. The notes and the model weights stay fixed. The page changes the answer."
   }
 }

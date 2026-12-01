@@ -418,7 +418,7 @@
   }
   function render() {
     route = location.hash.slice(1) || 'first-agent';
-    if (route === 'library') {
+    if (route === 'library' || route === 'sources') {
       library();
       return;
     }

@@ -146,6 +146,12 @@ parcels = {key: json.loads((ROOT / 'src/parcels' / filename).read_text())
            for key, filename in [('data', 'traces.json'), ('lesson', 'lesson.json')]}
 (DIST / 'parcel-book.js').write_text('const ParcelBook = ' + json.dumps(parcels, ensure_ascii=False).replace('<', r'\u003c') + ';\n')
 shutil.copyfile(ROOT / 'examples/run_parcel_counters.py', DIST / 'examples/run_parcel_counters.py')
+furin = dict(model=json.loads((ROOT / 'src/furin/model.json').read_text()), flow=json.loads((ROOT / 'src/letters/64.json').read_text()))
+(DIST / 'furin-data.js').write_text('const FurinData = ' + json.dumps(furin, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c') + ';\n')
+shutil.copyfile(ROOT / 'src/furin/model.json', DIST / 'examples/furin-model.json')
+for filename in ('furin-choir.cjs', 'train-furin.py'):
+    shutil.copyfile(ROOT / 'examples' / filename, DIST / 'examples' / filename)
+shutil.copyfile(ROOT / 'examples/furin-choir.cjs', DIST / 'furin-engine.js')
 for filename in ('karuta-engine.cjs', 'train-karuta.py'):
     shutil.copyfile(ROOT / 'examples' / filename, DIST / 'examples' / filename)
 shutil.copyfile(ROOT / 'examples/karuta-engine.cjs', DIST / 'karuta-engine.js')

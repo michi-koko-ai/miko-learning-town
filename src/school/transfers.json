@@ -230,5 +230,9 @@
   "karuta.html": {
     "problem": "A travel helper needs a current service-status observation before telling a passenger to depart.",
     "transfer": "Treat the model output as a proposal, validate its tool and stopping rules, then compare predictions on the same held-out queries when testing a change to the model."
+  },
+  "furin.html": {
+    "problem": "Two support teams use different labels for the same request. A fresh session needs the current team’s examples.",
+    "transfer": "Save examples with a team and version, retrieve the appropriate page into the current input, and check its scope before routing the ticket."
   }
 }

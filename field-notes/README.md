@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[64 · The tune that moved to another bell](64-the-tune-that-moved-to-another-bell.md) follows three musical performances through a trained few-shot matcher, two scoped pages and a new session.
+
 [63 · The card that asked twice](63-the-card-that-asked-twice.md) follows one trained model’s repeated tool proposal and compares ten training runs on the same held-out inputs.
 
 [62 · The umbrella in a different cubby](62-the-umbrella-in-a-different-cubby.md) follows two counter procedures from demonstrated tool calls into held-out tests.
