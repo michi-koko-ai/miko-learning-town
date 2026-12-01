@@ -14,6 +14,19 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    mirrorpilot: {
+      name: 'Mirror ferry pilot', image: 'mirror-koi-lake.webp',
+      summary: 'Steer a provider-independent pottery tool through partial updates, block closes, terminal reasons and effect receipts.',
+      project: 'Bring home four lake seals, compare the two event dialects, and export a replay verified from your actual paddles.',
+      steps: [
+        ['koi.html#ripple','Carry one split character through the transport decoder.'],
+        ['lake.html#reeds','Separate a partial preview from a releasable lamp.'],
+        ['lake.html#bells','Distinguish a closed block from a completed tool turn.'],
+        ['lake.html#twins','Address each provider’s caller after routing its blocks.'],
+        ['koi.html#kiln','Keep abandoned attempts away from a fresh kiln.'],
+        ['lake.html#eclipse','Return the same receipt to two distinct call IDs.'],
+      ],
+    },
     kilnguard: {
       name: 'Moon kiln guardian', image: 'kintsugi-koi-studio.webp',
       summary: 'Follow a streamed tool call from its first broken character to the receipt for one festival lamp.',

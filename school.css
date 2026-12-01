@@ -1,0 +1,408 @@
+@font-face {
+  font-family: Nunito;
+  src: url(assets/nunito.ttf);
+  font-weight: 200 1000;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  background: #faf3e2;
+  color: #233f35;
+  font:
+    620 1rem/1.48 Nunito,
+    'Avenir Next',
+    system-ui,
+    sans-serif;
+}
+a {
+  color: #205747;
+  text-underline-offset: 3px;
+}
+header,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  background: #284d3f;
+  color: #fff7da;
+  padding: 0.75rem max(3.5vw, calc((100vw - 1210px) / 2));
+}
+header a,
+footer a {
+  color: inherit;
+}
+header nav,
+.choices,
+.jump,
+.refs,
+.chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+header nav {
+  gap: 1rem;
+}
+header nav a[aria-current='page'] {
+  text-decoration-thickness: 3px;
+}
+.brand {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  white-space: nowrap;
+  font:
+    bold 1.3rem Georgia,
+    serif;
+  text-decoration: none;
+}
+.brand img {
+  width: 30px;
+}
+main {
+  max-width: 1250px;
+  padding: 0 clamp(0.75rem, 3vw, 2rem);
+  margin: 1rem auto 2.1rem;
+}
+footer {
+  justify-content: center;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  line-height: 1.12;
+  margin: 0 0 0.4em;
+}
+h1 {
+  font-size: clamp(2.5rem, 5.7vw, 5.2rem);
+}
+h2 {
+  font-size: clamp(1.7rem, 3.15vw, 2.65rem);
+}
+h3 {
+  font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+}
+p {
+  margin: 0.4rem 0 0.85rem;
+}
+.eyebrow,
+.unit summary small {
+  display: block;
+  color: #7d5329;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+  font-weight: 950;
+}
+.hero {
+  min-height: clamp(325px, 33vw, 440px);
+  display: flex;
+  align-items: center;
+  padding: clamp(1.2rem, 4.2vw, 3.6rem);
+  border: 3px solid #af966e;
+  border-radius: 21px;
+  background:
+    linear-gradient(90deg, #f7e6c3ed 0%, #f9eac9c9 30%, transparent 65%),
+    url(assets/bakery-agent-school.webp) center 56% / cover;
+  box-shadow: 0 6px 0 #dfd1b7;
+}
+.hero > div {
+  max-width: min(49%, 33rem);
+}
+.hero h1 {
+  color: #234237;
+  letter-spacing: -0.035em;
+}
+.hero p:not(.eyebrow) {
+  font-size: clamp(1rem, 1.65vw, 1.25rem);
+  line-height: 1.4;
+}
+.cta,
+.subcta,
+button {
+  border: 2px solid #43664c;
+  border-radius: 10px;
+  padding: 0.55rem 0.82rem;
+  display: inline-block;
+  font:
+    850 0.97rem/1.32 Nunito,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+  background: #fff6df;
+  color: #234737;
+  box-shadow: 0 2px 0 #bdad85;
+  touch-action: manipulation;
+}
+.cta,
+.primary {
+  background: #2c604b;
+  color: #fff6d6;
+}
+.hero .cta {
+  margin-top: 0.4rem;
+}
+button[aria-pressed='true'] {
+  background: #2f634f;
+  color: #fffae4;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #9e4c92;
+  outline-offset: 3px;
+}
+.intro,
+.benchgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+.intro,
+.panel,
+.tier,
+.pathhead {
+  margin: 1rem 0;
+  border: 1px solid #cebc96;
+  border-radius: 15px;
+  padding: clamp(1rem, 2.1vw, 1.8rem);
+  background: #fffbef;
+}
+.intro aside,
+.benchgrid aside,
+.assessment {
+  background: #eef0d9;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+}
+.rolegrid,
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.7rem;
+}
+.rolegrid article,
+.books article {
+  border: 1px solid #d6c39d;
+  border-top: 4px solid #7b9877;
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  background: #fff8e8;
+}
+.rolegrid small,
+.intro small,
+.note,
+.unit summary small {
+  color: #535a45;
+}
+.note {
+  font-size: 0.9rem;
+  margin: 0.7rem 0 0;
+}
+.flowstrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+}
+.flowstrip button {
+  font-size: 0.86rem;
+  padding: 0.37rem 0.5rem;
+}
+.feedback {
+  margin: 0.65rem 0;
+  background: #f8eaca;
+  border-left: 4px solid #b98739;
+  padding: 0.6rem 0.8rem;
+}
+.bench {
+  border-top: 5px solid #427853;
+  scroll-margin-top: 10px;
+}
+.benchgrid article {
+  min-width: 0;
+}
+.benchgrid aside {
+  align-self: start;
+}
+.chips span {
+  border-radius: 20px;
+  background: #fff9da;
+  border: 1px solid #bbc29d;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.81rem;
+}
+.log {
+  padding-left: 1.2rem;
+  font-size: 0.89rem;
+}
+.log li {
+  margin: 0.28rem 0;
+}
+.choices {
+  margin: 0.65rem 0;
+}
+.pathhead {
+  background: #f1edce;
+}
+.jump a,
+.ref {
+  display: inline-block;
+  padding: 0.3rem 0.48rem;
+  border: 1px solid #becea9;
+  border-radius: 8px;
+  text-decoration: none;
+  background: #f1f4de;
+  font-size: 0.87rem;
+}
+.jump a {
+  font-weight: 850;
+}
+.unit {
+  border-top: 1px solid #d3c3a0;
+  padding: 0.25rem 0;
+}
+.unit summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  padding: 0.55rem 0.2rem;
+}
+.unit summary strong {
+  font-size: 1.14rem;
+}
+.unit summary > span:last-child {
+  white-space: nowrap;
+  font-size: 0.82rem;
+}
+.unit summary > span:last-child:after {
+  content: ' ▾';
+}
+.unitbody {
+  padding: 0.3rem 0.6rem 0.7rem;
+}
+.stops li {
+  padding: 0.17rem 0;
+}
+.assessment p {
+  margin: 0.15rem 0;
+}
+.refs {
+  margin: 0.6rem 0;
+}
+.tier {
+  scroll-margin-top: 12px;
+}
+.tierhead p {
+  max-width: 65rem;
+}
+.books h3 {
+  font-size: 1.16rem;
+}
+.books p {
+  font-size: 0.92rem;
+}
+.books small {
+  display: block;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #233e36;
+  color: #fff1d0;
+  padding: 0.7rem 0.85rem;
+  border-radius: 9px;
+  font:
+    0.87rem/1.45 ui-monospace,
+    monospace;
+}
+.subcta {
+  font-size: 0.9rem;
+}
+.unitbody b {
+  color: #626334;
+}
+@media (max-width: 760px) {
+  .intro,
+  .benchgrid {
+    grid-template-columns: 1fr;
+  }
+  .hero > div {
+    max-width: 60%;
+  }
+  .hero {
+    background-position: 65% center;
+  }
+  .rolegrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .intro aside {
+    padding: 0.65rem 0.8rem;
+  }
+  .intro {
+    gap: 0.55rem;
+  }
+  header nav {
+    gap: 0.3rem 0.65rem;
+    justify-content: flex-end;
+    font-size: 0.85rem;
+  }
+  .brand {
+    font-size: 1.12rem;
+  }
+}
+@media (max-width: 490px) {
+  header {
+    align-items: flex-start;
+    padding: 0.6rem;
+  }
+  .hero {
+    min-height: 355px;
+    padding: 1rem;
+    align-items: flex-start;
+    background:
+      linear-gradient(120deg, #fbebcdd9 25%, #f7e9c983 55%, transparent 80%),
+      url(assets/bakery-agent-school.webp) 60% center/cover;
+  }
+  .hero > div {
+    max-width: 84%;
+  }
+  .hero h1 {
+    font-size: 2.6rem;
+  }
+  .hero p:not(.eyebrow) {
+    font-size: 0.96rem;
+    max-width: 91%;
+  }
+  .rolegrid,
+  .books {
+    grid-template-columns: 1fr;
+  }
+  .rolegrid article {
+    padding: 0.6rem 0.7rem;
+  }
+  .unitbody {
+    padding: 0.2rem;
+  }
+  .unit summary strong {
+    font-size: 1rem;
+  }
+  .flowstrip {
+    gap: 0.15rem;
+  }
+  .flowstrip button {
+    padding: 0.33rem;
+    font-size: 0.79rem;
+  }
+}

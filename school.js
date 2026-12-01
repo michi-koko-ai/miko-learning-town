@@ -1,0 +1,439 @@
+(() => {
+  const root = document.getElementById('school'),
+    E = BakerySchool,
+    P = window.StudyPath,
+    saveKey = 'miko-agent-school-v1/';
+  const esc = (x) =>
+    String(x ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+  const entries = TownTrail.collect(
+      JSON.parse(document.getElementById('school-quests').textContent),
+    ),
+    byUrl = new Map(entries.map((e) => [e.url, e]));
+  let state,
+    flow = 0,
+    route = '';
+  function get(k) {
+    try {
+      return JSON.parse(localStorage.getItem(saveKey + k));
+    } catch {
+      return null;
+    }
+  }
+  function store(k, v) {
+    try {
+      localStorage.setItem(saveKey + k, JSON.stringify(v));
+    } catch {}
+  }
+  const btn = (a, l, cls = '') =>
+    '<button class="' + cls + '" data-action="' + a + '">' + esc(l) + '</button>';
+  const steps = [
+    [
+      'Goal',
+      'Koko asks for one sesame bun, only if the shop still has one. The goal gives the run a success condition.',
+    ],
+    [
+      'Model proposes',
+      'The model sees the goal and the old menu. It proposes read_stock("sesame"). A proposal by itself changes nothing in the shop.',
+    ],
+    [
+      'Harness checks',
+      'The harness checks the allowed tool and its arguments, then sends the request to the bakery. It also controls the turn budget and stopping rule.',
+    ],
+    [
+      'Tool observes',
+      'The stock tool reads the actual tray. It returns 1 or 0 as an observation, which goes back into the model’s context.',
+    ],
+    [
+      'Act or stop',
+      'With one bun, the model can request a reservation. With zero, it can stop and report sold out. A confirmed booking needs a receipt.',
+    ],
+    [
+      'Runtime resumes',
+      'If a worker stops after the bakery commits, the runtime resumes the saved run and reconciles the original order before the model answers.',
+    ],
+  ];
+  function reference(id) {
+    const r = P.sources[id];
+    return (
+      '<a class="ref" href="' +
+      esc(r.url) +
+      '" target="_blank" rel="noopener">' +
+      esc(r.type) +
+      ' · ' +
+      esc(r.title) +
+      ' ↗</a>'
+    );
+  }
+  function navTitle(k) {
+    document.querySelectorAll('header nav a').forEach((a) => {
+      if (a.getAttribute('href') === '#' + k) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  const useCases = {
+    support: [
+      'Customer support',
+      'A duplicate booking is reported. Read the two order records, ask which one the guest meant, then request an authorized correction and verify its receipt.',
+    ],
+    research: [
+      'Research',
+      'A reader asks whether the last ferry changed. Search current notices, compare dates and quote the matching notice. An agent can request more evidence when the notices disagree.',
+    ],
+    coding: [
+      'Coding',
+      'A test fails after a change. Inspect the failing case, propose a repair, run the tests and check the resulting diff before calling the task complete.',
+    ],
+  };
+  function first() {
+    navTitle('first-agent');
+    document.title = 'Build your first AI agent · Miko Town';
+    root.innerHTML =
+      '<section class="hero"><div><p class="eyebrow">Bakery Lane · Beginner</p><h1>Build your first AI agent</h1><p>A language model can write “your bun is reserved.” Koko needs the bakery to actually hold one. Build the system that can tell the difference.</p><a class="cta" href="#workbench">Go to the bakery workbench ↓</a></div></section><section class="intro"><div><h2>What is an agent?</h2><p>An <strong>AI agent</strong> is a system that pursues a goal by choosing actions, observing their results and deciding its next step. A language model can propose those actions. The surrounding software turns proposals into checked operations.</p><p><strong>Why use one?</strong> A travel helper may need to ask about allergies, check a live menu, then adapt when a shop sells out. A fixed reminder can use a schedule. Rewriting a sign can take one model response.</p></div><aside><h3>Your first mission</h3><p>' +
+      E.goal +
+      '</p><p><b>By the end</b> you can name the parts, trace a tool call, and prove what happened after an interruption.</p><small>No programming background needed for the game. The downloadable Python version uses the same bakery case.</small></aside></section><section class="panel"><h2>What problems can an agent solve?</h2><div class="choices" aria-label="Real-world examples">' +
+      Object.entries(useCases)
+        .map(
+          ([k, c]) =>
+            '<button data-case="' +
+            k +
+            '" aria-pressed="' +
+            (k === 'support') +
+            '">' +
+            c[0] +
+            '</button>',
+        )
+        .join('') +
+      '</div><p id="case-text" class="feedback" role="status">' +
+      useCases.support[1] +
+      '</p></section><section class="panel"><h2>See the whole system</h2><p>Follow one bakery request. Tool observations return to the model for another decision. The runtime supports the whole loop, including recovery if the worker stops. Select a step to see it happen.</p><div class="flowstrip" aria-label="Agent request flow">' +
+      steps
+        .map(([l], i) => '<button data-flow="' + i + '">' + (i + 1) + ' · ' + l + '</button>')
+        .join('<span aria-hidden="true">→</span>') +
+      '</div><p id="flow-text" class="feedback" role="status"></p><div class="rolegrid">' +
+      [
+        [
+          'Model',
+          'A language model learns patterns from examples during training. When you use it, it reads tokens (pieces of text) and predicts what to write next, including a proposed tool call.',
+          'Given a request and yesterday’s menu, propose checking stock.',
+        ],
+        [
+          'Harness',
+          'Code around the model that supplies context and tools, validates calls, feeds observations back and decides when to continue.',
+          'Accept a read_stock call for sesame. Reject an unknown tool.',
+        ],
+        [
+          'Tool',
+          'A callable operation that reads information or changes something in the world.',
+          'Read the tray or hold one bun and return a reservation receipt.',
+        ],
+        [
+          'Runtime',
+          'The execution environment and services that run the job over time. They can save state, cancel work and recover a stopped run.',
+          'After a disconnect, look up receipt BUN-7 using the original order ID.',
+        ],
+      ]
+        .map(
+          ([n, d, e]) =>
+            '<article><h3>' + n + '</h3><p>' + d + '</p><small>' + e + '</small></article>',
+        )
+        .join('') +
+      '</div><p class="note">These roles can live in the same program. In a larger system the harness can run on workers backed by a queue, durable store and tool services.</p></section><section id="workbench" class="panel bench" aria-label="Playable agent workbench"></section><section class="panel"><h2>Take the agent out of town</h2><p>The bakery game uses a scripted model so you can repeat both branches. The Python example exposes the model as a replaceable function and uses SQLite for the actual stock and receipt. Run it with Python 3.</p><pre>python3 bakery_agent.py --case available\npython3 bakery_agent.py --case empty</pre><a class="subcta" href="examples/bakery_agent.py" download>Download the runnable agent</a> <a href="#path">Open the full study path →</a></section>';
+    flowText();
+    bench();
+  }
+  function flowText() {
+    const el = document.getElementById('flow-text');
+    if (!el) return;
+    el.textContent = steps[flow][1];
+    root
+      .querySelectorAll('[data-flow]')
+      .forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.flow === flow)));
+  }
+  function bench() {
+    const s = state,
+      r = s.run,
+      el = document.getElementById('workbench');
+    if (!el) return;
+    let content = '';
+    if (s.mode === 'fit') {
+      const c = E.jobs[s.fit];
+      content =
+        '<h3>Choose the right kind of helper</h3><p>' +
+        esc(c.label) +
+        '</p><div class="choices">' +
+        btn('model', 'One model response') +
+        btn('workflow', 'Fixed workflow') +
+        btn('agent', 'Agent with tools') +
+        '</div><small>Case ' +
+        (s.fit + 1) +
+        ' of 3. Match the simplest approach that can complete this job.</small>';
+    } else if (s.mode === 'wire') {
+      const slot = E.roles[s.wired];
+      content =
+        '<h3>Wire the bakery agent</h3><p><b>Job ' +
+        (s.wired + 1) +
+        ' of 4.</b> ' +
+        esc(slot.task) +
+        '</p><div class="choices">' +
+        E.roles.map((r) => btn(r.key, r.name)).join('') +
+        '</div><p class="note">Wired so far · ' +
+        (E.roles
+          .slice(0, s.wired)
+          .map((r) => r.name)
+          .join(' → ') || 'empty workbench') +
+        '</p>';
+    } else if (s.mode === 'cases' || s.mode === 'graduate') {
+      content =
+        s.mode === 'graduate'
+          ? '<h3>First-agent badge earned</h3><p>You demonstrated a confirmed reservation and an honest sold-out answer. The runtime recovered the existing reservation after an interruption.</p><a class="cta" href="#path">Continue to the curriculum →</a>'
+          : '<h3>Run both live tray cases</h3><p>You wired the four parts. Choose the real stock for this run. Yesterday’s menu always says two buns. Check what tonight’s tool actually reports.</p>';
+      content +=
+        '<div class="choices">' +
+        ['available', 'empty']
+          .map((v, i) =>
+            btn(v, (s.completed.includes(v) ? '✓ ' : '') + (i ? 'Empty tray' : 'One bun left')),
+          )
+          .join('') +
+        '</div>';
+    } else if (r) {
+      const prompts = {
+        model: [
+          'Ask the model for its next step',
+          'It gets the goal and the observations collected so far.',
+        ],
+        tool: [
+          'Run the proposed tool',
+          'The harness checks the tool name and arguments before granting access.',
+        ],
+        recover: [
+          'Recover the interrupted order',
+          'The bakery committed the reservation. Its reply was lost before it entered the conversation.',
+        ],
+        verify: [
+          'Check the answer and stop',
+          'Confirm that the final answer agrees with the observations, then stop the loop.',
+        ],
+      };
+      const [head, detail] = prompts[r.phase];
+      content =
+        '<h3>' +
+        head +
+        '</h3><p>' +
+        detail +
+        '</p>' +
+        (r.pending ? '<pre>' + esc(JSON.stringify(r.pending, null, 2)) + '</pre>' : '') +
+        '<div class="choices">' +
+        btn(
+          r.phase,
+          {
+            model: 'Ask model',
+            tool: 'Validate and run tool',
+            recover: 'Find the original receipt',
+            verify: 'Verify answer and finish',
+          }[r.phase],
+          'primary',
+        ) +
+        (r.phase === 'recover'
+          ? btn('new-order', 'Retry under a new order ID')
+          : r.phase === 'model' && !r.observations.length
+            ? btn('guess', 'Try answering from yesterday’s menu')
+            : '') +
+        '</div>';
+    }
+    const phase = {
+      fit: '1 · Task selection',
+      wire: '2 · Components',
+      cases: '3 · Live runs',
+      run: '3 · Live runs',
+      graduate: '4 · Checkpoint',
+    }[s.mode];
+    el.innerHTML =
+      '<p class="eyebrow">Bakery workbench · ' +
+      phase +
+      '</p><h2>Can Koko count on this reservation?</h2><div class="benchgrid"><article>' +
+      content +
+      (s.feedback ? '<p class="feedback" role="status">' + esc(s.feedback) + '</p>' : '') +
+      '</article><aside><h3>Run notebook</h3>' +
+      (r
+        ? '<p class="chips"><span>Tray ' +
+          r.stock +
+          '</span><span>Model calls ' +
+          r.calls +
+          '</span><span>Receipt ' +
+          esc(r.receipt?.receipt || 'none') +
+          '</span></p><ol class="log">' +
+          r.trace.map((t) => '<li><b>' + esc(t.by) + '</b> ' + esc(t.text) + '</li>').join('') +
+          '</ol>'
+        : '<p>The notebook will record the model’s proposed calls, tool observations and final evidence. Your browser saves your progress.</p>') +
+      '</aside></div>';
+  }
+  const tierNames = ['Beginner', 'Intermediate', 'Advanced', 'Expert'];
+  function unitProgress(u) {
+    return u.stops.filter((s) => byUrl.get(s.url)?.done()).length;
+  }
+  function path(unitId) {
+    navTitle('path');
+    document.title = 'AI agent curriculum · Miko Town';
+    const introDone = get('graduated') === true,
+      next = P.units.find((u) => unitProgress(u) < u.stops.length);
+    let html =
+      '<section class="pathhead"><span class="eyebrow">Michi’s course map</span><h1>Learn to build AI agents</h1><p>Start with the bakery agent, then follow thirteen units from a single tool call to reliable multi-agent systems. Every unit pairs a real problem with playable practice, an assessment and original sources.</p><div class="choices"><a class="cta" href="' +
+      (!introDone ? '#first-agent' : next ? '#unit/' + next.id : '#library') +
+      '">' +
+      (!introDone
+        ? 'Start with the first agent'
+        : next
+          ? 'Resume ' + esc(next.title)
+          : 'Explore the research library') +
+      ' →</a><a class="subcta" href="#library">Browse sources</a></div></section><nav class="jump" aria-label="Curriculum tiers">' +
+      tierNames.map((n, i) => '<a href="#tier/' + i + '">' + n + '</a>').join('') +
+      '</nav>';
+    for (const [tier, t] of P.tiers.entries()) {
+      html +=
+        '<section class="tier" id="tier-' +
+        tier +
+        '"><div class="tierhead"><span class="eyebrow">Stage ' +
+        (tier + 1) +
+        '</span><h2>' +
+        tierNames[tier] +
+        '</h2><p><b>Capstone</b> ' +
+        esc(t.capstone) +
+        '</p></div>';
+      for (const u of P.units.filter((u) => u.tier === tier)) {
+        const n = unitProgress(u);
+        html +=
+          '<details class="unit" id="unit-' +
+          u.id +
+          '" ' +
+          (u.id === unitId ? 'open' : '') +
+          '><summary><span><small>Unit ' +
+          (P.units.indexOf(u) + 1) +
+          '</small><strong>' +
+          esc(u.title) +
+          '</strong></span><span>' +
+          n +
+          ' / ' +
+          u.stops.length +
+          ' stamps</span></summary><div class="unitbody"><p><b>Problem</b> ' +
+          esc(u.problem) +
+          '</p><p><b>Learning goal</b> ' +
+          esc(u.outcome) +
+          '</p><p><b>Example</b> ' +
+          esc(u.example) +
+          '</p><p><b>Before you start</b> ' +
+          esc(u.prerequisite) +
+          '</p><ol class="stops">' +
+          u.stops
+            .map((s) => {
+              const e = byUrl.get(s.url);
+              return (
+                '<li><a href="' +
+                esc(s.url.replace('#', '?study=' + u.id + '#')) +
+                '">' +
+                (e?.done() ? '✓ ' : '') +
+                esc(e?.title || s.url) +
+                '</a> · ' +
+                esc(s.action) +
+                '</li>'
+              );
+            })
+            .join('') +
+          '</ol><div class="assessment"><b>Prove you understand</b><p>' +
+          esc(u.mastery) +
+          '</p></div><p class="refs">' +
+          u.sources.map(reference).join(' ') +
+          '</p></div></details>';
+      }
+      html += '</section>';
+    }
+    root.innerHTML = html;
+    if (unitId)
+      requestAnimationFrame(() =>
+        document.getElementById('unit-' + unitId)?.scrollIntoView({ block: 'start' }),
+      );
+  }
+  function library() {
+    navTitle('library');
+    document.title = 'Courses and original sources · Miko Town';
+    const kinds = [...new Set(Object.values(P.sources).map((r) => r.type))];
+    root.innerHTML =
+      '<section class="pathhead"><span class="eyebrow">Koko’s bookshelf</span><h1>Courses and original sources</h1><p>Choose a source by what you want to understand. Each entry links back to the town units where you can practice it.</p><a href="#path">See the curriculum in order →</a></section>' +
+      kinds
+        .map(
+          (kind) =>
+            '<section class="tier"><h2>' +
+            esc(kind) +
+            '</h2><div class="books">' +
+            Object.entries(P.sources)
+              .filter(([, r]) => r.type === kind)
+              .map(
+                ([id, r]) =>
+                  '<article><h3><a href="' +
+                  esc(r.url) +
+                  '" target="_blank" rel="noopener">' +
+                  esc(r.title) +
+                  ' ↗</a></h3><p>' +
+                  esc(r.learn) +
+                  '</p><small>' +
+                  P.units
+                    .filter((u) => u.sources.includes(id))
+                    .map((u) => '<a href="#unit/' + u.id + '">' + esc(u.title) + '</a>')
+                    .join(' · ') +
+                  '</small></article>',
+              )
+              .join('') +
+            '</div></section>',
+        )
+        .join('');
+  }
+  function render() {
+    route = location.hash.slice(1) || 'first-agent';
+    if (route === 'library') {
+      library();
+      return;
+    }
+    if (route === 'path' || route.startsWith('unit/') || route.startsWith('tier/')) {
+      path(route.startsWith('unit/') ? route.slice(5) : '');
+      if (route.startsWith('tier/'))
+        requestAnimationFrame(() =>
+          document.getElementById('tier-' + route.slice(5))?.scrollIntoView(),
+        );
+      return;
+    }
+    first();
+    if (route === 'workbench')
+      requestAnimationFrame(() =>
+        document.getElementById('workbench')?.scrollIntoView({ block: 'start' }),
+      );
+  }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.case && useCases[b.dataset.case]) {
+      document.getElementById('case-text').textContent = useCases[b.dataset.case][1];
+      root
+        .querySelectorAll('[data-case]')
+        .forEach((el) => el.setAttribute('aria-pressed', String(el === b)));
+      return;
+    }
+    if (b.dataset.flow !== undefined) {
+      flow = Number(b.dataset.flow);
+      flowText();
+      return;
+    }
+    if (b.dataset.action && E.op(state, b.dataset.action)) {
+      store('moves', state.moves);
+      if (state.mode === 'graduate') store('graduated', true);
+      bench();
+      const next = root.querySelector('#workbench .choices button,#workbench .cta');
+      next?.focus({ preventScroll: true });
+    }
+  });
+  state = E.resume(get('moves'));
+  window.addEventListener('hashchange', render);
+  render();
+})();
