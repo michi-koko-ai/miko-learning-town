@@ -1,3 +1,160 @@
+.kit-tray {
+  margin: 0.55rem 0;
+  padding: 0.45rem 0.65rem;
+  background: #fff6df;
+  border: 1px solid #bda97b;
+  border-radius: 9px;
+}
+.kit-tray summary {
+  cursor: pointer;
+  color: #593d25;
+  font-weight: 800;
+  padding: 0.35rem 0;
+}
+.kit-tray summary span {
+  display: block;
+  margin-left: 1.1rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.kit-tray[open] summary {
+  border-bottom: 1px dashed #c9b48e;
+}
+.kit-content {
+  font-size: 0.91rem;
+}
+.kit-content p {
+  margin: 0.45rem 0;
+}
+.kit-content h4 {
+  margin: 0.65rem 0 0.4rem;
+  font-size: 1rem;
+}
+.kit-sockets,
+.kit-guesses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+.kit-tray button {
+  min-height: 42px;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #9f9271;
+  color: #453d31;
+  background: #fffdf4;
+  border-radius: 7px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.kit-sockets button {
+  border-left: 4px solid #56866d;
+}
+.kit-sockets small {
+  display: block;
+  font-size: 0.77rem;
+}
+.kit-tray button[aria-pressed="true"] {
+  background: #f0d694;
+  border-color: #84602c;
+}
+.kit-content .kit-feedback:not(:empty),
+.kit-commission {
+  padding: 0.55rem 0.7rem;
+  background: #e7efdf;
+  border-radius: 6px;
+}
+.kit-trace {
+  margin: 0.5rem 0 0.65rem;
+  padding-left: 1.6rem;
+}
+.kit-trace li {
+  padding: 0.14rem 0;
+}
+.kit-trace li::marker {
+  color: #476c56;
+  font-weight: 800;
+}
+.kit-tray :focus-visible {
+  outline: 3px solid #286190;
+  outline-offset: 2px;
+}
+.kit-route {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+  padding: 0.45rem 0.1rem;
+  margin: 0.4rem 0;
+  background: #fffdf3;
+  border-radius: 8px;
+}
+.kit-route li {
+  position: relative;
+  text-align: center;
+  min-width: 0;
+}
+.kit-route li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 67%;
+  width: 66%;
+  top: 0.72rem;
+  border-top: 2px dotted #ab9975;
+}
+.kit-route li span {
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  border-radius: 50%;
+  width: 1.55rem;
+  height: 1.55rem;
+  background: #ece6d6;
+  color: #5d554b;
+  font-weight: bold;
+}
+.kit-route [data-lamp="reached"] span {
+  background: #316644;
+  color: #fff;
+}
+.kit-route [data-lamp="stopped"] span {
+  background: #a33f3d;
+  color: #fff;
+}
+.kit-route b,
+.kit-route small {
+  display: block;
+  font-size: clamp(0.65rem, 2.1vw, 0.85rem);
+}
+.kit-route small {
+  font-weight: 450;
+  color: #605747;
+}
+.kit-prize {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+.kit-prize i {
+  width: 62px;
+  height: 62px;
+  display: block;
+  background: url(assets/koko-wave.webp) left center / 400% 100%;
+}
+.kit-prize b {
+  font-size: 1.65rem;
+  transform: rotate(-10deg);
+}
+.kit-stamps {
+  color: #5c543d;
+  font-weight: 750;
+}
+@media (min-width: 700px) {
+  .kit-sockets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 /* The register slip and the loop diagram stay next to the decision they inform. */
 #bench-start,
 .bench-picks button {
