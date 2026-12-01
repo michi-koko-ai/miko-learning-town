@@ -1,0 +1,93 @@
+[
+  {
+    "case": "event",
+    "signalsWhileWorkerStopped": [
+      [
+        "poster",
+        "Willow"
+      ],
+      [
+        "amend",
+        "Plum"
+      ],
+      [
+        "dock",
+        "Willow"
+      ],
+      [
+        "dock",
+        "Plum"
+      ],
+      [
+        "dock",
+        "Plum"
+      ]
+    ],
+    "whileStopped": {
+      "signalsAccepted": 5,
+      "timersFired": 0,
+      "activitiesCompleted": 0,
+      "receipts": 0
+    },
+    "result": "Ring Koko\u2019s bell at Plum",
+    "history": {
+      "WORKFLOW_EXECUTION_SIGNALED": 5,
+      "TIMER_STARTED": 0,
+      "TIMER_FIRED": 0,
+      "ACTIVITY_TASK_COMPLETED": 1,
+      "WORKFLOW_EXECUTION_COMPLETED": 1
+    },
+    "receipts": [
+      "Ring Koko\u2019s bell at Plum"
+    ]
+  },
+  {
+    "case": "timer",
+    "signalsWhileWorkerStopped": [],
+    "whileStopped": {
+      "signalsAccepted": 0,
+      "timersFired": 1,
+      "activitiesCompleted": 0,
+      "receipts": 0
+    },
+    "result": "Pack Mugi\u2019s gift",
+    "history": {
+      "WORKFLOW_EXECUTION_SIGNALED": 0,
+      "TIMER_STARTED": 1,
+      "TIMER_FIRED": 1,
+      "ACTIVITY_TASK_COMPLETED": 1,
+      "WORKFLOW_EXECUTION_COMPLETED": 1
+    },
+    "receipts": [
+      "Pack Mugi\u2019s gift"
+    ]
+  },
+  {
+    "case": "withdraw",
+    "signalsWhileWorkerStopped": [
+      [
+        "cancel",
+        ""
+      ],
+      [
+        "dock",
+        "Willow"
+      ]
+    ],
+    "whileStopped": {
+      "signalsAccepted": 2,
+      "timersFired": 0,
+      "activitiesCompleted": 0,
+      "receipts": 0
+    },
+    "result": "withdrawn",
+    "history": {
+      "WORKFLOW_EXECUTION_SIGNALED": 2,
+      "TIMER_STARTED": 0,
+      "TIMER_FIRED": 0,
+      "ACTIVITY_TASK_COMPLETED": 0,
+      "WORKFLOW_EXECUTION_COMPLETED": 1
+    },
+    "receipts": []
+  }
+]

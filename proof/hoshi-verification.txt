@@ -1,0 +1,26 @@
+Hoshi Wish Grove · release 90
+
+python3 build.py
+python3 proof/quality.py
+node proof/hoshi-engine.mjs
+ruff check --isolated --no-cache dist/examples/hoshi_worker.py
+
+The policy suite compares 12 watchers across 13 scripted bells and four due intentions.
+Two independent localhost Temporal servers produced the same three saved histories.
+With the worker stopped, five signals were accepted for the amended order and a timer
+fired for the gift. No issuing activity completed during the respective outage.
+The replacement worker issued the revised bell and the gift. The withdrawn wish
+produced no receipt. The separate SQLite ledger checks wish identity on issuance.
+
+Playwright traversed the physical door, sorted three memory slips, played three shifts,
+reloaded selected actions, tried incorrect timing, earned five charms, compared four
+watchers and followed the study unit and field letter on desktop and a 375px phone.
+The downloaded Python script matched the checked-in bytes. Running it on a new local
+Temporal server reproduced hoshi-runs.json. The town directory opened all 263 doors.
+See hoshi.mp4 for the recorded walkthrough.
+
+To reproduce the native check, install temporalio==1.37.0 into a Python 3.12 virtualenv.
+Set HOSHI_PYTHON to that environment's Python, TOWN_URL to the site, and provide
+Playwright and Chromium as in the other browser proofs. Run node proof/hoshi.cjs --live.
+The local Temporal example needs loopback access and the Temporal dev-server download
+on first use. Run the example with --out output.json to separate JSON from server logs.

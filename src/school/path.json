@@ -1151,6 +1151,42 @@
       "type": "university lecture",
       "url": "https://www.youtube.com/watch?v=risHwKeWbBM",
       "learn": "Work through the optimistic concurrency example. Predict which private observation is still usable at validation."
+    },
+    "hoshi_pm": {
+      "title": "PM-Bench · Evaluating Prospective Memory in LLM Agents",
+      "type": "conference paper",
+      "url": "https://arxiv.org/abs/2607.12385",
+      "learn": "Compare the ongoing activity with the delayed intentions. Track false alarms and missed cues separately."
+    },
+    "hoshi_pro": {
+      "title": "Prospective Memory for Proactive LLM Agents",
+      "type": "research preprint",
+      "url": "https://arxiv.org/abs/2611.05731",
+      "learn": "Distinguish retrieving a related intention from deciding that it is actionable now."
+    },
+    "hoshi_benchmark": {
+      "title": "PM-Bench · Authors’ released testbed",
+      "type": "research code",
+      "url": "https://github.com/genglinliu/PMBench",
+      "learn": "Inspect how a controlled event stream can test delayed tasks while ordinary work continues."
+    },
+    "hoshi_course": {
+      "title": "Temporal · Durable human-in-the-loop research application",
+      "type": "hands-on course",
+      "url": "https://learn.temporal.io/tutorials/ai/building-durable-ai-applications/human-in-the-loop/",
+      "learn": "Trace the wait, input signal and resumed workflow in the tutorial."
+    },
+    "hoshi_timers": {
+      "title": "Temporal Python · Durable timers",
+      "type": "official documentation",
+      "url": "https://docs.temporal.io/develop/python/timers",
+      "learn": "Predict what the service records when the timer expires while a worker is offline."
+    },
+    "hoshi_field": {
+      "title": "Temporal · Trusting AI agents, a reinsurance case study",
+      "type": "engineering blog",
+      "url": "https://temporal.io/blog/trusting-ai-agents-a-reinsurance-case-study",
+      "learn": "Locate the signal-driven human interaction in the implementation and identify where an activity runs."
     }
   },
   "units": [
@@ -1580,7 +1616,10 @@
         "hf_messages",
         "expel_experiences",
         "cs25_generalists",
-        "anthropic_evals"
+        "anthropic_evals",
+        "hoshi_pm",
+        "hoshi_pro",
+        "hoshi_benchmark"
       ],
       "labs": [
         {
@@ -1618,6 +1657,10 @@
         {
           "url": "guild.html#memory",
           "title": "Guard the tea ledger at the Pawprint Bridge Guild"
+        },
+        {
+          "url": "hoshi.html#grove",
+          "title": "Keep a future wish through three busy festival nights"
         }
       ],
       "reading": {
@@ -2005,7 +2048,10 @@
         "crane_course",
         "crane_isolation",
         "crane_aws",
-        "crane_lecture"
+        "crane_lecture",
+        "hoshi_course",
+        "hoshi_timers",
+        "hoshi_field"
       ],
       "labs": [
         {
@@ -2043,6 +2089,10 @@
         {
           "url": "cranegate.html#loft",
           "title": "Wind two agents’ turns and protect the last moon seat"
+        },
+        {
+          "url": "hoshi.html#grove",
+          "title": "Keep a future wish through three busy festival nights"
         }
       ],
       "reading": {

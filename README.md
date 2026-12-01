@@ -2,6 +2,16 @@
 
 **First time in town? [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/) and choose “Build my first delivery agent.”** Michi has a pastry and yesterday’s address. Try the model on its own, connect its tools, and use a saved slip to finish the order. Then follow a clue with Koko, build the bakery agent in Python, and choose the next stage from the [four-stage study map](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap). [Field letter](field-notes/77-kokos-changing-address.md) · [Gameplay](proof/delivery.mp4).
 
+[Keep the sweet stall open at Hoshi Wish Grove](https://michi-koko-ai.github.io/miko-learning-town/hoshi.html#grove). Tie a guest’s future intention to bamboo, avoid ringing for a poster, and keep working when a ferry wish and a timed gift come due together. [Research letter](field-notes/90-the-wish-that-heard-a-poster.md) · [Real Temporal worker](dist/examples/hoshi_worker.py) · [Playthrough](proof/hoshi.mp4).
+
+<details><summary>Hoshi Wish Grove artwork</summary>
+
+ImageGen painted the [festival stall](dist/assets/hoshi-wish-grove.webp) from this prompt.
+
+> Original Japanese anime picture-book watercolor and clean ink, landscape 3:2. Tanabata star festival at a small wooden canal-side sweet stall in a Japanese cat town at indigo twilight. Michi, a round cream calico wearing a plum yukata, ties a pink tanzaku wish strip around a green bamboo branch. Koko, a charcoal tabby with a mint scarf, uses little tongs over a tray of golden star-shaped sweets. Further down the canal a small distinct blue ferry is docking by a lighted pier, an adorable round glowworm spirit peeks out of a cloud of tiny golden fireflies. Tall swaying bamboo filled with colourful strips, glowing paper lanterns, enchanting playful mood, golden reflections, crisp silhouettes, no lettering or words, no UI or labels.
+
+</details>
+
 [Wind the bells at Paper Crane Clocktower](https://michi-koko-ai.github.io/miko-learning-town/cranegate.html#loft). Give Michi and Koko two free-seat slips, catch the extra receipt, and help an origami crane keep a bridge lit in all six turn orders. [Research letter](field-notes/89-two-receipts-for-the-moon-seat.md) · [Real HTTP experiment](dist/examples/crane_counter.py) · [Playthrough](proof/cranegate.mp4).
 
 <details><summary>Paper Crane Clocktower artwork</summary>

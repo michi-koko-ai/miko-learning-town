@@ -2364,5 +2364,14 @@
     "problem": "Both cats see a free seat. The board can change after either model has read it.",
     "mechanism": "Wind each cat’s read and decision separately. Check the observed version at the service and reconsider a rejected proposal.",
     "example": "Koko books seat v1. Michi’s v1 write gets 412 and her new read leads to the waitlist. On the roof both lamp decisions depend on the paired bridge state."
+  },
+  "hoshi.html#grove": {
+    "name": "Hoshi Wish Grove",
+    "area": "Hoshi Wish Grove",
+    "level": 1,
+    "goal": "Remember a future intention and act when its current cue becomes true.",
+    "problem": "Koko asks for a bell when the blue ferry docks. A poster mentions the same ferry while Michi is serving another guest.",
+    "mechanism": "Tie the action to a guest, pier and event or timer. Check amendments, cancellations and receipts while the stall keeps serving.",
+    "example": "The poster at Willow and a real docking at Plum can both remind Michi of the wish. Ring on the actual Willow docking and suppress its repeated report. If Koko changes to Plum first, the new pier controls the next decision."
   }
 }

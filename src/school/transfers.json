@@ -330,5 +330,9 @@
   "cranegate.html": {
     "problem": "Two scheduling agents look up the last available 10 a.m. appointment.",
     "transfer": "Carry the observed slot version into a conditional booking. After a conflict, fetch current availability and choose another time that fits the user’s request."
+  },
+  "hoshi.html": {
+    "problem": "A customer wants one notice when a parcel is ready for pickup. Marketing emails, amendments and repeated carrier scans arrive as well.",
+    "transfer": "Store the requested event with the order and recipient. Wake on a carrier update, recheck current instructions, then issue and record one notice. A time-only reminder also needs a timer."
   }
 }
