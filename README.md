@@ -30,7 +30,7 @@ Each act includes a worked example and an interactive flow. The [reading tent](h
 
 ## Canal Signal House and the game trail
 
-[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 113 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
+[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 117 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
 
 [Switch the canal rails](https://michi-koko-ai.github.io/miko-learning-town/signal.html) to dispatch 18 envelopes across five contracts. Compare two MCP revisions, route resources/prompts/tools, carry an opaque catalog cursor, resume an A2A task, and pick up the output artifact. The diagrams and fixture envelopes use version-pinned references. [Field letter](field-notes/07-a-postcard-with-two-protocols.md) · [Playthrough results](proof/signal-verification.txt) · [Gameplay film](proof/signal.mp4)
 
@@ -142,7 +142,7 @@ The first two commands return the same three facts. The third withholds publicat
 
 [Try three memory evaluation desks](https://michi-koko-ai.github.io/miko-learning-town/archive.html). Choose original evidence, swap search and reader independently, then score a six-case synthetic benchmark. Export the receipts to inspect what each reader received. [Field letter 14](field-notes/14-where-did-the-memory-go.md) · [Browser checks](proof/archive-verification.txt) · [Walkthrough](proof/archive.mp4).
 
-[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Harness builder, Memory keeper, Scout captain, Inference engineer, Trace keeper, Cache barista, Session projectionist, Tool contract smith, Social simulation keeper and Voice engineer each connect six games. Your next stop follows the completion records already in your passport.
+[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Harness builder, Memory keeper, Scout captain, Inference engineer, Trace keeper, Cache barista, Session projectionist, Tool contract smith, Social simulation keeper, Voice engineer and Agent training gardener each connect six games. Your next stop follows the completion records already in your passport.
 
 
 ## Firefly Ticket Office
@@ -203,3 +203,7 @@ node examples/project-cinema.cjs ~/Downloads/miko-cinema-reel.json
 ## Purrwave Radio
 
 [Take the microphone at Purrwave Radio](https://michi-koko-ai.github.io/miko-learning-town/radio.html). Tune a turn detector to a recorded hesitation, connect two voice architectures, overdub cat calls and manage three different interruption contracts. Both the visual timeline and the audio use the same locally synthesized clips. The duet exports an uncompressed WAV. The interruption desk exports the counters, events and separate booking receipt for each transport. [Voice engineer course](https://michi-koko-ai.github.io/miko-learning-town/journey.html#course-radio) · [Field letter 23](field-notes/23-the-note-nobody-heard.md) · [Browser checks](proof/radio-verification.txt) · [Gameplay film](proof/radio.mp4).
+
+## Reward Garden
+
+Michi’s guest ordered two seeds in bed B and none in protected bed A. Plant four different attempts, repair the rule that pays for an extra seed, and weigh each response against its peers. The greenhouse trains three small watering policies in your browser. Switch between their learned odds, test a new pot, and replay the exported ledger with `node examples/replay-garden.cjs miko-reward-garden.json`. [Play Reward Garden](https://michi-koko-ai.github.io/miko-learning-town/reward.html) · [Agent training gardener course](https://michi-koko-ai.github.io/miko-learning-town/journey.html#course-gardener) · [Field letter 24](field-notes/24-the-mint-that-stayed-dry.md) · [Browser verification](proof/reward-verification.txt) · [Walkthrough](proof/reward.mp4)

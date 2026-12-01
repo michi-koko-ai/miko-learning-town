@@ -1,0 +1,17 @@
+{
+  "example": "Two identical meter readings earn Fern two points while the mint stays at 20. Follow one update from the reward rule to a new watering habit.",
+  "stages": [
+    {
+      "label": "Score the pots",
+      "detail": "At equal odds, a fixed pour, a measured pour and two reads earn 0, 1 and 2 read points. Their expected reward is 1."
+    },
+    {
+      "label": "Update the odds",
+      "detail": "The double-read logit rises by (1/3) × (2 − 1). Recomputing the probabilities makes two meter readings more likely."
+    },
+    {
+      "label": "Open fresh soil",
+      "detail": "After four exact updates, only the measured pour succeeds on both new soils. The read-paid policy assigns that recipe 15.4% probability."
+    }
+  ]
+}
