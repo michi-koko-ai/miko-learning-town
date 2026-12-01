@@ -59,7 +59,11 @@ packed = json.dumps(payload, ensure_ascii=False, separators=(',',':')).replace('
 trail = [{k: q[k] for k in ('id','title','concept','district')} for q in quests]
 catalog_scripts = ['playhouse-data', 'harbor-missions', 'midway-lessons', 'dream-book', 'signal-contracts', 'trials-book', 'maker-book', 'archive-book', 'oven-book', 'orchard-book', 'stacks-book', 'costume-book', 'ticket-book', 'tram-book', 'trace-book', 'cafe-book', 'cinema-book', 'jelly-book', 'picnic-book', 'radio-book', 'reward-book', 'lighthouse-book', 'puppet-book', 'mill-book', 'prism-book', 'flight-book', 'news-book', 'clue-book', 'port-book', 'lantern-book', 'bazaar-book', 'onsen-book', 'post-book', 'dome-book', 'bento-book', 'vector-book', 'kite-book', 'koi-book', 'lake-book', 'trail-catalog']
 
-letters = sorted((ROOT/'field-notes').glob('[0-9]*.md'))
+def letter_number(path):
+    return path.name.split('-', 1)[0]
+
+
+letters = sorted((ROOT/'field-notes').glob('[0-9]*.md'), key=lambda path: int(letter_number(path)))
 series_cards = []
 for letter_index, path in enumerate(letters):
     def inline(line):
@@ -69,8 +73,8 @@ for letter_index, path in enumerate(letters):
         def link(m):
             label, url=m.groups()
             public_root = 'https://michi-koko-ai.github.io/miko-learning-town/'
-            if re.fullmatch(r'[0-9]{2}-[a-z0-9-]+\.md', url):
-                url = 'field-note-' + url[:2] + '.html'
+            if re.fullmatch(r'[0-9]+-[a-z0-9-]+\.md', url):
+                url = 'field-note-' + letter_number(Path(url)) + '.html'
             elif url.startswith(public_root):
                 url = url[len(public_root):]
                 if not url or url.startswith('#'):
@@ -89,7 +93,7 @@ for letter_index, path in enumerate(letters):
         else:
             result.append('<p>'+inline(block)+'</p>')
     header='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+html.escape(title)+' · Miko Town</title><link rel="stylesheet" href="town.css"><main class="article"><a href="index.html#guide">‹ Field Guide</a>'
-    number = path.name[:2]
+    number = letter_number(path)
     tea_tray = dict(example='Pip asks for caffeine-free tea. Fit the request, today’s menu and a reply into four spaces.', stages=[
         dict(label='Question · 1', detail='Pip asks which tea on the current menu is caffeine-free.'),
         dict(label='Menu · 2', detail='The current menu lists mint as caffeine-free.'),
@@ -106,9 +110,9 @@ for letter_index, path in enumerate(letters):
     result.insert(3,diagram)
     nav = ['<a href="letters.html">All letters</a>']
     if letter_index:
-        nav.insert(0, '<a href="field-note-'+letters[letter_index-1].name[:2]+'.html">Previous letter</a>')
+        nav.insert(0, '<a href="field-note-'+letter_number(letters[letter_index-1])+'.html">Previous letter</a>')
     if letter_index+1 < len(letters):
-        nav.append('<a href="field-note-'+letters[letter_index+1].name[:2]+'.html">Next letter</a>')
+        nav.append('<a href="field-note-'+letter_number(letters[letter_index+1])+'.html">Next letter</a>')
     (DIST/('field-note-'+number+'.html')).write_text(header+''.join(result)+'<nav aria-label="Series navigation">'+' · '.join(nav)+'</nav></main></html>')
     headline=path.read_text().splitlines()[0].split(' · ',1)[-1]
     series_cards.append('<li><a href="field-note-'+number+'.html"><span>Letter '+number+'</span><strong>'+html.escape(headline)+'</strong><p>'+html.escape(model['example'])+'</p></a></li>')

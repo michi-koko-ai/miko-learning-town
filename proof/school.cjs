@@ -166,11 +166,11 @@ const course = require('../src/school/path.json'),
     const slow = await firstVisit.newPage();
     let resumeGuide;
     const gate = new Promise(resolve => { resumeGuide = resolve; });
-    await slow.route('**/school-guides.js', async route => {
+    await slow.route('**/school-guides.js*', async route => {
       await gate;
       await route.continue();
     });
-    const requested = slow.waitForRequest('**/school-guides.js');
+    const requested = slow.waitForRequest('**/school-guides.js*');
     const navigation = go(slow, 'walk.html');
     try {
       await requested;

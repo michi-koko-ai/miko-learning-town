@@ -1439,6 +1439,36 @@
       "type": "hands-on learning track",
       "url": "https://developers.openai.com/tracks/building-agents",
       "learn": "Trace instructions, tool access and execution boundaries in a provider-backed agent after trying the local courier."
+    },
+    "hyakume_replay": {
+      "title": "LangGraph · Use time travel",
+      "type": "framework documentation",
+      "url": "https://docs.langchain.com/oss/python/langgraph/use-time-travel",
+      "learn": "Locate the checkpoint in relation to a tool. Predict which nodes will execute again."
+    },
+    "hyakume_academy": {
+      "title": "LangChain Academy · Time travel notebook",
+      "type": "instructor notebook",
+      "url": "https://github.com/langchain-ai/langchain-academy/blob/main/module-3/time-travel.ipynb",
+      "learn": "Inspect a saved state, replay a step and fork a graph from an edited value."
+    },
+    "hyakume_stanford": {
+      "title": "Stanford CS224G · Agent orchestration and workflow design",
+      "type": "lecture slides",
+      "url": "https://web.stanford.edu/class/cs224g/lectures/CS%20224G%202026%20Lecture%207%20-%20Agent%20Orchestration%20%26%20Workflow%20Design.pdf",
+      "learn": "Use the state-management lecture to sketch tools and checkpoints for a two-step job."
+    },
+    "hyakume_appworld": {
+      "title": "Trivedi et al. · AppWorld",
+      "type": "research paper",
+      "url": "https://aclanthology.org/2024.acl-long.850/",
+      "learn": "Compare final application state with the user’s requested change and check for additional effects."
+    },
+    "hyakume_stripe": {
+      "title": "Stripe · Idempotent requests",
+      "type": "API documentation",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "learn": "Inspect API v1 key retention and how the server responds to changed parameters."
     }
   },
   "units": [
@@ -1829,7 +1859,10 @@
         "suirin_gemini",
         "parade_sse",
         "parade_bg",
-        "parade_resume"
+        "parade_resume",
+        "hyakume_replay",
+        "hyakume_academy",
+        "hyakume_stanford"
       ],
       "labs": [
         {
@@ -1879,6 +1912,10 @@
         {
           "url": "shigure.html#stage",
           "title": "Recover the missing cue at Shigure Drum Parade"
+        },
+        {
+          "url": "hyakume.html#stage",
+          "title": "Direct the Hundred Lantern checkpoint play"
         }
       ],
       "reading": {
@@ -2182,7 +2219,10 @@
         "karakuri_rx",
         "karakuri_ms",
         "karakuri_loop",
-        "karakuri_queries"
+        "karakuri_queries",
+        "hyakume_appworld",
+        "hyakume_stripe",
+        "aws_idempotency"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -2240,6 +2280,10 @@
         {
           "url": "karakuri.html#bench",
           "title": "Diagnose a clockwork courier at Karakuri Repair Shop"
+        },
+        {
+          "url": "hyakume.html#stage",
+          "title": "Compare the agent’s replay with the receipt rail"
         }
       ],
       "question": "How can you tell whether a change really helped?",

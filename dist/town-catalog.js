@@ -1485,7 +1485,7 @@ const TramBook = {
       x: 21,
       y: 25,
       angle: -138,
-      pages: ['dream', 'stacks', 'archive', 'picnic', 'lighthouse', 'catacomb', 'post', 'vector', 'shrine', 'tsukimi', 'furin', 'washi', 'ume', 'echoden', 'hoshi', 'kasane'],
+      pages: ['dream', 'stacks', 'archive', 'picnic', 'lighthouse', 'catacomb', 'post', 'vector', 'shrine', 'tsukimi', 'furin', 'washi', 'ume', 'echoden', 'hoshi', 'kasane', 'hyakume'],
     },
     works: {
       name: 'Bluebell Works',
@@ -5469,6 +5469,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Hundred Lantern Playhouse', 'Inspect, replay and fork an agent checkpoint without losing track of tool effects', 'Hundred Lantern Playhouse', 1,
+      ['Memory', 'Harnesses'], 'hyakume.html#stage', () => raw('miko-hyakume-stage-v1')?.earned?.includes('reader'));
     add('Karakuri Repair Shop', 'Find the broken agent component using a trace and a checked receipt', 'Karakuri Repair Shop', 0,
       ['Foundations', 'Evaluation'], 'karakuri.html#bench', () => raw('miko-karakuri-repair-v1')?.earned?.includes('dispatch'));
     add('Shigure Drum Parade', 'Recover a streamed agent result from its saved position', 'Shigure Drum Parade', 1,

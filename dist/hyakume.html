@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#28273d" />
+    <title>Hundred Lantern Playhouse · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Stage a checkpoint replay with Michi and Koko. Predict which agent tools run again and what happens to a real delivery receipt."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="hyakume.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=100"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="hyakume.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#stage">Skip to stage</a>
+    <header>
+      <a class="brand" href="walk.html">🐾 Miko Town</a>
+      <nav aria-label="Theatre navigation">
+        <a href="walk.html">Town streets</a
+        ><a href="school.html#unit/route-04">Study path</a>
+      </nav>
+    </header>
+    <main id="stage">
+      <section class="cover" aria-labelledby="title">
+        <div class="cover-copy">
+          <p class="eyebrow">Willow Quarter · Paper theatre</p>
+          <h1 id="title">Hundred Lantern Playhouse</h1>
+          <p>
+            Koko delivered a moon lantern to Pine. The festival desk has since
+            moved to Willow.
+            <strong
+              >If she opens the old job, which part will run again?</strong
+            >
+          </p>
+          <p>
+            You’ll learn to inspect, replay and branch an agent’s saved work.
+            Ring the stage bell to see what its tools actually do.
+          </p>
+          <a class="cta" href="#play">Take the stage ↓</a>
+        </div>
+        <img
+          src="assets/hundred-lantern.webp"
+          width="1280"
+          height="720"
+          alt="Michi lifts a shadow puppet and Koko rings a brass bell in a lantern-lit paper theatre. A playbook, green register and string of receipts sit on the stage."
+        />
+      </section>
+      <details class="primer">
+        <summary>Watch one worked example with Michi</summary>
+        <p>
+          A runtime manages a running job. It can save a <b>checkpoint</b>, a
+          snapshot of the case at a particular step. A tool can also change
+          something outside that case.
+        </p>
+        <ol>
+          <li>
+            <b>First performance.</b> The lookup returns Pine. The delivery tool
+            sends the lantern there and the keeper hangs a Pine receipt.
+          </li>
+          <li>
+            <b>The world changes.</b> The keeper moves the live register entry
+            to Willow. The old page still says Pine.
+          </li>
+          <li>
+            <b>Read the page.</b> Michi inspects the saved case. She sees Pine
+            without calling either tool. The audience still has a single Pine
+            receipt.
+          </li>
+        </ol>
+        <a href="walk.html?lesson=workbench"
+          >New to models and tools? Build the lunchbox agent</a
+        >
+      </details>
+      <section id="play" class="paper">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Tonight’s programme</p>
+            <h2>Direct the shadow players</h2>
+          </div>
+          <output id="count">0 / 6 lanterns</output>
+        </div>
+        <nav id="acts" aria-label="Choose an act"></nav>
+        <article class="bill">
+          <p class="eyebrow" id="tier">Beginner · Act 1</p>
+          <h3 id="act-title" tabindex="-1">The folded page</h3>
+          <p id="lesson">
+            Inspection reads a checkpoint, the runtime’s saved record of a job.
+          </p>
+          <p>
+            <b>Your mission</b>
+            <span id="task"
+              >Show Koko yesterday’s saved desk without running a tool or
+              issuing a new receipt.</span
+            >
+          </p>
+        </article>
+        <p id="ticket">
+          B17 · Moon lantern · Originally delivered to Pine. Today’s register
+          lists Willow.
+        </p>
+        <fieldset id="controls" disabled>
+          <legend>Set the performance</legend>
+          <div id="cue-rail" role="group" aria-label="Place a stage cue">
+            <span>Place the moon cue</span>
+          </div>
+          <div class="inputs">
+            <label>Counter rule<select id="counter"></select></label>
+          </div>
+          <p id="fork-note" hidden></p>
+          <div class="inputs">
+            <label
+              >Will lookup run again?<select id="read">
+                <option value="">Predict the lookup</option>
+                <option value="yes">Yes, read today’s register</option>
+                <option value="no">No new lookup</option>
+              </select></label
+            ><label
+              >What will the counter do?<select id="effect">
+                <option value="">Predict the receipt</option>
+              </select></label
+            >
+          </div>
+        </fieldset>
+        <div class="boards" aria-label="Case, live world and delivery effects">
+          <div>
+            <small>Original saved page</small
+            ><strong id="original">Pine</strong>
+          </div>
+          <div>
+            <small>Live register</small><strong id="live">Willow</strong>
+          </div>
+          <div><small>Case on stage</small><strong id="case">—</strong></div>
+          <div>
+            <small>Audience receipt rail</small
+            ><strong id="rail">1 · Pine</strong>
+          </div>
+        </div>
+        <div class="timeline" aria-label="Runtime and tools">
+          <span data-stop="case">① Open a case</span><b>→</b
+          ><span data-stop="register">② Look up</span><b>→</b
+          ><span data-stop="counter">③ Deliver</span>
+        </div>
+        <div
+          class="puppet-stage"
+          id="puppet-stage"
+          data-scene="waiting"
+          aria-hidden="true"
+        >
+          <div class="moon"></div>
+          <div class="bridge"></div>
+          <img
+            id="baku-puppet"
+            hidden
+            src="assets/baku-paper-puppet.webp"
+            width="330"
+            height="220"
+            alt=""
+          />
+          <span class="shadow-player">🐈</span
+          ><span class="station s1">Casebook</span
+          ><span class="station s2">Register</span
+          ><span class="station s3">Counter</span>
+        </div>
+        <div class="actions">
+          <button id="bell" class="cta" disabled>♧ Ring the stage bell</button
+          ><button id="hint" disabled>Ask Michi for a hint</button
+          ><button id="reset" hidden>Rewind this rehearsal</button>
+        </div>
+        <p id="hint-text"></p>
+        <p id="status" role="status">
+          Setting the stage. You can read Michi’s worked example while the paper
+          players arrive.
+        </p>
+        <noscript>Enable JavaScript to direct a performance.</noscript>
+        <div class="record">
+          <h3>What happened on stage?</h3>
+          <ol id="events">
+            <li>
+              The original delivery left one Pine receipt before this rehearsal.
+            </li>
+          </ol>
+          <p id="outcome" aria-live="polite"></p>
+        </div>
+        <div class="actions">
+          <button id="next" hidden class="cta">Next act →</button
+          ><button id="pin" hidden>Pin this performance</button>
+        </div>
+      </section>
+      <section class="paper" id="album">
+        <p class="eyebrow">Michi’s theatre notebook</p>
+        <h2>Compare two performances</h2>
+        <p>
+          Pin two runs using the same order to compare the calls and receipts.
+          Each rehearsal starts with its original delivery.
+        </p>
+        <div id="pins">Your pinned performances will appear here.</div>
+      </section>
+      <aside id="reward" class="paper reward" hidden>
+        <img
+          src="assets/baku-paper-puppet.webp"
+          width="165"
+          height="110"
+          alt="An indigo paper Baku with a receipt in its curled trunk"
+        />
+        <div>
+          <p class="eyebrow">Six lanterns lit</p>
+          <h2>Baku joins your troupe</h2>
+          <p>
+            You caught the difference between a second call and a second
+            delivery. The keeper lets you keep the little paper player.
+          </p>
+          <a
+            download="baku-paper-puppet.webp"
+            href="assets/baku-paper-puppet.webp"
+            >Keep the Baku puppet</a
+          >
+        </div>
+      </aside>
+      <div data-lesson-guide></div>
+      <footer>
+        <a href="field-note-100.html">The hundredth field letter and sources</a
+        ><a download href="examples/hundred_lantern_rehearsal.py"
+          >Download the LangGraph rehearsal</a
+        ><a href="karakuri.html#bench">Visit the courier repair shop</a>
+      </footer>
+    </main>
+  </body>
+</html>

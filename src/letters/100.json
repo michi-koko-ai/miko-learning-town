@@ -1,0 +1,25 @@
+{
+  "example": "Yesterday B17 went to Pine. Today’s register says Willow. Can a runtime replay the lookup without repeating a delivery?",
+  "stages": [
+    {
+      "label": "Save",
+      "detail": "Koko reads Pine, delivers there and hangs one receipt. The checkpoint after lookup retains Pine."
+    },
+    {
+      "label": "Move the desk",
+      "detail": "The festival keeper changes the live B17 register to Willow. The first audience receipt stays on the rail."
+    },
+    {
+      "label": "Choose a cue",
+      "detail": "Inspect the old page to make no calls. Replay before lookup to read Willow, or replay after lookup to reuse Pine."
+    },
+    {
+      "label": "Fork",
+      "detail": "Edit a copy of the saved page to Plum. Only delivery runs on this branch. The original checkpoint still says Pine."
+    },
+    {
+      "label": "Check effects",
+      "detail": "The append-only counter creates another receipt. A counter that checks the order and destination reuses an exact match or refuses the changed request."
+    }
+  ]
+}

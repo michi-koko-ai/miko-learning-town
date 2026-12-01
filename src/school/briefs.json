@@ -2445,5 +2445,14 @@
     "problem": "Koko requests fan F16 and the courier signs for red fan F61. A signed delivery can still leave the guest holding the wrong prop.",
     "mechanism": "Follow the model decision, tool invocation, saved observation and receipt check. Pin an observed step, change one rule and compare the original and fresh outcomes.",
     "example": "The register names Plum. The drawer contains F61, which shares the requested red paint. Change the receipt check to compare serials. The courier now leaves F61 with the keeper and records a mismatch."
+  },
+  "hyakume.html#stage": {
+    "name": "Hundred Lantern Playhouse",
+    "goal": "Predict which tools run again when an agent resumes a saved job",
+    "area": "Hundred Lantern Playhouse",
+    "level": 1,
+    "problem": "Koko delivered a lantern to Pine. The live register now says Willow. Replaying yesterday’s job could send a second lantern.",
+    "mechanism": "Move the stage cue to inspect a checkpoint, replay before or after lookup, or edit a branch. Ring each tool into the scene and check the audience’s receipt rail.",
+    "example": "Replay after lookup. The saved page still says Pine, so only delivery runs. An append-only counter hangs a second Pine receipt. A counter matching the same order and desk returns the original receipt."
   }
 }

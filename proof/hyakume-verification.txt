@@ -1,0 +1,26 @@
+Hundred Lantern Playhouse · 1 December 2026
+
+Local acceptance
+Chromium at 1140 × 820 (keyboard) and 375 × 812 (touch). Started on Bakery Lane, found the physical Willow Quarter theatre door, entered the playhouse, compared two pinned performances, refreshed during a replay and returned to the same earned town stamp. The native details element showed all three worked steps while the game module was deliberately held. All six acts passed. An incorrect prediction and an incompatible cue received specific feedback and no lantern. In the final act, an append-only counter hung both Reed and Cedar. The matching counter refused the changed M42 request and retained the Reed receipt. The Baku bowed, the six-lantern reward unlocked and the downloaded file was a WebP. Both phones and desktops downloaded and executed the published-style Python program.
+
+Native cross-check
+LangGraph 1.2.24 and langgraph-checkpoint 4.3.2. Two seeded orders × four checkpoint operations × two counter rules. Compared the complete tool-call list, original checkpoint, live directory, active case, returned result and final SQLite delivery rows for all 16 browser-model performances. The native experiment executes the graph with an in-memory checkpointer and stores its external register and receipt rail in SQLite. Each rehearsal starts from an independently seeded world.
+
+Town and journal
+272 physical lesson arrivals and their worked examples and course assignments passed local town checks. All 93 game pages kept a tram return ticket. Four curriculum tiers, thirteen units and 226 source entries. The existing Bakery Lane school and Karakuri Repair Shop playthroughs passed. The generated journal has 100 distinct letter links. Verified 98 → 99 → 100, 100 → 99 and that the original letter 10 remains accessible. Checked the rendered desktop and phone screenshots and the captioned 1140 × 820 H.264 gameplay recording.
+
+Commands
+python3 build.py
+python3 proof/quality.py
+ruff check --no-cache dist/examples/hundred_lantern_rehearsal.py
+node --check dist/hyakume.mjs
+node --check dist/hyakume-engine.mjs
+node proof/hyakume-engine.mjs
+node proof/hyakume.cjs
+node proof/study-doors.cjs --live
+node proof/school.cjs --live
+node proof/tram.cjs --live
+node proof/karakuri.cjs --live
+git diff --check
+
+Set LANGGRAPH_PYTHON to an interpreter with langgraph installed for the native comparison and downloaded example. TOWN_URL selects a running town site. The playhouse itself runs locally in the browser and needs no API keys.
