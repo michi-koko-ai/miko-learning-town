@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#173e39" />
+    <title>Inari Mask Atelier · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Help Michi and Koko fill fox-mask orders. Learn which facts a tool can supply, which choices belong to a guest, and how an MCP form travels."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="inari.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=101"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="inari.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#counter">Skip to the counter</a>
+    <header>
+      <a class="brand" href="walk.html">🐾 Miko Town</a>
+      <nav aria-label="Atelier navigation">
+        <a href="#counter">Day shift</a><a href="#night">Night shift</a
+        ><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main id="counter">
+      <section class="cover">
+        <div>
+          <p class="eyebrow">Bakery Lane · Festival mask shop</p>
+          <h1>Inari Mask Atelier</h1>
+          <p>
+            A guest asks for a fox mask. There are two pickup desks.
+            <strong
+              >Which facts can Michi look up, and which choice belongs to the
+              guest?</strong
+            >
+          </p>
+          <p>
+            Learn how an AI agent asks for missing information through a tool.
+            Carry its form from keeper to keeper, then open the receipt book to
+            see what was reserved.
+          </p>
+          <a class="cta" id="open" href="#shift">Open the mask counter ↓</a>
+        </div>
+        <img
+          src="assets/inari-counter.webp"
+          width="1280"
+          height="720"
+          alt="Michi keeps the blue river rack and Koko keeps the green hill rack while a festival guest presents a blank ticket for a fox mask."
+        />
+      </section>
+      <details class="primer">
+        <summary>Follow one complete order with Koko</summary>
+        <ol>
+          <li>
+            <b>Goal.</b> A guest wants a fox mask. Both desks have stock. Their
+            slip leaves pickup blank.
+          </li>
+          <li>
+            <b>Model and harness.</b> The model proposes a reservation. The
+            harness, the code running the agent, sends its tool call with the
+            pickup field empty.
+          </li>
+          <li>
+            <b>Tool and guest.</b> The reservation tool knows the stock. It
+            sends a form through Michi’s interface. The guest picks Hill.
+          </li>
+          <li>
+            <b>Finish.</b> The tool checks Hill, makes one reservation and
+            returns a receipt. The agent can now tell the guest exactly where to
+            go.
+          </li>
+        </ol>
+        <p>
+          This exchange is called <b>elicitation</b>. The game uses a scripted
+          proposal so you can change its arguments and see every message.
+        </p>
+        <a href="walk.html?lesson=workbench"
+          >Build an agent from its parts on Bakery Lane</a
+        >
+      </details>
+      <section class="paper" id="shift" tabindex="-1">
+        <div class="bar">
+          <div>
+            <p class="eyebrow">Day shift</p>
+            <h2>Fit the order slip</h2>
+          </div>
+          <output id="stamps">0 / 10 mask seals</output>
+        </div>
+        <label class="choose"
+          >Call a guest<select id="tickets" disabled>
+            <option>First ticket · E</option>
+          </select></label
+        >
+        <div class="slip">
+          <small id="difficulty">Beginner · Read the guest’s words</small>
+          <blockquote id="request">
+            “Reserve a fox mask at the River desk, please.”
+          </blockquote>
+          <p id="mission">
+            Carry the named pickup into the tool call. Check whether River has a
+            mask.
+          </p>
+        </div>
+        <div class="racks" aria-label="Stock at two desks">
+          <div>
+            <span>≋ River rack</span
+            ><strong id="river-stock">Uninspected</strong>
+          </div>
+          <button id="stock" disabled>Pull stock cord</button>
+          <div>
+            <span>⌁ Hill rack</span><strong id="hill-stock">Uninspected</strong>
+          </div>
+        </div>
+        <fieldset id="setup" disabled>
+          <legend>Prepare the reservation call</legend>
+          <div id="args" role="group" aria-label="Choose the pickup argument">
+            <span>What did the guest authorize?</span>
+          </div>
+          <label
+            >How the form travels<select id="mode">
+              <option value="auto">Returned form · 2026</option>
+              <option value="legacy">Nested form · 2025</option>
+            </select></label
+          >
+          <code id="call-preview" aria-label="Proposed tool call"
+            >Choose the pickup argument</code
+          >
+          <p id="transport">
+            The 2026 tool can return a form request. The client sends the answer
+            on a new call.
+          </p>
+          <button class="cta" id="seal" disabled>
+            Fold the call into an envelope
+          </button>
+        </fieldset>
+        <section class="mail" aria-labelledby="route-title">
+          <p class="eyebrow">Live message route</p>
+          <h3 id="route-title">Pass the envelope</h3>
+          <p id="prompt">
+            Choose a pickup argument to begin. The first call travels from
+            Michi’s interface to the reservation tool.
+          </p>
+          <div id="envelope" draggable="false" aria-hidden="true">
+            ✉ <span>Unfolded slip</span>
+          </div>
+          <div id="stations" aria-label="Send the envelope to a station"></div>
+          <p class="feedback" id="message" role="status">
+            Opening the shop. The worked example is ready to read.
+          </p>
+          <div class="metrics" aria-label="What has happened">
+            <div><small>Tool starts</small><b id="entries">0</b></div>
+            <div><small>Guest questions</small><b id="questions">0</b></div>
+            <div><small>Reservations</small><b id="reserved">0</b></div>
+          </div>
+          <div class="buttons">
+            <button id="guide" disabled>Ask Koko for directions</button
+            ><button id="auto" hidden>Follow the rest of this route</button>
+          </div>
+          <ol id="trace" aria-label="Message history"></ol>
+          <details id="code-window">
+            <summary>See the Python behind this step</summary>
+            <p id="code-title">
+              The client sends the arguments to the reservation tool.
+            </p>
+            <pre><code id="python">Loading the counter program…</code></pre>
+            <a href="examples/inari_mask_counter.py" download
+              >Keep the runnable source</a
+            >
+          </details>
+          <div id="receipt" class="receipt" hidden></div>
+          <div class="buttons">
+            <button id="next" class="cta" hidden>Call the next guest →</button
+            ><button id="again" hidden>Reopen this ticket</button>
+          </div>
+        </section>
+        <noscript>Enable JavaScript to serve a guest.</noscript>
+      </section>
+      <section class="paper night" id="night">
+        <div class="fox-keeper">
+          <img
+            id="fox"
+            src="assets/inari-two-tails.webp"
+            width="168"
+            height="144"
+            alt="A red fox holding a brass punch and a voucher on each tail"
+          />
+          <div>
+            <p class="eyebrow">Expert · The two-tailed fox</p>
+            <h2>Catch the double punch</h2>
+            <p>
+              The night keeper trades one paper voucher for each reserved mask.
+              A trickster moved the brass punch. If a tool starts twice or a
+              guest declines, will the voucher rail still match the book?
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>See how the two form routes differ</summary>
+          <p>
+            <b>2025 nested form</b> Tool starts → interface asks guest → reply
+            returns to the waiting tool → result.
+          </p>
+          <p>
+            <b>2026 returned form</b> Tool starts → input required → interface
+            asks guest → tool starts again with the reply → result.
+          </p>
+          <p>
+            Count entries, forms and reservations separately. The two protocol
+            revisions use different server code. One accepted form can lead to
+            one reservation in both.
+          </p>
+        </details>
+        <fieldset id="boss" disabled>
+          <legend>Place the brass punch</legend>
+          <div
+            id="punches"
+            role="group"
+            aria-label="Choose the voucher punch position"
+          ></div>
+          <p>
+            Predict the number of vouchers the chosen rule prints for each
+            guest.
+          </p>
+          <div class="predictions" id="forecasts"></div>
+          <button id="test" class="cta" disabled>Run the night shift</button>
+        </fieldset>
+        <p id="night-note" role="status">
+          Find one broken placement, then fit and verify a working one.
+        </p>
+        <div id="audit"></div>
+        <details id="full" hidden>
+          <summary>Inspect all twenty night orders</summary>
+          <div id="audit-table"></div>
+        </details>
+        <div id="print" class="reward" hidden>
+          <h3>The fox returns the brass punch</h3>
+          <p>
+            You proved that every voucher has a matching reservation. The
+            keepers have a festival print for your collection.
+          </p>
+          <a
+            class="cta"
+            href="assets/inari-counter.webp"
+            download="michi-koko-mask-atelier.webp"
+            >Keep the festival print</a
+          >
+        </div>
+      </section>
+      <div data-lesson-guide></div>
+      <footer>
+        <a href="field-note-101.html">Field letter and sources</a
+        ><a href="examples/inari_mask_counter.py" download
+          >Download the MCP counter</a
+        ><a href="umbrella.html#stand">Visit the umbrella stand</a>
+      </footer>
+    </main>
+  </body>
+</html>
