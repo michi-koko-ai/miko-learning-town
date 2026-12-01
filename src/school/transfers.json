@@ -286,5 +286,9 @@
   "kagura.html": {
     "problem": "A support host can ask a specialist for one figure or transfer a continuing customer conversation.",
     "transfer": "Use a nested tool call for an internal finding. When the specialist owns the customer relationship, preserve the routing state across user turns and check the actual speaker."
+  },
+  "ume.html": {
+    "problem": "A support helper needs the revised pickup desk when a customer returns after a worker restart.",
+    "transfer": "Reopen the authorized conversation in persistent storage. Inspect the exact history the runtime supplies and check that it includes the latest relevant update."
   }
 }

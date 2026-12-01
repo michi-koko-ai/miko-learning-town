@@ -1,0 +1,10 @@
+{
+  "example": "Yesterday Koko’s coat moved from Cedar 2 to Plum 7. Where can Michi find that update after a new shift begins?",
+  "stages": [
+    {"label":"File both tickets","detail":"The winter visit contains the first ticket, the updated ticket and a bakery greeting, each followed by a clerk acknowledgment."},
+    {"label":"Restart the worker","detail":"Six messages were available on the live slate. When that process exits, the new in-memory session opens empty. The file still holds the winter visit."},
+    {"label":"Open a visit","detail":"Winter ends at Plum 7. Spring ends at Reed 9. A valid key can still refer to the wrong conversation."},
+    {"label":"Frame the evidence","detail":"The newest two winter items concern the buns. Adding only those items to the question leaves both hook numbers out of the model input."},
+    {"label":"Follow the update","detail":"A selector can include just the newest winter ticket plus the new question. Michi reads Plum 7 from those two items."}
+  ]
+}

@@ -2,6 +2,16 @@
 
 **First time in town? [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/) and choose “Build my first delivery agent.”** Michi has a pastry and yesterday’s address. Try the model on its own, connect its tools, and use a saved slip to finish the order. Then follow a clue with Koko, build the bakery agent in Python, and choose the next stage from the [four-stage study map](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap). [Field letter](field-notes/77-kokos-changing-address.md) · [Gameplay](proof/delivery.mp4).
 
+[Open Ume Cloakroom](https://michi-koko-ai.github.io/miko-learning-town/ume.html#counter). Help Michi find Koko’s winter coat after a restart. Test a cabinet, two visit keys and four reading frames against sixteen recorded SDK runs. Earn the Plum Key by returning the spring coat with a one-slip allowance. Resize the moth’s paper frame to discover exactly when the winter update first reaches the model. [Field letter](field-notes/79-six-slips-in-the-plum-drawer.md) · [Python experiment](dist/examples/ume_sessions.py) · [Gameplay](proof/ume.mp4).
+
+<details><summary>Ume Cloakroom artwork and prompt</summary>
+
+The built-in ImageGen tool painted the [cloakroom backdrop](dist/assets/ume-cloakroom.webp) from this prompt.
+
+> Illustration-story. Landscape 3:2 original Japanese storybook anime game background. A blue dawn at a cozy Kyoto bakery cloakroom. Michi, a round cream calico in an indigo apron, leans over a wooden counter to read an unfolded ticket. Koko, a small charcoal tabby with a moss scarf, presents a plum-blossom key. Behind them are a honey-colored tansu chest with brass pulls and a chalk slate. An indigo winter coat, a cream paper umbrella and tiny sleepy moth bring the room to life. Warm bread on a shelf, plum blossoms through the window, hand-painted watercolor and fine ink, soft golden reflected light. Compose both cats large and readable in center, sufficient margin for a web crop. No words, numbers, labels, interface, logos or watermarks.
+
+</details>
+
 [Direct a show at Kagura Mask Stage](https://michi-koko-ai.github.io/miko-learning-town/kagura.html#stage). Pass a cue card or a microphone, repair two interrupted conversations and match three guest requests to evidence from eight OpenAI Agents SDK and Google ADK rehearsals. [Field letter](field-notes/78-who-keeps-the-microphone.md) · [Runnable experiment](dist/examples/kagura_stage.py) · [Gameplay](proof/kagura.mp4).
 
 <details><summary>Kagura stage artwork and prompt</summary>

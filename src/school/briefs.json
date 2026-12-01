@@ -2230,5 +2230,14 @@
     "problem": "Koko promised to fit the guest’s mask. After intermission Michi answers even though the old transcript still exists.",
     "mechanism": "Pass the question card or microphone, follow the runner’s calls, and repair the starting agent or session that routes the follow-up.",
     "example": "In the OpenAI handoff run, starting Michi again with the saved transcript gives the fitting question to Michi. Starting result.last_agent with the same transcript gives it to Koko."
+  },
+  "ume.html#counter": {
+    "name": "Ume Cloakroom",
+    "area": "Ume Cloakroom",
+    "level": 1,
+    "goal": "Distinguish saved conversation history from the messages a model receives after a restart.",
+    "problem": "Koko’s coat moved and the bakery closed. A new worker can open the wrong visit or miss the updated ticket.",
+    "mechanism": "Change the storage, visit key and history selection. Inspect the drawer and the recorded input side by side.",
+    "example": "Koko’s winter file holds six messages. Reading the latest two sends a greeting and an acknowledgment. Selecting her newest desk ticket sends Plum 7 alongside the question."
   }
 }

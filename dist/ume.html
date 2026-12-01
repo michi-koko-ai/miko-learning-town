@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ume Cloakroom · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Help Michi find Koko’s coat. Learn what survives a restart, how a session is chosen, and which saved messages enter a model call."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="ume.css" />
+    <link rel="preload" as="image" href="assets/ume-cloakroom.webp" />
+    <script type="module" src="ume.mjs"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#bench-anchor">Skip to the counter</a>
+    <header>
+      <a href="walk.html"
+        ><img src="assets/paw.png" alt="" /> Miko Learning Town</a
+      >
+      <nav>
+        <a href="walk.html#at/ume.html%23counter">Willow Quarter</a
+        ><a href="school.html#unit/route-05">Memory course</a>
+      </nav>
+    </header>
+    <main id="counter">
+      <section class="welcome">
+        <div class="portrait">
+          <img
+            src="assets/ume-cloakroom.webp"
+            alt="At dawn, Michi looks up from a paper ticket as Koko holds out her plum key in the bakery cloakroom."
+          />
+        </div>
+        <div class="invitation">
+          <p class="kicker">Willow Quarter · Session memory</p>
+          <h1>Ume Cloakroom</h1>
+          <p>
+            Koko lost her coat hook number. Yesterday she told Michi, then the
+            bakery closed. <strong>Can a new shift find the right coat?</strong>
+          </p>
+          <p>
+            You’ll learn three decisions behind an agent’s memory: where to save
+            messages, which conversation to reopen, and which saved messages to
+            send to the model.
+          </p>
+          <a class="jump" href="#bench-anchor">Take the counter key ↓</a>
+        </div>
+      </section>
+      <details id="night">
+        <summary>Peek at last night’s ticket before the shift changes</summary>
+        <p id="warm">Opening the evening ledger…</p>
+      </details>
+      <section
+        class="counter"
+        id="bench-anchor"
+        aria-labelledby="shift-title"
+        tabindex="-1"
+      >
+        <div class="passbook">
+          <span id="shift-number">Opening the shutters…</span
+          ><span id="passport"></span>
+        </div>
+        <h2 id="shift-title" tabindex="-1">The morning shift</h2>
+        <p id="story" class="story"></p>
+        <p id="goal" class="objective"></p>
+        <div id="tasks"></div>
+        <details id="claim-stub">
+          <summary>Read Koko’s claim stubs before you predict</summary>
+          <div id="stubs"></div>
+          <p>
+            The clerk acknowledged each slip. A chat about the bakery buns
+            followed the move.
+          </p>
+        </details>
+        <form id="bench" hidden>
+          <div class="stations" id="stations"></div>
+          <fieldset class="hooks">
+            <legend>Predict Michi’s reply</legend>
+            <div id="predictions"></div>
+          </fieldset>
+          <button class="bell" id="ring" type="submit">
+            Ring the morning bell
+          </button>
+        </form>
+        <p id="load-message" role="status"></p>
+        <div id="report" hidden>
+          <h3 id="report-title" tabindex="-1"></h3>
+          <p id="feedback" role="status"></p>
+          <p id="reason"></p>
+          <div class="evidence">
+            <section>
+              <h4 id="stored-title"></h4>
+              <ol id="stored"></ol>
+            </section>
+            <span class="arrow" aria-hidden="true">→</span>
+            <section>
+              <h4 id="input-title"></h4>
+              <ol id="input"></ol>
+            </section>
+          </div>
+          <button type="button" id="adjust">Adjust the counter ↑</button>
+        </div>
+        <button type="button" id="next" hidden>Open the next shift</button>
+        <div id="prize" hidden>
+          <h3>✿ Plum Key earned</h3>
+          <p>
+            Both of Koko’s coats made it home. Reopen any shift or change every
+            control at the free counter to inspect all sixteen mornings.
+          </p>
+          <div id="replay"></div>
+          <section class="loom" aria-labelledby="loom-title">
+            <h3 id="loom-title">The slip moth’s ribbon</h3>
+            <p>
+              Fit a paper frame around the end of the winter drawer. This frame
+              can take only consecutive recent items. Find the smallest width
+              that still returns Plum 7. Test that width and its smaller
+              neighbor to prove the boundary.
+            </p>
+            <label for="width">Frame width in earlier messages</label>
+            <input id="width" type="range" min="1" max="6" value="1" /><output
+              id="width-count"
+              for="width"
+            ></output>
+            <ol
+              id="ribbon-slips"
+              aria-label="Winter drawer from oldest to newest"
+            ></ol>
+            <button type="button" id="inspect-window">Read this window</button>
+            <button type="button" id="tie-ribbon">Tie the ribbon here</button>
+            <p id="window-result" role="status"></p>
+            <p id="ribbon-earned"></p>
+          </section>
+        </div>
+      </section>
+      <section class="how">
+        <h2>From a conversation to one reply</h2>
+        <ol class="flow">
+          <li>
+            <b>Write</b><span>File the guest’s messages in a session.</span>
+          </li>
+          <li>
+            <b>Reopen</b><span>Use the visit key after a worker restarts.</span>
+          </li>
+          <li>
+            <b>Select</b
+            ><span>Put history and the new question in the model input.</span>
+          </li>
+          <li>
+            <b>Answer</b><span>Read the evidence the model received.</span>
+          </li>
+        </ol>
+        <p>
+          A support helper faces the same problem when a guest changes a pickup
+          desk and writes back the next day. A recent greeting can push that
+          update out of a short reading window.
+        </p>
+      </section>
+      <details class="sourcebook">
+        <summary>Run the real memory experiment</summary>
+        <p>
+          OpenAI Agents SDK 0.26.1 saved the messages in SQLite. One Python
+          process filed the tickets and exited. A second process reopened a copy
+          of the evening file for each paper-cabinet test. Each slate starts
+          with an empty in-memory database in the new process. Both keys are
+          visits by the same fictional guest.
+        </p>
+        <p>
+          The scripted model reads the last desk ticket it receives. It asks for
+          the ticket when none arrives. The game replays its recorded inputs and
+          replies. The counts describe message items. The scripted replies let
+          you test how the SDK assembles an input.
+        </p>
+        <p>
+          Try the two-message frame on your own agent. Give
+          <code>agent</code> your model adapter, then reopen the winter session
+          with the same file path after restarting Python. Predict which two
+          earlier items reach it.
+        </p>
+        <pre><code>session = SQLiteSession("winter", "cloakroom.db")
+result = await Runner.run(
+    agent, "Which hook is on my latest ticket?",
+    session=session,
+    run_config=RunConfig(session_settings=SessionSettings(limit=2)),
+)</code></pre>
+        <p>
+          Run the full experiment, then try a single width. Compare the returned
+          input array at limits 3 and 4. The recorded clerk can answer only when
+          a ticket reaches that array.
+        </p>
+        <pre><code>python -m pip install openai-agents==0.26.1
+python ume_sessions.py
+python ume_sessions.py --limit 3</code></pre>
+        <p>
+          Use Python 3.12. The experiment checks sixteen morning arrangements,
+          six reading windows and the warm evening control. Its model calls run
+          offline.
+        </p>
+        <p>
+          <a href="examples/ume_sessions.py" download
+            >Download the Python experiment</a
+          >
+          ·
+          <a href="examples/ume-runs.json" download
+            >Download the exact call sheets</a
+          >
+        </p>
+      </details>
+      <div data-lesson-guide></div>
+      <footer>
+        <a href="field-note-79.html">Read Koko’s cloakroom letter and sources</a
+        ><a href="school.html#unit/route-05">Return to the memory unit</a>
+      </footer>
+    </main>
+  </body>
+</html>

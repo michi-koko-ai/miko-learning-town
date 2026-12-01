@@ -961,6 +961,24 @@
       "type": "author talk",
       "url": "https://www.youtube.com/watch?v=j_mtwQiaLGU",
       "learn": "Hear the framework’s co-creator describe how multi-agent conversations are organized."
+    },
+    "sdk_session_window": {
+      "title": "OpenAI Agents SDK · Session history and retrieval limits",
+      "type": "official SDK guide",
+      "url": "https://openai.github.io/openai-agents-python/sessions/#limiting-retrieved-history",
+      "learn": "Compare a file-backed session, an item limit and a custom history selector. Check the model input after a restart."
+    },
+    "sqlite_in_memory": {
+      "title": "SQLite · In-memory databases",
+      "type": "official database guide",
+      "url": "https://www.sqlite.org/inmemorydb.html",
+      "learn": "Explain why reopening a private in-memory database with the same name supplies no earlier items."
+    },
+    "hf_messages": {
+      "title": "Hugging Face Agents Course · Messages and Special Tokens",
+      "type": "course lesson",
+      "url": "https://huggingface.co/learn/agents-course/en/unit1/messages-and-special-tokens",
+      "learn": "Follow a user message and assistant reply into a conversation. Count items before investigating how a model tokenizes them."
     }
   },
   "units": [
@@ -1352,9 +1370,16 @@
         "hf_bpe",
         "lg_checkpoints",
         "late_chunks",
-        "jina_chunks"
+        "jina_chunks",
+        "sdk_session_window",
+        "sqlite_in_memory",
+        "hf_messages"
       ],
       "labs": [
+        {
+          "title": "Open Koko’s ticket drawer in a new worker at Ume Cloakroom",
+          "url": "ume.html#counter"
+        },
         {
           "url": "shrine.html#shrine",
           "title": "Trace a forgotten nickname at Forget-Me-Not Paper Shrine"
