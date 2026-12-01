@@ -1,0 +1,282 @@
+#breakfast {
+  width: min(850px, calc(100% - 1.2rem));
+  max-height: 90dvh;
+  box-sizing: border-box;
+  padding: 0;
+  border: 2px solid #755038;
+  border-radius: 20px;
+  background: #fff8e8;
+  color: #3b362d;
+  box-shadow: 0 18px 70px #271c27aa;
+  text-align: left;
+}
+#breakfast::backdrop {
+  background: rgb(37 42 50 / 0.69);
+}
+.breakfast-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 0.8rem 1.1rem;
+  border-bottom: 1px solid #bb9673;
+  background: #f5dec1;
+}
+.breakfast-top h2,
+.breakfast-turn h3 {
+  font-family: Georgia, serif;
+  color: #633b2a;
+  text-wrap: balance;
+  margin: 0.15rem 0;
+  line-height: 1.09;
+}
+.breakfast-top h2 {
+  font-size: clamp(1.25rem, 3vw, 1.85rem);
+}
+.breakfast-top span,
+.breakfast-chapter,
+.breakfast-docket > span {
+  color: #805538;
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+#breakfast-close {
+  border: 1px solid #a08266;
+  color: #63452f;
+  background: #fff6dc;
+  border-radius: 18px;
+  padding: 0.46rem 0.75rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+#breakfast-game {
+  padding: clamp(0.75rem, 2vw, 1.2rem);
+}
+.breakfast-spread {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: clamp(0.85rem, 2vw, 1.35rem);
+  align-items: start;
+}
+.breakfast-counter {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #eed3a7;
+  border: 1px solid #c1a181;
+}
+.breakfast-art {
+  width: 100%;
+  height: clamp(165px, 17vw, 225px);
+  object-fit: cover;
+  object-position: 56% 54%;
+  display: block;
+}
+.breakfast-docket {
+  position: absolute;
+  bottom: 0.55rem;
+  left: 0.6rem;
+  display: grid;
+  padding: 0.38rem 0.62rem;
+  background: #fff8ddeb;
+  border: 1px dashed #a78149;
+  border-radius: 7px;
+  color: #5b3c22;
+}
+.breakfast-docket strong {
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1.15;
+}
+.breakfast-docket small {
+  font-size: 0.76rem;
+}
+.breakfast-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+.breakfast-facts span {
+  background: #f3e8d0;
+  border-radius: 8px;
+  padding: 0.42rem 0.55rem;
+  font-size: 0.78rem;
+  color: #68513a;
+}
+.breakfast-facts b {
+  display: block;
+  font-size: 0.94rem;
+  color: #413b2b;
+}
+.breakfast-turn h3 {
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  margin: 0.3rem 0 0.5rem;
+}
+.breakfast-turn p {
+  line-height: 1.42;
+  margin: 0.25rem 0 0.65rem;
+}
+.breakfast-choices {
+  display: flex;
+  gap: 0.46rem;
+  flex-wrap: wrap;
+}
+.breakfast-action,
+.school-arrival .breakfast-launch {
+  cursor: pointer;
+  background: #315e48;
+  color: #fff8da;
+  border: 1px solid #2a493a;
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 800;
+  padding: 0.58rem 0.75rem;
+  line-height: 1.2;
+}
+.breakfast-action.secondary {
+  background: #fcf0d4;
+  color: #62452e;
+  border-color: #b99d72;
+}
+.school-links .first-cta {
+  background: transparent;
+  color: #295542;
+  box-shadow: none;
+  padding: 0;
+  text-decoration: underline;
+}
+#breakfast .breakfast-hint {
+  font-weight: 700;
+  color: #763e28;
+  font-size: 0.9rem;
+  margin-top: 0.62rem;
+}
+.breakfast-hint:empty {
+  display: none;
+}
+.breakfast-route {
+  margin-top: 1rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid #bfc8a7;
+  background: #eef1dd;
+}
+.breakfast-route ol {
+  padding: 0;
+  margin: 0.35rem 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  list-style: none;
+}
+.breakfast-route li {
+  background: #fff9e8;
+  border-radius: 8px;
+  padding: 0.25rem 0.47rem;
+  font-weight: 750;
+  color: #385446;
+  font-size: 0.82rem;
+  border: 1px solid #c1ceb4;
+}
+.breakfast-route li[aria-current='step'] {
+  background: #305743;
+  color: #fff7d7;
+  border-color: #305743;
+}
+.breakfast-route small {
+  color: #4c5846;
+}
+.breakfast-trace {
+  padding: 0.65rem 0.15rem 0;
+}
+.breakfast-trace summary {
+  cursor: pointer;
+  color: #3c5846;
+  font-weight: 800;
+}
+.breakfast-trace ol {
+  padding-left: 1.2rem;
+}
+.breakfast-trace li,
+.breakfast-trace p {
+  margin: 0.38rem 0;
+  font-size: 0.88rem;
+}
+.breakfast-school,
+.breakfast-trace a {
+  color: #285643;
+  font-weight: 750;
+}
+.breakfast-pin {
+  display: inline-grid;
+  place-content: center;
+  width: 1.45em;
+  height: 1.45em;
+  margin-right: 0.3em;
+  background: #eab94f;
+  border: 3px double #a87132;
+  border-radius: 50%;
+  color: #76451e;
+  font-size: 0.78em;
+  vertical-align: middle;
+}
+#breakfast button:focus-visible,
+#breakfast summary:focus-visible,
+#breakfast a:focus-visible {
+  outline: 3px solid #835693;
+  outline-offset: 2px;
+}
+@media (max-width: 620px) {
+  #breakfast {
+    max-height: 94dvh;
+  }
+  .breakfast-top {
+    padding: 0.55rem 0.72rem;
+  }
+  .breakfast-spread {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .breakfast-art {
+    height: clamp(85px, 23vw, 135px);
+    object-position: 50% 49%;
+  }
+  .breakfast-docket {
+    bottom: 0.28rem;
+    left: 0.38rem;
+    padding: 0.18rem 0.43rem;
+  }
+  .breakfast-docket > span {
+    font-size: 0.61rem;
+  }
+  .breakfast-docket strong {
+    font-size: 0.98rem;
+  }
+  .breakfast-docket small {
+    font-size: 0.66rem;
+  }
+  .breakfast-facts {
+    margin-top: 0.25rem;
+  }
+  .breakfast-facts span {
+    display: flex;
+    gap: 0.35rem;
+    align-items: baseline;
+    padding: 0.25rem 0.4rem;
+  }
+  .breakfast-facts b {
+    font-size: 0.8rem;
+  }
+  .breakfast-turn p {
+    font-size: 0.95rem;
+  }
+  .breakfast-route {
+    margin-top: 0.65rem;
+  }
+}
