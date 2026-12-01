@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#21545a" />
+    <title>Fūrin Wind-Chime School · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <link rel="stylesheet" href="furin.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="furin-data.js"></script>
+    <script defer src="furin-engine.js"></script>
+    <script defer src="furin.js"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="School navigation">
+        <a href="school.html#unit/route-01">Beginner study path</a
+        ><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main id="stand">
+      <p class="eyebrow">Beginner · Examples, model weights and memory</p>
+      <h1>Fūrin Wind-Chime School</h1>
+      <p class="lead">
+        Four glass bells, one little fox, and a tune that changes its meaning at sundown. Help Michi
+        and Koko read fresh examples, keep a rehearsal page, and call the fox to the right perch.
+      </p>
+      <section class="stage" aria-label="Concert">
+        <div class="scene">
+          <img
+            src="assets/furin-school.webp"
+            alt="Michi plays under four painted summer wind chimes while Koko and a fox spirit practice beside the river."
+          /><span id="award"></span>
+        </div>
+        <article class="request">
+          <span class="eyebrow" id="act-number"></span>
+          <h2 id="act-title"></h2>
+          <p id="objective"></p>
+          <div id="score"></div>
+          <button id="hear" type="button">♪ Hear the fox</button
+          ><small id="audio-status" role="status"
+            >You can play every round by reading the note pattern.</small
+          >
+        </article>
+      </section>
+      <section class="desk" aria-labelledby="desk-title">
+        <div class="desk-head">
+          <div>
+            <span class="eyebrow">Current session</span>
+            <h2 id="desk-title">Koko’s music stand</h2>
+          </div>
+          <span id="scope"></span>
+        </div>
+        <p id="proposal" aria-live="polite"></p>
+        <div class="actions">
+          <button data-action="rehearse">Ask Michi for today’s examples</button
+          ><button class="secondary" data-action="clear">Clear the stand</button>
+        </div>
+        <div id="page"></div>
+        <div class="memory">
+          <strong>Saved rehearsal pages</strong>
+          <div id="shelf"></div>
+          <button class="secondary" data-action="save">File this page in the notebook</button>
+        </div>
+        <h3>Ring a glass bell</h3>
+        <div id="bells"></div>
+        <p id="feedback" role="status"></p>
+        <details id="stamps" hidden>
+          <summary>Bell keeper’s receipts</summary>
+          <ol id="stamp-list"></ol>
+        </details>
+        <div class="actions">
+          <button data-action="next" hidden>Open the next session</button
+          ><button data-action="finish" hidden>Collect the Glass Fox Charm</button
+          ><button id="replay" class="secondary" hidden>Play a new concert</button>
+        </div>
+      </section>
+      <details class="bench" id="mixer">
+        <summary>Experiment with the same melody</summary>
+        <h2>What changed the prediction?</h2>
+        <p>
+          Keep the two jumps fixed. Change the rehearsal labels, the performance, or the distance
+          weights one at a time. The trained matcher uses four numbers to compare each labeled
+          example with the fox’s query.
+        </p>
+        <div class="controls">
+          <label
+            >Rehearsal labels<select id="lab-page">
+              <option value="brook">Brook</option>
+              <option value="lantern">Lantern</option>
+              <option value="none">Empty stand</option>
+            </select></label
+          ><label
+            >Matcher weights<select id="lab-model">
+              <option value="learned">Trained</option>
+              <option value="initial">Before training</option>
+            </select></label
+          ><label
+            >Fox’s note pattern<select id="lab-motif">
+              <option value="0">Rise, rise</option>
+              <option value="1">Fall, fall</option>
+              <option value="2">Rise, fall</option>
+              <option value="3">Fall, rise</option>
+            </select></label
+          ><label
+            >Starting pitch offset<input
+              id="pitch"
+              type="range"
+              min="-18"
+              max="18"
+              value="14" /><output for="pitch" id="pitch-out"></output></label
+          ><label
+            >Tempo<input id="tempo" type="range" min="50" max="180" value="160" /><output
+              for="tempo"
+              id="tempo-out"
+            ></output
+          ></label>
+        </div>
+        <div id="lab-score"></div>
+        <button class="secondary" id="lab-hear">♪ Hear this performance</button
+        ><small id="lab-audio" role="status"></small>
+        <p id="lab-result" role="status"></p>
+        <div id="probabilities"></div>
+        <p id="coefficients"></p>
+      </details>
+      <section class="bench">
+        <h2>From a rehearsal to an agent</h2>
+        <div id="flow"></div>
+        <p>
+          A support agent can retrieve a team’s current examples of how to label tickets. Those
+          examples enter the model’s input for this request. Saving them in a scoped store lets
+          another session retrieve them. Training is a separate operation that changes parameters.
+        </p>
+      </section>
+      <details class="bench">
+        <summary>Run the experiment and read the research</summary>
+        <h2>Which parts were trained?</h2>
+        <p>
+          The four-weight matcher learns which musical differences matter. In 384 training
+          performances, each rehearsal paired four patterns with four bell names. The optimizer
+          updated the weights 130 times. The test uses 240 performances drawn from six label
+          assignments held out from training. Every song is generated from four known patterns. The
+          matcher reads note and tempo data directly.
+        </p>
+        <p id="native"></p>
+        <p>
+          Matching Networks study learning from labeled examples at inference. The town uses a
+          smaller distance model. The language-model papers and the lecture explore the same
+          question with different architectures.
+        </p>
+        <p>
+          <a href="https://arxiv.org/abs/1606.04080">Matching Networks paper</a> ·
+          <a href="https://arxiv.org/abs/2005.14165">OpenAI few-shot learning paper</a> ·
+          <a href="https://simons.berkeley.edu/talks/gregory-valiant-stanford-university-2023-08-18"
+            >Gregory Valiant’s research talk</a
+          >
+          ·
+          <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+            >Anthropic’s context engineering guide</a
+          >
+          ·
+          <a href="https://docs.langchain.com/oss/python/concepts/memory">LangChain memory guide</a>
+        </p>
+        <p>
+          <a href="examples/train-furin.py" download>PyTorch trainer</a> ·
+          <a href="examples/furin-model.json" download>Weights and native test scores</a> ·
+          <a href="examples/furin-choir.cjs" download>Node replay lab</a>
+        </p>
+        <pre>
+python train-furin.py --out furin-model.json
+node furin-choir.cjs furin-model.json furin-notebook.json</pre>
+        <button id="download">Save my concert notebook</button>
+      </details>
+      <p>
+        <a href="field-note-64.html">Read the field letter</a> ·
+        <a href="school.html#unit/route-05">Continue to agent memory</a>
+      </p>
+    </main>
+    <footer>
+      <a href="walk.html">Back to town</a
+      ><a href="karuta.html#mat">Play a trained Transformer at Firefly Karuta</a>
+    </footer>
+  </body>
+</html>
