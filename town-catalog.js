@@ -1494,7 +1494,7 @@ const TramBook = {
       x: 79,
       y: 24,
       angle: -43,
-      pages: ['harbor', 'maker', 'costume', 'orchard', 'signal', 'cinema', 'jelly', 'radio', 'puppet', 'newsroom', 'bazaar', 'onsen', 'koi', 'lake', 'origami', 'clocktower', 'hanami', 'trio', 'ryokan', 'parcels', 'starlit', 'relay', 'tengu', 'tanabata', 'yatai', 'aizome', 'hozuki', 'kagura', 'ribbon', 'cascade', 'cranegate', 'noren', 'yoriai', 'hojicha'],
+      pages: ['harbor', 'maker', 'costume', 'orchard', 'signal', 'cinema', 'jelly', 'radio', 'puppet', 'newsroom', 'bazaar', 'onsen', 'koi', 'lake', 'origami', 'clocktower', 'hanami', 'trio', 'ryokan', 'parcels', 'starlit', 'relay', 'tengu', 'tanabata', 'yatai', 'aizome', 'hozuki', 'kagura', 'ribbon', 'cascade', 'cranegate', 'noren', 'yoriai', 'hojicha', 'suirin'],
     },
     fair: {
       name: 'Lantern Fair',
@@ -5469,6 +5469,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Suirin Tile Lift', 'Tell useful repetitions from a stalled agent loop', 'Suirin Tile Lift', 1,
+      ['Harnesses', 'Evaluation'], 'suirin.html#lift', () => raw('miko-suirin-lift-v1')?.earned?.includes('ribbon'));
     add('Kasane Echo Stair', 'Learn a new guardian custom and measure what old floors retain', 'Kasane Echo Stair', 1,
       ['Memory', 'Evaluation'], 'kasane.html#stair', () => raw('miko-kasane-stair-v1')?.earned?.includes('gate'));
     add('Hojicha Tea Exchange', 'Trace who executes a tool and who returns its result', 'Hojicha Tea Exchange', 0,
