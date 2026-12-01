@@ -270,5 +270,9 @@
   "aizome.html": {
     "problem": "A research agent gathers evidence in parallel and one supplier lookup fails just before the join.",
     "transfer": "Persist successful sibling results, retry the unfinished lookup on the same thread and allow the report writer to read the merged evidence at the next step."
+  },
+  "hozuki.html": {
+    "problem": "A pickup assistant can send someone to the wrong location by reading a display count or a previous shift’s stock slip.",
+    "transfer": "A shop helper verifies the location, time and available quantity before answering. A separate reservation would be needed to hold the item."
   }
 }

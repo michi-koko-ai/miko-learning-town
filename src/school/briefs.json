@@ -2194,5 +2194,14 @@
     "problem": "Two cats work on one parade banner. A storm stops one bench after the other finishes. Which result can the runtime keep?",
     "mechanism": "Run both benches from one snapshot, choose how their writes combine, then examine a saved SQLite checkpoint and reopen the same thread.",
     "example": "The dye rack fails while the crane crest succeeds. The crest is a pending write. Reopening parade in a new process retries the dye worker and hangs both patches."
+  },
+  "hozuki.html#cavern": {
+    "name": "Hozuki Lantern Cavern",
+    "area": "Hozuki Lantern Cavern",
+    "level": 0,
+    "goal": "Explain what a tool contributes to an AI agent. Call one and use its result to decide whether the cats can cross.",
+    "problem": "Three travelers need a light each. Six lanterns hang over a stall, but the keeper has set some aside for display.",
+    "mechanism": "Discover the stock tool, send the stall and watch it accepts, and use the returned count to light a bridge.",
+    "example": "Plum has two lights ready and six on display at dusk. Three friends wait. At Reed, three lights are ready at dusk, but only one at moonrise."
   }
 }

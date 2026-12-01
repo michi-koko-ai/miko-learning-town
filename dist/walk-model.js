@@ -175,6 +175,7 @@ const WalkTown = (() => {
     'clocktower.html#bell': 'Worker leases and fencing tokens',
     'origami.html#pier': 'Chat templates and reply boundaries',
     'dojo.html#mat': 'Learning a model’s action policy from demonstrations',
+    'hozuki.html#cavern': 'Call a stock tool and light a bridge with evidence',
     'aizome.html#house': 'Join two workbenches and reopen a rain-interrupted runtime checkpoint',
     'yatai.html#cart': 'Hang a harness hook before or after a tool and keep two cooks on one tray',
     'temari.html#counter': 'Turn a model prediction into a checked answer at the capsule counter',

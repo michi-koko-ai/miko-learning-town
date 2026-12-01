@@ -1,0 +1,10 @@
+{
+  "example": "The moth sees six display lanterns at Plum. Can three travelers cross on the strength of that sight?",
+  "stages": [
+    {"label":"Read the goal","detail":"Three friends need one borrowable light each. The shop display alone gives no available count."},
+    {"label":"List the tools","detail":"The server describes read_stock and describe_lantern. The stock tool accepts a stall and a watch."},
+    {"label":"Build the call","detail":"Send stall plum and watch dusk. A missing stall or unsupported watch returns a tool error."},
+    {"label":"Open the slip","detail":"The successful structured result says Plum, dusk, two ready and six on display. Its fields conform to the output schema."},
+    {"label":"Decide","detail":"Two available lights cover two of the three friends. Keep the group in the shelter. At Reed, the same decision changes when the watch changes."}
+  ]
+}

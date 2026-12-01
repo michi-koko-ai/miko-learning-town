@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[75 · The moth who counted the lanterns](75-the-moth-who-counted-the-lanterns.md) follows a real tool call from its description to a verified crossing.
+
 [74 · The crest that waited out the rain](74-the-crest-that-waited-out-the-rain.md) follows two workers through a parallel round, a reducer and a SQLite restart.
 
 [73 · One message, two trays](73-one-message-two-trays.md) compares real before- and after-tool callbacks and two cooks sharing a tray.

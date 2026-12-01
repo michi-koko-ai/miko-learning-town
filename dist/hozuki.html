@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173c3d">
+  <meta name="description" content="Join two cats and a moth keeper in a three-floor lantern cavern. Learn what a tool can tell an AI agent, build its call and use its evidence.">
+  <title>Hozuki Lantern Cavern · Miko Learning Town</title>
+  <link rel="icon" href="assets/paw.png">
+  <link rel="stylesheet" href="mochi.css">
+  <link rel="stylesheet" href="hozuki.css">
+  <script type="module" src="hozuki.mjs"></script>
+  <link rel="stylesheet" href="school-brief.css"><script defer src="school-guides.js"></script><script defer src="school-brief.js"></script><script defer src="course-ticket.js"></script>
+</head>
+<body>
+  <a class="skip" href="#cavern">Skip to lantern cavern</a>
+  <header><a class="brand" href="walk.html"><img src="assets/paw.png" alt="">Miko Town</a><nav aria-label="Cavern navigation"><a href="school.html#unit/route-02">Tool course</a><a href="tram.html#ride/works">Town tram</a></nav></header>
+  <main id="cavern">
+    <p class="overline">Bakery Lane · Beneath the lantern stalls</p>
+    <h1>Hozuki Lantern Cavern</h1>
+    <p class="premise">“Three friends, three lights,” says the bridge moth. “How many lanterns can we actually borrow?”</p>
+    <nav class="floors" aria-label="Cavern floors"><button data-floor="0" aria-pressed="true">Keeper’s sign</button><button data-floor="1" disabled>Call workshop</button><button data-floor="2" disabled>Moth bridge</button></nav>
+    <div class="cavern-layout">
+      <section class="picture" aria-label="Cavern map">
+        <img src="assets/hozuki-cavern.webp" alt="Michi carries a tally past glowing lantern stalls. A lavender moth guards the stone bridge to Koko.">
+        <div class="markers"><span id="travelers" aria-hidden="true" hidden></span><button class="pin sign" data-map="0">Keeper’s sign</button><button class="pin shop" data-map="1" disabled>Call desk</button><button class="pin moth" data-map="2" disabled>Moth bridge</button></div>
+        <p id="caption">The moth unfolds a list of things the keeper can do.</p>
+      </section>
+      <section class="desk" aria-label="Cavern challenge">
+        <h2 id="floor-title" tabindex="-1">Choose a tool for the crossing</h2>
+        <p id="goal" class="objective">Learn what a tool is. A tool is a function a program can call to read information or take an action. Find the one that can answer Koko’s stock question.</p>
+        <ol id="flow" class="process" aria-label="How the tool fits into an agent run"></ol>
+        <div id="sign-floor">
+          <button class="primary" id="list">Unroll the keeper’s tool list</button>
+          <div id="manifest" hidden><h3>What can the keeper do?</h3><div id="tool-cards"></div></div>
+          <div id="lore-answer" class="slip" hidden></div>
+          <button id="to-workshop" class="primary" hidden>Bring the stock tool to the desk →</button>
+        </div>
+        <div id="workshop-floor" hidden>
+          <p>Read the <strong>Plum stall at dusk</strong>. The tool’s input schema lists the field names and values it accepts.</p>
+          <p class="schema" id="input-hint"></p>
+          <div class="call-fields"><label>Field for the stall<select id="field"><option value="shop">shop</option><option value="stall">stall</option></select></label><label>Watch value<select id="first-watch"><option value="anytime">anytime</option><option value="dusk">dusk</option></select></label></div>
+          <pre id="proposal" aria-label="Proposed tool call"></pre>
+          <button id="send" class="primary">Send this call</button>
+          <div id="first-response" hidden></div>
+          <button id="to-bridge" class="primary" hidden>Meet the bridge moth →</button>
+        </div>
+        <div id="bridge-floor" hidden>
+          <div class="order"><small id="night-count"></small><h3 id="order-title"></h3><p id="order-text"></p></div>
+          <div id="bridge-tools"><div class="call-fields"><label>Stall<select id="stall"></select></label><label>Watch<select id="watch"></select></label><button id="lookup">Read stock</button></div>
+          <div id="active-slip"></div>
+          <div class="bridge-rack" id="lights" role="img" aria-label="Empty bridge light hooks"></div>
+          <div class="controls"><button id="hang">Hang a ready lantern</button><button id="unhang">Take one down</button></div>
+          <div class="controls"><button id="cross" class="primary">Guide the party across</button><button id="wait">Wait for more lights</button></div></div>
+          <button id="next-party" class="primary" hidden>Meet the next party →</button>
+          <div id="reward" hidden><h3>Groundcherry Glow Bell</h3><p>The moth bows and ties a lantern-shaped bell to Koko’s scarf. Here are the four decisions you helped the keeper make.</p><ul id="crossing-book"></ul><p>A lookup can succeed even when a shelf is empty. A shop assistant needs the matching store, time and available quantity to answer a pickup question.</p><a href="field-note-75.html">Read the moth’s field letter →</a> · <button id="replay">Play the crossings again</button></div>
+        </div>
+        <p id="feedback" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <details class="sheet"><summary>Build this tool in Python</summary><p>Declare the accepted stall and watch, return a stock slip, then let a client discover and call the tool. The bridge decision belongs to the caller. The read itself reserves zero lanterns.</p><pre id="server-code"></pre><pre id="client-code"></pre><p>With Python 3.12, install <code>mcp==2.3.0 jsonschema==4.26.0 pydantic==2.14.4</code>. Run <code>python hozuki_tools.py --out hozuki-runs.json</code>. The client starts a local server over standard input and output. The browser replays these records from a fictional stock ledger.</p><a href="examples/hozuki_tools.py" download>Download the runnable server and client</a> · <a href="hozuki-runs.json">Inspect the captured calls</a></details>
+    <details class="sheet"><summary>Study the protocol, course and research</summary><ul>
+      <li>See how a model uses an observation to choose its next action. <a href="https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure">Hugging Face Agents Course</a> · <a href="https://arxiv.org/abs/2210.03629">ReAct paper</a>.</li>
+      <li>Build a server tool with a small input and a useful result. <a href="https://huggingface.co/learn/mcp-course/en/unit1/sdk">Hugging Face MCP course</a> · <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Anthropic on writing tools for agents</a>.</li>
+      <li>Compare the listed schema with the returned fields. <a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools">Versioned MCP tools specification</a> · <a href="https://py.sdk.modelcontextprotocol.io/v2/">Official Python SDK</a>.</li>
+      <li>Hear how the protocol came together. <a href="https://www.youtube.com/watch?v=CQywdSdi5iA">Anthropic’s conversation with MCP co-creator David Soria Parra</a>.</li>
+    </ul></details>
+  </main>
+</body>
+</html>

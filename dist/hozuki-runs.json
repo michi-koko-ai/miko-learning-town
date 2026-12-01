@@ -1,0 +1,245 @@
+{
+  "sdk": "2.3.0",
+  "protocol": "2025-11-25",
+  "tools": {
+    "read_stock": {
+      "name": "read_stock",
+      "description": "Read available and display lantern counts at one stall for one watch.",
+      "inputSchema": {
+        "properties": {
+          "stall": {
+            "enum": [
+              "plum",
+              "reed",
+              "moon"
+            ],
+            "title": "Stall",
+            "type": "string"
+          },
+          "watch": {
+            "enum": [
+              "dusk",
+              "moonrise"
+            ],
+            "title": "Watch",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stall",
+          "watch"
+        ],
+        "type": "object",
+        "title": "read_stockArguments"
+      },
+      "outputSchema": {
+        "properties": {
+          "stall": {
+            "enum": [
+              "plum",
+              "reed",
+              "moon"
+            ],
+            "title": "Stall",
+            "type": "string"
+          },
+          "watch": {
+            "enum": [
+              "dusk",
+              "moonrise"
+            ],
+            "title": "Watch",
+            "type": "string"
+          },
+          "ready": {
+            "description": "Lanterns available for walkers",
+            "minimum": 0,
+            "title": "Ready",
+            "type": "integer"
+          },
+          "display": {
+            "description": "Decorations that stay at the stall",
+            "minimum": 0,
+            "title": "Display",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "stall",
+          "watch",
+          "ready",
+          "display"
+        ],
+        "type": "object",
+        "title": "StockSlip"
+      }
+    },
+    "describe_lantern": {
+      "name": "describe_lantern",
+      "description": "Describe the shape and color of the cavern lanterns.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object",
+        "title": "describe_lanternArguments"
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "title": "Result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "title": "describe_lanternOutput"
+      }
+    }
+  },
+  "lore": {
+    "content": [
+      {
+        "type": "text",
+        "text": "The orange lanterns look like little groundcherries."
+      }
+    ],
+    "structuredContent": {
+      "result": "The orange lanterns look like little groundcherries."
+    },
+    "isError": false,
+    "resultType": "complete"
+  },
+  "errors": {
+    "shop": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Error executing tool read_stock: 1 validation error for read_stockArguments\nstall\n  Field required [type=missing, input_value={'shop': 'plum', 'watch': 'dusk'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+        }
+      ],
+      "isError": true,
+      "resultType": "complete"
+    },
+    "anytime": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Error executing tool read_stock: 1 validation error for read_stockArguments\nwatch\n  Input should be 'dusk' or 'moonrise' [type=literal_error, input_value='anytime', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error"
+        }
+      ],
+      "isError": true,
+      "resultType": "complete"
+    },
+    "shop-anytime": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Error executing tool read_stock: 2 validation errors for read_stockArguments\nstall\n  Field required [type=missing, input_value={'shop': 'plum', 'watch': 'anytime'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nwatch\n  Input should be 'dusk' or 'moonrise' [type=literal_error, input_value='anytime', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error"
+        }
+      ],
+      "isError": true,
+      "resultType": "complete"
+    }
+  },
+  "receipts": {
+    "plum/dusk": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"stall\": \"plum\",\n  \"watch\": \"dusk\",\n  \"ready\": 2,\n  \"display\": 6\n}"
+        }
+      ],
+      "structuredContent": {
+        "stall": "plum",
+        "watch": "dusk",
+        "ready": 2,
+        "display": 6
+      },
+      "isError": false,
+      "resultType": "complete"
+    },
+    "plum/moonrise": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"stall\": \"plum\",\n  \"watch\": \"moonrise\",\n  \"ready\": 3,\n  \"display\": 6\n}"
+        }
+      ],
+      "structuredContent": {
+        "stall": "plum",
+        "watch": "moonrise",
+        "ready": 3,
+        "display": 6
+      },
+      "isError": false,
+      "resultType": "complete"
+    },
+    "reed/dusk": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"stall\": \"reed\",\n  \"watch\": \"dusk\",\n  \"ready\": 3,\n  \"display\": 1\n}"
+        }
+      ],
+      "structuredContent": {
+        "stall": "reed",
+        "watch": "dusk",
+        "ready": 3,
+        "display": 1
+      },
+      "isError": false,
+      "resultType": "complete"
+    },
+    "reed/moonrise": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"stall\": \"reed\",\n  \"watch\": \"moonrise\",\n  \"ready\": 1,\n  \"display\": 1\n}"
+        }
+      ],
+      "structuredContent": {
+        "stall": "reed",
+        "watch": "moonrise",
+        "ready": 1,
+        "display": 1
+      },
+      "isError": false,
+      "resultType": "complete"
+    },
+    "moon/dusk": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"stall\": \"moon\",\n  \"watch\": \"dusk\",\n  \"ready\": 0,\n  \"display\": 3\n}"
+        }
+      ],
+      "structuredContent": {
+        "stall": "moon",
+        "watch": "dusk",
+        "ready": 0,
+        "display": 3
+      },
+      "isError": false,
+      "resultType": "complete"
+    },
+    "moon/moonrise": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"stall\": \"moon\",\n  \"watch\": \"moonrise\",\n  \"ready\": 2,\n  \"display\": 3\n}"
+        }
+      ],
+      "structuredContent": {
+        "stall": "moon",
+        "watch": "moonrise",
+        "ready": 2,
+        "display": 3
+      },
+      "isError": false,
+      "resultType": "complete"
+    }
+  },
+  "serverCode": "class StockSlip(BaseModel):\n    stall: Stall\n    watch: Watch\n    ready: int = Field(ge=0, description=\"Lanterns available for walkers\")\n    display: int = Field(ge=0, description=\"Decorations that stay at the stall\")\n\n\n@server.tool()\ndef read_stock(stall: Stall, watch: Watch) -> StockSlip:\n    \"\"\"Read available and display lantern counts at one stall for one watch.\"\"\"\n    ready, display = LEDGER[stall][watch]\n    return StockSlip(stall=stall, watch=watch, ready=ready, display=display)\n",
+  "clientCode": "async def ask(session, name, arguments):\n    result = await session.call_tool(name, arguments)\n    assert isinstance(result, CallToolResult)\n    return result.model_dump(mode=\"json\", by_alias=True, exclude_none=True)\n"
+}

@@ -843,6 +843,24 @@
       "type": "course introduction video",
       "url": "https://www.youtube.com/watch?v=29XE10U6ooc",
       "learn": "Preview the course before running the module 4 parallelization notebook."
+    },
+    "mcp_typed_tools": {
+      "title": "MCP tools · 2025-11-25 specification",
+      "type": "protocol specification",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+      "learn": "Compare a tool’s input schema, output schema, successful structured results and tool-level errors against real client calls."
+    },
+    "hf_mcp_sdk": {
+      "title": "Hugging Face MCP Course · MCP SDK",
+      "type": "course lesson",
+      "url": "https://huggingface.co/learn/mcp-course/en/unit1/sdk",
+      "learn": "Study how an SDK exposes a function and connects its server to a client. Build a read-only stock tool in the cavern."
+    },
+    "mcp_creator_talk": {
+      "title": "The Model Context Protocol · Anthropic",
+      "type": "creator conversation",
+      "url": "https://www.youtube.com/watch?v=CQywdSdi5iA",
+      "learn": "Hear MCP co-creator David Soria Parra discuss why applications use a shared protocol for tools and data."
     }
   },
   "units": [
@@ -990,7 +1008,9 @@
         "adk_events",
         "adk_tools_video",
         "adk_tools_lab",
-        "openai_sdk_launch"
+        "openai_sdk_launch",
+        "hf_mcp_sdk",
+        "mcp_typed_tools"
       ],
       "reading": {
         "source": "anthropic_tools",
@@ -1004,6 +1024,10 @@
         {
           "url": "wisteria.html#window",
           "title": "Build your own read-only café helper"
+        },
+        {
+          "url": "hozuki.html#cavern",
+          "title": "Build a read-only stock call and guide four parties across Hozuki Lantern Cavern"
         }
       ]
     },
@@ -1462,7 +1486,9 @@
         "claude_skills",
         "cf_code_mode",
         "pai_code_mode",
-        "varda_code_post"
+        "varda_code_post",
+        "mcp_typed_tools",
+        "mcp_creator_talk"
       ],
       "reading": {
         "source": "mcp",
@@ -1472,6 +1498,10 @@
         {
           "url": "tengu.html#gate",
           "title": "Outwit the Tengu Ledger keepers with direct, parallel and programmatic tool calls"
+        },
+        {
+          "url": "hozuki.html#cavern",
+          "title": "Build a read-only stock call and guide four parties across Hozuki Lantern Cavern"
         }
       ]
     },
