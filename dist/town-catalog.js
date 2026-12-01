@@ -1494,7 +1494,7 @@ const TramBook = {
       x: 79,
       y: 24,
       angle: -43,
-      pages: ['harbor', 'maker', 'costume', 'orchard', 'signal', 'cinema', 'jelly', 'radio', 'puppet', 'newsroom', 'bazaar', 'onsen', 'koi', 'lake', 'origami', 'clocktower', 'hanami', 'trio', 'ryokan', 'parcels', 'starlit', 'relay', 'tengu', 'tanabata', 'yatai', 'aizome', 'hozuki', 'kagura', 'ribbon', 'cascade', 'cranegate', 'noren', 'yoriai', 'hojicha', 'suirin', 'shigure', 'karakuri', 'inari', 'mikoshi', 'kingyo'],
+      pages: ['harbor', 'maker', 'costume', 'orchard', 'signal', 'cinema', 'jelly', 'radio', 'puppet', 'newsroom', 'bazaar', 'onsen', 'koi', 'lake', 'origami', 'clocktower', 'hanami', 'trio', 'ryokan', 'parcels', 'starlit', 'relay', 'tengu', 'tanabata', 'yatai', 'aizome', 'hozuki', 'kagura', 'ribbon', 'cascade', 'cranegate', 'noren', 'yoriai', 'hojicha', 'suirin', 'shigure', 'karakuri', 'inari', 'mikoshi', 'kingyo', 'katazome'],
     },
     fair: {
       name: 'Lantern Fair',
@@ -5469,6 +5469,10 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Katazome Stencil House', 'Check tool output compatibility in both directions', 'Katazome Stencil House', 1,
+      ['Harnesses', 'Evaluation'], 'katazome.html#press', () => has(raw('miko-katazome-v1')?.seals, 'reverse'));
+    add('Katazome Night Vault', 'Keep old checkpoints readable and preserve time units through a rollout', 'Katazome Stencil House', 3,
+      ['Harnesses', 'Evaluation'], 'katazome.html#vault', () => has(raw('miko-katazome-v1')?.seals, 'clock'));
     add('Kingyo Stream Pavilion', 'Read an agent tool stream and measure backpressure', 'Kingyo Stream Pavilion', 1,
       ['Harnesses', 'Serving'], 'kingyo.html#pond', () => has(raw('miko-kingyo-pavilion-v1')?.seals, 'inlet'));
     add('Kingyo Night Lanterns', 'Separate stream credit from completion and preserve an answer under pressure', 'Kingyo Stream Pavilion', 3,

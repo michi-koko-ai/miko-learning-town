@@ -1583,6 +1583,36 @@
       "type": "research paper",
       "url": "https://doi.org/10.1145/502059.502057",
       "learn": "Draw an explicit queue between two stages. Ask which upstream work is still retained when the downstream queue fills."
+    },
+    "stencil_json": {
+      "title": "JSON Schema · Object properties",
+      "type": "standard guide",
+      "url": "https://json-schema.org/understanding-json-schema/reference/object",
+      "learn": "Change required, extra fields and allowed enum values independently. Produce a failing ticket for each change."
+    },
+    "stencil_aip": {
+      "title": "Google AIP-180 · Backwards compatibility",
+      "type": "engineering guide",
+      "url": "https://google.aip.dev/180",
+      "learn": "Compare a receipt that fails a wire check with a structurally valid value whose unit changed."
+    },
+    "stencil_paper": {
+      "title": "Habib et al. · Finding data compatibility bugs with JSON subschema checking",
+      "type": "research paper",
+      "url": "https://doi.org/10.1145/3460319.3464796",
+      "learn": "Treat writer outputs and reader inputs as sets. Find a concrete writer output outside the reader’s accepted set."
+    },
+    "stencil_course": {
+      "title": "Confluent Schema Registry 101 · Testing schema compatibility",
+      "type": "video course",
+      "url": "https://developer.confluent.io/courses/schema-registry/schema-compatibility/",
+      "learn": "Follow one compatibility check in the course. Draw which side reads old records before reproducing the town’s reversed test."
+    },
+    "stencil_video": {
+      "title": "Confluent Developer · Why Kafka Needs Schemas",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=beit5zJfRpU",
+      "learn": "Sketch the producer, consumer and registry. In town, point to the press, reader and advertised tool contract."
     }
   },
   "units": [
@@ -2611,7 +2641,10 @@
         "adk_team_patterns",
         "inari_nested",
         "inari_returned",
-        "inari_host"
+        "inari_host",
+        "stencil_json",
+        "stencil_paper",
+        "stencil_course"
       ],
       "reading": {
         "source": "mcp",
@@ -2629,6 +2662,10 @@
         {
           "url": "inari.html#night",
           "title": "Follow a guest reply across two MCP form protocols"
+        },
+        {
+          "url": "katazome.html#press",
+          "title": "Stamp real MCP output against old and new reader stencils"
         }
       ],
       "question": "How do tools and independent agents agree on messages?",
@@ -2706,7 +2743,10 @@
         "parade_sse",
         "parade_sql",
         "parade_helland",
-        "inari_returned"
+        "inari_returned",
+        "stencil_aip",
+        "stencil_course",
+        "stencil_video"
       ],
       "labs": [
         {
@@ -2756,6 +2796,10 @@
         {
           "url": "inari.html#night",
           "title": "Catch the two-tailed fox’s duplicate stock voucher"
+        },
+        {
+          "url": "katazome.html#vault",
+          "title": "Protect archived tool receipts through a version change"
         }
       ],
       "reading": {
@@ -2945,7 +2989,9 @@
         "git_worktree",
         "ribbon_pi",
         "ribbon_codex",
-        "ribbon_cc"
+        "ribbon_cc",
+        "stencil_aip",
+        "stencil_paper"
       ],
       "labs": [
         {
@@ -2959,6 +3005,10 @@
         {
           "url": "ribbon.html#post",
           "title": "Deliver a correction through Pi, Codex and Claude Code at Ribbon Bell Post"
+        },
+        {
+          "url": "katazome.html#vault",
+          "title": "Run a mixed-version rollout and verify the actual time unit"
         }
       ],
       "reading": {

@@ -1,0 +1,25 @@
+{
+  "example": "The bakery tool adds a pickup desk. Find a receipt the old agent rejects, then keep yesterday’s saved tickets readable during the upgrade.",
+  "stages": [
+    {
+      "label": "Propose",
+      "detail": "The model asks for the current Koko ticket. The harness calls the register."
+    },
+    {
+      "label": "Print",
+      "detail": "The new tool returns guest Koko, status held and desk A. The printer advertises an output schema."
+    },
+    {
+      "label": "Read",
+      "detail": "A closed original reader knows guest and status. It rejects desk A as an extra field."
+    },
+    {
+      "label": "Reverse",
+      "detail": "An optional-desk reader can still read all four original slips. In the reverse direction the closed reader accepts four of twelve."
+    },
+    {
+      "label": "Deploy and replay",
+      "detail": "Install the dual-format reader, start the new writer and check both live receipts and stored tickets after each step."
+    }
+  ]
+}

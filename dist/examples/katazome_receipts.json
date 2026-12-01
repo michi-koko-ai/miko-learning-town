@@ -1,0 +1,529 @@
+{
+  "sdk": "2.3.0",
+  "validator": "4.26.0",
+  "protocol": "2025-11-25",
+  "schemas": {
+    "old": {
+      "properties": {
+        "guest": {
+          "enum": [
+            "Koko",
+            "Michi"
+          ],
+          "title": "Guest",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "held",
+            "returned"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "guest",
+        "status"
+      ],
+      "type": "object",
+      "additionalProperties": false,
+      "title": "OldTicket"
+    },
+    "desk": {
+      "properties": {
+        "guest": {
+          "enum": [
+            "Koko",
+            "Michi"
+          ],
+          "title": "Guest",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "held",
+            "returned"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "desk": {
+          "enum": [
+            "A",
+            "B"
+          ],
+          "title": "Desk",
+          "type": "string"
+        }
+      },
+      "required": [
+        "guest",
+        "status"
+      ],
+      "type": "object",
+      "additionalProperties": false,
+      "title": "DeskTicket"
+    },
+    "night": {
+      "properties": {
+        "guest": {
+          "enum": [
+            "Koko",
+            "Michi"
+          ],
+          "title": "Guest",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "held",
+            "returned",
+            "investigating"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "guest",
+        "status"
+      ],
+      "type": "object",
+      "additionalProperties": false,
+      "title": "NightTicket"
+    },
+    "open": {
+      "properties": {
+        "guest": {
+          "enum": [
+            "Koko",
+            "Michi"
+          ],
+          "title": "Guest",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "held",
+            "returned"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "guest",
+        "status"
+      ],
+      "type": "object",
+      "additionalProperties": true,
+      "title": "OldTicket"
+    },
+    "required": {
+      "properties": {
+        "guest": {
+          "enum": [
+            "Koko",
+            "Michi"
+          ],
+          "title": "Guest",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "held",
+            "returned"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "desk": {
+          "enum": [
+            "A",
+            "B"
+          ],
+          "title": "Desk",
+          "type": "string"
+        }
+      },
+      "required": [
+        "guest",
+        "status",
+        "desk"
+      ],
+      "type": "object",
+      "additionalProperties": false,
+      "title": "DeskTicket"
+    }
+  },
+  "tickets": [
+    {
+      "guest": "Koko",
+      "status": "held"
+    },
+    {
+      "guest": "Koko",
+      "status": "held",
+      "desk": "A"
+    },
+    {
+      "guest": "Koko",
+      "status": "held",
+      "desk": "B"
+    },
+    {
+      "guest": "Koko",
+      "status": "returned"
+    },
+    {
+      "guest": "Koko",
+      "status": "returned",
+      "desk": "A"
+    },
+    {
+      "guest": "Koko",
+      "status": "returned",
+      "desk": "B"
+    },
+    {
+      "guest": "Koko",
+      "status": "investigating"
+    },
+    {
+      "guest": "Koko",
+      "status": "investigating",
+      "desk": "A"
+    },
+    {
+      "guest": "Koko",
+      "status": "investigating",
+      "desk": "B"
+    },
+    {
+      "guest": "Michi",
+      "status": "held"
+    },
+    {
+      "guest": "Michi",
+      "status": "held",
+      "desk": "A"
+    },
+    {
+      "guest": "Michi",
+      "status": "held",
+      "desk": "B"
+    },
+    {
+      "guest": "Michi",
+      "status": "returned"
+    },
+    {
+      "guest": "Michi",
+      "status": "returned",
+      "desk": "A"
+    },
+    {
+      "guest": "Michi",
+      "status": "returned",
+      "desk": "B"
+    },
+    {
+      "guest": "Michi",
+      "status": "investigating"
+    },
+    {
+      "guest": "Michi",
+      "status": "investigating",
+      "desk": "A"
+    },
+    {
+      "guest": "Michi",
+      "status": "investigating",
+      "desk": "B"
+    }
+  ],
+  "batches": {
+    "old": [
+      {
+        "ticket": 0,
+        "result": {
+          "guest": "Koko",
+          "status": "held"
+        }
+      },
+      {
+        "ticket": 3,
+        "result": {
+          "guest": "Koko",
+          "status": "returned"
+        }
+      },
+      {
+        "ticket": 9,
+        "result": {
+          "guest": "Michi",
+          "status": "held"
+        }
+      },
+      {
+        "ticket": 12,
+        "result": {
+          "guest": "Michi",
+          "status": "returned"
+        }
+      }
+    ],
+    "desk": [
+      {
+        "ticket": 0,
+        "result": {
+          "guest": "Koko",
+          "status": "held"
+        }
+      },
+      {
+        "ticket": 1,
+        "result": {
+          "guest": "Koko",
+          "status": "held",
+          "desk": "A"
+        }
+      },
+      {
+        "ticket": 2,
+        "result": {
+          "guest": "Koko",
+          "status": "held",
+          "desk": "B"
+        }
+      },
+      {
+        "ticket": 3,
+        "result": {
+          "guest": "Koko",
+          "status": "returned"
+        }
+      },
+      {
+        "ticket": 4,
+        "result": {
+          "guest": "Koko",
+          "status": "returned",
+          "desk": "A"
+        }
+      },
+      {
+        "ticket": 5,
+        "result": {
+          "guest": "Koko",
+          "status": "returned",
+          "desk": "B"
+        }
+      },
+      {
+        "ticket": 9,
+        "result": {
+          "guest": "Michi",
+          "status": "held"
+        }
+      },
+      {
+        "ticket": 10,
+        "result": {
+          "guest": "Michi",
+          "status": "held",
+          "desk": "A"
+        }
+      },
+      {
+        "ticket": 11,
+        "result": {
+          "guest": "Michi",
+          "status": "held",
+          "desk": "B"
+        }
+      },
+      {
+        "ticket": 12,
+        "result": {
+          "guest": "Michi",
+          "status": "returned"
+        }
+      },
+      {
+        "ticket": 13,
+        "result": {
+          "guest": "Michi",
+          "status": "returned",
+          "desk": "A"
+        }
+      },
+      {
+        "ticket": 14,
+        "result": {
+          "guest": "Michi",
+          "status": "returned",
+          "desk": "B"
+        }
+      }
+    ],
+    "night": [
+      {
+        "ticket": 0,
+        "result": {
+          "guest": "Koko",
+          "status": "held"
+        }
+      },
+      {
+        "ticket": 3,
+        "result": {
+          "guest": "Koko",
+          "status": "returned"
+        }
+      },
+      {
+        "ticket": 6,
+        "result": {
+          "guest": "Koko",
+          "status": "investigating"
+        }
+      },
+      {
+        "ticket": 9,
+        "result": {
+          "guest": "Michi",
+          "status": "held"
+        }
+      },
+      {
+        "ticket": 12,
+        "result": {
+          "guest": "Michi",
+          "status": "returned"
+        }
+      },
+      {
+        "ticket": 15,
+        "result": {
+          "guest": "Michi",
+          "status": "investigating"
+        }
+      }
+    ]
+  },
+  "accepts": {
+    "old": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "desk": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "night": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "open": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "required": [
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "invalidCallRejected": true,
+  "clock": {
+    "printed": 5,
+    "oldSeconds": 300,
+    "changedSeconds": 5
+  },
+  "source": {
+    "old": "@press.tool()\ndef print_old(guest: Guest, status: Status) -> OldTicket:\n    \"\"\"Print an original bakery receipt.\"\"\"\n    return {\"guest\": guest, \"status\": status}\n",
+    "desk": "@press.tool()\ndef print_desk(guest: Guest, status: Status, desk: Desk | None = None) -> DeskTicket:\n    \"\"\"Print a receipt and include the pickup desk only when known.\"\"\"\n    slip = DeskTicket(guest=guest, status=status)\n    if desk is not None:\n        slip[\"desk\"] = desk\n    return slip\n",
+    "night": "@press.tool()\ndef print_night(guest: Guest, status: NightStatus) -> NightTicket:\n    \"\"\"Print a receipt that may carry the new investigation status.\"\"\"\n    return {\"guest\": guest, \"status\": status}\n"
+  }
+}

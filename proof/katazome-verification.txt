@@ -1,0 +1,18 @@
+Local release checks for Katazome Stencil House
+
+python3 build.py
+python3 proof/quality.py
+ruff check dist/examples/katazome_tickets.py
+node --check dist/katazome.mjs
+node --check dist/katazome-engine.mjs
+node proof/katazome.cjs
+node proof/streets.cjs --live
+node proof/school.cjs --live
+node proof/tram.cjs --live
+git diff --check -- README.md dist src
+
+Python 3.12, MCP 2.3.0 and jsonschema 4.26.0. Both browser runs downloaded the lab and ran it independently, matching the served receipt book. Three native tools emitted 4, 12 and 6 structured results. The finite study corpus contains 18 candidate slips. The browser’s restricted reader matched Draft202012Validator on all 90 reader/record combinations. Extra desk versus closed original passed 4/12. Reverse passed 4/4. An open original reader accepted 12/12 desk tickets and only 4/6 night tickets. A bad input was rejected by the SDK.
+
+1120×820 keyboard and drag and 375×812 touch. Reached both physical doors, played all six shifts, tested wrong stamps, unsupported status, reversed batch, rollout in both orders, missing archive field and time units. Recovered a failed receipt-book request, restored an in-progress rollout and a completed reward, and downloaded the 900×600 PNG. Checked the worked example while the game module was held. The learning objective switched in place on entering the vault. Captured eight scenes for each viewport and a 19.64 s captioned H.264 video. Reviewed the final mobile layout and video frames.
+
+Street regression exercised 280 door mappings, three bridges, all four districts, 29 courses and 106 field letters. Tram regression exercised 97 destinations and return tickets. School regression covered the 13-unit curriculum, all 78 core placements, source shelf and first-visit agent introduction. The library contains 250 sources.

@@ -2508,5 +2508,23 @@
     "problem": "A slow sink has room for a second event before it finishes its first. A separate tool keeps producing even when the stream pond is full.",
     "mechanism": "Predict both promise states, stamp the sink, then choose which upstream events can share a bank position without losing the answer or the receipt.",
     "example": "A two-unit writer with one pending write can have a fulfilled ready promise. At the flood gate all three text pieces must survive to spell BOX."
+  },
+  "katazome.html#press": {
+    "name": "Katazome Stencil House",
+    "area": "Katazome Stencil House",
+    "level": 1,
+    "goal": "Test an evolving tool output in both writer-to-reader directions",
+    "problem": "An agent tool adds an optional pickup desk. The existing closed reader rejects some new receipts.",
+    "mechanism": "Print real MCP tool results, stamp fitting and rejected examples, then reverse the writer and reader and compare the entire batch.",
+    "example": "All four original slips fit the desk-aware reader. The original reader accepts four of the twelve slips emitted by the desk press."
+  },
+  "katazome.html#vault": {
+    "name": "Katazome Night Vault",
+    "area": "Katazome Stencil House",
+    "level": 3,
+    "goal": "Preserve live observations, archived receipts and their meaning during a tool upgrade",
+    "problem": "A new reader may require a desk that old checkpoints never recorded. A new clock can interpret the same integer using a different unit.",
+    "mechanism": "Install the reader and writer in stages, inspect both live and archive counts, then measure the elapsed times under two clock formats.",
+    "example": "Keep untagged legacy 5 as five minutes. Emit the explicit seconds unit on the new five-second ticket and check the resulting 300 s and 5 s."
   }
 }

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#323855" />
+    <title>Katazome Stencil House · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Print bakery tickets with Michi and Koko and learn how changing an agent tool can break an older reader."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="katazome.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=106"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="katazome.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"
+        ><img src="assets/paw.png" alt="" /> Miko Town</a
+      >
+      <nav aria-label="Workshop">
+        <a href="#press">Day press</a><a href="#vault">Night vault</a
+        ><a href="school.html#unit/route-09">Protocols course</a>
+      </nav>
+    </header>
+    <main id="press">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Willow Quarter · Indigo dye workshop</p>
+          <h1>Katazome Stencil House</h1>
+          <p>
+            <strong
+              >Koko’s bakery tool has added a pickup desk. Why does yesterday’s
+              agent suddenly reject a good receipt?</strong
+            >
+          </p>
+          <p>
+            Learn schema compatibility. A writer prints a ticket. A reader
+            checks it against a pattern called a schema. Try both directions and
+            find the first ticket that fails.
+          </p>
+          <a id="enter" href="#counter">Take a stencil →</a>
+        </div>
+        <img
+          src="assets/katazome-house.webp"
+          width="1280"
+          height="721"
+          alt="Michi and Koko lift a carved stencil over indigo cloth while a little moth watches."
+        />
+      </section>
+      <section class="primer" aria-labelledby="primer-title">
+        <h2 id="primer-title">Follow one receipt</h2>
+        <ol>
+          <li><b>Model</b> Finds Koko needs a current pickup desk.</li>
+          <li><b>Harness</b> Calls the bakery register tool.</li>
+          <li><b>Writer</b> Returns guest Koko, status held, desk A.</li>
+          <li>
+            <b>Reader</b> An older, closed stencil knows guest and status. It
+            rejects the extra desk.
+          </li>
+        </ol>
+        <p>
+          A screen and a saved-case replayer can use different readers.
+          Upgrading one still leaves the other to test.
+          <a href="walk.html?lesson=tickets">Play Koko’s first ticket</a>.
+        </p>
+      </section>
+      <section class="workroom" id="counter" aria-labelledby="chapter-title">
+        <div class="rail" id="vault">
+          <label
+            >Choose a shift
+            <select id="chapters" aria-label="Choose a shift" disabled>
+              <option>Opening the dye house</option>
+            </select></label
+          ><span id="seals">0 / 6 cloth seals</span>
+        </div>
+        <div class="mission">
+          <p class="eyebrow" id="tier">First shift</p>
+          <h2 tabindex="-1" id="chapter-title">Michi’s first stencil</h2>
+          <p id="goal">Fit a real bakery receipt to Koko’s reader.</p>
+        </div>
+        <div id="play" aria-busy="true">
+          <p>Unrolling the ticket patterns…</p>
+        </div>
+        <div class="result" id="result" role="status" aria-live="polite"></div>
+        <div id="actions"></div>
+      </section>
+      <div data-lesson-guide></div>
+      <details class="research">
+        <summary>Connect the stencil to real tool code</summary>
+        <p>
+          The local Python lab starts an MCP server, lists its tools and calls
+          three ticket printers. The browser uses the captured
+          <code>structuredContent</code> results. Open the batch drawer to see
+          the emitted tickets, advertised schemas and an example that failed.
+        </p>
+        <pre id="source">Choose a shift to load the printer.</pre>
+        <p>
+          <a download href="examples/katazome_tickets.py"
+            >Download the MCP printing lab</a
+          >
+          ·
+          <a download href="examples/katazome_receipts.json"
+            >Download its receipt book</a
+          >
+        </p>
+        <p>
+          With Python 3.12, install <code>mcp==2.3.0</code> and
+          <code>jsonschema==4.26.0</code>. Run
+          <code>python katazome_tickets.py</code> to print a fresh book.
+        </p>
+      </details>
+    </main>
+    <footer>
+      <a href="field-note-106.html">Koko’s field letter and readings</a> ·
+      <a href="walk.html">Walk back into town</a>
+    </footer>
+  </body>
+</html>
