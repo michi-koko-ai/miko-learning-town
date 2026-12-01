@@ -30,7 +30,7 @@ Each act includes a worked example and an interactive flow. The [reading tent](h
 
 ## Canal Signal House and the game trail
 
-[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 117 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
+[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 121 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
 
 [Switch the canal rails](https://michi-koko-ai.github.io/miko-learning-town/signal.html) to dispatch 18 envelopes across five contracts. Compare two MCP revisions, route resources/prompts/tools, carry an opaque catalog cursor, resume an A2A task, and pick up the output artifact. The diagrams and fixture envelopes use version-pinned references. [Field letter](field-notes/07-a-postcard-with-two-protocols.md) · [Playthrough results](proof/signal-verification.txt) · [Gameplay film](proof/signal.mp4)
 
@@ -142,7 +142,7 @@ The first two commands return the same three facts. The third withholds publicat
 
 [Try three memory evaluation desks](https://michi-koko-ai.github.io/miko-learning-town/archive.html). Choose original evidence, swap search and reader independently, then score a six-case synthetic benchmark. Export the receipts to inspect what each reader received. [Field letter 14](field-notes/14-where-did-the-memory-go.md) · [Browser checks](proof/archive-verification.txt) · [Walkthrough](proof/archive.mp4).
 
-[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Harness builder, Memory keeper, Scout captain, Inference engineer, Trace keeper, Cache barista, Session projectionist, Tool contract smith, Social simulation keeper, Voice engineer and Agent training gardener each connect six games. Your next stop follows the completion records already in your passport.
+[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Harness builder, Memory keeper, Scout captain, Inference engineer, Trace keeper, Cache barista, Session projectionist, Tool contract smith, Social simulation keeper, Voice engineer, Agent training gardener and Lighthouse keeper each connect six games. Your next stop follows the completion records already in your passport.
 
 
 ## Firefly Ticket Office
@@ -207,3 +207,17 @@ node examples/project-cinema.cjs ~/Downloads/miko-cinema-reel.json
 ## Reward Garden
 
 Michi’s guest ordered two seeds in bed B and none in protected bed A. Plant four different attempts, repair the rule that pays for an extra seed, and weigh each response against its peers. The greenhouse trains three small watering policies in your browser. Switch between their learned odds, test a new pot, and replay the exported ledger with `node examples/replay-garden.cjs miko-reward-garden.json`. [Play Reward Garden](https://michi-koko-ai.github.io/miko-learning-town/reward.html) · [Agent training gardener course](https://michi-koko-ai.github.io/miko-learning-town/journey.html#course-gardener) · [Field letter 24](field-notes/24-the-mint-that-stayed-dry.md) · [Browser verification](proof/reward-verification.txt) · [Walkthrough](proof/reward.mp4)
+
+## Long Scroll Lighthouse
+
+[Launch the mailboat](https://michi-koko-ai.github.io/miko-learning-town/lighthouse.html) and sail with Michi and Koko to nine numbered scroll buoys. Move the signed order, change the reading window, untangle a three-hop route and bottle the exact evidence an agent needs. After the three-knot ferry, take fresh mail charters and compare calling the directory with opening scrolls yourself. The fog machine includes a clickable historical RULER exercise and reports answer, evidence and joint scores for each local fleet. [Lighthouse keeper course](https://michi-koko-ai.github.io/miko-learning-town/journey.html#course-keeperlight) · [Field letter 25](field-notes/25-the-lamp-in-the-middle.md) · [Browser verification](proof/lighthouse-verification.txt) · [Walkthrough](proof/lighthouse.mp4)
+
+Run a reader of your own against 30 paired voyages and five conditions. From the repository root, generate the prompts, run the sample edge reader and score its receipts.
+
+```sh
+node examples/lighthouse-reader.cjs make 4187 > voyage-prompts.jsonl
+node examples/lighthouse-reader.cjs baseline voyage-prompts.jsonl edges > voyage-answers.jsonl
+node examples/lighthouse-reader.cjs score voyage-answers.jsonl 4187
+```
+
+A custom reader takes one JSON line with an opaque ID, question, route and input slips. Return the same ID and two string arrays, `answer` and `evidence`. Keep the evaluator and key outside the reader’s workspace when running a model. Missing receipts and records with invalid answer fields count against the fixed number of attempts. Duplicate and unknown IDs reject the evaluation. Replace `edges` with `full` for the full-window baseline. Both baselines run offline.

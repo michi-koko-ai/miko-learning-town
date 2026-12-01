@@ -14,6 +14,20 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    keeperlight: {
+      name: 'Lighthouse keeper',
+      image: 'long-scroll-lighthouse.webp',
+      summary: 'Follow a signed slip from the harbor log through a reading window and into a three-slip agent summary.',
+      project: 'Export a voyage manifest showing exactly which evidence reached the reader and where each failed path ended.',
+      steps: [
+        ['playhouse.html#tea', 'Pack a guest request and supporting evidence into a small context.'],
+        ['lighthouse.html#beam', 'Move a slip between the beginning, middle and end of the same log.'],
+        ['lighthouse.html#fog', 'Change context length and decoy hardness in separate experiments.'],
+        ['lighthouse.html#relay', 'Cite one lookup, two flags and a three-hop lamp assignment.'],
+        ['archive.html#lenses', 'Locate an error at retrieval or reading time.'],
+        ['lighthouse.html#bottle', 'Restore a missing edge, freeze the summary and test the reader again.'],
+      ],
+    },
     gardener: {
       name: 'Agent training gardener',
       image: 'reward-garden.webp',

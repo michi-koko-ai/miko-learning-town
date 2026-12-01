@@ -253,6 +253,11 @@ const TownTrail = (() => {
         ['Evaluation', 'Harnesses'], 'reward.html#' + id,
         () => raw('miko-reward-v1/badge/' + id) === true);
     }
+    for (const [id, room] of Object.entries(LighthouseBook)) {
+      add(room.name, room.topic, 'Long Scroll Lighthouse', ranks.indexOf(room.rank),
+        ['Memory', 'Evaluation'], 'lighthouse.html#' + id,
+        () => raw('miko-light-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };

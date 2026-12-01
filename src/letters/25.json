@@ -1,0 +1,17 @@
+{
+  "example": "The current Starling route leads to Locker-2, its lilac key and the ivory lamp. Inspect what happens to the same three edges at two different boundaries.",
+  "stages": [
+    {
+      "label": "Pack the log",
+      "detail": "The raw ledger supplies all three current edges. The three-hop reader follows them and returns ivory with all three stamps."
+    },
+    {
+      "label": "Lose a bridge",
+      "detail": "The label summary omits the locker-to-key record. The next reader receives two of the three required edges and cannot complete the path."
+    },
+    {
+      "label": "Limit the reader",
+      "detail": "Restore all three edges in the bottle and keep that context fixed. A one-hop reader now stops at Locker-2 even though it received every necessary fact."
+    }
+  ]
+}

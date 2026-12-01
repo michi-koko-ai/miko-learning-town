@@ -52,3 +52,5 @@ A short learning series about agents and the systems that run them. Each letter 
 23. [The note nobody heard](23-the-note-nobody-heard.md) follows a pause, a two-voice reel and the end of an interrupted announcement.
 
 24. [The mint that stayed dry](24-the-mint-that-stayed-dry.md) follows a meter-reading reward into a learned watering policy.
+
+25. [The lamp in the middle](25-the-lamp-in-the-middle.md) follows a ferry slip through two reading windows and a three-record agent summary.

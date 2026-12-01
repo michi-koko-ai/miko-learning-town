@@ -1,0 +1,6 @@
+PASS Sailed by click and arrow keys, recovered a clipped stamp after reload, rejected a correct color with the wrong citation and ran 150 paired position/control crossings.
+PASS Separated three length fleets from three fixed-length decoy fleets, inspected the stale citation, recovered with the date-aware reader and read the historical 16K threshold from Table 3.
+PASS Answered three questions on one frozen log. A value without its source failed. The two flags were accepted in reverse source order and all three route edges were required for the lamp.
+PASS Resumed a fresh charter, followed three directory lookups through four opened scrolls, rejected a former assignment and delivered lilac for seven bells. A second charter opened with a fresh seed.
+PASS Repaired a three-slip context, compared the same bottle under two hop budgets, identified two distinct failure causes and exported exact visible inputs and 330 local fleet receipts.
+PASS Counted 121 distinct destinations, 12 courses and 25 letters. Course and tram return trips, letter diagram, five mobile layouts and touch sailing worked without first-party or browser errors.
