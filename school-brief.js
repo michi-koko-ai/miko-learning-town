@@ -110,32 +110,7 @@
     }
     placeWorkbench();
     narrow.addEventListener('change', placeWorkbench);
-    document.getElementById('find-components').onclick = () => workbench.querySelector('[aria-pressed="true"]').focus();
   }
-  const roleText = {
-    model:
-      'A language model learns patterns from training data and predicts what to generate next. It can suggest looking up Koko’s order. The address comes from the register when the tool runs.',
-    harness:
-      'The harness is the code around the model. It checks Koko’s order number, calls the address tool, and passes the desk or hold instruction back to the model.',
-    tool: 'A tool is a function the program can call. Here the address tool reads Koko’s current delivery instruction. The delivery tool records a receipt at the right desk.',
-    runtime:
-      'The runtime manages a running job and its state. Save the address before the shift ends. Reopen the same case and the next worker can see the order number and its saved slip.',
-  };
-  document.querySelector('.role-tabs')?.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-role-demo]');
-    if (!b) return;
-    for (const t of b.closest('.role-tabs').querySelectorAll('button'))
-      t.setAttribute('aria-pressed', String(t === b));
-    document.getElementById('role-demo-text').textContent = roleText[b.dataset.roleDemo];
-    const toy = document.getElementById('model-toy');
-    if (toy) toy.hidden = b.dataset.roleDemo !== 'model';
-    const stall = document.getElementById('harness-stall');
-    if (stall) stall.hidden = b.dataset.roleDemo !== 'harness';
-    const cavern = document.getElementById('tool-cavern');
-    if (cavern) cavern.hidden = b.dataset.roleDemo !== 'tool';
-    const house = document.getElementById('runtime-house');
-    if (house) house.hidden = b.dataset.roleDemo !== 'runtime';
-  });
   if (file === 'walk.html' || file === 'school.html' || !data.pages[file]) return;
   const first = data.pages[file].first,
     group = data.pages[file];
