@@ -14,6 +14,19 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    postmaster: {
+      name: 'Twin Moon postmaster', image: 'twin-moon-post.webp',
+      summary: 'Stamp events, compare shared memories, and reconcile conflicting reports on two islands.',
+      project: 'Land seven airmail shots, suppress a ghost invitation, and export a three-stamp sheet and a causal replay.',
+      steps: [
+        ['post.html#counter', 'Ink three events and trace a proven message edge.'],
+        ['post.html#windows', 'Set both shutters for four pairs of version vectors.'],
+        ['post.html#tray', 'Inspect a physical parcel and resolve concurrent notes.'],
+        ['post.html#notices', 'Cancel an observed dot and recover the fresh invitation.'],
+        ['post.html#cables', 'Restore the missing state after duplicated and reordered mail.'],
+        ['post.html#moonshot', 'Defeat the moon rabbit and protect the single express seat.'],
+      ],
+    },
     quiltkeeper: {
       name: 'Mountain quiltkeeper', image: 'patchwork-onsen.webp',
       summary: 'Work on two booking branches, untangle their merge, and prove the repaired candidate can open the bathhouse.',

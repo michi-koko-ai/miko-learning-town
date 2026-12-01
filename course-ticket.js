@@ -3,7 +3,7 @@
   const query = new URLSearchParams(location.search);
   const course = query.get('course'),
     tram = query.get('tram');
-  const fromCourse = ['harness', 'memory', 'swarm', 'serving', 'observer', 'cache', 'projection', 'smith', 'keeper', 'radio', 'gardener', 'keeperlight', 'puppeteer', 'miller', 'glazier', 'instructor', 'editor', 'archivist', 'aeronaut', 'keeperfox', 'switchkeeper', 'quiltkeeper'].includes(course);
+  const fromCourse = ['harness', 'memory', 'swarm', 'serving', 'observer', 'cache', 'projection', 'smith', 'keeper', 'radio', 'gardener', 'keeperlight', 'puppeteer', 'miller', 'glazier', 'instructor', 'editor', 'archivist', 'aeronaut', 'keeperfox', 'switchkeeper', 'quiltkeeper', 'postmaster'].includes(course);
   const fromTram = ['library', 'works', 'fair', 'plaza'].includes(tram);
   const street=query.get('street');
   const fromStreet=typeof street==='string' && /^[a-z]+\.html#[a-z0-9/-]+$/i.test(street);

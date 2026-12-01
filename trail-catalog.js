@@ -308,6 +308,11 @@ const TownTrail = (() => {
         ['Harnesses', 'Evaluation'], 'onsen.html#' + id,
         () => raw('miko-onsen-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(PostBook)) {
+      add(room.name, room.topic, 'Twin Moon Post Office', ranks.indexOf(room.rank),
+        ['Memory', 'Protocols'], 'post.html#' + id,
+        () => raw('miko-post-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };
