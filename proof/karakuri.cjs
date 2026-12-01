@@ -85,6 +85,36 @@ const base = process.env.TOWN_URL || "http://127.0.0.1:8316/",
           await p.locator("#demo-caption").evaluate((el) => el.remove());
         }
       }
+      // A player can open the first example before the JavaScript module arrives.
+      const cold = await ctx.newPage();
+      let release;
+      const held = new Promise((resolve) => {
+        release = resolve;
+      });
+      await cold.route("**/karakuri.mjs*", async (route) => {
+        await held;
+        await route.continue();
+      });
+      try {
+        await cold.goto(new URL("karakuri.html", base).href, {
+          waitUntil: "commit",
+        });
+        await cold.locator(".primer summary").click();
+        await cold
+          .getByText("The press checks A12 and runs the lookup.", {
+            exact: false,
+          })
+          .waitFor();
+        assert.equal(await cold.locator("#example li").count(), 5);
+        assert.ok(await cold.locator("#wind").isDisabled());
+        assert.equal(await cold.locator("#repairs button").count(), 0);
+      } finally {
+        release();
+      }
+      await cold.locator("#repairs button").first().waitFor();
+      assert.ok(await cold.locator("#wind").isEnabled());
+      assert.equal(await cold.locator("#example li").count(), 5);
+      await cold.close();
       await go("");
       await see("#street-name", "Bakery Lane");
       if (!phone) {
