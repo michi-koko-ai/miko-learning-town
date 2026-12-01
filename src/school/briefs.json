@@ -2490,5 +2490,23 @@
     "problem": "The guild wants a low labor bill and the parade director wants the earliest final delivery. Those goals can favor different crews.",
     "mechanism": "Play the same bid board twice with a different objective. On the rain shift, compare the promised arrival with the returned receipt.",
     "example": "A 1, 1, 7 crew costs nine cat-minutes. A 4, 4, 4 crew finishes in four minutes when all three jobs start together."
+  },
+  "kingyo.html#pond": {
+    "name": "Kingyo Stream Pavilion",
+    "area": "Kingyo Stream Pavilion",
+    "level": 1,
+    "goal": "Compare eager and demand-driven tool updates in a real stream",
+    "problem": "The lunchbox tool sends six progress events while Koko’s screen reads one at a time.",
+    "mechanism": "Predict the opening queue, scoop the oldest fish and compare the peak buffer and final receipt across two producer policies.",
+    "example": "With a target of two events, six eager enqueues report minus four units of room. A pull source initially produces two and eventually delivers the same six."
+  },
+  "kingyo.html#lanterns": {
+    "name": "Kingyo Night Lanterns",
+    "area": "Kingyo Stream Pavilion",
+    "level": 3,
+    "goal": "Distinguish flow-control credit from sink completion and preserve required events under load",
+    "problem": "A slow sink has room for a second event before it finishes its first. A separate tool keeps producing even when the stream pond is full.",
+    "mechanism": "Predict both promise states, stamp the sink, then choose which upstream events can share a bank position without losing the answer or the receipt.",
+    "example": "A two-unit writer with one pending write can have a fulfilled ready promise. At the flood gate all three text pieces must survive to spell BOX."
   }
 }

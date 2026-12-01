@@ -1,0 +1,25 @@
+{
+  "example": "The tool sends six updates toward a screen that reads one at a time. A two-event target sends back a room signal. Whether the producer responds changes the queue.",
+  "stages": [
+    {
+      "label": "Run the tool",
+      "detail": "The lunchbox helper emits a register update. Its final event carries receipt R7."
+    },
+    {
+      "label": "Check the pond",
+      "detail": "Six eager events and a two-event target give minus four units of room."
+    },
+    {
+      "label": "Take one scoop",
+      "detail": "The native reader removes the oldest waiting event. A demand-driven source can now produce another."
+    },
+    {
+      "label": "Inspect the bank",
+      "detail": "When a source keeps sending, extra work can collect upstream. Measure that backlog too."
+    },
+    {
+      "label": "Check the result",
+      "detail": "In the flood chapter Koko needs all three text pieces to spell BOX, and she needs the final receipt."
+    }
+  ]
+}

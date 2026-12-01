@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#123d4c" />
+    <title>Kingyo Stream Pavilion · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Scoop paper goldfish with Michi and Koko to learn how an agent moves tool updates through a stream."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="kingyo.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=104"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="kingyo.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"
+        ><img src="assets/paw.png" alt="" /> Miko Town</a
+      >
+      <nav aria-label="Pavilion navigation">
+        <a href="#pond">Day pond</a><a href="#lanterns">Night lanterns</a
+        ><a href="school.html#unit/route-11">Serving course</a>
+      </nav>
+    </header>
+    <main id="pond">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Canal festival · Goldfish scooping</p>
+          <h1>Kingyo Stream Pavilion</h1>
+          <p>
+            <strong
+              >Koko’s screen can show one update at a time. What happens when
+              Michi’s tool sends six at once?</strong
+            >
+          </p>
+          <p>
+            Learn backpressure. A slow reader tells the producer how much room
+            is left. Scoop each update in order and find out whether the
+            producer listens.
+          </p>
+          <a id="enter" class="primary" href="#basin">Take a paper scoop →</a>
+        </div>
+        <img
+          src="assets/kingyo-pavilion.webp"
+          width="1280"
+          height="720"
+          alt="Michi and Koko scoop paper goldfish at a lantern-lit canal pavilion."
+        />
+      </section>
+      <details class="primer" open>
+        <summary>Follow one tool update into Koko’s bowl</summary>
+        <ol>
+          <li><b>Tool</b> Michi’s lunchbox search reports “Register read.”</li>
+          <li>
+            <b>Queue</b> The runtime holds that event until a reader is ready.
+          </li>
+          <li>
+            <b>Screen</b> Each scoop reads the next waiting event and displays
+            it.
+          </li>
+          <li>
+            <b>Receipt</b> The final fish carries R7, the keeper’s record of the
+            handoff.
+          </li>
+        </ol>
+        <p>
+          Your first pond has a target of two events. Six eager arrivals can
+          leave four above target. A producer that waits for demand can deliver
+          the same six with a smaller queue.
+        </p>
+      </details>
+      <section class="bench" id="basin">
+        <div class="bench-head">
+          <div>
+            <p class="eyebrow" id="lanterns">Day ponds and night lanterns</p>
+            <h2>Scooping counter</h2>
+          </div>
+          <label
+            >Choose a chapter<select id="chapter">
+              <option>Six fish, two spaces</option>
+            </select></label
+          >
+        </div>
+        <div id="play">
+          <p>
+            Look for the oldest paper fish first. The scooping counter opens
+            here when the stream module arrives.
+          </p>
+        </div>
+        <p id="feedback" role="status" aria-live="polite"></p>
+        <p id="passport"></p>
+      </section>
+      <div data-lesson-guide></div>
+      <footer>
+        <a href="field-note-104.html">Field letter and original sources</a
+        ><a href="examples/kingyo_streams.mjs" download
+          >Keep the working stream lab</a
+        ><a href="shigure.html#stage">Visit Shigure Drum Parade</a>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+Local verification of the Kingyo Stream Pavilion
+python3 build.py
+python3 proof/quality.py
+node --check dist/kingyo.mjs
+node --check dist/examples/kingyo_streams.mjs
+git diff --check
+node proof/kingyo.cjs
+node proof/streets.cjs --live
+node proof/tram.cjs --live
+node proof/school.cjs --live
+
+Two viewports, 375×812 touch and 1140×820 keyboard and pointer. Both played six chapters, revisited two town doors, held the game module while reading the static introduction, retried mistakes, resumed progress and finished the Paper Carp King. Downloaded Node output matched browser output. The replayable events and delayed sink are local fixtures. Both clients use native Web Streams.
+
+Measured eager peak 6 and initial desiredSize −4. Demand-driven peak 2. One five-byte packet left 3 count units or −1 byte. At a write threshold of two, writer.ready fulfilled while the held write stayed pending. In the final pond the snapshot policy kept BOX and R7 with a peak of four on the bank. The latest-only policy returned B and R7.
+
+Town regressions passed for 278 doors, three bridges, four levels, 29 courses, 96 tram destinations and 104 field letters. The school has 13 units with 78 core placements. The course source shelf contains 245 sources. Captured nine scenes per viewport and a 27.64-second captioned H.264 desktop playthrough.

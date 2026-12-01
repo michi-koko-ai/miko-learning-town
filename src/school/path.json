@@ -1547,6 +1547,42 @@
       "type": "library reference",
       "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linear_sum_assignment.html",
       "learn": "Run the guild solver to compare total cost with the earliest feasible arrival threshold."
+    },
+    "kingyo_standard": {
+      "title": "WHATWG · Streams Standard",
+      "type": "standard",
+      "url": "https://streams.spec.whatwg.org/",
+      "learn": "Track desiredSize before and after a slow reader takes an event. Compare ready with the promise for one specific write."
+    },
+    "kingyo_node": {
+      "title": "Node.js · Backpressuring in streams",
+      "type": "engineering tutorial",
+      "url": "https://nodejs.org/en/learn/modules/backpressuring-in-streams",
+      "learn": "Trace a slow writable and see what changes when an upstream producer respects its pressure signal."
+    },
+    "kingyo_mit": {
+      "title": "MIT 6.033 · Bounded buffers and locks",
+      "type": "university lecture",
+      "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/6c21c6d50181dc3406c1e988f60b8e24_MIT6_033S18lec4.pdf",
+      "learn": "Sketch the producer and the consumer. Predict what happens when the bounded buffer fills."
+    },
+    "kingyo_python": {
+      "title": "Python · asyncio queues",
+      "type": "runtime documentation",
+      "url": "https://docs.python.org/3/library/asyncio-queue.html",
+      "learn": "Compare awaiting put on a full bounded queue with reading a Web Streams high-water signal."
+    },
+    "kingyo_claude": {
+      "title": "Claude · Streaming messages",
+      "type": "provider documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "learn": "Find the delta types. Decide which fragments must be accumulated to reconstruct a complete result."
+    },
+    "kingyo_seda": {
+      "title": "Welsh, Culler and Brewer · SEDA",
+      "type": "research paper",
+      "url": "https://doi.org/10.1145/502059.502057",
+      "learn": "Draw an explicit queue between two stages. Ask which upstream work is still retained when the downstream queue fills."
     }
   },
   "units": [
@@ -1947,7 +1983,9 @@
         "parade_resume",
         "hyakume_replay",
         "hyakume_academy",
-        "hyakume_stanford"
+        "hyakume_stanford",
+        "kingyo_standard",
+        "kingyo_claude"
       ],
       "labs": [
         {
@@ -2001,6 +2039,10 @@
         {
           "url": "hyakume.html#stage",
           "title": "Direct the Hundred Lantern checkpoint play"
+        },
+        {
+          "url": "kingyo.html#pond",
+          "title": "Compare a tool that pushes with a tool that waits for its reader"
         }
       ],
       "reading": {
@@ -2782,7 +2824,13 @@
         "relay_grpc",
         "relay_cancel",
         "relay_dean",
-        "relay_serving"
+        "relay_serving",
+        "kingyo_node",
+        "kingyo_mit",
+        "kingyo_python",
+        "kingyo_seda",
+        "kingyo_standard",
+        "kingyo_claude"
       ],
       "reading": {
         "source": "pagedattention",
@@ -2797,6 +2845,14 @@
         {
           "url": "bellrelay.html#roof",
           "title": "Race two read-only tool calls at Tanuki Bell Relay"
+        },
+        {
+          "url": "kingyo.html#pond",
+          "title": "Measure peak queue size at the goldfish pavilion"
+        },
+        {
+          "url": "kingyo.html#lanterns",
+          "title": "Test a slow sink and recover the complete answer under load"
         }
       ],
       "electives": [

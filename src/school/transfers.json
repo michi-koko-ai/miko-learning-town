@@ -378,5 +378,9 @@
   "mikoshi.html": {
     "problem": "Two tasks can want the same specialist. Greedy awards can overbook a worker or strand another task.",
     "transfer": "Ask each worker for capability and time estimates, award within capacity and compare the actual completion reports with the chosen cost or deadline objective."
+  },
+  "kingyo.html": {
+    "problem": "An agent tool emits progress and answer fragments faster than the application can render them.",
+    "transfer": "Check the queue’s unit and high-water signal, whether the source can pause, and what a sink actually acknowledged. Preserve required deltas and the final receipt when limiting backlog."
   }
 }
