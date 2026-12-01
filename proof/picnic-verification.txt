@@ -1,0 +1,5 @@
+PASS Changed the query and recency independently, reproduced all three baskets, rejected a high-ranking non-answer and restored a two-card selection after reload.
+PASS Observed the 145 and 152 bell totals, stitched a three-source reflection, detected an out-of-order walk and scheduled 40 minutes of work after the rain.
+PASS Played and rewound an uninformed speaker, traced the repeated dialogue and private streams, verified 6/4/3, changed one encounter and exported two town journals with unchanged attendance.
+PASS Touched a cat on the projected square, opened its private memory, checked all station widths on a phone and verified three stamps on the six-stop course.
+PASS No first-party network failures or uncaught browser exceptions during the complete walkthrough.

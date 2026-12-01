@@ -46,3 +46,5 @@ A short learning series about agents and the systems that run them. Each letter 
 20. [The poster after rewind](20-the-poster-after-rewind.md) follows a conversation branch, a restored poster and a preview receipt across three coding-agent harnesses.
 
 21. [The key that fit](21-the-key-that-fit.md) follows a molded token through a nested lock and a seat reservation.
+
+22. [Who told Taro?](22-who-told-taro.md) traces a private memory, a rain plan and the invitation that crossed a town.

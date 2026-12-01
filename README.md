@@ -30,7 +30,7 @@ Each act includes a worked example and an interactive flow. The [reading tent](h
 
 ## Canal Signal House and the game trail
 
-[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 106 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
+[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 109 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
 
 [Switch the canal rails](https://michi-koko-ai.github.io/miko-learning-town/signal.html) to dispatch 18 envelopes across five contracts. Compare two MCP revisions, route resources/prompts/tools, carry an opaque catalog cursor, resume an A2A task, and pick up the output artifact. The diagrams and fixture envelopes use version-pinned references. [Field letter](field-notes/07-a-postcard-with-two-protocols.md) · [Playthrough results](proof/signal-verification.txt) · [Gameplay film](proof/signal.mp4)
 
@@ -142,7 +142,7 @@ The first two commands return the same three facts. The third withholds publicat
 
 [Try three memory evaluation desks](https://michi-koko-ai.github.io/miko-learning-town/archive.html). Choose original evidence, swap search and reader independently, then score a six-case synthetic benchmark. Export the receipts to inspect what each reader received. [Field letter 14](field-notes/14-where-did-the-memory-go.md) · [Browser checks](proof/archive-verification.txt) · [Walkthrough](proof/archive.mp4).
 
-[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Harness builder, Memory keeper, Scout captain, Inference engineer, Trace keeper, Cache barista, Session projectionist and Tool contract smith each connect six games. Your next stop follows the completion records already in your passport.
+[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Harness builder, Memory keeper, Scout captain, Inference engineer, Trace keeper, Cache barista, Session projectionist, Tool contract smith and Social simulation keeper each connect six games. Your next stop follows the completion records already in your passport.
 
 
 ## Firefly Ticket Office
@@ -195,3 +195,7 @@ node examples/project-cinema.cjs ~/Downloads/miko-cinema-reel.json
 ## Jelly Key Factory
 
 [Pour a key with Michi and Koko](https://michi-koko-ai.github.io/miko-learning-town/jelly.html). Predict which tokens can finish the mold, repair a recursive lock and sort tool calls before the booking window closes. The final guest has to recover from a stock conflict and a definite pre-commit failure. The browser tracks their receipt across retries. [Tool contract smith course](https://michi-koko-ai.github.io/miko-learning-town/journey.html#course-smith) · [Field letter 21](field-notes/21-the-key-that-fit.md) · [Download the tool schema](dist/jelly-key-contract.json) · [Browser checks](proof/jelly-verification.txt) · [Gameplay film](proof/jelly.mp4).
+
+## Lantern Picnic
+
+[Join the cats at the gazebo](https://michi-koko-ai.github.io/miko-learning-town/picnic.html). Pack two memories for a reader, attach evidence to a reflection, and rebuild Koko’s afternoon when rain arrives. On the Three.js-projected town square, choose each conversation and open any resident’s stream. Replay the final encounter to see who learns the invitation and who turns up. The town journal exports both runs, including their dialogue IDs and gate records. [Social simulation keeper course](https://michi-koko-ai.github.io/miko-learning-town/journey.html#course-keeper) · [Field letter 22](field-notes/22-who-told-taro.md) · [Browser checks](proof/picnic-verification.txt) · [Gameplay film](proof/picnic.mp4).
