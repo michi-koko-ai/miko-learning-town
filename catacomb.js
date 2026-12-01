@@ -94,7 +94,7 @@
           ? 'Continue to floor ' + (ids.indexOf(next) + 1)
           : 'Enter the first floor'
         : 'Open the golden atlas') +
-      '</a><a href="walk.html">Return to town streets</a></div></section>' +
+      '</a><a href="walk.html">Return to town streets</a> · <a href="koi.html">Explore the Kintsugi Koi Dungeon</a></div></section>' +
       '<section class="floors"><div class="floor-heading"><h2>The lantern stair</h2><p>' +
       n +
       ' of 6 relics</p></div><div class="floor-grid">' +
