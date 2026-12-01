@@ -1,0 +1,2 @@
+PASS Keyboard and mouse started at the town entrance, tested a premature confirmation, resumed a committed hold, verified two different mornings, applied the evidence rule to a ferry booking, and retained the pin on replay.
+PASS Touch started at the town entrance, tested a premature confirmation, resumed a committed hold, verified two different mornings, applied the evidence rule to a ferry booking, and retained the pin on replay.

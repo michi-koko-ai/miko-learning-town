@@ -230,6 +230,6 @@ const BakerySchool = (() => {
       }
     return s;
   }
-  return { jobs, roles, goal, order, fresh, plan, allowed, op, resume };
+  return { jobs, roles, goal, order, fresh, startCase, plan, allowed, op, resume };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = BakerySchool;

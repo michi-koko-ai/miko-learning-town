@@ -312,6 +312,7 @@ const E = require('../dist/clue-engine.js'),
     watch(m);
     await m.goto(url(''));
     await m.locator('[data-walk="right"]').tap();
+    await m.locator('#street-frame').evaluate(el => el.scrollIntoView({block: 'center'}));
     const bounds = await m.locator('#street-frame').boundingBox();
     await m.touchscreen.tap(bounds.x + bounds.width * 0.81, bounds.y + bounds.height * 0.39);
     await m.locator('#walk-talk').filter({ hasText: 'At The twin-bell bindery' }).waitFor();

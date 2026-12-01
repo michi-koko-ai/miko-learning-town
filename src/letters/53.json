@@ -1,0 +1,21 @@
+{
+  "example": "Yesterday’s menu says two buns. Koko asks to hold one. What evidence would let her collect it?",
+  "stages": [
+    {
+      "label": "Propose",
+      "detail": "The model reads Koko’s request and suggests looking up the sesame tray. The bakery has zero receipts."
+    },
+    {
+      "label": "Check and act",
+      "detail": "The harness checks the tool call. If the tray returns one, the model can ask for a hold. If it returns zero, it can report sold out."
+    },
+    {
+      "label": "Recover",
+      "detail": "On market morning the bakery holds one bun before the worker disconnects. The runtime can recover receipt BUN-7 under the original order ID."
+    },
+    {
+      "label": "Verify",
+      "detail": "A reservation needs its own receipt. A sold-out answer needs the observation of an empty tray. Ask which evidence supports this particular answer."
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[53 · What counts as breakfast?](53-what-counts-as-breakfast.md) follows a first-time player from a model proposal to a bakery receipt.
+
 [52 · Two Beans and one paper crane](52-two-beans-and-one-paper-crane.md) follows one nickname through live recall, derived summaries and a delayed index update.
 
 [51 · The dragon that already knew red](51-the-dragon-that-already-knew-red.md) compares three real language-model readings of the same dungeon page.

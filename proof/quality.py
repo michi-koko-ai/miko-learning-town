@@ -1,6 +1,7 @@
 """Check curriculum integrity, embedded game data, local assets and field-note links."""
 from pathlib import Path
 from html.parser import HTMLParser
+from urllib.parse import urlsplit
 import json
 import re
 root=Path(__file__).resolve().parents[1]
@@ -30,7 +31,7 @@ class Dependencies(HTMLParser):
     def handle_starttag(self,tag,attrs):
         for k,v in attrs:
             if k not in ('href','src') or not v or v.startswith(('https://','#','data:')):continue
-            assert (dist/v.split('#')[0]).is_file(),v
+            assert (dist/urlsplit(v).path).is_file(),v
 for f in dist.glob('*.html'):
     Dependencies().feed(f.read_text())
 assert all((dist/u).exists() for u in re.findall(r'url\(([^)]+)\)',(dist/'town.css').read_text()))

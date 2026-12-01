@@ -329,6 +329,12 @@
       "type": "official documentation",
       "url": "https://www.w3.org/TR/prov-dm/#term-derivation",
       "learn": "Trace which source entities contributed to a derived item. The shrine records source IDs and revisions for each summary."
+    },
+    "hf_action_cycle": {
+      "title": "Hugging Face Agents Course · Thought, action and observation",
+      "type": "course lesson",
+      "url": "https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure",
+      "learn": "Follow one weather request from a proposed tool call through an observation to a grounded answer. At the bakery, compare two different tray observations for the same request."
     }
   },
   "units": [
@@ -370,6 +376,7 @@
       "sources": [
         "hf_llm",
         "hf_agents",
+        "hf_action_cycle",
         "openai_academy",
         "claude_101",
         "anthropic_agents",
