@@ -1,0 +1,79 @@
+{
+  "grpc": "1.76.0",
+  "cases": [
+    {
+      "name": "Primary before hedge",
+      "starts": 1,
+      "readings": [
+        {
+          "tower": "canal",
+          "edition": 9
+        }
+      ],
+      "decision": "edition 9",
+      "handlers": [
+        "returned",
+        "unused"
+      ]
+    },
+    {
+      "name": "Spare wins",
+      "starts": 2,
+      "readings": [
+        {
+          "tower": "ridge",
+          "edition": 9
+        }
+      ],
+      "decision": "edition 9",
+      "handlers": [
+        "cancelled",
+        "returned"
+      ]
+    },
+    {
+      "name": "First transport success",
+      "starts": 2,
+      "readings": [
+        {
+          "tower": "ridge",
+          "edition": 8
+        }
+      ],
+      "decision": "edition 8",
+      "handlers": [
+        "cancelled",
+        "returned"
+      ]
+    },
+    {
+      "name": "First current reading",
+      "starts": 2,
+      "readings": [
+        {
+          "tower": "ridge",
+          "edition": 8
+        },
+        {
+          "tower": "canal",
+          "edition": 9
+        }
+      ],
+      "decision": "edition 9",
+      "handlers": [
+        "returned",
+        "returned"
+      ]
+    },
+    {
+      "name": "Shared deadline",
+      "starts": 2,
+      "readings": [],
+      "decision": "deadline",
+      "handlers": [
+        "cancelled",
+        "cancelled"
+      ]
+    }
+  ]
+}
