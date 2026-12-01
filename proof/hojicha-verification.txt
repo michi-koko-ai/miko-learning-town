@@ -1,0 +1,34 @@
+Hojicha Tea Exchange — repeatable local release checks
+
+python3 build.py
+python3 proof/quality.py
+PASS 24 quests, 52 rounds, six districts, four mechanics, embedded curriculum, local assets and article links.
+
+uv run --script dist/examples/hojicha_windows.py
+The learner command installed the inline dependencies and reproduced all fourteen recordings in dist/examples/hojicha-traces.json byte for byte.
+OpenAI 3.61.0, google-genai 2.34.0, Anthropic 2.16.0, httpx 0.29.0 and httpx2 2.17.0.
+The real SDKs serialize and parse HTTP requests and replies through in-memory transports. The Python callback reads the guest's tea locally. Model output and provider search content are deterministic fixtures.
+
+node proof/hojicha-engine.mjs
+PASS 14 recorded service routes, exact callbacks and receipts, mixed return IDs, repeated pause and terminal orders.
+PASS all 24 rulebooks × eight night orders against independent ownership conditions. Complete history serves 8/8 with five local reads; last-page-only serves 7/8.
+
+ruff check --isolated --no-cache dist/examples/hojicha_windows.py
+All checks passed!
+
+node proof/study-doors.cjs --live
+PASS 266 physical door arrivals, examples, real-world uses and exact unit questions. Verified every elective link across the curriculum.
+
+node proof/school.cjs --live
+PASS four tiers, 13 first readings and practice questions, 78 core curriculum game placements, source shelf, worked lesson guides and mobile first visit.
+
+node proof/tram.cjs --live
+PASS four tram stations, all 87 game-page return tickets, policy feedback, touch travel and no first-party browser errors.
+
+node proof/hojicha.cjs
+The test starts at Bakery Lane, walks to the new door, serves all six training orders on desktop and 375px touch, and tests seven earned seals. It exercises incorrect execution, an unmatched ID, invented mixed results, a discarded declaration, a second pause and a real browser reload. It tests three rulebooks on eight held-out orders, downloads and byte-checks the Python program, executes the download, checks its fourteen traces, and returns through the correct street and course links.
+Screenshots: hojicha-{windows,tag,callback,mixed,rulebook}.png and hojicha-phone-*.png.
+Walkthrough: hojicha.mp4, five narrated-by-caption scenes.
+PASS the final desktop and touch runs, including the compact paper ticket and optional protocol fields.
+PASS uv run --offline --script dist/examples/hojicha_windows.py matched the recorded JSON byte for byte after installation.
+The H.264 walkthrough is 19 seconds at 1140 × 820.

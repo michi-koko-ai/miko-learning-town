@@ -342,5 +342,9 @@
   "yoriai.html": {
     "problem": "Three research agents recommend an event space after checking different access requirements. Their final votes omit the observations behind them.",
     "transfer": "Ask for attributed checks, compare them against the decision rule, and request the missing check that could still change the outcome."
+  },
+  "hojicha.html": {
+    "problem": "A travel assistant uses a private booking database and a provider’s search tool. A trace viewer shows calls for both, and an extra dispatcher could re-run work or submit a result against the wrong request.",
+    "transfer": "Define which runtime owns each tool. Correlate custom function outputs with the original request, consume completed hosted observations, and resume unfinished provider turns according to their protocol."
   }
 }

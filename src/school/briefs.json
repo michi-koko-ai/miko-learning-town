@@ -2391,5 +2391,14 @@
     "problem": "Three scouts can all favor Plum on their own evidence while the full festival record favors Reed.",
     "mechanism": "Request original inspections, count each once, and compare the outcomes still possible. A targeted question can settle the decision within a small reply budget.",
     "example": "Plum starts at four and Reed at one. Each scout privately awards Reed two points. Alone each sees Plum ahead 4–3. Together the three distinct slips put Reed ahead 7–4."
+  },
+  "hojicha.html#windows": {
+    "name": "Hojicha Tea Exchange",
+    "area": "Hojicha Tea Exchange",
+    "level": 0,
+    "goal": "Identify who runs an agent’s requested tool and who sends its observation back.",
+    "problem": "Koko sees tool activity in a response. The café must decide whether to run a local lookup, accept a hosted result, or continue a paused turn.",
+    "mechanism": "Read the block type, the pending call ID and the loop owner. Send the local observation once. Preserve the paused assistant content and tools when the provider needs to continue.",
+    "example": "The model requests read_order for Hana on call_tin. Michi opens the local tin and finds plum tea. Koko sends that observation on call_tin. For a completed hosted search, she can already read the provider’s notice."
   }
 }

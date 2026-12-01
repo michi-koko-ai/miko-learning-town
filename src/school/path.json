@@ -1241,6 +1241,30 @@
       "type": "paper",
       "url": "https://aclanthology.org/2025.findings-acl.606/",
       "learn": "Hold the task and message budget fixed while changing the group decision rule. Compare results by task."
+    },
+    "tea_openai_fn": {
+      "title": "OpenAI · Function calling",
+      "type": "API guide",
+      "url": "https://developers.openai.com/api/docs/guides/function-calling",
+      "learn": "Trace a function_call from its arguments through application code to a function_call_output carrying the same call_id."
+    },
+    "tea_openai_web": {
+      "title": "OpenAI · Web search",
+      "type": "API guide",
+      "url": "https://developers.openai.com/api/docs/guides/tools-web-search",
+      "learn": "Compare a completed web_search_call and cited answer with a custom function that still needs an application result."
+    },
+    "tea_google_auto": {
+      "title": "Google Gen AI · Python SDK",
+      "type": "SDK documentation",
+      "url": "https://googleapis.github.io/python-genai/",
+      "learn": "Find automatic Python function calling. Identify the local callable and the SDK code that returns its result."
+    },
+    "tea_claude_server": {
+      "title": "Anthropic · Server tools",
+      "type": "API guide",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools",
+      "learn": "Read a paused response and a mixed client/server turn. List the original blocks, remaining work and allowed outgoing results."
     }
   },
   "units": [
@@ -1423,7 +1447,10 @@
         "noren_course",
         "noren_locator",
         "noren_aci",
-        "swe_agent"
+        "swe_agent",
+        "tea_openai_fn",
+        "tea_openai_web",
+        "tea_google_auto"
       ],
       "reading": {
         "source": "anthropic_tools",
@@ -1453,6 +1480,10 @@
         {
           "url": "noren.html#stall",
           "title": "Design a lunchbox search slip and prove which box was staged"
+        },
+        {
+          "url": "hojicha.html#windows",
+          "title": "Serve the local, hosted and SDK tea orders at Hojicha Tea Exchange"
         }
       ],
       "question": "How can a proposed tool call become one authorized action?",
@@ -1605,7 +1636,9 @@
         "ambient_course",
         "noren_talk",
         "noren_aci",
-        "noren_locator"
+        "noren_locator",
+        "tea_claude_server",
+        "tea_google_auto"
       ],
       "labs": [
         {
@@ -1643,6 +1676,10 @@
         {
           "url": "noren.html#stall",
           "title": "Carry a box reference and recheck a moving carousel"
+        },
+        {
+          "url": "hojicha.html#windows",
+          "title": "Carry a mixed or twice-paused turn through the tea windows"
         }
       ],
       "reading": {

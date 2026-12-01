@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#2e463c" />
+    <meta
+      name="description"
+      content="Run two tea windows with Michi and Koko. Follow a tool call through your app, its SDK, or a provider’s hosted service."
+    />
+    <title>Hojicha Tea Exchange · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="hojicha.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="hojicha.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#counter">Skip to the tea counter</a>
+    <header>
+      <a href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav>
+        <a href="walk.html?lesson=first-shift">First picnic shift</a
+        ><a href="school.html#unit/route-02">Tool course</a>
+      </nav>
+    </header>
+    <main>
+      <section class="shopfront" id="windows">
+        <div class="awning" aria-hidden="true"></div>
+        <div class="welcome">
+          <small>Bakery Lane · Wisteria Café annex</small>
+          <h1>Hojicha Tea Exchange</h1>
+          <blockquote>
+            “The bell rang. Is it asking me to make tea, or telling me the tea
+            is ready?” <cite>— Michi</cite>
+          </blockquote>
+          <p>
+            <b>Learn who runs an agent’s tool.</b> A model can ask for an order
+            lookup. The café can run that function, an SDK can run it inside the
+            café, or a provider can deliver a result from its own service.
+            Reading the incoming slip tells Koko what to do next.
+          </p>
+          <a class="primary" href="#counter">Open the service windows ↓</a>
+        </div>
+        <img
+          class="cover"
+          src="assets/wisteria-cafe.webp"
+          alt="Michi and Koko inspect the service trays together at their wisteria-covered café."
+          width="1536"
+          height="1024"
+        />
+      </section>
+      <section class="panel" id="counter">
+        <div class="heading">
+          <div>
+            <small>Morning shift · Six orders</small>
+            <h2>Your service counter</h2>
+          </div>
+          <b class="charms" id="charms">0 / 7 seals</b>
+        </div>
+        <div id="orders" class="buttons"></div>
+        <div id="ticket"><p>Opening the order book…</p></div>
+        <div class="room" aria-label="Tool execution diagram">
+          <div class="window app">
+            <i class="cat michi" aria-hidden="true"></i>
+            <div>
+              <strong>Michi’s counter</strong><span>Your app and its SDK</span>
+            </div>
+          </div>
+          <div class="tube" aria-hidden="true">
+            <b>⇄</b><i class="travel-slip">✉</i>
+          </div>
+          <div class="window cloud">
+            <i class="cat koko" aria-hidden="true"></i>
+            <div>
+              <strong>Festival window</strong><span>Model provider</span>
+            </div>
+          </div>
+        </div>
+        <p id="transfer" class="transfer" aria-live="off"></p>
+        <div id="track" aria-label="Order flow"></div>
+        <div class="bench">
+          <section class="incoming">
+            <small>Incoming slip</small>
+            <h3 id="slip-title"></h3>
+            <p id="slip-copy"></p>
+            <div id="paper" class="paper-ticket"></div>
+            <details id="raw-slip">
+              <summary>Read the protocol fields</summary>
+              <pre id="wire" aria-label="Protocol excerpt"></pre>
+            </details>
+          </section>
+          <section class="tray">
+            <small>Koko’s outgoing tray</small>
+            <h3 id="tray-title"></h3>
+            <div id="moves"></div>
+          </section>
+        </div>
+        <p class="feedback" id="feedback" role="status"></p>
+        <details id="ledger">
+          <summary>Inspect the service receipt</summary>
+          <div id="events"></div>
+        </details>
+        <p id="save-error" hidden>
+          Browser storage is unavailable. This tab still keeps your current
+          shift.
+        </p>
+      </section>
+      <section class="panel" id="book">
+        <small>Night shift · Expert harness workshop</small>
+        <h2>Leave a rulebook for Koko</h2>
+        <p>
+          Eight more orders arrive after Michi goes home. Choose how the harness
+          should handle completed work, tag a client result, resume a pause, and
+          pack a mixed tray. One rulebook must work across all three SDK
+          recordings.
+        </p>
+        <form id="rules">
+          <div id="settings"></div>
+          <button class="primary">Run the night shift</button>
+        </form>
+        <div id="audit" aria-live="polite"></div>
+      </section>
+      <section class="panel" id="lab">
+        <small>At your own workbench</small>
+        <h2>See which program ran the tool</h2>
+        <p>
+          Replay the café with the official OpenAI, Google Gen AI and Anthropic
+          Python clients. Each sends requests to an in-memory transport. The tea
+          function runs on your machine. Model text and hosted search results
+          come from the festival fixtures.
+        </p>
+        <a href="examples/hojicha_windows.py" download>Download the SDK lab</a>
+        ·
+        <a href="examples/hojicha-traces.json" download
+          >Download the recorded traces</a
+        >
+        <pre>uv run --script hojicha_windows.py</pre>
+        <p>
+          The first run installs pinned dependencies. A replay uses no provider
+          credentials or paid inference.
+        </p>
+        <a href="field-note-94.html"
+          >Read the diagrams, SDK guides and worked examples →</a
+        >
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+    <footer>
+      <a href="wisteria.html#window">Visit the Wisteria Café kitchen</a> ·
+      <a href="walk.html">Back to town</a> ·
+      <a href="school.html#path">Study path</a>
+    </footer>
+  </body>
+</html>
