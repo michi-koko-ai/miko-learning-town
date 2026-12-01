@@ -1,5 +1,19 @@
 const TownCourses = (() => {
   const courses = {
+    radio: {
+      name: 'Voice engineer',
+      image: 'purrwave-radio.webp',
+      summary: 'Take a caller from the first acoustic pause to the point where the guest interrupts a reply.',
+      project: 'Export your two-voice WAV and a three-transport ledger showing the difference between generated and heard audio.',
+      steps: [
+        ['radio.html#turn', 'Tune the turn boundary and commit an input manually.'],
+        ['index.html#play/q18', 'Trace the operation that delays a reply.'],
+        ['radio.html#patch', 'Compare chained and native routes at the listener.'],
+        ['radio.html#duet', 'Overdub two streams on one codec timeline.'],
+        ['ticket.html#counter', 'Check the external booking separately from the reply.'],
+        ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
+      ],
+    },
     keeper: {
       name: 'Social simulation keeper',
       image: 'lantern-picnic.webp',

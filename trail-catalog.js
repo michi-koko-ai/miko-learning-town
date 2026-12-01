@@ -243,6 +243,11 @@ const TownTrail = (() => {
         id === 'bell' ? ['Memory', 'Planning'] : ['Memory', 'Harnesses'], 'picnic.html#' + id,
         () => raw('miko-picnic-v1/badge/' + id) === true);
     }
+    for (const [id, shift] of Object.entries(RadioBook)) {
+      add(shift.name, shift.topic, 'Purrwave Radio', ranks.indexOf(shift.rank),
+        ['Harnesses', 'Serving'], 'radio.html#' + id,
+        () => raw('miko-radio-v1/badge/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };
