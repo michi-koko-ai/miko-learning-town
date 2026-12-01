@@ -1,0 +1,279 @@
+[
+  {
+    "name": "Seat conflict",
+    "exchanges": [
+      {
+        "client": "Michi",
+        "method": "GET",
+        "path": "/seat",
+        "match": null,
+        "status": 200,
+        "state": null,
+        "tag": "\"1\""
+      },
+      {
+        "client": "Koko",
+        "method": "GET",
+        "path": "/seat",
+        "match": null,
+        "status": 200,
+        "state": null,
+        "tag": "\"1\""
+      },
+      {
+        "client": "Koko",
+        "method": "PUT",
+        "path": "/seat",
+        "match": "\"1\"",
+        "status": 200,
+        "state": "Koko",
+        "tag": "\"2\""
+      },
+      {
+        "client": "Michi",
+        "method": "PUT",
+        "path": "/seat",
+        "match": "\"1\"",
+        "status": 412,
+        "state": "Koko",
+        "tag": "\"2\""
+      },
+      {
+        "client": "Michi",
+        "method": "GET",
+        "path": "/seat",
+        "match": null,
+        "status": 200,
+        "state": "Koko",
+        "tag": "\"2\""
+      }
+    ]
+  },
+  {
+    "name": "Missing stamp",
+    "exchanges": [
+      {
+        "client": "Michi",
+        "method": "PUT",
+        "path": "/seat",
+        "match": null,
+        "status": 428,
+        "state": null,
+        "tag": "\"1\""
+      }
+    ]
+  },
+  {
+    "name": "Separate lantern stamps",
+    "exchanges": [
+      {
+        "client": "Michi",
+        "method": "GET",
+        "path": "/west",
+        "match": null,
+        "status": 200,
+        "state": true,
+        "tag": "\"1\""
+      },
+      {
+        "client": "Michi",
+        "method": "GET",
+        "path": "/east",
+        "match": null,
+        "status": 200,
+        "state": true,
+        "tag": "\"1\""
+      },
+      {
+        "client": "Koko",
+        "method": "GET",
+        "path": "/west",
+        "match": null,
+        "status": 200,
+        "state": true,
+        "tag": "\"1\""
+      },
+      {
+        "client": "Koko",
+        "method": "GET",
+        "path": "/east",
+        "match": null,
+        "status": 200,
+        "state": true,
+        "tag": "\"1\""
+      },
+      {
+        "client": "Michi",
+        "method": "PUT",
+        "path": "/west",
+        "match": "\"1\"",
+        "status": 200,
+        "state": false,
+        "tag": "\"2\""
+      },
+      {
+        "client": "Koko",
+        "method": "PUT",
+        "path": "/east",
+        "match": "\"1\"",
+        "status": 200,
+        "state": false,
+        "tag": "\"2\""
+      },
+      {
+        "client": "Keeper",
+        "method": "GET",
+        "path": "/bridge",
+        "match": null,
+        "status": 200,
+        "state": {
+          "west": false,
+          "east": false
+        },
+        "tag": "\"3\""
+      }
+    ]
+  },
+  {
+    "name": "Shared bridge stamp",
+    "exchanges": [
+      {
+        "client": "Michi",
+        "method": "GET",
+        "path": "/bridge",
+        "match": null,
+        "status": 200,
+        "state": {
+          "west": true,
+          "east": true
+        },
+        "tag": "\"1\""
+      },
+      {
+        "client": "Koko",
+        "method": "GET",
+        "path": "/bridge",
+        "match": null,
+        "status": 200,
+        "state": {
+          "west": true,
+          "east": true
+        },
+        "tag": "\"1\""
+      },
+      {
+        "client": "Michi",
+        "method": "PATCH",
+        "path": "/bridge",
+        "match": "\"1\"",
+        "status": 200,
+        "state": {
+          "west": false,
+          "east": true
+        },
+        "tag": "\"2\""
+      },
+      {
+        "client": "Koko",
+        "method": "PATCH",
+        "path": "/bridge",
+        "match": "\"1\"",
+        "status": 412,
+        "state": {
+          "west": false,
+          "east": true
+        },
+        "tag": "\"2\""
+      },
+      {
+        "client": "Koko",
+        "method": "GET",
+        "path": "/bridge",
+        "match": null,
+        "status": 200,
+        "state": {
+          "west": false,
+          "east": true
+        },
+        "tag": "\"2\""
+      }
+    ]
+  },
+  {
+    "name": "Fresh tag, stale decision",
+    "exchanges": [
+      {
+        "client": "Michi",
+        "method": "GET",
+        "path": "/bridge",
+        "match": null,
+        "status": 200,
+        "state": {
+          "west": true,
+          "east": true
+        },
+        "tag": "\"1\""
+      },
+      {
+        "client": "Koko",
+        "method": "GET",
+        "path": "/bridge",
+        "match": null,
+        "status": 200,
+        "state": {
+          "west": true,
+          "east": true
+        },
+        "tag": "\"1\""
+      },
+      {
+        "client": "Michi",
+        "method": "PATCH",
+        "path": "/bridge",
+        "match": "\"1\"",
+        "status": 200,
+        "state": {
+          "west": false,
+          "east": true
+        },
+        "tag": "\"2\""
+      },
+      {
+        "client": "Koko",
+        "method": "PATCH",
+        "path": "/bridge",
+        "match": "\"1\"",
+        "status": 412,
+        "state": {
+          "west": false,
+          "east": true
+        },
+        "tag": "\"2\""
+      },
+      {
+        "client": "Koko",
+        "method": "GET",
+        "path": "/bridge",
+        "match": null,
+        "status": 200,
+        "state": {
+          "west": false,
+          "east": true
+        },
+        "tag": "\"2\""
+      },
+      {
+        "client": "Koko",
+        "method": "PATCH",
+        "path": "/bridge",
+        "match": "\"2\"",
+        "status": 200,
+        "state": {
+          "west": false,
+          "east": false
+        },
+        "tag": "\"3\""
+      }
+    ]
+  }
+]
