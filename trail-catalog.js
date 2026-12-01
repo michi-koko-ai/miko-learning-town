@@ -283,6 +283,11 @@ const TownTrail = (() => {
         ['Harnesses', 'Foundations'], 'newsroom.html#' + id,
         () => raw('miko-news-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(ClueBook)) {
+      add(room.name, room.topic, 'Catacomb of Lost Clues', ranks.indexOf(room.rank),
+        ['Memory', 'Evaluation'], 'catacomb.html#' + id,
+        () => raw('miko-clue-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };
