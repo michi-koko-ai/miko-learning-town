@@ -765,6 +765,42 @@
       "type": "recorded talk",
       "url": "https://www.youtube.com/watch?v=RtvkbfSDZac",
       "learn": "Hear the paper coauthor explain how decoding choices affect open-ended text generation."
+    },
+    "pi_tool_hooks": {
+      "title": "Pi · Extension lifecycle",
+      "type": "framework documentation",
+      "url": "https://docs.pi.dev/latest/extensions",
+      "learn": "Trace which handlers run before the placement tool, which ones transform its result, and what a later handler receives."
+    },
+    "oai_tool_guards": {
+      "title": "OpenAI Agents SDK · Tool guardrails",
+      "type": "framework documentation",
+      "url": "https://openai.github.io/openai-agents-python/guardrails/",
+      "learn": "Compare a function tool input rejection with a rejected output after the function has run."
+    },
+    "claude_code_hooks": {
+      "title": "Claude Code · Hooks reference",
+      "type": "product documentation",
+      "url": "https://code.claude.com/docs/en/hooks",
+      "learn": "Locate the before-tool choice and the observation available to a post-tool hook."
+    },
+    "codex_hooks": {
+      "title": "Codex · Hooks",
+      "type": "product documentation",
+      "url": "https://developers.openai.com/codex/hooks",
+      "learn": "Find PreToolUse and PostToolUse and identify what event each is allowed to influence."
+    },
+    "linearizable": {
+      "title": "Herlihy and Wing · Linearizability",
+      "type": "paper",
+      "url": "https://www.cs.columbia.edu/~wing/publications/HerlihyWing90.pdf",
+      "learn": "Identify an instant at which a successful shared reservation can be considered to take effect."
+    },
+    "cmu_cc_talk": {
+      "title": "CMU · Concurrency Control Theory",
+      "type": "recorded lecture",
+      "url": "https://www.youtube.com/watch?v=4y656idl8ZU",
+      "learn": "Arrange two workers’ reads and writes on a timeline and compare the outcome with a serial order."
     }
   },
   "units": [
@@ -1040,7 +1076,11 @@
         "claude_program",
         "stanford_engineering",
         "stanford_scaffolds",
-        "managed_session"
+        "managed_session",
+        "pi_tool_hooks",
+        "oai_tool_guards",
+        "claude_code_hooks",
+        "codex_hooks"
       ],
       "labs": [
         {
@@ -1062,6 +1102,10 @@
         {
           "url": "temari.html#counter",
           "title": "Wire an ID-checked receipt into the Temari printer"
+        },
+        {
+          "url": "yatai.html#cart",
+          "title": "Wire a real before-tool check at Maneki Yatai"
         }
       ],
       "reading": {
@@ -1429,7 +1473,9 @@
         "openai_approval",
         "langgraph_academy",
         "managed_session",
-        "lg_checkpoints"
+        "lg_checkpoints",
+        "linearizable",
+        "cmu_cc_talk"
       ],
       "labs": [
         {
@@ -1443,6 +1489,10 @@
         {
           "url": "tanabata.html#tree",
           "title": "Guard the Tanabata wish stamp and replay a stale approval"
+        },
+        {
+          "url": "yatai.html#cart",
+          "title": "Protect the shared tray when two agents check at once"
         }
       ],
       "reading": {

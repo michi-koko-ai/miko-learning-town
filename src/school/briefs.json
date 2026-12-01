@@ -2176,5 +2176,14 @@
     "problem": "Maple and Pine have identical tags and different stamps. A fluent color guess can send the wrong label to the printer.",
     "mechanism": "Compare next-token scores, turn a probability wheel, then wire an inspection tool and check the returned capsule ID before printing.",
     "example": "Even with the keeper’s gold observation in the prompt, this small model favors green. Copying the gold field from the matching receipt fixes this order."
+  },
+  "yatai.html#cart": {
+    "name": "Maneki Yatai",
+    "area": "Maneki Yatai food cart",
+    "level": 1,
+    "goal": "Choose where a harness checks a tool call, then keep two agents within a shared capacity.",
+    "problem": "Koko gets a slip saying to hold the order, yet three dumplings are sitting on a tray built for two.",
+    "mechanism": "Move the check across the tool call and compare the model’s observation with the kitchen ledger. Then reserve space while plating concurrent orders.",
+    "example": "A post-tool warning changes the returned slip after three pieces land. A pre-tool veto leaves the tray empty. Two simultaneous checks still need an atomic reservation at the shared tray."
   }
 }

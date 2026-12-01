@@ -1,0 +1,11 @@
+{
+  "example":"Why can Koko receive the same hold message beside an empty tray and an overflowing one?",
+  "stages":[
+    {"label":"Make a proposal","detail":"A scripted clerk asks a real SDK to call plate with three pieces. The counter has room for two."},
+    {"label":"Print after serving","detail":"The kitchen plates three. A result callback changes the next model observation to Hold for a larger tray."},
+    {"label":"Check before serving","detail":"The input callback stops the same request. The model reads the hold message again, and this ledger contains zero pieces."},
+    {"label":"Agree on units","detail":"Pi converts two baskets into four pieces before checking its three-place tray. The kitchen holds that order."},
+    {"label":"Interleave two runs","detail":"Michi and Koko each read three free places before either plates two. Their early checks admit four pieces."},
+    {"label":"Claim at the tray","detail":"The first kitchen operation claims two places. The next sees one free and holds its order. Three places are never exceeded."}
+  ]
+}

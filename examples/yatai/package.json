@@ -1,0 +1,9 @@
+{
+  "name": "miko-yatai-hook-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "0.79.3",
+    "@earendil-works/pi-ai": "0.79.3"
+  }
+}

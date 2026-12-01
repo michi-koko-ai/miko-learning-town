@@ -262,5 +262,9 @@
   "temari.html": {
     "problem": "A model can produce a plausible word without knowing which item a customer received.",
     "transfer": "A parcel agent can look up the current order, match its tracking ID and report the recorded status. A missing or unrelated receipt calls for another check."
+  },
+  "yatai.html": {
+    "problem": "An assistant can report that a booking was held even though a booking tool already changed inventory.",
+    "transfer": "A booking agent checks party size before attempting a reservation. The inventory service must claim the remaining seats atomically when several agents book at once."
   }
 }

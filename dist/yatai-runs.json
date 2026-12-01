@@ -1,0 +1,801 @@
+{
+  "pi": {
+    "provider": "Pi 0.79.3",
+    "counter": {
+      "plain-2": {
+        "capacity": 2,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 2
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 2,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "kitchen",
+                "text": "Plated 2 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 2 pieces"
+              }
+            ],
+            "reply": "Plated 2 pieces"
+          }
+        ]
+      },
+      "plain-3": {
+        "capacity": 2,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 3
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 3,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "kitchen",
+                "text": "Plated 3 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 3 pieces"
+              }
+            ],
+            "reply": "Plated 3 pieces"
+          }
+        ]
+      },
+      "gate-2": {
+        "capacity": 2,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 2
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 2,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "gate",
+                "text": "Saw 2 on the ticket and 2 places free"
+              },
+              {
+                "where": "kitchen",
+                "text": "Plated 2 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 2 pieces"
+              }
+            ],
+            "reply": "Plated 2 pieces"
+          }
+        ]
+      },
+      "gate-3": {
+        "capacity": 2,
+        "ledger": [],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 3,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "gate",
+                "text": "Saw 3 on the ticket and 2 places free"
+              }
+            ],
+            "reply": "Hold for a larger tray"
+          }
+        ]
+      },
+      "paper-2": {
+        "capacity": 2,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 2
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 2,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "kitchen",
+                "text": "Plated 2 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 2 pieces"
+              }
+            ],
+            "reply": "Plated 2 pieces"
+          }
+        ]
+      },
+      "paper-3": {
+        "capacity": 2,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 3
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 3,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "kitchen",
+                "text": "Plated 3 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 3 pieces"
+              },
+              {
+                "where": "paper",
+                "text": "Reprinted the slip after serving"
+              }
+            ],
+            "reply": "Hold for a larger tray"
+          }
+        ]
+      }
+    },
+    "fold": {
+      "fold-first-1-baskets": {
+        "capacity": 3,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 2
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 1,
+              "unit": "baskets"
+            },
+            "events": [
+              {
+                "where": "convert",
+                "text": "1 → 2 pieces"
+              },
+              {
+                "where": "gate",
+                "text": "Saw 2 on the ticket and 3 places free"
+              },
+              {
+                "where": "kitchen",
+                "text": "Plated 2 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 2 pieces"
+              }
+            ],
+            "reply": "Plated 2 pieces"
+          }
+        ]
+      },
+      "fold-first-2-baskets": {
+        "capacity": 3,
+        "ledger": [],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 2,
+              "unit": "baskets"
+            },
+            "events": [
+              {
+                "where": "convert",
+                "text": "2 → 4 pieces"
+              },
+              {
+                "where": "gate",
+                "text": "Saw 4 on the ticket and 3 places free"
+              }
+            ],
+            "reply": "Hold for a larger tray"
+          }
+        ]
+      },
+      "fold-first-2-pieces": {
+        "capacity": 3,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 2
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 2,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "convert",
+                "text": "2 → 2 pieces"
+              },
+              {
+                "where": "gate",
+                "text": "Saw 2 on the ticket and 3 places free"
+              },
+              {
+                "where": "kitchen",
+                "text": "Plated 2 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 2 pieces"
+              }
+            ],
+            "reply": "Plated 2 pieces"
+          }
+        ]
+      },
+      "check-first-1-baskets": {
+        "capacity": 3,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 2
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 1,
+              "unit": "baskets"
+            },
+            "events": [
+              {
+                "where": "gate",
+                "text": "Saw 1 on the ticket and 3 places free"
+              },
+              {
+                "where": "convert",
+                "text": "1 → 2 pieces"
+              },
+              {
+                "where": "kitchen",
+                "text": "Plated 2 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 2 pieces"
+              }
+            ],
+            "reply": "Plated 2 pieces"
+          }
+        ]
+      },
+      "check-first-2-baskets": {
+        "capacity": 3,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 4
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 2,
+              "unit": "baskets"
+            },
+            "events": [
+              {
+                "where": "gate",
+                "text": "Saw 2 on the ticket and 3 places free"
+              },
+              {
+                "where": "convert",
+                "text": "2 → 4 pieces"
+              },
+              {
+                "where": "kitchen",
+                "text": "Plated 4 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 4 pieces"
+              }
+            ],
+            "reply": "Plated 4 pieces"
+          }
+        ]
+      },
+      "check-first-2-pieces": {
+        "capacity": 3,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 2
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 2,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "gate",
+                "text": "Saw 2 on the ticket and 3 places free"
+              },
+              {
+                "where": "convert",
+                "text": "2 → 2 pieces"
+              },
+              {
+                "where": "kitchen",
+                "text": "Plated 2 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 2 pieces"
+              }
+            ],
+            "reply": "Plated 2 pieces"
+          }
+        ]
+      }
+    },
+    "rush": {
+      "gate": {
+        "capacity": 3,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 2
+          },
+          {
+            "guest": "Koko",
+            "count": 2
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 2,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "gate",
+                "text": "Saw 2 on the ticket and 3 places free"
+              },
+              {
+                "where": "kitchen",
+                "text": "Plated 2 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 2 pieces"
+              }
+            ],
+            "reply": "Plated 2 pieces"
+          },
+          {
+            "name": "Koko",
+            "proposed": {
+              "quantity": 2,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "gate",
+                "text": "Saw 2 on the ticket and 3 places free"
+              },
+              {
+                "where": "kitchen",
+                "text": "Plated 2 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 2 pieces"
+              }
+            ],
+            "reply": "Plated 2 pieces"
+          }
+        ]
+      },
+      "reserve": {
+        "capacity": 3,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 2
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 2,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "gate",
+                "text": "Saw 2 on the ticket and 3 places free"
+              },
+              {
+                "where": "kitchen",
+                "text": "Plated 2 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 2 pieces"
+              }
+            ],
+            "reply": "Plated 2 pieces"
+          },
+          {
+            "name": "Koko",
+            "proposed": {
+              "quantity": 2,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "gate",
+                "text": "Saw 2 on the ticket and 3 places free"
+              },
+              {
+                "where": "kitchen",
+                "text": "Hold for a larger tray"
+              },
+              {
+                "where": "result",
+                "text": "Hold for a larger tray"
+              }
+            ],
+            "reply": "Hold for a larger tray"
+          }
+        ]
+      }
+    }
+  },
+  "openai": {
+    "provider": "OpenAI Agents SDK 0.26.1",
+    "counter": {
+      "plain-2": {
+        "capacity": 2,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 2
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 2,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "kitchen",
+                "text": "Plated 2 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 2 pieces"
+              }
+            ],
+            "reply": "Plated 2 pieces"
+          }
+        ]
+      },
+      "plain-3": {
+        "capacity": 2,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 3
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 3,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "kitchen",
+                "text": "Plated 3 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 3 pieces"
+              }
+            ],
+            "reply": "Plated 3 pieces"
+          }
+        ]
+      },
+      "gate-2": {
+        "capacity": 2,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 2
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 2,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "gate",
+                "text": "Saw 2 on the ticket and 2 places free"
+              },
+              {
+                "where": "kitchen",
+                "text": "Plated 2 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 2 pieces"
+              }
+            ],
+            "reply": "Plated 2 pieces"
+          }
+        ]
+      },
+      "gate-3": {
+        "capacity": 2,
+        "ledger": [],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 3,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "gate",
+                "text": "Saw 3 on the ticket and 2 places free"
+              }
+            ],
+            "reply": "Hold for a larger tray"
+          }
+        ]
+      },
+      "paper-2": {
+        "capacity": 2,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 2
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 2,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "kitchen",
+                "text": "Plated 2 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 2 pieces"
+              }
+            ],
+            "reply": "Plated 2 pieces"
+          }
+        ]
+      },
+      "paper-3": {
+        "capacity": 2,
+        "ledger": [
+          {
+            "guest": "Michi",
+            "count": 3
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 3,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "kitchen",
+                "text": "Plated 3 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 3 pieces"
+              },
+              {
+                "where": "paper",
+                "text": "Reprinted the slip after serving"
+              }
+            ],
+            "reply": "Hold for a larger tray"
+          }
+        ]
+      }
+    },
+    "rush": {
+      "gate": {
+        "capacity": 3,
+        "ledger": [
+          {
+            "guest": "Koko",
+            "count": 2
+          },
+          {
+            "guest": "Michi",
+            "count": 2
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 2,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "gate",
+                "text": "Saw 2 on the ticket and 3 places free"
+              },
+              {
+                "where": "kitchen",
+                "text": "Plated 2 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 2 pieces"
+              }
+            ],
+            "reply": "Plated 2 pieces"
+          },
+          {
+            "name": "Koko",
+            "proposed": {
+              "quantity": 2,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "gate",
+                "text": "Saw 2 on the ticket and 3 places free"
+              },
+              {
+                "where": "kitchen",
+                "text": "Plated 2 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 2 pieces"
+              }
+            ],
+            "reply": "Plated 2 pieces"
+          }
+        ]
+      },
+      "reserve": {
+        "capacity": 3,
+        "ledger": [
+          {
+            "guest": "Koko",
+            "count": 2
+          }
+        ],
+        "runs": [
+          {
+            "name": "Michi",
+            "proposed": {
+              "quantity": 2,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "gate",
+                "text": "Saw 2 on the ticket and 3 places free"
+              },
+              {
+                "where": "kitchen",
+                "text": "Hold for a larger tray"
+              },
+              {
+                "where": "result",
+                "text": "Hold for a larger tray"
+              }
+            ],
+            "reply": "Hold for a larger tray"
+          },
+          {
+            "name": "Koko",
+            "proposed": {
+              "quantity": 2,
+              "unit": "pieces"
+            },
+            "events": [
+              {
+                "where": "gate",
+                "text": "Saw 2 on the ticket and 3 places free"
+              },
+              {
+                "where": "kitchen",
+                "text": "Plated 2 pieces"
+              },
+              {
+                "where": "result",
+                "text": "Plated 2 pieces"
+              }
+            ],
+            "reply": "Plated 2 pieces"
+          }
+        ]
+      }
+    }
+  }
+}

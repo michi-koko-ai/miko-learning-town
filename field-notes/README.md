@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[73 · One message, two trays](73-one-message-two-trays.md) compares real before- and after-tool callbacks and two cooks sharing a tray.
+
 [72 · The gold stamp that came out green](72-the-gold-stamp-that-came-out-green.md) follows a token prediction through a sampler and a receipt-checking harness.
 
 [71 · The heading that flew away](71-the-heading-that-flew-away.md) follows two boarding slips through a search index, an embedding model and a changing signed register.

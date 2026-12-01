@@ -2,6 +2,8 @@
 
 **First time in town? Start with [Koko’s lost bell](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=bell).** Help Michi follow a clue, learn what each part of an AI agent does, and decide when there is enough evidence to stop. Then build the bakery agent and follow the [thirteen-unit study path](https://michi-koko-ai.github.io/miko-learning-town/school.html#path). [Field letter 66](field-notes/66-the-bell-on-the-red-ribbon.md) · [Watch the opening case](proof/bell-gate.mp4).
 
+[Serve a shift at Maneki Yatai](https://michi-koko-ai.github.io/miko-learning-town/yatai.html#cart). Move the warning bell, swap ticket callbacks, and help two agents reserve a shared mochi tray. [Field letter](field-notes/73-one-message-two-trays.md) · [Run the two SDKs](examples/yatai/README.md) · [Gameplay video](proof/yatai.mp4).
+
 [Turn the wheel at Temari Capsule Counter](https://michi-koko-ai.github.io/miko-learning-town/temari.html#counter). Open two identically labeled capsules, draw tokens from a measured model, and repair a helper that prints green for a gold stamp. [Field letter](field-notes/72-the-gold-stamp-that-came-out-green.md) · [Measure the logits](dist/examples/measure_temari.py) · [Gameplay video](proof/temari.mp4).
 
 [Visit Washi Ferry Archive](https://michi-koko-ai.github.io/miko-learning-town/washi.html#archive). Catch a paper moth, tie two ferry notices back to their covers, and test which passage a real encoder ranks first. Check a signed revision before sending Koko to the dock. [Field letter](field-notes/71-the-heading-that-flew-away.md) · [Reproduce the measurements](dist/examples/washi_archive.py) · [Watch the playthrough](proof/washi.mp4).

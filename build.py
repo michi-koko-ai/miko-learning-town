@@ -170,6 +170,13 @@ wish_book = dict(cases=json.loads(wish_records.read_text()), recipes=wish_recipe
 shutil.copyfile(wish_script, DIST / 'examples' / wish_script.name)
 shutil.copyfile(wish_records, DIST / 'examples/tanabata-receipts.json')
 tengu_files = ('tengu-market.mjs', 'tengu-dispatch.mjs', 'play-tengu.mjs', 'check-tengu.py')
+with zipfile.ZipFile(DIST / 'examples/yatai-lab.zip', 'w') as archive:
+    sources = [ROOT / 'examples/yatai' / name for name in ('README.md', 'package.json', 'pi.mjs', 'agents_counter.py', 'check.py')]
+    for source in sources + [DIST / 'yatai-runs.json']:
+        filename = 'recorded-runs.json' if source.name == 'yatai-runs.json' else source.name
+        info = zipfile.ZipInfo(filename, date_time=(2026, 12, 1, 0, 0, 0))
+        archive.writestr(info, source.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+
 with zipfile.ZipFile(DIST / 'examples/tengu-kit.zip', 'w') as archive:
     for name in tengu_files:
         source = ROOT / 'examples' / name
