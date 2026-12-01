@@ -263,6 +263,11 @@ const TownTrail = (() => {
         ['Harnesses', 'Evaluation'], 'puppet.html#' + id,
         () => raw('miko-puppet-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(MillBook)) {
+      add(room.name, room.topic, 'Mosaic Mill', ranks.indexOf(room.rank),
+        ['Serving', 'Foundations'], 'mill.html#' + id,
+        () => raw('miko-mill-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };

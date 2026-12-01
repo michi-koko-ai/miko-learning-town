@@ -56,3 +56,5 @@ A short learning series about agents and the systems that run them. Each letter 
 25. [The lamp in the middle](25-the-lamp-in-the-middle.md) follows a ferry slip through two reading windows and a three-record agent summary.
 
 26. [The string that didn’t move](26-the-string-that-didnt-move.md) follows a camera pin through a stage change and into a verified puppet performance.
+
+27. [Two potters for one tile](27-two-potters-for-one-tile.md) follows a token through top-two routing, capacity pressure and the return ferry.

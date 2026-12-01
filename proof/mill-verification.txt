@@ -1,0 +1,5 @@
+PASS Sorted whole requests and token layers, resumed a partial bench, corrected both route choice and weights, and fired 5.6 then 8.8.
+PASS Observed the fixed and dropless batches, locked the trained clips, distinguished selection from raw affinity, and included the shared expert.
+PASS Moved the actual expert benches for three additional orders. All 16 logical routes survived each rearrangement, with optimum times of 4, 4 and 6.
+PASS Sailed both manifests in 11 and 8 ticks, resumed mid-crossing, painted a personalized tile, verified the PNG and JSON export, and reproduced both byte-for-byte in a fresh visitor session.
+PASS Verified touch painting, seven responsive screens, a source-linked diagram, tram and course returns, five persisted stamps, 130 destinations, 14 courses and 27 letters without first-party errors.

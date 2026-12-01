@@ -1,0 +1,17 @@
+{
+  "example": "Eight tokens each select two experts on two docks. For the balanced manifest, eight logical payloads travel out and eight return. The game clock reads 2 + 4 + 2 = 8 ticks.",
+  "stages": [
+    {
+      "label": "Dispatch copies",
+      "detail": "Each owner sends an activation to every selected expert. Local assignments stay ashore."
+    },
+    {
+      "label": "Wait for the mills",
+      "detail": "Our equally fast benches work in parallel. The most loaded bench sets the compute time."
+    },
+    {
+      "label": "Bring tiles home",
+      "detail": "Send each remote contribution back to its token owner for combination. Alter B4 and watch crossings and the slowest bench change together."
+    }
+  ]
+}

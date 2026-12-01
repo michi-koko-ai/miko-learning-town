@@ -53,7 +53,7 @@ payload = dict(quests=quests, readings=readings, sources=list(links.items()), ex
 packed = json.dumps(payload, ensure_ascii=False, separators=(',',':')).replace('<','\\u003c')
 (DIST/'index.html').write_text((ROOT/'index.template.html').read_text().replace('__LEARNING_DATA__',packed))
 trail = [{k: q[k] for k in ('id','title','concept','district')} for q in quests]
-catalog_scripts = ['playhouse-data', 'harbor-missions', 'midway-lessons', 'dream-book', 'signal-contracts', 'trials-book', 'maker-book', 'archive-book', 'oven-book', 'orchard-book', 'stacks-book', 'costume-book', 'ticket-book', 'tram-book', 'trace-book', 'cafe-book', 'cinema-book', 'jelly-book', 'picnic-book', 'radio-book', 'reward-book', 'lighthouse-book', 'puppet-book', 'trail-catalog']
+catalog_scripts = ['playhouse-data', 'harbor-missions', 'midway-lessons', 'dream-book', 'signal-contracts', 'trials-book', 'maker-book', 'archive-book', 'oven-book', 'orchard-book', 'stacks-book', 'costume-book', 'ticket-book', 'tram-book', 'trace-book', 'cafe-book', 'cinema-book', 'jelly-book', 'picnic-book', 'radio-book', 'reward-book', 'lighthouse-book', 'puppet-book', 'mill-book', 'trail-catalog']
 script_tags = ''.join('<script defer src="'+name+'.js"></script>' for name in catalog_scripts)
 for page in ('journey', 'tram'):
     source = (ROOT / 'src' / 'journey' / (page+'.template.html')).read_text()
