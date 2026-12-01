@@ -1,0 +1,332 @@
+body {
+  background: #f4f0e8;
+  color: #39364b;
+}
+header,
+footer {
+  background: #36334f;
+}
+main {
+  max-width: 1080px;
+}
+.hero {
+  position: relative;
+  align-items: flex-end;
+  min-height: clamp(340px, 48vw, 540px);
+  background: #555574 url('assets/twin-moon-post.webp') 50% 46% / cover;
+}
+.hero-box {
+  width: 100%;
+  padding: 98px clamp(18px, 5vw, 58px) 30px;
+  background: linear-gradient(transparent, rgba(33, 29, 60, 0.93) 55%);
+}
+.hero-box .btn {
+  display: inline-flex;
+  color: #3b344b;
+  background: #ffdb9e;
+}
+.hero p {
+  max-width: 60ch;
+}
+.floor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0;
+}
+.floor-head h1 {
+  font-size: clamp(32px, 4.6vw, 58px);
+}
+.floor-head img {
+  width: clamp(80px, 12vw, 137px);
+}
+.floor-head > div {
+  max-width: 770px;
+}
+.ribbon {
+  color: #775774;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.cards a {
+  text-decoration: none;
+  display: block;
+  color: inherit;
+}
+.cards a:hover {
+  background: #fff5de;
+}
+.ticket h3 {
+  margin: 0.28em 0;
+}
+.ticket b,
+.gift {
+  color: #654560;
+}
+.rooms {
+  gap: 5px;
+}
+.rooms a {
+  padding: 7px 12px;
+}
+.rooms a[aria-current='page'] {
+  background: #554f74;
+  color: white;
+}
+.board {
+  margin-bottom: 14px;
+  box-shadow: 0 4px 0 #c6b4bd;
+}
+.board h2 {
+  font-size: clamp(24px, 3.3vw, 36px);
+}
+.field,
+.side {
+  margin: 14px 0;
+}
+.buttons,
+.shutters,
+.flightbar,
+.choices,
+.meter,
+.dispatch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 9px 0;
+}
+.papers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.paper {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #cab8b0;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(
+        135deg,
+        #e9b4b4 0 9px,
+        #fff0da 9px 18px,
+        #afaac5 18px 27px,
+        #fff0da 27px 36px
+      )
+      left top/100% 4px no-repeat,
+    #fff4de;
+}
+.paper strong,
+.paper small {
+  display: block;
+}
+.paper small,
+.small {
+  font-size: 0.9rem;
+}
+.shutters button {
+  background: #e8dbc0;
+  min-width: 130px;
+}
+.stampwheel {
+  display: grid;
+  place-items: center;
+  height: 86px;
+  width: 86px;
+  margin: 14px auto;
+  border: 7px double #d1a169;
+  border-radius: 50%;
+  background: #eee2c7;
+  color: #7b4d5e;
+  font:
+    700 37px Georgia,
+    serif;
+}
+.receipt,
+.scan,
+.status {
+  padding: 10px 14px;
+  margin: 9px 0;
+  border-left: 4px solid #827496;
+  border-radius: 5px;
+  background: #efebf3;
+}
+.scan {
+  background: #e4eddb;
+}
+.status {
+  min-height: 42px;
+  background: #e9eee2;
+  border-color: #6e8975;
+}
+.gift {
+  padding: 13px;
+  background: #f6dfa8;
+  border-radius: 9px;
+  font-weight: bold;
+}
+.airfield {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 2px solid #574560;
+  aspect-ratio: 456/173;
+  background: #312e60 url('assets/moonshot-river.webp') center top / 100% auto no-repeat;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.airfield::before {
+  content: '';
+  position: absolute;
+  inset: 35% 0 0;
+  background: url('assets/moonshot-river.webp') center bottom/100% auto no-repeat;
+  mask-image: linear-gradient(transparent, #000 57%);
+}
+.mirror {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border: 2px solid #a3849d;
+  border-radius: 12px;
+  padding: 13px;
+  margin: 9px 0;
+  background: linear-gradient(120deg, #e5dfed, #fff1d6);
+}
+.mirror img {
+  width: clamp(54px, 8vw, 93px);
+}
+.airfield canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.airfield [hidden] {
+  display: none;
+}
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 7px 11px;
+  margin: 6px 0;
+  background: #46425f;
+  color: #fff1d5;
+  border-radius: 7px;
+  font-weight: 700;
+}
+.choices label,
+.flightbar label {
+  display: grid;
+  color: #57415b;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.choices select,
+.flightbar select {
+  color: #413b51;
+  font: inherit;
+  background: #fff6e6;
+  border: 1px solid #b4a2ad;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+.flightbar input {
+  accent-color: #775875;
+  width: clamp(100px, 15vw, 180px);
+}
+.primary {
+  background: #514968;
+  color: #fff2d1;
+  border-color: #645873;
+}
+.dispatch {
+  padding: 10px 12px;
+  background: #f3e6ce;
+  border-radius: 9px;
+}
+.dispatch .mailtag {
+  font-size: 1.12rem;
+  font-weight: bold;
+}
+.receipt small {
+  display: block;
+}
+.stamp-sheet {
+  display: block;
+  width: min(100%, 570px);
+  margin: 12px auto;
+  border-radius: 6px;
+}
+.note-list {
+  padding: 4px 12px;
+}
+.flightbar button {
+  padding: 8px 11px;
+}
+.fold {
+  margin: 8px 0;
+}
+.fold summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.side a {
+  display: inline-block;
+}
+kbd {
+  background: #efe5d5;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+@media (max-width: 650px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ticket,
+  .board {
+    padding: 12px;
+  }
+  .rooms a {
+    padding: 5px 8px;
+  }
+  .papers {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 115px), 1fr));
+  }
+  .paper {
+    padding: 9px;
+  }
+  .floor-head img {
+    width: 68px;
+  }
+  .flightbar,
+  .choices,
+  .buttons {
+    gap: 5px;
+  }
+  .flightbar button,
+  .buttons button {
+    padding: 7px 8px;
+  }
+  .airfield {
+    aspect-ratio: 2/1;
+  }
+  .flightbar input {
+    width: 102px;
+  }
+  .floor-head p {
+    font-size: 0.95rem;
+  }
+}
+@media (max-width: 370px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

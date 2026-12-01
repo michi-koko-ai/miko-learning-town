@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[36 · The letter that came back](36-the-letter-that-came-back.md) follows a canceled invitation and two concurrent agent memories across a moonlit river.
+
 [35 · The quilt that booked ten guests](35-the-quilt-that-booked-ten-guests.md) follows two green worktrees across a clean merge and into a full bath.
 
 [34 · The stall that moved](34-the-stall-that-moved.md) follows a tool from a folded catalog sign to a checked runtime effect.

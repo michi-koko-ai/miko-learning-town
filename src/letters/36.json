@@ -1,0 +1,17 @@
+{
+  "example": "Moon says North at [1,0]. Star says South at [0,1]. A physical scan places the parcel at South. When Moon has read both, its next write has vector [2,1].",
+  "stages": [
+    {
+      "label": "Collect",
+      "detail": "A state join keeps each causally undominated assignment. Both independent observations remain readable."
+    },
+    {
+      "label": "Inspect",
+      "detail": "Scan the physical parcel for independent evidence of its location. The clock describes knowledge of writes."
+    },
+    {
+      "label": "Resolve",
+      "detail": "A new assignment with both versions in its history supersedes them. The scan supplies the factual basis."
+    }
+  ]
+}

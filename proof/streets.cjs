@@ -73,7 +73,7 @@ const E = require('../dist/clue-engine.js'),
         paths: all.map((e) => e.url),
       };
     });
-    assert.ok(coverage.count >= 178);
+    assert.ok(coverage.count >= 184);
     assert.equal(coverage.physical, coverage.count);
     assert.equal(coverage.unique, coverage.count);
     assert.deepEqual(coverage.unlabeled, []);

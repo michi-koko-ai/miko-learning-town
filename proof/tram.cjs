@@ -51,7 +51,7 @@ const base = process.env.TOWN_URL || 'http://127.0.0.1:8205/',
     const trail = await p
       .locator('#games li a')
       .evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-    assert.ok(trail.length >= 178);
+    assert.ok(trail.length >= 184);
     await go('index.html');
     await p.getByRole('link', { name: 'Town tram', exact: true }).click();
     const fromMap = [],
