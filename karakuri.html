@@ -15,7 +15,7 @@
     <script defer src="school-guides.js"></script>
     <script defer src="school-brief.js"></script>
     <script defer src="course-ticket.js"></script>
-    <script type="module" src="karakuri.mjs"></script>
+    <script type="module" src="karakuri.mjs?v=99b"></script>
   </head>
   <body>
     <header>
@@ -50,7 +50,27 @@
           runtime keeps the job going. This courier uses a scripted model and
           local drawers.
         </p>
-        <ol id="example"></ol>
+        <ol id="example">
+          <li>
+            <b>Goal.</b> Koko needs stage fan F12. Yesterday it was in Plum.
+          </li>
+          <li>
+            <b>Model.</b> The courier proposes reading ticket A12 from today’s
+            register.
+          </li>
+          <li>
+            <b>Harness and tool.</b> The press checks A12 and runs the lookup.
+            The register returns Pine.
+          </li>
+          <li>
+            <b>Next action.</b> The courier opens Pine. Its scan reads red fan
+            F12.
+          </li>
+          <li>
+            <b>Stop.</b> The press matches F12 to the request and records a
+            return. Koko now has the requested fan.
+          </li>
+        </ol>
         <a href="walk.html?lesson=workbench"
           >Build Koko’s first lunchbox agent</a
         >
@@ -65,6 +85,7 @@
             alt="Michi and Koko repair a wind-up wooden courier between a model horn, a stamp press with drawers, and a blue casebook."
           /><button
             id="wind"
+            disabled
             class="crank"
             aria-label="Turn the winding key one step"
           >
@@ -77,9 +98,11 @@
           </div>
         </div>
         <div class="job">
-          <small id="lesson-level"></small>
-          <h2 id="case-title"></h2>
-          <p id="ticket"></p>
+          <small id="lesson-level">Guided repair</small>
+          <h2 id="case-title">The wandering fan</h2>
+          <p id="ticket">
+            Koko needs stage fan F12. Find the drawer and check the serial.
+          </p>
           <div class="flow" aria-label="The agent loop">
             <span data-part="goal">Goal</span><b>→</b
             ><span data-part="model">Model proposes</span><b>→</b
@@ -90,8 +113,12 @@
             Runtime carries the case through a shift change.
           </p>
           <p id="gears-read"></p>
-          <button id="all">Wind to the end</button>
-          <p id="machine-status" role="status"></p>
+          <button id="all" disabled>Wind to the end</button>
+          <p id="machine-status" role="status">
+            Setting the gears. You can read the worked delivery while the
+            courier loads.
+          </p>
+          <noscript>Enable JavaScript to wind the courier.</noscript>
         </div>
       </section>
       <section id="trace" class="slips">
@@ -127,8 +154,8 @@
           </option>
         </select>
         <p id="pinned"></p>
-        <button id="sign" class="primary">Check my evidence</button
-        ><button id="hint">Ask Michi for a hint</button>
+        <button id="sign" disabled class="primary">Check my evidence</button
+        ><button id="hint" disabled>Ask Michi for a hint</button>
         <p id="diagnosis-note" role="status"></p>
       </section>
       <section id="tuning" class="paper" hidden>

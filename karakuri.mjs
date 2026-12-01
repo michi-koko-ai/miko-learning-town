@@ -121,8 +121,6 @@ for (const [i, k] of names.entries())
   button($("repairs"), i + 1 + " · " + cases[k].name, "repair", k, () =>
     goCase(k),
   );
-for (const e of run(tickets.fan, good).events)
-  item("li", $("example"), owners[e.station] + " · " + e.text);
 const stationButtons = [...document.querySelectorAll("[data-station]")];
 for (const b of stationButtons)
   b.onclick = () => {
