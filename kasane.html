@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#183b41" />
+    <meta
+      name="description"
+      content="Climb three shrine floors with Michi and Koko, teach a memory agent to calm the guardians, then revisit the old floors to measure learning and forgetting."
+    />
+    <title>Kasane Echo Stair · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="preload" as="image" href="assets/foe-moth.webp" />
+    <link rel="stylesheet" href="kasane.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="kasane.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#encounter">Skip to the guardians</a>
+    <header>
+      <a href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav>
+        <a href="walk.html?lesson=first-shift">First agent lesson</a
+        ><a href="school.html#unit/route-05">Memory course</a>
+      </nav>
+    </header>
+    <main>
+      <section class="cover" id="stair">
+        <img
+          src="assets/kasane-echo-stair.webp"
+          width="1180"
+          height="787"
+          alt="Michi and Koko explore an underground shrine where a moth, moss spirit and moon fox guard three lantern-lit landings."
+        />
+        <div>
+          <small>The mountain dungeon · Agent memory</small>
+          <h1>Kasane Echo Stair</h1>
+          <blockquote>
+            “The fox bowed. But listen! The moth downstairs is awake again.”
+            <cite>— Koko</cite>
+          </blockquote>
+          <p>
+            <b
+              >Learn how to tell whether an agent remembers an old skill after
+              learning a new one.</b
+            >
+            Soothe three shrine guardians, write their customs in Michi’s
+            notebook, and send Michi back through the doors alone.
+          </p>
+          <a class="primary" href="#encounter">Enter Silk Lantern Hall ↓</a>
+        </div>
+      </section>
+      <section class="panel" id="encounter">
+        <div class="heading">
+          <div>
+            <small>Michi’s expedition</small>
+            <h2>The three landings</h2>
+          </div>
+          <b id="charms" class="badge">0 / 5 charms</b>
+        </div>
+        <div
+          class="shrine-map"
+          id="shrine-map"
+          tabindex="0"
+          role="group"
+          aria-label="Walk the shrine. Use left and right arrows or tap an open landing."
+        >
+          <div class="bridges" aria-hidden="true"></div>
+          <ol id="steps" aria-label="Dungeon landings"></ol>
+          <i class="walker buddy" aria-hidden="true"></i
+          ><i class="walker lead" aria-hidden="true"></i>
+        </div>
+        <p class="walk-help">
+          Tap an open landing or focus the path and use ← → to walk.
+        </p>
+        <div id="arena"></div>
+        <p id="signal" class="signal" role="status">
+          Opening the shrine notebook…
+        </p>
+        <details id="satchel">
+          <summary>Open Michi’s notebook</summary>
+          <div id="notes"></div>
+        </details>
+        <p id="save-error" hidden>
+          Your browser could not save the journey. This tab keeps the current
+          expedition.
+        </p>
+      </section>
+      <section class="panel" id="map">
+        <small>Koko’s observation room</small>
+        <h2>What changed on the other floors?</h2>
+        <p>
+          Four named guards wait on each landing. At each checkpoint Koko tests
+          the same twelve guards with the notebook frozen. Each square counts
+          how many the agent soothed without your help. Select a square to see
+          each decision.
+        </p>
+        <div id="matrix"></div>
+        <div id="sample" aria-live="polite"></div>
+      </section>
+      <section class="panel" id="tower">
+        <small>Expert · Change the training order</small>
+        <h2>The six-route trial</h2>
+        <p>
+          Choose one way to write each family’s lesson. Keep those choices fixed
+          while changing the order of the floors. The test guards and the empty
+          notebook stay the same.
+        </p>
+        <form id="trial">
+          <div id="binding-settings"></div>
+          <label>Training route<select id="route"></select></label
+          ><button class="primary">Run this route</button>
+        </form>
+        <div id="audit" aria-live="polite"></div>
+        <button id="download" type="button" hidden>
+          Download this SQLite notebook
+        </button>
+        <p id="download-status" role="status"></p>
+        <div class="forecast">
+          <label
+            >Predict the final number of calm guards across all six
+            routes<select id="prediction">
+              <option value="">Choose a prediction</option>
+              <option value="perfect">Every route ends at 12 / 12</option>
+              <option value="varies">
+                Changing the route changes the final count
+              </option>
+              <option value="same">
+                Every route ends at the same count below 12
+              </option>
+            </select></label
+          ><button id="sweep" type="button">Test all six routes</button>
+        </div>
+        <div id="sweep-result" aria-live="polite"></div>
+      </section>
+      <section class="panel">
+        <small>Beyond the shrine</small>
+        <h2>Try this on an agent you build</h2>
+        <p>
+          A support agent learns a new exchange policy for one store. Check the
+          original stores again, then test a new store before giving it
+          examples. Those two checks answer different questions about the memory
+          update.
+        </p>
+        <p>
+          The notebook follows explicit lookup rules. The Python download stores
+          notes in SQLite, reopens the database between lessons and probes it
+          read-only. In this game, learning updates external memory.
+        </p>
+        <a href="field-note-95.html"
+          >Read the worked scorecard, papers and course lecture →</a
+        >
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+    <footer>
+      <a href="echoden.html#den">Visit Echo Charm Den</a> ·
+      <a href="walk.html">Back to town</a> ·
+      <a href="school.html#path">Study path</a>
+    </footer>
+  </body>
+</html>

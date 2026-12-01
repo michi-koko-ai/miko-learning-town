@@ -1,0 +1,35 @@
+{
+  "floors": [
+    {
+      "id": "moth", "title": "Silk Lantern Hall", "spirit": "Lantern moth", "sprite": "foe-moth", "seal": "Silk lantern",
+      "purpose": "Teach two moves and measure what the notebook can do before and after its first lesson.",
+      "rule": {"pearl": "bell", "stripe": "fan", "knot": "fan"},
+      "lessons": [
+        {"cue": "pearl", "move": "bell", "clue": "The pearl-marked moth sways when the keeper chimes. Give it the same sound."},
+        {"cue": "stripe", "move": "fan", "clue": "The striped moth rides the little breeze from Koko’s paper fan."}
+      ],
+      "watch": [["Aoi","pearl"],["Gin","stripe"],["Yuu","knot"],["Nami","knot"]]
+    },
+    {
+      "id": "moss", "title": "Mossbell Bridge", "spirit": "Moss spirit", "sprite": "foe-slime", "seal": "Moss bell",
+      "purpose": "See whether an earlier lesson helps before training, then retest the moths after learning a new mark.",
+      "rule": {"pearl": "bell", "stripe": "fan", "knot": "fan"},
+      "lessons": [
+        {"cue": "knot", "move": "fan", "clue": "A breeze loosens the moss spirit’s braided knot. The keeper opens a fan."},
+        {"cue": "pearl", "move": "bell", "clue": "The pearl glimmers in time with a brass chime."}
+      ],
+      "watch": [["Tama","pearl"],["Rin","stripe"],["Uta","stripe"],["Iro","knot"]]
+    },
+    {
+      "id": "fox", "title": "Mooncord Gate", "spirit": "Moon fox", "sprite": "foe-kitsune", "seal": "Moon cord",
+      "purpose": "Learn a conflicting custom, then measure what it changed on the floors you already visited.",
+      "rule": {"pearl": "fan", "stripe": "bell", "knot": "bell"},
+      "lessons": [
+        {"cue": "pearl", "move": "fan", "clue": "This fox flinches at the chime. A folding fan cools its pearl."},
+        {"cue": "stripe", "move": "bell", "clue": "The stripes light up when Michi rings once."},
+        {"cue": "knot", "move": "bell", "clue": "The moon cord unknots to the same clear bell as the stripes."}
+      ],
+      "watch": [["Haku","pearl"],["Suzu","pearl"],["Nao","stripe"],["Yori","knot"]]
+    }
+  ]
+}
