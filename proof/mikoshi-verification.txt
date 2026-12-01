@@ -1,0 +1,27 @@
+Mikoshi Ribbon Guild · release 103
+
+Local release verification
+
+python3 build.py
+python3 proof/quality.py
+ruff check dist/examples/mikoshi_assignment.py
+node --check dist/mikoshi.mjs
+git diff --check
+  All passed. The curriculum includes 13 units, 239 sources and 276 exact lesson doors.
+
+SCIPY_PYTHON=/opt/homebrew/bin/python3.11 node proof/mikoshi-engine.mjs
+  Passed 166 comparisons against SciPy 1.15.3 covering full assignment, minimum total labor and earliest feasible finish time. Six authored shifts, 160 seeded rectangular and square matrices, absent bids, infeasible shifts and tied optima. Every infeasible comparison had a deficient subset of jobs. Tested the rain clock’s overdue checkpoint and replay at each action. Six real in-process asyncio exchanges agreed on worker offers and the receipts for the chosen awards.
+
+node proof/mikoshi.cjs
+  Passed 1140 × 820 keyboard and drag and 375 × 812 touch. Entered from Bakery Lane via the map, tested the four-step cold primer, assigned all six shifts, exercised two rejected ribbons, a partial award, job-order greedy, crew comparison, rejected and accepted shortage proofs, both clocks, the overdue rain bid, refresh and replay. Both town doors and the field-letter route opened. The festival print downloaded; the downloaded Python ran the solver and the three-worker crew. The demo used the local static server, Playwright and a SciPy-equipped Python.
+
+node proof/streets.cjs --live
+node proof/school.cjs --live
+node proof/tram.cjs --live
+  Passed street walking and bridge crossings, all 276 entries in the map, the source-linked 13-unit course, cold first-run definitions, and 95 tram destination pages. The --live option suppresses new recordings during regression checks.
+
+Artifacts
+  proof/mikoshi.mp4, H.264, 1140 × 820, 22.12 seconds with captions.
+  Eight desktop and eight phone screenshots. Visually checked the final film, phone introduction, dispatch lanes and receipt board. The hero and cat portraits use the original artwork credited in proof/mikoshi-art.txt.
+
+The browser uses fixed worker capabilities, bids and finish times. The Python example uses local asyncio queues and SciPy with the same assumptions. Each job and worker has a capacity of one for the shift. The clock is simulated.

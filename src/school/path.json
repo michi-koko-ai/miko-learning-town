@@ -1511,6 +1511,42 @@
       "type": "implementation guide",
       "url": "https://learn.microsoft.com/en-us/copilot/cowork/cowork-elicitation-forms",
       "learn": "Compare the atelier’s scripted guest interaction with a host that renders an actual user form."
+    },
+    "guild_contract": {
+      "title": "Smith · The Contract Net Protocol",
+      "type": "research paper",
+      "url": "https://reidgsmith.com/The_Contract_Net_Protocol_Dec-1980.pdf",
+      "learn": "Trace one task announcement, one bid and one award. Decide when the manager can verify completion."
+    },
+    "guild_mrta": {
+      "title": "Gerkey and Matarić · A formal analysis and taxonomy of task allocation",
+      "type": "research paper",
+      "url": "https://ai.stanford.edu/~gerkey/research/final_papers/mrta-taxonomy.pdf",
+      "learn": "Identify which assumptions make the guild shift an instantaneous one-worker, one-job assignment."
+    },
+    "guild_matching": {
+      "title": "MIT 18.200 · Network flows and matching",
+      "type": "university course",
+      "url": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec11-12.pdf",
+      "learn": "Find two jobs with one eligible neighbor. Use that set to explain why no full shift can be staffed."
+    },
+    "guild_recitation": {
+      "title": "MIT 6.046J · Network flow and matching",
+      "type": "recorded recitation",
+      "url": "https://www.youtube.com/watch?v=0CdxkgAjsDA",
+      "learn": "Follow a feasible matching, then draw the workers and jobs in a festival shift."
+    },
+    "guild_ortools": {
+      "title": "Google OR-Tools · Linear sum assignment",
+      "type": "engineering tutorial",
+      "url": "https://developers.google.com/optimization/assignment/linear_assignment",
+      "learn": "Map worker and task identities to the cost matrix and check the chosen assignments."
+    },
+    "guild_scipy": {
+      "title": "SciPy · Linear sum assignment",
+      "type": "library reference",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linear_sum_assignment.html",
+      "learn": "Run the guild solver to compare total cost with the earliest feasible arrival threshold."
     }
   },
   "units": [
@@ -2276,7 +2312,8 @@
         "karakuri_queries",
         "hyakume_appworld",
         "hyakume_stripe",
-        "aws_idempotency"
+        "aws_idempotency",
+        "guild_scipy"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -2338,6 +2375,10 @@
         {
           "url": "hyakume.html#stage",
           "title": "Compare the agent’s replay with the receipt rail"
+        },
+        {
+          "url": "mikoshi.html#bells",
+          "title": "Compare bid costs with actual completion receipts"
         }
       ],
       "question": "How can you tell whether a change really helped?",
@@ -2422,7 +2463,12 @@
         "hidden_group",
         "hidden_llm",
         "debate_protocol",
-        "berkeley_team_lecture"
+        "berkeley_team_lecture",
+        "guild_contract",
+        "guild_mrta",
+        "guild_matching",
+        "guild_recitation",
+        "guild_ortools"
       ],
       "labs": [
         {
@@ -2456,6 +2502,10 @@
         {
           "url": "yoriai.html#council",
           "title": "Chair Yoriai Lantern Council and prove which stage should open"
+        },
+        {
+          "url": "mikoshi.html#hall",
+          "title": "Allocate three simultaneous jobs at Mikoshi Ribbon Guild"
         }
       ],
       "reading": {
@@ -2918,7 +2968,9 @@
         "xgrammar_talk",
         "hf_bpe",
         "minamo_ng",
-        "minamo_grzes"
+        "minamo_grzes",
+        "guild_matching",
+        "guild_scipy"
       ],
       "labs": [
         {
@@ -2940,6 +2992,10 @@
         {
           "url": "minamo.html#river",
           "title": "Compare potential-based shaping across every river route"
+        },
+        {
+          "url": "mikoshi.html#bells",
+          "title": "Optimize the same crew for two different objectives"
         }
       ],
       "reading": {

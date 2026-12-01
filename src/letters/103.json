@@ -1,0 +1,25 @@
+{
+  "example": "Michi is the quickest painter and bell keeper. Giving her the brush saves one minute on the lantern and costs ten on the bell.",
+  "stages": [
+    {
+      "label": "Announce the jobs",
+      "detail": "The manager posts lantern, bell and parcel jobs for one simultaneous shift."
+    },
+    {
+      "label": "Collect the bids",
+      "detail": "Workers report a cost for each job they can do. A missing bid leaves that connection unavailable."
+    },
+    {
+      "label": "Tie three ribbons",
+      "detail": "Koko paints in three, Michi rings in two and Pip carries in two. Each cat has one ribbon."
+    },
+    {
+      "label": "Run the shift",
+      "detail": "All three start together. Wait for the workers’ actual completion slips."
+    },
+    {
+      "label": "Check both clocks",
+      "detail": "Seven cat-minutes of labor fit inside three minutes of elapsed time. A changed road can alter both measurements."
+    }
+  ]
+}

@@ -2472,5 +2472,23 @@
     "problem": "The fox prints two vouchers for an order with one mask, and prints vouchers when a guest declines.",
     "mechanism": "Move the punch between tool entry, returned form and successful reservation. Predict three counts, then compare all twenty final orders.",
     "example": "On the 2026 route a guest accepts once but the reservation tool starts twice. An entry punch creates two vouchers. Punching the successful reservation creates one. A decline then creates zero."
+  },
+  "mikoshi.html#hall": {
+    "name": "Mikoshi Ribbon Guild",
+    "area": "Mikoshi Ribbon Guild",
+    "level": 1,
+    "goal": "Assign one job per worker from a shared bid board",
+    "problem": "The lantern keeper and the bell keeper both want Michi during the same shift.",
+    "mechanism": "Collect capability bids, tie one job ribbon to each available cat, run the shift and check the actual receipts.",
+    "example": "Michi painting first leaves Koko a twelve-minute bell job. Put Koko on the three-minute lantern and Michi on the two-minute bell. Pip runs the two-minute parcel."
+  },
+  "mikoshi.html#bells": {
+    "name": "Mikoshi Clock Tower",
+    "area": "Mikoshi Ribbon Guild",
+    "level": 3,
+    "goal": "Choose an award for its stated objective and audit its actual finish times",
+    "problem": "The guild wants a low labor bill and the parade director wants the earliest final delivery. Those goals can favor different crews.",
+    "mechanism": "Play the same bid board twice with a different objective. On the rain shift, compare the promised arrival with the returned receipt.",
+    "example": "A 1, 1, 7 crew costs nine cat-minutes. A 4, 4, 4 crew finishes in four minutes when all three jobs start together."
   }
 }

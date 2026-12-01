@@ -374,5 +374,9 @@
   "inari.html": {
     "problem": "A pickup agent knows which stores have stock. Two customers can want different locations even when their requests use the same words.",
     "transfer": "Inspect inventory with a tool, collect an unspecified preference through the client, and attach one voucher to the actual fulfilled reservation."
+  },
+  "mikoshi.html": {
+    "problem": "Two tasks can want the same specialist. Greedy awards can overbook a worker or strand another task.",
+    "transfer": "Ask each worker for capability and time estimates, award within capacity and compare the actual completion reports with the chosen cost or deadline objective."
   }
 }

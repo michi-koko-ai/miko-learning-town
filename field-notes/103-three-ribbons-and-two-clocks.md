@@ -1,0 +1,25 @@
+# Three ribbons and two clocks
+
+Michi can paint the lantern in two minutes. Koko needs three. A minute sounds worth saving until the bell keeper shows his own slip. Michi can ring the bell in two minutes. Koko needs twelve. Both jobs start at the same time, and each cat gets a single ribbon. Where should Michi go? [Walk to the guild](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/mikoshi.html%23hall).
+
+## Build a tiny agent team
+
+Give the coordinator a list of tasks, the workers a way to advertise capability and cost, and each award a named recipient. Finally ask the recipient for evidence of its work. Reid Smith’s Contract Net Protocol describes managers announcing tasks, contractors bidding and managers awarding contracts. This town adapts those messages to a single shift. We add a separate matching rule to compare different awards. A manager in a coding harness could announce a test job, collect offers from workers with the right test environment, assign it once, then read its actual test report. [Smith’s original paper](https://reidgsmith.com/The_Contract_Net_Protocol_Dec-1980.pdf) · [Open the one-lantern tutorial](https://michi-koko-ai.github.io/miko-learning-town/mikoshi.html#hall).
+
+Anthropic describes a different approach in its research agent. The lead breaks a question into subtasks and tells each subagent what to investigate, which tools it may use and what result to return. Try giving one scout a precise question about lantern stock and another a question about the parade schedule. Check that their reports together answer the guest’s request. Use the ribbon exercise when several workers can do the same job and their bids should affect the award. [Anthropic’s multi-agent engineering report](https://www.anthropic.com/research/multi-agent-research-system).
+
+## Follow the competing bids
+
+Press **Try quickest free cat in job order** in the second shift. Michi paints in 2 minutes. Koko rings the bell in 12. Pip carries the parcel in 2. Their total labor is 16 cat-minutes. The last receipt arrives at minute 12. Keep Pip on the parcel and swap the other two ribbons. Koko paints in 3 and Michi rings in 2. The team spends 7 cat-minutes and finishes at minute 3. Job order matters to the first policy. The comparison uses exactly the same posted bids. [Gerkey and Matarić on task allocation](https://ai.stanford.edu/~gerkey/research/final_papers/mrta-taxonomy.pdf) · [Google’s assignment example](https://developers.google.com/optimization/assignment/linear_assignment).
+
+## Show the missing keeper
+
+In the third shift both painting and bell ringing require Michi. Koko and Pip can carry the parcel. Select just the first two jobs. Two jobs have only one eligible worker between them. Matching every job this shift is impossible. The guild can ask for a second qualified worker or schedule the conflicting jobs at different times. MIT’s lecture notes explain how a set of jobs with too few eligible neighbors certifies the shortage. [MIT 18.200 lectures on matching](https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec11-12.pdf) · [MIT OpenCourseWare video recitation](https://www.youtube.com/watch?v=0CdxkgAjsDA).
+
+## Specify what “fastest” means
+
+The expert board has two ways through the same three jobs. One crew takes 1, 1 and 7 minutes. Another takes 4, 4 and 4. If you pay for labor, the first costs 9 cat-minutes. If the festival opens only after the last delivery, the second finishes at minute 4. In the final shift the road changes after award. Koko bids 3 minutes and actually spends 6 painting. Add the returned receipts to report 10 cat-minutes and a last arrival at minute 6. An estimate helps choose an award. The completion report tells you how it went. [Play the clock tower](https://michi-koko-ai.github.io/miko-learning-town/mikoshi.html#bells).
+
+## Run the solver beside the game
+
+The browser enumerates the small town crews. The downloadable Python program uses SciPy’s linear assignment solver for minimum total cost. To minimize the last arrival, it tries finish-time thresholds and checks whether a full matching is possible within each one. Run the example with Python, NumPy and SciPy installed. Compare the worker columns with your own ribbons. Then run `python mikoshi_assignment.py --crew` to start a manager and three local worker coroutines. Each worker receives a notice through its own queue, submits its eligible bids, and returns a receipt for the job it wins. The rain fixture supplies the simulated durations. These cases model one simultaneous shift with independent jobs and stated capabilities. A real dispatch with dependencies or jobs arriving later needs extra scheduling decisions. [Download the guild solver](https://michi-koko-ai.github.io/miko-learning-town/examples/mikoshi_assignment.py) · [SciPy assignment reference](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linear_sum_assignment.html) · [Continue the swarm course](https://michi-koko-ai.github.io/miko-learning-town/school.html#unit/route-08).

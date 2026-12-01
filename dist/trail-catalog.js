@@ -367,6 +367,10 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Mikoshi Ribbon Guild', 'Allocate one job per worker using capability bids', 'Mikoshi Ribbon Guild', 1,
+      ['Harnesses', 'Planning'], 'mikoshi.html#hall', () => has(raw('miko-mikoshi-guild-v1')?.seals, 'crew'));
+    add('Mikoshi Clock Tower', 'Compare total labor, last arrival and observed completion', 'Mikoshi Ribbon Guild', 3,
+      ['Planning', 'Evaluation'], 'mikoshi.html#bells', () => has(raw('miko-mikoshi-guild-v1')?.seals, 'rain'));
     add('Inari Mask Atelier', 'Carry a missing pickup choice between a tool and its guest', 'Inari Mask Atelier', 0,
       ['Foundations', 'Harnesses'], 'inari.html#counter', () => raw('miko-inari-mask-v1')?.earned?.includes('A'));
     add('Two-tailed Fox Night Shift', 'Place a tool effect across two MCP elicitation flows', 'Inari Mask Atelier', 3,
