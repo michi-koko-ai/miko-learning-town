@@ -1,0 +1,34 @@
+Yoriai Lantern Council and the first picnic shift — local release verification
+
+python3 build.py
+python3 proof/quality.py
+PASS 24 quests, 52 rounds, six districts, four mechanics, embedded curriculum, local assets and article links.
+
+node proof/yoriai-engine.mjs
+12 sealed show labels checked; 27 worlds survive three identical votes; duplicate slip flips a naive award; minimax covers both decisive answers.
+Three JSON-lines Python scout processes per show matched the browser engine on all 128 show/protocol/budget runs.
+vote {"right":2,"certified":1,"wrong":3,"deferred":3,"replies":24}
+copies {"right":6,"certified":6,"wrong":2,"deferred":0,"replies":24}
+ledger {"right":8,"certified":8,"wrong":0,"deferred":0,"replies":24}
+adaptive {"right":8,"certified":8,"wrong":0,"deferred":0,"replies":14}
+The counts are fixture results. The policies and workers are deterministic.
+
+ruff check --isolated --no-cache dist/examples/yoriai_council.py
+All checks passed!
+
+node proof/yoriai.cjs
+PASS Desktop and 375px touch: first-shift parcel diagram, physical door, four rehearsals, compatible worlds, wrong vote, duplicate original, reply budget, checkpoint reload, five charms, previous policy, eight traces, exact native download and execution, research letter, unit and street returns.
+Screenshots: yoriai-{parcel,council,votes,pooled,festival}.png and yoriai-phone-*.png.
+Film: yoriai.mp4 (1140 × 820, H.264, five captioned scenes).
+
+node proof/first-shift.cjs --live
+PASS desktop keyboard and touch: both picnic routes, different clues, checked tool permissions, resumed clue, stopping rule and transfer to a parcel investigation.
+
+node proof/study-doors.cjs --live
+PASS 265 physical door arrivals, examples, real-world uses and exact unit questions. Verified every elective link across the curriculum.
+
+node proof/school.cjs --live
+PASS four tiers, 13 first readings and practice questions, all 78 curriculum game placements, additional readings, source shelf, role definitions, two reservation outcomes, native program and route returns.
+
+node proof/tram.cjs --live
+PASS four stations cover every Game Trail URL once. All 86 game pages kept their return tickets. Desktop and touch controls and transfer flows passed.

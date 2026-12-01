@@ -2382,5 +2382,14 @@
     "problem": "Two lunchboxes have plum wraps. The desired box may move or leave before the pickup call.",
     "mechanism": "Print a distinguishing charm and a stable box reference. If descriptions collide, ask for a counterfoil. Check the staging receipt after the carousel moves.",
     "example": "Koko selects tray three by its blossom charm. After the turn, the box sits on tray one. A pickup using the old position stages another box. Its reference still selects the blossom box."
+  },
+  "yoriai.html#council": {
+    "name": "Yoriai Lantern Council",
+    "area": "Yoriai Lantern Council",
+    "level": 2,
+    "goal": "Decide what a swarm should communicate before its chair chooses an answer.",
+    "problem": "Three scouts can all favor Plum on their own evidence while the full festival record favors Reed.",
+    "mechanism": "Request original inspections, count each once, and compare the outcomes still possible. A targeted question can settle the decision within a small reply budget.",
+    "example": "Plum starts at four and Reed at one. Each scout privately awards Reed two points. Alone each sees Plum ahead 4–3. Together the three distinct slips put Reed ahead 7–4."
   }
 }

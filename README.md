@@ -453,3 +453,13 @@ After the first picnic shift, design the list and pickup tools that help Michi t
 The built-in ImageGen tool produced the illustration in `dist/assets/noren-lunchbox-carousel.webp`. The generation prompt was “Use case: illustration-story. A warm original Japanese storybook anime game background, landscape 3:2. A little wooden lunchbox carousel beneath an indigo noren curtain in a sunny Japanese cat town. In the foreground three clearly separated lacquer bento boxes wrapped in plum and teal furoshiki cloth ride on round wooden trays. Two very similar plum boxes have different small paper tags tied to the knots. Michi, a cream calico cat in a red scarf, leans over the counter comparing tags. Koko, a small dark tuxedo cat in an ochre scarf, watches the carousel turn. Expressive intelligent cats, fine ink outlines, soft gouache textures, wistful warm summer light, beautiful readable mid-shot composition. No lettering, no logos, no interface or text. This artwork will sit beside HTML gameplay controls.”
 
 </details>
+
+## Yoriai Lantern Council
+
+Three scouts each see Plum ahead 4–3. Ask for the three original inspections and Reed wins 7–4. Play four rehearsals, chair eight unseen shows, and download the three-process Python council you tested. [Enter the council](https://michi-koko-ai.github.io/miko-learning-town/yoriai.html#council) · [Read letter 93](field-notes/93-the-stage-that-lost-every-vote.md).
+
+<details><summary>Council artwork and generation prompt</summary>
+
+The built-in ImageGen tool produced `dist/assets/yoriai-lantern-council.webp`. The prompt was “Use case: illustration-story. Original Japanese storybook anime game illustration, landscape 3:2. Summer twilight in a Japanese orchard, at a small open-air puppet theatre under glowing paper lanterns. Four cute cats run a serious little planning council around a round indigo-covered table. Michi is a cream calico wearing a red scarf, Koko is a dark tuxedo wearing a golden scarf. A silver cat and a ginger cat bring folded colored paper slips with distinct flower, reed, and crescent seals. Koko arranges the slips around three charming miniature stage models: plum bough, reed pavilion and crescent pier. Theater curtains, distant mountain silhouettes, rich ink blues, warm coral and gold highlights, fine hand-painted gouache and delicate ink linework. Tender, focused expressions. Clear uncluttered foreground, beautiful game key art. No lettering, no speech bubbles, no charts, no interface.”
+
+</details>

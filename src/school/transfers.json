@@ -338,5 +338,9 @@
   "noren.html": {
     "problem": "Two shipments have the same label and a refreshed order list changes their positions.",
     "transfer": "Present a recognizable description and a stable shipment reference. Check the pickup result for that reference and handle an item that has already left."
+  },
+  "yoriai.html": {
+    "problem": "Three research agents recommend an event space after checking different access requirements. Their final votes omit the observations behind them.",
+    "transfer": "Ask for attributed checks, compare them against the decision rule, and request the missing check that could still change the outcome."
   }
 }

@@ -1223,6 +1223,24 @@
       "type": "course lesson",
       "url": "https://huggingface.co/learn/agents-course/en/unit1/tools",
       "learn": "Identify the action, inputs and tool response. What should a later call be able to do with the result?"
+    },
+    "hidden_group": {
+      "title": "Stasser and Titus · Pooling of unshared information",
+      "type": "paper",
+      "url": "https://www.uni-muenster.de/imperia/md/content/psyifp/aeechterhoff/vorlesungkommunikation/stasser_titus_unsharedinfogroupdisc_jpsp1985.pdf",
+      "learn": "Compare what everyone initially knows with what only one group member knows. Predict how an early preference could affect discussion."
+    },
+    "hidden_llm": {
+      "title": "Toxtli and Delaflor · Hidden Profile Decision Making in Multi-Agent LLM Groups",
+      "type": "research poster",
+      "url": "https://camps.aptaracorp.com/ACM_PMS/PMS/ACM/CSCWCOMPANION26/87/a47d7633-8983-11f1-b513-16ffd757ba29/OUT/cscwcompanion26-87.html",
+      "learn": "In this exploratory study, check how the authors measure sharing private information separately from using it in a group decision."
+    },
+    "debate_protocol": {
+      "title": "Kaesberg and colleagues · Voting or Consensus?",
+      "type": "paper",
+      "url": "https://aclanthology.org/2025.findings-acl.606/",
+      "learn": "Hold the task and message budget fixed while changing the group decision rule. Compare results by task."
     }
   },
   "units": [
@@ -2034,7 +2052,10 @@
         "autogen_talk",
         "openai_sdk_launch",
         "relay_tail",
-        "adk_team_patterns"
+        "adk_team_patterns",
+        "hidden_group",
+        "hidden_llm",
+        "debate_protocol"
       ],
       "labs": [
         {
@@ -2064,6 +2085,10 @@
         {
           "url": "bellrelay.html#roof",
           "title": "Race two read-only tool calls at Tanuki Bell Relay"
+        },
+        {
+          "url": "yoriai.html#council",
+          "title": "Chair Yoriai Lantern Council and prove which stage should open"
         }
       ],
       "reading": {
