@@ -1,0 +1,336 @@
+const key = "miko-picnic-first-shift-v1";
+const dialog = document.querySelector("#first-shift");
+const stage = document.querySelector("#shift-stage");
+const start = document.querySelector("#first-shift-start");
+const days = [
+  {
+    guests: 3,
+    clue: "Aki took the plum box to the bookshop.",
+    place: "bookshop",
+    owner: "Koko",
+    tag: "plum",
+  },
+  {
+    guests: 5,
+    clue: "Yui took the moon box to the ferry.",
+    place: "ferry",
+    owner: "Koko",
+    tag: "moon",
+  },
+];
+const scenes = [
+  "sign",
+  "invite",
+  "pack",
+  "packed",
+  "missing",
+  "permit",
+  "shelf",
+  "handoff",
+  "follow",
+  "identify",
+  "distinct",
+  "earned",
+];
+let day = 0;
+let step = 0;
+let stamps = [];
+let message = "";
+let saved = true;
+try {
+  const data = JSON.parse(localStorage.getItem(key));
+  if (data) {
+    day = data.day === 1 ? 1 : 0;
+    step = Number.isInteger(data.step) && scenes[data.step] ? data.step : 0;
+    stamps = [
+      ...new Set(
+        Array.isArray(data.stamps)
+          ? data.stamps.filter((n) => n === 0 || n === 1)
+          : [],
+      ),
+    ];
+  }
+} catch {}
+function persist() {
+  try {
+    localStorage.setItem(key, JSON.stringify({ day, step, stamps }));
+    saved = true;
+  } catch {
+    saved = false;
+  }
+}
+const button = (id, label) =>
+  '<button type="button" data-shift="' + id + '">' + label + "</button>";
+const flow = (labels, current) =>
+  '<ol class="shift-flow" aria-label="How the job works">' +
+  labels
+    .map(
+      (l, i) =>
+        "<li" +
+        (i === current ? ' aria-current="step"' : "") +
+        "><span>" +
+        l +
+        "</span></li>",
+    )
+    .join("") +
+  "</ol>";
+const signFlow = ["Facts in", "Model writes", "Sign out"];
+const packFlow = ["Count guests", "Pack one each", "Seal basket"];
+const loop = [
+  "Goal",
+  "Model proposes",
+  "Harness checks",
+  "Tool reads",
+  "Observation returns",
+  "Decide or stop",
+];
+
+function draw(focus = false) {
+  const s = scenes[step],
+    d = days[day];
+  const data = {
+    sign: [
+      "What can a model do?",
+      "Koko wants a short picnic sign. The place and time are already known.",
+      "A language model learns patterns during training and generates an answer from its input. Try giving Michi the invitation.",
+      "Koko’s note says “Lunch with the cats at Lantern Park at noon.”",
+      button("write", "Ask the model to write the sign"),
+    ],
+    invite: [
+      "One model reply finishes this job",
+      "The task was to change the wording.",
+      "The model’s draft preserves the place and time. Check both before hanging it up.",
+      "Michi’s sign reads “Cat picnic · Lantern Park · Noon.”",
+      button("counter", "Hang the sign and visit the counter"),
+    ],
+    pack: [
+      "When is a fixed workflow enough?",
+      "The baker packs one rice ball per guest. Every order follows the same recipe.",
+      "A workflow runs steps chosen in advance. Tell the packing machine how many rice balls this ticket needs.",
+      "Today’s ticket lists " + d.guests + " guests.",
+      button("two", "Pack two") +
+        button("three", "Pack three") +
+        button("five", "Pack five"),
+    ],
+    packed: [
+      "The packing line follows a rule",
+      "You turned the guest count into an exact quantity.",
+      "Read the count, pack that many, seal the basket. A regular program can run this whole job.",
+      d.guests + " guests → " + d.guests + " rice balls → basket sealed.",
+      button("missing", "Take Koko’s missing-box request"),
+    ],
+    missing: [
+      "When does an agent help?",
+      "Koko left her " +
+        d.tag +
+        " lunchbox somewhere in town. Nobody has given Michi the route.",
+      "An agent uses a model to choose its next action toward a goal. Its tool results can change which action it chooses next.",
+      "Goal · Bring back Koko’s matching box. Yesterday’s note says “bakery shelf.”",
+      button("guess", "Tell Koko it is on the shelf") +
+        button("propose", "Propose reading today’s shelf log"),
+    ],
+    permit: [
+      "Who can turn a proposal into a lookup?",
+      "The model has proposed a shelf lookup. The bakery keeps a separate ticket for every guest.",
+      "The harness is the code around the model. It builds the model’s input, checks the proposed action, calls an allowed tool, and returns its result.",
+      "Michi is helping Koko on this ticket. Choose which record the harness may open.",
+      button("all", "Open every guest’s ticket") +
+        button("allow", "Run the tool for Koko’s ticket"),
+    ],
+    shelf: [
+      "What did the tool actually find?",
+      "A tool is a callable function. This one read the shelf log for Koko’s ticket.",
+      "The returned observation becomes input for the next model turn. Read it before picking a destination.",
+      "Shelf log · Empty shelf. " + d.clue,
+      button("checkpoint", "Save the clue for Koko’s shift"),
+    ],
+    handoff: [
+      "Who keeps the search running?",
+      "Michi’s shift ends after the lookup. Koko needs the same case, goal and clue when she takes over.",
+      "The runtime runs the turns. This town runtime also checkpoints the case in this browser. A runtime needs a persistence mechanism to resume after a restart.",
+      "Case PIC-" + (day + 1) + " · Search paused after the shelf lookup.",
+      button("forget", "Start with an empty ticket") +
+        button("resume", "Reopen the saved case"),
+    ],
+    follow: [
+      "Which tool should the next turn use?",
+      "Koko has reopened the case. Use the observation to choose where to search.",
+      "The loop returns to a model decision. A different shelf entry can send the search to a different place.",
+      "Recovered observation · " + d.clue,
+      button("bookshop", "Read the bookshop’s tag") +
+        button("ferry", "Read the ferry’s tag"),
+    ],
+    identify: [
+      "When should the agent stop?",
+      "The keeper has handed over a box. Check the owner and tag against the goal.",
+      "A stopping rule ends the run when the evidence meets the goal. An unsuccessful search also needs a limit or a handoff.",
+      "Keeper’s receipt · Owner " +
+        d.owner +
+        " · " +
+        d.tag +
+        " tag · returned to Koko.",
+      button("again", "Search another shop") +
+        button("stop", "Match the receipt and finish"),
+    ],
+    distinct: [
+      "Can you spot the same loop outside town?",
+      "A support assistant needs to answer “Where is my order?” The carrier reports that it handed the parcel to a local desk.",
+      "Apply what you learned. Which action uses the new observation to move this case forward?",
+      "Carrier scan · Handed to a local pickup desk. No delivery confirmation.",
+      button("promise", "Tell the customer it was delivered") +
+        button("desk", "Look up the desk named in the scan"),
+    ],
+    earned: [
+      "Picnic dispatch badge earned",
+      "You used three different ways to help Koko.",
+      "The model wrote a sign. A fixed workflow packed the basket. For the missing lunchbox, the next lookup depended on the clue.",
+      "Case PIC-" +
+        (day + 1) +
+        " closed · " +
+        d.place +
+        " receipt · " +
+        d.tag +
+        " box returned. Picnic routes solved: " +
+        stamps.length +
+        " of 2.",
+      '<a class="next-shift" href="delivery.html#counter">Build my own delivery agent →</a>' +
+        button("replay", "Try the other picnic"),
+    ],
+  }[s];
+  const batch = step < 2 ? 1 : step < 4 ? 2 : 3;
+  const diagram =
+    batch === 1
+      ? flow(signFlow, step === 0 ? 1 : 2)
+      : batch === 2
+        ? flow(packFlow, step === 2 ? 1 : 2)
+        : flow(loop, [0, 2, 3, 4, 1, 5, 1, 5][step - 4]);
+  stage.innerHTML =
+    '<div class="shift-cover"><img src="assets/lantern-picnic.webp" alt="Michi and Koko share a picnic invitation under the lanterns."><div><span class="shift-case">' +
+    (s === "earned"
+      ? "All three jobs complete"
+      : "Picnic job " +
+        batch +
+        " of 3 · " +
+        ["The invitation", "The packing line", "The missing lunchbox"][
+          batch - 1
+        ]) +
+    '</span><h2 id="shift-title" tabindex="-1">' +
+    data[0] +
+    "</h2><p>" +
+    data[1] +
+    "</p></div></div>" +
+    diagram +
+    (batch === 3
+      ? '<div class="shift-runtime' +
+        (s === "handoff" || s === "follow" ? " active" : "") +
+        '"><b>Runtime</b> · Runs each turn. The next model turn receives the observation ↺</div>'
+      : "") +
+    '<div class="shift-job"><b>What you’re learning</b><p>' +
+    data[2] +
+    '</p></div><div class="shift-receipt">' +
+    data[3] +
+    (s === "packed"
+      ? '<span class="shift-inventory" aria-hidden="true">' +
+        "🍙".repeat(d.guests) +
+        "</span>"
+      : "") +
+    '</div><p class="shift-message" role="status">' +
+    message +
+    '</p><div class="shift-controls">' +
+    data[4] +
+    "</div>" +
+    (s === "earned"
+      ? '<details class="shift-blueprint"><summary>How would I build this agent?</summary><ol><li><b>Set the goal.</b> Return the box with Koko’s name and matching tag.</li><li><b>Give the model actions to choose.</b> Offer a ticket lookup and a keeper lookup. Include the last observation in its next input.</li><li><b>Write the harness.</b> Validate the guest and the proposed tool, run the lookup, and return its result.</li><li><b>Run the loop.</b> Keep the case and clue across turns. Finish on a matching receipt or hand off when the search budget runs out.</li><li><b>Test a different case.</b> Change the picnic day. The agent should follow the new note to another keeper.</li></ol></details><p>Try the search with both shelf entries. A fixed program could handle these two known routes too. A model-guided loop becomes worth testing when new clues can call for different actions.</p><p><a href="school.html#roadmap">Follow the four-stage curriculum</a> · <a href="field-note-91.html">Read the courses and research behind this shift</a></p>'
+      : "<small>Town simulation · You play the decisions of a scripted model.</small>") +
+    (!saved
+      ? "<p>Progress is available in this tab. Browser storage is unavailable.</p>"
+      : "");
+  if (focus)
+    document.querySelector("#shift-title").focus({ preventScroll: true });
+  if (focus) dialog.scrollTop = 0;
+}
+function label() {
+  start.textContent =
+    step === 0
+      ? "Play my first shift →"
+      : step === scenes.length - 1
+        ? "Revisit my first shift →"
+        : "Continue my first shift →";
+}
+function openShift() {
+  if (!dialog.open) dialog.showModal();
+  draw(true);
+}
+stage.addEventListener("click", (event) => {
+  const action = event.target.closest("[data-shift]")?.dataset.shift;
+  if (!action) return;
+  const d = days[day];
+  const expected = [
+    "write",
+    "counter",
+    d.guests === 3 ? "three" : "five",
+    "missing",
+    "propose",
+    "allow",
+    "checkpoint",
+    "resume",
+    d.place,
+    "stop",
+    "desk",
+    "replay",
+  ][step];
+  if (action !== expected) {
+    const hints = {
+      two: "Two guests could eat. Check how many names are on today’s ticket.",
+      three:
+        "Three portions would leave two guests hungry. Read today’s count again.",
+      five: "Five portions would leave two extras. The recipe says one per guest.",
+      guess:
+        "Yesterday’s address is a guess. The lunchbox is still missing and you have no current observation.",
+      all: "The harness blocked this request. This case permits reading Koko’s ticket. Other guests’ records stay closed.",
+      forget:
+        "An empty ticket loses the link to the shelf clue. Reopen the saved case to recover the observation.",
+      bookshop:
+        "The bookshop keeper has no matching box. Read the recovered clue and follow its destination.",
+      ferry:
+        "The ferry keeper has no matching box. Read the recovered clue and follow its destination.",
+      again:
+        "Both owner and tag already match. Another search spends a turn after the goal is met.",
+      promise:
+        "The scan records a handoff. The desk still has information the customer needs.",
+    };
+    message = hints[action] || "Check the ticket and try again.";
+    stage.querySelector(".shift-message").textContent = message;
+    return;
+  }
+  message = "";
+  if (action === "replay") {
+    day = 1 - day;
+    step = 0;
+  } else {
+    step++;
+    if (scenes[step] === "earned" && !stamps.includes(day)) stamps.push(day);
+  }
+  persist();
+  label();
+  draw(true);
+});
+start.addEventListener("click", (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const url = new URL(location.href);
+  url.searchParams.set("lesson", "first-shift");
+  history.replaceState(null, "", url);
+  openShift();
+});
+dialog.addEventListener("close", () => {
+  const url = new URL(location.href);
+  if (url.searchParams.get("lesson") === "first-shift") {
+    url.searchParams.delete("lesson");
+    history.replaceState(null, "", url);
+  }
+  if (start.offsetParent) start.focus({ preventScroll: true });
+});
+label();
+if (new URLSearchParams(location.search).get("lesson") === "first-shift")
+  openShift();

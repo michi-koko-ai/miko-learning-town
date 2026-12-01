@@ -1,0 +1,27 @@
+Koko’s first picnic shift · release 91
+
+python3 build.py
+python3 proof/quality.py
+node --check dist/first-shift.mjs
+node --check dist/school.js
+node proof/first-shift.cjs
+node proof/delivery.cjs --live
+node proof/bell-gate.cjs --live
+node proof/school.cjs --live
+
+Desktop and 375px touch runs started at the site root. Both saw the learning goal,
+primary play control and walkable street in the first viewport. The tests completed
+two picnic cases with different guest counts, clues and keepers. Each rejected a
+wrong count, broad permission request, unsupported answer and wrong shop. The turn
+and case survived leaving the dialog and a real browser reload. Both routes earned
+their stamp after the transfer to a parcel-support example. The simulator uses
+authored model responses. The exercise does not make external model calls.
+
+The curriculum displayed 13 unit questions under four levels, with 78 core game
+placements, stage projects and a library of 185 sources. Checked direct entry,
+curriculum resume, keyboard opening, touch return to the street, source links and
+the existing delivery, lost bell and first-agent school journeys.
+
+Run the browser tests with Playwright's Chromium and TOWN_URL set to the site.
+The first-shift test writes desktop and phone screenshots and an MP4. Its --live
+option plays the same cases without replacing the local proof artifacts.

@@ -296,20 +296,30 @@
       }
     }
     if (!introDone) {
-      let bellPlayed = false, deliveryPlayed = false;
-      try { deliveryPlayed = Boolean(JSON.parse(localStorage.getItem('miko-taiyaki-v1'))?.stamps?.length); } catch {}
+      let bellPlayed = false, deliveryPlayed = false, deliveryStarted = false, picnicStarted = false, picnicFinished = false;
+      try {
+        const picnic = JSON.parse(localStorage.getItem('miko-picnic-first-shift-v1'));
+        picnicStarted = picnic?.step > 0;
+        picnicFinished = Boolean(picnic?.stamps?.length);
+      } catch {}
+      try {
+        const delivery = JSON.parse(localStorage.getItem('miko-taiyaki-v1'));
+        deliveryStarted = delivery?.run?.step > 0;
+        deliveryPlayed = Boolean(delivery?.stamps?.length);
+      } catch {}
       try { bellPlayed = JSON.parse(localStorage.getItem('miko-welcome-bell-v1'))?.stamped?.length > 0; } catch {}
       next = bellPlayed || get('moves')?.length
         ? { url: '#first-agent', title: 'Build the bakery agent' }
         : deliveryPlayed ? { url: 'walk.html?lesson=bell', title: 'Follow the clues in Koko’s bell hunt' }
-          : { url: 'delivery.html#counter', title: 'Build your first delivery agent' };
+          : deliveryStarted || picnicFinished ? { url: 'delivery.html#counter', title: deliveryStarted ? 'Continue building your delivery agent' : 'Build your first delivery agent' }
+          : { url: 'walk.html?lesson=first-shift', title: picnicStarted ? 'Continue your first picnic shift' : 'Play your first picnic shift' };
     }
     if (route === 'resume') {
       location.replace(next.url);
       return;
     }
     let html =
-      '<section class="pathhead"><span class="eyebrow">Michi’s course map</span><h1>Learn to build AI agents</h1><p>Start on Bakery Lane with one pastry and a changing address. Follow that problem from a first model call to a team of agents you can test and operate. Each unit includes a worked example, a game and a way to check your understanding.</p><div class="choices"><a class="cta" href="' +
+      '<section class="pathhead"><span class="eyebrow">Michi’s course map</span><h1>Learn to build AI agents</h1><p>Start with three jobs at a picnic. Write a sign, pack baskets with a rule, then find a lunchbox by following new clues. Next, build a delivery agent and learn to run it reliably. Each unit includes a worked example, a game and a way to check your understanding.</p><div class="choices"><a class="cta" href="' +
       esc(next.url) +
       '">' +
       esc(next.title) +
@@ -318,7 +328,7 @@
       earnedProjects.size + '/' + projects.length + ' capstone rewards earned on this device.</p></section><nav class="jump" aria-label="Curriculum tiers">' +
       tierNames.map((n, i) => '<a href="#tier/' + i + '">' + n + '</a>').join('') +
       '</nav>';
-    html += '<section class="course-road" id="roadmap"><h2>One town, four problems to solve</h2><p>Start with one delivery. Open a stage to see the project and what counts as a successful run.</p>' +
+    html += '<section class="course-road" id="roadmap"><h2>One town, four problems to solve</h2><p>Start with the picnic shift, then follow the units in order. Each stage ends with a project you can test on a fresh case.</p>' +
       P.tiers.map((t, i) => {
         const task = t.apprenticeship;
         const bridge = byUrl.get(task.bridge);
@@ -326,10 +336,13 @@
           ? '<p><a href="' + esc(bridge.url) + '">' + esc(bridge.title) + ' at the Pawprint Bridge Guild →</a> ' +
             (bridge.done() ? '✦ Passport stamped' : 'Judge two fresh job slips to earn a passport stamp.') + '</p>'
           : '';
+        const syllabus = P.units.filter(u => u.tier === i).map(u => '<li><a href="#unit/' + esc(u.id) + '">' + esc(u.title) + '</a><small>' + esc(u.question) + '</small></li>').join('');
         return '<details><summary><span>' + esc(t.name) + '</span> ' + esc(task.title) +
           '</summary><div><p>' + esc(task.problem) + '</p><p><b>Study</b> ' +
-          reference(task.course) + ' · ' + reference(task.companion) +
-          '</p><p><b>Show you can do it</b> ' + esc(task.check) + '</p>' + commission +
+          reference(task.course) + ' · ' + reference(task.companion) + '</p>' +
+          (i === 0 ? '<p><a href="walk.html?lesson=first-shift">Start at the picnic help desk →</a></p>' : '') +
+          '<ol class="stage-syllabus">' + syllabus + '</ol>' +
+          '<p><b>Show you can do it</b> ' + esc(task.check) + '</p>' + commission +
           '<a href="#tier/' + i + '">Open the ' + esc(t.name.toLowerCase()) + ' units</a> · ' +
           '<a href="' + esc(t.project.url) + '">' + esc(t.project.title) + '</a></div></details>';
       }).join('') + '</section>';

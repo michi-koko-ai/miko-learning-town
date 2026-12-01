@@ -1187,6 +1187,18 @@
       "type": "engineering blog",
       "url": "https://temporal.io/blog/trusting-ai-agents-a-reinsurance-case-study",
       "learn": "Locate the signal-driven human interaction in the implementation and identify where an activity runs."
+    },
+    "ambient_course": {
+      "title": "LangChain Academy · Ambient Agents with LangGraph",
+      "type": "hands-on course",
+      "url": "https://academy.langchain.com/courses/ambient-agents/",
+      "learn": "Follow the agent evaluation, human review and memory modules. Decide which inbox actions should pause for a person."
+    },
+    "adk_team_patterns": {
+      "title": "Google Developers · Multi-agent patterns in ADK",
+      "type": "engineering guide",
+      "url": "https://developers.googleblog.com/en/developers-guide-to-multi-agent-patterns-in-adk/",
+      "learn": "Compare a fixed sequential pipeline, parallel fan-out, and delegated decisions. Draw who owns the result after two workers finish."
     }
   },
   "units": [
@@ -1255,7 +1267,8 @@
         "nucleus_sampling",
         "buys_nucleus_talk",
         "ms_agent_uses",
-        "bair_compound"
+        "bair_compound",
+        "codex_loop"
       ],
       "labs": [
         {
@@ -1513,7 +1526,8 @@
         "adk_stage_modes",
         "ribbon_pi",
         "ribbon_codex",
-        "ribbon_cc"
+        "ribbon_cc",
+        "ambient_course"
       ],
       "labs": [
         {
@@ -1619,7 +1633,8 @@
         "anthropic_evals",
         "hoshi_pm",
         "hoshi_pro",
-        "hoshi_benchmark"
+        "hoshi_benchmark",
+        "ambient_course"
       ],
       "labs": [
         {
@@ -1788,7 +1803,8 @@
         "cs25_generalists",
         "voyager",
         "guild_adk",
-        "guild_transfer"
+        "guild_transfer",
+        "ambient_course"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -1887,7 +1903,8 @@
         "autogen_original",
         "autogen_talk",
         "openai_sdk_launch",
-        "relay_tail"
+        "relay_tail",
+        "adk_team_patterns"
       ],
       "labs": [
         {
@@ -1969,7 +1986,8 @@
         "pai_code_mode",
         "varda_code_post",
         "mcp_typed_tools",
-        "mcp_creator_talk"
+        "mcp_creator_talk",
+        "adk_team_patterns"
       ],
       "reading": {
         "source": "mcp",
