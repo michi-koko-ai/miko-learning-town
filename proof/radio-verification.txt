@@ -1,0 +1,6 @@
+PASS Rounded the silence decision to 1,040 ms, exposed a 720 ms premature bell, resumed the 1,220 ms semantic fixture after reload and committed a manual turn before requesting a response.
+PASS Wired two compatible voice paths and measured both races at the listener. The winning architecture changed when native first-audio time changed.
+PASS Overdubbed two simultaneous frames, counted 160 audio-code indices, edited the completed mix and matched the actual browser player WAV byte-for-byte to its download.
+PASS Stopped real browser playback, validated the exact 1,300 ms PCM prefix, resumed a WebSocket acknowledgement after reload and exported three histories with the same committed booking.
+PASS All four rooms fit a touch phone. A tap started and interrupted the player, the field diagram responded and the course read all four stamps.
+PASS No first-party request failures or uncaught browser exceptions in the complete walkthrough.

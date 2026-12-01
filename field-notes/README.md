@@ -48,3 +48,5 @@ A short learning series about agents and the systems that run them. Each letter 
 21. [The key that fit](21-the-key-that-fit.md) follows a molded token through a nested lock and a seat reservation.
 
 22. [Who told Taro?](22-who-told-taro.md) traces a private memory, a rain plan and the invitation that crossed a town.
+
+23. [The note nobody heard](23-the-note-nobody-heard.md) follows a pause, a two-voice reel and the end of an interrupted announcement.
