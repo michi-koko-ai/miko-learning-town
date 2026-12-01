@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#25283e" />
+    <title>Starlit Ticket Theatre · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="starlit.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <script defer src="vendor/sqlite-3510000/sqlite3.js"></script>
+    <script defer src="learning-flow.js"></script>
+    <script defer src="starlit-engine.js"></script>
+    <script defer src="starlit-cli.js"></script>
+    <script defer src="starlit-book.js"></script>
+    <script defer src="starlit.js"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Theatre navigation">
+        <a href="school.html#tier/1">Intermediate curriculum</a><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main>
+      <p class="eyebrow">Intermediate apprenticeship · Agent harnesses</p>
+      <h1>Starlit Ticket Theatre</h1>
+      <p class="invitation">
+        “Just one cushion, please!” Koko has signed for a seat. Build a ticket helper that can keep
+        that promise when the Echo Moth steals the booth’s reply.
+      </p>
+      <p id="notice" role="status">Opening the SQLite seat ledger…</p>
+      <div class="booth">
+        <section class="box window">
+          <img
+            class="poster"
+            src="assets/starlit-booth.webp"
+            alt="Michi stamps a ticket beside Koko as a little moth peers out of the wooden theatre booth’s ledger."
+          />
+          <div class="pad">
+            <p class="eyebrow">Dress rehearsal</p>
+            <label for="curtain">Choose a curtain</label>
+            <select id="curtain"></select>
+            <div id="order"></div>
+            <div class="buttons">
+              <button id="step" type="button">Take one step</button
+              ><button id="new" type="button" class="quiet">
+                Restart rehearsal with fitted helper
+              </button>
+            </div>
+            <p id="feedback" role="status"></p>
+          </div>
+        </section>
+        <section class="box rack">
+          <p class="eyebrow">Builder’s bench</p>
+          <h2>Fit three rules</h2>
+          <p>
+            Pick how the harness checks a proposal, names a write, and resumes. Fit your changes to
+            a fresh rehearsal or submit them for a shift.
+          </p>
+          <form id="rules">
+            <label
+              >Approval seal<select name="seal">
+                <option value="guest">Match only the guest</option>
+                <option value="trust">Trust the model’s proposal</option>
+                <option value="exact">Match guest, show and seats</option>
+              </select></label
+            >
+            <label
+              >Operation key<select name="key">
+                <option value="attempt">New key on every attempt</option>
+                <option value="show">One key per show</option>
+                <option value="order">Keep the guest’s request ID</option>
+              </select></label
+            >
+            <label
+              >After a lost reply<select name="recovery">
+                <option value="promise">Tell the guest it is booked</option>
+                <option value="stop">Stop with an unknown result</option>
+                <option value="retry">Restore the request and retry</option>
+              </select></label
+            >
+          </form>
+          <p id="fitted"></p>
+          <a href="#festival">Enter the seven-lantern shift ↓</a>
+        </section>
+      </div>
+      <section class="box pad">
+        <h2>Behind the curtain</h2>
+        <div class="records">
+          <section>
+            <h3>Shop ledger</h3>
+            <p>These seats are actually booked.</p>
+            <div id="ledger"></div>
+          </section>
+          <section>
+            <h3>Worker notebook</h3>
+            <p>These events are visible to the helper.</p>
+            <ol id="trace"></ol>
+          </section>
+        </div>
+        <button type="button" class="quiet" id="db-save">Save this SQLite ledger</button>
+      </section>
+      <section id="festival" class="box festival pad">
+        <p class="eyebrow">Festival practical</p>
+        <h2>Light seven lanterns</h2>
+        <p>
+          Send one fitted helper through seven fixed shifts. A lantern lights when the guest
+          replies, seat records, and booking receipts all agree.
+        </p>
+        <div id="lights" aria-label="Lantern results"></div>
+        <div class="buttons">
+          <button type="button" id="submit">Submit the fitted helper</button
+          ><button type="button" id="report-save" class="quiet" hidden>
+            Save this shift report
+          </button>
+        </div>
+        <p id="score" role="status"></p>
+        <div id="results"></div>
+        <section id="duel" hidden>
+          <h3>The Echo Moth’s curtain call</h3>
+          <div id="encounter"></div>
+          <p id="duel-note" role="status"></p>
+        </section>
+      </section>
+      <section class="box pad">
+        <h2>Take the booth home</h2>
+        <p>
+          Save your fitted helper and run it with Node 24 or newer. Run the step command more than
+          once to watch separate processes resume one SQLite file.
+        </p>
+        <pre>node my-starlit-helper.cjs --db my-shift.sqlite --step</pre>
+        <div class="buttons">
+          <button type="button" id="helper-save">Save my runnable helper</button
+          ><button type="button" id="ticket-save" class="quiet">Save a sample shift</button>
+        </div>
+        <p>
+          Edit the sample and run
+          <code>node my-starlit-helper.cjs --ticket shift.json --db another.sqlite</code>. The local
+          model proposals and the lost replies are scripted. Booking, key matching and receipt
+          lookup execute in SQLite.
+        </p>
+      </section>
+      <section class="box pad">
+        <h2>Follow Koko’s request</h2>
+        <div id="diagram"></div>
+        <p>
+          A real service can keep the shop and worker in separate systems. This classroom booth
+          keeps both tables in one database. Each simulated loss marks the worker interrupted, and
+          the shop ledger still shows exactly what was written.
+        </p>
+        <ul>
+          <li>
+            <a href="https://openai.github.io/openai-agents-python/human_in_the_loop/"
+              >OpenAI Agents SDK · Pause for human approval</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+              >AWS Builders’ Library · Retry a request safely</a
+            >
+          </li>
+          <li>
+            <a href="https://www.sqlite.org/lang_transaction.html"
+              >SQLite · Transactions and write locks</a
+            >
+          </li>
+          <li>
+            <a href="https://arxiv.org/abs/2406.12045">τ-bench · Evaluate final database state</a>
+          </li>
+        </ul>
+        <a href="field-note-58.html">Read the theatre field letter</a>
+      </section>
+    </main>
+    <footer><a href="walk.html">Return to town</a></footer>
+  </body>
+</html>
