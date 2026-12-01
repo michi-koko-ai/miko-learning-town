@@ -1,0 +1,367 @@
+body {
+  background: #fbefdb;
+  color: #3a413a;
+}
+header,
+footer {
+  background: #264d46;
+  color: #fff7df;
+}
+.hero {
+  background: #9b7e62 url('assets/tanuki-tool-bazaar.webp') center 50% / cover;
+  box-shadow: 0 5px 0 #a3825f;
+}
+.hero-box {
+  background: linear-gradient(transparent, rgba(32, 50, 41, 0.94) 43%);
+}
+h1,
+h2,
+h3 {
+  color: #3c4941;
+}
+.primary,
+.selected,
+.rooms a[aria-current='page'] {
+  background: #296255;
+  color: white;
+  border-color: #205747;
+}
+.ticket {
+  border-top: 4px solid #b56d47;
+}
+.ticket i {
+  font-size: 24px;
+}
+.shopfront {
+  height: clamp(120px, 21vw, 195px);
+  display: flex;
+  gap: 4%;
+  align-items: flex-end;
+  padding: 10px 5%;
+  background: #9a7754 url('assets/tanuki-tool-bazaar.webp') center 48% / cover;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.shop-door {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  height: 67%;
+  border: 3px solid #936d4e;
+  border-radius: 5px;
+  background: #fff2c370;
+  overflow: hidden;
+  padding: 4px;
+  display: grid;
+  place-items: end center;
+}
+.shop-door:before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, #bd9665 0 7px, #9a7653 8px 10px);
+  transform: translateY(0);
+  transition: transform 0.35s;
+}
+.shop-door.lift:before,
+.shop-door:hover:before {
+  transform: translateY(-80%);
+}
+.shop-door span {
+  background: #fff9dd;
+  color: #534836;
+  border-radius: 3px;
+  padding: 2px 5px;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+.note-strip {
+  font-weight: bold;
+  color: #326558;
+}
+.shop-door:focus-visible {
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop-door:before {
+    transition: none;
+  }
+}
+.stall i {
+  font-style: normal;
+  font-size: 27px;
+  display: block;
+}
+.stalls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.stall {
+  padding: 0 10px 11px;
+  background: #fff5dc;
+  border: 1px solid #bda381;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.awning {
+  display: block;
+  height: 11px;
+  background: repeating-linear-gradient(90deg, #43877c 0 16px, #f3dd9d 16px 32px);
+  margin: 0 -10px 5px;
+}
+.stall:nth-child(even) .awning {
+  background: repeating-linear-gradient(90deg, #ae6250 0 16px, #f3dd9d 16px 32px);
+}
+.stall b,
+.stall small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.stall small {
+  font-size: 13px;
+}
+.stall button {
+  font-size: 13px;
+  margin-top: 5px;
+}
+.market-meter,
+.slip,
+.paper,
+.machine {
+  border-radius: 9px;
+  background: #f5e6c8;
+  padding: 10px 12px;
+  margin: 9px 0;
+}
+.market-meter {
+  color: #2c574c;
+  background: #daebdd;
+  font-weight: bold;
+}
+.paper {
+  background: #fff0c9;
+  border: 1px dashed #9d754a;
+  box-shadow: 2px 3px 0 #d0b78f;
+}
+.paper b {
+  overflow-wrap: anywhere;
+}
+.recipe-row,
+.actions,
+.levers,
+.rail-controls,
+.flags {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.river {
+  padding: 9px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 29px;
+  background: repeating-linear-gradient(0deg, #a3d2cd 0 3px, #c0dfdc 4px 11px);
+  border-radius: 9px;
+}
+.river .boat {
+  animation: row 2s ease-in-out infinite alternate;
+}
+@keyframes row {
+  to {
+    transform: translateX(17px) rotate(3deg);
+  }
+}
+.tape-list {
+  padding-left: 28px;
+  font-size: 14px;
+  max-height: 220px;
+  overflow: auto;
+}
+.tape-list li {
+  padding-bottom: 3px;
+  border-bottom: 1px dashed #d7c7a6;
+}
+.small,
+.legend {
+  font-size: 13px;
+}
+.rail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 0.85fr);
+  gap: 12px;
+  align-items: start;
+}
+.rail-stage {
+  position: relative;
+  height: clamp(275px, 37vw, 420px);
+  background: radial-gradient(ellipse at center, #b4c5a4, #4c7065);
+  border: 3px solid #947357;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.rail-stage canvas {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  inset: 0;
+}
+.rail-stage canvas[hidden] {
+  display: none;
+}
+.levers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lever {
+  font-size: 14px;
+  text-align: left;
+  min-width: 0;
+  padding: 8px;
+}
+.lever b,
+.lever small {
+  display: block;
+}
+.lever b {
+  font-size: 16px;
+}
+.lever[aria-pressed='true'] {
+  background: #f1cdb9;
+  border-color: #af7253;
+}
+.lever[aria-pressed='false'] {
+  background: #d9ece0;
+  border-color: #75a58f;
+}
+.lever:disabled {
+  opacity: 0.66;
+}
+.lever small {
+  font-size: 12px;
+  font-weight: normal;
+}
+.status {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.status span {
+  padding: 4px 9px;
+  background: #e5ead8;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.rail-panel {
+  min-width: 0;
+}
+.small select,
+.flags select,
+form input {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #a9916c;
+  background: #fffbed;
+  border-radius: 6px;
+  padding: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+.flags label {
+  display: grid;
+  font-size: 13px;
+}
+.receipt {
+  background: #f4e2c6;
+  border-color: #93714e;
+}
+.side pre,
+.board pre {
+  max-width: 100%;
+  overflow: auto;
+  background: #2c443d;
+  color: #fff0d9;
+  border-radius: 7px;
+  padding: 8px;
+  font-size: 12px;
+}
+.booth-crew {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  background: #e2eddb;
+  border-radius: 8px;
+  margin: 0 0 8px;
+}
+.booth-crew i {
+  background: url('assets/michi-idle.webp') left center/400% 100%;
+  width: 38px;
+  height: 38px;
+}
+.booth-crew i:nth-child(2) {
+  background-image: url('assets/koko-idle.webp');
+}
+.booth-crew span {
+  font-size: 13px;
+  font-weight: bold;
+}
+.side summary,
+.board summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+form label {
+  font-weight: bold;
+}
+form {
+  margin: 9px 0;
+}
+button:disabled {
+  cursor: default;
+}
+.rail-side .field {
+  margin-top: 12px;
+}
+.rail-side .side {
+  margin-top: 0;
+}
+.room-head img {
+  object-fit: contain;
+}
+.board button:focus-visible {
+  outline-offset: 2px;
+}
+.room-head p {
+  max-width: 77ch;
+}
+@media (max-width: 790px) {
+  .rail-layout,
+  .room-grid {
+    grid-template-columns: 1fr;
+  }
+  .rail-stage {
+    height: clamp(210px, 60vw, 350px);
+  }
+  .levers {
+    gap: 4px;
+  }
+  .lever {
+    padding: 5px;
+    font-size: 12px;
+  }
+  .lever b {
+    font-size: 13px;
+  }
+  .rooms {
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boat {
+    animation: none !important;
+  }
+}

@@ -161,6 +161,12 @@ const WalkTown = (() => {
     'newsroom.html#brake': 'Cancellation races',
     'newsroom.html#socket': 'Client state repair',
     'newsroom.html#edition': 'Agent harness loops',
+    'bazaar.html#signs': 'Deferred tool schemas',
+    'bazaar.html#fold': 'Agent skill loading',
+    'bazaar.html#search': 'Hosted and client tool search',
+    'bazaar.html#pages': 'MCP catalog pagination',
+    'bazaar.html#counter': 'Runtime call validation',
+    'bazaar.html#rail': 'Tool discovery races',
     'lantern.html#draw': 'Logged tool choices',
     'lantern.html#mail': 'Delayed feedback',
     'lantern.html#weights': 'Inverse propensity scoring',
@@ -181,7 +187,7 @@ const WalkTown = (() => {
     'catacomb.html#chorus': 'Community summarization',
   };
   const front = [
-    ['playhouse.html#bakery', 'index.html#play/q02', 'catacomb.html#links', 'lantern.html#draw'],
+    ['playhouse.html#bakery', 'index.html#play/q02', 'catacomb.html#links', 'lantern.html#draw', 'bazaar.html#signs'],
     ['playhouse.html#tea', 'harbor.html#sail/pi', 'catacomb.html#moths'],
     ['playhouse.html#post', 'harbor.html#sail/claude', 'harbor.html#sail/codex'],
     ['newsroom.html#edition', 'orchard.html#board', 'catacomb.html#chorus'],

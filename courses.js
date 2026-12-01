@@ -14,6 +14,19 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    switchkeeper: {
+      name: 'Tanuki switchkeeper', image: 'tanuki-tool-bazaar.webp',
+      summary: 'Take a tool from its folded catalog sign through search, loading, selection and a checked local call.',
+      project: 'Dispatch three switch-rail carts and replay their catalog, context costs and effect receipts.',
+      steps: [
+        ['bazaar.html#signs', 'Find the parcel with a limited schema budget.'],
+        ['bazaar.html#fold', 'Run one recipe in three different harness fixtures.'],
+        ['bazaar.html#search', 'Stage hosted, client and reference-based search.'],
+        ['bazaar.html#pages', 'Complete both catalog pages and relist after the bell.'],
+        ['bazaar.html#counter', 'Bind a redirect to an exact approved proposal.'],
+        ['bazaar.html#rail', 'Set the turnouts and return three verified receipts.'],
+      ],
+    },
     keeperfox: {
       name: 'Foxfire ledger keeper', image: 'lucky-lantern-arcade.webp',
       summary: 'Climb a festival tower to learn which tool-routing policies an old log can evaluate.',
