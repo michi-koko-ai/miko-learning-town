@@ -17,6 +17,8 @@ Follow Michi’s lunch order from a bakery window to a receiver’s shelf. Pick 
 
 The download contains your four pieces and the engine used in the game. Run all eight orders and inspect which observation changed the next action. For courses, research papers and the authors’ talks behind these chapters, read [Four bells, one bakery](field-notes/81-four-bells-one-bakery.md).
 
+After building the delivery helper, take it into fog. Price one observation in the telescope, then draw a plan for two complementary clues. Show when the extra lookup changes the chosen route and why a higher toll can make the guaranteed fallback best. [Play Mistbell Bridge](https://michi-koko-ai.github.io/miko-learning-town/mistbridge.html#gate).
+
 ## The missing ferry bell
 
 Koko skids into the schoolhouse carrying a timetable and a very small bell. “The last ferry leaves at six. Or five. The two signs disagree. Michi, which one do we ring the bell for?”

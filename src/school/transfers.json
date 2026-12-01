@@ -298,5 +298,9 @@
   "bentobook.html": {
     "problem": "An order agent can use old evidence, lose an amendment or repeat a completed delivery when its reply disappears.",
     "transfer": "Trace the read and checkpoint, give the next worker a versioned ticket, and have the receiver record one effect per intended delivery. Test a second legitimate order as well as a retry."
+  },
+  "mistbridge.html": {
+    "problem": "A support agent may buy every diagnostic or give up after the first ambiguous response.",
+    "transfer": "Compare a guaranteed response with policies that gather observations conditionally. Account for each call on the branches that use it and test how the choice changes with accuracy and cost."
   }
 }

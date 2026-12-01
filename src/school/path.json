@@ -997,6 +997,24 @@
       "type": "author talk",
       "url": "https://www.youtube.com/watch?v=9ih0EmcXRHE",
       "learn": "Connect a fixed-size classroom cache to the memory-management problems of serving many requests."
+    },
+    "bridge_vpi": {
+      "title": "The value of perfect information · Berkeley CS188",
+      "type": "course",
+      "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/vpis/vpi.html",
+      "learn": "Compare the best action before an observation with the expected best action after it. Inspect why two observations can have nonadditive value."
+    },
+    "bridge_lookahead": {
+      "title": "Optimal nonmyopic value of information · Krause and Guestrin",
+      "type": "paper",
+      "url": "https://ijcai.org/proceedings/2005/137",
+      "learn": "Study the problem of selecting observations while accounting for the value of future choices."
+    },
+    "bridge_lecture": {
+      "title": "Decision Networks and Value of Perfect Information · Pieter Abbeel",
+      "type": "lecture",
+      "url": "https://www.youtube.com/watch?v=E2i3YUtZ8p4",
+      "learn": "Use a decision network to price information before paying for a lookup."
     }
   },
   "units": [
@@ -1472,13 +1490,22 @@
         "berkeley_agents",
         "react",
         "react_talk",
-        "anthropic_agents"
+        "anthropic_agents",
+        "bridge_vpi",
+        "bridge_lookahead",
+        "bridge_lecture"
       ],
       "reading": {
         "source": "react",
         "question": "A locked gate interrupts a plan. Which observation would make the next action change? Find the corresponding turn in a town trace."
       },
-      "question": "When should a helper change its plan or ask for help?"
+      "question": "When should a helper change its plan or ask for help?",
+      "labs": [
+        {
+          "url": "mistbridge.html#gate",
+          "title": "Draw a two-clue delivery policy at Mistbell Bridge"
+        }
+      ]
     },
     {
       "id": "route-07",

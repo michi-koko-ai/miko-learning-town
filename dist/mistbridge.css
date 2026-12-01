@@ -1,0 +1,483 @@
+:root {
+  color-scheme: light;
+  --ink: #253c43;
+  --aqua: #176456;
+  --berry: #743f54;
+  --paper: #fffdf3;
+  --line: #d3c9b4;
+  --honey: #f2ddaa;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5efe0;
+  color: var(--ink);
+  font:
+    16px/1.48 "Nunito",
+    "Avenir Next",
+    system-ui,
+    sans-serif;
+}
+a {
+  color: var(--aqua);
+  text-underline-offset: 0.2em;
+}
+button {
+  font: inherit;
+  font-weight: 700;
+  color: var(--aqua);
+  background: white;
+  border: 1px solid #9eada0;
+  border-radius: 9px;
+  padding: 0.52rem 0.85rem;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+button:not(:disabled):hover,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #c88039;
+  outline-offset: 2px;
+}
+button[hidden] {
+  display: none;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  background: white;
+  padding: 10px;
+  z-index: 4;
+}
+.skip:focus {
+  top: 0;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem max(4vw, calc((100vw - 1050px) / 2));
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  gap: 10px;
+}
+header nav,
+.study div {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+header a {
+  font-weight: 700;
+  text-decoration: none;
+}
+header img {
+  width: 32px;
+  vertical-align: middle;
+}
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 1rem 3vw 3rem;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 0.7rem 0;
+}
+.heading > div:first-child {
+  max-width: 46rem;
+}
+.over {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  color: var(--berry);
+  font-size: 0.78rem;
+}
+.purse {
+  text-align: center;
+  padding: 0.65rem 1rem;
+  border: 1px solid #ad934f;
+  border-radius: 14px;
+  background: #fff0be;
+  white-space: nowrap;
+}
+.purse > * {
+  display: block;
+}
+.purse strong {
+  font:
+    700 1.5rem Georgia,
+    serif;
+}
+h1,
+h2,
+h3 {
+  font-family: "Baskervville", Georgia, serif;
+  line-height: 1.1;
+  margin: 0.3rem 0 0.55rem;
+}
+h1 {
+  font-size: clamp(2.5rem, 5.5vw, 4.4rem);
+  letter-spacing: -0.04em;
+}
+h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+}
+h3 {
+  font-size: 1.45rem;
+}
+p {
+  margin: 0.45rem 0 0.8rem;
+}
+.festivals {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 0.4rem 0 1rem;
+}
+.festivals button {
+  font-size: 0.86rem;
+}
+.festivals [aria-current="step"],
+#judge,
+.move[data-kind="tool"],
+.next {
+  background: var(--aqua);
+  color: white;
+  border-color: var(--aqua);
+}
+.festival,
+.study {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: clamp(0.8rem, 2vw, 1.5rem);
+}
+.play-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr);
+  gap: 1.2rem;
+  margin-top: 1rem;
+  align-items: start;
+}
+.field,
+aside {
+  min-width: 0;
+}
+.scene {
+  height: clamp(165px, 22vw, 275px);
+  position: relative;
+  isolation: isolate;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  background: #c0e8d2;
+}
+.view {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 53%;
+}
+.labels {
+  position: absolute;
+  top: 0.55rem;
+  left: 3%;
+  right: 3%;
+  display: flex;
+  justify-content: space-between;
+}
+.labels span,
+.spot {
+  color: white;
+  background: #274c40ed;
+  padding: 0.15rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+.spot {
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.35rem;
+  background: #423b2ade;
+}
+.sprite {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  width: clamp(49px, 6.6vw, 82px);
+  aspect-ratio: 1;
+  background: url(assets/michi-idle.webp) left center/400% 100%;
+  transition:
+    left 0.45s ease,
+    bottom 0.45s ease;
+  transform: translateX(-50%);
+  filter: drop-shadow(1px 3px 2px #33291766);
+}
+.koko {
+  left: 40%;
+  width: clamp(44px, 5.9vw, 76px);
+  background-image: url(assets/koko-idle.webp);
+}
+.scene[data-location="west"] .michi {
+  left: 19%;
+}
+.scene[data-location="west"] .koko {
+  left: 10%;
+}
+.scene[data-location="east"] .michi {
+  left: 89%;
+}
+.scene[data-location="east"] .koko {
+  left: 79%;
+}
+.scene[data-location="path"] .sprite {
+  bottom: 33%;
+}
+.scene[data-location="map"] .michi {
+  left: 34%;
+}
+.scene[data-location="map"] .koko {
+  left: 24%;
+}
+.scene[data-location="flag"] .michi {
+  left: 67%;
+}
+.scene[data-location="flag"] .koko {
+  left: 57%;
+}
+.chalk {
+  display: flex;
+  gap: 0.3rem 0.8rem;
+  flex-wrap: wrap;
+  padding: 0.45rem 0.7rem;
+  background: #264f44;
+  color: #fffbe8;
+  font-size: 0.8rem;
+  border-radius: 0 0 9px 9px;
+}
+.turn {
+  margin-top: 0.9rem;
+}
+.choices {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.choices .move {
+  min-height: 42px;
+}
+aside {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+  background: #f7f1e3;
+}
+.small {
+  font-size: 0.86rem;
+  color: #43544f;
+}
+.branch {
+  border-left: 2px solid #c2ac7d;
+  margin: 0.28rem 0;
+  padding: 0.1rem 0 0.18rem 0.55rem;
+  overflow-wrap: anywhere;
+}
+.branch .branch {
+  margin-left: 0.3rem;
+}
+.branch button {
+  padding: 0.12rem 0.44rem;
+  font-size: 0.85rem;
+}
+.branch span {
+  font-size: 0.84rem;
+}
+.branch .open {
+  color: var(--berry);
+  font-weight: 750;
+}
+.branch .active {
+  border-bottom: 2px solid var(--berry);
+}
+#judge {
+  margin: 0.75rem 0 0.2rem;
+}
+.receipt {
+  margin-top: 0.8rem;
+  border-radius: 8px;
+  padding: 0.7rem;
+  background: #e3ecd8;
+}
+.receipt.try {
+  background: #f9e3cc;
+}
+.receipt p:last-child {
+  margin-bottom: 0;
+}
+.walk-controls {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.walk-controls button {
+  font-size: 0.89rem;
+}
+#feedback {
+  color: var(--berry);
+  font-weight: 700;
+}
+.festival details,
+.study {
+  margin-top: 1rem;
+}
+.festival details {
+  background: #f5eedb;
+  padding: 0.62rem 0.85rem;
+  border-radius: 8px;
+}
+.festival summary {
+  font-weight: 750;
+  cursor: pointer;
+  color: var(--aqua);
+}
+.study h2 {
+  font-size: 1.6rem;
+}
+.study a {
+  font-weight: 650;
+}
+#verdict table {
+  font-size: 0.86rem;
+  border-collapse: collapse;
+  width: 100%;
+}
+#verdict td,
+#verdict th {
+  text-align: left;
+  padding: 0.16rem 0.3rem;
+}
+#verdict button {
+  margin-top: 0.4rem;
+}
+@media (max-width: 760px) {
+  header nav {
+    gap: 0.6rem;
+    font-size: 0.83rem;
+  }
+  main {
+    padding: 0.65rem 0.65rem 2rem;
+  }
+  .heading {
+    align-items: flex-start;
+  }
+  .purse {
+    padding: 0.4rem 0.5rem;
+  }
+  .purse small {
+    font-size: 0.65rem;
+  }
+  .festivals {
+    gap: 0.3rem;
+  }
+  .festivals button {
+    padding: 0.35rem 0.55rem;
+  }
+  .play-grid {
+    grid-template-columns: 1fr;
+  }
+  .scene {
+    height: 185px;
+  }
+  aside {
+    padding: 0.8rem;
+  }
+  .heading p {
+    font-size: 0.94rem;
+  }
+  .choices .move {
+    flex-grow: 1;
+  }
+  #feedback:empty {
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sprite {
+    transition: none;
+  }
+}
+
+.fox {
+  position: absolute;
+  width: clamp(50px, 7vw, 86px);
+  height: auto;
+  right: 16%;
+  bottom: 28%;
+  filter: drop-shadow(1px 2px 2px #65513775);
+}
+.lantern {
+  position: absolute;
+  right: 14%;
+  bottom: 52%;
+  width: 1.7rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  color: #695235;
+  background: #ede2b5;
+  border: 2px solid #87593c;
+  border-radius: 30% 30% 42% 42%;
+  box-shadow: 0 0 10px #fff7c6;
+}
+.lantern[data-color="peach"] {
+  background: #ffad98;
+}
+.lantern[data-color="mint"] {
+  background: #8fdac1;
+}
+#walk {
+  margin: 0.7rem 0;
+  scroll-margin-top: min(30vh, 225px);
+}
+#turn[hidden],
+#walk[hidden] {
+  display: none;
+}
+
+.purses {
+  margin: 0.6rem 0;
+  background: #edf0df;
+  border-radius: 9px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.87rem;
+}
+.barrow {
+  display: grid;
+  grid-template-columns: minmax(50px, 115px) 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+.bartrack {
+  display: block;
+  height: 0.45rem;
+  background: #d3dbcc;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.bartrack i {
+  display: block;
+  height: 100%;
+  background: #42796b;
+}

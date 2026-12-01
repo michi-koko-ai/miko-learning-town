@@ -1,0 +1,10 @@
+{
+  "example":"On Mirror Market night the lantern is peach. Without the map, should Koko walk west, walk east or buy another clue?",
+  "stages":[
+    {"label":"Four nights","detail":"The hidden gate is west on two of four nights and east on two. The garden path is worth 3 on all four."},
+    {"label":"Read peach","detail":"Two nights remain possible. Straight and peach opens west, while mirror and peach opens east. The lantern alone cannot select the gate."},
+    {"label":"Read the map","detail":"The map reads mirror. Of the two peach nights only the east-gate night matches both observations."},
+    {"label":"Cross east","detail":"Earn 10 and pay 2 for the two reads. This route nets 8; the complete conditional plan earns 8 on every Mirror Market night."},
+    {"label":"Change the toll","detail":"In the mist, three of four nights agree with the legend. Raising total tolls from 2 to 3 moves the informed mean from 3.5 to 2.5. The garden still earns 3."}
+  ]
+}

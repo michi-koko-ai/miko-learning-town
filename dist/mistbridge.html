@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mistbell Bridge · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Teach Michi and Koko when to look, when to cross, and when to stop. Draw and play a route through five lantern festivals."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="mistbridge.css" />
+    <link rel="preload" as="image" href="assets/walk-bridge.webp" />
+    <script type="module" src="mistbridge.mjs"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#festival">Skip to the bridge game</a>
+    <header>
+      <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a>
+      <nav>
+        <a href="walk.html#at/mistbridge.html%23gate">Walk to Willow Quarter</a
+        ><a href="school.html#unit/route-06">Planning course</a>
+      </nav>
+    </header>
+    <main id="gate">
+      <section class="heading">
+        <div>
+          <p class="over">Willow Quarter · The festival crossing</p>
+          <h1>Mistbell Bridge</h1>
+          <p>
+            Which gate should a delivery agent take when it can’t see across the
+            river? Give Michi a plan for each possible clue, then send Koko to
+            try it.
+          </p>
+        </div>
+        <div class="purse">
+          <strong id="count">0 / 5</strong><small>festival charms</small>
+        </div>
+      </section>
+      <nav
+        class="festivals"
+        id="festivals"
+        aria-label="Festival chapters"
+      ></nav>
+      <section class="festival" id="festival">
+        <p class="over" id="rank"></p>
+        <h2 id="title" tabindex="-1">Peach Lantern</h2>
+        <p id="problem"></p>
+        <p id="lesson"></p>
+        <div class="play-grid">
+          <div class="field">
+            <div
+              class="scene"
+              id="scene"
+              aria-label="Michi and Koko’s bridge crossing"
+            >
+              <img
+                class="view"
+                src="assets/walk-bridge.webp"
+                width="1536"
+                height="1024"
+                alt="Flower-covered stone bridge between the two gates of a festival town"
+              />
+              <div class="labels">
+                <span>West gate</span><span>East gate</span>
+              </div>
+              <img
+                class="fox"
+                src="assets/lucky-lantern-fox.webp"
+                width="512"
+                height="512"
+                alt="A little paper fox holds the festival lantern"
+              /><span class="lantern" id="light" aria-hidden="true">✦</span
+              ><span class="sprite michi" aria-hidden="true"></span
+              ><span class="sprite koko" aria-hidden="true"></span
+              ><span class="spot" id="spot">Bakery landing</span>
+            </div>
+            <div class="chalk">
+              <b>Town rewards</b><span>Open gate +10</span
+              ><span>Closed gate −8</span><span>Garden path +3</span>
+            </div>
+            <div id="walk" hidden></div>
+            <div class="turn" id="turn">
+              <p class="over" id="turn-label">Draw the route</p>
+              <h3 id="prompt" tabindex="-1"></h3>
+              <p id="clues"></p>
+              <p id="rules"></p>
+              <div class="choices" id="actions"></div>
+              <p role="status" id="feedback"></p>
+            </div>
+          </div>
+          <aside>
+            <h3>My route scroll</h3>
+            <p class="small">Tap a move on the scroll to redraw that branch.</p>
+            <div id="scroll"></div>
+            <button id="judge" hidden>Test my whole plan</button>
+            <div id="verdict" aria-live="polite"></div>
+          </aside>
+        </div>
+        <details id="hints">
+          <summary>Koko’s worked example and a real agent use</summary>
+          <p id="example"></p>
+          <p id="real"></p>
+        </details>
+      </section>
+      <section class="study">
+        <h2>Follow the idea into an agent</h2>
+        <p>
+          A useful next tool call can depend on what the previous tool returned.
+          In the workshop, the runtime follows exactly the branches you draw.
+          The game knows the deck’s night frequencies and pays the toll each
+          time a branch uses a tool.
+        </p>
+        <div>
+          <a href="field-note-82.html">Read the illustrated field letter</a
+          ><a href="dome.html#bell">Price one clue at the Starbell Telescope</a
+          ><a href="school.html#unit/route-06">Open the planning course</a>
+        </div>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

@@ -2257,5 +2257,14 @@
     "problem": "Michi needs to deliver a real lunch while orders change, workers hand off the parcel and receipts get lost.",
     "mechanism": "Choose a source, recovery rule, handoff message and retry key. Ring two bells per chapter and inspect what the receiver actually did.",
     "example": "A delivery reply disappears. Retrying with deliver/F31 returns the existing receipt and leaves a single pear lunch on the shelf. A second customer F32 gets a separate receipt."
+  },
+  "mistbridge.html#gate": {
+    "name": "Mistbell Bridge",
+    "area": "Mistbell Bridge",
+    "level": 1,
+    "goal": "Draw and evaluate a conditional tool-use policy that can ask for another clue or stop early.",
+    "problem": "A fox can flip the lantern legend. One tool reply may look useless until the agent can combine it with a second observation.",
+    "mechanism": "Choose a move for each possible clue. A bridge simulator runs the sealed policy on every night, subtracts actual branch tolls, and compares zero-, one- and two-read plans.",
+    "example": "On Mirror Market, neither peach nor mirror alone identifies a gate. Together they select east. Two readings cost 2 and the open gate pays 10, so this night nets 8."
   }
 }
