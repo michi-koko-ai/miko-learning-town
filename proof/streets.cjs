@@ -84,6 +84,8 @@ const E = require('../dist/clue-engine.js'),
         await go(file + '?street=' + encodeURIComponent(link) + '#' + hash);
         const back = p.getByRole('link', { name: 'Back to my street', exact: true });
         await back.waitFor();
+        // Room ledgers load asynchronously after the return ticket appears.
+        await p.waitForLoadState('networkidle');
         assert.equal(await back.getAttribute('href'), 'walk.html#at/' + encodeURIComponent(link));
         if(file==='school.html') await has('h1','Build your first AI agent');
         else {

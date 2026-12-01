@@ -78,6 +78,8 @@ const base = process.env.TOWN_URL || 'http://127.0.0.1:8205/',
         await go(link);
         const back = p.getByRole('link', { name: 'Return to tram', exact: true });
         assert.equal(await back.getAttribute('href'), 'tram.html#ride/' + stop);
+        // Let the destination finish reading its lesson data before returning.
+        await p.waitForLoadState('networkidle');
         await back.click();
         await p.locator('[data-stop="' + stop + '"][aria-current=location]').waitFor();
       }

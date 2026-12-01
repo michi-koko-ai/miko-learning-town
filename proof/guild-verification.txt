@@ -24,3 +24,9 @@ PASS Four tiers, thirteen first readings and practice questions, the source shel
 
 node proof/tram.cjs --live
 PASS Rode four stations and matched every Game Trail URL to exactly one platform. All 80 game pages kept a clickable return ticket, including the modal island quests.
+
+Public GitHub Pages acceptance
+Pages build ebb24f564a07a0d88b170f85d9bae37625ed20ec reported built. Eleven served files matched the tested artifacts byte for byte, including both video formats, the curriculum map, the complete guild engine and the native receipts.
+PASS proof/guild.cjs --live on desktop and 375px touch. Both clients played the in-page tutorial, earned four stamps, restored a shift, and downloaded the evidence notes.
+PASS proof/school.cjs --live, proof/streets.cjs --doors --live (259 lesson destinations), and proof/tram.cjs --live (80 game pages).
+A rapid first sweep navigated away from two older rooms before their ledger responses arrived. A delayed local response reproduced net::ERR_ABORTED in both. Direct public Yatai and Temari playthroughs passed on desktop and phone. Waiting for each game's loads before leaving also passed the entire public tour.
