@@ -1,0 +1,5 @@
+Bakery Lane first screen · local verification
+
+Passed python3 build.py, python3 proof/quality.py, node --check proof/first-look.cjs, node proof/first-look.cjs, node proof/ticket-turns.cjs --live, node proof/picnic-parts.cjs --live and node proof/school.cjs --live.
+
+A new browser enters Bakery Lane from the site root. On a 1120×820 desktop and 375×812 phone the problem, goal, four role definitions, two tool-result choices, worked next turn and primary first-game button fit before scrolling. The street itself is visible. Keyboard arrows and touch change the result and the demonstrated next action. The example also works with JavaScript disabled on walk.html. The ticket window and the full agent workbench both launch successfully. Both established beginner suites still pass. Reviewed the phone arrival and H.264 gameplay frames. Six screenshots and an 8.32-second video accompany the proof.
