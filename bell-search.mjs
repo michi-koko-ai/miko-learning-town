@@ -19,9 +19,12 @@ export function propose(observations) {
 }
 
 // Only the harness dispatches this tool. All three town records are local fixtures.
-function inspect(day, place) {
+export function inspect(day, place) {
+  return readRecord(days[day], place);
+}
+
+export function readRecord(market, place) {
   if (!Object.hasOwn(places, place)) throw new Error('Unknown place');
-  const market = days[day];
   if (place === 'bakery')
     return {
       kind: 'lead',

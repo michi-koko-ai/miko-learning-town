@@ -209,6 +209,7 @@ function draw(focus = false) {
     <p><b>${stamped.size} / 3 case stamps</b></p>
     <div class="bell-days" aria-label="Choose a case to replay">${dayButtons}</div>
     <div class="bell-next">
+      <a href="bellwright.html#bench">Try the three helpers at the Bellwright’s Pocket Workshop</a>
       <a class="bell-button" href="walk.html?lesson=breakfast">Next · Reserve a bun</a>
       <a href="school.html#path">Follow the study path →</a>
     </div>`
