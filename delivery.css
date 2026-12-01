@@ -1,0 +1,361 @@
+@font-face {
+  font-family: Nunito;
+  src: url(assets/nunito.ttf);
+  font-weight: 200 1000;
+}
+@font-face {
+  font-family: Pixel;
+  src: url(assets/pixelify.ttf);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fff5d9;
+  color: #332d43;
+  font:
+    650 1rem/1.45 Nunito,
+    system-ui,
+    sans-serif;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+a {
+  color: #40528a;
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 3px solid #226bae;
+  outline-offset: 3px;
+}
+header {
+  background: #353856;
+  color: white;
+  min-height: 52px;
+  padding: 0.5rem max(4vw, calc((100vw - 1140px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  border-bottom: 4px solid #edae7b;
+}
+header > a {
+  font:
+    700 1.5rem Pixel,
+    monospace;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+header a {
+  color: inherit;
+}
+nav,
+footer {
+  display: flex;
+  gap: 1.15rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+nav {
+  font-size: 0.94rem;
+}
+main {
+  max-width: 1200px;
+  padding: 0 clamp(0.75rem, 3vw, 2rem);
+  margin: auto;
+}
+.mast {
+  margin: 1.2rem 0 0.7rem;
+}
+.mast p,
+.ticket {
+  margin: 0;
+  color: #70503e;
+  font-size: 0.87rem;
+  font-weight: 850;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  line-height: 1.08;
+}
+h1 {
+  font-size: clamp(2rem, 4.35vw, 3.75rem);
+  letter-spacing: -0.045em;
+  margin: 0.15rem 0;
+}
+h2 {
+  font-size: clamp(1.55rem, 2.7vw, 2.35rem);
+  margin: 0.35rem 0 0.7rem;
+}
+h3 {
+  font-size: 1.25rem;
+  margin: 0.3rem 0;
+}
+.counter {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  border: 2px solid #5c4a57;
+  border-radius: 1.1rem;
+  background: #fffaf0;
+  box-shadow: 0 4px #b6a17c;
+}
+.scene {
+  min-height: 340px;
+  position: relative;
+  background: url(assets/bakery-agent-school.webp) 69% center/cover;
+  border-right: 2px solid #5c4a57;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+  padding: 1rem;
+}
+.scene[data-place='counter'],
+.scene[data-place='post'] {
+  background-image: url(assets/playhouse-post.webp);
+}
+.scene[data-place='bridge'] {
+  background-image: url(assets/walk-bridge.webp);
+}
+.scene[data-place='night'] {
+  background-image: url(assets/moonbell-parcel-yard.webp);
+}
+.scene[data-place='held'] {
+  background-image: url(assets/playhouse-bakery.webp);
+}
+.sign {
+  background: #443449;
+  color: #ffe7ac;
+  font:
+    700 1.2rem Pixel,
+    Georgia,
+    serif;
+  border: 2px solid #e7bf87;
+  border-radius: 5px;
+  padding: 0.3rem 0.7rem;
+}
+.ledger {
+  background: #fffaebf5;
+  border: 1px solid #8b694c;
+  padding: 0.53rem 0.85rem;
+  max-width: 100%;
+  box-shadow: 3px 3px #70584366;
+  transform: rotate(-1deg);
+}
+.ledger span {
+  display: block;
+  font-size: 0.74rem;
+  color: #655044;
+}
+.ledger strong {
+  font-size: 0.96rem;
+  overflow-wrap: anywhere;
+}
+.lesson {
+  padding: clamp(0.9rem, 2.5vw, 2rem);
+}
+.lesson p {
+  margin: 0.55rem 0;
+}
+.lesson .objective {
+  border-left: 4px solid #a46158;
+  background: #ffefdd;
+  padding: 0.48rem 0.68rem;
+}
+blockquote {
+  margin: 0.7rem 0;
+  border: 1px dashed #947c62;
+  padding: 0.5rem 0.75rem;
+  background: #fff5cc;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+button,
+.forward {
+  font:
+    800 0.94rem/1.3 Nunito,
+    system-ui,
+    sans-serif;
+  border: 1px solid #493b57;
+  padding: 0.62rem 0.85rem;
+  border-radius: 0.6rem;
+  color: #fff9ed;
+  background: #53436f;
+  cursor: pointer;
+  min-height: 44px;
+}
+.actions button:hover {
+  background: #413157;
+}
+#feedback {
+  color: #803e2f;
+  font-weight: 800;
+}
+#feedback:empty {
+  display: none;
+}
+.reward {
+  border-top: 2px dashed #cbb88d;
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+}
+.reward button {
+  background: #fff1ce;
+  color: #423952;
+}
+.reward button:hover {
+  background: #eddfb8;
+}
+.forward {
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 0.8rem;
+}
+.wiring,
+.notes {
+  background: #fcf9eb;
+  border: 1px solid #b8ab88;
+  border-radius: 0.7rem;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0;
+}
+.wiring h2 {
+  font-size: 1.25rem;
+}
+.wiring ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0;
+}
+.wiring li {
+  display: flex;
+  align-items: center;
+  font-size: 0.91rem;
+  font-weight: 800;
+}
+.wiring li + li:before {
+  content: '→';
+  color: #70684d;
+  margin-right: 0.48rem;
+}
+.wiring [aria-current] {
+  background: #e8d5ec;
+  border-radius: 5px;
+  padding: 0.15rem 0.35rem;
+}
+.wiring p {
+  font-size: 0.9rem;
+  margin: 0.35rem 0;
+}
+.runtime {
+  border-top: 1px dashed #b7a884;
+  padding-top: 0.35rem;
+}
+.notes summary {
+  cursor: pointer;
+  font-weight: 850;
+}
+.notes pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+footer {
+  padding: 0.5rem 0 1.7rem;
+}
+.skip {
+  position: absolute;
+  left: -100vw;
+}
+.skip:focus {
+  left: 0.5rem;
+  background: white;
+  padding: 0.5rem;
+  z-index: 2;
+}
+@media (max-width: 720px) {
+  .counter {
+    grid-template-columns: 1fr;
+  }
+  .scene {
+    border: 0;
+    border-bottom: 2px solid #5c4a57;
+    min-height: 0;
+    height: clamp(105px, 23vw, 155px);
+    padding: 0.45rem 0.65rem;
+    background-position: center 54%;
+  }
+  .ledger {
+    align-self: flex-end;
+    padding: 0.16rem 0.5rem;
+  }
+  .ledger span {
+    display: none;
+  }
+  .sign {
+    font-size: 1rem;
+  }
+  .mast {
+    margin: 0.6rem 0;
+  }
+  .lesson {
+    padding: 0.8rem 1rem;
+  }
+  .lesson h2 {
+    margin: 0.15rem 0 0.45rem;
+  }
+  header {
+    padding: 0.4rem 0.65rem;
+  }
+  header > a {
+    font-size: 1.2rem;
+  }
+  nav {
+    gap: 0.55rem;
+    font-size: 0.83rem;
+  }
+}
+.runtime.active {
+  background: #e8d5ec;
+  padding: 0.35rem;
+}
+.notes h2 {
+  font-size: 1.45rem;
+}
+#compare button[aria-pressed='true'] {
+  background: #2f624e;
+}
+#trial {
+  margin-top: 0.65rem;
+}
+#trial summary {
+  padding: 0.35rem 0;
+  color: #493754;
+}
+#trial details {
+  border-top: 1px dashed #bfaf92;
+}
+
+.objective strong, .lesson > p > b {
+  display: block;
+  color: #695160;
+  font-size: .8rem;
+  letter-spacing: .02em;
+}

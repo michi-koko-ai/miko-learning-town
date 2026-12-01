@@ -61,7 +61,7 @@ function label() {
       ? 'Revisit the bell hunt'
       : run.moves.length
         ? 'Continue the bell hunt'
-        : 'Start here · Find Koko’s bell';
+        : 'Find Koko’s lost bell';
 }
 function choices(options) {
   return (

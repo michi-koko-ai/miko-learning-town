@@ -436,3 +436,19 @@ pre {
 .tier-study {margin:.75rem 0; padding:.7rem .95rem; background:#fff9e8; color:#284939; border:1px solid #b8b99b; border-radius:10px}
 .tier-study h3 {margin:.1rem 0 .4rem;font-size:1.05rem}
 .tier-study p {margin:.4rem 0}
+
+.course-road{background:#fffaeb;border-left:5px solid #3c6853;padding:1rem clamp(.8rem,2vw,1.5rem);margin:1rem 0}
+.course-road h2{font-size:clamp(1.45rem,2.7vw,2.3rem)}
+.course-road details{border-top:1px dashed #bdaf8e;padding:.12rem 0}
+.course-road summary{cursor:pointer;font-weight:850;min-height:40px;padding:.45rem 0}
+.course-road summary span{display:inline-block;color:#315d4c;min-width:6.6rem}
+.course-road details>div{max-width:53rem;padding:.25rem .35rem .6rem}
+
+.unit > summary .unit-question {
+  display: block;
+  margin-top: .16rem;
+  color: #41564b;
+  font-size: .95rem;
+  font-weight: 650;
+  line-height: 1.32;
+}

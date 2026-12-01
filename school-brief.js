@@ -60,6 +60,13 @@
       graduate = JSON.parse(localStorage.getItem('miko-agent-school-v1/graduated')) === true;
       started = JSON.parse(localStorage.getItem('miko-agent-school-v1/moves'))?.length > 0;
     } catch {}
+    const deliveryStart = panel.querySelector('#delivery-start');
+    try {
+      const delivery = JSON.parse(localStorage.getItem('miko-taiyaki-v1'));
+      if (deliveryStart && delivery?.run?.step > 0) {
+        deliveryStart.textContent = delivery.run.step === 6 ? 'Revisit my delivery agent' : 'Continue my delivery lesson';
+      }
+    } catch {}
     const exploring = scene.grade > 0 || scene.block > 1 || location.hash.startsWith('#at/');
     const compact = graduate || exploring;
     panel.classList.toggle('visiting', compact);
@@ -84,7 +91,7 @@
         target +
         '">' +
         (graduate ? 'Continue your study path' : 'Visit first agent school') +
-        ' →</a> · <a href="walk.html?lesson=bell">Play the bell hunt</a>';
+        ' →</a> · <a href="delivery.html#counter">Build a first delivery agent</a> · <a href="walk.html?lesson=bell">Play the bell hunt</a>';
     } else if (started) {
       document.querySelector('.first-cta').textContent = 'Continue building your first agent →';
     }
@@ -107,12 +114,12 @@
   }
   const roleText = {
     model:
-      'A language model learns patterns from training data and predicts what to generate next. It can suggest checking the bakery. The shop record opens when the tool runs.',
+      'A language model learns patterns from training data and predicts what to generate next. It can suggest looking up Koko’s order. The address comes from the register when the tool runs.',
     harness:
-      'The harness is the code around the model. It checks that the proposed place exists, calls the inspect tool, and gives the clue back to the model.',
-    tool: 'A tool is a function the program can call. Here the inspect tool reads a lost-property record and returns what the baker saw.',
+      'The harness is the code around the model. It checks Koko’s order number, calls the address tool, and passes the desk or hold instruction back to the model.',
+    tool: 'A tool is a function the program can call. Here the address tool reads Koko’s current delivery instruction. The delivery tool records a receipt at the right desk.',
     runtime:
-      'The runtime manages a running job and its state. Leave after the bakery gives you a clue. Reopen the same case and the clue is still in your notebook.',
+      'The runtime manages a running job and its state. Save the address before the shift ends. Reopen the same case and the next worker can see the order number and its saved slip.',
   };
   document.querySelector('.role-tabs')?.addEventListener('click', (e) => {
     const b = e.target.closest('[data-role-demo]');
@@ -153,6 +160,9 @@
         if (head) head.after(panel);
         else dialog.prepend(panel);
       }
+    } else if (document.querySelector('[data-lesson-guide]')) {
+      const guide = document.querySelector('[data-lesson-guide]');
+      if (panel.parentNode !== guide) guide.append(panel);
     } else if (main) {
       if (panel.nextElementSibling !== main) main.before(panel);
     } else if (!panel.isConnected) {

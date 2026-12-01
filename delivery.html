@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Build a first AI agent with Michi and Koko. Deliver a fish-shaped pastry by connecting a model, tools, a harness and a runtime."
+    />
+    <title>Taiyaki Delivery School · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="delivery.css" />
+    <script type="module" src="delivery.mjs"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#lesson">Skip to the lesson</a>
+    <header>
+      <a href="walk.html"
+        ><img src="assets/paw.png" width="30" height="30" alt="" /> Miko Town</a
+      >
+      <nav aria-label="School navigation">
+        <a href="walk.html">Town streets</a
+        ><a href="school.html#path">Study path</a>
+      </nav>
+    </header>
+    <main>
+      <div class="mast">
+        <p>Bakery Lane / Beginner</p>
+        <h1>Taiyaki Delivery School</h1>
+      </div>
+      <section class="counter" aria-label="Playable delivery counter">
+        <div class="scene" id="scene" data-place="bakery">
+          <div class="sign">Taiyaki bakery</div>
+          <div class="ledger">
+            <span>Delivery ledger</span
+            ><strong id="ledger">Basket at the bakery</strong>
+          </div>
+        </div>
+        <div id="lesson" class="lesson" tabindex="-1">
+          <p>
+            Help Michi get Koko’s fish-shaped pastry to the right desk. The
+            address on the old envelope might have changed.
+          </p>
+        </div>
+      </section>
+      <section class="wiring" aria-labelledby="diagram-title">
+        <h2 id="diagram-title">Where does each part fit?</h2>
+        <ol id="diagram" aria-label="Agent loop"></ol>
+        <p class="return">
+          ↶ The tool result goes back to the model for the next decision.
+        </p>
+        <p class="runtime">
+          <strong>Runtime</strong> runs the steps. Here it saves the order
+          number and address slip between shifts.
+        </p>
+      </section>
+      <section class="notes" id="compare" hidden>
+        <h2 tabindex="-1">Does this job need an agent?</h2>
+        <p>
+          Run three helpers on the same fresh order. One writes text. One
+          follows a fixed rule. One asks its model what to do after reading the
+          slip. Open a result to see which steps actually ran.
+        </p>
+        <div class="actions">
+          <button data-shift="market" aria-pressed="false">
+            Test a new address</button
+          ><button data-shift="storm" aria-pressed="false">
+            Test a rain hold
+          </button>
+        </div>
+        <div id="trial" aria-live="polite"></div>
+      </section>
+      <div data-lesson-guide></div>
+      <details class="notes">
+        <summary>Build this little agent yourself</summary>
+        <p>
+          Give the helper a goal, a model that can propose an action, and two
+          tools. The harness checks each request and returns the result. The
+          runtime keeps the current order and runs the next turn. In a small app
+          they can share one process.
+        </p>
+        <pre><code>give the model the goal and its observations
+while the order still needs attention:
+    ask the model for a tool call or an answer
+    if it answers: check the evidence and stop
+    check the requested tool and order number
+    run the tool and save its result for the next turn</code></pre>
+        <p>
+          The game uses a scripted practice model and a local delivery register.
+          The runnable source splits the decision, tool call and run state into
+          functions you can change. With Node.js installed, run <code>node delivery-engine.mjs market</code> to see all three helpers take the same order.
+        </p>
+        <p>
+          <a href="delivery-engine.mjs" download
+            >Download the working JavaScript</a
+          >
+          ·
+          <a href="school.html#first-agent">Build the bakery agent in Python</a>
+        </p>
+      </details>
+      <footer>
+        <a href="field-note-77.html">Read Michi’s delivery letter and sources</a
+        ><a href="school.html#path">Explore the four-stage curriculum</a>
+      </footer>
+    </main>
+  </body>
+</html>

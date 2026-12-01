@@ -132,7 +132,7 @@
           clean(
             bridge
               ? r.name
-              : { 'index.html#play/q02': 'Teapot Cottage', 'catacomb.html#links': 'Bell Archive' }[
+              : { 'index.html#play/q02': 'Teapot Cottage', 'catacomb.html#links': 'Bell Archive', 'delivery.html#counter': 'Taiyaki School' }[
                   e.url
                 ] || e.title,
           ) +

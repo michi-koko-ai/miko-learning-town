@@ -175,6 +175,7 @@ const WalkTown = (() => {
     'clocktower.html#bell': 'Worker leases and fencing tokens',
     'origami.html#pier': 'Chat templates and reply boundaries',
     'dojo.html#mat': 'Learning a model’s action policy from demonstrations',
+    'delivery.html#counter': 'Agent building blocks',
     'yukimi.html#pavilion': 'Grade repeated runs and compare the two reliability bells',
     'hozuki.html#cavern': 'Call a stock tool and light a bridge with evidence',
     'aizome.html#house': 'Join two workbenches and reopen a rain-interrupted runtime checkpoint',
@@ -261,7 +262,7 @@ const WalkTown = (() => {
     'catacomb.html#chorus': 'Community summarization',
   };
   const front = [
-    ['playhouse.html#bakery', 'index.html#play/q02', 'catacomb.html#links', 'lantern.html#draw', 'bazaar.html#signs', 'teahouse.html#counter'],
+    ['playhouse.html#bakery', 'delivery.html#counter', 'catacomb.html#links', 'index.html#play/q02', 'lantern.html#draw', 'bazaar.html#signs', 'teahouse.html#counter'],
     ['playhouse.html#tea', 'harbor.html#sail/pi', 'catacomb.html#moths'],
     ['playhouse.html#post', 'harbor.html#sail/claude', 'harbor.html#sail/codex'],
     ['newsroom.html#edition', 'orchard.html#board', 'catacomb.html#chorus'],
