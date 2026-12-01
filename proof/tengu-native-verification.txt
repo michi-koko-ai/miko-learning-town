@@ -1,0 +1,1 @@
+PASS 54 worker expeditions. Independent SQLite ledger verified every reported subtotal, missing hall and returned slip. Checked tool-call pairing, boundaries, decision counts, result bytes and concurrency. Both offline checkers rejected a changed slip.

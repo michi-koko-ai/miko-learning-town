@@ -1,5 +1,7 @@
 # Miko Learning Town
 
+[Enter Tengu Ledger Dungeon](https://michi-koko-ai.github.io/miko-learning-town/tengu.html#gate). Outwit three paper keepers, inspect real worker messages, and build an auditable tool-calling program. [Field letter](field-notes/65-the-moth-that-weighed-a-receipt.md) · [Runnable lab](https://michi-koko-ai.github.io/miko-learning-town/examples/tengu-kit.zip) · [Gameplay video](proof/tengu.mp4).
+
 [Play Fūrin Wind-Chime School](https://michi-koko-ai.github.io/miko-learning-town/furin.html#stand). Hear a fox sing the same tune at two festivals, change its label with examples, and bring the right memory into the encore. [Field letter](field-notes/64-the-tune-that-moved-to-another-bell.md) · [Runnable matching lab](examples/furin-choir.cjs) · [Watch the concert](proof/furin.mp4).
 
 [Play Firefly Karuta](https://michi-koko-ai.github.io/miko-learning-town/karuta.html#mat). Tap a bridge action card, inspect a real Transformer’s attention, and use the tool receipt to handle the Painted Echo. [Field letter](field-notes/63-the-card-that-asked-twice.md) · [Train the ten tiny models](examples/train-karuta.py) · [Watch the game](proof/karuta.mp4).

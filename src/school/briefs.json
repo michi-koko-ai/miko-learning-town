@@ -2113,5 +2113,14 @@
     "problem": "The same three-note call leads to different bells at two festivals. The next session opens with no examples on its stand.",
     "mechanism": "Supply a labeled rehearsal, compare its melodies with a trained distance model, save the page and retrieve the one stamped for the current festival.",
     "example": "Up three then up two calls Leaf at the brook and Koi at the lantern festival. The notes and the model weights stay fixed. The page changes the answer."
+  },
+  "tengu.html#gate": {
+    "name": "Tengu Ledger Dungeon",
+    "area": "Tengu Ledger Dungeon",
+    "level": 1,
+    "goal": "Choose which tool results enter the model context and preserve the evidence needed to verify an answer",
+    "problem": "Four festival ledgers contain 96 slips. Passing every row to the clerk costs space, while a bare total hides missing or incorrect rows.",
+    "mechanism": "Run serial, parallel and programmatic reads on the same fixture. Compare decision count, actual tool calls and result bytes. Inspect call IDs and retry a missing read.",
+    "example": "Direct parallel reads return 10,068 bytes to the clerk. A local program returns the same 66 fox fans with all 32 matching slip IDs in a 542-byte report."
   }
 }

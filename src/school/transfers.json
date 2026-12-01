@@ -234,5 +234,9 @@
   "furin.html": {
     "problem": "Two support teams use different labels for the same request. A fresh session needs the current team’s examples.",
     "transfer": "Save examples with a team and version, retrieve the appropriate page into the current input, and check its scope before routing the ticket."
+  },
+  "tengu.html": {
+    "problem": "A support agent needs an auditable total from several independent shop systems. One shop may time out.",
+    "transfer": "Dispatch independent reads together, aggregate structured data close to the tools, retain source IDs and mark missing shops. Retry the failed shop before calling the total complete."
   }
 }

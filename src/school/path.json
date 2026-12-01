@@ -549,6 +549,48 @@
       "type": "official documentation",
       "url": "https://docs.langchain.com/oss/python/concepts/memory",
       "learn": "Distinguish a resumed thread from retrieval of namespaced information across threads."
+    },
+    "hf_code_agents": {
+      "title": "Building Agents That Use Code",
+      "type": "course lesson",
+      "url": "https://huggingface.co/learn/agents-course/en/unit2/smolagents/code_agents",
+      "learn": "Follow tools called from code in the Hugging Face Agents Course. Trace a tool observation back to the agent."
+    },
+    "codeact_actions": {
+      "title": "Executable Code Actions Elicit Better LLM Agents",
+      "type": "research paper",
+      "url": "https://proceedings.mlr.press/v235/wang24h.html",
+      "learn": "Compare a code action space with discrete tool calls and examine the tasks used to evaluate it."
+    },
+    "openai_program": {
+      "title": "OpenAI programmatic tool calling",
+      "type": "official documentation",
+      "url": "https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling",
+      "learn": "Follow the parent program, child function call and program output, and compare evaluation measures for direct and programmatic routes."
+    },
+    "claude_program": {
+      "title": "Anthropic programmatic tool calling",
+      "type": "official documentation",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling",
+      "learn": "Trace Python tool calls, caller attribution and the intermediate results returned to the running program."
+    },
+    "cf_code_mode": {
+      "title": "Cloudflare Code Mode",
+      "type": "engineering article",
+      "url": "https://blog.cloudflare.com/code-mode/",
+      "learn": "See how a program calls MCP tools through a JavaScript interface backed by RPC and returns selected output."
+    },
+    "pai_code_mode": {
+      "title": "Sunil Pai on Code Mode",
+      "type": "developer talk",
+      "url": "https://www.youtube.com/watch?v=8txf05vVVl4",
+      "learn": "Watch a Cloudflare engineer demonstrate code as an interface to tools."
+    },
+    "varda_code_post": {
+      "title": "Kenton Varda introduces Code Mode",
+      "type": "author post",
+      "url": "https://x.com/KentonVarda/status/1971564015282421909",
+      "learn": "Read the author’s account of exposing MCP tools as a typed API callable from code. Compare it with the fuller engineering article."
     }
   },
   "units": [
@@ -786,7 +828,11 @@
         "pi_project_files",
         "claude_project_files",
         "openai_approval",
-        "aws_idempotency"
+        "aws_idempotency",
+        "hf_code_agents",
+        "codeact_actions",
+        "openai_program",
+        "claude_program"
       ],
       "labs": [
         {
@@ -800,6 +846,10 @@
         {
           "url": "starlit.html#booth",
           "title": "Guard a booking at Starlit Ticket Theatre"
+        },
+        {
+          "url": "tengu.html#gate",
+          "title": "Outwit the Tengu Ledger keepers with direct, parallel and programmatic tool calls"
         }
       ],
       "reading": {
@@ -1081,12 +1131,21 @@
         "google_agents",
         "mcp",
         "a2a",
-        "claude_skills"
+        "claude_skills",
+        "cf_code_mode",
+        "pai_code_mode",
+        "varda_code_post"
       ],
       "reading": {
         "source": "mcp",
         "question": "A new bakery tool appears. Which messages discover its schema and invoke it, and which component decides whether the call is allowed?"
-      }
+      },
+      "labs": [
+        {
+          "url": "tengu.html#gate",
+          "title": "Outwit the Tengu Ledger keepers with direct, parallel and programmatic tool calls"
+        }
+      ]
     },
     {
       "id": "route-10",

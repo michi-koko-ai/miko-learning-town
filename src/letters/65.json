@@ -1,0 +1,21 @@
+{
+  "example": "Four stalls hold 96 festival slips. Which messages need to reach the model so Koko can prove how many fox fans remain?",
+  "stages": [
+    {
+      "label": "Read the map",
+      "detail": "The stall map supplies Plum, Willow, Moon and Shell. Each ledger read depends on the map. The ledger reads are independent of each other."
+    },
+    {
+      "label": "Dispatch four reads",
+      "detail": "A direct policy can issue four requests in one decision. In the local program route a worker awaits the same four tool replies. Each request has its own call ID."
+    },
+    {
+      "label": "Fold the evidence",
+      "detail": "The program keeps 32 matching slip IDs and four subtotals. Together the stalls hold 66 fox fans. This program result is 542 UTF-8 JSON bytes in the town fixture."
+    },
+    {
+      "label": "Repair the gap",
+      "detail": "On the last floor Moon fails once. Keep the three successful ledgers. One targeted retry recovers the missing 21 cat fans. The complete tally is 96."
+    }
+  ]
+}

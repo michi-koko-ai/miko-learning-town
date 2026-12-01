@@ -5,6 +5,7 @@ import json
 import re
 import shutil
 import runpy
+import zipfile
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
@@ -146,6 +147,17 @@ parcels = {key: json.loads((ROOT / 'src/parcels' / filename).read_text())
            for key, filename in [('data', 'traces.json'), ('lesson', 'lesson.json')]}
 (DIST / 'parcel-book.js').write_text('const ParcelBook = ' + json.dumps(parcels, ensure_ascii=False).replace('<', r'\u003c') + ';\n')
 shutil.copyfile(ROOT / 'examples/run_parcel_counters.py', DIST / 'examples/run_parcel_counters.py')
+tengu_files = ('tengu-market.mjs', 'tengu-dispatch.mjs', 'play-tengu.mjs', 'check-tengu.py')
+with zipfile.ZipFile(DIST / 'examples/tengu-kit.zip', 'w') as archive:
+    for name in tengu_files:
+        source = ROOT / 'examples' / name
+        if name.endswith('.mjs'):
+            shutil.copyfile(source, DIST / 'examples' / name)
+        info = zipfile.ZipInfo(name, date_time=(2026, 12, 1, 0, 0, 0))
+        info.external_attr = 0o644 << 16
+        archive.writestr(info, source.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+tengu_flow = json.loads((ROOT / 'src/letters/65.json').read_text())
+(DIST / 'tengu-flow.js').write_text('const TenguFlow = ' + json.dumps(tengu_flow, ensure_ascii=False).replace('<', r'\u003c') + ';\n')
 furin = dict(model=json.loads((ROOT / 'src/furin/model.json').read_text()), flow=json.loads((ROOT / 'src/letters/64.json').read_text()))
 (DIST / 'furin-data.js').write_text('const FurinData = ' + json.dumps(furin, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c') + ';\n')
 shutil.copyfile(ROOT / 'src/furin/model.json', DIST / 'examples/furin-model.json')

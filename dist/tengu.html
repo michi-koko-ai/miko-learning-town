@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#49363e" />
+    <title>Tengu Ledger Dungeon · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <link rel="stylesheet" href="tengu.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="tengu-flow.js"></script>
+    <script type="module" src="tengu.js"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Dungeon navigation">
+        <a href="school.html#unit/route-04">Harness course</a><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main id="gate">
+      <p class="eyebrow">Intermediate to advanced · Agent harnesses</p>
+      <h1>Tengu Ledger Dungeon</h1>
+      <p class="lead">
+        The stalls keep their fan counts on separate slips. Help Michi and Koko decide who should
+        read all those slips and what the clerk needs to see before signing a total.
+      </p>
+      <nav id="map" aria-label="Dungeon floors"></nav>
+      <div class="chamber">
+        <div class="mural" role="img" id="mural"><span id="reward"></span></div>
+        <article class="mission">
+          <span class="eyebrow" id="floor-no"></span>
+          <h2 id="title"></h2>
+          <p id="story"></p>
+          <p class="target"><b>Clear this floor</b> <span id="goal"></span></p>
+          <p class="lesson" id="lesson"></p>
+        </article>
+      </div>
+      <section class="panel-kit" id="work">
+        <h2>Pack Koko’s counting kit</h2>
+        <p>
+          Michi plays the model using a fixed script. A worker runs your counting recipe in the
+          browser, and the local stall tools return the slips you can inspect.
+        </p>
+        <fieldset id="routes"><legend>Who calls the tools?</legend></fieldset>
+        <div class="settings">
+          <label id="fold-setting"
+            >What goes on the keeper’s receipt?<select id="evidence">
+              <option value="slips">Total, stall subtotals and slip IDs</option>
+              <option value="total">Total and missing stalls only</option>
+            </select></label
+          ><label id="retry-setting"
+            >When a stall is missing<select id="retry">
+              <option value="none">Report the gap</option>
+              <option value="all">Visit every stall again</option>
+              <option value="missing">Revisit only the missing stalls</option>
+            </select></label
+          >
+        </div>
+        <button id="send" class="primary" disabled>Send Michi and Koko</button>
+        <p id="status" role="status">Opening the dungeon…</p>
+      </section>
+      <section class="results" id="results" hidden>
+        <div class="heading">
+          <div>
+            <span class="eyebrow">Expedition receipt</span>
+            <h2 id="result-title"></h2>
+          </div>
+          <span class="tag" id="result-route"></span>
+        </div>
+        <div id="stats"></div>
+        <p id="tally"></p>
+        <details id="slips">
+          <summary>Open the returned evidence</summary>
+          <div id="hall-results"></div>
+        </details>
+        <div class="actions">
+          <button id="inspect">Inspect the messages</button
+          ><button id="adjust">Adjust the kit</button
+          ><button id="offer" class="primary">Offer this tally to the keeper</button
+          ><button id="next" class="primary" hidden>Descend to the next floor</button>
+        </div>
+        <p id="judgment" role="status"></p>
+        <section id="seal-game" hidden>
+          <span class="eyebrow">Keeper’s challenge</span>
+          <h3 id="seal-prompt" tabindex="-1"></h3>
+          <div id="seal-cards"></div>
+          <p id="seal-hint" role="status"></p>
+        </section>
+      </section>
+      <section class="trace" id="trace" hidden>
+        <div class="heading">
+          <h2>Follow one message</h2>
+          <span id="step-count"></span>
+        </div>
+        <div class="rail" aria-label="Message path">
+          <b data-node="model">Michi · model clerk</b><span>⇄</span
+          ><b data-node="program">Counting program</b><span>⇄</span
+          ><b data-node="tool">Town tools</b>
+        </div>
+        <p id="event" role="status"></p>
+        <div class="actions">
+          <button id="prev-msg">Previous message</button><button id="next-msg">Next message</button
+          ><label
+            >Jump to a message
+            <select id="events"></select
+          ></label>
+        </div>
+        <details id="packet">
+          <summary>Read the message payload</summary>
+          <pre id="payload"></pre>
+        </details>
+      </section>
+      <section class="panel-kit" id="comparison" hidden>
+        <h2>Compare your expeditions</h2>
+        <p>
+          Each row records a run on this floor. Bytes count UTF-8 JSON results reaching the scripted
+          clerk once. Tool-result bytes count every reply sent by the town, including failures. The
+          town measures payloads here. Provider tokens, program text, chat history, transport
+          headers, and prices have separate accounting.
+        </p>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kit</th>
+                <th>Decisions</th>
+                <th>Calls</th>
+                <th>Result bytes to clerk</th>
+                <th>Stalls proven</th>
+              </tr>
+            </thead>
+            <tbody id="attempts"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel-kit">
+        <h2>Follow a real-world tool request</h2>
+        <div id="flow"></div>
+        <p>
+          A support agent needs refund totals from four shops. It can ask for each ledger, request
+          the independent ledgers together, or run a program that groups them before the model
+          answers. The final report still needs the shops, dates and evidence behind its total.
+        </p>
+      </section>
+      <details class="panel-kit">
+        <summary>Compare OpenAI, Anthropic and Cloudflare</summary>
+        <p>
+          These are documented interfaces. The dungeon runs authored JavaScript in a local worker.
+          Its model decisions follow a fixed policy and it makes no hosted model calls.
+        </p>
+        <div class="actions" id="providers">
+          <button data-provider="openai">OpenAI</button
+          ><button data-provider="claude">Anthropic</button
+          ><button data-provider="cloudflare">Cloudflare</button>
+        </div>
+        <article id="provider-note"></article>
+        <p>
+          <a href="https://x.com/KentonVarda/status/1971564015282421909"
+            >Kenton Varda’s Code Mode announcement</a
+          >
+          ·
+          <a href="https://huggingface.co/learn/agents-course/en/unit2/smolagents/code_agents"
+            >Hugging Face course on code agents</a
+          >
+          · <a href="https://proceedings.mlr.press/v235/wang24h.html">CodeAct research paper</a> ·
+          <a href="https://www.youtube.com/watch?v=8txf05vVVl4">Sunil Pai’s Code Mode talk</a>
+        </p>
+      </details>
+      <details class="panel-kit">
+        <summary>Read and replay the actual counting program</summary>
+        <p>
+          These functions dispatch the reads and fold their replies inside a worker. Separate call
+          IDs let the harness deliver each result to the waiting request even when the replies
+          arrive out of order.
+        </p>
+        <pre id="code"></pre>
+        <p>
+          <a href="examples/tengu-kit.zip" download>Download the runnable Node and SQLite lab</a> ·
+          <button id="download">Save my expedition notebook</button>
+        </p>
+        <pre>
+node play-tengu.mjs
+node play-tengu.mjs tengu-notebook.json
+python3 check-tengu.py tengu-notebook.json</pre>
+      </details>
+      <p>
+        <a href="field-note-65.html">Letter 65 · The moth that weighed a receipt</a> ·
+        <a href="school.html#unit/route-04">Continue the harness course</a>
+      </p>
+    </main>
+    <footer>
+      <a href="walk.html">Back to town</a><a href="bazaar.html#counter">Visit the Tool Bazaar</a>
+    </footer>
+  </body>
+</html>
