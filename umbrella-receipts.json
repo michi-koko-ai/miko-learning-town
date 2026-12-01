@@ -1,0 +1,35 @@
+{
+  "waiting": {
+    "id": "UM-12",
+    "question": "outing-1",
+    "reply": null,
+    "status": "waiting",
+    "loans": []
+  },
+  "rejected": "Reply belongs to another question",
+  "first": {
+    "id": "UM-12",
+    "question": "outing-1",
+    "reply": "pair",
+    "status": "loaned",
+    "loans": [
+      "Maplewing"
+    ]
+  },
+  "replay": {
+    "id": "UM-12",
+    "question": "outing-1",
+    "reply": "pair",
+    "status": "loaned",
+    "loans": [
+      "Maplewing"
+    ]
+  },
+  "fog": {
+    "id": "UM-12",
+    "question": "outing-1",
+    "reply": "unknown",
+    "status": "parked",
+    "loans": []
+  }
+}
