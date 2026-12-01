@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tanuki Patch Forge · Miko Learning Town</title>
+    <meta name="theme-color" content="#273e38" />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <link rel="stylesheet" href="forge.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="forge-engine.js"></script>
+    <script defer src="forge.js"></script>
+    <link rel="stylesheet" href="school-brief.css"><script defer src="school-guides.js"></script><script defer src="school-brief.js"></script><script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Forge navigation">
+        <a href="school.html#first-agent">First agent school</a
+        ><a href="school.html#unit/route-12">Coding-agent unit</a
+        ><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main>
+      <section class="forge-cover">
+        <div>
+          <p class="eyebrow">Expert · Coding-agent verification</p>
+          <h1>Tanuki Patch Forge</h1>
+          <p>
+            Three smiths have a fix for Koko’s broken moon gate. Which patch deserves the last
+            lantern?
+          </p>
+          <button id="enter">Enter the forge ↓</button>
+        </div>
+      </section>
+      <section class="forge-room" id="room" aria-labelledby="bench-title">
+        <div class="forge-sign">
+          <div>
+            <span class="eyebrow">Michi’s workbench</span>
+            <h2 id="bench-title">The moon gate</h2>
+          </div>
+          <output id="fuel" aria-label="Lanterns left"></output>
+        </div>
+        <div id="bench"></div>
+        <p id="message" role="status" aria-live="polite"></p>
+      </section>
+      <details class="forge-notes">
+        <summary>Work through an example with Koko</summary>
+        <p>
+          A gate holds eight cats and five are inside. Three more fit exactly. The old rule rejects
+          them. A repair changes the limit, but a careless repair also admits a group of zero.
+          Select a step below to follow the evidence.
+        </p>
+        <div id="flow"></div>
+      </details>
+      <section class="forge-notes">
+        <h2>From the gate to a coding agent</h2>
+        <p>
+          A real coding harness applies patches to isolated copies of a repository and runs tests.
+          Spend some of its inference budget generating alternatives and some checking old behavior.
+          This game uses three scripted candidate functions, transparent lantern prices and real
+          JavaScript test results.
+        </p>
+        <ul>
+          <li>
+            Read how researchers generate candidates and select between them using executable tests.
+            <a href="https://arxiv.org/abs/2501.14723v2">CodeMonkeys paper</a>
+          </li>
+          <li>
+            See how issue fixes and regressions are assessed in an evaluation harness.
+            <a href="https://www.swebench.com/SWE-bench/api/harness/">SWE-bench harness</a> ·
+            <a href="https://openai.com/index/introducing-swe-bench-verified/"
+              >OpenAI’s methodology</a
+            >
+          </li>
+          <li>
+            Hear the benchmark author explain the issue-to-patch task.
+            <a href="https://www.youtube.com/watch?v=DrLdvbkgmeA">John Yang’s SWE-bench talk</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <a href="school.html#unit/route-12">Return to the coding-agent unit</a
+      ><a href="field-note-44.html">Read Koko’s forge letter</a>
+    </footer>
+  </body>
+</html>

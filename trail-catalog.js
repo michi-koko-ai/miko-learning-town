@@ -345,6 +345,8 @@ const TownTrail = (() => {
     }
     add('Michi’s First Agent School','Model, harness, tools, runtime and the agent loop','First Agent School',0,
       ['Foundations','Harnesses'],'school.html#first-agent',()=>raw('miko-agent-school-v1/graduated')===true);
+    add('Tanuki Patch Forge', 'Budget candidate generation and verify a coding-agent patch', 'Tanuki Patch Forge', 3,
+      ['Harnesses', 'Evaluation'], 'forge.html#gate', () => raw('miko-forge-v1/stamp/gate') === true);
     return entries;
   }
   return { ranks, collect };

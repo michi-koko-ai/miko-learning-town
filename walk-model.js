@@ -161,6 +161,7 @@ const WalkTown = (() => {
     'newsroom.html#brake': 'Cancellation races',
     'newsroom.html#socket': 'Client state repair',
     'newsroom.html#edition': 'Agent harness loops',
+    'forge.html#gate': 'Coding-agent patch selection',
     'school.html#first-agent': 'Build your first AI agent',
     'lake.html#reeds': 'Tool previews and release boundaries',
     'lake.html#bells': 'Block seals and output limits',
