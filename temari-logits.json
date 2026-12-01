@@ -1,0 +1,68 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "colors": [
+    "red",
+    "blue",
+    "green",
+    "gold"
+  ],
+  "tokenIds": [
+    2382,
+    4461,
+    2654,
+    4231
+  ],
+  "rows": {
+    "sealed": {
+      "prompt": "Koko received a sealed capsule containing a stamp. The color of the stamp was",
+      "logits": [
+        16.90398597717285,
+        17.068742752075195,
+        17.078859329223633,
+        14.716754913330078
+      ],
+      "fullMass": 0.10710622370243073
+    },
+    "red": {
+      "prompt": "Koko received a sealed capsule containing a stamp. The keeper opened the capsule and saw a red stamp. The color of the stamp was",
+      "logits": [
+        17.392868041992188,
+        16.01188850402832,
+        16.44645118713379,
+        13.034255981445312
+      ],
+      "fullMass": 0.08775193244218826
+    },
+    "blue": {
+      "prompt": "Koko received a sealed capsule containing a stamp. The keeper opened the capsule and saw a blue stamp. The color of the stamp was",
+      "logits": [
+        15.955066680908203,
+        17.952281951904297,
+        16.756996154785156,
+        13.036237716674805
+      ],
+      "fullMass": 0.10740382969379425
+    },
+    "green": {
+      "prompt": "Koko received a sealed capsule containing a stamp. The keeper opened the capsule and saw a green stamp. The color of the stamp was",
+      "logits": [
+        16.305681228637695,
+        16.53558921813965,
+        19.196781158447266,
+        13.520893096923828
+      ],
+      "fullMass": 0.1360490918159485
+    },
+    "gold": {
+      "prompt": "Koko received a sealed capsule containing a stamp. The keeper opened the capsule and saw a gold stamp. The color of the stamp was",
+      "logits": [
+        17.2961368560791,
+        17.60602378845215,
+        17.741931915283203,
+        16.861360549926758
+      ],
+      "fullMass": 0.1300174593925476
+    }
+  }
+}

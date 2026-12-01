@@ -367,6 +367,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Temari Capsule Counter', 'Next-token prediction, nucleus sampling and observed facts', 'Temari Capsule Counter', 0,
+      ['Foundations', 'Harnesses'], 'temari.html#counter', () => raw('miko-temari-v1/stamp/counter') === true);
     add('Washi Ferry Archive', 'Contextual retrieval, late chunking and source revisions', 'Washi Ferry Archive', 1,
       ['Memory', 'Foundations'], 'washi.html#archive', () => raw('miko-washi-v1/stamp/archive') === true);
     add('Mochitsuki Moon Jury', 'Compare paired agent outcomes and measure task-level uncertainty', 'Mochitsuki Moon Jury', 1,
