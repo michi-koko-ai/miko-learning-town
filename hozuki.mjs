@@ -52,6 +52,7 @@ try {
 } catch (error) {
   note('The keeper’s records could not load. Reload to reopen the cavern.');
   byId('list').disabled = true;
+  byId('list').textContent = 'Keeper’s ledger unavailable';
   throw error;
 }
 const stock = data.tools.read_stock;
@@ -390,3 +391,5 @@ for (const party of orders) {
 }
 proposal();
 enter(floor, false);
+byId('list').textContent = 'Unroll the keeper’s tool list';
+byId('list').disabled = false;
