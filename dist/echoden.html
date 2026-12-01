@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Echo Charm Den · Miko Learning Town</title>
+    <meta name="theme-color" content="#292947" />
+    <meta
+      name="description"
+      content="Teach Koko a charm, test it on the same spirits with memory on and off, and decide when an AI agent should trust a remembered skill."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="echoden.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="echoden.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#game">Skip to the game</a>
+    <header>
+      <a href="walk.html"
+        ><img src="assets/paw.png" alt="" />Miko Learning Town</a
+      >
+      <nav>
+        <a href="walk.html#at/echoden.html%23den">Town door</a
+        ><a href="school.html#unit/route-05">Memory course</a>
+      </nav>
+    </header>
+    <main>
+      <div class="book-cover" id="den">
+        <div class="cover-copy">
+          <p class="overline">Willow Quarter · A memory dungeon</p>
+          <h1>Echo Charm Den</h1>
+          <p>
+            <b>Can one good trick become a bad habit?</b> A bell charm opens a
+            door before the second beat runs out. On a moth wearing the same
+            colors, it can close the door.
+          </p>
+          <p>
+            <strong>You’ll learn</strong> to give an agent a skill, measure who
+            it helps or harms, and choose when it should ask for fresh
+            instructions.
+          </p>
+          <a class="cta" id="begin" href="#game">Enter the den ↓</a>
+        </div>
+        <figure class="cover-art">
+          <img
+            src="assets/rain-bell-dojo.webp"
+            alt="A lantern-lit training hall for Michi and Koko."
+          />
+        </figure>
+      </div>
+      <section id="dungeon" aria-label="Echo Charm Den game">
+        <div class="game-head" id="game" tabindex="-1">
+          <span class="overline">Koko’s field book</span>
+          <ol id="floors" aria-label="Dungeon floors"></ol>
+        </div>
+        <div id="board"></div>
+        <p id="save-status" role="status"></p>
+      </section>
+      <details class="reading">
+        <summary>How this works in a real agent</summary>
+        <p>
+          A support helper saved a successful return procedure. Gift returns
+          look similar, but use a different refund destination. Replay the same
+          historical cases with the procedure on and off in a sandbox. Check
+          which orders it repaired, which it broke, and which still need a
+          human.
+        </p>
+        <p>
+          <b>Goal → choose a move → use a tool → observe → stop or repeat.</b>
+          Koko follows a small scripted policy. The instrument and keeper
+          actions are tools. The harness runs the selected action, the runtime
+          tracks beats, and the field book stores the skill between encounters.
+          In an LLM agent a model can propose the next action from those
+          observations.
+        </p>
+        <p>
+          <a href="field-note-84.html"
+            >Read the worked example, research, courses and talk</a
+          >
+          ·
+          <a href="echoden-engine.mjs" download
+            >Download the playable experiment</a
+          >
+          · <a href="school.html#first-agent">Build a first agent</a>
+        </p>
+        <p>
+          With Node installed, run <code>node echoden-engine.mjs</code> and then
+          <code>node echoden-engine.mjs --fog-beats 3</code> to compare the last
+          room.
+        </p>
+      </details>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

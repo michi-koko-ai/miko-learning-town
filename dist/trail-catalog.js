@@ -367,6 +367,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Echo Charm Den', 'Measure what changes when an agent recalls a skill', 'Echo Charm Den', 1,
+      ['Memory', 'Evaluation'], 'echoden.html#den', () => raw('miko-echo-den-v1')?.earned === true);
     add('Ribbon Bell Post', 'Steering, follow-up, active turns and checkpoint scope', 'Ribbon Bell Post', 1,
       ['Harnesses', 'Foundations'], 'ribbon.html#post', () => raw('miko-ribbon-post-v1')?.stamps === 4);
     add('Mistbell Bridge', 'Plan two clues ahead and stop early on a known route', 'Mistbell Bridge', 1,

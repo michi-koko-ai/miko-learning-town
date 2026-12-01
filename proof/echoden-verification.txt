@@ -1,0 +1,19 @@
+python3 build.py && python3 proof/quality.py
+PASS 24 quests, 52 rounds, six districts, four mechanics, embedded curriculum, local assets and article links.
+
+node proof/echoden-engine.mjs
+PASS learned actions, terminal states, all 27 recall rules on ten rooms, three-way paired outcomes, four budget interventions and CLI parity.
+
+node proof/echoden.cjs
+PASS Desktop keyboard and pointer · fresh town arrival, all five floors, failures and retries, pause and resume, award and replay, course return, field diagram, standalone download.
+PASS 375px touch · fresh town arrival, all five floors, failures and retries, pause and resume, award and replay, course return, field diagram, standalone download.
+
+node proof/streets.cjs --doors --live
+PASS Opened all 254 town lesson URLs and checked each return ticket, the first-agent introduction, and the exact problem, learning mechanism, example and real-world use on every other destination.
+
+node proof/school.cjs --live
+PASS A fresh player learned the model, harness, tool and runtime on Bakery Lane, chose three task types, wired four roles, recovered one confirmed reservation after reload, and passed the empty-tray case.
+PASS Verified four tiers, thirteen first readings and practice questions, all 78 curriculum game placements, additional readings, the full source shelf, modal lesson explanations, and a return link to the learner’s active unit.
+
+node proof/tram.cjs --live
+PASS Rode four stations and matched every Game Trail URL to exactly one platform. All 78 game pages kept a clickable return ticket, including the modal island quests.

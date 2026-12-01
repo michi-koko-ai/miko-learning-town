@@ -306,5 +306,9 @@
   "ribbon.html": {
     "problem": "A support tool may dispatch an old order while a new user message waits, or a delayed message may reach the next job.",
     "transfer": "Check the intended turn on delivery, validate the business revision at commit, and inspect the external receipt before deciding whether to forward or compensate."
+  },
+  "echoden.html": {
+    "problem": "A support agent reuses a standard return procedure for a similar-looking gift order.",
+    "transfer": "Compare the same historical orders with a skill enabled and disabled. Inspect regressions, tighten its applicability conditions and retest on unused orders."
   }
 }

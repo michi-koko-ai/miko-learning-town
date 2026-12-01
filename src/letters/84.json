@@ -1,0 +1,10 @@
+{
+  "example": "Koko brings a charm learned from Kinako to Pip and Tama. Both wear amber. Can the same skill open both doors?",
+  "stages": [
+    {"label":"Record","detail":"Kinako’s lantern opens after Wind the bell and Ring softly. Koko keeps the two actions and Kinako’s name with the skill."},
+    {"label":"Rescue","detail":"Pip has two beats. The empty book asks, then winds the bell before the timeout. The skill book winds and rings in time."},
+    {"label":"Setback","detail":"Tama has three beats. The keeper reveals the tea recipe, which opens the lantern. Replaying the bell charm startles Tama at the first move."},
+    {"label":"Narrow recall","detail":"The Sun crest separates all four practice spirits. A hollow echo on the Gilded Moth exposes an exception. Koko now requires a Sun crest and a clear echo."},
+    {"label":"Freeze and test","detail":"On five different spirits, the fixed seal yields four open doors against three with an empty book. Both runs time out on the Fog Dragon. Its fresh lookup and two tea moves need three beats."}
+  ]
+}

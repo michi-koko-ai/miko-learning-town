@@ -1033,6 +1033,18 @@
       "type": "guide",
       "url": "https://code.claude.com/docs/en/checkpointing",
       "learn": "Compare restoring conversation and code, then identify which external effects need a separate operation."
+    },
+    "expel_experiences": {
+      "title": "ExpeL · LLM agents are experiential learners",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2308.10144",
+      "learn": "Study how a learner extracts insights from earlier attempts, then explain which new cases can test the insight."
+    },
+    "cs25_generalists": {
+      "title": "Stanford CS25 · Generalist Agents in Open-Ended Worlds",
+      "type": "lecture",
+      "url": "https://www.youtube.com/watch?v=wwQ1LQA3RCU",
+      "learn": "Follow Jim Fan’s examples of acting in open-ended environments. Identify the observation, action and evidence of success in one task."
     }
   },
   "units": [
@@ -1438,9 +1450,16 @@
         "jina_chunks",
         "sdk_session_window",
         "sqlite_in_memory",
-        "hf_messages"
+        "hf_messages",
+        "expel_experiences",
+        "cs25_generalists",
+        "anthropic_evals"
       ],
       "labs": [
+        {
+          "url": "echoden.html#den",
+          "title": "Teach a charm and measure which new spirits it helps at Echo Charm Den"
+        },
         {
           "title": "Open Koko’s ticket drawer in a new worker at Ume Cloakroom",
           "url": "ume.html#counter"
@@ -1583,13 +1602,20 @@
         "tau_historic_runs",
         "tau_aims",
         "tau_launch",
-        "agents_that_matter"
+        "agents_that_matter",
+        "expel_experiences",
+        "cs25_generalists",
+        "voyager"
       ],
       "reading": {
         "source": "dlai_agentic",
         "question": "Look for the component-level evaluation lab. If the helper gave the wrong answer, what independent check could separate a failed lookup from a failed reading of the result?"
       },
       "labs": [
+        {
+          "url": "echoden.html#den",
+          "title": "Teach a charm and measure which new spirits it helps at Echo Charm Den"
+        },
         {
           "url": "karuta.html#mat",
           "title": "Play three hands with a trained Transformer at Firefly Karuta"

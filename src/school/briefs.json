@@ -2275,5 +2275,14 @@
     "problem": "A customer changes desks while an order is in flight. A message can be queued while the old instructions are still being executed.",
     "mechanism": "Move the correction between steering and follow-up, split or batch the proposals, and check the revision at dispatch. Compare active-turn delivery with file and conversation rewind.",
     "example": "Pi receives a steering message while read_slip runs. With dispatch already in the same tool batch, an ordinary receiver issues R1 at Willow before the note enters model history."
+  },
+  "echoden.html#den": {
+    "name": "Echo Charm Den",
+    "area": "Echo Charm Den",
+    "level": 1,
+    "goal": "Measure which cases a remembered skill rescues or harms.",
+    "problem": "Koko can reuse a good bell charm before a door shuts, but a lookalike spirit needs moon tea.",
+    "mechanism": "Run the same spirit and beat budget with an empty and a stocked book. Compare individual outcomes, narrow the recall rule and test on new rooms.",
+    "example": "Pip opens only with the bell charm. Tama opens only when Koko asks the keeper for the tea recipe. Counting the open doors alone hides the exchange."
   }
 }
