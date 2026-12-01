@@ -1,0 +1,21 @@
+{
+  "example": "Michi follows Koko’s envelopes from one café question to a tested software repair.",
+  "stages": [
+    {
+      "label": "Read a tray",
+      "detail": "At lunch, the old menu says two buns and the tray tool counts zero. The agent uses today’s observation to answer."
+    },
+    {
+      "label": "Recover a receipt",
+      "detail": "The worker lost its reply for T-7. At the evening show the theatre ledger records a held seat, C3."
+    },
+    {
+      "label": "Route two scouts",
+      "detail": "Independent errands take five teaching ticks together. Reading the first scout’s grove ID before sending the second takes eight."
+    },
+    {
+      "label": "Verify a repair",
+      "detail": "Both ordinary tests pass on both patches. The deleted-preference case distinguishes an incorrect plum from the required empty value."
+    }
+  ]
+}

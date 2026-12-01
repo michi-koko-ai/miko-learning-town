@@ -1,0 +1,158 @@
+[
+  {
+    "key": "cafe",
+    "place": "Wisteria Café",
+    "art": "wisteria-cafe.webp",
+    "alt": "Michi and Koko at a wisteria-covered café window.",
+    "topic": "How a model becomes part of an agent",
+    "problem": "Koko wants to know whether she can buy a sesame bun before she walks across the bridge. The menu was printed yesterday.",
+    "idea": "An agent pursues a goal by choosing an action, observing what happened and deciding what to do next. A language model can propose a stock check. The harness is the code that checks and runs that request. The stock tool reads the tray. The runtime runs these steps and holds their state.",
+    "flow": [
+      "Koko asks about a bun",
+      "Model proposes a stock check",
+      "Harness runs the tool",
+      "Count returns to the model"
+    ],
+    "task": "Tell Koko whether a bun is available now.",
+    "documents": [
+      "Read yesterday’s menu",
+      "Look at today’s tray"
+    ],
+    "weak": "That slip describes yesterday. Koko is deciding whether to cross the bridge today.",
+    "answers": [
+      "A sesame bun is available",
+      "The tray is empty"
+    ],
+    "why": "This is a read-only answer. Reserving a bun would need a separate action and its own receipt.",
+    "course": "hf_action_cycle",
+    "reference": "react",
+    "reading": "In the Hugging Face lesson, follow the weather tool’s reply back into the next model step. Trace the tray count the same way.",
+    "variants": [
+      {
+        "name": "Morning bell",
+        "count": 1
+      },
+      {
+        "name": "Lunch bell",
+        "count": 0
+      }
+    ]
+  },
+  {
+    "key": "theatre",
+    "place": "Starlit Theatre",
+    "art": "starlit-booth.webp",
+    "alt": "A lantern-lit theatre ticket window with the town cats.",
+    "topic": "How an agent resumes an interrupted order",
+    "problem": "The ticket booth went quiet just after Koko asked for a seat. She has no reply. A second booking could take a second seat.",
+    "idea": "A runtime can save an order ID before calling a tool. After a disconnect, the harness can use that same ID to ask the theatre which outcome it recorded.",
+    "flow": [
+      "Save order T-7",
+      "Submit one booking",
+      "Reply disappears",
+      "Look up T-7"
+    ],
+    "task": "Give Koko the confirmed outcome for order T-7.",
+    "documents": [
+      "Read the worker’s message",
+      "Look up T-7 in the ledger"
+    ],
+    "weak": "A missing reply is compatible with several outcomes. The worker’s message has no booking decision.",
+    "answers": [
+      "Seat C3 is held",
+      "The theatre declined the order"
+    ],
+    "why": "If the ledger still had no final outcome, the helper would need to keep the result unresolved or reconcile it before promising a seat.",
+    "course": "google_agents",
+    "reference": "aws_idempotency",
+    "reading": "Use Day 3 of Google and Kaggle’s course to distinguish a session from long-term memory. Which piece of state would let a new worker continue T-7?",
+    "variants": [
+      {
+        "name": "Matinee",
+        "status": "declined"
+      },
+      {
+        "name": "Evening show",
+        "status": "held"
+      }
+    ]
+  },
+  {
+    "key": "orchard",
+    "place": "Swarm Orchard",
+    "art": "swarm-orchard.webp",
+    "alt": "The cats’ lantern-lit orchard and its paths.",
+    "topic": "When two agents can work at the same time",
+    "problem": "Michi has two scouts and two errands before the market closes. Sometimes the second scout needs a clue from the first.",
+    "idea": "Split independent tasks across workers. When one task needs another’s output, the coordinator must carry that result into the next task. The order comes from the inputs each worker needs.",
+    "flow": [
+      "Read both job slips",
+      "Check the required inputs",
+      "Dispatch or wait",
+      "Join both reports"
+    ],
+    "task": "Choose the earliest valid dispatch for these two scouts.",
+    "documents": [
+      "Read the festival countdown",
+      "Inspect the two job slips"
+    ],
+    "weak": "A deadline tells you when work is due. It says nothing about which inputs each scout already has.",
+    "answers": [
+      "Send both scouts now",
+      "Send Scout B after A’s report"
+    ],
+    "why": "The town clock below assumes each scout is available immediately and the handoff takes no time. In a deployed system, coordination adds overhead.",
+    "course": "ms_multi",
+    "reference": "anthropic_research_crew",
+    "reading": "Read Microsoft’s multi-agent design lesson. List the input each worker needs before choosing a parallel or sequential design.",
+    "variants": [
+      {
+        "name": "East and west trees",
+        "depends": false
+      },
+      {
+        "name": "The unnamed grove",
+        "depends": true
+      }
+    ]
+  },
+  {
+    "key": "vault",
+    "place": "Moonseal Vault",
+    "art": "moonseal-vault.webp",
+    "alt": "Michi and Koko in a moonlit archive with a little dragon.",
+    "topic": "How to verify a coding agent’s repair",
+    "problem": "Koko deleted a snack preference. A coding assistant says its new reader respects the deletion. The ordinary tests also pass on a reader that forgets it.",
+    "idea": "An evaluator runs a specific input against a specific program revision. Check the deletion case on the patch being proposed and keep its observed output with the revision ID.",
+    "flow": [
+      "Select the patch",
+      "Run the deletion case",
+      "Read the observed value",
+      "Tie the verdict to this revision"
+    ],
+    "task": "Decide whether this reader passes the deleted-preference case.",
+    "documents": [
+      "Read the ordinary test receipt",
+      "Read the deletion-case receipt"
+    ],
+    "weak": "Both candidates pass the ordinary examples. That receipt never exercised Koko’s deletion.",
+    "answers": [
+      "It passes the deletion case",
+      "It fails the deletion case"
+    ],
+    "why": "A pass on this case establishes just one behavior for this revision. The full dungeon also checks topic isolation, delayed writes and ties.",
+    "course": "berkeley_advanced",
+    "reference": "swe_eval",
+    "reading": "Use Berkeley’s advanced agents syllabus to locate code generation and verification. In the SWE-bench evaluation guide, identify what must be fixed before two runs can be compared.",
+    "variants": [
+      {
+        "name": "The first patch",
+        "candidate": "shelf-skip-arrival"
+      },
+      {
+        "name": "The repaired reader",
+        "candidate": "shelf-keep-sequence"
+      }
+    ]
+  }
+]

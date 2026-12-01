@@ -1,0 +1,272 @@
+/* The post office uses the same town illustrations as the four projects. */
+.postoffice {
+  max-width: 1060px;
+  margin: auto;
+}
+.posthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.posthead h1,
+.postcard h2,
+.postdesk h3,
+.postread h3 {
+  font-family: Georgia, serif;
+  line-height: 1.12;
+}
+.posthead h1 {
+  margin: 0.55rem 0;
+  font-size: clamp(2rem, 5.4vw, 3.85rem);
+}
+.posthead p {
+  max-width: 43rem;
+  margin: 0;
+}
+.postmarks-count {
+  flex: none;
+  border: 2px dashed #876742;
+  border-radius: 5px;
+  background: #f9eac1;
+  color: #60452d;
+  font-weight: 850;
+  padding: 0.45rem 0.7rem;
+  transform: rotate(2deg);
+}
+.poststops {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 1rem 0;
+}
+.poststops a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid #c7ba9e;
+  background: #fff9ed;
+  border-radius: 9px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #254738;
+}
+.poststops a[aria-current] {
+  border-color: #336651;
+  box-shadow: 0 2px 0 #336651;
+}
+.poststops img {
+  width: 37%;
+  height: 76px;
+  object-fit: cover;
+}
+.poststops b,
+.poststops small {
+  display: block;
+}
+.poststops small {
+  font-size: 0.74rem;
+}
+.postcard {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  overflow: hidden;
+  border: 1px solid #bdab8b;
+  border-radius: 13px;
+  background: #fff9e7;
+}
+.post-art {
+  position: relative;
+  min-height: 190px;
+}
+.post-art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.post-art span {
+  position: absolute;
+  left: 0.8rem;
+  bottom: 0.8rem;
+  background: #fffae6;
+  color: #584733;
+  padding: 0.28rem 0.6rem;
+  border: 1px dashed #9c7553;
+  border-radius: 4px;
+  transform: rotate(-2deg);
+}
+.post-copy {
+  padding: clamp(0.9rem, 2vw, 1.45rem);
+}
+.post-copy small {
+  color: #76512f;
+  font-weight: 850;
+}
+.post-copy h2 {
+  margin: 0.35rem 0;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+.post-copy p,
+.postread p {
+  margin: 0.6rem 0 0;
+}
+.postflow {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  background: #e5ecda;
+}
+.postflow li {
+  font-weight: 780;
+}
+.postflow li:not(:last-child)::after {
+  content: " →";
+  color: #536d54;
+}
+.postdesk,
+.postread {
+  background: #fffbef;
+  border: 1px solid #cbb999;
+  border-radius: 12px;
+  margin: 0.8rem 0;
+  padding: clamp(0.8rem, 2vw, 1.35rem);
+}
+.postdesk h3,
+.postread h3 {
+  font-size: 1.5rem;
+  margin: 0.7rem 0;
+}
+.postdesk h4 {
+  margin: 0.5rem 0;
+}
+.postday,
+.postanswers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.postoffice button {
+  font: inherit;
+  cursor: pointer;
+  color: #294738;
+  border: 1px solid #839b82;
+  background: #f7f7e9;
+  padding: 0.45rem 0.72rem;
+  border-radius: 8px;
+  font-weight: 750;
+}
+.postoffice button[aria-pressed="true"] {
+  background: #385f4b;
+  border-color: #385f4b;
+  color: white;
+}
+.postoffice :is(a, button):focus-visible {
+  outline: 3px solid #9e4e85;
+  outline-offset: 2px;
+}
+.post-evidence {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+.postslip {
+  display: block;
+  margin: 0.3rem 0;
+  text-align: left;
+}
+.postreceipt {
+  display: grid;
+  align-content: center;
+  border: 1px dashed #ab8d66;
+  border-radius: 6px;
+  padding: 0.7rem;
+  background: #f6ebd1;
+  color: #543e29;
+}
+.postfeedback:not(:empty) {
+  margin-top: 0.65rem;
+  background: #e7efdf;
+  border-left: 3px solid #668568;
+  padding: 0.55rem 0.75rem;
+}
+.postearned {
+  margin: 0.6rem 0;
+}
+.post-delivery {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  width: 9.5rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 2px dotted #a28b5c;
+}
+.post-delivery i {
+  width: 2.6rem;
+  aspect-ratio: 1;
+  background: url(assets/michi-idle.webp) 0 0/400% 100%;
+}
+.post-delivery i:last-child {
+  background-image: url(assets/koko-idle.webp);
+}
+.post-delivery em {
+  position: absolute;
+  left: 65%;
+  color: #8e4839;
+  font:
+    1.4rem/1 Georgia,
+    serif;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .post-delivery.sending em {
+    animation: mail-flight 0.75s ease-out;
+  }
+  @keyframes mail-flight {
+    from {
+      left: 18%;
+      transform: rotate(-12deg);
+    }
+    50% {
+      transform: translateY(-0.7rem) rotate(4deg);
+    }
+    to {
+      left: 65%;
+    }
+  }
+}
+.postread .subcta {
+  display: inline-block;
+  margin-top: 0.65rem;
+}
+@media (max-width: 680px) {
+  .posthead {
+    display: block;
+  }
+  .postmarks-count {
+    display: inline-block;
+    margin-top: 0.55rem;
+    font-size: 0.85rem;
+  }
+  .poststops {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .poststops img {
+    height: 64px;
+    width: 32%;
+  }
+  .postcard,
+  .post-evidence {
+    grid-template-columns: 1fr;
+  }
+  .post-art {
+    min-height: 145px;
+  }
+  .postflow {
+    font-size: 0.9rem;
+  }
+}

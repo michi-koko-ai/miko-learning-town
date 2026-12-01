@@ -175,8 +175,11 @@ const { execFileSync } = require('node:child_process'),
       await p.reload();
       await has('.course-count', '3/13 units');
       assert.equal(await p.locator('.pathhead .cta').getAttribute('href'), 'wisteria.html#window');
+      await go('walk.html');
+      await hit('.school-resume a');
+      await p.waitForURL('**/wisteria.html#window');
       await p.evaluate(() => localStorage.setItem('miko-wisteria-apprentice-v1/stamp/window', 'true'));
-      await p.reload();
+      await go('school.html#path');
       await has('.course-count', '2/4 capstone rewards');
       assert.equal(await p.locator('.pathhead .cta').getAttribute('href'), '#unit/route-04');
       const movie = p.video();

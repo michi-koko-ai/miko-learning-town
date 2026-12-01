@@ -30,6 +30,23 @@ def build_school(script_tags, trail):
     briefs = json.loads((SRC / "briefs.json").read_text())
     transfers = json.loads((SRC / "transfers.json").read_text())
     path = json.loads((SRC / "path.json").read_text())
+    cards = json.loads((SRC / "postcards.json").read_text())
+    native = json.loads((ROOT / "src/moonvault/native.json").read_text())["candidates"]
+    for card in cards:
+        for source in (card["course"], card["reference"]):
+            if source not in path["sources"]:
+                raise ValueError(f"Missing postcard source {source}")
+        for variant in card["variants"]:
+            if "candidate" in variant:
+                candidate = native[variant["candidate"]]
+                gate = candidate["receipts"]["gate"]
+                shelves = candidate["receipts"]["shelves"]
+                if gate["revision"] != candidate["revision"] or shelves["revision"] != candidate["revision"]:
+                    raise ValueError("Postcard receipts must belong to the selected revision")
+                erased = next(r for r in shelves["results"] if r["id"] == "erased")
+                variant.update(revision=candidate["revision"], observed=erased["actual"],
+                               ordinary=[r["pass"] for r in gate["results"]])
+    path["postcards"] = cards
     pages = {}
     for key, lesson in briefs.items():
         page = key.split("#")[0]
