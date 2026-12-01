@@ -1,0 +1,24 @@
+python3 build.py && python3 proof/quality.py
+PASS 24 quests, 52 rounds, six districts, four mechanics, embedded curriculum, local assets and article links.
+
+node proof/cascade-engine.mjs
+PASS 42 fork settings, raw trays, independent path products for both prompts and all recipient subsets, token traces on 100 wheel marks, rejection trials and all receiver outcomes.
+
+python measure_cascade.py --model-dir <pinned snapshot> --out <fresh file>
+counter accepted mass 0.006282137916408446 conditioned {'Red Panda': 0.467619, 'Red Fox': 0.206737, 'Blue Jay': 0.325644}
+blue accepted mass 0.00791132759655126 conditioned {'Red Panda': 0.481382, 'Red Fox': 0.070394, 'Blue Jay': 0.448224}
+A fresh offline CPU invocation of the published script produced a byte-identical cascade.json.
+
+node proof/cascade.cjs
+PASS Desktop keyboard and pointer · all four stations, two fork recipes, both measured prompts, rejection sampler, three claims, reload, award, school return, diagram and both downloads.
+PASS 375px touch · all four stations, two fork recipes, both measured prompts, rejection sampler, three claims, reload, award, school return, diagram and both downloads.
+PASS model archive retry restores a saved press without replaying the candy trays.
+
+node proof/streets.cjs --doors --live
+PASS Opened all 255 town lesson URLs and checked each return ticket, the first-agent introduction, and the exact problem, learning mechanism, example and real-world use on every other destination.
+
+node proof/school.cjs --live
+PASS Verified four tiers, thirteen first readings and practice questions, all 78 curriculum game placements, additional readings, the full source shelf, modal lesson explanations, and a return link to the learner’s active unit.
+
+node proof/tram.cjs --live
+PASS Rode four stations and matched every Game Trail URL to exactly one platform. All 79 game pages kept a clickable return ticket, including the modal island quests.

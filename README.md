@@ -2,6 +2,16 @@
 
 **First time in town? [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/) and choose “Build my first delivery agent.”** Michi has a pastry and yesterday’s address. Try the model on its own, connect its tools, and use a saved slip to finish the order. Then follow a clue with Koko, build the bakery agent in Python, and choose the next stage from the [four-stage study map](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap). [Field letter](field-notes/77-kokos-changing-address.md) · [Gameplay](proof/delivery.mp4).
 
+[Wind the crank at Konpeito Cascade](https://michi-koko-ai.github.io/miko-learning-town/cascade.html#shop). Catch sugar stars, tune a wooden fork, and stamp pickup labels one measured SmolLM2 token at a time. [Field letter](field-notes/85-the-fork-that-favored-red.md) · [CPU experiment](dist/examples/measure_cascade.py) · [Playthrough](proof/cascade.mp4).
+
+<details><summary>Konpeito Cascade artwork</summary>
+
+The [shop illustration](dist/assets/konpeito-cascade.webp) was generated with ImageGen for this game.
+
+> Original hand-painted Japanese anime storybook, 3:2 landscape illustration of Konpeito Cascade, a miniature candy bakery on a Kyoto canal at peach sunrise. A cheerful cream calico cat Michi in a plum apron winds a brass crank on the left. A small charcoal tabby Koko with moss-green neckerchief catches falling pastel star candies in a lacquer bowl on the right. In the center a clearly visible whimsical wooden marble run splits into two curved bamboo chutes, one ending in a golden fish-shaped taiyaki mold and another in a plum-flower mold. A playful tiny tanuki with a moon-patterned kerchief peeks over the shelf. Bright lemon and raspberry candy colors, teal roof tiles, textured gouache, fine expressive ink, soft warm light. Compose the key characters in the middle band so the image crops well on mobile. Illustration only, no lettering, labels, badges, UI, text or watermark.
+
+</details>
+
 [Enter Echo Charm Den](https://michi-koko-ai.github.io/miko-learning-town/echoden.html#den). Teach Koko a bell charm, catch a mimic and compare which spirits the same skill helped or harmed. [Worked example and sources](field-notes/84-the-moth-with-a-borrowed-sun.md) · [Gameplay](proof/echoden.mp4).
 
 [Ring the bell at Ribbon Bell Post](https://michi-koko-ai.github.io/miko-learning-town/ribbon.html#post). Time Koko’s correction against a real Pi tool round, tag a Codex turn, and work out what a Claude Code checkpoint can restore. [Native experiment](dist/examples/ribbon_counter.mjs) · [Field letter](field-notes/83-the-ribbon-that-came-after-the-parcel.md).

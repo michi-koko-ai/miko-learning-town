@@ -367,6 +367,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Konpeito Cascade', 'Choose a token and measure the probability of finishing a valid tool call', 'Konpeito Cascade', 1,
+      ['Foundations', 'Harnesses'], 'cascade.html#shop', () => raw('miko-konpeito-cascade-v1')?.earned === true);
     add('Echo Charm Den', 'Measure what changes when an agent recalls a skill', 'Echo Charm Den', 1,
       ['Memory', 'Evaluation'], 'echoden.html#den', () => raw('miko-echo-den-v1')?.earned === true);
     add('Ribbon Bell Post', 'Steering, follow-up, active turns and checkpoint scope', 'Ribbon Bell Post', 1,

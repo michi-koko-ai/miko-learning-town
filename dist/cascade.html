@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#223e45" />
+    <meta
+      name="description"
+      content="Crank a candy machine with Michi and Koko. Learn how token masks change a model’s choices and how an agent checks the name on a real order."
+    />
+    <title>Konpeito Cascade · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="cascade.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="cascade.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#machine">Skip to the candy machine</a>
+    <header>
+      <a href="walk.html"
+        ><img src="assets/paw.png" alt="" /> Miko Learning Town</a
+      >
+      <nav>
+        <a href="walk.html#at/cascade.html%23shop">Town door</a
+        ><a href="school.html#unit/route-02">Tool course</a>
+      </nav>
+    </header>
+    <main>
+      <section class="cover" id="shop">
+        <div>
+          <p class="eyebrow">Willow Quarter · The star-candy shop</p>
+          <h1>Konpeito Cascade</h1>
+          <p>
+            Michi’s machine stamps a pastry label one piece at a time. Koko
+            catches the labels that fit.
+            <b>Will closing the spill chutes change which guest gets picked?</b>
+          </p>
+          <p>
+            <b>You’ll learn</b> how a model chooses a token, how a decoding rule
+            changes its odds, and why a delivery still needs an order slip.
+          </p>
+          <a
+            class="primary button"
+            href="#machine"
+            onclick="
+              document.getElementById('machine').focus();
+              return false;
+            "
+            >Wind the candy crank ↓</a
+          >
+        </div>
+        <img
+          src="assets/konpeito-cascade.webp"
+          alt="Michi winds the candy machine while Koko catches sugar stars in its wooden chutes."
+        />
+      </section>
+      <section class="machine" id="machine" tabindex="-1">
+        <div class="ribbon">
+          <strong>Koko’s confectionery</strong>
+          <ol id="stops" aria-label="Shop stations"></ol>
+        </div>
+        <div id="game"><p>Opening the candy shop…</p></div>
+        <p role="status" id="save-note"></p>
+      </section>
+      <details class="study">
+        <summary>How does this fit into an AI agent?</summary>
+        <p>
+          A guest gives the agent a goal. A language model scores the next
+          token. The decoder filters or reweights those scores. A harness can
+          turn the completed label into a tool call. The pickup tool checks the
+          order and records the handoff. Each part can be tested separately.
+        </p>
+        <p>
+          <b>Example.</b> A call naming Red Fox can pass a JSON schema that
+          accepts three guests. If K-41 belongs to Blue Jay, the receiver must
+          still refuse the handoff. Read the order first and use its current
+          recipient to narrow the available labels.
+        </p>
+        <p>
+          <a href="field-note-85.html">Field letter and sources</a> ·
+          <a href="examples/cascade.json" download
+            >Measured token probabilities</a
+          >
+          ·
+          <a href="examples/measure_cascade.py" download
+            >Repeat the CPU experiment</a
+          >
+          ·
+          <a href="jelly.html#press"
+            >Practice grammar masks at Jelly Key Factory</a
+          >
+        </p>
+      </details>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

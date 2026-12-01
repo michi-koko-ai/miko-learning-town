@@ -1,0 +1,10 @@
+{
+  "example":"Koko releases twenty stars. Twelve start down Red and eight start down Blue. Which color is more likely among finished labels?",
+  "stages":[
+    {"label":"Release","detail":"Two of twelve Red starts seal. Six of eight Blue starts seal. Ten Red and two Blue stars spill. Eight unique tickets finish."},
+    {"label":"Close","detail":"A local mask closes each spill after the first fork. Both starting colors still permit a successful continuation, so twelve Red and eight Blue stars now finish."},
+    {"label":"Rebalance","detail":"Among the original eight survivors, two were red. Set five of twenty first-wheel notches to Red. All stars now finish and one quarter are red."},
+    {"label":"Print","detail":"On the measured counter prompt, Red takes about 83.8% of the local first wheel and 67.4% after weighting by possible valid finishes. A 75% mark selects different pieces."},
+    {"label":"Deliver","detail":"A valid complete label for Red Panda still fails a K-41 receiver check. The register names Blue Jay. Restrict the press to that recipient, reprint, and obtain a handoff receipt."}
+  ]
+}

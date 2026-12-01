@@ -2284,5 +2284,14 @@
     "problem": "Koko can reuse a good bell charm before a door shuts, but a lookalike spirit needs moon tea.",
     "mechanism": "Run the same spirit and beat budget with an empty and a stocked book. Compare individual outcomes, narrow the recall rule and test on new rooms.",
     "example": "Pip opens only with the bell charm. Tama opens only when Koko asks the keeper for the tea recipe. Counting the open doors alone hides the exchange."
+  },
+  "cascade.html#shop": {
+    "name": "Konpeito Cascade",
+    "area": "Konpeito Cascade",
+    "level": 1,
+    "goal": "Distinguish a legal next token from a correctly weighted completed label, then verify the order that label would affect.",
+    "problem": "A bakery press seals only valid guest names, but changing its spill chutes also changes which names appear. A perfectly legal name can belong to the wrong guest.",
+    "mechanism": "Catch a tray of possible token paths, tune its first fork to match the finished labels, and compare local masking with future-weighted decoding using a measured language model.",
+    "example": "Of twenty raw stars, two finish red and six finish blue. The original fork picks red twelve times. Closing the spill chutes keeps twelve red, while matching the original finished mix requires five red out of twenty."
   }
 }

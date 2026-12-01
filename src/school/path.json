@@ -1045,6 +1045,24 @@
       "type": "lecture",
       "url": "https://www.youtube.com/watch?v=wwQ1LQA3RCU",
       "learn": "Follow Jim Fan’s examples of acting in open-ended environments. Identify the observation, action and evidence of success in one task."
+    },
+    "grammar_aligned": {
+      "title": "Grammar-Aligned Decoding",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2405.21047",
+      "learn": "Distinguish a per-token legality mask from sampling the model conditioned on the entire completion being accepted. Try the candy fork counterexample."
+    },
+    "structured_openai": {
+      "title": "Introducing Structured Outputs in the API",
+      "type": "engineering guide",
+      "url": "https://openai.com/index/introducing-structured-outputs-in-the-api/",
+      "learn": "Read the dynamic constrained decoding walk-through. Identify the gap between matching a schema and supplying the correct real-world value."
+    },
+    "xgrammar_talk": {
+      "title": "ACM · XGrammar-2",
+      "type": "research talk",
+      "url": "https://www.youtube.com/watch?v=DNYhF2PvBJY",
+      "learn": "Explore the cost of structured generation when a serving engine handles many active requests. Compare the problem with the town’s three-label experiment."
     }
   },
   "units": [
@@ -1206,13 +1224,22 @@
         "openai_sdk_launch",
         "hf_mcp_sdk",
         "mcp_typed_tools",
-        "fsdl_augmented"
+        "fsdl_augmented",
+        "grammar_aligned",
+        "structured_openai",
+        "xgrammar_talk",
+        "smollm2_base",
+        "hf_bpe"
       ],
       "reading": {
         "source": "anthropic_tools",
         "question": "A tool reports “success.” What fields would Koko need to verify which guest and order it changed?"
       },
       "labs": [
+        {
+          "url": "cascade.html#shop",
+          "title": "Tune a candy fork and print a measured SmolLM2 tool argument at Konpeito Cascade"
+        },
         {
           "url": "parcels.html#yard",
           "title": "Inspect two real agent runners at Moonbell Parcel Switchyard"
@@ -2040,9 +2067,17 @@
         "hf_eval_build",
         "humaneval_original",
         "tau_historic_runs",
-        "agents_that_matter"
+        "agents_that_matter",
+        "grammar_aligned",
+        "structured_openai",
+        "xgrammar_talk",
+        "hf_bpe"
       ],
       "labs": [
+        {
+          "url": "cascade.html#shop",
+          "title": "Tune a candy fork and print a measured SmolLM2 tool argument at Konpeito Cascade"
+        },
         {
           "url": "ink.html#book",
           "title": "Filter training examples inside Inkcap Spellbook Dungeon"

@@ -310,5 +310,9 @@
   "echoden.html": {
     "problem": "A support agent reuses a standard return procedure for a similar-looking gift order.",
     "transfer": "Compare the same historical orders with a skill enabled and disabled. Inspect regressions, tighten its applicability conditions and retest on unused orders."
+  },
+  "cascade.html": {
+    "problem": "An agent can emit a schema-valid recipient while routing a parcel to the wrong person.",
+    "transfer": "Measure how a decoding rule changes complete tool arguments. Read the current order to narrow the choices and verify the recipient at handoff."
   }
 }
