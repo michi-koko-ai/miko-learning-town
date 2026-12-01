@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[34 · The stall that moved](34-the-stall-that-moved.md) follows a tool from a folded catalog sign to a checked runtime effect.
+
 [33 · The fox and the unopened door](33-the-fox-and-the-unopened-door.md) follows one tool-selection receipt from an unopened socket to a counterfactual policy estimate.
 
 [32 · The kite that waited](32-the-kite-that-waited.md) follows one delayed token from Michi’s launch tower to Koko’s decode hangar.

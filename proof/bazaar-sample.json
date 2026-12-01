@@ -1,0 +1,147 @@
+{
+  "schema": "miko-bazaar-rail/v1",
+  "flag": "t1-121",
+  "commands": [
+    "launch",
+    1,
+    1,
+    0,
+    "retry",
+    "launch",
+    1,
+    1,
+    0,
+    "retry",
+    "launch",
+    1,
+    1,
+    0,
+    "rest",
+    "launch",
+    0,
+    1,
+    0,
+    "next",
+    "launch",
+    1,
+    0,
+    1,
+    "next",
+    "launch",
+    0,
+    1,
+    0
+  ],
+  "state": {
+    "leg": 2,
+    "hearts": 3,
+    "repairs": 1,
+    "cleared": true,
+    "won": true,
+    "store": {
+      "parcels": {
+        "P7": "Moon Stall",
+        "P8": "Bell Bakery"
+      },
+      "reserved": [],
+      "tea": [],
+      "alerts": [],
+      "receipts": []
+    },
+    "seals": [
+      {
+        "leg": 1,
+        "tenant": "Coral",
+        "tool": "parcel.track",
+        "spent": 330,
+        "choices": [
+          0,
+          1,
+          0
+        ],
+        "events": [
+          "Searched Coral for parcel at R7 → parcel.track, parcel.redirect.",
+          "Visible definition cost now 330 teaching tokens.",
+          "Verified local result · P8 is at Bell Bakery."
+        ],
+        "output": {
+          "ok": true,
+          "reason": "Verified local result",
+          "executed": true,
+          "result": "P8 is at Bell Bakery"
+        }
+      },
+      {
+        "leg": 2,
+        "tenant": "Coral",
+        "tool": "parcel.track",
+        "spent": 570,
+        "choices": [
+          1,
+          0,
+          1
+        ],
+        "events": [
+          "Searched Coral for parcel at R7 → parcel.track, parcel.redirect.",
+          "Bell changed runtime to R8. Loaded catalog is R8.",
+          "Verified local result · P8 is at Bell Bakery."
+        ],
+        "output": {
+          "ok": true,
+          "reason": "Verified local result",
+          "executed": true,
+          "result": "P8 is at Bell Bakery"
+        }
+      },
+      {
+        "leg": 3,
+        "tenant": "Coral",
+        "tool": "tea.lookup",
+        "spent": 90,
+        "choices": [
+          0,
+          1,
+          0
+        ],
+        "events": [
+          "Searched Coral for tea at R8 → no matches.",
+          "Confirmed the active market is Coral.",
+          "Confirmed absence against the current private inventory · Tea stall closed in Coral."
+        ],
+        "output": {
+          "ok": true,
+          "executed": false,
+          "reason": "Confirmed absence against the current private inventory",
+          "result": "Tea stall closed in Coral"
+        }
+      }
+    ],
+    "run": {
+      "rev": 8,
+      "loaded": {
+        "tenant": "Coral",
+        "rev": 8,
+        "defs": []
+      },
+      "spent": 90,
+      "events": [
+        "Searched Coral for tea at R8 → no matches.",
+        "Confirmed the active market is Coral.",
+        "Confirmed absence against the current private inventory · Tea stall closed in Coral."
+      ],
+      "choices": [
+        0,
+        1,
+        0
+      ],
+      "poison": false,
+      "output": {
+        "ok": true,
+        "executed": false,
+        "reason": "Confirmed absence against the current private inventory",
+        "result": "Tea stall closed in Coral"
+      },
+      "query": "tea"
+    }
+  }
+}

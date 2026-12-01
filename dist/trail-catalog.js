@@ -298,6 +298,11 @@ const TownTrail = (() => {
         ['Evaluation', 'Harnesses'], 'lantern.html#' + id,
         () => raw('miko-lantern-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(BazaarBook)) {
+      add(room.name, room.topic, 'Tanuki Tool Bazaar', ranks.indexOf(room.rank),
+        ['Harnesses', 'Foundations'], 'bazaar.html#' + id,
+        () => raw('miko-bazaar-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };

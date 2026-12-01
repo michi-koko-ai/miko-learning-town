@@ -1,0 +1,17 @@
+{
+  "example": "Mint’s first page contains parcel.track and tea.lookup. A nextCursor is the ferry ticket for page two. The next page contains weather.now and parcel.redirect.",
+  "stages": [
+    {
+      "label": "List",
+      "detail": "Start tools/list without a cursor. Collect the tools and keep the exact token the server returned."
+    },
+    {
+      "label": "Continue",
+      "detail": "Send that opaque cursor on the next request. Publish your collected inventory only after a page omits nextCursor."
+    },
+    {
+      "label": "Refresh",
+      "detail": "On the modern subscribed stream a list_changed event invalidates the old view. Start again with the first page."
+    }
+  ]
+}
