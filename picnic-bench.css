@@ -1,0 +1,223 @@
+/* The register slip and the loop diagram stay next to the decision they inform. */
+#bench-start,
+.bench-picks button {
+  display: inline-block;
+  background: #285641;
+  color: #fffced;
+  border: 1px solid #204332;
+  border-radius: 7px;
+  padding: 0.58rem 0.9rem;
+  font-weight: 850;
+  text-decoration: none;
+}
+.school-arrival .arrival-wire {
+  font-size: 0.87rem;
+  color: #47553a;
+  margin: 0.52rem 0;
+}
+.picnic-bench {
+  color: #294336;
+}
+.bench-ink {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 32%);
+  gap: 1.1rem;
+  align-items: center;
+}
+.bench-ink small,
+.bench-board small,
+.bench-foot {
+  font-weight: 800;
+  color: #5a6246;
+}
+.bench-art {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  background: #3e473a;
+  border-radius: 8px;
+}
+.bench-art img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+.bench-art figcaption {
+  background: #344a38;
+  color: #fff7df;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.79rem;
+  text-align: center;
+}
+.bench-board {
+  margin: 0.85rem 0 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: #e5efd8;
+  border: 1px solid #a8bb9a;
+}
+.bench-board ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.3rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.35rem 0;
+}
+.bench-board li {
+  font-weight: 850;
+  color: #335343;
+  font-size: 0.9rem;
+}
+.bench-board li + li:before {
+  content: "→";
+  margin-right: 0.3rem;
+  color: #637360;
+}
+.bench-board [aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+.bench-board p,
+.bench-rail {
+  font-size: 0.86rem;
+}
+.bench-rail {
+  border-top: 1px dashed #99ae8e;
+  padding-top: 0.3rem;
+}
+.bench-rail[data-current] {
+  color: #332e6b;
+  font-weight: 800;
+}
+.bench-slip {
+  padding: 0.5rem 0.85rem;
+  border-left: 4px solid #a17937;
+  background: #fff0ca;
+}
+.bench-slip b {
+  font-size: 0.8rem;
+  color: #6e4a1b;
+}
+.picnic-bench h3 {
+  font-size: 1.12rem;
+  margin: 0.65rem 0 0.35rem;
+}
+.bench-picks {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.bench-picks button {
+  min-height: 42px;
+}
+.bench-feedback:not(:empty) {
+  color: #683946;
+  background: #fae3e3;
+  padding: 0.45rem 0.65rem;
+  border-left: 3px solid #9d5867;
+}
+.bench-foot,
+.bench-next {
+  font-size: 0.83rem;
+}
+.bench-street {
+  position: relative;
+  isolation: isolate;
+  margin: 0.4rem 0 0.6rem;
+  border: 2px solid #7d805e;
+  border-radius: 9px;
+  height: 140px;
+  overflow: hidden;
+  background: #e0dfad url(assets/walk-beginner.webp) center 57% / cover;
+}
+.bench-houses {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 3px;
+  padding: 0.2rem;
+  background: rgba(29, 57, 47, 0.85);
+}
+.bench-houses span {
+  color: white;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+.bench-houses button {
+  min-height: 40px;
+  padding: 0.28rem 0.6rem;
+  background: #fff3c9;
+  border-color: #634e2d;
+}
+.bench-koko {
+  position: absolute;
+  width: 59px;
+  height: 59px;
+  bottom: 37px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: url(assets/koko-idle.webp) left center/400% 100%;
+  filter: drop-shadow(0 2px 1px #3d4137);
+  transition: left 0.35s ease-out;
+}
+.bench-koko[data-place="bookshop"] {
+  left: 17%;
+}
+.bench-koko[data-place="ferry"] {
+  left: 83%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bench-koko {
+    transition: none;
+  }
+}
+@media (max-width: 580px) {
+  .bench-ink {
+    grid-template-columns: minmax(0, 1fr) 80px;
+    align-items: start;
+    gap: 0.5rem;
+  }
+  #first-shift:has(.picnic-bench) > header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .bench-title {
+    display: contents;
+  }
+  .bench-title small,
+  .bench-title h2 {
+    grid-column: 1;
+  }
+  .bench-title p {
+    grid-column: 1/-1;
+  }
+  .bench-art {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  .bench-art img {
+    height: 77px;
+  }
+  .bench-art figcaption {
+    font-size: 0.66rem;
+  }
+  .bench-board {
+    margin: 0.5rem 0;
+    padding: 0.45rem 0.6rem;
+  }
+  .bench-picks button {
+    font-size: 0.88rem;
+  }
+  .bench-board li {
+    font-size: 0.83rem;
+  }
+  .arrival-wire {
+    line-height: 1.28;
+  }
+}

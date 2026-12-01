@@ -296,6 +296,8 @@
       }
     }
     if (!introDone) {
+      let built = false;
+      try { built = JSON.parse(localStorage.getItem('miko-first-agent-workbench-v1'))?.earned?.length > 0; } catch {}
       let bellPlayed = false, deliveryPlayed = false, deliveryStarted = false, picnicStarted = false, picnicFinished = false;
       try {
         const picnic = JSON.parse(localStorage.getItem('miko-picnic-first-shift-v1'));
@@ -312,14 +314,16 @@
         ? { url: '#first-agent', title: 'Build the bakery agent' }
         : deliveryPlayed ? { url: 'walk.html?lesson=bell', title: 'Follow the clues in Koko’s bell hunt' }
           : deliveryStarted || picnicFinished ? { url: 'delivery.html#counter', title: deliveryStarted ? 'Continue building your delivery agent' : 'Build your first delivery agent' }
-          : { url: 'walk.html?lesson=first-shift', title: picnicStarted ? 'Continue your first picnic shift' : 'Play your first picnic shift' };
+          : picnicStarted ? { url: 'walk.html?lesson=first-shift', title: 'Continue your first picnic shift' }
+          : built ? { url: 'walk.html?lesson=first-shift', title: 'Play the three picnic jobs' }
+          : { url: 'walk.html?lesson=workbench', title: 'Build your first lunchbox agent' };
     }
     if (route === 'resume') {
       location.replace(next.url);
       return;
     }
     let html =
-      '<section class="pathhead"><span class="eyebrow">Michi’s course map</span><h1>Learn to build AI agents</h1><p>Start with three jobs at a picnic. Write a sign, pack baskets with a rule, then find a lunchbox by following new clues. Next, build a delivery agent and learn to run it reliably. Each unit includes a worked example, a game and a way to check your understanding.</p><div class="choices"><a class="cta" href="' +
+      '<section class="pathhead"><span class="eyebrow">Michi’s course map</span><h1>Learn to build AI agents</h1><p>Start on Bakery Lane. Build a helper for Koko’s missing lunchbox, then compare it with a single model reply and a fixed packing recipe. Next, build a delivery agent and learn to run it reliably. Each unit includes a worked example, a game and a way to check your understanding.</p><div class="choices"><a class="cta" href="' +
       esc(next.url) +
       '">' +
       esc(next.title) +
@@ -328,9 +332,11 @@
       earnedProjects.size + '/' + projects.length + ' capstone rewards earned on this device.</p></section><nav class="jump" aria-label="Curriculum tiers">' +
       tierNames.map((n, i) => '<a href="#tier/' + i + '">' + n + '</a>').join('') +
       '</nav>';
-    html += '<section class="course-road" id="roadmap"><h2>One town, four problems to solve</h2><p>Start with the picnic shift, then follow the units in order. Each stage ends with a project you can test on a fresh case.</p>' +
+    html += '<section class="course-road" id="roadmap"><h2>One town, four problems to solve</h2><p>Start with the lunchbox agent, then follow the units in order. Each stage ends with a project you can test on a fresh case.</p>' +
       P.tiers.map((t, i) => {
         const task = t.apprenticeship;
+        const lesson = t.lessonPlan || { prior: t.study.question, assignment: t.study.assignment, course: task.course, reference: task.companion };
+        const further = [task.course, task.companion].filter(k => k !== lesson.course && k !== lesson.reference);
         const bridge = byUrl.get(task.bridge);
         const commission = bridge
           ? '<p><a href="' + esc(bridge.url) + '">' + esc(bridge.title) + ' at the Pawprint Bridge Guild →</a> ' +
@@ -338,9 +344,9 @@
           : '';
         const syllabus = P.units.filter(u => u.tier === i).map(u => '<li><a href="#unit/' + esc(u.id) + '">' + esc(u.title) + '</a><small>' + esc(u.question) + '</small></li>').join('');
         return '<details><summary><span>' + esc(t.name) + '</span> ' + esc(task.title) +
-          '</summary><div><p>' + esc(task.problem) + '</p><p><b>Study</b> ' +
-          reference(task.course) + ' · ' + reference(task.companion) + '</p>' +
-          (i === 0 ? '<p><a href="walk.html?lesson=first-shift">Start at the picnic help desk →</a></p>' : '') +
+          '</summary><div><p>' + esc(task.problem) + '</p><p><b>Before this stage</b> ' + esc(lesson.prior) + '</p><p><b>Course assignment</b> ' + esc(lesson.assignment) + '</p><p>' + reference(lesson.course) + ' · ' + reference(lesson.reference) + '</p>' +
+          (further.length ? '<p><b>Further study</b> ' + further.map(reference).join(' · ') + '</p>' : '') +
+          (i === 0 ? '<p><a href="walk.html?lesson=workbench">Build the missing-box helper →</a> · <a href="walk.html?lesson=first-shift">Compare the three picnic jobs</a></p>' : '') +
           '<ol class="stage-syllabus">' + syllabus + '</ol>' +
           '<p><b>Show you can do it</b> ' + esc(task.check) + '</p>' + commission +
           '<a href="#tier/' + i + '">Open the ' + esc(t.name.toLowerCase()) + ' units</a> · ' +

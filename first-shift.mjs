@@ -1,3 +1,4 @@
+import { createBench } from "./picnic-bench.mjs";
 const key = "miko-picnic-first-shift-v1";
 const dialog = document.querySelector("#first-shift");
 const stage = document.querySelector("#shift-stage");
@@ -359,9 +360,47 @@ dialog.addEventListener("close", () => {
     url.searchParams.delete("lesson");
     url.searchParams.delete("example");
     history.replaceState(null, "", url);
+    if (start.offsetParent) start.focus({ preventScroll: true });
   }
-  if (start.offsetParent) start.focus({ preventScroll: true });
 });
+const benchStart = document.getElementById("bench-start");
+const bench = createBench(stage, () => {
+  const url = new URL(location.href);
+  url.searchParams.set("lesson", "first-shift");
+  history.replaceState(null, "", url);
+  draw(true);
+});
+function benchLabel() {
+  if (!benchStart) return;
+  benchStart.textContent = bench.passed ? "Revisit my agent →" : bench.started ? "Continue my agent →" : "Build my first agent →";
+}
+function openBench() {
+  if (!dialog.open) dialog.showModal();
+  bench.render();
+}
+benchStart?.addEventListener("click", event => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  event.preventDefault();
+  const url = new URL(location.href);
+  url.searchParams.set("lesson", "workbench");
+  history.replaceState(null, "", url);
+  openBench();
+});
+stage.addEventListener("click", event => {
+  const action = event.target.closest("[data-bench]")?.dataset.bench;
+  if (!action) return;
+  bench.handle(action);
+  benchLabel();
+});
+dialog.addEventListener("close", () => {
+  const url = new URL(location.href);
+  if (url.searchParams.get("lesson") !== "workbench") return;
+  url.searchParams.delete("lesson");
+  history.replaceState(null, "", url);
+  if (benchStart?.offsetParent) benchStart.focus({preventScroll:true});
+});
+benchLabel();
 label();
+if (new URLSearchParams(location.search).get("lesson") === "workbench") openBench();
 if (new URLSearchParams(location.search).get("lesson") === "first-shift")
   openShift();

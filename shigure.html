@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#252c48" />
+    <meta
+      name="description"
+      content="Strike Koko’s festival drums, recover a lost cue and learn how resumable agent streams survive a broken connection."
+    />
+    <title>Shigure Drum Parade · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="shigure.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="shigure.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav>
+        <a href="walk.html?lesson=first-shift">First agent lesson</a
+        ><a href="school.html#unit/route-04">Harness course</a>
+      </nav>
+    </header>
+    <main>
+      <section id="stage">
+        <div class="topline">
+          <small>Lantern Fair · Rain pavilion</small
+          ><output id="charms">0 / 7 charms</output>
+        </div>
+        <h1>Shigure Drum Parade</h1>
+        <p>
+          <b>When the wire breaks, which cue should Koko play next?</b> Michi’s
+          agent sends a bell, a taiko, bamboo clappers and a final taiko. The
+          rain interrupts the stream.
+        </p>
+        <p>
+          <b>You’ll learn</b> to assemble an event, distinguish a delivered
+          message from a saved result, and recover the score one beat at a time.
+        </p>
+        <nav id="chapters" aria-label="Choose a rehearsal"></nav>
+        <div class="mission">
+          <small id="level"></small>
+          <h2 id="mission"></h2>
+          <p id="goal"></p>
+        </div>
+        <div class="theater">
+          <img
+            src="assets/shigure-stage.webp"
+            width="1320"
+            height="742"
+            alt="Michi conducts and Koko holds drumsticks behind the brass bell, red taiko and bamboo clappers at the rainy festival."
+          />
+          <div class="pads" role="group" aria-label="Festival instruments">
+            <button data-pad="bell" aria-label="Strike the bell, key 1">
+              <span>1 · Bell</span></button
+            ><button data-pad="drum" aria-label="Strike the taiko, key 2">
+              <span>2 · Taiko</span></button
+            ><button data-pad="bamboo" aria-label="Strike the bamboo, key 3">
+              <span>3 · Bamboo</span>
+            </button>
+          </div>
+        </div>
+        <div class="scoreline">
+          <div>
+            <small>Koko’s saved score</small>
+            <div id="score" aria-label="Recorded cue sequence"></div>
+          </div>
+          <button id="sound" aria-pressed="false">Sound off</button>
+        </div>
+        <div id="transport" class="flow" aria-label="Follow the signal">
+          <div><small>Wire dispatch</small><strong id="wire"></strong></div>
+          <i>→</i>
+          <div>
+            <small>Durable position</small><strong id="applied"></strong>
+          </div>
+          <i>→</i>
+          <div><small>Conductor</small><strong id="seal"></strong></div>
+        </div>
+        <p id="signal" role="status"></p>
+        <div id="actions" class="buttons"></div>
+        <div id="frame" hidden>
+          <b>Wire ribbon</b>
+          <pre id="raw"></pre>
+          <small id="bytes"></small>
+        </div>
+        <p class="transfer"><b>Outside town</b> <span id="example"></span></p>
+        <div class="buttons">
+          <button id="retry">Restart this rehearsal</button
+          ><button id="advance" hidden>Next rehearsal →</button>
+        </div>
+      </section>
+      <section id="lab">
+        <small>Expert · Storm rehearsal</small>
+        <h2>Write a recovery policy</h2>
+        <p>
+          One policy faces eight restarts. The storm hits cue 2 or 3 at each of
+          four moments. Predict whether every score can be recovered exactly,
+          then inspect the cues that were actually recorded.
+        </p>
+        <form id="policy">
+          <label>Resume after<select id="cursor"></select></label
+          ><label>Record each cue with<select id="write"></select></label
+          ><label>If a cue returns<select id="repeat"></select></label
+          ><label>Archive history<select id="retention"></select></label
+          ><label>If history is missing<select id="gap"></select></label
+          ><label
+            >Your forecast<select id="forecast">
+              <option value="">Choose a forecast</option>
+              <option value="all">All eight scores exact</option>
+              <option value="handoff">Some exact, others handed off</option>
+              <option value="other">
+                Some scores damaged or cursor rejected
+              </option>
+            </select></label
+          ><button class="primary">Run eight storms</button>
+        </form>
+        <div id="report" aria-live="polite"></div>
+        <div id="casebook"></div>
+        <button id="download" hidden>Download this Python rehearsal</button>
+        <p id="download-note" role="status"></p>
+        <details>
+          <summary>Try a real browser reconnect</summary>
+          <p>
+            Download the program after a rehearsal. Run
+            <code>python3 shigure_score.py --serve</code> and open the local
+            address it prints. Break a frame inside the character 雨, then try a
+            complete cue that never reaches the saved score. The browser
+            reconnects to the same local event source.
+          </p>
+          <p>
+            Running <code>python3 shigure_score.py</code> tests the chosen
+            policy with SQLite. Add <code>--all</code> to compare every policy.
+            The public game simulates the stream and its archive on this page.
+          </p>
+        </details>
+      </section>
+      <section class="notes">
+        <h2>What did the runtime promise?</h2>
+        <p>
+          A browser can remember the last event it dispatched. A background
+          service may retain events and offer its own resume cursor. An
+          application must still decide when a change becomes durable. A receipt
+          for a score entry covers that database change. Playing a sound or
+          calling a separate external tool has a different failure boundary.
+        </p>
+        <div data-lesson-guide></div>
+        <a href="field-note-98.html"
+          >Read the illustrated letter, provider examples and protocol sources
+          →</a
+        >
+      </section>
+    </main>
+    <footer>
+      <a href="radio.html">Purrwave Radio</a
+      ><a href="school.html#roadmap">Study path</a
+      ><a href="letters.html">Field letters</a>
+    </footer>
+  </body>
+</html>
