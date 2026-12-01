@@ -1,0 +1,19 @@
+Hotarubi Guestbook · local release evidence
+
+Commands that passed
+python3 build.py
+python3 proof/quality.py
+ruff check dist/examples/hotarubi_guestbook.py
+ruff format --check dist/examples/hotarubi_guestbook.py
+node --check dist/hotarubi.mjs
+node --check proof/hotarubi.cjs
+node proof/hotarubi.cjs
+node proof/streets.cjs --live
+node proof/school.cjs --live
+node proof/tram.cjs --live
+
+Both viewports downloaded and ran the visitor-facing Python lab and matched the complete fixture, including bit positions and the exact SQLite lookup results. Four signed keys plus 128 absent keys cost 55, 13 and 6 exact reads on 12-, 24- and 48-bit filters. The corresponding false-positive counts were 51, 9 and 2. The experiment checked every answer against the original receipt map. A late insert in a newer revision and an unsafe shared-bit deletion each produced a concrete hidden receipt.
+
+The 1120×820 keyboard and drag run and 375×812 touch run started through the public-style map. Each verified the static first explanation before loading the game module, unsolved trials, lit-bit insertion, shared-hash collision, undersized and oversized rail choices, outdated gate, unsafe deletion, interrupted repair, six earned fireflies, PNG signature and dimensions, both town doors and working return tickets. A simulated 503 recovered on retry. Reviewed seven screenshots from each viewport and frames from the 15.92-second H.264 gameplay video. No first-party request or browser errors in the successful gameplay.
+
+The regression passes covered all 282 door mappings, 98 tram destinations, 13 units, 78 core placements, 29 game journeys, 107 field letters and the 254-entry source shelf. The guestbook is an elective in units 5 and 10.

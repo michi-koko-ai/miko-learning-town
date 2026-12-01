@@ -386,5 +386,9 @@
   "katazome.html": {
     "problem": "A tool updates its receipt format while a live UI and an archive reader still expect earlier records.",
     "transfer": "Test the exact writer, reader and archived cases together. Check concrete counterexamples and verify user-visible behavior such as units separately."
+  },
+  "hotarubi.html": {
+    "problem": "An agent needs a receipt by exact ID and most requests miss the archive.",
+    "transfer": "Use a current membership filter to skip certain absent keys. Verify positives in the exact store. A negative depends on complete coverage of the requested edition."
   }
 }

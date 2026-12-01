@@ -1,0 +1,136 @@
+{
+  "cases": {
+    "plum": {
+      "positions": [
+        1,
+        4,
+        5
+      ],
+      "keeper": "Michi"
+    },
+    "sakura": {
+      "positions": [
+        10,
+        11,
+        12
+      ],
+      "keeper": "Koko"
+    },
+    "matcha": {
+      "positions": [
+        4,
+        7,
+        12
+      ],
+      "keeper": "Michi"
+    },
+    "koi": {
+      "positions": [
+        2,
+        9,
+        10
+      ],
+      "keeper": "Koko"
+    },
+    "ticket-001": {
+      "positions": [
+        4,
+        10
+      ],
+      "keeper": null
+    },
+    "ticket-000": {
+      "positions": [
+        3,
+        8,
+        9
+      ],
+      "keeper": null
+    }
+  },
+  "collision": "ticket-001",
+  "miss": "ticket-000",
+  "sizes": [
+    {
+      "width": 12,
+      "lit": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12
+      ],
+      "requests": 132,
+      "reads": 55,
+      "falsePositives": 51
+    },
+    {
+      "width": 24,
+      "lit": [
+        2,
+        10,
+        12,
+        13,
+        16,
+        17,
+        19,
+        21,
+        23
+      ],
+      "requests": 132,
+      "reads": 13,
+      "falsePositives": 9
+    },
+    {
+      "width": 48,
+      "lit": [
+        10,
+        12,
+        13,
+        16,
+        19,
+        21,
+        26,
+        34,
+        36,
+        41,
+        47
+      ],
+      "requests": 132,
+      "reads": 6,
+      "falsePositives": 2
+    }
+  ],
+  "late": {
+    "key": "ticket-000",
+    "filterRevision": 1,
+    "ledgerRevision": 2,
+    "keeper": "Koko"
+  },
+  "deleted": {
+    "removed": "plum",
+    "unsafe": [
+      2,
+      7,
+      9,
+      10,
+      11,
+      12
+    ],
+    "rebuilt": [
+      2,
+      4,
+      7,
+      9,
+      10,
+      11,
+      12
+    ],
+    "harmed": "matcha",
+    "keeper": "Michi"
+  }
+}

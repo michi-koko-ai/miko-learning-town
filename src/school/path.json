@@ -1613,6 +1613,30 @@
       "type": "video",
       "url": "https://www.youtube.com/watch?v=beit5zJfRpU",
       "learn": "Sketch the producer, consumer and registry. In town, point to the press, reader and advertised tool contract."
+    },
+    "bloom_paper": {
+      "title": "Burton Bloom · Space/time trade-offs in hash coding with allowable errors",
+      "type": "research paper",
+      "url": "https://doi.org/10.1145/362686.362692",
+      "learn": "Trace a negative membership check and count the positive probes that still need an exact store."
+    },
+    "bloom_course": {
+      "title": "University at Buffalo CSE 250 · Bloom filters",
+      "type": "course lecture",
+      "url": "https://cse.buffalo.edu/courses/cse250/2023-fa/slides/lec38-c.pdf",
+      "learn": "Draw a small bit array and find two different tickets that light one shared bit."
+    },
+    "bloom_rocks": {
+      "title": "RocksDB · Bloom filter",
+      "type": "engineering guide",
+      "url": "https://github.com/meta/rocksdb/wiki/RocksDB-Bloom-Filter",
+      "learn": "Identify a read an up-to-date filter can avoid. Match that decision to the canal gate."
+    },
+    "bloom_redis": {
+      "title": "Redis · Bloom filter",
+      "type": "documentation",
+      "url": "https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/",
+      "learn": "Read the membership guarantees and separate a possible match from an exact signature."
     }
   },
   "units": [
@@ -2165,7 +2189,10 @@
         "hoshi_benchmark",
         "ambient_course",
         "kasane_agentcl",
-        "google_intensive_guide"
+        "google_intensive_guide",
+        "bloom_paper",
+        "bloom_course",
+        "bloom_redis"
       ],
       "labs": [
         {
@@ -2211,6 +2238,10 @@
         {
           "url": "kasane.html#stair",
           "title": "Walk back through Kasane Echo Stair after changing the notebook"
+        },
+        {
+          "url": "hotarubi.html#gate",
+          "title": "Light the canal gate and verify a borrowed glow"
         }
       ],
       "reading": {
@@ -2746,7 +2777,9 @@
         "inari_returned",
         "stencil_aip",
         "stencil_course",
-        "stencil_video"
+        "stencil_video",
+        "bloom_rocks",
+        "bloom_paper"
       ],
       "labs": [
         {
@@ -2800,6 +2833,10 @@
         {
           "url": "katazome.html#vault",
           "title": "Protect archived tool receipts through a version change"
+        },
+        {
+          "url": "hotarubi.html#night",
+          "title": "Recover a receipt behind a stale or damaged memory filter"
         }
       ],
       "reading": {

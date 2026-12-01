@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#153638" />
+    <title>Hotarubi Guestbook · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Light the fireflies with Michi and Koko. Learn when an agent’s memory tool can skip an archive lookup and when it needs a real receipt."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="hotarubi.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=107"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="hotarubi.mjs"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <a class="brand" href="walk.html"
+        ><img src="assets/paw.png" alt="" /> Miko Town</a
+      >
+      <nav aria-label="Guestbook">
+        <a href="walk.html?lesson=tickets">First agent</a
+        ><a href="school.html#unit/route-05">Memory course</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" id="gate">
+        <figure>
+          <img
+            src="assets/hotarubi-guestbook.webp"
+            width="1280"
+            height="720"
+            alt="Michi and Koko open their guestbook beside a row of amber and jade lanterns. A little tanuki watches the fireflies."
+          />
+        </figure>
+        <div>
+          <p class="place">Willow Library · Canal gate</p>
+          <h1>Hotarubi Guestbook</h1>
+          <p class="hook">“Michi, did anyone sign for my parcel?”</p>
+          <p>
+            Help Koko’s memory tool decide when to open the guestbook. A
+            <strong>Bloom filter</strong> is a small row of bits. Here each bit
+            is a lantern. One dark mark can rule a ticket out. All its marks
+            glowing means the tool should check the book.
+          </p>
+          <button id="enter" type="button">Light the first ticket →</button>
+        </div>
+      </section>
+      <section class="primer" aria-label="A worked agent lookup">
+        <h2>Follow Koko’s parcel</h2>
+        <ol>
+          <li><b>Model</b> “Look up my plum ticket.”</li>
+          <li><b>Harness</b> Runs the receipt tool.</li>
+          <li><b>Filter</b> Lamps 1, 4 and 5 glow. Open the book.</li>
+          <li>
+            <b>Observation</b> The receipt names Michi. Now the agent can
+            answer.
+          </li>
+        </ol>
+      </section>
+      <section class="booth" id="night" aria-labelledby="shift-title">
+        <div class="bar">
+          <label
+            >Canal shifts
+            <select id="shift" disabled>
+              <option>Opening the gate</option>
+            </select></label
+          ><span id="marks">0 / 6 fireflies</span>
+        </div>
+        <p class="place" id="rank">First shift</p>
+        <h2 id="shift-title" tabindex="-1">Light a ticket</h2>
+        <p class="objective" id="objective">
+          Show how one receipt enters the memory filter.
+        </p>
+        <div id="task" aria-busy="true"><p>Opening the guestbook…</p></div>
+        <p id="feedback" role="status" aria-live="polite"></p>
+        <div id="reward"></div>
+      </section>
+      <div data-lesson-guide></div>
+      <details class="lab">
+        <summary>Open the SQLite experiment and readings</summary>
+        <p>
+          The browser plays the results of a local Python experiment. For each
+          size, the script probes four stored tickets and 128 absent ones,
+          conditionally queries SQLite, and checks every answer against the
+          exact guest list.
+        </p>
+        <p>
+          <a href="examples/hotarubi_guestbook.py" download
+            >Download the Python lab</a
+          >
+          ·
+          <a href="examples/hotarubi-guestbook.json"
+            >Inspect the recorded queries</a
+          >
+          ·
+          <a href="field-note-107.html"
+            >Read the paper, course and illustrated field letter</a
+          >
+        </p>
+      </details>
+      <footer>
+        <a href="walk.html#at/hotarubi.html%23gate">Return to the canal gate</a>
+        · <a href="school.html#roadmap">Choose a study unit</a>
+      </footer>
+    </main>
+  </body>
+</html>

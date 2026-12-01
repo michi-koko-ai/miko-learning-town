@@ -1,0 +1,25 @@
+{
+  "example": "The tanuki’s ticket lights lamps 4 and 10. Both glow, but no one signed the exact guestbook. Follow the observation back to the agent.",
+  "stages": [
+    {
+      "label": "Ask",
+      "detail": "Koko requests the keeper for a specific ticket. The model proposes a lookup."
+    },
+    {
+      "label": "Dispatch",
+      "detail": "The harness runs the receipt tool. It checks that the lamp rail covers the current guestbook."
+    },
+    {
+      "label": "Probe",
+      "detail": "The tanuki’s stub maps to 4, 10 and 10. Both distinct lamps glow. The answer so far is maybe."
+    },
+    {
+      "label": "Read",
+      "detail": "The memory tool queries SQLite for the exact ticket ID. No row matches the tanuki’s stub. Plum’s row names Michi."
+    },
+    {
+      "label": "Reply",
+      "detail": "The agent can tell Koko that plum was signed for. For the other ticket it reports the missing receipt."
+    }
+  ]
+}

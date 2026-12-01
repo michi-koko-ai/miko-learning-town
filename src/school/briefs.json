@@ -2526,5 +2526,23 @@
     "problem": "A new reader may require a desk that old checkpoints never recorded. A new clock can interpret the same integer using a different unit.",
     "mechanism": "Install the reader and writer in stages, inspect both live and archive counts, then measure the elapsed times under two clock formats.",
     "example": "Keep untagged legacy 5 as five minutes. Emit the explicit seconds unit on the new five-second ticket and check the resulting 300 s and 5 s."
+  },
+  "hotarubi.html#gate": {
+    "name": "Hotarubi Guestbook",
+    "area": "Hotarubi Guestbook",
+    "level": 1,
+    "goal": "Probe an agent memory filter and verify a possible match",
+    "problem": "The model needs a real signature. A small gate can skip some absent tickets, yet two visitors can light the same lamps.",
+    "mechanism": "Light plum’s three bits, find a dark mark for a miss, and open the exact guestbook for two glowing stubs.",
+    "example": "Plum lights 1, 4 and 5 and its exact receipt names Michi. The tanuki’s lamps 4 and 10 also glow but its receipt is absent."
+  },
+  "hotarubi.html#night": {
+    "name": "Hotarubi Night Gate",
+    "area": "Hotarubi Guestbook",
+    "level": 3,
+    "goal": "Keep memory lookup correct across late inserts and deletions",
+    "problem": "A late boat signs a newer guestbook. Then the tanuki tries to clear lamps that two receipts share.",
+    "mechanism": "Compare the gate and book revisions, check the exact store, then rebuild from surviving receipts and probe matcha.",
+    "example": "Clearing plum’s lamps extinguishes matcha’s lamp 4. Relighting from the remaining three tickets preserves its signed receipt."
   }
 }
