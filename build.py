@@ -149,6 +149,11 @@ parcels = {key: json.loads((ROOT / 'src/parcels' / filename).read_text())
            for key, filename in [('data', 'traces.json'), ('lesson', 'lesson.json')]}
 (DIST / 'parcel-book.js').write_text('const ParcelBook = ' + json.dumps(parcels, ensure_ascii=False).replace('<', r'\u003c') + ';\n')
 shutil.copyfile(ROOT / 'examples/run_parcel_counters.py', DIST / 'examples/run_parcel_counters.py')
+carp = dict(rules=json.loads((ROOT / 'src/koinobori/rules.json').read_text()),
+            flow=json.loads((ROOT / 'src/letters/68.json').read_text()))
+(DIST / 'koinobori-book.js').write_text('const KoinoboriBook = ' + json.dumps(carp, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c') + ';\n')
+shutil.copyfile(ROOT / 'examples/koinobori_tailor.py', DIST / 'examples/koinobori_tailor.py')
+
 # Derive the code shown at each counter from the exact downloadable program.
 wish_script = ROOT / 'examples/tanabata_workshop.py'
 wish_lines = wish_script.read_text().splitlines()

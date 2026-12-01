@@ -1,0 +1,25 @@
+{
+  "example": "Koko needs the stock count and its slip ID. How does the same text occupy different amounts of model context?",
+  "stages": [
+    {
+      "label": "Count neighbors",
+      "detail": "Across three koi, two koko and one ko flags, k followed by o occurs eight times. The tiny loom learns ko first."
+    },
+    {
+      "label": "Freeze the seams",
+      "detail": "Two more learned tokens are koi and koko. Encoding the new word koikoko returns IDs 257 and 258."
+    },
+    {
+      "label": "Measure the bytes",
+      "detail": "猫 has UTF-8 bytes E7 8C AB. In cl100k_base they occupy three tokens. One o200k_base token contains the complete character."
+    },
+    {
+      "label": "Pack the evidence",
+      "detail": "The full literal envelope has 89 cl100k_base input tokens. A compact slip keeps the count and source, bringing the input to 76."
+    },
+    {
+      "label": "Reserve the reply",
+      "detail": "Keep eight spaces for the model’s answer. A 76-token input now fits the 84-space boat, with call c7 and its matching result intact."
+    }
+  ]
+}

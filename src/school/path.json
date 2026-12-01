@@ -663,6 +663,30 @@
       "type": "developer talk",
       "url": "https://www.youtube.com/watch?v=6t7YJcEFUIY",
       "learn": "Watch LangChain’s introduction to interrupt. Place the approval gate in the wish workshop and inspect the declined run."
+    },
+    "hf_bpe": {
+      "title": "Hugging Face LLM Course · Byte-pair encoding",
+      "type": "course lesson",
+      "url": "https://huggingface.co/learn/llm-course/en/chapter6/5",
+      "learn": "Count adjacent pairs while training, then use the learned merge order to encode an unseen word."
+    },
+    "sennrich_bpe": {
+      "title": "Neural Machine Translation of Rare Words with Subword Units",
+      "type": "research paper",
+      "url": "https://aclanthology.org/P16-1162/",
+      "learn": "Explain how a subword vocabulary can express a rare word through familiar pieces."
+    },
+    "openai_tiktoken": {
+      "title": "OpenAI · tiktoken",
+      "type": "first-party source code",
+      "url": "https://github.com/openai/tiktoken",
+      "learn": "Inspect a real byte-pair implementation, compare vocabulary IDs, and reconstruct a Japanese sign from individual token bytes."
+    },
+    "liang_tokenization": {
+      "title": "Stanford CS336 · Overview and tokenization",
+      "type": "video lecture",
+      "url": "https://www.youtube.com/watch?v=SQ3fZ1sAqXI",
+      "learn": "Follow Percy Liang from a text string to model input IDs, then try the same operation at the carp loom."
     }
   },
   "units": [
@@ -721,7 +745,11 @@
         "few_shot_brown",
         "valiant_icl",
         "hf_what_agent",
-        "ms_first_video"
+        "ms_first_video",
+        "hf_bpe",
+        "sennrich_bpe",
+        "liang_tokenization",
+        "openai_tiktoken"
       ],
       "labs": [
         {
@@ -739,6 +767,10 @@
         {
           "url": "furin.html#stand",
           "title": "Hear the same tune change labels at Fūrin Wind-Chime School"
+        },
+        {
+          "url": "koinobori.html#loom",
+          "title": "Train a token loom and pack a measured agent request at Koinobori Token Tailor"
         }
       ],
       "reading": {
@@ -983,7 +1015,9 @@
         "voyager_post",
         "longmemeval_v2",
         "lg_memory_scope",
-        "garg_icl"
+        "garg_icl",
+        "openai_tiktoken",
+        "hf_bpe"
       ],
       "labs": [
         {
@@ -997,6 +1031,10 @@
         {
           "url": "furin.html#stand",
           "title": "Recover the correct rehearsal page in a fresh session"
+        },
+        {
+          "url": "koinobori.html#loom",
+          "title": "Train a token loom and pack a measured agent request at Koinobori Token Tailor"
         }
       ],
       "reading": {

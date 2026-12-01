@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#263e51"><title>Koinobori Token Tailor · Miko Learning Town</title>
+  <link rel="icon" href="assets/paw.png"><link rel="stylesheet" href="koinobori.css"><link rel="stylesheet" href="learning-flow.css">
+  <script defer src="learning-flow.js"></script><script defer src="koinobori-book.js"></script>
+  <script defer src="koinobori-loom.js"></script><script defer src="koinobori-post.js"></script><script defer src="koinobori.js"></script><link rel="stylesheet" href="school-brief.css"><script defer src="school-guides.js"></script><script defer src="school-brief.js"></script><script defer src="course-ticket.js"></script>
+</head><body>
+<a class="skip" href="#loom">Skip to the loom</a>
+<header><a href="walk.html"><img src="assets/paw.png" alt=""> Miko Town</a><nav aria-label="Tailor navigation"><a href="school.html#unit/route-01">First agent school</a><a href="journey.html">Game trail</a></nav></header>
+<main id="loom">
+  <p class="eyebrow">Bakery Lane · Carp streamer festival</p><h1>Koinobori Token Tailor</h1>
+  <nav id="poles" aria-label="Tailor stations"></nav>
+  <div class="studio">
+    <aside class="postcard"><div class="art" id="mural" role="img"></div><p id="companion"></p></aside>
+    <section class="bench" aria-labelledby="station"><p class="eyebrow" id="where"></p><h2 id="station"></h2>
+      <p id="problem"></p><div class="goal"><b>What you’re learning</b><p id="objective"></p></div>
+      <div id="table"></div><p id="feedback" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+  <section class="sheet" id="free-loom" hidden><h2>Weave your own word</h2><p>Use the three seams you trained. Every other byte keeps its original ID in this tiny vocabulary.</p>
+    <label>A word for Michi’s streamer <input id="word" maxlength="64" value="koikoko" autocomplete="off"></label>
+    <div class="swatches" id="word-tiles" aria-live="polite"></div>
+  </section>
+  <section class="sheet" id="night-post" hidden aria-labelledby="post-title">
+    <p class="eyebrow">Pennant challenge · Cached token IDs</p><h2 id="post-title">The night post’s borrowed loom</h2>
+    <p>Koko stored two signs as gold-loom IDs. The night post reads indigo IDs. Try the old ribbon first, inspect what arrives, then send the same text safely.</p>
+    <div id="post-desk"></div>
+  </section>
+  <details class="sheet"><summary>See the flow, run the tokenizer and find the sources</summary>
+    <div id="diagram"></div>
+    <p>The sign and boat stations run byte-pair merges in your browser. Their small rulebooks contain every applicable native vocabulary entry for the supplied lines and preserve each encoding’s pre-token boundaries. For any other text, run the full native tokenizer below.</p>
+    <pre>python -m pip install tiktoken==0.14.0
+python koinobori_tailor.py --text "猫"</pre>
+    <p>The first native run downloads the public vocabularies. The boat measures the literal JSON displayed here. A hosted API can add its own chat formatting, tool schemas and other input.</p>
+    <p>To see what happens after encoding, train a model at <a href="teahouse.html#counter">Koko’s Token Teahouse</a>.</p><p><a href="examples/koinobori_tailor.py" download>Download the Python tokenizer lab</a> · <a href="field-note-68.html">Read the tailor’s field letter</a></p>
+    <ul><li>Work through pair frequency and the order of learned merges. <a href="https://huggingface.co/learn/llm-course/en/chapter6/5">Hugging Face LLM Course, chapter 6</a></li>
+    <li>See why subword units helped translation systems handle rare words. <a href="https://aclanthology.org/P16-1162/">Sennrich, Haddow and Birch, ACL 2016</a></li>
+    <li>Follow the byte-level implementation and compare real token vocabularies. <a href="https://github.com/openai/tiktoken">OpenAI’s tiktoken</a> · <a href="https://www.youtube.com/watch?v=SQ3fZ1sAqXI">Percy Liang’s Stanford CS336 tokenization lecture</a></li></ul>
+  </details>
+</main></body></html>

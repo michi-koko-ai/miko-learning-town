@@ -2131,5 +2131,14 @@
     "problem": "Koko declines a wish, yet two stars appear. A copied approval envelope can also stamp the same wish twice.",
     "mechanism": "Rearrange the graph counter, approve or decline one pending SDK call, and compare SQLite receipts after reopening the same saved state.",
     "example": "The early graph stamp leaves two rows after a decline. Guarding the write leaves zero. On repeated SDK approval, a stable wish key returns S-1 twice and keeps one row."
+  },
+  "koinobori.html#loom": {
+    "name": "Koinobori Token Tailor",
+    "area": "Koinobori Token Tailor",
+    "level": 0,
+    "goal": "Learn how a tokenizer represents text and how an agent harness budgets actual input tokens.",
+    "problem": "A seven-letter name must fit two cloth pieces. Later, a bakery request must carry both its observation and source slip across an 84-token bridge.",
+    "mechanism": "Train three byte-pair merges, reconstruct a Japanese sign under two encodings, and change the contents of a measured agent envelope.",
+    "example": "猫 is three tokens with cl100k_base and one with o200k_base. A compact stock envelope occupies 76 cl100k_base tokens, leaving eight spaces for a reply."
   }
 }

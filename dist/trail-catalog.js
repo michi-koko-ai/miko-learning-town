@@ -367,6 +367,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Koinobori Token Tailor', 'Byte-pair tokenization and evidence-preserving context budgets', 'Koinobori Token Tailor', 0,
+      ['Foundations', 'Harnesses'], 'koinobori.html#loom', () => raw('miko-koinobori-v1/stamp/loom') === true);
     add('Tanabata Wish Workshop', 'Runtime interrupts, approvals and idempotent effects', 'Tanabata Wish Workshop', 2,
       ['Harnesses', 'Serving'], 'tanabata.html#tree', () => raw('miko-tanabata-v1/stamp/tree') === true);
     add('Tengu Ledger Dungeon', 'Direct, parallel and programmatic tool calling', 'Tengu Ledger Dungeon', 1,
