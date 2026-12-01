@@ -18,7 +18,8 @@
         "problem": "Yesterday’s envelope may name the wrong desk. Build a helper that reads the register and can show the delivery receipt.",
         "course": "ms_agent_uses",
         "companion": "fsdl_augmented",
-        "check": "Identify the model proposal, the checked tool call, and the receipt that proves the pastry arrived."
+        "check": "Identify the model proposal, the checked tool call, and the receipt that proves the pastry arrived.",
+        "bridge": "guild.html#ferry"
       }
     },
     {
@@ -39,7 +40,8 @@
         "problem": "The customer changes desks, then the worker restarts. Decide which update belongs to this order and which facts the next turn should receive.",
         "course": "langgraph_academy",
         "companion": "memgpt",
-        "check": "Recover one reservation after an interruption, then test the sold-out branch without inventing a booking."
+        "check": "Recover one reservation after an interruption, then test the sold-out branch without inventing a booking.",
+        "bridge": "guild.html#ticket"
       }
     },
     {
@@ -60,7 +62,8 @@
         "problem": "Three runners share a queue. Assign independent deliveries and reconcile the receipts when one runner retries.",
         "course": "berkeley_f25",
         "companion": "anthropic_research_crew",
-        "check": "Race one runner against a crew on the same orders. Explain one gain, one coordination cost, and how you handled a repeated action."
+        "check": "Race one runner against a crew on the same orders. Explain one gain, one coordination cost, and how you handled a repeated action.",
+        "bridge": "guild.html#scouts"
       }
     },
     {
@@ -81,7 +84,8 @@
         "problem": "A faster helper loses an order on a difficult case. Track the failing revision and measure what an extra attempt costs.",
         "course": "berkeley_advanced",
         "companion": "agents_that_matter",
-        "check": "Test the exact candidate on an unseen case. Use a failure trace and a cost measurement to defend your release decision."
+        "check": "Test the exact candidate on an unseen case. Use a failure trace and a cost measurement to defend your release decision.",
+        "bridge": "guild.html#memory"
       }
     }
   ],
@@ -1063,6 +1067,18 @@
       "type": "research talk",
       "url": "https://www.youtube.com/watch?v=DNYhF2PvBJY",
       "learn": "Explore the cost of structured generation when a serving engine handles many active requests. Compare the problem with the town’s three-label experiment."
+    },
+    "guild_adk": {
+      "title": "Google ADK · Evaluation criteria",
+      "type": "SDK guide",
+      "url": "https://adk.dev/evaluate/criteria/",
+      "learn": "Compare exact, in-order and any-order tool trajectories with an independent receiver check. Open the six recorded guild runs to see where their answers differ."
+    },
+    "guild_transfer": {
+      "title": "Repeated testing produces superior transfer of learning relative to repeated studying",
+      "type": "learning science paper",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20804289/",
+      "learn": "Andrew Butler tested whether learners could apply studied material to new questions. At the guild, explain a decision about a changed job slip after practicing the mechanism."
     }
   },
   "units": [
@@ -1169,6 +1185,10 @@
         {
           "url": "koinobori.html#loom",
           "title": "Train a token loom and pack a measured agent request at Koinobori Token Tailor"
+        },
+        {
+          "url": "guild.html#ferry",
+          "title": "Find the ferry at the Pawprint Bridge Guild"
         }
       ],
       "reading": {
@@ -1514,6 +1534,10 @@
         {
           "url": "washi.html#archive",
           "title": "Test how a heading changes a stored passage embedding"
+        },
+        {
+          "url": "guild.html#memory",
+          "title": "Guard the tea ledger at the Pawprint Bridge Guild"
         }
       ],
       "reading": {
@@ -1632,7 +1656,9 @@
         "agents_that_matter",
         "expel_experiences",
         "cs25_generalists",
-        "voyager"
+        "voyager",
+        "guild_adk",
+        "guild_transfer"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -1654,6 +1680,22 @@
         {
           "url": "yukimi.html#pavilion",
           "title": "Compare repeated runs and ring the two bells at Yukimi Snow-Globe Pavilion"
+        },
+        {
+          "url": "guild.html#ferry",
+          "title": "Find the ferry at the Pawprint Bridge Guild"
+        },
+        {
+          "url": "guild.html#ticket",
+          "title": "Recover the parcel at the Pawprint Bridge Guild"
+        },
+        {
+          "url": "guild.html#scouts",
+          "title": "Join the two scouts at the Pawprint Bridge Guild"
+        },
+        {
+          "url": "guild.html#memory",
+          "title": "Guard the tea ledger at the Pawprint Bridge Guild"
         }
       ],
       "question": "How can you tell whether a change really helped?"
@@ -1736,6 +1778,10 @@
         {
           "title": "Direct the two-turn handoff at Kagura Mask Stage",
           "url": "kagura.html#stage"
+        },
+        {
+          "url": "guild.html#scouts",
+          "title": "Join the two scouts at the Pawprint Bridge Guild"
         }
       ],
       "reading": {
@@ -1885,6 +1931,10 @@
         {
           "url": "aizome.html#house",
           "title": "Recover a finished sibling write in a real SQLite checkpoint"
+        },
+        {
+          "url": "guild.html#ticket",
+          "title": "Recover the parcel at the Pawprint Bridge Guild"
         }
       ],
       "reading": {

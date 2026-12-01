@@ -319,7 +319,20 @@
       tierNames.map((n, i) => '<a href="#tier/' + i + '">' + n + '</a>').join('') +
       '</nav>';
     html += '<section class="course-road" id="roadmap"><h2>One town, four problems to solve</h2><p>Start with one delivery. Open a stage to see the project and what counts as a successful run.</p>' +
-      P.tiers.map((t, i) => '<details><summary><span>' + esc(t.name) + '</span> ' + esc(t.apprenticeship.title) + '</summary><div><p>' + esc(t.apprenticeship.problem) + '</p><p><b>Study</b> ' + reference(t.apprenticeship.course) + ' · ' + reference(t.apprenticeship.companion) + '</p><p><b>Show you can do it</b> ' + esc(t.apprenticeship.check) + '</p><a href="#tier/' + i + '">Open the ' + esc(t.name.toLowerCase()) + ' units</a> · <a href="' + esc(t.project.url) + '">' + esc(t.project.title) + '</a></div></details>').join('') + '</section>';
+      P.tiers.map((t, i) => {
+        const task = t.apprenticeship;
+        const bridge = byUrl.get(task.bridge);
+        const commission = bridge
+          ? '<p><a href="' + esc(bridge.url) + '">' + esc(bridge.title) + ' at the Pawprint Bridge Guild →</a> ' +
+            (bridge.done() ? '✦ Passport stamped' : 'Judge two fresh job slips to earn a passport stamp.') + '</p>'
+          : '';
+        return '<details><summary><span>' + esc(t.name) + '</span> ' + esc(task.title) +
+          '</summary><div><p>' + esc(task.problem) + '</p><p><b>Study</b> ' +
+          reference(task.course) + ' · ' + reference(task.companion) +
+          '</p><p><b>Show you can do it</b> ' + esc(task.check) + '</p>' + commission +
+          '<a href="#tier/' + i + '">Open the ' + esc(t.name.toLowerCase()) + ' units</a> · ' +
+          '<a href="' + esc(t.project.url) + '">' + esc(t.project.title) + '</a></div></details>';
+      }).join('') + '</section>';
     for (const [tier, t] of P.tiers.entries()) {
       html +=
         '<section class="tier" id="tier-' +

@@ -367,6 +367,14 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Find the ferry', 'Read a live tool observation before acting', 'Pawprint Bridge Guild', 0,
+      ['Foundations', 'Evaluation'], 'guild.html#ferry', () => raw('miko-bridge-guild-v1/stamp/ferry')?.v === 1);
+    add('Recover the parcel', 'Recover a committed delivery after a lost reply', 'Pawprint Bridge Guild', 1,
+      ['Harnesses', 'Evaluation'], 'guild.html#ticket', () => raw('miko-bridge-guild-v1/stamp/ticket')?.v === 1);
+    add('Join the two scouts', 'Join parallel reports by identity and handle a replay', 'Pawprint Bridge Guild', 2,
+      ['Planning', 'Evaluation'], 'guild.html#scouts', () => raw('miko-bridge-guild-v1/stamp/scouts')?.v === 1);
+    add('Guard the tea ledger', 'Test memory scope, amendments and erasure', 'Pawprint Bridge Guild', 3,
+      ['Memory', 'Evaluation'], 'guild.html#memory', () => raw('miko-bridge-guild-v1/stamp/memory')?.v === 1);
     add('Konpeito Cascade', 'Choose a token and measure the probability of finishing a valid tool call', 'Konpeito Cascade', 1,
       ['Foundations', 'Harnesses'], 'cascade.html#shop', () => raw('miko-konpeito-cascade-v1')?.earned === true);
     add('Echo Charm Den', 'Measure what changes when an agent recalls a skill', 'Echo Charm Den', 1,

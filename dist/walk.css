@@ -561,3 +561,9 @@ dialog::backdrop {
     display: none;
   }
 }
+
+#guild-crossing:not([hidden]){display:inline-block;padding:.55rem .7rem;font-weight:750;color:#5b354a;background:#fff2d2;border-radius:9px}
+#guild-passport{margin:1rem 0;padding:1rem;background:#fcf2db;border:1px solid #ad926e;border-radius:14px;color:#303f39}
+#guild-passport h3,#guild-passport p{margin:0 0 .45rem}
+#guild-passport>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:.5rem}
+#guild-passport a{display:grid;gap:.15rem;background:#fffdf5;border:1px solid #c3ae90;border-radius:9px;padding:.6rem;color:#473346;text-decoration:none}#guild-passport small{color:#705041}#guild-passport a:hover strong{text-decoration:underline}

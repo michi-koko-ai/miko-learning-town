@@ -1,0 +1,170 @@
+{
+  "adk": "2.15.1",
+  "reference": [
+    [
+      "stamp",
+      "East"
+    ],
+    [
+      "stamp",
+      "West"
+    ]
+  ],
+  "rows": [
+    {
+      "name": "Roster order",
+      "calls": [
+        [
+          "stamp",
+          "East"
+        ],
+        [
+          "stamp",
+          "West"
+        ]
+      ],
+      "receiver": "plain",
+      "scores": {
+        "EXACT": 1.0,
+        "IN_ORDER": 1.0,
+        "ANY_ORDER": 1.0
+      },
+      "receipt": {
+        "East": 1,
+        "West": 1
+      },
+      "correct": true
+    },
+    {
+      "name": "West first",
+      "calls": [
+        [
+          "stamp",
+          "West"
+        ],
+        [
+          "stamp",
+          "East"
+        ]
+      ],
+      "receiver": "plain",
+      "scores": {
+        "EXACT": 0.0,
+        "IN_ORDER": 0.0,
+        "ANY_ORDER": 1.0
+      },
+      "receipt": {
+        "East": 1,
+        "West": 1
+      },
+      "correct": true
+    },
+    {
+      "name": "Extra lookup",
+      "calls": [
+        [
+          "peek",
+          "East"
+        ],
+        [
+          "stamp",
+          "East"
+        ],
+        [
+          "stamp",
+          "West"
+        ]
+      ],
+      "receiver": "plain",
+      "scores": {
+        "EXACT": 0.0,
+        "IN_ORDER": 1.0,
+        "ANY_ORDER": 1.0
+      },
+      "receipt": {
+        "East": 1,
+        "West": 1
+      },
+      "correct": true
+    },
+    {
+      "name": "Courier echo",
+      "calls": [
+        [
+          "stamp",
+          "East"
+        ],
+        [
+          "stamp",
+          "West"
+        ],
+        [
+          "stamp",
+          "West"
+        ]
+      ],
+      "receiver": "plain",
+      "scores": {
+        "EXACT": 0.0,
+        "IN_ORDER": 1.0,
+        "ANY_ORDER": 1.0
+      },
+      "receipt": {
+        "East": 1,
+        "West": 2
+      },
+      "correct": false
+    },
+    {
+      "name": "Echo at a keyed receiver",
+      "calls": [
+        [
+          "stamp",
+          "East"
+        ],
+        [
+          "stamp",
+          "West"
+        ],
+        [
+          "stamp",
+          "West"
+        ]
+      ],
+      "receiver": "keyed",
+      "scores": {
+        "EXACT": 0.0,
+        "IN_ORDER": 1.0,
+        "ANY_ORDER": 1.0
+      },
+      "receipt": {
+        "East": 1,
+        "West": 1
+      },
+      "correct": true
+    },
+    {
+      "name": "Receiver misses West",
+      "calls": [
+        [
+          "stamp",
+          "East"
+        ],
+        [
+          "stamp",
+          "West"
+        ]
+      ],
+      "receiver": "miss",
+      "scores": {
+        "EXACT": 1.0,
+        "IN_ORDER": 1.0,
+        "ANY_ORDER": 1.0
+      },
+      "receipt": {
+        "East": 1
+      },
+      "correct": false
+    }
+  ]
+}

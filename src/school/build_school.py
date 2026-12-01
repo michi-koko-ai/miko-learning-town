@@ -64,6 +64,9 @@ def build_school(script_tags, trail):
         study = tier["study"]
         if study["source"] not in path["sources"] or not any(u["id"] == study["unit"] and u["tier"] == level for u in path["units"]):
             raise ValueError(f"Invalid course or practice unit in {tier['name']}")
+        bridge = tier["apprenticeship"]["bridge"]
+        if bridge not in briefs or briefs[bridge]["level"] != level:
+            raise ValueError(f"Unknown guild commission for {tier['name']}")
         if tier.get("project") and tier["project"]["url"] not in briefs:
             raise ValueError(f"Unknown tier project for {tier['name']}")
     placements, routes = {}, {}

@@ -5,6 +5,7 @@
     atlas = $('atlas');
   const all = TownTrail.collect(JSON.parse($('trail-quests').textContent)),
     town = W.build(all);
+  const guild = all.filter((e) => e.url.startsWith('guild.html#')).sort((a, b) => a.level - b.level);
   const clean = (s) =>
     String(s).replace(
       /[&<>"']/g,
@@ -91,6 +92,13 @@
     window.SchoolBrief?.arrival(room(),e);
     const a = $('door-enter');
     a.href = W.entryLink(e.url);
+    const crossing = $('guild-crossing');
+    const commission = bridge && guild[room().grade];
+    if (crossing) crossing.hidden = !commission;
+    if (crossing && commission) {
+      crossing.href = W.entryLink(commission.url, e.url);
+      crossing.textContent = 'Guild trial · ' + commission.title;
+    }
     a.textContent = bridge
       ? 'Play bridge lesson'
       : e.url === 'playhouse.html#bakery'
@@ -415,6 +423,13 @@
           .toLowerCase()
           .includes(query),
     );
+    const album = $('guild-passport');
+    if (album) album.hidden = mapFilter !== 'stamps' || !guild.length;
+    if (album && !album.hidden) {
+      album.innerHTML = '<h3>Pawprint Bridge Guild</h3><p>Each stamp records an agent problem you solved on two new job slips.</p><div>' + guild.map((e) =>
+        '<a href="' + W.entryLink(e.url) + '"><small>' + W.ranks[e.level] + (e.done() ? ' · ✦ Stamp earned' : ' · Open commission') + '</small><strong>' + clean(e.title) + '</strong><span>' + clean(W.concept(e)) + '</span></a>'
+      ).join('') + '</div>';
+    }
     $('atlas-results').innerHTML =
       '<p>' +
       hits.length +

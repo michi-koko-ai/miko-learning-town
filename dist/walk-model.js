@@ -175,6 +175,10 @@ const WalkTown = (() => {
     'clocktower.html#bell': 'Worker leases and fencing tokens',
     'origami.html#pier': 'Chat templates and reply boundaries',
     'dojo.html#mat': 'Learning a model’s action policy from demonstrations',
+    'guild.html#ferry': 'Read a live tool observation before acting',
+    'guild.html#ticket': 'Recover a committed delivery after a lost reply',
+    'guild.html#scouts': 'Join parallel reports by identity and handle a replay',
+    'guild.html#memory': 'Test memory scope, amendments and erasure',
     'cascade.html#shop': 'How token masks change the odds of a finished tool call',
     'echoden.html#den': 'When a remembered skill helps or harms a new case',
     'ribbon.html#post': 'When a correction reaches a running agent and which effects remain',
@@ -318,9 +322,9 @@ const WalkTown = (() => {
   function concept(entry) {
     return focus[entry.url] || entry.topic.split(/[·,]/)[0];
   }
-  function entryLink(path) {
+  function entryLink(path, street = path) {
     const [file, hash] = path.split('#');
-    return file + '?street=' + encodeURIComponent(path) + '#' + hash;
+    return file + '?street=' + encodeURIComponent(street) + '#' + hash;
   }
   return { districts, ranks, backgrounds, bridges, focus, build, arrive, concept, entryLink };
 })();

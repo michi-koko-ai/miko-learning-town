@@ -2,6 +2,16 @@
 
 **First time in town? [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/) and choose “Build my first delivery agent.”** Michi has a pastry and yesterday’s address. Try the model on its own, connect its tools, and use a saved slip to finish the order. Then follow a clue with Koko, build the bakery agent in Python, and choose the next stage from the [four-stage study map](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap). [Field letter](field-notes/77-kokos-changing-address.md) · [Gameplay](proof/delivery.mp4).
 
+[Earn a field stamp at the Pawprint Bridge Guild](https://michi-koko-ai.github.io/miko-learning-town/guild.html#ferry). Move the ferry, lose a parcel receipt, race two scouts and mend a tea ledger. Each bridge asks you to prove what reached the passenger or receiver. Open **My passport** on Bakery Lane for your four commissions and download your finished field notes from the guild. [Field letter](field-notes/86-the-fox-who-always-said-done.md) · [Python and Google ADK experiment](dist/examples/guild_receipts.py) · [Gameplay](proof/guild.mp4).
+
+<details><summary>Pawprint Bridge Guild artwork</summary>
+
+The [guild illustration](dist/assets/pawprint-bridge-guild.webp) was generated with ImageGen.
+
+> Original cozy Japanese anime storybook watercolor and gouache environment, landscape 3:2, a little bridge inspector guild on an arched pale stone footbridge in a charming mountain cat town at blue hour. Warm copper lanterns and ropes, a small cedar counter with a paper passport album showing four blank circular stamp spaces, a red ink pad and tiny wooden stamp. On the left Michi, an expressive cream calico with ginger patches in a plum travel jacket, holds a little punched ferry ticket. On the right Koko, a charcoal tabby with a green neckerchief, rings a small brass bell. A tiny round fox spirit wearing a leaf cap peeks out from behind a sign whose face is turned away. Visible stream, rooftops, moon and peach orchard beyond, indigo, moss, apricot, honey highlights. Clear distinct silhouettes, welcoming playful mood, keep cats and counter inside center crop. No lettering, numbers, logos, labels or rendered interface.
+
+</details>
+
 [Wind the crank at Konpeito Cascade](https://michi-koko-ai.github.io/miko-learning-town/cascade.html#shop). Catch sugar stars, tune a wooden fork, and stamp pickup labels one measured SmolLM2 token at a time. [Field letter](field-notes/85-the-fork-that-favored-red.md) · [CPU experiment](dist/examples/measure_cascade.py) · [Playthrough](proof/cascade.mp4).
 
 <details><summary>Konpeito Cascade artwork</summary>

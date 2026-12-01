@@ -1,0 +1,10 @@
+{
+  "example":"Two stampers promise to visit East and West once each. Both show the same three tool calls. Did they leave the same shelf?",
+  "stages":[
+    {"label":"Request","detail":"Koko needs one East stamp and one West stamp. Record both expected counts before the couriers run."},
+    {"label":"Replay","detail":"Each stamper calls East, West and West again. Google ADK gives both traces 0 for exact matching, 1 for in-order matching and 1 for any-order matching."},
+    {"label":"Count","detail":"The plain receiver stores East 1 and West 2. The receiver with a unique gate key stores East 1 and West 1."},
+    {"label":"Drop","detail":"A third receiver loses the West write. Its courier follows the two reference calls exactly. All three sequence scores are 1, and only East appears on the shelf."},
+    {"label":"Judge","detail":"Treat call order and the final shelf as separate observations. Let Koko cross when the evidence meets the rule for her particular job."}
+  ]
+}

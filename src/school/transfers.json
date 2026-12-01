@@ -314,5 +314,9 @@
   "cascade.html": {
     "problem": "An agent can emit a schema-valid recipient while routing a parcel to the wrong person.",
     "transfer": "Measure how a decoding rule changes complete tool arguments. Read the current order to narrow the choices and verify the recipient at handoff."
+  },
+  "guild.html": {
+    "problem": "A support helper reports success even if it used yesterday’s data, retried a finished operation or changed the wrong account.",
+    "transfer": "Write down the result the user should receive. Change one input, run two valid implementations and a deliberately faulty one, then check the receiver’s state on a fresh case."
   }
 }

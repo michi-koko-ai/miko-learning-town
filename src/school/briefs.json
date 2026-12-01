@@ -2293,5 +2293,41 @@
     "problem": "A bakery press seals only valid guest names, but changing its spill chutes also changes which names appear. A perfectly legal name can belong to the wrong guest.",
     "mechanism": "Catch a tray of possible token paths, tune its first fork to match the finished labels, and compare local masking with future-weighted decoding using a measured language model.",
     "example": "Of twenty raw stars, two finish red and six finish blue. The original fork picks red twelve times. Closing the spill chutes keeps twelve red, while matching the original finished mix requires five red out of twenty."
+  },
+  "guild.html#ferry": {
+    "name": "Find the ferry",
+    "area": "Pawprint Bridge Guild",
+    "level": 0,
+    "goal": "Read a live tool observation before acting.",
+    "problem": "Yesterday’s sign still names Plum. If you send Koko there after the ferry moves, she misses the boat.",
+    "mechanism": "Give the helper a goal, let its model propose a board lookup, and have its harness run that tool. The runtime passes the reply back for the next decision.",
+    "example": "Move the ferry from Plum to Willow and the board reader changes the announcement. Suspend service and it tells Koko to wait."
+  },
+  "guild.html#ticket": {
+    "name": "Recover the parcel",
+    "area": "Pawprint Bridge Guild",
+    "level": 1,
+    "goal": "Recover a committed delivery after a lost reply.",
+    "problem": "Koko put the parcel on the shelf before the reply vanished. Retrying can make a second parcel.",
+    "mechanism": "Resume the pending request with its original operation key and compare the receiver’s shelf with all requested tickets.",
+    "example": "P7 is already on the shelf. Reusing P7’s key returns its receipt. When a different order P8 arrives, give it a separate key."
+  },
+  "guild.html#scouts": {
+    "name": "Join the two scouts",
+    "area": "Pawprint Bridge Guild",
+    "level": 2,
+    "goal": "Join parallel reports by identity and handle a replay.",
+    "problem": "Two scouts come home in a different order, and a crow carries an extra copy of one report.",
+    "mechanism": "Name each grove at dispatch, file results under the reporting scout’s identity and count a replay once.",
+    "example": "East found two baskets, West six. When West arrives first, the correct board still reads East 2 and West 6."
+  },
+  "guild.html#memory": {
+    "name": "Guard the tea ledger",
+    "area": "Pawprint Bridge Guild",
+    "level": 3,
+    "goal": "Test memory scope, amendments and erasure.",
+    "problem": "A guest shares Koko’s nickname. A helper can serve the wrong tea or revive a forgotten preference.",
+    "mechanism": "Start with a known recall. Change one guest or one note, then check which answers should change and which should stay the same.",
+    "example": "Nori orders mint. Koko should still get barley. If Koko changes her own order to plum, her next cup should be plum."
   }
 }
