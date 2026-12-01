@@ -175,6 +175,7 @@ const WalkTown = (() => {
     'clocktower.html#bell': 'Worker leases and fencing tokens',
     'origami.html#pier': 'Chat templates and reply boundaries',
     'dojo.html#mat': 'Learning a model’s action policy from demonstrations',
+    'hojicha.html#windows': 'Who runs this tool and which result belongs on the return tray?',
     'yoriai.html#council': 'Can three scouts agree on the wrong stage, and which inspection would settle it?',
     'noren.html#stall': 'Which tool fields identify the same lunchbox after a belt turn?',
     'hoshi.html#grove': 'When should an agent act on a future intention?',

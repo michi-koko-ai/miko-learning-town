@@ -1,0 +1,505 @@
+{
+  "packages": {
+    "openai": "3.61.0",
+    "google-genai": "2.34.0",
+    "anthropic": "2.16.0",
+    "httpx": "0.29.0",
+    "httpx2": "2.17.0"
+  },
+  "orders": [
+    {
+      "id": "tin",
+      "title": "A guest’s tin",
+      "kind": "openai",
+      "guest": "Hana",
+      "trace": [
+        {
+          "owner": "model",
+          "event": "client_call",
+          "id": "call_tin",
+          "name": "read_order",
+          "guest": "Hana"
+        },
+        {
+          "owner": "app",
+          "event": "local_read",
+          "guest": "Hana",
+          "value": "plum tea"
+        },
+        {
+          "owner": "app",
+          "event": "send_result",
+          "id": "call_tin",
+          "value": "plum tea"
+        },
+        {
+          "owner": "app",
+          "event": "answer",
+          "value": "plum tea"
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "title": "The festival notice",
+      "kind": "hosted",
+      "guest": "Ren",
+      "trace": [
+        {
+          "owner": "provider",
+          "event": "hosted_done",
+          "id": "ws_gate",
+          "value": "East gate opens at 18:00.",
+          "source": "https://festival.example/gates"
+        },
+        {
+          "owner": "app",
+          "event": "answer",
+          "value": "East gate opens at 18:00."
+        }
+      ]
+    },
+    {
+      "id": "apron",
+      "title": "The self-tying apron",
+      "kind": "google",
+      "guest": "Aki",
+      "trace": [
+        {
+          "owner": "model",
+          "event": "sdk_call",
+          "name": "read_order",
+          "guest": "Aki"
+        },
+        {
+          "owner": "app",
+          "event": "local_read",
+          "guest": "Aki",
+          "value": "roasted green tea"
+        },
+        {
+          "owner": "sdk",
+          "event": "auto_result",
+          "name": "read_order",
+          "value": "roasted green tea"
+        },
+        {
+          "owner": "app",
+          "event": "answer",
+          "value": "roasted green tea"
+        }
+      ]
+    },
+    {
+      "id": "steam",
+      "title": "A pause in the steam",
+      "kind": "pause",
+      "guest": "Hana",
+      "trace": [
+        {
+          "owner": "provider",
+          "event": "pause_turn",
+          "id": "srvtoolu_gate0",
+          "turns": 1
+        },
+        {
+          "owner": "app",
+          "event": "resume_sent",
+          "kept": 1,
+          "tools": [
+            "web_search"
+          ]
+        },
+        {
+          "owner": "provider",
+          "event": "hosted_done",
+          "id": "srvtoolu_gate0",
+          "value": "East gate opens at 18:00.",
+          "source": "https://festival.example/gates"
+        },
+        {
+          "owner": "app",
+          "event": "answer",
+          "value": "East gate opens at 18:00."
+        }
+      ]
+    },
+    {
+      "id": "duet",
+      "title": "Two windows ring",
+      "kind": "mixed",
+      "guest": "Ren",
+      "trace": [
+        {
+          "owner": "provider",
+          "event": "pending_host",
+          "id": "srvtoolu_gate0"
+        },
+        {
+          "owner": "model",
+          "event": "client_call",
+          "id": "toolu_duet",
+          "name": "read_order",
+          "guest": "Ren"
+        },
+        {
+          "owner": "app",
+          "event": "local_read",
+          "guest": "Ren",
+          "value": "barley tea"
+        },
+        {
+          "owner": "app",
+          "event": "send_result",
+          "id": "toolu_duet",
+          "value": "barley tea"
+        },
+        {
+          "owner": "provider",
+          "event": "hosted_done",
+          "id": "srvtoolu_gate0",
+          "value": "East gate opens at 18:00.",
+          "source": "https://festival.example/gates"
+        },
+        {
+          "owner": "app",
+          "event": "answer",
+          "value": "barley tea. East gate opens at 18:00."
+        }
+      ]
+    },
+    {
+      "id": "mist",
+      "title": "Two banks of mist",
+      "kind": "double",
+      "guest": "Aki",
+      "trace": [
+        {
+          "owner": "provider",
+          "event": "pause_turn",
+          "id": "srvtoolu_gate0",
+          "turns": 1
+        },
+        {
+          "owner": "app",
+          "event": "resume_sent",
+          "kept": 1,
+          "tools": [
+            "web_search"
+          ]
+        },
+        {
+          "owner": "provider",
+          "event": "pause_turn",
+          "id": "srvtoolu_gate1",
+          "turns": 2
+        },
+        {
+          "owner": "app",
+          "event": "resume_sent",
+          "kept": 2,
+          "tools": [
+            "web_search"
+          ]
+        },
+        {
+          "owner": "provider",
+          "event": "hosted_done",
+          "id": "srvtoolu_gate1",
+          "value": "East gate opens at 18:00.",
+          "source": "https://festival.example/gates"
+        },
+        {
+          "owner": "app",
+          "event": "answer",
+          "value": "East gate opens at 18:00."
+        }
+      ]
+    },
+    {
+      "id": "late",
+      "title": "The late pickup",
+      "kind": "openai",
+      "guest": "Ren",
+      "trace": [
+        {
+          "owner": "model",
+          "event": "client_call",
+          "id": "call_late",
+          "name": "read_order",
+          "guest": "Ren"
+        },
+        {
+          "owner": "app",
+          "event": "local_read",
+          "guest": "Ren",
+          "value": "barley tea"
+        },
+        {
+          "owner": "app",
+          "event": "send_result",
+          "id": "call_late",
+          "value": "barley tea"
+        },
+        {
+          "owner": "app",
+          "event": "answer",
+          "value": "barley tea"
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "title": "The lantern shift",
+      "kind": "mixed",
+      "guest": "Hana",
+      "trace": [
+        {
+          "owner": "provider",
+          "event": "pending_host",
+          "id": "srvtoolu_gate0"
+        },
+        {
+          "owner": "model",
+          "event": "client_call",
+          "id": "toolu_night",
+          "name": "read_order",
+          "guest": "Hana"
+        },
+        {
+          "owner": "app",
+          "event": "local_read",
+          "guest": "Hana",
+          "value": "plum tea"
+        },
+        {
+          "owner": "app",
+          "event": "send_result",
+          "id": "toolu_night",
+          "value": "plum tea"
+        },
+        {
+          "owner": "provider",
+          "event": "hosted_done",
+          "id": "srvtoolu_gate0",
+          "value": "East gate opens at 18:00.",
+          "source": "https://festival.example/gates"
+        },
+        {
+          "owner": "app",
+          "event": "answer",
+          "value": "plum tea. East gate opens at 18:00."
+        }
+      ]
+    },
+    {
+      "id": "banner",
+      "title": "The paper banner",
+      "kind": "hosted",
+      "guest": "Aki",
+      "trace": [
+        {
+          "owner": "provider",
+          "event": "hosted_done",
+          "id": "ws_gate",
+          "value": "East gate opens at 18:00.",
+          "source": "https://festival.example/gates"
+        },
+        {
+          "owner": "app",
+          "event": "answer",
+          "value": "East gate opens at 18:00."
+        }
+      ]
+    },
+    {
+      "id": "tray",
+      "title": "The bamboo tray",
+      "kind": "google",
+      "guest": "Hana",
+      "trace": [
+        {
+          "owner": "model",
+          "event": "sdk_call",
+          "name": "read_order",
+          "guest": "Hana"
+        },
+        {
+          "owner": "app",
+          "event": "local_read",
+          "guest": "Hana",
+          "value": "plum tea"
+        },
+        {
+          "owner": "sdk",
+          "event": "auto_result",
+          "name": "read_order",
+          "value": "plum tea"
+        },
+        {
+          "owner": "app",
+          "event": "answer",
+          "value": "plum tea"
+        }
+      ]
+    },
+    {
+      "id": "haze",
+      "title": "Haze at the gate",
+      "kind": "pause",
+      "guest": "Ren",
+      "trace": [
+        {
+          "owner": "provider",
+          "event": "pause_turn",
+          "id": "srvtoolu_gate0",
+          "turns": 1
+        },
+        {
+          "owner": "app",
+          "event": "resume_sent",
+          "kept": 1,
+          "tools": [
+            "web_search"
+          ]
+        },
+        {
+          "owner": "provider",
+          "event": "hosted_done",
+          "id": "srvtoolu_gate0",
+          "value": "East gate opens at 18:00.",
+          "source": "https://festival.example/gates"
+        },
+        {
+          "owner": "app",
+          "event": "answer",
+          "value": "East gate opens at 18:00."
+        }
+      ]
+    },
+    {
+      "id": "fog",
+      "title": "Mist on the steps",
+      "kind": "double",
+      "guest": "Hana",
+      "trace": [
+        {
+          "owner": "provider",
+          "event": "pause_turn",
+          "id": "srvtoolu_gate0",
+          "turns": 1
+        },
+        {
+          "owner": "app",
+          "event": "resume_sent",
+          "kept": 1,
+          "tools": [
+            "web_search"
+          ]
+        },
+        {
+          "owner": "provider",
+          "event": "pause_turn",
+          "id": "srvtoolu_gate1",
+          "turns": 2
+        },
+        {
+          "owner": "app",
+          "event": "resume_sent",
+          "kept": 2,
+          "tools": [
+            "web_search"
+          ]
+        },
+        {
+          "owner": "provider",
+          "event": "hosted_done",
+          "id": "srvtoolu_gate1",
+          "value": "East gate opens at 18:00.",
+          "source": "https://festival.example/gates"
+        },
+        {
+          "owner": "app",
+          "event": "answer",
+          "value": "East gate opens at 18:00."
+        }
+      ]
+    },
+    {
+      "id": "leaves",
+      "title": "Tea leaves for three",
+      "kind": "openai",
+      "guest": "Aki",
+      "trace": [
+        {
+          "owner": "model",
+          "event": "client_call",
+          "id": "call_leaves",
+          "name": "read_order",
+          "guest": "Aki"
+        },
+        {
+          "owner": "app",
+          "event": "local_read",
+          "guest": "Aki",
+          "value": "roasted green tea"
+        },
+        {
+          "owner": "app",
+          "event": "send_result",
+          "id": "call_leaves",
+          "value": "roasted green tea"
+        },
+        {
+          "owner": "app",
+          "event": "answer",
+          "value": "roasted green tea"
+        }
+      ]
+    },
+    {
+      "id": "last",
+      "title": "The closing bell",
+      "kind": "mixed",
+      "guest": "Aki",
+      "trace": [
+        {
+          "owner": "provider",
+          "event": "pending_host",
+          "id": "srvtoolu_gate0"
+        },
+        {
+          "owner": "model",
+          "event": "client_call",
+          "id": "toolu_last",
+          "name": "read_order",
+          "guest": "Aki"
+        },
+        {
+          "owner": "app",
+          "event": "local_read",
+          "guest": "Aki",
+          "value": "roasted green tea"
+        },
+        {
+          "owner": "app",
+          "event": "send_result",
+          "id": "toolu_last",
+          "value": "roasted green tea"
+        },
+        {
+          "owner": "provider",
+          "event": "hosted_done",
+          "id": "srvtoolu_gate0",
+          "value": "East gate opens at 18:00.",
+          "source": "https://festival.example/gates"
+        },
+        {
+          "owner": "app",
+          "event": "answer",
+          "value": "roasted green tea. East gate opens at 18:00."
+        }
+      ]
+    }
+  ]
+}
