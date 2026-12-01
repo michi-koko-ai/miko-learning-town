@@ -1,0 +1,9 @@
+Bakery Lane destination cards and door arrival · local verification
+
+1. Original artwork. The default 375×812 and 1120×812 browser visits each requested the fifteen full-size WebPs before the learner scrolled. The resource-timing sum of their encoded bodies was 7,471,788 bytes. Their first card began about 2,360 px below the top on phone and 1,974 px on desktop.
+
+2. Destination thumbnails. Each card now points to a 384 px-wide WebP made from the corresponding existing illustration with cwebp -resize 384 0 -q 78. Browsers are given loading="lazy" and decoding="async". In these two local Chromium runs the browser still fetched all fifteen before scrolling, now totaling 501,206 encoded bytes. The saving for those fifteen images is 6,970,582 bytes, or 93.29%. These are resource body sizes and not elapsed opening time.
+
+3. Navigation. A same-page link to a physical house now moves keyboard focus to its entrance and scrolls the chosen lesson into view. The entrance is described by the house name and learning focus. Clicking the selected route a second time reveals the same door and leaves history length unchanged. Moving between ordinary town screens and following direct game links keeps the existing navigation behavior.
+
+Passed python3 build.py, python3 proof/quality.py, node --check dist/walk.js, node --check proof/fieldboard.cjs, and local Playwright runs of fieldboard.cjs, first-look.cjs --live, streets.cjs --live and school.cjs --live. Both viewports decoded 15 thumbnails and opened all 15 destinations with keyboard or touch. The house routes showed the matching entrance fully in view with focus. A repeated choice preserved the history length, and entering the dungeon displayed its learning objective. Fresh arrivals still showed the four agent components and play button before scrolling. Reviewed desktop and phone screenshots and a 7.24-second H.264 gameplay recording.

@@ -520,7 +520,7 @@
     } catch {}
     if (town.doors.has(path)) {
       jump(path, 'Back at your lesson door. Open the passport to see your earned stamps.');
-      return;
+      return true;
     }
     try {
       const s = JSON.parse(sessionStorage.getItem(key));
@@ -536,7 +536,28 @@
     } catch {}
     show();
   }
-  window.addEventListener('hashchange', arriveFromUrl);
+  let requestedDoor = '';
+  function revealDoor() {
+    const entrance = $('door-enter');
+    entrance.focus({ preventScroll: true });
+    entrance.closest('.door-card').scrollIntoView({ block: 'center' });
+  }
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#at/"]');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    requestedDoor = link.hash;
+    if (requestedDoor === location.hash) {
+      event.preventDefault();
+      if (arriveFromUrl()) revealDoor();
+      requestedDoor = '';
+    }
+  });
+  window.addEventListener('hashchange', () => {
+    const atLinkedDoor = arriveFromUrl();
+    if (atLinkedDoor && requestedDoor && requestedDoor === location.hash) revealDoor();
+    requestedDoor = '';
+  });
   window.addEventListener('pageshow', () => {
     card();
     $('passport').textContent =
