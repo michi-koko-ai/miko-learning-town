@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#263f42" />
+    <title>Karakuri Repair Shop · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Wind a tiny courier with Michi and Koko, inspect the steps of a running AI agent and prove a repair on a fresh prop ticket."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="karakuri.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="karakuri.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a>
+      <nav>
+        <a href="walk.html?lesson=workbench">First agent</a
+        ><a href="#cabinet">Mystery cabinets</a>
+      </nav>
+    </header>
+    <main id="bench">
+      <div class="mast">
+        <div>
+          <small>Bakery Lane · Clockwork workshop</small>
+          <h1>Karakuri Repair Shop</h1>
+        </div>
+        <output id="seals">0 / 7 seals</output>
+      </div>
+      <p class="lead">
+        Koko’s courier brought back the wrong stage prop.
+        <strong
+          >You’ll learn to trace an agent and prove which part needs
+          repair.</strong
+        >
+        A ticket names the goal. Turn the key to see how the model, tool and
+        runtime handle it.
+      </p>
+      <details class="primer">
+        <summary>New to agents? See a working delivery first</summary>
+        <p>
+          A language model proposes the next action. The harness is the code
+          that checks the call, runs the tool and returns its result. The
+          runtime keeps the job going. This courier uses a scripted model and
+          local drawers.
+        </p>
+        <ol id="example"></ol>
+        <a href="walk.html?lesson=workbench"
+          >Build Koko’s first lunchbox agent</a
+        >
+      </details>
+      <nav id="repairs" aria-label="Choose a repair ticket"></nav>
+      <section class="worktop" aria-labelledby="case-title">
+        <div class="painting">
+          <img
+            src="assets/karakuri-repair.webp"
+            width="1280"
+            height="720"
+            alt="Michi and Koko repair a wind-up wooden courier between a model horn, a stamp press with drawers, and a blue casebook."
+          /><button
+            id="wind"
+            class="crank"
+            aria-label="Turn the winding key one step"
+          >
+            <span aria-hidden="true">↻</span> Wind key
+          </button>
+          <div class="pins" aria-label="Inspect a station">
+            <button data-station="horn">Model horn</button
+            ><button data-station="press">Harness press</button
+            ><button data-station="book">Runtime book</button>
+          </div>
+        </div>
+        <div class="job">
+          <small id="lesson-level"></small>
+          <h2 id="case-title"></h2>
+          <p id="ticket"></p>
+          <div class="flow" aria-label="The agent loop">
+            <span data-part="goal">Goal</span><b>→</b
+            ><span data-part="model">Model proposes</span><b>→</b
+            ><span data-part="harness">Harness checks</span><b>→</b
+            ><span data-part="tool">Tool returns a clue</span><b>↺</b>
+          </div>
+          <p class="rail" data-part="runtime">
+            Runtime carries the case through a shift change.
+          </p>
+          <p id="gears-read"></p>
+          <button id="all">Wind to the end</button>
+          <p id="machine-status" role="status"></p>
+        </div>
+      </section>
+      <section id="trace" class="slips">
+        <div class="section-title">
+          <div>
+            <small>Observed run</small>
+            <h2 id="trace-title">Ticket slips</h2>
+          </div>
+          <button id="unfilter" hidden>Show every station</button>
+        </div>
+        <p>
+          Pin the slip that explains the outcome. A trace records what the
+          machine did. A receipt records what the guest received.
+        </p>
+        <div id="events"></div>
+        <p id="outcome"></p>
+      </section>
+      <section id="diagnostic" class="paper">
+        <h2>Sign the repair ticket</h2>
+        <p>
+          Which rule explains this run? Pair your diagnosis with one observed
+          slip.
+        </p>
+        <label for="diagnosis">Your diagnosis</label
+        ><select id="diagnosis">
+          <option value="">Choose a rule</option>
+          <option value="model">Model chose an old drawer</option>
+          <option value="dispatch">Harness skipped the tool</option>
+          <option value="memory">Runtime lost the clue</option>
+          <option value="verify">Harness accepted the wrong ID</option>
+          <option value="intact">
+            Correct handoff · leave the courier intact
+          </option>
+        </select>
+        <p id="pinned"></p>
+        <button id="sign" class="primary">Check my evidence</button
+        ><button id="hint">Ask Michi for a hint</button>
+        <p id="diagnosis-note" role="status"></p>
+      </section>
+      <section id="tuning" class="paper" hidden>
+        <small>Test a change</small>
+        <h2>Fit the gears</h2>
+        <p>
+          Change only the rule you diagnosed. Run the original ticket beside a
+          fresh one. The keeper checks the final receipt against the register.
+          For a healthy machine, keep the original settings.
+        </p>
+        <form id="settings">
+          <div id="dials"></div>
+          <button class="primary">Test both tickets</button>
+        </form>
+        <div id="results" aria-live="polite"></div>
+        <button id="download" hidden>Download the tested Python courier</button>
+        <p id="download-note" role="status"></p>
+        <div class="actions">
+          <button id="next" hidden>Next repair</button
+          ><button id="restart">Replay this ticket</button>
+        </div>
+      </section>
+      <section id="cabinet" class="cabinet">
+        <small>Expert · Active testing</small>
+        <h2>The two mystery cabinets</h2>
+        <p>
+          Each cabinet hides one courier with four two-position gears. You see
+          only its final receipt. Pick a ticket that might distinguish the
+          remaining settings, then decide how much you can prove.
+        </p>
+        <label
+          >Open a cabinet
+          <select id="cabinet-name"></select
+        ></label>
+        <details>
+          <summary>Read the eight test tickets before choosing</summary>
+          <p>
+            These are the starting conditions you can give the mystery courier.
+            The keeper prints its final receipt, including a handoff reason if
+            there is one.
+          </p>
+          <ul id="menu"></ul>
+        </details>
+        <div id="probes" aria-label="Test tickets"></div>
+        <p id="candidates"></p>
+        <ol id="observations"></ol>
+        <details>
+          <summary>Plan a test with the remaining candidates</summary>
+          <p>
+            Each number is the size of a possible group after that test. If the
+            worst group is smaller, that test guarantees more candidates will be
+            eliminated.
+          </p>
+          <div id="splits"></div>
+        </details>
+        <div class="actions">
+          <button id="one">Only one setting fits</button
+          ><button id="many">
+            These settings cannot be separated by these tickets</button
+          ><button id="clear">Start this cabinet again</button>
+        </div>
+        <p id="night-note" role="status"></p>
+        <details id="survivors">
+          <summary>
+            Inspect the gear settings still consistent with the receipts
+          </summary>
+          <div id="rows"></div>
+        </details>
+      </section>
+      <div data-lesson-guide></div>
+      <footer>
+        <a href="field-note-99.html">Read the repair letter and sources</a
+        ><a href="school.html#unit/route-07">Study agent evaluation</a>
+      </footer>
+    </main>
+  </body>
+</html>

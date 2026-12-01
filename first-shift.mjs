@@ -1,4 +1,4 @@
-import { createBench } from "./picnic-bench.mjs";
+import { createBench } from "./picnic-bench.mjs?v=99";
 const key = "miko-picnic-first-shift-v1";
 const dialog = document.querySelector("#first-shift");
 const stage = document.querySelector("#shift-stage");
