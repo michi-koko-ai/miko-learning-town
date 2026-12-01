@@ -282,5 +282,9 @@
   "delivery.html": {
     "problem": "A customer asks where a changing parcel should go and expects a reliable confirmation.",
     "transfer": "A parcel assistant can read the latest routing instruction, pause for a shift change, and report the desk and receipt from the delivery record."
+  },
+  "kagura.html": {
+    "problem": "A support host can ask a specialist for one figure or transfer a continuing customer conversation.",
+    "transfer": "Use a nested tool call for an internal finding. When the specialist owns the customer relationship, preserve the routing state across user turns and check the actual speaker."
   }
 }

@@ -1,0 +1,11 @@
+{
+ "example":"Michi knows where the guest sits. Koko knows the mask. Who should answer the fitting question after intermission?",
+ "stages":[
+  {"label":"Hear the request","detail":"The guest asks what is stitched on the indigo mask and mentions seat Pine 8. Michi opens the conversation."},
+  {"label":"Send the card","detail":"Michi asks Koko to read the indigo mask. In both recorded consultations Koko receives that brief, returns the silver-rabbit finding, and Michi makes the guest-facing reply."},
+  {"label":"Pass the microphone","detail":"A transfer lets Koko finish the first conversation turn. Both measured handoffs include the original seat in Koko’s model input."},
+  {"label":"Choose a speaker","detail":"In the OpenAI rehearsal the app supplies both a starting agent and the transcript. Holding the transcript constant while switching the starting agent changes the next speaker."},
+  {"label":"Reopen the session","detail":"In the Google ADK chat-transfer rehearsal the same session routes the fitting question to Koko. A fresh session starts with Michi and lacks the first guest message."},
+  {"label":"Check the contract","detail":"For an internal consultation, accept a host answer backed by Koko’s finding. For an ongoing fitting, check who actually answers the next message and which earlier facts that actor received."}
+ ]
+}

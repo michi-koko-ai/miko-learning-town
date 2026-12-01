@@ -2221,5 +2221,14 @@
     "problem": "Koko’s envelope has an old address. A confident note could send lunch to an empty desk.",
     "mechanism": "Give a model an order, check its tool request in the harness, read the current register and carry the finding across a shift change.",
     "example": "Yesterday’s envelope says Lantern Pier. The current slip for TAI-12 says Red Bridge. Delivering it there produces receipt SLIP-12. A rain hold produces zero delivery receipts."
+  },
+  "kagura.html#stage": {
+    "name": "Kagura Mask Stage",
+    "area": "Kagura Mask Stage",
+    "level": 2,
+    "goal": "Choose between consulting a specialist and transferring the conversation, then restore the right speaker on the next turn.",
+    "problem": "Koko promised to fit the guest’s mask. After intermission Michi answers even though the old transcript still exists.",
+    "mechanism": "Pass the question card or microphone, follow the runner’s calls, and repair the starting agent or session that routes the follow-up.",
+    "example": "In the OpenAI handoff run, starting Michi again with the saved transcript gives the fitting question to Michi. Starting result.last_agent with the same transcript gives it to Koko."
   }
 }

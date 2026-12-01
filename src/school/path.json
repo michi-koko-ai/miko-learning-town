@@ -937,6 +937,30 @@
       "type": "research paper",
       "url": "https://arxiv.org/abs/2407.01502",
       "learn": "Compare cost and accuracy and decide what belongs in a held-out evaluation."
+    },
+    "openai_handoff_patterns": {
+      "title": "Agent orchestration · OpenAI Agents SDK",
+      "type": "official documentation",
+      "url": "https://openai.github.io/openai-agents-python/multi_agent/",
+      "learn": "Compare a manager calling a specialist as a tool with transferring control to a new agent."
+    },
+    "adk_stage_modes": {
+      "title": "Sub-agent execution modes · Google ADK 2.15.1",
+      "type": "official documentation",
+      "url": "https://github.com/google/adk-python/blob/v2.15.1/src/google/adk/agents/llm_agent.py#L415-L424",
+      "learn": "Trace the distinction between a delegated result and a transfer of the active conversation."
+    },
+    "autogen_original": {
+      "title": "AutoGen · Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2308.08155",
+      "learn": "Study how conversations between agents can express different patterns of cooperation."
+    },
+    "autogen_talk": {
+      "title": "Chi Wang on AutoGen · Microsoft Research Forum",
+      "type": "author talk",
+      "url": "https://www.youtube.com/watch?v=j_mtwQiaLGU",
+      "learn": "Hear the framework’s co-creator describe how multi-agent conversations are organized."
     }
   },
   "units": [
@@ -1233,7 +1257,9 @@
         "oai_tool_guards",
         "claude_code_hooks",
         "codex_hooks",
-        "bair_compound"
+        "bair_compound",
+        "openai_handoff_patterns",
+        "adk_stage_modes"
       ],
       "labs": [
         {
@@ -1259,6 +1285,10 @@
         {
           "url": "yatai.html#cart",
           "title": "Wire a real before-tool check at Maneki Yatai"
+        },
+        {
+          "title": "Direct the two-turn handoff at Kagura Mask Stage",
+          "url": "kagura.html#stage"
         }
       ],
       "reading": {
@@ -1523,7 +1553,12 @@
         "lg_pregel",
         "google_pregel",
         "academy_parallel",
-        "lg_academy_video"
+        "lg_academy_video",
+        "openai_handoff_patterns",
+        "adk_stage_modes",
+        "autogen_original",
+        "autogen_talk",
+        "openai_sdk_launch"
       ],
       "labs": [
         {
@@ -1537,6 +1572,10 @@
         {
           "url": "aizome.html#house",
           "title": "Coordinate the crest and dye benches at Aizome Dye House"
+        },
+        {
+          "title": "Direct the two-turn handoff at Kagura Mask Stage",
+          "url": "kagura.html#stage"
         }
       ],
       "reading": {

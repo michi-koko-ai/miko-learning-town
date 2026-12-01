@@ -2,6 +2,16 @@
 
 **First time in town? [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/) and choose “Build my first delivery agent.”** Michi has a pastry and yesterday’s address. Try the model on its own, connect its tools, and use a saved slip to finish the order. Then follow a clue with Koko, build the bakery agent in Python, and choose the next stage from the [four-stage study map](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap). [Field letter](field-notes/77-kokos-changing-address.md) · [Gameplay](proof/delivery.mp4).
 
+[Direct a show at Kagura Mask Stage](https://michi-koko-ai.github.io/miko-learning-town/kagura.html#stage). Pass a cue card or a microphone, repair two interrupted conversations and match three guest requests to evidence from eight OpenAI Agents SDK and Google ADK rehearsals. [Field letter](field-notes/78-who-keeps-the-microphone.md) · [Runnable experiment](dist/examples/kagura_stage.py) · [Gameplay](proof/kagura.mp4).
+
+<details><summary>Kagura stage artwork and prompt</summary>
+
+The built-in ImageGen tool painted the [theater backdrop](dist/assets/kagura-stage.webp) from this prompt.
+
+> Illustration-story. Create a wide 3:2 Japanese storybook anime game background for Kagura Mask Stage in Miko Learning Town. A cozy miniature wooden outdoor festival theater seen from the audience at twilight. Michi, a fluffy pale cream-and-orange calico cat host wearing a plum haori, stands on the left with a little gold speaking microphone and a folded cue card. Koko, a charcoal-gray tabby with a moss-green scarf, peers from a teal backstage curtain on the right beside a rack of hand-painted fox and moon-rabbit masks. Two tiny moths in the footlights. Hand-painted gouache with delicate ink outlines and expressive kitten faces, persimmon lantern light, indigo stage curtain printed with scattered gold stars, small cedar steps in the foreground. Keep the cats and props centered vertically and safely inside the frame. No lettering, signage, UI, border, logos or watermark.
+
+</details>
+
 [Visit Yukimi Snow-Globe Pavilion](https://michi-koko-ai.github.io/miko-learning-town/yukimi.html#pavilion). Grade parcel deliveries, shake pairs of snow globes and recompute two reliability scores from 600 historical airline agent trials. [Field letter](field-notes/76-the-hare-with-two-bells.md) · [Reproduce the archive](dist/examples/yukimi_scores.py) · [Gameplay](proof/yukimi.mp4).
 
 [Explore Hozuki Lantern Cavern](https://michi-koko-ai.github.io/miko-learning-town/hozuki.html#cavern). Build a real read-only tool call and help a moth keeper light the bridge for four parties. [Field letter](field-notes/75-the-moth-who-counted-the-lanterns.md) · [Runnable Python client and server](dist/examples/hozuki_tools.py) · [Gameplay](proof/hozuki.mp4).

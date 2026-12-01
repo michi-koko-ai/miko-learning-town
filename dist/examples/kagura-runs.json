@@ -1,0 +1,430 @@
+{
+  "versions": {
+    "openai-agents": "0.26.1",
+    "google-adk": "2.15.1"
+  },
+  "opening": "What is stitched on the indigo mask? My seat is Pine 8.",
+  "brief": "Read the indigo mask.",
+  "followup": "Who will help me try it on?",
+  "plays": [
+    {
+      "sdk": "openai",
+      "mode": "card",
+      "continuation": "keep",
+      "turns": [
+        {
+          "calls": [
+            {
+              "actor": "Michi",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8."
+              ],
+              "tool": "consult_koko",
+              "arguments": {
+                "input": "Read the indigo mask."
+              }
+            },
+            {
+              "actor": "Koko",
+              "saw_seat": false,
+              "cues_seen": [
+                "Read the indigo mask."
+              ],
+              "line": "The indigo mask has a silver rabbit."
+            },
+            {
+              "actor": "Michi",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8.",
+                "Read the indigo mask.",
+                "The indigo mask has a silver rabbit."
+              ],
+              "line": "Koko read the label for me. The indigo mask has a silver rabbit."
+            }
+          ],
+          "speaker": "Michi",
+          "reply": "Koko read the label for me. The indigo mask has a silver rabbit."
+        },
+        {
+          "calls": [
+            {
+              "actor": "Michi",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8.",
+                "Read the indigo mask.",
+                "The indigo mask has a silver rabbit.",
+                "Who will help me try it on?"
+              ],
+              "line": "I am Michi, your host. I can arrange the fitting."
+            }
+          ],
+          "speaker": "Michi",
+          "reply": "I am Michi, your host. I can arrange the fitting."
+        }
+      ]
+    },
+    {
+      "sdk": "openai",
+      "mode": "card",
+      "continuation": "restart",
+      "turns": [
+        {
+          "calls": [
+            {
+              "actor": "Michi",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8."
+              ],
+              "tool": "consult_koko",
+              "arguments": {
+                "input": "Read the indigo mask."
+              }
+            },
+            {
+              "actor": "Koko",
+              "saw_seat": false,
+              "cues_seen": [
+                "Read the indigo mask."
+              ],
+              "line": "The indigo mask has a silver rabbit."
+            },
+            {
+              "actor": "Michi",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8.",
+                "Read the indigo mask.",
+                "The indigo mask has a silver rabbit."
+              ],
+              "line": "Koko read the label for me. The indigo mask has a silver rabbit."
+            }
+          ],
+          "speaker": "Michi",
+          "reply": "Koko read the label for me. The indigo mask has a silver rabbit."
+        },
+        {
+          "calls": [
+            {
+              "actor": "Michi",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8.",
+                "Read the indigo mask.",
+                "The indigo mask has a silver rabbit.",
+                "Who will help me try it on?"
+              ],
+              "line": "I am Michi, your host. I can arrange the fitting."
+            }
+          ],
+          "speaker": "Michi",
+          "reply": "I am Michi, your host. I can arrange the fitting."
+        }
+      ]
+    },
+    {
+      "sdk": "openai",
+      "mode": "mic",
+      "continuation": "keep",
+      "turns": [
+        {
+          "calls": [
+            {
+              "actor": "Michi",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8."
+              ],
+              "tool": "transfer_to_koko",
+              "arguments": {}
+            },
+            {
+              "actor": "Koko",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8."
+              ],
+              "line": "The indigo mask has a silver rabbit."
+            }
+          ],
+          "speaker": "Koko",
+          "reply": "The indigo mask has a silver rabbit."
+        },
+        {
+          "calls": [
+            {
+              "actor": "Koko",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8.",
+                "The indigo mask has a silver rabbit.",
+                "Who will help me try it on?"
+              ],
+              "line": "I am Koko, your mask fitter. Meet me at the mirror."
+            }
+          ],
+          "speaker": "Koko",
+          "reply": "I am Koko, your mask fitter. Meet me at the mirror."
+        }
+      ]
+    },
+    {
+      "sdk": "openai",
+      "mode": "mic",
+      "continuation": "restart",
+      "turns": [
+        {
+          "calls": [
+            {
+              "actor": "Michi",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8."
+              ],
+              "tool": "transfer_to_koko",
+              "arguments": {}
+            },
+            {
+              "actor": "Koko",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8."
+              ],
+              "line": "The indigo mask has a silver rabbit."
+            }
+          ],
+          "speaker": "Koko",
+          "reply": "The indigo mask has a silver rabbit."
+        },
+        {
+          "calls": [
+            {
+              "actor": "Michi",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8.",
+                "The indigo mask has a silver rabbit.",
+                "Who will help me try it on?"
+              ],
+              "line": "I am Michi, your host. I can arrange the fitting."
+            }
+          ],
+          "speaker": "Michi",
+          "reply": "I am Michi, your host. I can arrange the fitting."
+        }
+      ]
+    },
+    {
+      "sdk": "adk",
+      "mode": "card",
+      "continuation": "keep",
+      "turns": [
+        {
+          "calls": [
+            {
+              "actor": "Michi",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8."
+              ],
+              "tool": "Koko",
+              "arguments": {
+                "request": "Read the indigo mask."
+              }
+            },
+            {
+              "actor": "Koko",
+              "saw_seat": false,
+              "cues_seen": [
+                "Read the indigo mask."
+              ],
+              "line": "The indigo mask has a silver rabbit."
+            },
+            {
+              "actor": "Michi",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8.",
+                "Read the indigo mask.",
+                "The indigo mask has a silver rabbit."
+              ],
+              "line": "Koko read the label for me. The indigo mask has a silver rabbit."
+            }
+          ],
+          "speaker": "Michi",
+          "reply": "Koko read the label for me. The indigo mask has a silver rabbit."
+        },
+        {
+          "calls": [
+            {
+              "actor": "Michi",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8.",
+                "Read the indigo mask.",
+                "The indigo mask has a silver rabbit.",
+                "Who will help me try it on?"
+              ],
+              "line": "I am Michi, your host. I can arrange the fitting."
+            }
+          ],
+          "speaker": "Michi",
+          "reply": "I am Michi, your host. I can arrange the fitting."
+        }
+      ]
+    },
+    {
+      "sdk": "adk",
+      "mode": "card",
+      "continuation": "restart",
+      "turns": [
+        {
+          "calls": [
+            {
+              "actor": "Michi",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8."
+              ],
+              "tool": "Koko",
+              "arguments": {
+                "request": "Read the indigo mask."
+              }
+            },
+            {
+              "actor": "Koko",
+              "saw_seat": false,
+              "cues_seen": [
+                "Read the indigo mask."
+              ],
+              "line": "The indigo mask has a silver rabbit."
+            },
+            {
+              "actor": "Michi",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8.",
+                "Read the indigo mask.",
+                "The indigo mask has a silver rabbit."
+              ],
+              "line": "Koko read the label for me. The indigo mask has a silver rabbit."
+            }
+          ],
+          "speaker": "Michi",
+          "reply": "Koko read the label for me. The indigo mask has a silver rabbit."
+        },
+        {
+          "calls": [
+            {
+              "actor": "Michi",
+              "saw_seat": false,
+              "cues_seen": [
+                "Who will help me try it on?"
+              ],
+              "line": "I am Michi, your host. I can arrange the fitting."
+            }
+          ],
+          "speaker": "Michi",
+          "reply": "I am Michi, your host. I can arrange the fitting."
+        }
+      ]
+    },
+    {
+      "sdk": "adk",
+      "mode": "mic",
+      "continuation": "keep",
+      "turns": [
+        {
+          "calls": [
+            {
+              "actor": "Michi",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8."
+              ],
+              "tool": "transfer_to_agent",
+              "arguments": {
+                "agent_name": "Koko"
+              }
+            },
+            {
+              "actor": "Koko",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8."
+              ],
+              "line": "The indigo mask has a silver rabbit."
+            }
+          ],
+          "speaker": "Koko",
+          "reply": "The indigo mask has a silver rabbit."
+        },
+        {
+          "calls": [
+            {
+              "actor": "Koko",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8.",
+                "The indigo mask has a silver rabbit.",
+                "Who will help me try it on?"
+              ],
+              "line": "I am Koko, your mask fitter. Meet me at the mirror."
+            }
+          ],
+          "speaker": "Koko",
+          "reply": "I am Koko, your mask fitter. Meet me at the mirror."
+        }
+      ]
+    },
+    {
+      "sdk": "adk",
+      "mode": "mic",
+      "continuation": "restart",
+      "turns": [
+        {
+          "calls": [
+            {
+              "actor": "Michi",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8."
+              ],
+              "tool": "transfer_to_agent",
+              "arguments": {
+                "agent_name": "Koko"
+              }
+            },
+            {
+              "actor": "Koko",
+              "saw_seat": true,
+              "cues_seen": [
+                "What is stitched on the indigo mask? My seat is Pine 8."
+              ],
+              "line": "The indigo mask has a silver rabbit."
+            }
+          ],
+          "speaker": "Koko",
+          "reply": "The indigo mask has a silver rabbit."
+        },
+        {
+          "calls": [
+            {
+              "actor": "Michi",
+              "saw_seat": false,
+              "cues_seen": [
+                "Who will help me try it on?"
+              ],
+              "line": "I am Michi, your host. I can arrange the fitting."
+            }
+          ],
+          "speaker": "Michi",
+          "reply": "I am Michi, your host. I can arrange the fitting."
+        }
+      ]
+    }
+  ]
+}

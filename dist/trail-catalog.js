@@ -367,6 +367,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Kagura Mask Stage', 'Specialist consultation, handoffs and next-turn ownership', 'Kagura Mask Stage', 2,
+      ['Harnesses', 'Planning'], 'kagura.html#stage', () => raw('miko-kagura-stage-v1')?.earned?.length === 4);
     add('Taiyaki Delivery School', 'Build a first agent from a model, harness, tools and runtime', 'Taiyaki Delivery School', 0,
       ['Foundations', 'Harnesses'], 'delivery.html#counter', () => raw('miko-taiyaki-v1')?.stamps?.length > 0);
     add('Yukimi Snow-Globe Pavilion', 'Repeated-run reliability, pass@k and pass^k', 'Yukimi Snow-Globe Pavilion', 2,
