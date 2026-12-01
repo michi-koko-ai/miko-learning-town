@@ -1,0 +1,111 @@
+{
+  "run": {
+    "schema": "miko-news-edition/v1",
+    "order": [
+      1,
+      1,
+      1,
+      2,
+      3
+    ],
+    "title": "The midnight tram returns",
+    "desk": "Pond",
+    "ink": "jade",
+    "messages": [
+      {
+        "role": "user",
+        "text": "Print 2 copies of “The midnight tram returns” in jade for Pond Desk."
+      },
+      {
+        "role": "assistant",
+        "callId": "tc_7",
+        "tool": "simulate_print",
+        "args": {
+          "page": "A",
+          "copies": 2
+        }
+      },
+      {
+        "role": "tool",
+        "callId": "tc_7",
+        "receipt": "sheet_A",
+        "copies": 2
+      }
+    ],
+    "events": [
+      {
+        "beat": 0,
+        "kind": "proposed",
+        "id": "tc_7",
+        "page": "A",
+        "copies": 2
+      },
+      {
+        "beat": 1,
+        "kind": "allowed"
+      },
+      {
+        "beat": 2,
+        "kind": "started"
+      },
+      {
+        "beat": 3,
+        "kind": "spooling"
+      },
+      {
+        "beat": 4,
+        "kind": "commit",
+        "receipt": {
+          "id": "sheet_A",
+          "page": "A",
+          "copies": 2
+        }
+      },
+      {
+        "beat": 4,
+        "kind": "result",
+        "callId": "tc_7",
+        "receipt": "sheet_A"
+      },
+      {
+        "beat": 5,
+        "kind": "cancel requested"
+      },
+      {
+        "beat": 5,
+        "kind": "terminal",
+        "status": "interrupted"
+      }
+    ],
+    "ledger": [
+      {
+        "id": "sheet_A",
+        "page": "A",
+        "copies": 2
+      }
+    ],
+    "state": {
+      "permission": "allowed",
+      "tool": "completed",
+      "turn": "interrupted",
+      "receipt": "sheet_A"
+    }
+  },
+  "throws": [
+    {
+      "spring": 3,
+      "wind": 0,
+      "x": 35,
+      "target": 51,
+      "caught": false
+    },
+    {
+      "spring": 5,
+      "wind": 0,
+      "x": 51,
+      "target": 51,
+      "caught": true
+    }
+  ],
+  "delivered": 2
+}

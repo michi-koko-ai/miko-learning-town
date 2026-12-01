@@ -172,13 +172,13 @@ const pass = (text) => {
     await has(m, '.win', 'Lighthouse seal');
     assert.ok(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await m.goto(new URL('journey.html#courses', base).href);
-    assert.equal(await m.locator('.course-list a').count(), 16);
+    const courseIds = ['harness', 'memory', 'swarm', 'serving', 'observer', 'cache', 'projection', 'smith', 'keeper', 'radio', 'gardener', 'keeperlight', 'puppeteer', 'miller', 'glazier', 'instructor', 'editor'];
+    assert.equal(await m.locator('.course-list a').count(), courseIds.length);
     await m.locator('.course-list a[href="#course-memory"]').tap();
     await has(m, '.project-card .mini', '1 / 6');
     assert.ok(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await phone.close();
     await go('journey.html#courses');
-    const courseIds = ['harness', 'memory', 'swarm', 'serving', 'observer', 'cache', 'projection', 'smith', 'keeper', 'radio', 'gardener', 'keeperlight', 'puppeteer', 'miller', 'glazier', 'instructor'];
     for (const id of courseIds) {
       await p.locator('.course-list [href="#course-' + id + '"]').click();
       await p.locator('.course-stops li').first().waitFor();
@@ -210,7 +210,7 @@ const pass = (text) => {
     await p.getByRole('link', { name: 'Resume Memory keeper', exact: true }).click();
     await has(p, '.project-card .mini', '3 / 6');
     pass(
-      'Sixteen six-stop apprenticeships read actual game progress, link back from each destination, and resume the next uncleared job after a reload.',
+      'Seventeen six-stop apprenticeships read actual game progress, link back from each destination, and resume the next uncleared job after a reload.',
     );
     assert.deepEqual(errors, []);
     pass(

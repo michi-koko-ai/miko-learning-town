@@ -14,6 +14,20 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    editor: {
+      name: 'Moonbeam press editor',
+      image: 'moonbeam-newsroom.webp',
+      summary: 'Operate a coding-agent harness from the first stream fragment to a printed receipt and a reconciled turn.',
+      project: 'Make a custom front page, deliver it through a lit window and replay the model context and press ledger.',
+      steps: [
+        ['newsroom.html#copy', 'Handle a complete call, a cut stream and an oversized order.'],
+        ['newsroom.html#tubes', 'Return two parallel receipts to their original calls.'],
+        ['newsroom.html#notes', 'Schedule a steering note and an otherwise-stop follow-up.'],
+        ['newsroom.html#brake', 'Compare a declined call with two different interruption times.'],
+        ['newsroom.html#socket', 'Rebuild separate tool, message and turn state from a torn preview.'],
+        ['newsroom.html#edition', 'Publish a local paper and deliver the committed bundle.'],
+      ],
+    },
     instructor: {
       name: 'Firefly flight instructor',
       image: 'firefly-flight-school.webp',

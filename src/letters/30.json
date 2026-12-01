@@ -1,0 +1,17 @@
+{
+  "example": "Koko pulls the brake on the same two-copy order at two different points. Look for sheet_A before sending the delivery sparrow.",
+  "stages": [
+    {
+      "label": "Grant permission",
+      "detail": "Allow the completed request for two copies. The tool can start. The tray is empty."
+    },
+    {
+      "label": "Spool or commit",
+      "detail": "An early brake is observed before beat four and leaves no receipt. At beat four the running tool writes sheet_A and both copies."
+    },
+    {
+      "label": "Read the tray",
+      "detail": "The late interruption ends the turn after the two-copy receipt. Those two copies can still be delivered."
+    }
+  ]
+}

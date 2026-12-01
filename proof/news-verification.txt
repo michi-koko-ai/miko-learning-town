@@ -1,0 +1,4 @@
+PASS Sorted whole, cut and oversized calls by drag and tap, resumed a partial stream, corrected crossed returns in both completion orders, and exercised wrong and correct Pi note schedules plus three harness comparison cards.
+PASS Compared a declined print, a pre-commit abort and a post-commit interrupt. Repaired an approval envelope, a missing text delta and separate completed-item and interrupted-turn state.
+PASS Published two simulated copies from an interrupted turn, returned a missed bundle, landed a 51-pace throw, reproduced the event ledger and PNG in a fresh invited shift, and kept a pre-commit abort out of the delivery tray.
+PASS Verified touch delivery, seven phone layouts, entry and return via tram and course, the interactive field-letter diagram, 148 destinations, 17 courses and 30 letters without first-party browser errors.

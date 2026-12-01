@@ -278,6 +278,11 @@ const TownTrail = (() => {
         ['Harnesses', 'Evaluation'], 'flight.html#' + id,
         () => raw('miko-flight-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(NewsBook)) {
+      add(room.name, room.topic, 'Moonbeam Newsroom', ranks.indexOf(room.rank),
+        ['Harnesses', 'Foundations'], 'newsroom.html#' + id,
+        () => raw('miko-news-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };
