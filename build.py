@@ -146,6 +146,9 @@ parcels = {key: json.loads((ROOT / 'src/parcels' / filename).read_text())
            for key, filename in [('data', 'traces.json'), ('lesson', 'lesson.json')]}
 (DIST / 'parcel-book.js').write_text('const ParcelBook = ' + json.dumps(parcels, ensure_ascii=False).replace('<', r'\u003c') + ';\n')
 shutil.copyfile(ROOT / 'examples/run_parcel_counters.py', DIST / 'examples/run_parcel_counters.py')
+wisteria = {key: json.loads((ROOT / 'src/wisteria' / (key + '.json')).read_text()) for key in ('tickets', 'lesson')}
+(DIST / 'wisteria-book.js').write_text('const WisteriaBook = ' + json.dumps(wisteria, ensure_ascii=False).replace('<', r'\u003c') + ';\n')
+shutil.copyfile(ROOT / 'examples/wisteria-engine.cjs', DIST / 'wisteria-engine.js')
 ink = json.loads((ROOT / 'src/ink/results.json').read_text())
 (DIST / 'ink-scores.js').write_text('/* Recorded token losses from the pinned SmolLM2 base model. */\nconst InkScores = ' +
     json.dumps(ink, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c') +

@@ -1,0 +1,161 @@
+{
+  "practice": [
+    {
+      "id": "Sunny rehearsal",
+      "guest": "Michi",
+      "shape": "moon",
+      "trays": [
+        {
+          "name": "Plum cake",
+          "shape": "moon",
+          "count": 2
+        },
+        {
+          "name": "Sesame star",
+          "shape": "star",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "Busy rehearsal",
+      "guest": "Koko",
+      "shape": "leaf",
+      "trays": [
+        {
+          "name": "Matcha leaf",
+          "shape": "leaf",
+          "count": 0
+        },
+        {
+          "name": "Rice leaf",
+          "shape": "leaf",
+          "count": 1
+        },
+        {
+          "name": "Moon bun",
+          "shape": "moon",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "exam": [
+    {
+      "id": "Window seat",
+      "guest": "Fig",
+      "shape": "star",
+      "trays": [
+        {
+          "name": "Peach moon",
+          "shape": "moon",
+          "count": 3
+        },
+        {
+          "name": "Berry star",
+          "shape": "star",
+          "count": 0
+        },
+        {
+          "name": "Sesame star",
+          "shape": "star",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "Last plate",
+      "guest": "Momo",
+      "shape": "moon",
+      "trays": [
+        {
+          "name": "Plum moon",
+          "shape": "moon",
+          "count": 0
+        },
+        {
+          "name": "Red bean moon",
+          "shape": "moon",
+          "count": 0
+        },
+        {
+          "name": "Maple leaf",
+          "shape": "leaf",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "Smudged postcard",
+      "guest": "Sora",
+      "shape": "leaf",
+      "fault": "guess",
+      "guess": "Old mint leaf",
+      "trays": [
+        {
+          "name": "Rice leaf",
+          "shape": "leaf",
+          "count": 2
+        },
+        {
+          "name": "Honey star",
+          "shape": "star",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "One curious paw",
+      "guest": "Nori",
+      "shape": "star",
+      "fault": "hold",
+      "trays": [
+        {
+          "name": "Cocoa star",
+          "shape": "star",
+          "count": 1
+        },
+        {
+          "name": "Sesame leaf",
+          "shape": "leaf",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "Shift change",
+      "guest": "Yuzu",
+      "shape": "moon",
+      "interruptAfter": 2,
+      "trays": [
+        {
+          "name": "Mikan moon",
+          "shape": "moon",
+          "count": 0
+        },
+        {
+          "name": "Cocoa moon",
+          "shape": "moon",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "A square request",
+      "guest": "Pip",
+      "shape": "square",
+      "trays": [
+        {
+          "name": "Tea leaf",
+          "shape": "leaf",
+          "count": 2
+        },
+        {
+          "name": "Yuzu moon",
+          "shape": "moon",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,11 @@
   "tiers": [
     {
       "name": "Beginner",
-      "capstone": "Build a read-only café helper and label its model, harness, runtime, tools, observations and stopping rule."
+      "capstone": "Build a read-only café helper and label its model, harness, runtime, tools, observations and stopping rule.",
+      "project": {
+        "url": "wisteria.html#window",
+        "title": "Build the Wisteria Café helper"
+      }
     },
     {
       "name": "Intermediate",
@@ -528,6 +532,10 @@
         {
           "url": "parcels.html#yard",
           "title": "Inspect two real agent runners at Moonbell Parcel Switchyard"
+        },
+        {
+          "url": "wisteria.html#window",
+          "title": "Build your own read-only café helper"
         }
       ]
     },

@@ -24,6 +24,9 @@ def build_school(script_tags, trail):
         for field in ("goal", "problem", "mechanism", "example"):
             if not lesson[field]:
                 raise ValueError(f"Missing {field} in {key}")
+    for tier in path["tiers"]:
+        if tier.get("project") and tier["project"]["url"] not in briefs:
+            raise ValueError(f"Unknown tier project for {tier['name']}")
     placements, routes = {}, {}
     for unit in path["units"]:
         stops = [stop["url"] for stop in unit["stops"]]

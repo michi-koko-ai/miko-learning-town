@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[56 · An apron for the second moon](56-an-apron-for-the-second-moon.md) follows a learner-built helper from a failed rehearsal to a verified read-only café shift.
+
 [55 · The postcard that missed the rain](55-the-postcard-that-missed-the-rain.md) compares two SDK runs and a wrong answer that reached the final message.
 
 [54 · Three guests at one inn](54-three-guests-at-one-inn.md) compares the project files three coding harnesses give their models.

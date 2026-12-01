@@ -206,5 +206,9 @@
   "parcels.html": {
     "problem": "A support agent’s final message disagrees with a lookup that the application trusts for this order.",
     "transfer": "Match the request to its tool output and inspect the next model input. Check whether the final claim follows from that observation before acting."
+  },
+  "wisteria.html": {
+    "problem": "A support assistant can look up an item but must avoid changing the customer’s order while recommending it.",
+    "transfer": "Choose a read-only tool set, use observations to validate recommendations, persist the run notebook and test the exact same program against changed inventory and an interruption."
   }
 }

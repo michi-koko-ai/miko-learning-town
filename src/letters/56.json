@@ -1,0 +1,21 @@
+{
+  "example": "Yuzu asks for the first available moon-shaped snack. Mikan moon is listed first but its tray is empty. The worker pauses after reading that count.",
+  "stages": [
+    {
+      "label": "Give a goal",
+      "detail": "Find the first moon-shaped snack in menu order with at least one left. The guest only asked for a recommendation."
+    },
+    {
+      "label": "Ask and observe",
+      "detail": "The model proposes a menu lookup. The harness permits it. A tray-count tool then reports zero Mikan moons. The observation is added to the ticket notebook."
+    },
+    {
+      "label": "Resume",
+      "detail": "The runtime restores the menu and the first tray reading after the worker pauses. The next request checks Cocoa moon and finds one."
+    },
+    {
+      "label": "Stop on evidence",
+      "detail": "The harness can now support Cocoa moon. Stop within budget, leave the inventory as it was, and record the evidence behind the answer."
+    }
+  ]
+}

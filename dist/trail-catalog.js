@@ -367,6 +367,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Wisteria Café Apprenticeship', 'Build and evaluate a read-only café agent', 'Wisteria Café Apprenticeship', 0,
+      ['Foundations', 'Evaluation'], 'wisteria.html#window', () => raw('miko-wisteria-apprentice-v1/stamp/window') === true);
     return entries;
   }
   return { ranks, collect };
