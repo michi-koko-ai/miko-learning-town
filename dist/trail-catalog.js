@@ -313,6 +313,11 @@ const TownTrail = (() => {
         ['Memory', 'Protocols'], 'post.html#' + id,
         () => raw('miko-post-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(DomeBook)) {
+      add(room.name, room.topic, 'Starbell Telescope Dome', ranks.indexOf(room.rank),
+        ['Planning', 'Evaluation'], 'dome.html#' + id,
+        () => raw('miko-dome-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };

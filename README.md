@@ -4,6 +4,8 @@
 
 Begin on a sunny street with Michi and Koko. Every learning stop has an address and a primary concept. Visit the houses, walk across the river bridges and follow the four districts from beginner to expert.
 
+[Enter Starbell Telescope Dome](https://michi-koko-ai.github.io/miko-learning-town/dome.html) to plan under uncertainty with Michi and Koko. Wire real mirror paths, weigh the price of another observation, and earn a replayable sky chart and bell chime. [Read the illustrated field letter](field-notes/37-the-bell-that-was-worth-a-turn.md) · [Inspect the exact belief model](dist/dome-belief.js) · [Play the sample star chime](proof/dome-star-chime.wav) · [Watch the mirror duel](proof/dome.mp4).
+
 [Visit Twin Moon Post Office](https://michi-koko-ai.github.io/miko-learning-town/post.html) to reconcile concurrent agent memories. Stamp letters, compare versions, run the cable cars and sling real state snapshots across the river in a three-ward moon rabbit duel. [Read the postal letter](field-notes/36-the-letter-that-came-back.md) · [Run the memory model](dist/moon-post-memory.js).
 
 [Enter Patchwork Onsen](https://michi-koko-ai.github.io/miko-learning-town/onsen.html) to integrate two coding-agent worktrees. Cross three cedar bridges, repair an overbooked bath, collect six keepsakes and stitch a koi quilt with a replayable acceptance receipt. [Read the bathhouse letter](field-notes/35-the-quilt-that-booked-ten-guests.md) · [Reproduce the Git snapshots](examples/patchwork_worktrees.py).
@@ -80,7 +82,7 @@ Open [the local game](http://127.0.0.1:8197) and visit a playroom, or use the si
 
 ## Build and check
 
-Python 3 rebuilds the index, harbor and eight field notes from the source curriculum. Browser verification uses Node.js, Playwright, and Chromium.
+Python 3 rebuilds the index, harbor, town routes and numbered field letters from the source curriculum. Browser verification uses Node.js, Playwright, and Chromium.
 
 ```sh
 python3 build.py
@@ -152,7 +154,7 @@ The first two commands return the same three facts. The third withholds publicat
 
 [Try three memory evaluation desks](https://michi-koko-ai.github.io/miko-learning-town/archive.html). Choose original evidence, swap search and reader independently, then score a six-case synthetic benchmark. Export the receipts to inspect what each reader received. [Field letter 14](field-notes/14-where-did-the-memory-go.md) · [Browser checks](proof/archive-verification.txt) · [Walkthrough](proof/archive.mp4).
 
-[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Each of the twenty-three apprenticeships connects six games. Start as a Harness builder or Memory keeper, investigate graph evidence as a Moon key archivist, or evaluate tool choices as a Foxfire ledger keeper. Your next stop follows the completion records already in your passport.
+[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Each of the twenty-four apprenticeships connects six games. Start as a Harness builder or Memory keeper, investigate graph evidence as a Moon key archivist, or evaluate tool choices as a Foxfire ledger keeper. Your next stop follows the completion records already in your passport.
 
 
 ## Firefly Ticket Office

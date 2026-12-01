@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[37 · The bell that was worth a turn](37-the-bell-that-was-worth-a-turn.md) follows one noisy observation through a belief update, a contingent plan and a fogged sensor.
+
 [36 · The letter that came back](36-the-letter-that-came-back.md) follows a canceled invitation and two concurrent agent memories across a moonlit river.
 
 [35 · The quilt that booked ten guests](35-the-quilt-that-booked-ten-guests.md) follows two green worktrees across a clean merge and into a full bath.

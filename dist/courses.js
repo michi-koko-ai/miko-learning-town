@@ -14,6 +14,19 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    skykeeper: {
+      name: 'Starbell skykeeper', image: 'starbell-dome.webp',
+      summary: 'Trace a noisy bell from a hidden telescope fault through a Bayesian belief ring and an observation-conditioned plan.',
+      project: 'Wire two optical branches, audit repeated exposures and export a scored sky chart and bell chime.',
+      steps: [
+        ['dome.html#shadows', 'Find both possible hidden gears behind a single sound.'],
+        ['dome.html#orrery', 'Normalize both observation branches with colored bead trains.'],
+        ['dome.html#gears', 'Choose a lever under ordinary and asymmetric payoffs.'],
+        ['dome.html#bell', 'Buy, skip or tie a reading at three different prices.'],
+        ['dome.html#fog', 'Audit exposure identities and reprice a stale policy.'],
+        ['dome.html#comet', 'Turn three brass mirrors and defeat the nebula owl.'],
+      ],
+    },
     postmaster: {
       name: 'Twin Moon postmaster', image: 'twin-moon-post.webp',
       summary: 'Stamp events, compare shared memories, and reconcile conflicting reports on two islands.',
