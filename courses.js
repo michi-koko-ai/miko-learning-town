@@ -14,6 +14,19 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    cartographer: {
+      name: 'Firefly cartographer', image: 'vector-terraces.webp',
+      summary: 'Carry a query through exact search, two coarse lists, a graph frontier and a canonical memory check.',
+      project: 'Walk three moon seals and export an atlas of the candidates, ranking, filter and checked memory revision.',
+      steps: [
+        ['vector.html#metric','Measure all five lanterns and reverse a ranking with cosine.'],
+        ['vector.html#cells','Catch a nearest neighbor across an inverted-list boundary.'],
+        ['vector.html#bridge','Compare two frontier widths on the firefly bridges.'],
+        ['vector.html#tray','Separate candidate recall from final top-one recall.'],
+        ['vector.html#clock','Apply a filter and check the current source revision.'],
+        ['vector.html#atlas','Walk the three terraces and open the atlas moth’s seals.'],
+      ],
+    },
     bentochef: {
       name: 'Sakura bento chef', image: 'sakura-bento.webp',
       summary: 'Run a two-lamp kitchen for agents that share one model endpoint. Follow each lunch from a request bead to a train receipt.',
