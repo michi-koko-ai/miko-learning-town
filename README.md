@@ -4,6 +4,8 @@
 
 Begin on a sunny street with Michi and Koko. Every learning stop has an address and a primary concept. Visit the houses, walk across the river bridges and follow the four districts from beginner to expert.
 
+[Fly the Kitsune Kite Derby](https://michi-koko-ai.github.io/miko-learning-town/kite.html). Compare a tempting minibatch win with the full weather course, tune demonstrations or reflect on traces, and steer a champion through the fox’s moon gates. [Field letter](field-notes/40-the-kite-that-won-the-short-race.md) · [Run the DSPy adapter](examples/kite-dspy.py) · [Watch the kite derby](proof/kite.mp4).
+
 [Walk the Firefly Vector Terraces](https://michi-koko-ai.github.io/miko-learning-town/vector.html). Search two garden cells and cross a five-node graph with one or three lantern bowls. Compare candidate and final recall, resolve a stale memory, and earn a route atlas. [Field letter](field-notes/39-the-bridge-that-looked-farther-away.md) · [Run the memory adapter](examples/firefly-memory.cjs) · [Watch the terrace expedition](proof/vector.mp4).
 
 [Cook at Sakura Bento Conveyor](https://michi-koko-ai.github.io/miko-learning-town/bento.html). Compare six train tickets under two schedulers, run a two-lamp station, and defeat the red panda chef by reconciling every lunch receipt. [Field letter](field-notes/38-four-guests-and-one-late-lunch.md) · [Replay a shift](examples/replay-bento.cjs) · [Watch the lunch rush](proof/bento.mp4).
@@ -158,7 +160,7 @@ The first two commands return the same three facts. The third withholds publicat
 
 [Try three memory evaluation desks](https://michi-koko-ai.github.io/miko-learning-town/archive.html). Choose original evidence, swap search and reader independently, then score a six-case synthetic benchmark. Export the receipts to inspect what each reader received. [Field letter 14](field-notes/14-where-did-the-memory-go.md) · [Browser checks](proof/archive-verification.txt) · [Walkthrough](proof/archive.mp4).
 
-[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Each of the twenty-six apprenticeships connects six games. Start as a Harness builder or Memory keeper, investigate graph evidence as a Moon key archivist, or evaluate tool choices as a Foxfire ledger keeper. Your next stop follows the completion records already in your passport.
+[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Each of the twenty-seven apprenticeships connects six games. Start as a Harness builder or Memory keeper, investigate graph evidence as a Moon key archivist, or evaluate tool choices as a Foxfire ledger keeper. Your next stop follows the completion records already in your passport.
 
 
 ## Firefly Ticket Office

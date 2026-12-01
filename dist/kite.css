@@ -1,0 +1,376 @@
+body {
+  background: #f9f1df;
+  color: #32444a;
+}
+header,
+footer {
+  background: #375257;
+}
+main {
+  max-width: 1140px;
+}
+h1,
+h2,
+h3 {
+  color: #4e4545;
+}
+.hero {
+  min-height: clamp(380px, 50vw, 570px);
+  border: 3px solid #817366;
+  background: #6799a0 url('assets/kitsune-kite-derby.webp') center 48% / cover;
+}
+.hero-box {
+  color: #fff8df;
+  width: 100%;
+  padding: 95px clamp(17px, 4vw, 46px) 28px;
+  background: linear-gradient(transparent, rgba(37, 49, 47, 0.94) 90%);
+}
+.hero h1,
+.hero p {
+  color: inherit;
+}
+.hero p {
+  max-width: 58ch;
+}
+.hero .btn {
+  background: #ffe1a4;
+  color: #483d3e;
+}
+.trail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.school {
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid #bda992;
+  border-top: 4px solid #c07d58;
+  border-radius: 13px;
+  background: #fffaed;
+  padding: 14px;
+}
+.school:hover {
+  background: #f9e5bf;
+}
+.school h3 {
+  margin: 0.28em 0;
+}
+.rank {
+  font-size: 0.79rem;
+  letter-spacing: 0.085em;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #81634e;
+}
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+.banner img {
+  width: clamp(80px, 12vw, 138px);
+}
+.banner h1 {
+  font-size: clamp(30px, 5vw, 55px);
+}
+.rooms a[aria-current='page'] {
+  background: #346263;
+}
+.board {
+  margin-bottom: 12px;
+}
+.board h2 {
+  font-size: clamp(22px, 3.4vw, 33px);
+}
+.actions,
+.settings,
+.hud,
+.flags {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 9px 0;
+}
+.actions button[aria-pressed='true'],
+.selected {
+  background: #39696a;
+  color: white;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 138px), 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+.facts > div,
+.wind-card {
+  background: #f1e6cf;
+  border: 1px solid #d2bda4;
+  border-radius: 9px;
+  padding: 9px;
+}
+.facts small,
+.facts strong,
+.wind-card small {
+  display: block;
+}
+.flags {
+  min-height: 36px;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 22px,
+    #977b62 22px 24px,
+    transparent 24px 40px
+  );
+  padding: 2px 7px;
+}
+.flags i {
+  font: 700 14px/28px system-ui;
+  text-align: center;
+  color: white;
+  width: 28px;
+  height: 32px;
+  clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);
+}
+.green {
+  background: #487a62;
+}
+.rust {
+  background: #a0524c;
+}
+.race-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #dfcdaf;
+  padding: 2px 0;
+}
+.status,
+.gift,
+.receipt {
+  padding: 10px 13px;
+  border-left: 4px solid #be8764;
+  background: #f8e9cb;
+  border-radius: 3px;
+  margin: 10px 0;
+}
+.gift {
+  background: #e5edd9;
+  border-color: #61876a;
+}
+.hud {
+  justify-content: space-between;
+  font-weight: bold;
+}
+.cockpit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(175px, 0.72fr);
+  align-items: start;
+  gap: 9px;
+}
+.sky {
+  border: 2px solid #8a9a8c;
+  background: #a6c3ba;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.sky canvas {
+  display: block;
+  max-width: 100%;
+  touch-action: pan-y;
+}
+.sky canvas[hidden],
+.paper-field[hidden] {
+  display: none;
+}
+.paper-field {
+  background:
+    linear-gradient(#cfe5d48c, #669fa48c),
+    url('assets/kitsune-kite-derby.webp') center/cover;
+  padding: 10px;
+}
+.airgrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+.airgrid > * {
+  display: grid;
+  place-content: center;
+  position: relative;
+  aspect-ratio: 1.48;
+  border: 1px dashed #e7ead0;
+  background: #ecf2db8c;
+  border-radius: 10px;
+  min-width: 0;
+}
+.airgrid button {
+  font-size: 0.75rem;
+  padding: 3px;
+}
+.airgrid .hoop {
+  border: 3px solid #d5a254;
+  background: #ffe0a0cc;
+}
+.airgrid .kite-here:after {
+  content: '🪁';
+  display: block;
+  font-size: 1.5rem;
+}
+.wind-card {
+  padding: 12px;
+}
+.wind-card h3 {
+  margin: 0 0 8px;
+}
+.wind-card strong {
+  display: block;
+}
+.wind-card p {
+  margin-top: 6px;
+}
+.minor {
+  font-size: 0.9rem;
+}
+.setting-line {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.setting-line > strong {
+  min-width: 46px;
+}
+.setting-line button {
+  padding: 6px 10px;
+  min-height: 39px;
+}
+.journal {
+  border: 1px solid #baa98f;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: #fff9ec;
+  margin: 12px 0;
+}
+.journal summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.settings label {
+  display: grid;
+}
+.settings select {
+  font: inherit;
+  border: 1px solid #b99b7d;
+  border-radius: 7px;
+  background: #fffaf0;
+  padding: 6px;
+}
+.prize-sail {
+  display: block;
+  width: min(100%, 750px);
+  border: 2px solid #94755c;
+  border-radius: 12px;
+}
+.traceprompt {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #eee5d2;
+  padding: 9px;
+  border-radius: 8px;
+}
+.beatcounter {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.beatcounter span {
+  border: 1px solid #a6a28b;
+  border-radius: 50%;
+  min-width: 28px;
+  line-height: 26px;
+  text-align: center;
+  background: #fff5d9;
+}
+.beatcounter .used {
+  background: #769b8e;
+  color: white;
+}
+.beatcounter .now {
+  outline: 2px solid #a66d49;
+}
+.course-rule {
+  font-size: 0.95rem;
+  border-top: 1px solid #ccb899;
+  padding-top: 6px;
+}
+.blue-link {
+  color: #215d61;
+}
+@media (max-width: 730px) {
+  .cockpit {
+    grid-template-columns: 1fr;
+  }
+  .wind-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 9px;
+    align-items: start;
+  }
+  .wind-card h3 {
+    grid-column: 1/-1;
+  }
+  .wind-card .course-rule {
+    grid-column: 1/-1;
+  }
+  .trail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 490px) {
+  header {
+    flex-wrap: wrap;
+  }
+  .hero-box {
+    padding-top: 112px;
+  }
+  .rooms {
+    gap: 4px;
+  }
+  .rooms a {
+    padding: 5px 8px;
+  }
+  .banner {
+    align-items: flex-start;
+  }
+  .banner img {
+    width: 70px;
+  }
+  .trail {
+    grid-template-columns: 1fr;
+  }
+  .board {
+    padding: 10px;
+  }
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .actions button {
+    font-size: 0.92rem;
+  }
+  .airgrid button {
+    font-size: 0.65rem;
+  }
+  .setting-line {
+    gap: 4px;
+  }
+  .wind-card {
+    font-size: 0.92rem;
+  }
+}

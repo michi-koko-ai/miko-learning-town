@@ -1,0 +1,16 @@
+{
+  "format": "miko-kite-program/1",
+  "candidate": "K3",
+  "instructions": "If the report says storm, HOLD. Otherwise, at gust 20 or more, REEF. Otherwise LAUNCH.",
+  "inputs": [
+    "gust",
+    "rain",
+    "storm"
+  ],
+  "outputs": [
+    "HOLD",
+    "REEF",
+    "LAUNCH"
+  ],
+  "demonstrations": []
+}

@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[40 · The kite that won the short race](40-the-kite-that-won-the-short-race.md) follows a minibatch winner through two different prompt-tuning routes and a held-out championship.
+
 [39 · The bridge that looked farther away](39-the-bridge-that-looked-farther-away.md) follows one discarded graph edge through a search miss and a wider replay.
 
 [38 · Four guests and one late lunch](38-four-guests-and-one-late-lunch.md) follows four on-time meals and one newly late guest through a change in scheduler.

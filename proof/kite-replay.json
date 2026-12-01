@@ -1,0 +1,826 @@
+{
+  "version": 1,
+  "design": "k1-211",
+  "commands": [
+    "pin:metric",
+    "pin:budget",
+    "pin:test",
+    "seal",
+    "launch:full",
+    "aim:HOLD",
+    "trim:1",
+    "trim:0",
+    "spool:0",
+    "beat",
+    "beat",
+    "beat",
+    "beat",
+    "rewind",
+    "trim:1",
+    "spool:-1",
+    "beat",
+    "spool:0",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:miss",
+    "trim:1",
+    "beat",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:match",
+    "trim:1",
+    "spool:1",
+    "beat",
+    "spool:0",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:miss",
+    "trim:1",
+    "spool:-1",
+    "beat",
+    "trim:-1",
+    "spool:0",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:match",
+    "tie:D1",
+    "craft",
+    "launch:A",
+    "trim:-1",
+    "spool:-1",
+    "beat",
+    "spool:0",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:match",
+    "trim:1",
+    "spool:-1",
+    "beat",
+    "trim:-1",
+    "spool:0",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:match",
+    "crown",
+    "crown",
+    "mend",
+    "promote",
+    "launch:full",
+    "trim:-1",
+    "spool:-1",
+    "beat",
+    "spool:0",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:match",
+    "trim:-1",
+    "beat",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:miss",
+    "trim:1",
+    "spool:1",
+    "beat",
+    "spool:0",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:miss",
+    "trim:1",
+    "spool:-1",
+    "beat",
+    "trim:-1",
+    "spool:0",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:match",
+    "compare:tie",
+    "read:v2",
+    "read:v3",
+    "line:storm",
+    "craft",
+    "launch:B",
+    "trim:1",
+    "beat",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:match",
+    "trim:-1",
+    "spool:1",
+    "beat",
+    "spool:0",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:match",
+    "launch:full",
+    "trim:-1",
+    "spool:-1",
+    "beat",
+    "spool:0",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:match",
+    "trim:1",
+    "beat",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:match",
+    "trim:-1",
+    "spool:1",
+    "beat",
+    "spool:0",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:match",
+    "trim:1",
+    "spool:-1",
+    "beat",
+    "trim:-1",
+    "spool:0",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:match",
+    "lock:K3",
+    "final",
+    "trim:-1",
+    "spool:-1",
+    "beat",
+    "spool:0",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:match",
+    "beat",
+    "beat",
+    "beat",
+    "beat",
+    "stamp:match",
+    "trim:1",
+    "spool:1",
+    "beat",
+    "spool:0",
+    "beat",
+    "trim:0",
+    "beat",
+    "beat",
+    "stamp:match"
+  ],
+  "branch": "reflect",
+  "selected": "K3",
+  "modelCounts": {
+    "student": 16,
+    "proposal": 2,
+    "metric": 16,
+    "test": 3,
+    "testMetric": 3
+  },
+  "pilotMisses": 1,
+  "wards": [
+    "Tunnel moon",
+    "Tuning moon",
+    "Championship moon"
+  ],
+  "gates": [
+    {
+      "candidate": "K0",
+      "course": "full",
+      "example": "v1",
+      "rule": "fallback",
+      "prediction": "LAUNCH",
+      "gold": "HOLD",
+      "score": 0,
+      "height": 0,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "candidate": "K0",
+      "course": "full",
+      "example": "v2",
+      "rule": "fallback",
+      "prediction": "LAUNCH",
+      "gold": "LAUNCH",
+      "score": 1,
+      "height": 1,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "candidate": "K0",
+      "course": "full",
+      "example": "v3",
+      "rule": "fallback",
+      "prediction": "LAUNCH",
+      "gold": "HOLD",
+      "score": 0,
+      "height": 2,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "candidate": "K0",
+      "course": "full",
+      "example": "v4",
+      "rule": "gust ≥ 20",
+      "prediction": "REEF",
+      "gold": "REEF",
+      "score": 1,
+      "height": 0,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "candidate": "K1",
+      "course": "A",
+      "example": "v1",
+      "rule": "rain shortcut",
+      "prediction": "HOLD",
+      "gold": "HOLD",
+      "score": 1,
+      "height": 0,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ]
+      ]
+    },
+    {
+      "candidate": "K1",
+      "course": "A",
+      "example": "v4",
+      "rule": "gust ≥ 20",
+      "prediction": "REEF",
+      "gold": "REEF",
+      "score": 1,
+      "height": 0,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "candidate": "K1",
+      "course": "full",
+      "example": "v1",
+      "rule": "rain shortcut",
+      "prediction": "HOLD",
+      "gold": "HOLD",
+      "score": 1,
+      "height": 0,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ]
+      ]
+    },
+    {
+      "candidate": "K1",
+      "course": "full",
+      "example": "v2",
+      "rule": "rain shortcut",
+      "prediction": "HOLD",
+      "gold": "LAUNCH",
+      "score": 0,
+      "height": 1,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -2,
+          1
+        ]
+      ]
+    },
+    {
+      "candidate": "K1",
+      "course": "full",
+      "example": "v3",
+      "rule": "fallback",
+      "prediction": "LAUNCH",
+      "gold": "HOLD",
+      "score": 0,
+      "height": 2,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "candidate": "K1",
+      "course": "full",
+      "example": "v4",
+      "rule": "gust ≥ 20",
+      "prediction": "REEF",
+      "gold": "REEF",
+      "score": 1,
+      "height": 0,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "candidate": "K3",
+      "course": "B",
+      "example": "v2",
+      "rule": "fallback",
+      "prediction": "LAUNCH",
+      "gold": "LAUNCH",
+      "score": 1,
+      "height": 1,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "candidate": "K3",
+      "course": "B",
+      "example": "v3",
+      "rule": "storm",
+      "prediction": "HOLD",
+      "gold": "HOLD",
+      "score": 1,
+      "height": 2,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -2,
+          2
+        ]
+      ]
+    },
+    {
+      "candidate": "K3",
+      "course": "full",
+      "example": "v1",
+      "rule": "storm",
+      "prediction": "HOLD",
+      "gold": "HOLD",
+      "score": 1,
+      "height": 0,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ]
+      ]
+    },
+    {
+      "candidate": "K3",
+      "course": "full",
+      "example": "v2",
+      "rule": "fallback",
+      "prediction": "LAUNCH",
+      "gold": "LAUNCH",
+      "score": 1,
+      "height": 1,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "candidate": "K3",
+      "course": "full",
+      "example": "v3",
+      "rule": "storm",
+      "prediction": "HOLD",
+      "gold": "HOLD",
+      "score": 1,
+      "height": 2,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -2,
+          2
+        ]
+      ]
+    },
+    {
+      "candidate": "K3",
+      "course": "full",
+      "example": "v4",
+      "rule": "gust ≥ 20",
+      "prediction": "REEF",
+      "gold": "REEF",
+      "score": 1,
+      "height": 0,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "candidate": "K3",
+      "course": "test",
+      "example": "t1",
+      "rule": "storm",
+      "prediction": "HOLD",
+      "gold": "HOLD",
+      "score": 1,
+      "height": 0,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ]
+      ]
+    },
+    {
+      "candidate": "K3",
+      "course": "test",
+      "example": "t2",
+      "rule": "gust ≥ 20",
+      "prediction": "REEF",
+      "gold": "REEF",
+      "score": 1,
+      "height": 1,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "candidate": "K3",
+      "course": "test",
+      "example": "t3",
+      "rule": "fallback",
+      "prediction": "LAUNCH",
+      "gold": "LAUNCH",
+      "score": 1,
+      "height": 2,
+      "trail": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  ],
+  "won": true
+}

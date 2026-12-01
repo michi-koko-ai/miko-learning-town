@@ -1,0 +1,17 @@
+{
+  "example": "On v1 and v4, K1 scores 2/2 and K0 scores 1/2. Across all four development gates both score 2/4. K1’s rainy shortcut loses v2 and misses the dry storm at v3.",
+  "stages": [
+    {
+      "label": "Screen",
+      "detail": "Run both kites on the same two reports v1 and v4."
+    },
+    {
+      "label": "Promote",
+      "detail": "K1 earns another trial. Each task-model execution costs one simulated rollout."
+    },
+    {
+      "label": "Validate",
+      "detail": "Run all four development reports. Compare per-example wins and losses as well as the total."
+    }
+  ]
+}
