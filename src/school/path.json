@@ -720,7 +720,11 @@
         "claude_code",
         "codex_cli",
         "codex_loop"
-      ]
+      ],
+      "lab": {
+        "url": "forge.html#gate",
+        "title": "Spend twelve lanterns in Tanuki Patch Forge"
+      }
     },
     {
       "id": "route-13",

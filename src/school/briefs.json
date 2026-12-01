@@ -1951,5 +1951,14 @@
     "problem": "Yesterday’s bakery menu cannot tell Koko whether a bun is still available or has actually been reserved.",
     "mechanism": "Let the model propose an action, the harness check and run it, and the runtime recover the original receipt if a worker disconnects.",
     "example": "One live bun yields receipt BUN-7. An empty tray yields a sold-out answer and zero reservations."
+  },
+  "forge.html#gate": {
+    "problem": "Two patches both fix the reported gate ticket. One quietly admits impossible bookings.",
+    "mechanism": "Run the actual candidates on issue checks and regression checks. Budget for both search and selection before opening the final gate.",
+    "example": "Eight spaces, five occupied and three arriving should be admitted. Both Copper Bell and Plum Blossom allow it. Only Plum Blossom also refuses a request for zero spaces.",
+    "name": "Tanuki Patch Forge",
+    "goal": "Choose a coding-agent patch using a fixed test budget",
+    "area": "Tanuki Patch Forge",
+    "level": 3
   }
 }

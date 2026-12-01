@@ -1,0 +1,17 @@
+{
+  "example": "The moon gate refuses an exact fit. Two proposed patches fix it. How will Koko choose which repair to submit?",
+  "stages": [
+    {
+      "label": "Reproduce",
+      "detail": "Run five occupied plus three requested against capacity eight. The old gate refuses a valid booking."
+    },
+    {
+      "label": "Test candidates",
+      "detail": "Try the exact fit and overfill, then try empty requests and invalid occupancy to check the old rules."
+    },
+    {
+      "label": "Seal one patch",
+      "detail": "Rank the candidates using only visible evidence, submit one, then open four final checks."
+    }
+  ]
+}

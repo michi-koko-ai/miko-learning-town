@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[44 · The gate that admitted zero cats](44-the-gate-that-admitted-zero-cats.md) shows why two repairs pass the reported case and only one preserves the moon gate’s old rules.
+
 [43 · Did the bakery actually reserve a bun?](43-did-the-bakery-actually-reserve-a-bun.md) traces the first agent from a request through a real tool result to recovery and a verified answer.
 
 [42 · Two mirrors, one lantern](42-two-mirrors-one-lantern.md) follows a paper boat through two agent event streams, a truncated turn and the return address for a repeated order.

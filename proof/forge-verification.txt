@@ -1,0 +1,3 @@
+PASS Desktop played the issue reproducer, recovered an exhausted budget, compared 2/4 and 4/4 at equal cost, retained receipts on reload, and earned the Moon-Seal badge.
+PASS Touch played the issue reproducer, recovered an exhausted budget, compared 2/4 and 4/4 at equal cost, retained receipts on reload, and earned the Moon-Seal badge.
+PASS Verified the expert curriculum entrance, worked flow, field letter, town address, and zero first-party browser errors.

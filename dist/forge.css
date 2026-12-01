@@ -1,0 +1,148 @@
+body {
+  background: #f6eddd;
+}
+.forge-cover {
+  border-radius: 20px;
+  border: 3px solid #b99564;
+  box-shadow: 0 5px #d8c7ac;
+  background:
+    linear-gradient(90deg, #173b3bea, #183f39ca 27%, transparent 66%),
+    url(assets/tanuki-patch-forge.webp) center 49% / cover;
+  display: flex;
+  align-items: center;
+  min-height: clamp(300px, 33vw, 430px);
+  padding: clamp(20px, 4vw, 52px);
+  color: #fff4ce;
+}
+.forge-cover > div {
+  max-width: 37%;
+}
+.forge-cover .eyebrow {
+  color: #ffd08a;
+}
+.forge-cover h1 {
+  font-size: clamp(2.7rem, 4.8vw, 4.9rem);
+}
+.forge-cover button,
+.forge-room button {
+  background: #355b4b;
+  color: #fff5d4;
+}
+.forge-room button:disabled {
+  background: #e2dac6;
+  color: #665f50;
+  border-color: #b6ac96;
+  cursor: default;
+}
+.forge-room,
+.forge-notes {
+  margin: 1.2rem auto;
+  padding: clamp(15px, 2.7vw, 32px);
+  border: 2px solid #cdbd98;
+  background: #fff9e9;
+  border-radius: 17px;
+}
+.forge-sign {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+}
+#fuel {
+  border-radius: 14px;
+  background: #f6dc8b;
+  color: #594019;
+  padding: 0.35rem 0.7rem;
+  font-weight: 900;
+  text-align: center;
+}
+#room {
+  scroll-margin-top: 1rem;
+}
+#message {
+  color: #5f401e;
+  font-weight: 850;
+  margin: 0.9rem 0 0;
+}
+.forge-choices,
+.forge-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.forge-cards {
+  margin: 1rem 0;
+}
+.smith {
+  flex: 1 1 235px;
+  min-width: 0;
+  padding: 1rem;
+  border-radius: 13px;
+  background: #f3eddc;
+  border: 1px solid #b8a980;
+}
+.smith h3 {
+  margin-bottom: 0.45rem;
+}
+.smith code {
+  display: block;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+  background: #244238;
+  color: #f5f0c9;
+  padding: 0.5rem;
+  font-size: 0.85rem;
+}
+.smith button {
+  margin: 0.4rem 0.35rem 0 0;
+}
+.smith ul,
+.verdict ul {
+  padding-left: 1.2rem;
+}
+.forge-notes summary,
+.smith summary {
+  cursor: pointer;
+  font-weight: 900;
+}
+.forge-notes a,
+.forge-room a {
+  font-weight: 850;
+}
+.verdict {
+  border-top: 2px solid #cdbd98;
+  padding-top: 1rem;
+}
+.tanuki {
+  width: clamp(64px, 14vw, 125px);
+  height: auto;
+  float: right;
+  margin: 0 0 0.4rem 0.7rem;
+  border-radius: 17px;
+}
+@media (max-width: 650px) {
+  .forge-cover {
+    background-position: center 50%;
+    align-items: end;
+    min-height: 335px;
+    background-image:
+      linear-gradient(0deg, #163c39fa 2%, #173b39e9 32%, transparent 70%),
+      url(assets/tanuki-patch-forge.webp);
+  }
+  .forge-cover > div {
+    max-width: 100%;
+  }
+  .forge-cover h1 {
+    font-size: 2.55rem;
+  }
+  .forge-cover p {
+    max-width: 29rem;
+  }
+  .forge-sign {
+    align-items: start;
+  }
+  .forge-room,
+  .forge-notes {
+    padding: 14px;
+  }
+}
