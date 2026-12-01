@@ -1,0 +1,115 @@
+{
+  "revision": "59a200c6d575d595120f1cb70fea53cef0632f6b",
+  "models": [
+    {
+      "key": "gpt-4o",
+      "name": "GPT-4o",
+      "source": "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/historical_trajectories/gpt-4o-airline.json",
+      "sha256": "e9e6c0297660c537f83d4fd9c476ce7a9a86ecd2784874b7bfc13be598e37bfa",
+      "trials": 4,
+      "tasks": 50,
+      "bins": [
+        14,
+        12,
+        10,
+        4,
+        10
+      ],
+      "scores": [
+        {
+          "k": 1,
+          "any": 84,
+          "all": 84,
+          "total": 200
+        },
+        {
+          "k": 2,
+          "any": 170,
+          "all": 82,
+          "total": 300
+        },
+        {
+          "k": 3,
+          "any": 132,
+          "all": 44,
+          "total": 200
+        },
+        {
+          "k": 4,
+          "any": 36,
+          "all": 10,
+          "total": 50
+        }
+      ]
+    },
+    {
+      "key": "sonnet-35-new",
+      "name": "Claude 3.5 Sonnet (Oct 2024)",
+      "source": "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/historical_trajectories/sonnet-35-new-airline.json",
+      "sha256": "fe62fcd514b855b36f156dd4c3c7748597b392b006aff739b53337a9f3ba94d1",
+      "trials": 8,
+      "tasks": 50,
+      "bins": [
+        10,
+        5,
+        8,
+        2,
+        5,
+        2,
+        7,
+        3,
+        8
+      ],
+      "scores": [
+        {
+          "k": 1,
+          "any": 184,
+          "all": 184,
+          "total": 400
+        },
+        {
+          "k": 2,
+          "any": 832,
+          "all": 456,
+          "total": 1400
+        },
+        {
+          "k": 3,
+          "any": 1863,
+          "all": 735,
+          "total": 2800
+        },
+        {
+          "k": 4,
+          "any": 2490,
+          "all": 785,
+          "total": 3500
+        },
+        {
+          "k": 5,
+          "any": 2085,
+          "all": 555,
+          "total": 2800
+        },
+        {
+          "k": 6,
+          "any": 1077,
+          "all": 252,
+          "total": 1400
+        },
+        {
+          "k": 7,
+          "any": 315,
+          "all": 67,
+          "total": 400
+        },
+        {
+          "k": 8,
+          "any": 40,
+          "all": 8,
+          "total": 50
+        }
+      ]
+    }
+  ]
+}

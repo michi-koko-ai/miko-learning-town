@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[76 · The hare with two bells](76-the-hare-with-two-bells.md) tests two delivery helpers, then scores archived airline agents by finding one success or requiring every attempt to pass.
+
 [75 · The moth who counted the lanterns](75-the-moth-who-counted-the-lanterns.md) follows a real tool call from its description to a verified crossing.
 
 [74 · The crest that waited out the rain](74-the-crest-that-waited-out-the-rain.md) follows two workers through a parallel round, a reducer and a SQLite restart.

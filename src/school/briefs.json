@@ -2203,5 +2203,14 @@
     "problem": "Three travelers need a light each. Six lanterns hang over a stall, but the keeper has set some aside for display.",
     "mechanism": "Discover the stock tool, send the stall and watch it accepts, and use the returned count to light a bridge.",
     "example": "Plum has two lights ready and six on display at dusk. Three friends wait. At Reed, three lights are ready at dusk, but only one at moonrise."
+  },
+  "yukimi.html#pavilion": {
+    "name": "Yukimi Snow-Globe Pavilion",
+    "area": "Yukimi Snow-Globe Pavilion",
+    "level": 2,
+    "goal": "Choose a repeated-run evaluation that fits the problem and compute it from actual outcomes.",
+    "problem": "Two delivery helpers tie on average, but one customer wants a single usable plan and the other needs every delivery to arrive.",
+    "mechanism": "Grade the final mailbox, assemble groups of trials on the same order, then ring one bell for any success and the other for all successes.",
+    "example": "Sparrow has two passing Plum runs and two misses. Five of six pairs contain a pass. Only one pair contains two passes."
   }
 }

@@ -274,5 +274,9 @@
   "hozuki.html": {
     "problem": "A pickup assistant can send someone to the wrong location by reading a display count or a previous shift’s stock slip.",
     "transfer": "A shop helper verifies the location, time and available quantity before answering. A separate reservation would be needed to hold the item."
+  },
+  "yukimi.html": {
+    "problem": "A coding assistant can generate alternatives for a verifier, while each customer-service call needs a correct result on its own.",
+    "transfer": "Score several trials per task, choose the metric that matches the service promise, and inspect tasks the average hides."
   }
 }

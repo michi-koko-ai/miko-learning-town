@@ -1,0 +1,11 @@
+{
+  "example":"Two couriers each deliver four of eight parcels correctly. Which one should Koko pick to find one usable plan? Which one has the better two-delivery record?",
+  "stages":[
+    {"label":"Grade a parcel","detail":"Compare the order with the final mailbox ledger. The helper says Delivered even on a trip to the wrong lodge."},
+    {"label":"Group one order","detail":"Four fresh Plum runs make six unordered pairs. Never pair a Plum run with a Mint run."},
+    {"label":"Ring the search bell","detail":"Five of Sparrow’s six Plum pairs contain at least one passing result. A keeper who can verify the candidates can select a good one."},
+    {"label":"Ring the service bell","detail":"One of the six Plum pairs has two passing runs. Two separate guests both need a correct delivery."},
+    {"label":"Average across orders","detail":"Compare the within-task fractions for Plum and Mint with equal weight. Heron has four passes on Plum and zero on Mint, hiding a whole class of failures in a 50% single-attempt average."},
+    {"label":"Check real records","detail":"For GPT-4o’s historical airline file, 36 of 50 four-trial groups have at least one success, and 10 have four successes. The measured pass@4 is 72% and pass^4 is 20%."}
+  ]
+}

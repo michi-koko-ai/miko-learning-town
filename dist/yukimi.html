@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#333f5a">
+<title>Yukimi Snow-Globe Pavilion · Miko Learning Town</title>
+<meta name="description" content="Grade Michi and Koko’s parcel deliveries, shake pairs of snow globes, and measure real historical agent reliability in an illustrated winter pavilion.">
+<link rel="icon" href="assets/paw.png"><link rel="stylesheet" href="mochi.css"><link rel="stylesheet" href="yukimi.css">
+<script type="module" src="yukimi.mjs"></script><link rel="stylesheet" href="school-brief.css"><script defer src="school-guides.js"></script><script defer src="school-brief.js"></script><script defer src="course-ticket.js"></script>
+</head><body><a class="skip" href="#pavilion">Skip to the pavilion</a>
+<header><a class="brand" href="walk.html"><img src="assets/paw.png" alt="">Miko Town</a><nav><a href="school.html#unit/route-07">Evaluation course</a><a href="tram.html#ride/fair">Lantern Fair tram</a></nav></header>
+<main id="pavilion"><p class="overline">Canal Works · Winter observatory</p><h1>Yukimi Snow-Globe Pavilion</h1>
+<p class="invitation">“Both helpers got four parcels right,” says the snow hare. “Which one gets the night shift?”</p>
+<fieldset id="game" disabled><legend class="sr">Snow-globe game</legend><nav id="stations" aria-label="Pavilion rooms"></nav>
+<div class="winter-layout"><section class="snow-scene" aria-label="Interactive snow-globe counter">
+  <div class="snow-window"><img src="assets/yukimi-pavilion.webp" alt="Michi looks inside a glowing snow globe. Koko weighs two glass globes while a snow hare watches the mountain lodges."><div class="flakes" aria-hidden="true">✧　❅　·　✧　❄　·　✧</div></div>
+  <div class="rail"><h3 id="rail-title">Michi’s four delivery globes</h3><div id="globes" aria-label="Work with the snow globes"></div><p id="rail-hint"></p></div>
+</section>
+<section class="winter-desk"><h2 id="room" tabindex="-1">Open the delivery records</h2><p id="goal" class="objective">Learn to grade an agent’s action. Check the address on each order and where the parcel actually landed.</p>
+<ol id="flow" aria-label="Follow the evaluation"></ol><div id="board"></div><p id="message" role="status"></p><div id="next"></div></section></div></fieldset>
+<p id="loading" role="status">Opening the snow-globe case…</p>
+<details class="sheet"><summary>How to calculate the two scores</summary>
+<p>The town runs this JavaScript on the pass stamps in each selected group. <code>some</code> asks whether one trial passes. <code>every</code> checks each trial.</p><pre id="group-code"></pre>
+<p><b>One good candidate.</b> A code assistant can offer several patches when a test can identify a usable one. <code>pass@k</code> counts a group of <var>k</var> attempts if any attempt passes the grader.</p>
+<p><b>Dependable service.</b> If every customer needs the right parcel, one mistake spoils the group. <code>pass^k</code> counts a group only if every attempt passes.</p>
+<p>For a task with <var>c</var> successes in <var>n</var> trials, there are <code>C(n,k)</code> unordered groups of size <var>k</var>. Exactly <code>C(c,k)</code> contain only successes, and <code>C(n−c,k)</code> contain only failures. Divide by the total to get the all-success fraction, or subtract the all-failure fraction from one to get the any-success fraction. Then average the fractions across tasks. The research estimators target independent, identically distributed attempts within each task. Overlapping groups in a recorded sample share trials.</p>
+<p>The town uses fixed teaching runs. In the archive, each model’s tasks have the same trial count, so pooling its <em>within-task groups</em> gives the same weight to every task. The tested historical files include 50 airline tasks per model. Their graded outcomes can miss a policy violation that leaves the final database looking correct.</p>
+</details>
+<details class="sheet"><summary>Run the experiments and follow the research</summary><p>Use the two lodge policies and their runnable grader directly in JavaScript. The research extractor uses Python’s standard library, checks the original file hashes, and writes only aggregate scores.</p>
+<p><a href="examples/yukimi_delivery.mjs" download>Download the delivery lab</a> · <a href="examples/yukimi_scores.py" download>Download the historical score extractor</a> · <a href="yukimi-airline.json">Open the score bins and pinned source files</a>.</p>
+<p>In the download directory, open Node with <code>node</code> and enter these two lines. Change Sparrow to Heron and compare the counts.</p>
+<pre>const { scoreHelper } = await import('./yukimi_delivery.mjs')
+scoreHelper('Sparrow', 2)</pre><p>Sparrow returns 10 groups with any pass and 2 with all passes out of 12 groups. Run <code>python3 yukimi_scores.py --out yukimi-airline.json</code> to reproduce the historical archive.</p>
+<ul><li>Derive both estimators, then check what the outcome grader can miss. <a href="https://arxiv.org/html/2406.12045v1">Original τ-bench paper, section 3</a> · <a href="https://arxiv.org/abs/2107.03374">OpenAI HumanEval paper</a>.</li>
+<li>Design trials for a repeated customer request. <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic’s evaluation guide</a> · <a href="https://rdi.berkeley.edu/agentic-ai/f25">Berkeley Agentic AI course</a>.</li>
+<li>Follow the researchers’ examples of changes to a simulated environment. <a href="https://www.youtube.com/watch?v=8t65bss7U74">Conversation with Shunyu Yao</a> · <a href="https://taubench.com/talks/stanford-aims-tau.html">Stanford AIMS seminar slides</a>.</li></ul></details>
+</main></body></html>

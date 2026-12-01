@@ -861,6 +861,30 @@
       "type": "creator conversation",
       "url": "https://www.youtube.com/watch?v=CQywdSdi5iA",
       "learn": "Hear MCP co-creator David Soria Parra discuss why applications use a shared protocol for tools and data."
+    },
+    "humaneval_original": {
+      "title": "Evaluating Large Language Models Trained on Code",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2107.03374",
+      "learn": "Derive the chance of finding one passing candidate using multiple attempts and a testable outcome."
+    },
+    "tau_historic_runs": {
+      "title": "Historical airline tool-calling trajectories at the tested revision",
+      "type": "original run artifacts",
+      "url": "https://github.com/sierra-research/tau-bench/tree/59a200c6d575d595120f1cb70fea53cef0632f6b/historical_trajectories",
+      "learn": "Recompute per-task any-success and all-success estimates with matched trial budgets."
+    },
+    "tau_aims": {
+      "title": "The τ-bench family · Stanford AIMS seminar",
+      "type": "researcher slides",
+      "url": "https://taubench.com/talks/stanford-aims-tau.html",
+      "learn": "Trace the benchmark family’s changing mechanisms for measuring task outcomes and user interactions."
+    },
+    "tau_launch": {
+      "title": "τ-Bench: Benchmarking AI agents for the real-world · Sierra",
+      "type": "research team post",
+      "url": "https://sierra.ai/blog/benchmarking-ai-agents",
+      "learn": "Read the origin of the reliability metric and why a single successful execution can hide repeat failures."
     }
   },
   "units": [
@@ -1355,7 +1379,11 @@
         "miller_pairs",
         "hf_eval_build",
         "wang_noise",
-        "miller_post"
+        "miller_post",
+        "humaneval_original",
+        "tau_historic_runs",
+        "tau_aims",
+        "tau_launch"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -1369,6 +1397,10 @@
         {
           "url": "mochi.html#jury",
           "title": "Pair two agents’ deliveries and judge their gains at the Mochitsuki Moon Jury"
+        },
+        {
+          "url": "yukimi.html#pavilion",
+          "title": "Compare repeated runs and ring the two bells at Yukimi Snow-Globe Pavilion"
         }
       ]
     },
@@ -1740,7 +1772,9 @@
         "toolformer_filter",
         "smollm2_base",
         "miller_pairs",
-        "hf_eval_build"
+        "hf_eval_build",
+        "humaneval_original",
+        "tau_historic_runs"
       ],
       "labs": [
         {
@@ -1750,6 +1784,10 @@
         {
           "url": "mochi.html#jury",
           "title": "Check whether a proposed optimization preserves previously correct orders"
+        },
+        {
+          "url": "yukimi.html#pavilion",
+          "title": "Compare repeated runs and ring the two bells at Yukimi Snow-Globe Pavilion"
         }
       ],
       "reading": {

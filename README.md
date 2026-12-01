@@ -2,6 +2,8 @@
 
 **First time in town? Start with [Koko’s lost bell](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=bell).** Help Michi follow a clue, learn what each part of an AI agent does, and decide when there is enough evidence to stop. Then build the bakery agent and follow the [thirteen-unit study path](https://michi-koko-ai.github.io/miko-learning-town/school.html#path). [Field letter 66](field-notes/66-the-bell-on-the-red-ribbon.md) · [Watch the opening case](proof/bell-gate.mp4).
 
+[Visit Yukimi Snow-Globe Pavilion](https://michi-koko-ai.github.io/miko-learning-town/yukimi.html#pavilion). Grade parcel deliveries, shake pairs of snow globes and recompute two reliability scores from 600 historical airline agent trials. [Field letter](field-notes/76-the-hare-with-two-bells.md) · [Reproduce the archive](dist/examples/yukimi_scores.py) · [Gameplay](proof/yukimi.mp4).
+
 [Explore Hozuki Lantern Cavern](https://michi-koko-ai.github.io/miko-learning-town/hozuki.html#cavern). Build a real read-only tool call and help a moth keeper light the bridge for four parties. [Field letter](field-notes/75-the-moth-who-counted-the-lanterns.md) · [Runnable Python client and server](dist/examples/hozuki_tools.py) · [Gameplay](proof/hozuki.mp4).
 
 [Visit Aizome Dye House](https://michi-koko-ai.github.io/miko-learning-town/aizome.html#house). Work at two illustrated benches, sew their outputs into a banner, and recover a storm-interrupted LangGraph run. [Field letter](field-notes/74-the-crest-that-waited-out-the-rain.md) · [Runnable Python lab](dist/examples/aizome_runtime.py) · [Gameplay video](proof/aizome.mp4).
