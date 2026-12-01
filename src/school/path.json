@@ -1637,6 +1637,30 @@
       "type": "documentation",
       "url": "https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/",
       "learn": "Read the membership guarantees and separate a possible match from an exact signature."
+    },
+    "mmr_paper": {
+      "title": "Carbonell and Goldstein · Diversity-based reranking",
+      "type": "research paper",
+      "url": "https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf",
+      "learn": "After picking one note, compute relevance minus the weighted overlap with the selected set."
+    },
+    "mmr_course": {
+      "title": "Qdrant Vector Search Course · Maximal marginal relevance",
+      "type": "course",
+      "url": "https://qdrant.tech/course/beginners/module-6/diversity-mmr/",
+      "learn": "Keep the result limit fixed while increasing the MMR candidate pool. Explain which items become reachable."
+    },
+    "mmr_elastic": {
+      "title": "Elasticsearch Labs · Diversifying search results",
+      "type": "engineering blog",
+      "url": "https://www.elastic.co/search-labs/blog/maximum-marginal-relevance-diversify-results",
+      "learn": "Translate the relevance weight into the Qdrant diversity setting. Find one useful and one distracting diverse note."
+    },
+    "mmr_video": {
+      "title": "Qdrant · Diversifying Relevant Search Results with MMR",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=kG-EJQPN8Sk",
+      "learn": "Follow a two-slot selection and say what a second result adds to the first."
     }
   },
   "units": [
@@ -1927,7 +1951,10 @@
         "memgpt",
         "stanford_ir",
         "contextual_retrieval",
-        "sqlite_fts5"
+        "sqlite_fts5",
+        "mmr_course",
+        "mmr_paper",
+        "mmr_video"
       ],
       "reading": {
         "source": "anthropic_context",
@@ -1937,6 +1964,10 @@
         {
           "url": "washi.html#archive",
           "title": "Repair the torn notices at Washi Ferry Archive"
+        },
+        {
+          "url": "kanzashi.html#atelier",
+          "title": "Pack two different pieces of evidence for one pickup question"
         }
       ],
       "question": "Where did this answer come from, and is the source current?",
@@ -2416,7 +2447,9 @@
         "hyakume_appworld",
         "hyakume_stripe",
         "aws_idempotency",
-        "guild_scipy"
+        "guild_scipy",
+        "mmr_elastic",
+        "mmr_paper"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -2482,6 +2515,10 @@
         {
           "url": "mikoshi.html#bells",
           "title": "Compare bid costs with actual completion receipts"
+        },
+        {
+          "url": "kanzashi.html#moth",
+          "title": "Audit three-slot selection and change the evidence required by the guest"
         }
       ],
       "question": "How can you tell whether a change really helped?",

@@ -390,5 +390,9 @@
   "hotarubi.html": {
     "problem": "An agent needs a receipt by exact ID and most requests miss the archive.",
     "transfer": "Use a current membership filter to skip certain absent keys. Verify positives in the exact store. A negative depends on complete coverage of the requested edition."
+  },
+  "kanzashi.html": {
+    "problem": "A small evidence budget can fill with near-duplicate notes while part of the request stays unanswered.",
+    "transfer": "Inspect the retrieved pool and compare query relevance with redundancy across the selected set. Check the returned facts and their sources against the current task."
   }
 }

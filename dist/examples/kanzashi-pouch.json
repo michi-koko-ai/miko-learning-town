@@ -1,0 +1,379 @@
+{
+  "client": "1.20.0",
+  "query": [
+    1.0,
+    0.0,
+    0.0
+  ],
+  "notes": {
+    "plum": {
+      "name": "Plum blossom",
+      "source": "Michi’s order card",
+      "text": "Meet at Willow Bridge.",
+      "facet": "place",
+      "vector": [
+        0.98,
+        0.2,
+        0
+      ]
+    },
+    "mum": {
+      "name": "Chrysanthemum",
+      "source": "Bridge keeper’s sign",
+      "text": "Hairpin pickup is at Willow Bridge.",
+      "facet": "place",
+      "vector": [
+        0.97,
+        0.25,
+        0
+      ]
+    },
+    "bell": {
+      "name": "Bellflower",
+      "source": "Koko’s timetable",
+      "text": "Pickup is at four o’clock.",
+      "facet": "time",
+      "vector": [
+        0.83,
+        -0.56,
+        0
+      ]
+    },
+    "snow": {
+      "name": "Camellia",
+      "source": "Loom keeper’s swatch",
+      "text": "Use ivory silk for the ribbon.",
+      "facet": "fabric",
+      "vector": [
+        0.06,
+        0.01,
+        1
+      ]
+    }
+  },
+  "ranked": [
+    "plum",
+    "mum",
+    "bell",
+    "snow"
+  ],
+  "relevance": {
+    "plum": 0.9798041,
+    "mum": 0.9683552,
+    "bell": 0.8289645,
+    "snow": 0.0598893
+  },
+  "similarity": {
+    "plum": {
+      "plum": 1.0,
+      "mum": 0.9987036,
+      "bell": 0.7003848,
+      "snow": 0.0606757
+    },
+    "mum": {
+      "plum": 0.9987036,
+      "mum": 1.0,
+      "bell": 0.6631438,
+      "snow": 0.0604853
+    },
+    "bell": {
+      "plum": 0.7003848,
+      "mum": 0.6631438,
+      "bell": 1.0,
+      "snow": 0.0440634
+    },
+    "snow": {
+      "plum": 0.0606757,
+      "mum": 0.0604853,
+      "bell": 0.0440634,
+      "snow": 1.0
+    }
+  },
+  "trials": [
+    {
+      "depth": 2,
+      "diversity": 0,
+      "picks": [
+        "plum",
+        "mum"
+      ],
+      "scores": {
+        "mum": 0.968355
+      }
+    },
+    {
+      "depth": 2,
+      "diversity": 0.2,
+      "picks": [
+        "plum",
+        "mum"
+      ],
+      "scores": {
+        "mum": 0.574943
+      }
+    },
+    {
+      "depth": 2,
+      "diversity": 0.4,
+      "picks": [
+        "plum",
+        "mum"
+      ],
+      "scores": {
+        "mum": 0.181532
+      }
+    },
+    {
+      "depth": 2,
+      "diversity": 0.6,
+      "picks": [
+        "plum",
+        "mum"
+      ],
+      "scores": {
+        "mum": -0.21188
+      }
+    },
+    {
+      "depth": 2,
+      "diversity": 0.8,
+      "picks": [
+        "plum",
+        "mum"
+      ],
+      "scores": {
+        "mum": -0.605292
+      }
+    },
+    {
+      "depth": 2,
+      "diversity": 1,
+      "picks": [
+        "plum",
+        "mum"
+      ],
+      "scores": {
+        "mum": -0.998704
+      }
+    },
+    {
+      "depth": 3,
+      "diversity": 0,
+      "picks": [
+        "plum",
+        "mum"
+      ],
+      "scores": {
+        "mum": 0.968355,
+        "bell": 0.828964
+      }
+    },
+    {
+      "depth": 3,
+      "diversity": 0.2,
+      "picks": [
+        "plum",
+        "mum"
+      ],
+      "scores": {
+        "mum": 0.574943,
+        "bell": 0.523095
+      }
+    },
+    {
+      "depth": 3,
+      "diversity": 0.4,
+      "picks": [
+        "plum",
+        "bell"
+      ],
+      "scores": {
+        "mum": 0.181532,
+        "bell": 0.217225
+      }
+    },
+    {
+      "depth": 3,
+      "diversity": 0.6,
+      "picks": [
+        "plum",
+        "bell"
+      ],
+      "scores": {
+        "mum": -0.21188,
+        "bell": -0.088645
+      }
+    },
+    {
+      "depth": 3,
+      "diversity": 0.8,
+      "picks": [
+        "plum",
+        "bell"
+      ],
+      "scores": {
+        "mum": -0.605292,
+        "bell": -0.394515
+      }
+    },
+    {
+      "depth": 3,
+      "diversity": 1,
+      "picks": [
+        "plum",
+        "bell"
+      ],
+      "scores": {
+        "mum": -0.998704,
+        "bell": -0.700385
+      }
+    },
+    {
+      "depth": 4,
+      "diversity": 0,
+      "picks": [
+        "plum",
+        "mum"
+      ],
+      "scores": {
+        "mum": 0.968355,
+        "bell": 0.828964,
+        "snow": 0.059889
+      }
+    },
+    {
+      "depth": 4,
+      "diversity": 0.2,
+      "picks": [
+        "plum",
+        "mum"
+      ],
+      "scores": {
+        "mum": 0.574943,
+        "bell": 0.523095,
+        "snow": 0.035776
+      }
+    },
+    {
+      "depth": 4,
+      "diversity": 0.4,
+      "picks": [
+        "plum",
+        "bell"
+      ],
+      "scores": {
+        "mum": 0.181532,
+        "bell": 0.217225,
+        "snow": 0.011663
+      }
+    },
+    {
+      "depth": 4,
+      "diversity": 0.6,
+      "picks": [
+        "plum",
+        "snow"
+      ],
+      "scores": {
+        "mum": -0.21188,
+        "bell": -0.088645,
+        "snow": -0.01245
+      }
+    },
+    {
+      "depth": 4,
+      "diversity": 0.8,
+      "picks": [
+        "plum",
+        "snow"
+      ],
+      "scores": {
+        "mum": -0.605292,
+        "bell": -0.394515,
+        "snow": -0.036563
+      }
+    },
+    {
+      "depth": 4,
+      "diversity": 1,
+      "picks": [
+        "plum",
+        "snow"
+      ],
+      "scores": {
+        "mum": -0.998704,
+        "bell": -0.700385,
+        "snow": -0.060676
+      }
+    }
+  ],
+  "third": {
+    "picks": [
+      "plum",
+      "bell",
+      "snow"
+    ],
+    "whole": {
+      "mum": -0.015174,
+      "snow": -0.000393
+    },
+    "last": {
+      "mum": 0.152606,
+      "snow": 0.007913
+    }
+  },
+  "counter": {
+    "witness": {
+      "0.0": [
+        "plum",
+        "mum"
+      ],
+      "0.2": [
+        "plum",
+        "mum"
+      ],
+      "0.4": [
+        "plum",
+        "mum"
+      ],
+      "0.6": [
+        "plum",
+        "snow"
+      ],
+      "0.8": [
+        "plum",
+        "snow"
+      ],
+      "1.0": [
+        "plum",
+        "snow"
+      ]
+    },
+    "torn": {
+      "0.0": [
+        "plum",
+        "mum"
+      ],
+      "0.2": [
+        "plum",
+        "mum"
+      ],
+      "0.4": [
+        "plum",
+        "mum"
+      ],
+      "0.6": [
+        "plum",
+        "snow"
+      ],
+      "0.8": [
+        "plum",
+        "snow"
+      ],
+      "1.0": [
+        "plum",
+        "snow"
+      ]
+    }
+  }
+}

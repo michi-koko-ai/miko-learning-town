@@ -2544,5 +2544,23 @@
     "problem": "A late boat signs a newer guestbook. Then the tanuki tries to clear lamps that two receipts share.",
     "mechanism": "Compare the gate and book revisions, check the exact store, then rebuild from surviving receipts and probe matcha.",
     "example": "Clearing plum’s lamps extinguishes matcha’s lamp 4. Relighting from the remaining three tickets preserves its signed receipt."
+  },
+  "kanzashi.html#atelier": {
+    "name": "Kanzashi Hairpin Atelier",
+    "area": "Kanzashi Hairpin Atelier",
+    "level": 1,
+    "goal": "Use maximal marginal relevance to pack distinct evidence for a two-part question",
+    "problem": "Both nearest memories name Willow Bridge. The guest also needs the time.",
+    "mechanism": "Pack two flower notes, expand a candidate drawer and trace the relevance and overlap terms used to choose the second note.",
+    "example": "At diversity 0.4 bellflower scores 0.217 after plum, ahead of chrysanthemum at 0.182. Its timetable supplies four o’clock."
+  },
+  "kanzashi.html#moth": {
+    "name": "Kanzashi Moth Commission",
+    "area": "Kanzashi Hairpin Atelier",
+    "level": 3,
+    "goal": "Evaluate whole-set redundancy, source corroboration and missing evidence",
+    "problem": "A three-slot case repeats an early note if the reranker forgets it. A guest later changes the evidence needed for an answer.",
+    "mechanism": "Compare last-only and whole-case scores, find independent place witnesses, and ask for an unavailable timetable.",
+    "example": "Chrysanthemum scores about 0.153 against the last pin alone and −0.015 against both. Camellia wins the third slot for the requested silk information."
   }
 }

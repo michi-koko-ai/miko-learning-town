@@ -1,0 +1,25 @@
+{
+  "example": "Michi’s order card and the keeper’s sign both say Willow Bridge. Koko’s two-slot case still needs the four o’clock timetable.",
+  "stages": [
+    {
+      "label": "Ask",
+      "detail": "Koko requests a place and time. The model asks its memory tool and the harness runs a two-note lookup."
+    },
+    {
+      "label": "Find",
+      "detail": "The original nearest-neighbor list starts with plum and chrysanthemum. If the pool stops there, both candidates name only the place."
+    },
+    {
+      "label": "Pack",
+      "detail": "Expand the pool to three. After packing plum, diversity 0.4 gives bellflower about 0.217 and chrysanthemum about 0.182."
+    },
+    {
+      "label": "Answer",
+      "detail": "The two returned notes support Willow Bridge at four o’clock. The card gives the place and the timetable gives the time."
+    },
+    {
+      "label": "Change the request",
+      "detail": "When a new guest asks for two witnesses to the place, the order card and keeper’s sign become a useful pair. A missing timetable still calls for clarification."
+    }
+  ]
+}

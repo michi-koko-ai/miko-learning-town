@@ -1,0 +1,19 @@
+Kanzashi Hairpin Atelier · local verification
+
+Passed
+python3 build.py
+python3 proof/quality.py
+ruff check dist/examples/kanzashi_pouch.py
+ruff format --check dist/examples/kanzashi_pouch.py
+node --check dist/kanzashi.mjs
+node --check proof/kanzashi.cjs
+node proof/kanzashi.cjs
+node proof/streets.cjs --live
+node proof/school.cjs --live
+node proof/tram.cjs --live
+
+The downloadable lab ran on Python 3.12 with qdrant-client 1.20.0 in local mode. Four hand-authored three-dimensional vectors isolate candidate selection, diversity, redundancy and task coverage. The lab made 18 two-slot MMR queries, one three-slot query, and 12 queries for two distinct orders. It also obtained the ordinary nearest ranking. Independent cosine calculations matched the selected pairs and the three-slot full-case choice. Every returned two-slot point score matched its original query similarity. At pool 4 and diversity 0, 0.4 and 0.8 the second note was respectively chrysanthemum, bellflower and camellia.
+
+Both browsers downloaded and reran the entire lab and compared its output to the complete recorded fixture. They also ran the Python shown by the live dial against the downloaded module and recovered ['plum', 'bell']. Desktop at 1120×820 used keyboard and drag. Phone at 375×812 used touch on pins and all six slider positions. Both reached the two town doors, loaded the worked example with the module held, passed all six folds, checked incorrect moves, restored a boss commission after reload, replayed it with the earned reward intact, read the field-letter diagram and downloaded the 960×540 crest PNG. A simulated 503 recovered on retry. No first-party HTTP or browser errors during successful gameplay. Reviewed eight screenshots per viewport and frames from the 17.56-second H.264 video.
+
+Street, tram and school regression suites passed with 284 door mappings, 99 tram game pages, 13 core units, 78 core game placements, 29 game journeys, 108 field letters and 258 source entries. The atelier and commission are electives in units 3 and 7.
