@@ -318,6 +318,11 @@ const TownTrail = (() => {
         ['Planning', 'Evaluation'], 'dome.html#' + id,
         () => raw('miko-dome-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(BentoBook)) {
+      add(room.name, room.topic, 'Sakura Bento Conveyor', ranks.indexOf(room.rank),
+        ['Serving', 'Harnesses'], 'bento.html#' + id,
+        () => raw('miko-bento-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };
