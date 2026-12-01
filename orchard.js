@@ -50,7 +50,7 @@
     app.innerHTML =
       '<section class="orchard-home"><div><span class="mini">Michi &amp; Koko’s field crew</span><h1>Swarm Orchard</h1><p>Take the speaking bell, send scouts across the creek, and trace a rumor to its roots.</p><a class="bigbutton" href="#' +
       next +
-      '">Walk into the orchard</a></div></section><div class="routes">' +
+      '">Walk into the orchard</a> <a class="theater-link" href="trio.html#stage">Visit the lantern theater</a></div></section><div class="routes">' +
       keys
         .map(
           (k) =>
