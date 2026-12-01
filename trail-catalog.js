@@ -355,6 +355,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Serving'], 'clocktower.html#bell', () => raw('miko-clocktower-v1/stamp/bell') === true);
     add('Hanami Picnic Cart', 'Compensating partially completed tool actions', 'Hanami Picnic Cart', 2,
       ['Harnesses', 'Planning'], 'hanami.html#cart', () => raw('miko-hanami-v1/stamp/cart') === true);
+    add('Rain Bell Dojo', 'Learn a policy from examples and run it in an agent loop', 'Rain Bell Dojo', 0,
+      ['Foundations', 'Harnesses'], 'dojo.html#mat', () => raw('miko-rain-dojo-v1/stamp/mat') === true);
     return entries;
   }
   return { ranks, collect };

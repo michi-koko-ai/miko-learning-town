@@ -164,6 +164,7 @@ const WalkTown = (() => {
     'hanami.html#cart': 'Compensating partially completed tool actions',
     'clocktower.html#bell': 'Worker leases and fencing tokens',
     'origami.html#pier': 'Chat templates and reply boundaries',
+    'dojo.html#mat': 'Learning a model’s action policy from demonstrations',
     'teahouse.html#counter': 'Model predictions and live observations',
     'forge.html#gate': 'Coding-agent patch selection',
     'school.html#first-agent': 'Build your first AI agent',
