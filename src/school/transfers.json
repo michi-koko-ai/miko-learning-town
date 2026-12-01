@@ -218,5 +218,9 @@
   "relay.html": {
     "problem": "A research assistant must gather independent sources by a deadline while retaining their provenance across a worker restart.",
     "transfer": "Benchmark a fixed workflow, a batching single agent and parallel specialists on the same cases. Count coordination overhead, match replies by ID and retain the evidence for the simplest qualifying design."
+  },
+  "moonvault.html": {
+    "problem": "A coding agent proposes a memory-store repair. A team needs reproducible evidence of the exact patch, regression coverage and execution cost before accepting it.",
+    "transfer": "Run the candidate in isolation, preserve a failing case, check separate acceptance cases on the exact source and commit, then publish the evidence and measured costs together."
   }
 }

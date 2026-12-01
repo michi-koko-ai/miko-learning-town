@@ -2077,5 +2077,14 @@
     "problem": "Adding scouts can overlap independent work, but delegating a dependent trail costs turns and may miss the deadline.",
     "mechanism": "Run three crews against one manifest, compare evidence, model turns, tool reads and elapsed ticks, then restore a saved batch using its request IDs.",
     "example": "Four three-notice trails take eighteen ticks for a solo reader with two slots and eleven for a team. Widen the solo batch to four and the same task takes nine ticks."
+  },
+  "moonvault.html#door": {
+    "name": "Moonseal Memory Vault",
+    "area": "Moonseal Memory Vault",
+    "level": 3,
+    "goal": "Verify a coding-agent repair against the exact revision and publish its failure analysis",
+    "problem": "A memory reader passes an ordinary example while reviving an erased preference. A passing test on a previous revision can also be attached to the wrong patch.",
+    "mechanism": "Isolate patches in Git worktrees, run fresh test workers, diagnose failed events, apply a bounded edit, and bind three independent suite receipts and a measured cost trace to a revision.",
+    "example": "Koko deletes plum on revision two. A reader that drops deletion events first resurrects plum. Keeping the deletion and ordering events by revision and sequence returns null."
   }
 }

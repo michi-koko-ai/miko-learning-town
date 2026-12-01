@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[60 · The plum that Koko erased](60-the-plum-that-koko-erased.md) publishes the failure, accepted Git revision, test outcomes and timing from a coding-agent repair lab.
+
 [59 · The satchel that changed the race](59-the-satchel-that-changed-the-race.md) changes one batch limit and follows the same four groves through three different architectures.
 
 [58 · The moth behind the ticket window](58-the-moth-behind-the-ticket-window.md) follows two identical missing replies into different seat ledgers.

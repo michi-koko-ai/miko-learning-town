@@ -1,0 +1,1481 @@
+{
+  "parent": "3f9b55411447ed3bf2aa8b021762b8497035fe22",
+  "suites": {
+    "gate": [
+      {
+        "id": "first",
+        "name": "Koko changes her snack",
+        "events": [
+          {
+            "guest": "Koko",
+            "topic": "snack",
+            "revision": 1,
+            "seq": 1,
+            "value": "plum"
+          },
+          {
+            "guest": "Koko",
+            "topic": "snack",
+            "revision": 2,
+            "seq": 2,
+            "value": "peach"
+          }
+        ],
+        "guest": "Koko",
+        "topic": "snack",
+        "expected": "peach",
+        "lesson": "revision"
+      },
+      {
+        "id": "empty",
+        "name": "Empty visitor card",
+        "events": [],
+        "guest": "Michi",
+        "topic": "song",
+        "expected": null,
+        "lesson": "scope"
+      }
+    ],
+    "shelves": [
+      {
+        "id": "erased",
+        "name": "The erased plum",
+        "events": [
+          {
+            "guest": "Koko",
+            "topic": "snack",
+            "revision": 1,
+            "seq": 1,
+            "value": "plum"
+          },
+          {
+            "guest": "Koko",
+            "topic": "snack",
+            "revision": 2,
+            "seq": 2,
+            "value": null
+          }
+        ],
+        "guest": "Koko",
+        "topic": "snack",
+        "expected": null,
+        "lesson": "erase"
+      },
+      {
+        "id": "late",
+        "name": "A late cart of old pages",
+        "events": [
+          {
+            "guest": "Koko",
+            "topic": "snack",
+            "revision": 3,
+            "seq": 4,
+            "value": "pear"
+          },
+          {
+            "guest": "Koko",
+            "topic": "snack",
+            "revision": 1,
+            "seq": 1,
+            "value": "plum"
+          }
+        ],
+        "guest": "Koko",
+        "topic": "snack",
+        "expected": "pear",
+        "lesson": "revision"
+      },
+      {
+        "id": "topic",
+        "name": "Two shelves for one cat",
+        "events": [
+          {
+            "guest": "Koko",
+            "topic": "snack",
+            "revision": 2,
+            "seq": 1,
+            "value": "plum"
+          },
+          {
+            "guest": "Koko",
+            "topic": "ribbon",
+            "revision": 8,
+            "seq": 2,
+            "value": "blue"
+          }
+        ],
+        "guest": "Koko",
+        "topic": "snack",
+        "expected": "plum",
+        "lesson": "scope"
+      },
+      {
+        "id": "tie",
+        "name": "Two marks on revision four",
+        "events": [
+          {
+            "guest": "Koko",
+            "topic": "snack",
+            "revision": 4,
+            "seq": 1,
+            "value": "plum"
+          },
+          {
+            "guest": "Koko",
+            "topic": "snack",
+            "revision": 4,
+            "seq": 2,
+            "value": "melon"
+          }
+        ],
+        "guest": "Koko",
+        "topic": "snack",
+        "expected": "melon",
+        "lesson": "tie"
+      },
+      {
+        "id": "again",
+        "name": "A preference after deletion",
+        "events": [
+          {
+            "guest": "Koko",
+            "topic": "snack",
+            "revision": 2,
+            "seq": 1,
+            "value": null
+          },
+          {
+            "guest": "Koko",
+            "topic": "snack",
+            "revision": 3,
+            "seq": 2,
+            "value": "rice"
+          }
+        ],
+        "guest": "Koko",
+        "topic": "snack",
+        "expected": "rice",
+        "lesson": "erase"
+      }
+    ],
+    "seal": [
+      {
+        "id": "forget",
+        "name": "Aoi retires her ribbon",
+        "events": [
+          {
+            "guest": "Aoi",
+            "topic": "ribbon",
+            "revision": 5,
+            "seq": 8,
+            "value": null
+          },
+          {
+            "guest": "Aoi",
+            "topic": "ribbon",
+            "revision": 4,
+            "seq": 2,
+            "value": "green"
+          }
+        ],
+        "guest": "Aoi",
+        "topic": "ribbon",
+        "expected": null,
+        "lesson": "erase"
+      },
+      {
+        "id": "restore",
+        "name": "Aoi changes her mind",
+        "events": [
+          {
+            "guest": "Aoi",
+            "topic": "ribbon",
+            "revision": 5,
+            "seq": 8,
+            "value": null
+          },
+          {
+            "guest": "Aoi",
+            "topic": "ribbon",
+            "revision": 8,
+            "seq": 2,
+            "value": "white"
+          },
+          {
+            "guest": "Aoi",
+            "topic": "ribbon",
+            "revision": 1,
+            "seq": 1,
+            "value": "red"
+          }
+        ],
+        "guest": "Aoi",
+        "topic": "ribbon",
+        "expected": "white",
+        "lesson": "revision"
+      },
+      {
+        "id": "tie-drop",
+        "name": "The later mark erases",
+        "events": [
+          {
+            "guest": "Aoi",
+            "topic": "ribbon",
+            "revision": 3,
+            "seq": 8,
+            "value": "blue"
+          },
+          {
+            "guest": "Aoi",
+            "topic": "ribbon",
+            "revision": 3,
+            "seq": 9,
+            "value": null
+          }
+        ],
+        "guest": "Aoi",
+        "topic": "ribbon",
+        "expected": null,
+        "lesson": "tie"
+      },
+      {
+        "id": "mix",
+        "name": "Separate guests and topics",
+        "events": [
+          {
+            "guest": "Aoi",
+            "topic": "ribbon",
+            "revision": 3,
+            "seq": 3,
+            "value": "teal"
+          },
+          {
+            "guest": "Koko",
+            "topic": "ribbon",
+            "revision": 8,
+            "seq": 4,
+            "value": "gold"
+          },
+          {
+            "guest": "Aoi",
+            "topic": "soup",
+            "revision": 9,
+            "seq": 5,
+            "value": "miso"
+          }
+        ],
+        "guest": "Aoi",
+        "topic": "ribbon",
+        "expected": "teal",
+        "lesson": "scope"
+      },
+      {
+        "id": "absent",
+        "name": "Another guest visits",
+        "events": [
+          {
+            "guest": "Aoi",
+            "topic": "ribbon",
+            "revision": 3,
+            "seq": 5,
+            "value": "white"
+          }
+        ],
+        "guest": "Michi",
+        "topic": "ribbon",
+        "expected": null,
+        "lesson": "scope"
+      }
+    ]
+  },
+  "candidates": {
+    "guest-skip-arrival": {
+      "id": "guest-skip-arrival",
+      "revision": "eefb96e2d466b586c997265a178986b006826c84",
+      "blob": "f4fcbce681b3c392594138b4aad938466f061429",
+      "tree": "fba6f80df424eb9e43d27173e93ed8bae33ff15d",
+      "commitText": "tree fba6f80df424eb9e43d27173e93ed8bae33ff15d\nparent 3f9b55411447ed3bf2aa8b021762b8497035fe22\nauthor Michi <michi@example.invalid> 978307200 +0000\ncommitter Koko <koko@example.invalid> 978307200 +0000\n\nRepair guest-skip-arrival\n",
+      "source": "function recall(events, guest, topic) {\n  const matching = events.filter(e => e.guest === guest && e.value !== null);\n  const entry = matching.at(-1);\n  return entry?.value ?? null;\n}\n",
+      "sourceSha": "556d9066703c48ebc42440be8a1b06b6664474b1eddb22201dc4d07d7d678f2c",
+      "diff": "diff --git a/reader.js b/reader.js\nindex 051ea3d..f4fcbce 100644\n--- a/reader.js\n+++ b/reader.js\n@@ -1,4 +1,5 @@\n function recall(events, guest, topic) {\n-  const entry = events.find(e => e.guest === guest && e.topic === topic);\n+  const matching = events.filter(e => e.guest === guest && e.value !== null);\n+  const entry = matching.at(-1);\n   return entry?.value ?? null;\n }\n",
+      "receipts": {
+        "gate": {
+          "revision": "eefb96e2d466b586c997265a178986b006826c84",
+          "sourceSha": "556d9066703c48ebc42440be8a1b06b6664474b1eddb22201dc4d07d7d678f2c",
+          "suiteSha": "5b8cc129493a281eac3e5a31e2f9cc6a28cc0beb6d4c7f4b5f890fd280144854",
+          "results": [
+            {
+              "id": "first",
+              "actual": "peach",
+              "pass": true
+            },
+            {
+              "id": "empty",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 47.497,
+          "cpuMs": 0.965
+        },
+        "shelves": {
+          "revision": "eefb96e2d466b586c997265a178986b006826c84",
+          "sourceSha": "556d9066703c48ebc42440be8a1b06b6664474b1eddb22201dc4d07d7d678f2c",
+          "suiteSha": "4722ac1c8a96b953ab102dd30079444f03c93ab135dc8298704236366eb07242",
+          "results": [
+            {
+              "id": "erased",
+              "actual": "plum",
+              "pass": false
+            },
+            {
+              "id": "late",
+              "actual": "plum",
+              "pass": false
+            },
+            {
+              "id": "topic",
+              "actual": "blue",
+              "pass": false
+            },
+            {
+              "id": "tie",
+              "actual": "melon",
+              "pass": true
+            },
+            {
+              "id": "again",
+              "actual": "rice",
+              "pass": true
+            }
+          ],
+          "wallMs": 46.882,
+          "cpuMs": 0.98
+        },
+        "seal": {
+          "revision": "eefb96e2d466b586c997265a178986b006826c84",
+          "sourceSha": "556d9066703c48ebc42440be8a1b06b6664474b1eddb22201dc4d07d7d678f2c",
+          "suiteSha": "f98a563c1218c7ced554c68759e9f8a94710f66c4d0d1efc93298ec00b338ec2",
+          "results": [
+            {
+              "id": "forget",
+              "actual": "green",
+              "pass": false
+            },
+            {
+              "id": "restore",
+              "actual": "red",
+              "pass": false
+            },
+            {
+              "id": "tie-drop",
+              "actual": "blue",
+              "pass": false
+            },
+            {
+              "id": "mix",
+              "actual": "miso",
+              "pass": false
+            },
+            {
+              "id": "absent",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 47.089,
+          "cpuMs": 1.088
+        }
+      }
+    },
+    "guest-skip-revision": {
+      "id": "guest-skip-revision",
+      "revision": "a805149d6d7f86cb14a49e9a71d4bf24c9af3765",
+      "blob": "ecef0ca42c9fd78b76808b80bddf419eea87c7d6",
+      "tree": "d1bc5dd7df45fa1d286a8655849a24da49f59f19",
+      "commitText": "tree d1bc5dd7df45fa1d286a8655849a24da49f59f19\nparent 3f9b55411447ed3bf2aa8b021762b8497035fe22\nauthor Michi <michi@example.invalid> 978307200 +0000\ncommitter Koko <koko@example.invalid> 978307200 +0000\n\nRepair guest-skip-revision\n",
+      "source": "function recall(events, guest, topic) {\n  const matching = events.filter(e => e.guest === guest && e.value !== null);\n  matching.sort((a, b) => b.revision - a.revision);\n  const entry = matching[0];\n  return entry?.value ?? null;\n}\n",
+      "sourceSha": "b54e5a18175c997f4e6b22b3838abef5a063c85d1e6246f1fac82265ae83f586",
+      "diff": "diff --git a/reader.js b/reader.js\nindex 051ea3d..ecef0ca 100644\n--- a/reader.js\n+++ b/reader.js\n@@ -1,4 +1,6 @@\n function recall(events, guest, topic) {\n-  const entry = events.find(e => e.guest === guest && e.topic === topic);\n+  const matching = events.filter(e => e.guest === guest && e.value !== null);\n+  matching.sort((a, b) => b.revision - a.revision);\n+  const entry = matching[0];\n   return entry?.value ?? null;\n }\n",
+      "receipts": {
+        "gate": {
+          "revision": "a805149d6d7f86cb14a49e9a71d4bf24c9af3765",
+          "sourceSha": "b54e5a18175c997f4e6b22b3838abef5a063c85d1e6246f1fac82265ae83f586",
+          "suiteSha": "5b8cc129493a281eac3e5a31e2f9cc6a28cc0beb6d4c7f4b5f890fd280144854",
+          "results": [
+            {
+              "id": "first",
+              "actual": "peach",
+              "pass": true
+            },
+            {
+              "id": "empty",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 47.553,
+          "cpuMs": 0.793
+        },
+        "shelves": {
+          "revision": "a805149d6d7f86cb14a49e9a71d4bf24c9af3765",
+          "sourceSha": "b54e5a18175c997f4e6b22b3838abef5a063c85d1e6246f1fac82265ae83f586",
+          "suiteSha": "4722ac1c8a96b953ab102dd30079444f03c93ab135dc8298704236366eb07242",
+          "results": [
+            {
+              "id": "erased",
+              "actual": "plum",
+              "pass": false
+            },
+            {
+              "id": "late",
+              "actual": "pear",
+              "pass": true
+            },
+            {
+              "id": "topic",
+              "actual": "blue",
+              "pass": false
+            },
+            {
+              "id": "tie",
+              "actual": "plum",
+              "pass": false
+            },
+            {
+              "id": "again",
+              "actual": "rice",
+              "pass": true
+            }
+          ],
+          "wallMs": 47.448,
+          "cpuMs": 0.865
+        },
+        "seal": {
+          "revision": "a805149d6d7f86cb14a49e9a71d4bf24c9af3765",
+          "sourceSha": "b54e5a18175c997f4e6b22b3838abef5a063c85d1e6246f1fac82265ae83f586",
+          "suiteSha": "f98a563c1218c7ced554c68759e9f8a94710f66c4d0d1efc93298ec00b338ec2",
+          "results": [
+            {
+              "id": "forget",
+              "actual": "green",
+              "pass": false
+            },
+            {
+              "id": "restore",
+              "actual": "white",
+              "pass": true
+            },
+            {
+              "id": "tie-drop",
+              "actual": "blue",
+              "pass": false
+            },
+            {
+              "id": "mix",
+              "actual": "miso",
+              "pass": false
+            },
+            {
+              "id": "absent",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 47.315,
+          "cpuMs": 0.934
+        }
+      }
+    },
+    "guest-skip-sequence": {
+      "id": "guest-skip-sequence",
+      "revision": "61aaebe4555d030fa15c6d53dd8c9f27619563dc",
+      "blob": "33056e2a268d83faf79694096b4b3a6632eb9fd7",
+      "tree": "53ed70b0a8bd737b2fdbd23ed774db2b76ef32b3",
+      "commitText": "tree 53ed70b0a8bd737b2fdbd23ed774db2b76ef32b3\nparent 3f9b55411447ed3bf2aa8b021762b8497035fe22\nauthor Michi <michi@example.invalid> 978307200 +0000\ncommitter Koko <koko@example.invalid> 978307200 +0000\n\nRepair guest-skip-sequence\n",
+      "source": "function recall(events, guest, topic) {\n  const matching = events.filter(e => e.guest === guest && e.value !== null);\n  matching.sort((a, b) => b.revision - a.revision || b.seq - a.seq);\n  const entry = matching[0];\n  return entry?.value ?? null;\n}\n",
+      "sourceSha": "e582ae3e1990b13ab50bc234c861acf641bea40d92f6902c99ac0d872c6df201",
+      "diff": "diff --git a/reader.js b/reader.js\nindex 051ea3d..33056e2 100644\n--- a/reader.js\n+++ b/reader.js\n@@ -1,4 +1,6 @@\n function recall(events, guest, topic) {\n-  const entry = events.find(e => e.guest === guest && e.topic === topic);\n+  const matching = events.filter(e => e.guest === guest && e.value !== null);\n+  matching.sort((a, b) => b.revision - a.revision || b.seq - a.seq);\n+  const entry = matching[0];\n   return entry?.value ?? null;\n }\n",
+      "receipts": {
+        "gate": {
+          "revision": "61aaebe4555d030fa15c6d53dd8c9f27619563dc",
+          "sourceSha": "e582ae3e1990b13ab50bc234c861acf641bea40d92f6902c99ac0d872c6df201",
+          "suiteSha": "5b8cc129493a281eac3e5a31e2f9cc6a28cc0beb6d4c7f4b5f890fd280144854",
+          "results": [
+            {
+              "id": "first",
+              "actual": "peach",
+              "pass": true
+            },
+            {
+              "id": "empty",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 47.957,
+          "cpuMs": 0.842
+        },
+        "shelves": {
+          "revision": "61aaebe4555d030fa15c6d53dd8c9f27619563dc",
+          "sourceSha": "e582ae3e1990b13ab50bc234c861acf641bea40d92f6902c99ac0d872c6df201",
+          "suiteSha": "4722ac1c8a96b953ab102dd30079444f03c93ab135dc8298704236366eb07242",
+          "results": [
+            {
+              "id": "erased",
+              "actual": "plum",
+              "pass": false
+            },
+            {
+              "id": "late",
+              "actual": "pear",
+              "pass": true
+            },
+            {
+              "id": "topic",
+              "actual": "blue",
+              "pass": false
+            },
+            {
+              "id": "tie",
+              "actual": "melon",
+              "pass": true
+            },
+            {
+              "id": "again",
+              "actual": "rice",
+              "pass": true
+            }
+          ],
+          "wallMs": 47.123,
+          "cpuMs": 0.996
+        },
+        "seal": {
+          "revision": "61aaebe4555d030fa15c6d53dd8c9f27619563dc",
+          "sourceSha": "e582ae3e1990b13ab50bc234c861acf641bea40d92f6902c99ac0d872c6df201",
+          "suiteSha": "f98a563c1218c7ced554c68759e9f8a94710f66c4d0d1efc93298ec00b338ec2",
+          "results": [
+            {
+              "id": "forget",
+              "actual": "green",
+              "pass": false
+            },
+            {
+              "id": "restore",
+              "actual": "white",
+              "pass": true
+            },
+            {
+              "id": "tie-drop",
+              "actual": "blue",
+              "pass": false
+            },
+            {
+              "id": "mix",
+              "actual": "miso",
+              "pass": false
+            },
+            {
+              "id": "absent",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 47.484,
+          "cpuMs": 0.935
+        }
+      }
+    },
+    "guest-keep-arrival": {
+      "id": "guest-keep-arrival",
+      "revision": "424a720fa7e17ea7abcab0f221c6945e169f1f29",
+      "blob": "66568fde42597c6364cb42cfa9a8fede9afe3e0f",
+      "tree": "8c1ed9d388dfd4e336c3cf76c6a8a2aa2c6b903f",
+      "commitText": "tree 8c1ed9d388dfd4e336c3cf76c6a8a2aa2c6b903f\nparent 3f9b55411447ed3bf2aa8b021762b8497035fe22\nauthor Michi <michi@example.invalid> 978307200 +0000\ncommitter Koko <koko@example.invalid> 978307200 +0000\n\nRepair guest-keep-arrival\n",
+      "source": "function recall(events, guest, topic) {\n  const matching = events.filter(e => e.guest === guest);\n  const entry = matching.at(-1);\n  return entry?.value ?? null;\n}\n",
+      "sourceSha": "5e9a6eae3a6689bab0e0836a0160c8cf00488c5cdf44b99a189d5670501c5ec1",
+      "diff": "diff --git a/reader.js b/reader.js\nindex 051ea3d..66568fd 100644\n--- a/reader.js\n+++ b/reader.js\n@@ -1,4 +1,5 @@\n function recall(events, guest, topic) {\n-  const entry = events.find(e => e.guest === guest && e.topic === topic);\n+  const matching = events.filter(e => e.guest === guest);\n+  const entry = matching.at(-1);\n   return entry?.value ?? null;\n }\n",
+      "receipts": {
+        "gate": {
+          "revision": "424a720fa7e17ea7abcab0f221c6945e169f1f29",
+          "sourceSha": "5e9a6eae3a6689bab0e0836a0160c8cf00488c5cdf44b99a189d5670501c5ec1",
+          "suiteSha": "5b8cc129493a281eac3e5a31e2f9cc6a28cc0beb6d4c7f4b5f890fd280144854",
+          "results": [
+            {
+              "id": "first",
+              "actual": "peach",
+              "pass": true
+            },
+            {
+              "id": "empty",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 46.181,
+          "cpuMs": 0.742
+        },
+        "shelves": {
+          "revision": "424a720fa7e17ea7abcab0f221c6945e169f1f29",
+          "sourceSha": "5e9a6eae3a6689bab0e0836a0160c8cf00488c5cdf44b99a189d5670501c5ec1",
+          "suiteSha": "4722ac1c8a96b953ab102dd30079444f03c93ab135dc8298704236366eb07242",
+          "results": [
+            {
+              "id": "erased",
+              "actual": null,
+              "pass": true
+            },
+            {
+              "id": "late",
+              "actual": "plum",
+              "pass": false
+            },
+            {
+              "id": "topic",
+              "actual": "blue",
+              "pass": false
+            },
+            {
+              "id": "tie",
+              "actual": "melon",
+              "pass": true
+            },
+            {
+              "id": "again",
+              "actual": "rice",
+              "pass": true
+            }
+          ],
+          "wallMs": 48.456,
+          "cpuMs": 0.869
+        },
+        "seal": {
+          "revision": "424a720fa7e17ea7abcab0f221c6945e169f1f29",
+          "sourceSha": "5e9a6eae3a6689bab0e0836a0160c8cf00488c5cdf44b99a189d5670501c5ec1",
+          "suiteSha": "f98a563c1218c7ced554c68759e9f8a94710f66c4d0d1efc93298ec00b338ec2",
+          "results": [
+            {
+              "id": "forget",
+              "actual": "green",
+              "pass": false
+            },
+            {
+              "id": "restore",
+              "actual": "red",
+              "pass": false
+            },
+            {
+              "id": "tie-drop",
+              "actual": null,
+              "pass": true
+            },
+            {
+              "id": "mix",
+              "actual": "miso",
+              "pass": false
+            },
+            {
+              "id": "absent",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 49.087,
+          "cpuMs": 0.846
+        }
+      }
+    },
+    "guest-keep-revision": {
+      "id": "guest-keep-revision",
+      "revision": "3081f62bc846327189810a0f4b15eacc562f1166",
+      "blob": "4436b895b20e88b80679e4d3ff355147af760846",
+      "tree": "841e3647404931ca09b32257078c643a3817acd5",
+      "commitText": "tree 841e3647404931ca09b32257078c643a3817acd5\nparent 3f9b55411447ed3bf2aa8b021762b8497035fe22\nauthor Michi <michi@example.invalid> 978307200 +0000\ncommitter Koko <koko@example.invalid> 978307200 +0000\n\nRepair guest-keep-revision\n",
+      "source": "function recall(events, guest, topic) {\n  const matching = events.filter(e => e.guest === guest);\n  matching.sort((a, b) => b.revision - a.revision);\n  const entry = matching[0];\n  return entry?.value ?? null;\n}\n",
+      "sourceSha": "ed3c5193736311a7cd506ef1c6d2f0af847c28a1913a56d61c2ba25fac947861",
+      "diff": "diff --git a/reader.js b/reader.js\nindex 051ea3d..4436b89 100644\n--- a/reader.js\n+++ b/reader.js\n@@ -1,4 +1,6 @@\n function recall(events, guest, topic) {\n-  const entry = events.find(e => e.guest === guest && e.topic === topic);\n+  const matching = events.filter(e => e.guest === guest);\n+  matching.sort((a, b) => b.revision - a.revision);\n+  const entry = matching[0];\n   return entry?.value ?? null;\n }\n",
+      "receipts": {
+        "gate": {
+          "revision": "3081f62bc846327189810a0f4b15eacc562f1166",
+          "sourceSha": "ed3c5193736311a7cd506ef1c6d2f0af847c28a1913a56d61c2ba25fac947861",
+          "suiteSha": "5b8cc129493a281eac3e5a31e2f9cc6a28cc0beb6d4c7f4b5f890fd280144854",
+          "results": [
+            {
+              "id": "first",
+              "actual": "peach",
+              "pass": true
+            },
+            {
+              "id": "empty",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 47.149,
+          "cpuMs": 0.722
+        },
+        "shelves": {
+          "revision": "3081f62bc846327189810a0f4b15eacc562f1166",
+          "sourceSha": "ed3c5193736311a7cd506ef1c6d2f0af847c28a1913a56d61c2ba25fac947861",
+          "suiteSha": "4722ac1c8a96b953ab102dd30079444f03c93ab135dc8298704236366eb07242",
+          "results": [
+            {
+              "id": "erased",
+              "actual": null,
+              "pass": true
+            },
+            {
+              "id": "late",
+              "actual": "pear",
+              "pass": true
+            },
+            {
+              "id": "topic",
+              "actual": "blue",
+              "pass": false
+            },
+            {
+              "id": "tie",
+              "actual": "plum",
+              "pass": false
+            },
+            {
+              "id": "again",
+              "actual": "rice",
+              "pass": true
+            }
+          ],
+          "wallMs": 48.267,
+          "cpuMs": 1.106
+        },
+        "seal": {
+          "revision": "3081f62bc846327189810a0f4b15eacc562f1166",
+          "sourceSha": "ed3c5193736311a7cd506ef1c6d2f0af847c28a1913a56d61c2ba25fac947861",
+          "suiteSha": "f98a563c1218c7ced554c68759e9f8a94710f66c4d0d1efc93298ec00b338ec2",
+          "results": [
+            {
+              "id": "forget",
+              "actual": null,
+              "pass": true
+            },
+            {
+              "id": "restore",
+              "actual": "white",
+              "pass": true
+            },
+            {
+              "id": "tie-drop",
+              "actual": "blue",
+              "pass": false
+            },
+            {
+              "id": "mix",
+              "actual": "miso",
+              "pass": false
+            },
+            {
+              "id": "absent",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 47.37,
+          "cpuMs": 0.923
+        }
+      }
+    },
+    "guest-keep-sequence": {
+      "id": "guest-keep-sequence",
+      "revision": "c34f74ea6306016f29dc328b312c3158998e7db6",
+      "blob": "4de4077387961656181aef28b74ab150216f0aa3",
+      "tree": "4d02840d68b1a14b602874aa5393d4e5b4cfdeec",
+      "commitText": "tree 4d02840d68b1a14b602874aa5393d4e5b4cfdeec\nparent 3f9b55411447ed3bf2aa8b021762b8497035fe22\nauthor Michi <michi@example.invalid> 978307200 +0000\ncommitter Koko <koko@example.invalid> 978307200 +0000\n\nRepair guest-keep-sequence\n",
+      "source": "function recall(events, guest, topic) {\n  const matching = events.filter(e => e.guest === guest);\n  matching.sort((a, b) => b.revision - a.revision || b.seq - a.seq);\n  const entry = matching[0];\n  return entry?.value ?? null;\n}\n",
+      "sourceSha": "3b827e44f24775b416fd00262df827c4f367378f4b5d1becf11f0820f2799148",
+      "diff": "diff --git a/reader.js b/reader.js\nindex 051ea3d..4de4077 100644\n--- a/reader.js\n+++ b/reader.js\n@@ -1,4 +1,6 @@\n function recall(events, guest, topic) {\n-  const entry = events.find(e => e.guest === guest && e.topic === topic);\n+  const matching = events.filter(e => e.guest === guest);\n+  matching.sort((a, b) => b.revision - a.revision || b.seq - a.seq);\n+  const entry = matching[0];\n   return entry?.value ?? null;\n }\n",
+      "receipts": {
+        "gate": {
+          "revision": "c34f74ea6306016f29dc328b312c3158998e7db6",
+          "sourceSha": "3b827e44f24775b416fd00262df827c4f367378f4b5d1becf11f0820f2799148",
+          "suiteSha": "5b8cc129493a281eac3e5a31e2f9cc6a28cc0beb6d4c7f4b5f890fd280144854",
+          "results": [
+            {
+              "id": "first",
+              "actual": "peach",
+              "pass": true
+            },
+            {
+              "id": "empty",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 47.789,
+          "cpuMs": 0.831
+        },
+        "shelves": {
+          "revision": "c34f74ea6306016f29dc328b312c3158998e7db6",
+          "sourceSha": "3b827e44f24775b416fd00262df827c4f367378f4b5d1becf11f0820f2799148",
+          "suiteSha": "4722ac1c8a96b953ab102dd30079444f03c93ab135dc8298704236366eb07242",
+          "results": [
+            {
+              "id": "erased",
+              "actual": null,
+              "pass": true
+            },
+            {
+              "id": "late",
+              "actual": "pear",
+              "pass": true
+            },
+            {
+              "id": "topic",
+              "actual": "blue",
+              "pass": false
+            },
+            {
+              "id": "tie",
+              "actual": "melon",
+              "pass": true
+            },
+            {
+              "id": "again",
+              "actual": "rice",
+              "pass": true
+            }
+          ],
+          "wallMs": 46.27,
+          "cpuMs": 0.889
+        },
+        "seal": {
+          "revision": "c34f74ea6306016f29dc328b312c3158998e7db6",
+          "sourceSha": "3b827e44f24775b416fd00262df827c4f367378f4b5d1becf11f0820f2799148",
+          "suiteSha": "f98a563c1218c7ced554c68759e9f8a94710f66c4d0d1efc93298ec00b338ec2",
+          "results": [
+            {
+              "id": "forget",
+              "actual": null,
+              "pass": true
+            },
+            {
+              "id": "restore",
+              "actual": "white",
+              "pass": true
+            },
+            {
+              "id": "tie-drop",
+              "actual": null,
+              "pass": true
+            },
+            {
+              "id": "mix",
+              "actual": "miso",
+              "pass": false
+            },
+            {
+              "id": "absent",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 47.649,
+          "cpuMs": 0.853
+        }
+      }
+    },
+    "shelf-skip-arrival": {
+      "id": "shelf-skip-arrival",
+      "revision": "e3e3ccf85b939d1fb2e27574a15b16055b2355a3",
+      "blob": "400ca6897c9185dc4dc8ab5610c4b43ebec1d81c",
+      "tree": "54057ab0572a8fbbb0d4ff40329992d366985146",
+      "commitText": "tree 54057ab0572a8fbbb0d4ff40329992d366985146\nparent 3f9b55411447ed3bf2aa8b021762b8497035fe22\nauthor Michi <michi@example.invalid> 978307200 +0000\ncommitter Koko <koko@example.invalid> 978307200 +0000\n\nRepair shelf-skip-arrival\n",
+      "source": "function recall(events, guest, topic) {\n  const matching = events.filter(e => e.guest === guest && e.topic === topic && e.value !== null);\n  const entry = matching.at(-1);\n  return entry?.value ?? null;\n}\n",
+      "sourceSha": "25178b8881a2e9e4ae555e8ef769f199b772445e2b4c0db2f979fcb350bdb908",
+      "diff": "diff --git a/reader.js b/reader.js\nindex 051ea3d..400ca68 100644\n--- a/reader.js\n+++ b/reader.js\n@@ -1,4 +1,5 @@\n function recall(events, guest, topic) {\n-  const entry = events.find(e => e.guest === guest && e.topic === topic);\n+  const matching = events.filter(e => e.guest === guest && e.topic === topic && e.value !== null);\n+  const entry = matching.at(-1);\n   return entry?.value ?? null;\n }\n",
+      "receipts": {
+        "gate": {
+          "revision": "e3e3ccf85b939d1fb2e27574a15b16055b2355a3",
+          "sourceSha": "25178b8881a2e9e4ae555e8ef769f199b772445e2b4c0db2f979fcb350bdb908",
+          "suiteSha": "5b8cc129493a281eac3e5a31e2f9cc6a28cc0beb6d4c7f4b5f890fd280144854",
+          "results": [
+            {
+              "id": "first",
+              "actual": "peach",
+              "pass": true
+            },
+            {
+              "id": "empty",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 48.749,
+          "cpuMs": 0.702
+        },
+        "shelves": {
+          "revision": "e3e3ccf85b939d1fb2e27574a15b16055b2355a3",
+          "sourceSha": "25178b8881a2e9e4ae555e8ef769f199b772445e2b4c0db2f979fcb350bdb908",
+          "suiteSha": "4722ac1c8a96b953ab102dd30079444f03c93ab135dc8298704236366eb07242",
+          "results": [
+            {
+              "id": "erased",
+              "actual": "plum",
+              "pass": false
+            },
+            {
+              "id": "late",
+              "actual": "plum",
+              "pass": false
+            },
+            {
+              "id": "topic",
+              "actual": "plum",
+              "pass": true
+            },
+            {
+              "id": "tie",
+              "actual": "melon",
+              "pass": true
+            },
+            {
+              "id": "again",
+              "actual": "rice",
+              "pass": true
+            }
+          ],
+          "wallMs": 47.785,
+          "cpuMs": 0.904
+        },
+        "seal": {
+          "revision": "e3e3ccf85b939d1fb2e27574a15b16055b2355a3",
+          "sourceSha": "25178b8881a2e9e4ae555e8ef769f199b772445e2b4c0db2f979fcb350bdb908",
+          "suiteSha": "f98a563c1218c7ced554c68759e9f8a94710f66c4d0d1efc93298ec00b338ec2",
+          "results": [
+            {
+              "id": "forget",
+              "actual": "green",
+              "pass": false
+            },
+            {
+              "id": "restore",
+              "actual": "red",
+              "pass": false
+            },
+            {
+              "id": "tie-drop",
+              "actual": "blue",
+              "pass": false
+            },
+            {
+              "id": "mix",
+              "actual": "teal",
+              "pass": true
+            },
+            {
+              "id": "absent",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 46.806,
+          "cpuMs": 1.433
+        }
+      }
+    },
+    "shelf-skip-revision": {
+      "id": "shelf-skip-revision",
+      "revision": "33e0c95ef4bbaffdaf858ee158458fb1725953e6",
+      "blob": "0cf98a24f69e65509ba892f4c57c710a9560e5e5",
+      "tree": "af8ac461dc3597f6a500d6d278309d5b61e6a147",
+      "commitText": "tree af8ac461dc3597f6a500d6d278309d5b61e6a147\nparent 3f9b55411447ed3bf2aa8b021762b8497035fe22\nauthor Michi <michi@example.invalid> 978307200 +0000\ncommitter Koko <koko@example.invalid> 978307200 +0000\n\nRepair shelf-skip-revision\n",
+      "source": "function recall(events, guest, topic) {\n  const matching = events.filter(e => e.guest === guest && e.topic === topic && e.value !== null);\n  matching.sort((a, b) => b.revision - a.revision);\n  const entry = matching[0];\n  return entry?.value ?? null;\n}\n",
+      "sourceSha": "633bf94982c284c72070b9b286449db3d8f19f5b1a9f9fc69b30f8dcc341bdd2",
+      "diff": "diff --git a/reader.js b/reader.js\nindex 051ea3d..0cf98a2 100644\n--- a/reader.js\n+++ b/reader.js\n@@ -1,4 +1,6 @@\n function recall(events, guest, topic) {\n-  const entry = events.find(e => e.guest === guest && e.topic === topic);\n+  const matching = events.filter(e => e.guest === guest && e.topic === topic && e.value !== null);\n+  matching.sort((a, b) => b.revision - a.revision);\n+  const entry = matching[0];\n   return entry?.value ?? null;\n }\n",
+      "receipts": {
+        "gate": {
+          "revision": "33e0c95ef4bbaffdaf858ee158458fb1725953e6",
+          "sourceSha": "633bf94982c284c72070b9b286449db3d8f19f5b1a9f9fc69b30f8dcc341bdd2",
+          "suiteSha": "5b8cc129493a281eac3e5a31e2f9cc6a28cc0beb6d4c7f4b5f890fd280144854",
+          "results": [
+            {
+              "id": "first",
+              "actual": "peach",
+              "pass": true
+            },
+            {
+              "id": "empty",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 45.469,
+          "cpuMs": 0.769
+        },
+        "shelves": {
+          "revision": "33e0c95ef4bbaffdaf858ee158458fb1725953e6",
+          "sourceSha": "633bf94982c284c72070b9b286449db3d8f19f5b1a9f9fc69b30f8dcc341bdd2",
+          "suiteSha": "4722ac1c8a96b953ab102dd30079444f03c93ab135dc8298704236366eb07242",
+          "results": [
+            {
+              "id": "erased",
+              "actual": "plum",
+              "pass": false
+            },
+            {
+              "id": "late",
+              "actual": "pear",
+              "pass": true
+            },
+            {
+              "id": "topic",
+              "actual": "plum",
+              "pass": true
+            },
+            {
+              "id": "tie",
+              "actual": "plum",
+              "pass": false
+            },
+            {
+              "id": "again",
+              "actual": "rice",
+              "pass": true
+            }
+          ],
+          "wallMs": 43.297,
+          "cpuMs": 0.862
+        },
+        "seal": {
+          "revision": "33e0c95ef4bbaffdaf858ee158458fb1725953e6",
+          "sourceSha": "633bf94982c284c72070b9b286449db3d8f19f5b1a9f9fc69b30f8dcc341bdd2",
+          "suiteSha": "f98a563c1218c7ced554c68759e9f8a94710f66c4d0d1efc93298ec00b338ec2",
+          "results": [
+            {
+              "id": "forget",
+              "actual": "green",
+              "pass": false
+            },
+            {
+              "id": "restore",
+              "actual": "white",
+              "pass": true
+            },
+            {
+              "id": "tie-drop",
+              "actual": "blue",
+              "pass": false
+            },
+            {
+              "id": "mix",
+              "actual": "teal",
+              "pass": true
+            },
+            {
+              "id": "absent",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 42.388,
+          "cpuMs": 0.869
+        }
+      }
+    },
+    "shelf-skip-sequence": {
+      "id": "shelf-skip-sequence",
+      "revision": "11e6da80d5c34e7cf4f8d23fb2e87748a49573b7",
+      "blob": "816c320d47a95dabf0c1be851a2a794561ea57cf",
+      "tree": "d63de631ceff3625cdcd334bf0d4c9bfdc92d373",
+      "commitText": "tree d63de631ceff3625cdcd334bf0d4c9bfdc92d373\nparent 3f9b55411447ed3bf2aa8b021762b8497035fe22\nauthor Michi <michi@example.invalid> 978307200 +0000\ncommitter Koko <koko@example.invalid> 978307200 +0000\n\nRepair shelf-skip-sequence\n",
+      "source": "function recall(events, guest, topic) {\n  const matching = events.filter(e => e.guest === guest && e.topic === topic && e.value !== null);\n  matching.sort((a, b) => b.revision - a.revision || b.seq - a.seq);\n  const entry = matching[0];\n  return entry?.value ?? null;\n}\n",
+      "sourceSha": "f9c9dddedf12d256227dc167b001ca57d4157b386990c069c1ad0b0e7b0a5426",
+      "diff": "diff --git a/reader.js b/reader.js\nindex 051ea3d..816c320 100644\n--- a/reader.js\n+++ b/reader.js\n@@ -1,4 +1,6 @@\n function recall(events, guest, topic) {\n-  const entry = events.find(e => e.guest === guest && e.topic === topic);\n+  const matching = events.filter(e => e.guest === guest && e.topic === topic && e.value !== null);\n+  matching.sort((a, b) => b.revision - a.revision || b.seq - a.seq);\n+  const entry = matching[0];\n   return entry?.value ?? null;\n }\n",
+      "receipts": {
+        "gate": {
+          "revision": "11e6da80d5c34e7cf4f8d23fb2e87748a49573b7",
+          "sourceSha": "f9c9dddedf12d256227dc167b001ca57d4157b386990c069c1ad0b0e7b0a5426",
+          "suiteSha": "5b8cc129493a281eac3e5a31e2f9cc6a28cc0beb6d4c7f4b5f890fd280144854",
+          "results": [
+            {
+              "id": "first",
+              "actual": "peach",
+              "pass": true
+            },
+            {
+              "id": "empty",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 45.491,
+          "cpuMs": 0.717
+        },
+        "shelves": {
+          "revision": "11e6da80d5c34e7cf4f8d23fb2e87748a49573b7",
+          "sourceSha": "f9c9dddedf12d256227dc167b001ca57d4157b386990c069c1ad0b0e7b0a5426",
+          "suiteSha": "4722ac1c8a96b953ab102dd30079444f03c93ab135dc8298704236366eb07242",
+          "results": [
+            {
+              "id": "erased",
+              "actual": "plum",
+              "pass": false
+            },
+            {
+              "id": "late",
+              "actual": "pear",
+              "pass": true
+            },
+            {
+              "id": "topic",
+              "actual": "plum",
+              "pass": true
+            },
+            {
+              "id": "tie",
+              "actual": "melon",
+              "pass": true
+            },
+            {
+              "id": "again",
+              "actual": "rice",
+              "pass": true
+            }
+          ],
+          "wallMs": 44.657,
+          "cpuMs": 0.896
+        },
+        "seal": {
+          "revision": "11e6da80d5c34e7cf4f8d23fb2e87748a49573b7",
+          "sourceSha": "f9c9dddedf12d256227dc167b001ca57d4157b386990c069c1ad0b0e7b0a5426",
+          "suiteSha": "f98a563c1218c7ced554c68759e9f8a94710f66c4d0d1efc93298ec00b338ec2",
+          "results": [
+            {
+              "id": "forget",
+              "actual": "green",
+              "pass": false
+            },
+            {
+              "id": "restore",
+              "actual": "white",
+              "pass": true
+            },
+            {
+              "id": "tie-drop",
+              "actual": "blue",
+              "pass": false
+            },
+            {
+              "id": "mix",
+              "actual": "teal",
+              "pass": true
+            },
+            {
+              "id": "absent",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 43.417,
+          "cpuMs": 0.826
+        }
+      }
+    },
+    "shelf-keep-arrival": {
+      "id": "shelf-keep-arrival",
+      "revision": "10ec02b01e61bb089fa072b87e4aad6cf2ae9ce4",
+      "blob": "a541af6a38c831026797aa43676780f0f279cd76",
+      "tree": "37e16099ddf9f3dbd2348fcf3c761d5edfe16667",
+      "commitText": "tree 37e16099ddf9f3dbd2348fcf3c761d5edfe16667\nparent 3f9b55411447ed3bf2aa8b021762b8497035fe22\nauthor Michi <michi@example.invalid> 978307200 +0000\ncommitter Koko <koko@example.invalid> 978307200 +0000\n\nRepair shelf-keep-arrival\n",
+      "source": "function recall(events, guest, topic) {\n  const matching = events.filter(e => e.guest === guest && e.topic === topic);\n  const entry = matching.at(-1);\n  return entry?.value ?? null;\n}\n",
+      "sourceSha": "f9b9f67cf10eed9c187909c1b16773ac724e015d6f3732303e8545ff694464c1",
+      "diff": "diff --git a/reader.js b/reader.js\nindex 051ea3d..a541af6 100644\n--- a/reader.js\n+++ b/reader.js\n@@ -1,4 +1,5 @@\n function recall(events, guest, topic) {\n-  const entry = events.find(e => e.guest === guest && e.topic === topic);\n+  const matching = events.filter(e => e.guest === guest && e.topic === topic);\n+  const entry = matching.at(-1);\n   return entry?.value ?? null;\n }\n",
+      "receipts": {
+        "gate": {
+          "revision": "10ec02b01e61bb089fa072b87e4aad6cf2ae9ce4",
+          "sourceSha": "f9b9f67cf10eed9c187909c1b16773ac724e015d6f3732303e8545ff694464c1",
+          "suiteSha": "5b8cc129493a281eac3e5a31e2f9cc6a28cc0beb6d4c7f4b5f890fd280144854",
+          "results": [
+            {
+              "id": "first",
+              "actual": "peach",
+              "pass": true
+            },
+            {
+              "id": "empty",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 46.08,
+          "cpuMs": 0.736
+        },
+        "shelves": {
+          "revision": "10ec02b01e61bb089fa072b87e4aad6cf2ae9ce4",
+          "sourceSha": "f9b9f67cf10eed9c187909c1b16773ac724e015d6f3732303e8545ff694464c1",
+          "suiteSha": "4722ac1c8a96b953ab102dd30079444f03c93ab135dc8298704236366eb07242",
+          "results": [
+            {
+              "id": "erased",
+              "actual": null,
+              "pass": true
+            },
+            {
+              "id": "late",
+              "actual": "plum",
+              "pass": false
+            },
+            {
+              "id": "topic",
+              "actual": "plum",
+              "pass": true
+            },
+            {
+              "id": "tie",
+              "actual": "melon",
+              "pass": true
+            },
+            {
+              "id": "again",
+              "actual": "rice",
+              "pass": true
+            }
+          ],
+          "wallMs": 44.036,
+          "cpuMs": 0.992
+        },
+        "seal": {
+          "revision": "10ec02b01e61bb089fa072b87e4aad6cf2ae9ce4",
+          "sourceSha": "f9b9f67cf10eed9c187909c1b16773ac724e015d6f3732303e8545ff694464c1",
+          "suiteSha": "f98a563c1218c7ced554c68759e9f8a94710f66c4d0d1efc93298ec00b338ec2",
+          "results": [
+            {
+              "id": "forget",
+              "actual": "green",
+              "pass": false
+            },
+            {
+              "id": "restore",
+              "actual": "red",
+              "pass": false
+            },
+            {
+              "id": "tie-drop",
+              "actual": null,
+              "pass": true
+            },
+            {
+              "id": "mix",
+              "actual": "teal",
+              "pass": true
+            },
+            {
+              "id": "absent",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 48.055,
+          "cpuMs": 0.876
+        }
+      }
+    },
+    "shelf-keep-revision": {
+      "id": "shelf-keep-revision",
+      "revision": "9e01be96143f2d4c61a4097542d9e568ff48ce14",
+      "blob": "1e15de9ddffd67d77befa6c093ca6e74b6bae823",
+      "tree": "500d6f4472a6b941fc66ea329159c3c786575507",
+      "commitText": "tree 500d6f4472a6b941fc66ea329159c3c786575507\nparent 3f9b55411447ed3bf2aa8b021762b8497035fe22\nauthor Michi <michi@example.invalid> 978307200 +0000\ncommitter Koko <koko@example.invalid> 978307200 +0000\n\nRepair shelf-keep-revision\n",
+      "source": "function recall(events, guest, topic) {\n  const matching = events.filter(e => e.guest === guest && e.topic === topic);\n  matching.sort((a, b) => b.revision - a.revision);\n  const entry = matching[0];\n  return entry?.value ?? null;\n}\n",
+      "sourceSha": "2f4767617def96573bbac0bcc51e134fb2b9397155e487f7b9d799a019e468ac",
+      "diff": "diff --git a/reader.js b/reader.js\nindex 051ea3d..1e15de9 100644\n--- a/reader.js\n+++ b/reader.js\n@@ -1,4 +1,6 @@\n function recall(events, guest, topic) {\n-  const entry = events.find(e => e.guest === guest && e.topic === topic);\n+  const matching = events.filter(e => e.guest === guest && e.topic === topic);\n+  matching.sort((a, b) => b.revision - a.revision);\n+  const entry = matching[0];\n   return entry?.value ?? null;\n }\n",
+      "receipts": {
+        "gate": {
+          "revision": "9e01be96143f2d4c61a4097542d9e568ff48ce14",
+          "sourceSha": "2f4767617def96573bbac0bcc51e134fb2b9397155e487f7b9d799a019e468ac",
+          "suiteSha": "5b8cc129493a281eac3e5a31e2f9cc6a28cc0beb6d4c7f4b5f890fd280144854",
+          "results": [
+            {
+              "id": "first",
+              "actual": "peach",
+              "pass": true
+            },
+            {
+              "id": "empty",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 44.729,
+          "cpuMs": 0.756
+        },
+        "shelves": {
+          "revision": "9e01be96143f2d4c61a4097542d9e568ff48ce14",
+          "sourceSha": "2f4767617def96573bbac0bcc51e134fb2b9397155e487f7b9d799a019e468ac",
+          "suiteSha": "4722ac1c8a96b953ab102dd30079444f03c93ab135dc8298704236366eb07242",
+          "results": [
+            {
+              "id": "erased",
+              "actual": null,
+              "pass": true
+            },
+            {
+              "id": "late",
+              "actual": "pear",
+              "pass": true
+            },
+            {
+              "id": "topic",
+              "actual": "plum",
+              "pass": true
+            },
+            {
+              "id": "tie",
+              "actual": "plum",
+              "pass": false
+            },
+            {
+              "id": "again",
+              "actual": "rice",
+              "pass": true
+            }
+          ],
+          "wallMs": 45.977,
+          "cpuMs": 0.884
+        },
+        "seal": {
+          "revision": "9e01be96143f2d4c61a4097542d9e568ff48ce14",
+          "sourceSha": "2f4767617def96573bbac0bcc51e134fb2b9397155e487f7b9d799a019e468ac",
+          "suiteSha": "f98a563c1218c7ced554c68759e9f8a94710f66c4d0d1efc93298ec00b338ec2",
+          "results": [
+            {
+              "id": "forget",
+              "actual": null,
+              "pass": true
+            },
+            {
+              "id": "restore",
+              "actual": "white",
+              "pass": true
+            },
+            {
+              "id": "tie-drop",
+              "actual": "blue",
+              "pass": false
+            },
+            {
+              "id": "mix",
+              "actual": "teal",
+              "pass": true
+            },
+            {
+              "id": "absent",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 45.697,
+          "cpuMs": 0.971
+        }
+      }
+    },
+    "shelf-keep-sequence": {
+      "id": "shelf-keep-sequence",
+      "revision": "0069e6b3bff3ff7305dc3f2a49bc9389c16ccf3d",
+      "blob": "5bd25ca5a72b65074414e3b62206f0afc18968b9",
+      "tree": "bca4d7a23fbec2f7995525dd69a487ef7695c967",
+      "commitText": "tree bca4d7a23fbec2f7995525dd69a487ef7695c967\nparent 3f9b55411447ed3bf2aa8b021762b8497035fe22\nauthor Michi <michi@example.invalid> 978307200 +0000\ncommitter Koko <koko@example.invalid> 978307200 +0000\n\nRepair shelf-keep-sequence\n",
+      "source": "function recall(events, guest, topic) {\n  const matching = events.filter(e => e.guest === guest && e.topic === topic);\n  matching.sort((a, b) => b.revision - a.revision || b.seq - a.seq);\n  const entry = matching[0];\n  return entry?.value ?? null;\n}\n",
+      "sourceSha": "28ba3ec9b82d7fd06342bf52ca9be31eba029d567e33b9868ec24d109b252ba1",
+      "diff": "diff --git a/reader.js b/reader.js\nindex 051ea3d..5bd25ca 100644\n--- a/reader.js\n+++ b/reader.js\n@@ -1,4 +1,6 @@\n function recall(events, guest, topic) {\n-  const entry = events.find(e => e.guest === guest && e.topic === topic);\n+  const matching = events.filter(e => e.guest === guest && e.topic === topic);\n+  matching.sort((a, b) => b.revision - a.revision || b.seq - a.seq);\n+  const entry = matching[0];\n   return entry?.value ?? null;\n }\n",
+      "receipts": {
+        "gate": {
+          "revision": "0069e6b3bff3ff7305dc3f2a49bc9389c16ccf3d",
+          "sourceSha": "28ba3ec9b82d7fd06342bf52ca9be31eba029d567e33b9868ec24d109b252ba1",
+          "suiteSha": "5b8cc129493a281eac3e5a31e2f9cc6a28cc0beb6d4c7f4b5f890fd280144854",
+          "results": [
+            {
+              "id": "first",
+              "actual": "peach",
+              "pass": true
+            },
+            {
+              "id": "empty",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 49.779,
+          "cpuMs": 0.864
+        },
+        "shelves": {
+          "revision": "0069e6b3bff3ff7305dc3f2a49bc9389c16ccf3d",
+          "sourceSha": "28ba3ec9b82d7fd06342bf52ca9be31eba029d567e33b9868ec24d109b252ba1",
+          "suiteSha": "4722ac1c8a96b953ab102dd30079444f03c93ab135dc8298704236366eb07242",
+          "results": [
+            {
+              "id": "erased",
+              "actual": null,
+              "pass": true
+            },
+            {
+              "id": "late",
+              "actual": "pear",
+              "pass": true
+            },
+            {
+              "id": "topic",
+              "actual": "plum",
+              "pass": true
+            },
+            {
+              "id": "tie",
+              "actual": "melon",
+              "pass": true
+            },
+            {
+              "id": "again",
+              "actual": "rice",
+              "pass": true
+            }
+          ],
+          "wallMs": 49.743,
+          "cpuMs": 0.991
+        },
+        "seal": {
+          "revision": "0069e6b3bff3ff7305dc3f2a49bc9389c16ccf3d",
+          "sourceSha": "28ba3ec9b82d7fd06342bf52ca9be31eba029d567e33b9868ec24d109b252ba1",
+          "suiteSha": "f98a563c1218c7ced554c68759e9f8a94710f66c4d0d1efc93298ec00b338ec2",
+          "results": [
+            {
+              "id": "forget",
+              "actual": null,
+              "pass": true
+            },
+            {
+              "id": "restore",
+              "actual": "white",
+              "pass": true
+            },
+            {
+              "id": "tie-drop",
+              "actual": null,
+              "pass": true
+            },
+            {
+              "id": "mix",
+              "actual": "teal",
+              "pass": true
+            },
+            {
+              "id": "absent",
+              "actual": null,
+              "pass": true
+            }
+          ],
+          "wallMs": 48.031,
+          "cpuMs": 0.931
+        }
+      }
+    }
+  }
+}

@@ -279,18 +279,31 @@
   function path(unitId) {
     navTitle('path');
     document.title = 'AI agent curriculum · Miko Town';
-    const introDone = get('graduated') === true,
-      next = P.units.find((u) => unitProgress(u) < u.stops.length);
+    const introDone = get('graduated') === true;
+    const completeUnits = new Set(P.units.filter(u => unitProgress(u) === u.stops.length).map(u => u.id));
+    const projects = P.tiers.flatMap(t => t.project ? [t.project] : []);
+    const earnedProjects = new Set(projects.filter(p => byUrl.get(p.url)?.done()).map(p => p.url));
+    let next = { url: '#library', title: 'Explore the research library' };
+    for (const [tier, chapter] of P.tiers.entries()) {
+      const unit = P.units.find(u => u.tier === tier && !completeUnits.has(u.id));
+      if (unit) {
+        next = { url: '#unit/' + unit.id, title: 'Resume ' + unit.title };
+        break;
+      }
+      if (chapter.project && !earnedProjects.has(chapter.project.url)) {
+        next = chapter.project;
+        break;
+      }
+    }
+    if (!introDone) next = { url: '#first-agent', title: 'Start with the first agent' };
     let html =
       '<section class="pathhead"><span class="eyebrow">Michi’s course map</span><h1>Learn to build AI agents</h1><p>Start with the bakery agent, then follow thirteen units from a single tool call to reliable multi-agent systems. Every unit pairs a real problem with playable practice, an assessment and original sources.</p><div class="choices"><a class="cta" href="' +
-      (!introDone ? '#first-agent' : next ? '#unit/' + next.id : '#library') +
+      esc(next.url) +
       '">' +
-      (!introDone
-        ? 'Start with the first agent'
-        : next
-          ? 'Resume ' + esc(next.title)
-          : 'Explore the research library') +
-      ' →</a><a class="subcta" href="#library">Browse sources</a></div></section><nav class="jump" aria-label="Curriculum tiers">' +
+      esc(next.title) +
+      ' →</a><a class="subcta" href="#library">Browse sources</a></div><p class="course-count">' +
+      completeUnits.size + '/' + P.units.length + ' units with all practice stops stamped · ' +
+      earnedProjects.size + '/' + projects.length + ' capstone rewards earned on this device.</p></section><nav class="jump" aria-label="Curriculum tiers">' +
       tierNames.map((n, i) => '<a href="#tier/' + i + '">' + n + '</a>').join('') +
       '</nav>';
     for (const [tier, t] of P.tiers.entries()) {

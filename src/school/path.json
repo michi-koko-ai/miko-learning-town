@@ -26,7 +26,11 @@
     },
     {
       "name": "Expert",
-      "capstone": "Run a measured coding-agent repair lab: isolate the candidate, test the exact revision, trace cost and latency, and publish a failure analysis alongside the result."
+      "capstone": "Run a measured coding-agent repair lab: isolate the candidate, test the exact revision, trace cost and latency, and publish a failure analysis alongside the result.",
+      "project": {
+        "url": "moonvault.html#door",
+        "title": "Repair the Moonseal Memory Vault"
+      }
     }
   ],
   "sources": {
@@ -443,6 +447,24 @@
       "type": "protocol specification",
       "url": "https://www.jsonrpc.org/specification",
       "learn": "Match out-of-order responses to their request IDs and keep application-level replay handling separate."
+    },
+    "swe_eval": {
+      "title": "SWE-bench · Evaluation harness",
+      "type": "project documentation",
+      "url": "https://www.swebench.com/SWE-bench/guides/evaluation/",
+      "learn": "Distinguish a patch prediction from running the issue-specific tests in an evaluation environment."
+    },
+    "agentless": {
+      "title": "Agentless · Demystifying LLM-based Software Engineering Agents",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2407.01489",
+      "learn": "Compare a staged localization and repair pipeline with an interactive coding agent."
+    },
+    "git_worktree": {
+      "title": "Git · Worktree documentation",
+      "type": "tool documentation",
+      "url": "https://git-scm.com/docs/git-worktree",
+      "learn": "Create isolated working trees and distinguish their checked-out revisions from the shared repository objects."
     }
   },
   "units": [
@@ -1094,12 +1116,19 @@
         "codex_cli",
         "codex_loop",
         "pi_author",
-        "cherny_verifies"
+        "cherny_verifies",
+        "swe_eval",
+        "agentless",
+        "git_worktree"
       ],
       "labs": [
         {
           "url": "forge.html#gate",
           "title": "Spend twelve lanterns in Tanuki Patch Forge"
+        },
+        {
+          "url": "moonvault.html#door",
+          "title": "Verify an exact memory-reader revision in Moonseal Memory Vault"
         }
       ],
       "reading": {

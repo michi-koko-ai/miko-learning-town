@@ -161,6 +161,7 @@ const WalkTown = (() => {
     'newsroom.html#brake': 'Cancellation races',
     'newsroom.html#socket': 'Client state repair',
     'newsroom.html#edition': 'Agent harness loops',
+    'moonvault.html#door': 'Repair a memory reader and face the Moonseal Dragon',
     'relay.html#race': 'Compare three crews and restore the tanuki’s mixed mail',
     'starlit.html#booth': 'Build a guarded ticket helper and face the Echo Moth',
     'wisteria.html#window': 'Build a read-only café helper and test its evidence',

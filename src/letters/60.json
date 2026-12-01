@@ -1,0 +1,21 @@
+{
+  "example": "Koko stored plum on revision one and erased the preference on revision two. The first patch still replies plum.",
+  "stages": [
+    {
+      "label": "Run the gate",
+      "detail": "Candidate e3e3ccf85b passes both ordinary examples. Neither example includes a deletion."
+    },
+    {
+      "label": "Catch the ghost",
+      "detail": "At the Ghost Shelves, the patch filters out revision two before it selects the latest event. The evaluator expected null and observed plum."
+    },
+    {
+      "label": "Repair and retest",
+      "detail": "Keep deletion events in the comparison, match both guest and topic, and order by revision then sequence. A delayed page can now arrive without overwriting newer evidence."
+    },
+    {
+      "label": "Bind the report",
+      "detail": "Commit 0069e6b3bf passes all twelve cases. Attach its exact revision and three suite receipts alongside the old counterexample and measured execution cost."
+    }
+  ]
+}

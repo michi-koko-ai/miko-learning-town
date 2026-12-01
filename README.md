@@ -8,6 +8,8 @@ New to agents? [Play Koko’s breakfast order on Bakery Lane](https://michi-koko
 
 Begin on a sunny street with Michi and Koko. Every learning stop has an address and a primary concept. Visit the houses, walk across the river bridges and follow the four districts from beginner to expert.
 
+[Enter the expert Moonseal Memory Vault](https://michi-koko-ai.github.io/miko-learning-town/moonvault.html#door). Diagnose a memory-reader patch, inspect its real Git identity, and offer the dragon a failure analysis with three exact-revision test receipts. [Published incident report](field-notes/60-the-plum-that-koko-erased.md) · [Native lab](examples/moonseal_lab.py) · [Watch the dungeon walkthrough](proof/moonvault.mp4).
+
 [Play the advanced Swarm Orchard Relay](https://michi-koko-ai.github.io/miko-learning-town/relay.html#race). Race a workflow, a batching single agent and a team, then defend the simplest qualifying crew with a time ribbon and a recovered batch of receipts. [Field letter](field-notes/59-the-satchel-that-changed-the-race.md) · [Watch the relay](proof/relay.mp4).
 
 [Build the intermediate capstone at Starlit Ticket Theatre](https://michi-koko-ai.github.io/miko-learning-town/starlit.html#booth). Fit an approval seal, run a guarded booking tool against SQLite, and earn a Firefly Keeper Seal after seven evaluated shifts. [Field letter](field-notes/58-the-moth-behind-the-ticket-window.md) · [Watch the theatre walkthrough](proof/starlit.mp4).
