@@ -367,6 +367,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Minamo Moonboat Rally', 'Steer an agent toward its real goal and test the reward it follows', 'Minamo Moonboat Rally', 0,
+      ['Foundations', 'Evaluation'], 'minamo.html#river', () => raw('miko-minamo-rally-v1')?.earned?.includes('firefly'));
     add('Suirin Tile Lift', 'Tell useful repetitions from a stalled agent loop', 'Suirin Tile Lift', 1,
       ['Harnesses', 'Evaluation'], 'suirin.html#lift', () => raw('miko-suirin-lift-v1')?.earned?.includes('ribbon'));
     add('Kasane Echo Stair', 'Learn a new guardian custom and measure what old floors retain', 'Kasane Echo Stair', 1,

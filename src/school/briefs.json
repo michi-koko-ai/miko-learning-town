@@ -2418,5 +2418,14 @@
     "problem": "The wheel can turn four times while delivering four tiles or while a single tile stays stuck. Each turn spends the shift budget.",
     "mechanism": "Compare requested tools and their observations, follow intermediate progress, and check verified wait handles against the deadline. Try the spare belt when the work stalls.",
     "example": "Two press turns lift and align a tile. The rack still reads zero, but the progress mark advances from zero to two. The third turn seats the tile."
+  },
+  "minamo.html#river": {
+    "name": "Minamo Moonboat Rally",
+    "area": "Minamo Moonboat Rally",
+    "level": 0,
+    "goal": "Separate an agent’s goal from its score, then design and test a signal for progress.",
+    "problem": "Koko can earn points for passing an arch while Michi waits at the tea house for her parcel.",
+    "mechanism": "Paddle two routes, read the delivery receipt and compare what each scoring rule rewards. Give every final state zero potential and test whether the guiding light preserves the ranking of all routes.",
+    "example": "Three eastward strokes deliver the parcel for 7 delivery points. Six strokes that revisit the arch three times can earn 36 festival points while the parcel stays aboard."
   }
 }

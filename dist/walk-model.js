@@ -175,6 +175,7 @@ const WalkTown = (() => {
     'clocktower.html#bell': 'Worker leases and fencing tokens',
     'origami.html#pier': 'Chat templates and reply boundaries',
     'dojo.html#mat': 'Learning a model’s action policy from demonstrations',
+    'minamo.html#river': 'Can a boat earn 36 points while Michi waits for her parcel?',
     'suirin.html#lift': 'Four identical crank calls. Did four tiles arrive, or is the same tile still slipping?',
     'kasane.html#stair': 'After the notebook learns the moon fox’s custom, can it still calm the moths?',
     'hojicha.html#windows': 'Who runs this tool and which result belongs on the return tray?',

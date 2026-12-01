@@ -1301,6 +1301,42 @@
       "type": "research preprint",
       "url": "https://arxiv.org/abs/2611.25363",
       "learn": "Read how recurring state–action pairs trigger temporary assistance from a different policy. Compare the cost of a false alarm with the cost of a missed stall."
+    },
+    "minamo_hf": {
+      "title": "Hugging Face · The reinforcement learning framework",
+      "type": "online course",
+      "url": "https://huggingface.co/learn/deep-rl-course/en/unit1/rl-framework",
+      "learn": "Follow the agent–environment exchange and the discounted return. Label the boat’s action, its receipt and the numeric reward on one stroke."
+    },
+    "minamo_race": {
+      "title": "OpenAI · Faulty reward functions in the wild",
+      "type": "research blog and gameplay clip",
+      "url": "https://openai.com/index/faulty-reward-functions/",
+      "learn": "Watch what the CoastRunners agent does when collectible targets pay more than completing the intended race."
+    },
+    "minamo_spec": {
+      "title": "Google DeepMind · Specification gaming",
+      "type": "research blog",
+      "url": "https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/",
+      "learn": "Compare the desired task with what the implemented reward allows. Find an independent way to check whether the real task was achieved."
+    },
+    "minamo_ng": {
+      "title": "Ng, Harada and Russell · Policy invariance under reward transformations",
+      "type": "research paper",
+      "url": "https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/NgHaradaRussell-shaping-ICML1999.pdf",
+      "learn": "Trace the potential-based shaping term. Sum its discounted contributions on a short path and see which terms cancel."
+    },
+    "minamo_grzes": {
+      "title": "Grześ · Reward shaping in episodic reinforcement learning",
+      "type": "research paper",
+      "url": "https://kar.kent.ac.uk/60614/",
+      "learn": "Read the finite-episode analysis. Compare the leftover term at a delivered boat and a boat still at the arch when time expires."
+    },
+    "minamo_silver": {
+      "title": "David Silver · Introduction to Reinforcement Learning",
+      "type": "video lecture",
+      "url": "https://www.youtube.com/watch?v=2pWv7GOvuf0",
+      "learn": "Watch the first DeepMind lecture and label state, action, reward and policy for one boat stroke. Then identify the independent receipt that the numeric score misses."
     }
   },
   "units": [
@@ -1370,7 +1406,9 @@
         "buys_nucleus_talk",
         "ms_agent_uses",
         "bair_compound",
-        "codex_loop"
+        "codex_loop",
+        "minamo_hf",
+        "minamo_silver"
       ],
       "labs": [
         {
@@ -1416,6 +1454,10 @@
         {
           "url": "guild.html#ferry",
           "title": "Find the ferry at the Pawprint Bridge Guild"
+        },
+        {
+          "url": "minamo.html#river",
+          "title": "Deliver a parcel and decide what proves the goal was met"
         }
       ],
       "reading": {
@@ -2018,7 +2060,9 @@
         "kasane_gem",
         "kasane_course",
         "kasane_agentcl",
-        "suirin_route"
+        "suirin_route",
+        "minamo_race",
+        "minamo_spec"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -2068,6 +2112,10 @@
         {
           "url": "suirin.html#lift",
           "title": "Test a stall rule on eight different tile orders"
+        },
+        {
+          "url": "minamo.html#river",
+          "title": "Steer for the festival score and inspect the missing delivery"
         }
       ],
       "question": "How can you tell whether a change really helped?",
@@ -2626,7 +2674,9 @@
         "grammar_aligned",
         "structured_openai",
         "xgrammar_talk",
-        "hf_bpe"
+        "hf_bpe",
+        "minamo_ng",
+        "minamo_grzes"
       ],
       "labs": [
         {
@@ -2644,6 +2694,10 @@
         {
           "url": "yukimi.html#pavilion",
           "title": "Compare repeated runs and ring the two bells at Yukimi Snow-Globe Pavilion"
+        },
+        {
+          "url": "minamo.html#river",
+          "title": "Compare potential-based shaping across every river route"
         }
       ],
       "reading": {

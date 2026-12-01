@@ -354,5 +354,9 @@
   "suirin.html": {
     "problem": "A support agent can request four different pages of shipment records or keep receiving the first page.",
     "transfer": "Track a stable progress measure such as new records and cursor movement. Give active exports a bounded wait and hand off the job ID if the pickup desk will close first."
+  },
+  "minamo.html": {
+    "problem": "A support agent might earn a high activity score for repeated carrier lookups without finding a customer’s pickup location.",
+    "transfer": "Write down the customer outcome and what record would prove it. Check auxiliary rewards on both a genuinely successful run and a busy run that fails."
   }
 }
