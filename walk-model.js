@@ -161,6 +161,7 @@ const WalkTown = (() => {
     'newsroom.html#brake': 'Cancellation races',
     'newsroom.html#socket': 'Client state repair',
     'newsroom.html#edition': 'Agent harness loops',
+    'teahouse.html#counter': 'Model predictions and live observations',
     'forge.html#gate': 'Coding-agent patch selection',
     'school.html#first-agent': 'Build your first AI agent',
     'lake.html#reeds': 'Tool previews and release boundaries',
@@ -233,7 +234,7 @@ const WalkTown = (() => {
     'catacomb.html#chorus': 'Community summarization',
   };
   const front = [
-    ['playhouse.html#bakery', 'index.html#play/q02', 'catacomb.html#links', 'lantern.html#draw', 'bazaar.html#signs'],
+    ['playhouse.html#bakery', 'index.html#play/q02', 'catacomb.html#links', 'lantern.html#draw', 'bazaar.html#signs', 'teahouse.html#counter'],
     ['playhouse.html#tea', 'harbor.html#sail/pi', 'catacomb.html#moths'],
     ['playhouse.html#post', 'harbor.html#sail/claude', 'harbor.html#sail/codex'],
     ['newsroom.html#edition', 'orchard.html#board', 'catacomb.html#chorus'],

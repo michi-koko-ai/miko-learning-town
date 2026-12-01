@@ -138,7 +138,8 @@
       ]
         .map(
           ([n, d, e]) =>
-            '<article><h3>' + n + '</h3><p>' + d + '</p><small>' + e + '</small></article>',
+            '<article><h3>' + n + '</h3><p>' + d + '</p><small>' + e + '</small>' +
+            (n === 'Model' ? '<p><a href="teahouse.html#counter">Train a tiny model in the teahouse →</a></p>' : '') + '</article>',
         )
         .join('') +
       '</div><p class="note">These roles can live in the same program. In a larger system the harness can run on workers backed by a queue, durable store and tool services.</p></section><section id="workbench" class="panel bench" aria-label="Playable agent workbench"></section><section class="panel"><h2>Take the agent out of town</h2><p>The bakery game uses a scripted model so you can repeat both branches. The Python example exposes the model as a replaceable function and uses SQLite for the actual stock and receipt. Run it with Python 3.</p><pre>python3 bakery_agent.py --case available\npython3 bakery_agent.py --case empty</pre><a class="subcta" href="examples/bakery_agent.py" download>Download the runnable agent</a> <a href="#path">Open the full study path →</a></section>';
