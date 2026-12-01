@@ -1,5 +1,9 @@
 # Letters from Miko Town
 
+[43 · Did the bakery actually reserve a bun?](43-did-the-bakery-actually-reserve-a-bun.md) traces the first agent from a request through a real tool result to recovery and a verified answer.
+
+[42 · Two mirrors, one lantern](42-two-mirrors-one-lantern.md) follows a paper boat through two agent event streams, a truncated turn and the return address for a repeated order.
+
 [41 · The dragon that lit one lamp twice](41-the-dragon-that-lit-one-lamp-twice.md) follows three broken bytes through a pottery dungeon to one lamp and its receipt.
 
 [40 · The kite that won the short race](40-the-kite-that-won-the-short-race.md) follows a minibatch winner through two different prompt-tuning routes and a held-out championship.

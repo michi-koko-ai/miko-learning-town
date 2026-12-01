@@ -1,0 +1,23 @@
+"""Exercise the downloadable starter as separate, crash-recoverable processes."""
+import pathlib
+import sqlite3
+import subprocess
+import sys
+import tempfile
+
+root = pathlib.Path(__file__).resolve().parents[1]
+script = root / "dist" / "examples" / "bakery_agent.py"
+assert script.read_bytes() == (root / "examples" / script.name).read_bytes()
+with tempfile.TemporaryDirectory() as directory:
+    for case in ("available", "empty"):
+        db = pathlib.Path(directory) / f"{case}.sqlite"
+        command = [sys.executable, str(script), "--case", case, "--db", str(db)]
+        if case == "available":
+            assert "Paused" in subprocess.check_output(command + ["--pause-after-effect"], text=True)
+        for _ in range(2):
+            output = subprocess.check_output(command, text=True)
+            assert ("Receipt BUN-7." if case == "available" else "No bun was reserved.") in output
+        with sqlite3.connect(db) as connection:
+            assert connection.execute("SELECT count FROM tray").fetchone()[0] == 0
+            assert connection.execute("SELECT count(*) FROM slips").fetchone()[0] == int(case == "available")
+print("PASS downloaded Python agent, two inventory cases, cross-process crash recovery and exactly one local reservation.")

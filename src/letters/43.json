@@ -1,0 +1,17 @@
+{
+  "example": "The worker loses contact after the bakery reserved a bun. Koko still needs an answer backed by the original reservation.",
+  "stages": [
+    {
+      "label": "Propose",
+      "detail": "The model asks to reserve one bun after observing the live inventory."
+    },
+    {
+      "label": "Apply",
+      "detail": "The harness validates the request. The bakery changes stock and records receipt BUN-7."
+    },
+    {
+      "label": "Resume",
+      "detail": "The runtime recovers the same order’s receipt, feeds it back to the model and verifies the final answer."
+    }
+  ]
+}

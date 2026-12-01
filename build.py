@@ -53,7 +53,7 @@ payload = dict(quests=quests, readings=readings, sources=list(links.items()), ex
 packed = json.dumps(payload, ensure_ascii=False, separators=(',',':')).replace('<','\\u003c')
 (DIST/'index.html').write_text((ROOT/'index.template.html').read_text().replace('__LEARNING_DATA__',packed))
 trail = [{k: q[k] for k in ('id','title','concept','district')} for q in quests]
-catalog_scripts = ['playhouse-data', 'harbor-missions', 'midway-lessons', 'dream-book', 'signal-contracts', 'trials-book', 'maker-book', 'archive-book', 'oven-book', 'orchard-book', 'stacks-book', 'costume-book', 'ticket-book', 'tram-book', 'trace-book', 'cafe-book', 'cinema-book', 'jelly-book', 'picnic-book', 'radio-book', 'reward-book', 'lighthouse-book', 'puppet-book', 'mill-book', 'prism-book', 'flight-book', 'news-book', 'clue-book', 'port-book', 'lantern-book', 'bazaar-book', 'onsen-book', 'post-book', 'dome-book', 'bento-book', 'vector-book', 'kite-book', 'koi-book', 'trail-catalog']
+catalog_scripts = ['playhouse-data', 'harbor-missions', 'midway-lessons', 'dream-book', 'signal-contracts', 'trials-book', 'maker-book', 'archive-book', 'oven-book', 'orchard-book', 'stacks-book', 'costume-book', 'ticket-book', 'tram-book', 'trace-book', 'cafe-book', 'cinema-book', 'jelly-book', 'picnic-book', 'radio-book', 'reward-book', 'lighthouse-book', 'puppet-book', 'mill-book', 'prism-book', 'flight-book', 'news-book', 'clue-book', 'port-book', 'lantern-book', 'bazaar-book', 'onsen-book', 'post-book', 'dome-book', 'bento-book', 'vector-book', 'kite-book', 'koi-book', 'lake-book', 'trail-catalog']
 script_tags = ''.join('<script defer src="'+name+'.js"></script>' for name in catalog_scripts)
 for page in ('journey', 'tram', 'walk'):
     source = (ROOT / 'src' / 'journey' / (page+'.template.html')).read_text()
@@ -128,3 +128,5 @@ cape_files = {file.relative_to(cape_root).as_posix(): file.read_text()
               for file in sorted(cape_root.rglob('*')) if file.is_file()}
 (DIST / 'costume-pattern.js').write_text(
     cape_files['scripts/check-fit.cjs'] + '\nconst CapePatternFiles = ' + json.dumps(cape_files, ensure_ascii=False) + ';\n')
+
+runpy.run_path(str(ROOT / 'src/school/build_school.py'))['build_school'](script_tags, trail)

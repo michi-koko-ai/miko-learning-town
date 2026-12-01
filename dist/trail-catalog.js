@@ -338,6 +338,13 @@ const TownTrail = (() => {
         ['Harnesses', 'Protocols'], 'koi.html#' + id,
         () => raw('miko-koi-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(LakeBook)) {
+      add(room.name, room.topic, 'Mirror Koi Lake', ranks.indexOf(room.rank),
+        ['Harnesses', 'Protocols'], 'lake.html#' + id,
+        () => raw('miko-lake-v1/stamp/' + id) === true);
+    }
+    add('Michi’s First Agent School','Model, harness, tools, runtime and the agent loop','First Agent School',0,
+      ['Foundations','Harnesses'],'school.html#first-agent',()=>raw('miko-agent-school-v1/graduated')===true);
     return entries;
   }
   return { ranks, collect };

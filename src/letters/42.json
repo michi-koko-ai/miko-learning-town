@@ -1,0 +1,17 @@
+{
+  "example": "The argument pot closes with a valid amber color. The enclosing response is still open. The ferry must carry it one more crossing.",
+  "stages": [
+    {
+      "label": "Preview",
+      "detail": "An arriving shard paints part of the lamp. Its tool block has not finished."
+    },
+    {
+      "label": "Close the block",
+      "detail": "The complete arguments validate. The enclosing message has not yet reported a successful tool turn."
+    },
+    {
+      "label": "Release",
+      "detail": "After success, address the result to the original call and reuse an existing festival receipt when the same job returns."
+    }
+  ]
+}

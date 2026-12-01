@@ -87,6 +87,8 @@
       (e.done() ? ' · Stamp earned' : '');
     $('door-name').textContent = bridge ? room().name : e.title;
     $('door-focus').textContent = (bridge ? e.title + ' · ' : '') + W.concept(e);
+    window.SchoolBrief?.door($('door-lesson'),e.url);
+    window.SchoolBrief?.arrival(room(),e,all);
     const a = $('door-enter');
     a.href = W.entryLink(e.url);
     a.textContent = bridge

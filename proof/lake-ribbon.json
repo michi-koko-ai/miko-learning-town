@@ -1,0 +1,102 @@
+{
+  "format": "miko-mirror-lake/1",
+  "room": "eclipse",
+  "seed": 14,
+  "relic": "Moonlit ferry seal",
+  "moves": [
+    "up",
+    "up",
+    "left",
+    "up",
+    "cast",
+    "right",
+    "up",
+    "up",
+    "up",
+    "cast",
+    "left",
+    "up",
+    "wait",
+    "up",
+    "up",
+    "cast",
+    "reply/tool_use_id/pi_eclipse_3_14_1",
+    "reply/toolCallId/pi_eclipse_3_14_1",
+    "apply",
+    "right",
+    "up",
+    "up",
+    "up",
+    "cast",
+    "reply/tool_use_id/toolu_eclipse_4_14_1",
+    "provider-key",
+    "reuse"
+  ],
+  "hits": 2,
+  "retries": 0,
+  "effects": 1,
+  "receipts": [
+    {
+      "wave": 1,
+      "provider": "pi",
+      "order": "set_display_lamp",
+      "status": "protocol_error",
+      "dock": "shelve",
+      "late": 1,
+      "returned": null
+    },
+    {
+      "wave": 2,
+      "provider": "anthropic",
+      "order": "set_display_lamp",
+      "status": "cancelled",
+      "dock": "shelve",
+      "late": 1,
+      "returned": null
+    },
+    {
+      "wave": 3,
+      "provider": "pi",
+      "order": "set_display_lamp",
+      "status": "completed",
+      "dock": "fire",
+      "late": 0,
+      "returned": {
+        "toolCallId": "pi_eclipse_3_14_1",
+        "slip": "Kiln slip 1",
+        "applied": true,
+        "envelope": {
+          "role": "toolResult",
+          "toolCallId": "pi_eclipse_3_14_1",
+          "toolName": "set_display_lamp",
+          "content": [
+            {
+              "type": "text",
+              "text": "Kiln slip 1"
+            }
+          ],
+          "isError": false,
+          "timestamp": 0
+        }
+      }
+    },
+    {
+      "wave": 4,
+      "provider": "anthropic",
+      "order": "set_display_lamp",
+      "status": "completed",
+      "dock": "fire",
+      "late": 0,
+      "returned": {
+        "tool_use_id": "toolu_eclipse_4_14_1",
+        "slip": "Kiln slip 1",
+        "applied": false,
+        "envelope": {
+          "type": "tool_result",
+          "tool_use_id": "toolu_eclipse_4_14_1",
+          "content": "Kiln slip 1"
+        }
+      }
+    }
+  ]
+}

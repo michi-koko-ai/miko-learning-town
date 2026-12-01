@@ -1,0 +1,54 @@
+"""Build the first-agent classroom and the shared game-door teaching cards."""
+from pathlib import Path
+import json
+import shutil
+
+ROOT = Path(__file__).resolve().parents[2]
+DIST = ROOT / "dist"
+SRC = ROOT / "src" / "school"
+
+
+def pack(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+
+
+def build_school(script_tags, trail):
+    briefs = json.loads((SRC / "briefs.json").read_text())
+    transfers = json.loads((SRC / "transfers.json").read_text())
+    path = json.loads((SRC / "path.json").read_text())
+    pages = {}
+    for key, lesson in briefs.items():
+        page = key.split("#")[0]
+        if page not in pages:
+            pages[page] = dict(first=key, area=lesson["area"], **transfers[page])
+        for field in ("goal", "problem", "mechanism", "example"):
+            if not lesson[field]:
+                raise ValueError(f"Missing {field} in {key}")
+    placements, routes = {}, {}
+    for unit in path["units"]:
+        stops = [stop["url"] for stop in unit["stops"]]
+        for key in stops:
+            if key not in briefs:
+                raise ValueError(f"Unknown study stop {key}")
+            placements.setdefault(key, unit["id"])
+        for source in unit["sources"]:
+            if source not in path["sources"]:
+                raise ValueError(f"Missing source {source}")
+        routes[unit["id"]] = dict(title=unit["title"], stops=stops)
+    (DIST / "school-guides.js").write_text("window.SchoolGuides = " + pack(dict(lessons=briefs, pages=pages, units=placements, routes=routes)) + ";\n")
+    (DIST / "school-path.js").write_text("window.StudyPath = " + pack(path) + ";\n")
+    template = (SRC / "school.template.html").read_text()
+    (DIST / "school.html").write_text(template.replace("__CATALOG_SCRIPTS__", script_tags).replace("__TRAIL_DATA__", pack(trail)))
+    shutil.copyfile(ROOT / "examples/bakery_agent.py", DIST / "examples/bakery_agent.py")
+    # Each game has its own layout. Load the shared orientation before the return-ticket controller.
+    marker = '<script defer src="course-ticket.js"></script>'
+    insert = '<link rel="stylesheet" href="school-brief.css"><script defer src="school-guides.js"></script><script defer src="school-brief.js"></script>'
+    for page in pages:
+        if page == "school.html":
+            continue
+        target = DIST / page
+        body = target.read_text()
+        if 'src="school-brief.js"' not in body:
+            if marker not in body:
+                raise ValueError(f"Missing game bootstrap in {page}")
+            target.write_text(body.replace(marker, insert + marker, 1))

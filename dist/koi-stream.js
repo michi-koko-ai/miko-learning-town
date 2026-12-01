@@ -214,6 +214,6 @@ const KoiStream = (() => {
     ledger.set(job, { name: call.name, args, receipt });
     return { applied: true, call_id: call.call_id, receipt };
   }
-  return { reader, attempt, redeem };
+  return { reader, attempt, redeem, valid };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = KoiStream;

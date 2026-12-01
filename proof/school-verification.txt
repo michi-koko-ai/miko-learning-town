@@ -1,0 +1,3 @@
+PASS A fresh player learned the model, harness, tool and runtime on Bakery Lane, chose three task types, wired four roles, recovered one confirmed reservation after reload, and passed the empty-tray case.
+PASS Verified four tiers, thirteen units, all 78 curriculum game placements, the full source shelf, modal lesson explanations, and a return link to the learner’s active unit.
+PASS Verified the published-style Python download, touch controls, saved progress, field-letter flow and no first-party browser errors.

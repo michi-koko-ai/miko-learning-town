@@ -1,0 +1,166 @@
+{
+  "archive.html": {
+    "problem": "A support copilot answers from an old policy note, and the team cannot tell whether retrieval missed the current note or the model ignored it.",
+    "transfer": "Store dates and source links with every memory, test retrieval separately from answer reading, and report slice metrics for fresh, stale, present, and absent evidence."
+  },
+  "bazaar.html": {
+    "problem": "An enterprise assistant has thousands of tools; loading every schema wastes context, while a stale catalog result can expose the wrong action.",
+    "transfer": "Search a paginated tool catalog first, load only the selected schemas, then validate the returned call against the current schema and permission policy at execution time."
+  },
+  "bento.html": {
+    "problem": "One tenant's burst of long requests fills every GPU slot, so small interactive requests miss their deadlines and retries make the overload worse.",
+    "transfer": "Admit work against all scarce resources, schedule tenants fairly, reserve capacity for urgent jobs, and honor Retry-After with jitter and a bounded retry budget."
+  },
+  "cafe.html": {
+    "problem": "A chat service repeatedly prefills the same long system prompt, yet cache misses and copied KV pages erase the expected latency savings.",
+    "transfer": "Keep shared prefixes byte-identical, use radix prefix lookup with paged copy-on-write KV storage, route requests to warm workers, and evict by measured reuse value."
+  },
+  "catacomb.html": {
+    "problem": "A research assistant merges two people with the same name, treats an obsolete relationship as current, and summarizes a graph claim without its source passage.",
+    "transfer": "Resolve entities before traversal, rank nearby evidence with seeded graph search, keep valid-time and recorded-time revisions, and return source spans through map-reduce synthesis."
+  },
+  "cinema.html": {
+    "problem": "A coding agent rewinds a conversation branch and restores files, but a previously sent message or deployed preview remains in the outside world.",
+    "transfer": "Track session ancestry, file checkpoints, worktrees, and external-effect receipts separately; when forking, reconcile each effect by its idempotency key instead of assuming rewind undid it."
+  },
+  "costume.html": {
+    "problem": "An operations assistant loads every company procedure into its prompt, obscuring the one checklist it needs and making updates hard to test.",
+    "transfer": "Expose compact skill names and descriptions, load one relevant instruction package on demand, run its tested helper, and preserve the package version and evidence in the result."
+  },
+  "dome.html": {
+    "problem": "A maintenance agent sees a noisy temperature spike and must choose whether to shut down a machine, inspect another sensor, or keep running.",
+    "transfer": "Maintain probabilities over hidden machine states, update them with calibrated observations, compare action utilities, and buy another observation only when its expected information changes the decision."
+  },
+  "dream.html": {
+    "problem": "An overnight research agent resumes after compaction with yesterday's estimate, a changed source, and an unfinished verification step.",
+    "transfer": "Save a small provenance-rich seed before sleep, retain the pending action and delivery constraint during compaction, then recheck the live source before completing the morning result."
+  },
+  "flight.html": {
+    "problem": "A smaller support agent imitates expert transcripts but fails once its own early mistake leads to states absent from the demonstration set.",
+    "transfer": "Collect expert demonstrations, roll out the learner to expose missing states, request expert labels there, distill calibrated action distributions, and evaluate complete tool trajectories on held-out tasks."
+  },
+  "harbor.html": {
+    "problem": "A due-diligence agent delegates parallel research, loses a worker midway, and cannot tell whether a retried filing download or approval already happened.",
+    "transfer": "Choose handoffs, specialist tools, or map-reduce from the dependency graph; persist task and operation IDs, checkpoint results, and reconcile effect receipts before retrying or joining branches."
+  },
+  "index.html": {
+    "problem": "A customer-service model knows how to phrase an answer but needs live order data, controlled actions, durable progress, and a reliable stopping rule.",
+    "transfer": "Let the model choose the next step, make the harness enforce tool schemas and permissions, and have the runtime persist observations, budgets, approvals, receipts, and verified completion."
+  },
+  "jelly.html": {
+    "problem": "A booking model streams valid-looking JSON for the wrong account while seat availability changes before the call executes.",
+    "transfer": "Constrain syntax with a grammar, wait for the complete call, then separately validate schema, authorization, current inventory, and the execution receipt; grammatical output alone is not safe."
+  },
+  "kite.html": {
+    "problem": "A prompt optimizer finds an instruction that wins on its small tuning batch by exploiting a shortcut and then fails on new customer requests.",
+    "transfer": "Freeze the metric and data split, search instructions and demonstrations on minibatches, promote candidates through full validation, and touch the held-out test only for the final choice."
+  },
+  "koi.html": {
+    "problem": "A provider interleaves two streamed tool calls, splits a UTF-8 character across chunks, then sends late events after cancellation.",
+    "transfer": "Decode bytes incrementally, frame complete SSE events, assemble arguments by call identity, isolate every retry as a fresh attempt, and reconcile external effects with stable idempotency receipts."
+  },
+  "lake.html": {
+    "problem": "A shopping assistant's provider streams two tool calls, disconnects, and repeats an order whose first execution may already have shipped.",
+    "transfer": "Adapt provider blocks into one internal event model, route fragments by call identity, release tools only after valid completion, and reconcile the existing order receipt before any retry."
+  },
+  "lantern.html": {
+    "problem": "A product team wants to evaluate a new tool-selection policy from old logs, but the old policy rarely chose some actions and customer outcomes arrive days later.",
+    "transfer": "Log action propensities and delayed rewards, restrict conclusions to supported actions, compare inverse-propensity and doubly robust estimates, and include tool cost in the policy value."
+  },
+  "lighthouse.html": {
+    "problem": "A contract assistant misses a decisive clause buried in the middle of a long file, and the team blames context length without locating the failure.",
+    "transfer": "Control evidence position and distractors, test single and multi-hop questions, compare normal retrieval with oracle passages, and measure whether compaction dropped evidence or the reader ignored it."
+  },
+  "maker.html": {
+    "problem": "An intake agent must route routine refunds automatically, send ambiguous cases to a person, and avoid issuing a second refund after crash recovery.",
+    "transfer": "Use explicit routing conditions and typed tool ports, require human review for bounded risk cases, checkpoint before effects, and replay with the same refund key so execution stays idempotent."
+  },
+  "midway.html": {
+    "problem": "A live helpdesk agent needs current memories, correct tool-result pairing, release-quality evaluations, and fair inference capacity during a traffic spike.",
+    "transfer": "Treat memory, harness execution, evaluation, and serving as separate planes: source retrieved facts, bind calls by ID, gate releases on fixed metrics, and admit requests against measured capacity."
+  },
+  "mill.html": {
+    "problem": "A mixture-of-experts model routes too many tokens to one expert, causing dropped work, cross-GPU traffic, and a slow straggler on every request.",
+    "transfer": "Inspect top-k weights and expert capacity, add residual or shared paths for overflow, balance routing without changing frozen inference semantics, and profile dispatch, compute, and return traffic separately."
+  },
+  "newsroom.html": {
+    "problem": "A streaming assistant shows partial tool arguments, accepts a user correction mid-run, and crashes after an external action but before its final message is committed.",
+    "transfer": "Key fragments and results by call ID, distinguish stream items from turns, commit immutable turn bundles, and rebuild the view from durable events plus effect receipts after cancellation or recovery."
+  },
+  "observatory.html": {
+    "problem": "A production agent is slow only on retry-heavy requests, but ordinary head sampling drops the traces that contain the failure.",
+    "transfer": "Preserve parent-child spans and causal links, compute the true critical path across parallel work and retries, and use tail sampling rules that retain late, erroneous, or high-latency traces."
+  },
+  "onsen.html": {
+    "problem": "Several coding agents edit related files in parallel; their text merges cleanly, but the combined behavior silently violates an API contract.",
+    "transfer": "Give each candidate an isolated worktree, resolve textual and semantic conflicts explicitly, run tests against the exact merged commit, and use independent acceptance checks before integration."
+  },
+  "orchard.html": {
+    "problem": "A market-research task has independent source hunts and dependent analysis steps, yet a free-form swarm duplicates work and loses citation ownership.",
+    "transfer": "Build a task graph, parallelize only independent branches, assign one owner and evidence format per result, join at dependency barriers, and compare coordination overhead with a single-agent baseline."
+  },
+  "oven.html": {
+    "problem": "A language-model endpoint has expensive sequential decoding, and a faster draft model sometimes proposes a run of wrong tokens.",
+    "transfer": "Let the draft propose several tokens, have the target model verify them in one pass, accept only the mathematically valid prefix, and measure acceptance rate, rollback work, latency, and output distribution."
+  },
+  "picnic.html": {
+    "problem": "A personal assistant treats an old guess as a fact, shares a private plan with another agent, and keeps acting after new evidence invalidates its plan.",
+    "transfer": "Rank memories by query relevance, recency, and importance; attach observation provenance, trigger reflection after contradictory evidence, and keep private memory streams separate from shared facts."
+  },
+  "playhouse.html": {
+    "problem": "A café agent must inspect the current order, choose the next useful action, and coordinate two deliveries without overflowing its context window.",
+    "transfer": "Run an observe-act-verify loop, reserve context for fresh evidence, express delivery dependencies before parallel work, and stop only when the order's completion condition is proven."
+  },
+  "port.html": {
+    "problem": "A model no longer fits on one accelerator, while long prefills block interactive decodes and extra replicas fail to improve deadline-meeting throughput.",
+    "transfer": "Measure prefill, decode, KV memory, and transfer separately; choose tensor, pipeline, or sequence placement from those bottlenecks, then optimize SLO-constrained goodput rather than raw tokens per second."
+  },
+  "post.html": {
+    "problem": "Two offline agents edit the same shared checklist, reconnect in different orders, and must converge without erasing concurrent updates.",
+    "transfer": "Use Lamport clocks for order hints, version vectors to detect concurrency, multi-value registers for conflicts, observed-remove sets for membership, and anti-entropy exchange until replicas converge."
+  },
+  "prism.html": {
+    "problem": "A quantized tool-using model fits cheaper hardware but rare outlier weights cause malformed calls and longer sessions exhaust the KV-cache budget.",
+    "transfer": "Calibrate clipping and per-channel or group scales on representative data, preserve an outlier path when needed, include scale and KV overhead in memory estimates, and test end-to-end tool completion with a precision fallback."
+  },
+  "puppet.html": {
+    "problem": "A computer-use agent clicks coordinates from an old screenshot after the page moves, then cannot tell whether a high-impact action actually succeeded.",
+    "transfer": "Bind coordinates to the exact screenshot transform, combine accessibility semantics with pixels, re-observe after bounded waits, and require scoped approval plus receipt reconciliation for uncertain effects."
+  },
+  "radio.html": {
+    "problem": "A voice agent keeps speaking after the user interrupts because generated audio, transmitted frames, and what the user actually heard are treated as the same state.",
+    "transfer": "Detect turns with VAD, track generated, sent, delivered, and played audio separately, support full-duplex frames, and truncate conversation history at the confirmed playout point on barge-in."
+  },
+  "reward.html": {
+    "problem": "An agent-training run improves a proxy score by producing verbose traces while actual task completion and tool correctness get worse.",
+    "transfer": "Freeze rollout inference, choose outcome and process rewards that match the task, mask observations from action loss, keep denominators explicit, and require improvement on held-out multi-turn tasks."
+  },
+  "signal.html": {
+    "problem": "An enterprise host must discover tools from several MCP servers and delegate a long remote job without losing protocol version, pagination, or task continuity.",
+    "transfer": "Negotiate MCP versions, distinguish resources, prompts, and tools, follow catalog cursors, and carry the A2A task ID and artifacts across polling, reconnects, and nested MCP calls."
+  },
+  "stacks.html": {
+    "problem": "A parts assistant must find an exact SKU and a conceptually similar repair note; either lexical or vector search alone misses one of them.",
+    "transfer": "Retrieve lexical and dense candidates independently, fuse ranks with reciprocal rank fusion, rerank only the evidence budget, and track candidate Recall@k before judging final answer quality."
+  },
+  "ticket.html": {
+    "problem": "A coding agent solves a benchmark once in five attempts, but customers need the same workflow to succeed reliably on every run.",
+    "transfer": "Report any-success and all-success separately, measure state, trace, and final-message graders, weight tasks by real usage, and inspect correlated failures instead of treating trials as independent."
+  },
+  "tram.html": {
+    "problem": "A model router sends too many easy questions to an expensive model and confidently sends some hard questions to a weak one.",
+    "transfer": "Calibrate routing scores on held-out data, plot risk against strong-model coverage, account for cascade sunk cost, and abstain or escalate when the confidence threshold is unsupported."
+  },
+  "trials.html": {
+    "problem": "A planning agent commits to the first plausible solution, repeats a popular but wrong answer, and carries a lesson from one failure into unrelated tasks.",
+    "transfer": "Search distinct branches within a budget, verify the selected outcome independently, record narrow feedback tied to the failed state, and grade both intermediate reasoning steps and the final result."
+  },
+  "vector.html": {
+    "problem": "An agent-memory search is fast but misses the only current policy after approximate indexing and a metadata filter interact badly.",
+    "transfer": "Normalize vectors for the intended metric, tune IVF probes or HNSW search breadth, measure candidate recall before reranking, and audit filtered queries for freshness and unreachable records."
+  },
+  "school.html": {
+    "problem": "A shop assistant can promise a reservation before the bakery has held anything.",
+    "transfer": "Separate the model proposal, the harness checks, the tool result and the recovered run. Verify a receipt before telling a customer that an order is confirmed."
+  }
+}

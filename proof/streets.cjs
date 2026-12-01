@@ -73,7 +73,7 @@ const E = require('../dist/clue-engine.js'),
         paths: all.map((e) => e.url),
       };
     });
-    assert.ok(coverage.count >= 212);
+    assert.ok(coverage.count >= 217);
     assert.equal(coverage.physical, coverage.count);
     assert.equal(coverage.unique, coverage.count);
     assert.deepEqual(coverage.unlabeled, []);
@@ -85,12 +85,22 @@ const E = require('../dist/clue-engine.js'),
         const back = p.getByRole('link', { name: 'Back to my street', exact: true });
         await back.waitFor();
         assert.equal(await back.getAttribute('href'), 'walk.html#at/' + encodeURIComponent(link));
+        if(file==='school.html') await has('h1','Build your first AI agent');
+        else {
+          const expected=await p.evaluate(k=>window.SchoolGuides.lessons[k],link);
+          const panel=p.locator('.lesson-purpose');
+          await panel.locator('.learn-goal strong').filter({hasText:expected.goal}).waitFor();
+          const text=await panel.innerText();
+          for(const field of [expected.problem,expected.mechanism,'Real-world use'])assert.ok(text.includes(field),link+' missing '+field);
+          await panel.locator('summary').click();
+          const example=await panel.locator('details').innerText();assert.ok(example.includes(expected.example),link+' omitted its example');
+        }
       }
       assert.deepEqual(errors, []);
       pass(
         'Opened all ' +
           coverage.count +
-          ' exact town lesson URLs and found each matching street return ticket across every game page.',
+          ' town lesson URLs and checked each return ticket, the first-agent introduction, and the exact problem, learning mechanism, example and real-world use on every other destination.',
       );
       return;
     }
