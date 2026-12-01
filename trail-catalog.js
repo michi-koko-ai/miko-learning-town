@@ -367,6 +367,10 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Hotarubi Guestbook', 'Probabilistic membership and verified agent memory', 'Hotarubi Guestbook', 1,
+      ['Memory', 'Foundations'], 'hotarubi.html#gate', () => has(raw('miko-hotarubi-v1')?.seals, 'proof'));
+    add('Hotarubi Night Gate', 'Safe negative lookups under late writes and deletion', 'Hotarubi Guestbook', 3,
+      ['Memory', 'Evaluation'], 'hotarubi.html#night', () => has(raw('miko-hotarubi-v1')?.seals, 'repair'));
     add('Katazome Stencil House', 'Check tool output compatibility in both directions', 'Katazome Stencil House', 1,
       ['Harnesses', 'Evaluation'], 'katazome.html#press', () => has(raw('miko-katazome-v1')?.seals, 'reverse'));
     add('Katazome Night Vault', 'Keep old checkpoints readable and preserve time units through a rollout', 'Katazome Stencil House', 3,

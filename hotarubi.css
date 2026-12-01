@@ -1,0 +1,399 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #f6f1e4;
+  color: #193a37;
+  font:
+    1rem/1.52 Nunito,
+    "Trebuchet MS",
+    sans-serif;
+}
+a {
+  color: #145953;
+  text-underline-offset: 0.18em;
+}
+button,
+select {
+  font: inherit;
+}
+button,
+select,
+a {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #c8582d;
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: default;
+}
+main,
+.mast {
+  max-width: 66rem;
+  margin: auto;
+  padding: 0 1.25rem;
+}
+.mast,
+.mast nav,
+.bar,
+.tools,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+.mast {
+  justify-content: space-between;
+  min-height: 4.4rem;
+}
+.mast a {
+  font-weight: 700;
+  text-decoration: none;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.2rem;
+}
+.brand img {
+  width: 1.9rem;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: stretch;
+  background: #143b3b;
+  color: #fff4d6;
+  border-radius: 1.3rem;
+  overflow: hidden;
+}
+.intro figure {
+  margin: 0;
+  min-width: 0;
+}
+.intro img {
+  width: 100%;
+  height: 100%;
+  min-height: 16rem;
+  object-fit: cover;
+  display: block;
+}
+.intro > div {
+  padding: clamp(1.3rem, 3vw, 2.25rem);
+}
+.place {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #376c55;
+  letter-spacing: 0.045em;
+}
+.intro .place {
+  color: #b8e4bd;
+}
+h1,
+h2 {
+  font-family: Georgia, serif;
+  line-height: 1.08;
+}
+h1 {
+  font-size: clamp(2.5rem, 4vw, 3.9rem);
+  margin: 0.65rem 0 0.8rem;
+}
+h2 {
+  margin: 0.5rem 0;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+.intro p {
+  margin: 0.65rem 0;
+}
+.hook {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.intro button,
+.action,
+.next,
+.choice {
+  border: 2px solid #846431;
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.9rem;
+  background: #ffe2a0;
+  color: #352913;
+  font-weight: 700;
+}
+.intro button {
+  margin-top: 0.35rem;
+}
+.primer,
+.booth,
+.lab {
+  margin: 1.2rem 0;
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  border: 1px solid #abc1ab;
+  border-radius: 1.1rem;
+  background: #fffaf0;
+}
+.primer h2 {
+  font-size: 1.3rem;
+}
+.primer ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+.primer li {
+  position: relative;
+}
+.primer b {
+  display: block;
+}
+.primer li + li:before {
+  content: "→";
+  color: #636f42;
+  position: absolute;
+  left: -1rem;
+}
+.bar {
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed #9ba98d;
+  margin-bottom: 1rem;
+}
+.bar select {
+  max-width: 100%;
+  border: 1px solid #8b9e8c;
+  border-radius: 0.4rem;
+  background: #fff9ea;
+  color: #183c37;
+  padding: 0.4rem;
+}
+.bar label,
+#marks {
+  font-weight: bold;
+}
+.objective {
+  font-size: 1.07rem;
+  margin: 0.4rem 0 1rem;
+}
+.slip {
+  display: inline-block;
+  color: #4a391c;
+  background: #fff0c3;
+  border-left: 0.3rem solid #ce9950;
+  padding: 0.6rem 1rem;
+  border-radius: 0.25rem;
+  margin: 0.3rem 0 0.55rem;
+}
+.board {
+  background: linear-gradient(#183f42, #234a40);
+  border: 3px solid #9e8055;
+  border-radius: 0.9rem;
+  padding: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0.55rem 0 0.7rem;
+}
+.lamp {
+  position: relative;
+  aspect-ratio: 0.9;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  font-weight: bold;
+  border: 2px solid #8ca79a;
+  border-radius: 45% 45% 40% 40%;
+  background: #365b55;
+  color: #fff4d1;
+  line-height: 1;
+  min-width: 0;
+}
+.lamp::before,
+.lamp::after {
+  content: "";
+  position: absolute;
+  background: #aa9168;
+  width: 41%;
+  height: 4px;
+  left: 29.5%;
+  top: 0;
+  border-radius: 2px;
+}
+.lamp::after {
+  top: auto;
+  bottom: 0;
+}
+.lamp.on {
+  background: #ffe394;
+  color: #513514;
+  border-color: #f8ba60;
+  box-shadow: 0 0 12px #ffd9708a;
+}
+.lamp.target {
+  outline: 2px dashed white;
+  outline-offset: 1px;
+}
+.lamp[aria-pressed]:hover {
+  transform: translateY(-2px);
+}
+.legend {
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+}
+.tools,
+.actions {
+  margin: 0.6rem 0;
+}
+.choice {
+  color: #17403b;
+  background: #f2f3dc;
+  border-color: #8a9e81;
+}
+.choice[aria-pressed="true"] {
+  background: #224d44;
+  color: #fff5d7;
+}
+.next,
+.action {
+  background: #28584c;
+  color: white;
+  border-color: #28584c;
+}
+.booth button,
+.booth select {
+  min-height: 44px;
+}
+.booth .lamp {
+  min-height: 44px;
+}
+.receipt {
+  padding: 0.8rem 1rem;
+  background: #e6eedb;
+  border-radius: 0.55rem;
+  margin: 0.7rem 0;
+}
+.receipt p {
+  margin: 0.2rem 0;
+}
+#feedback {
+  min-height: 1.5rem;
+  font-weight: 700;
+}
+#feedback[data-tone="miss"] {
+  color: #913d2b;
+}
+#feedback[data-tone="win"] {
+  color: #245c40;
+}
+.meter {
+  display: block;
+  max-width: 100%;
+  margin: 0.6rem 0;
+  width: 17rem;
+  height: 1rem;
+  accent-color: #558458;
+}
+.lab summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+footer {
+  padding: 0.75rem 0 2rem;
+}
+.prize {
+  background: #fff0bf;
+  padding: 1rem;
+  border-radius: 0.7rem;
+}
+.prize p {
+  margin: 0.25rem 0;
+}
+.booth {
+  scroll-margin-top: 1rem;
+}
+@media (max-width: 700px) {
+  .intro {
+    grid-template-columns: 1fr;
+  }
+  .intro img {
+    min-height: 0;
+    max-height: 15rem;
+    object-fit: cover;
+  }
+  .primer ol {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .primer li:nth-child(3):before {
+    content: "";
+  }
+  .board {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .mast nav {
+    gap: 0.55rem;
+  }
+  .mast {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .lamp {
+    max-height: 64px;
+  }
+  .bar {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 420px) {
+  main,
+  .mast {
+    padding-left: 0.72rem;
+    padding-right: 0.72rem;
+  }
+  .board {
+    padding: 0.5rem;
+    gap: 0.3rem;
+  }
+  .primer ol {
+    display: block;
+    padding-left: 1rem;
+    list-style: decimal;
+  }
+  .primer b {
+    display: inline;
+  }
+  .primer b:after {
+    content: " · ";
+  }
+  .primer li + li::before {
+    content: "";
+  }
+  .mast nav {
+    font-size: 0.86rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .lamp[aria-pressed]:hover {
+    transform: none;
+  }
+}
