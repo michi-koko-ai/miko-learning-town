@@ -1,0 +1,194 @@
+body {
+  background: #fbf0e0;
+  color: #3d3531;
+}
+header,
+footer {
+  background: #513c40;
+}
+.tower-cover {
+  display: flex;
+  align-items: center;
+  min-height: clamp(320px, 37vw, 485px);
+  background:
+    linear-gradient(90deg, #30252ceb, #3d2e35ae 31%, transparent 63%),
+    url(assets/plum-clocktower.webp) center 54% / cover;
+  color: #fff3da;
+  border: 3px solid #9f7755;
+  border-radius: 20px;
+  box-shadow: 0 5px #e1c9aa;
+  padding: clamp(20px, 4vw, 54px);
+}
+.tower-cover > div {
+  max-width: min(45%, 31rem);
+}
+.tower-cover h1 {
+  font-size: clamp(2.9rem, 5vw, 4.6rem);
+}
+.tower-cover .eyebrow {
+  color: #ffdba3;
+}
+.tower-cover button,
+.tower-panel button {
+  background: #644755;
+  border-color: #593846;
+  color: #fff2d7;
+}
+.tower-panel {
+  background: #fff8ea;
+  border: 2px solid #c6ae8c;
+  border-radius: 16px;
+  padding: clamp(14px, 2.8vw, 34px);
+  margin: 1.1rem 0;
+  box-shadow: 0 3px #e7d5b8;
+  scroll-margin: 1rem;
+}
+.tower-boards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin: 0.9rem 0;
+}
+.tower-boards article {
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #c0ad85;
+  background: #f0eee0;
+}
+.tower-boards .keeper {
+  background: #f8e6d2;
+}
+.tower-boards h3 {
+  font-size: 1.18rem;
+}
+.tower-boards p {
+  margin: 0.25rem 0;
+}
+.clock-read {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.dial {
+  width: 58px;
+  aspect-ratio: 1;
+  position: relative;
+  flex: none;
+  border-radius: 50%;
+  border: 3px solid #73583a;
+  box-shadow: inset 0 0 0 3px #e9bd6f;
+  background: repeating-conic-gradient(from -2deg, #9c7845 0 3deg, transparent 3deg 45deg), #ffdca3;
+}
+.dial::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: #ffe7ba;
+}
+.dial i {
+  position: absolute;
+  z-index: 1;
+  left: calc(50% - 2px);
+  top: 12%;
+  height: 38%;
+  width: 4px;
+  background: #644249;
+  transform-origin: center bottom;
+  transition: transform 0.32s ease;
+  border-radius: 2px;
+}
+.tower-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+}
+.tower-panel summary {
+  font-weight: 850;
+  cursor: pointer;
+}
+.tower-panel pre {
+  background: #41363d;
+  color: #fff0ce;
+  border-radius: 9px;
+  padding: 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.86rem;
+}
+.tower-panel #response {
+  padding: 0.65rem 0.85rem;
+  background: #f8efdc;
+  border-inline-start: 4px solid #a77d43;
+}
+.tower-panel #response:empty {
+  display: none;
+}
+.tower-seals {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0.75rem 0;
+}
+.seal {
+  border: 1px dashed #ac9474;
+  padding: 0.28rem 0.55rem;
+  color: #604e38;
+  border-radius: 8px;
+}
+.seal.on {
+  background: #f1e2a8;
+  border: 2px solid #947440;
+}
+.tower-panel details {
+  margin: 0.8rem 0;
+}
+.tower-panel a {
+  font-weight: 850;
+}
+.tower-panel #mission {
+  font-size: 1.08rem;
+}
+.tower-panel h2 {
+  font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+}
+.tower-panel li {
+  margin: 0.35rem 0;
+}
+.tower-panel .won {
+  background: #e9efd9;
+  padding: 0.8rem;
+  border-radius: 8px;
+}
+@media (max-width: 650px) {
+  .tower-cover {
+    min-height: 370px;
+    align-items: end;
+    background-image:
+      linear-gradient(0deg, #30252cf7 4%, #3d2e35e0 28%, transparent 72%),
+      url(assets/plum-clocktower.webp);
+    background-position: 64% center;
+  }
+  .tower-cover > div {
+    max-width: 100%;
+  }
+  .tower-cover h1 {
+    font-size: 2.65rem;
+  }
+  .tower-boards {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+  .tower-boards article {
+    padding: 0.65rem;
+  }
+  .dial {
+    width: 45px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dial i {
+    transition: none;
+  }
+}
