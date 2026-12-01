@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#3f4840" />
+    <title>Hanami Picnic Cart · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <link rel="stylesheet" href="hanami.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="hanami-ledgers.js"></script>
+    <script defer src="hanami-trip.js"></script>
+    <script defer src="hanami-lesson.js"></script>
+    <script defer src="hanami.js"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Picnic navigation">
+        <a href="school.html#unit/route-10">Runtime unit</a
+        ><a href="school.html#first-agent">First agent school</a
+        ><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main>
+      <section class="market-title">
+        <span class="eyebrow">Advanced · Multi-step tool actions</span>
+        <h1>Hanami Picnic Cart</h1>
+        <p>
+          Pack two lunches and book two ferry seats for Koko. When the weather turns, find out which
+          shop did what before you promise the picnic is cancelled.
+        </p>
+      </section>
+      <div class="market-layout">
+        <section class="market-panel scene-box" aria-label="Three-stop market map">
+          <div class="map" id="market">
+            <button type="button" data-walk="bento">Bento kitchen</button
+            ><button type="button" data-walk="ferry">Ferry booth</button
+            ><button type="button" data-walk="cart">Picnic pavilion</button>
+            <div class="crew" aria-hidden="true"><i></i><i></i></div>
+          </div>
+          <div class="map-caption">
+            <b id="location"></b
+            ><small>Tap a place to travel. Use ← and → while the map has focus.</small>
+          </div>
+        </section>
+        <section class="market-panel mission" aria-labelledby="task">
+          <p class="eyebrow" id="chapter"></p>
+          <h2 tabindex="-1" id="task"></h2>
+          <p id="instruction"></p>
+          <div id="buttons" class="actions"></div>
+          <p id="message" role="status" aria-live="polite"></p>
+          <div id="journal" aria-label="Coordinator journal"></div>
+        </section>
+      </div>
+      <section class="market-panel">
+        <h2>Inside the shops</h2>
+        <p id="witness"></p>
+        <div id="records" class="shop-grid"></div>
+      </section>
+      <details class="market-panel">
+        <summary>Follow a picnic through a compensation</summary>
+        <div id="picnic-flow"></div>
+      </details>
+      <section class="market-panel">
+        <h2>How this helps an agent</h2>
+        <p>
+          An agent may choose a picnic that meets the guest’s goal. A coordinator can then carry out
+          that choice in a fixed workflow. A <b>saga</b> divides the work into steps that commit at
+          individual services and records how to compensate when a later step fails. A compensation
+          is another action, with its own possible failure and receipt.
+        </p>
+        <p>
+          For a travel assistant, release the specific hotel hold that belongs to a failed
+          itinerary. Other guests may have booked rooms in the meantime. Here each shop keeps its
+          own ledger. Its order ID survives retries, and a cancellation recorded before arrival
+          blocks a delayed hold for that ID.
+        </p>
+        <ul id="reading"></ul>
+        <p>
+          Run the
+          <a
+            href="https://github.com/michi-koko-ai/miko-learning-town/blob/main/examples/book-hanami.cjs"
+            >two-shop coordinator example</a
+          >
+          to inspect a lost reply, then check your exported trip using the
+          <a
+            href="https://github.com/michi-koko-ai/miko-learning-town/blob/main/examples/replay-hanami.cjs"
+            >runnable replay example</a
+          >.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="school.html#unit/route-10">Return to the runtime unit</a
+      ><a href="field-note-48.html">Letters from the picnic</a>
+    </footer>
+  </body>
+</html>

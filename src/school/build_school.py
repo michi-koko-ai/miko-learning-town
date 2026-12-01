@@ -31,8 +31,8 @@ def build_school(script_tags, trail):
             if key not in briefs:
                 raise ValueError(f"Unknown study stop {key}")
             placements.setdefault(key, unit["id"])
-        if "lab" in unit:
-            lab = unit["lab"]["url"]
+        for activity in unit.get("labs", []):
+            lab = activity["url"]
             if lab not in briefs:
                 raise ValueError(f"Unknown capstone lab {lab}")
             placements.setdefault(lab, unit["id"])

@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[48 · The picnic that left Fig’s lunch alone](48-the-picnic-that-left-figs-lunch-alone.md) follows a failed two-shop booking and a missing reply through the spring market.
+
 [47 · The bell that heard the old seal](47-the-bell-that-heard-the-old-seal.md) follows a delayed tool effect through a worker handoff and both arrival orders.
 
 [46 · One ticket, two folds](46-one-ticket-two-folds.md) follows one ferry conversation through two real chat tokenizers.

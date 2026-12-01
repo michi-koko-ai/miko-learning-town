@@ -178,5 +178,9 @@
   "clocktower.html": {
     "problem": "Two workers can execute attempts for the same agent job after a pause or lost response.",
     "transfer": "A durable runtime can reassign a job after a deadline. Protect the external tool with resource-side checks and an operation-specific receipt before acknowledging the queue item."
+  },
+  "hanami.html": {
+    "problem": "A travel assistant holds a hotel room and then discovers that the connecting train is full. A timeout leaves the room’s status uncertain.",
+    "transfer": "Record how to release each booking by its stable order ID. Wait for release receipts, and design the participant to handle delayed and repeated requests before telling the traveler the trip is cancelled."
   }
 }

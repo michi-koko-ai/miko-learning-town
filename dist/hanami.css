@@ -1,0 +1,212 @@
+body {
+  background: #fcf3e4;
+  color: #353e32;
+}
+header,
+footer {
+  background: #394e42;
+}
+.market-title {
+  margin: 1.25rem 0 0.85rem;
+}
+.market-title h1 {
+  font-size: clamp(2.4rem, 5.2vw, 4.25rem);
+  letter-spacing: -0.045em;
+  margin: 0.12rem 0;
+}
+.market-title p {
+  max-width: 770px;
+  margin: 0.35rem 0;
+}
+.market-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.market-panel {
+  background: #fff9ec;
+  border: 2px solid #bda784;
+  border-radius: 16px;
+  box-shadow: 0 4px #e5d3b0;
+  padding: clamp(14px, 2.1vw, 26px);
+  margin: 1rem 0;
+}
+.market-layout .market-panel {
+  margin: 0;
+}
+.market-panel h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+}
+.scene-box {
+  padding: 0;
+  overflow: hidden;
+}
+.map {
+  aspect-ratio: 3/2;
+  background: url(assets/hanami-cart.webp) center/100% 100%;
+  position: relative;
+  isolation: isolate;
+}
+.map button {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -100%);
+  padding: 0.36rem 0.55rem;
+  background: #fff8da;
+  color: #3f4939;
+  border: 2px solid #65583d;
+  border-radius: 8px;
+  box-shadow: 0 3px #88785e;
+  white-space: nowrap;
+  font-size: clamp(0.75rem, 1.4vw, 1.04rem);
+}
+.map button[aria-pressed='true'] {
+  background: #ffdc8b;
+  color: #46321b;
+  outline: 2px solid #fff2bc;
+}
+.map button[data-walk='bento'] {
+  left: 24%;
+  top: 48%;
+}
+.map button[data-walk='ferry'] {
+  left: 78%;
+  top: 51%;
+}
+.map button[data-walk='cart'] {
+  left: 47%;
+  top: 80%;
+}
+.crew {
+  position: absolute;
+  left: 47%;
+  top: 92%;
+  width: 21%;
+  aspect-ratio: 1.65;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  z-index: 3;
+}
+.crew i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  aspect-ratio: 1;
+  background: url(assets/michi-idle.webp) 0 center/400% 100%;
+  filter: drop-shadow(0 2px 2px #48362566);
+}
+.crew i + i {
+  left: 42%;
+  background-image: url(assets/koko-idle.webp);
+}
+.map-caption {
+  display: flex;
+  gap: 0.3rem;
+  flex-direction: column;
+  padding: 0.65rem 0.9rem;
+}
+.map-caption small {
+  font-weight: 650;
+}
+.mission h2 {
+  margin: 0.1rem 0 0.5rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.65rem 0;
+}
+.actions button {
+  background: #4c664d;
+  color: #fff5d9;
+  border-color: #43563c;
+}
+.actions .alternate {
+  background: #f7ebd0;
+  color: #554734;
+  border-color: #b3a080;
+}
+#message {
+  font-weight: 800;
+  color: #72502d;
+  margin: 0.6rem 0 0.4rem;
+}
+#journal {
+  background: #efe6d5;
+  border-radius: 9px;
+  padding: 0.68rem 0.8rem;
+}
+#journal p {
+  margin: 0.14rem 0;
+}
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.shop-grid article {
+  border: 1px solid #bead91;
+  background: #f5eedf;
+  border-radius: 11px;
+  padding: 0.7rem 0.9rem;
+}
+.shop-grid h3 {
+  font-size: 1.12rem;
+  margin: 0.1rem 0;
+}
+.shop-grid ul {
+  padding-left: 1.1rem;
+  margin: 0.4rem 0;
+}
+.market-panel summary,
+.market-panel a {
+  font-weight: 850;
+}
+.market-panel summary {
+  cursor: pointer;
+}
+.tip {
+  border-inline-start: 4px solid #9b794c;
+  padding: 0.4rem 0.7rem;
+  background: #f9efd5;
+}
+.pass {
+  background: #e8eed9;
+  border: 2px dashed #79875e;
+  padding: 0.75rem;
+  border-radius: 10px;
+}
+.market-panel li {
+  margin: 0.25rem 0;
+}
+@media (max-width: 760px) {
+  .market-layout {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+  .map {
+    aspect-ratio: 1.65;
+  }
+  .market-title {
+    margin: 0.75rem 0 0.6rem;
+  }
+  .market-panel {
+    padding: 14px;
+  }
+  .scene-box {
+    padding: 0;
+  }
+  .shop-grid {
+    gap: 0.4rem;
+  }
+  .shop-grid article {
+    padding: 0.5rem;
+  }
+  .mission .eyebrow {
+    margin-top: 0;
+  }
+  .map button {
+    font-size: 0.83rem;
+  }
+}

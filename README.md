@@ -6,6 +6,8 @@ New to agents? [Build your first bakery agent](https://michi-koko-ai.github.io/m
 
 Begin on a sunny street with Michi and Koko. Every learning stop has an address and a primary concept. Visit the houses, walk across the river bridges and follow the four districts from beginner to expert.
 
+[Visit Hanami Picnic Cart](https://michi-koko-ai.github.io/miko-learning-town/hanami.html#cart). Book two lunches and two seats, protect another guest’s order, and replay two identical timeouts with different shop histories. [Field letter](field-notes/48-the-picnic-that-left-figs-lunch-alone.md) · [Runnable ledger replay](examples/replay-hanami.cjs).
+
 [Climb Plum Bell Clocktower](https://michi-koko-ai.github.io/miko-learning-town/clocktower.html#bell). Recover a worker lease, race a delayed bell command, and guard one effect against retries. [Field letter](field-notes/47-the-bell-that-heard-the-old-seal.md) · [Runnable SQLite runtime](examples/clocktower_runtime.py).
 
 [Sail the Origami Ferry](https://michi-koko-ai.github.io/miko-learning-town/origami.html#pier). Fold a transcript for two real chat tokenizers, pilot the paper boat through three lantern gates, and export its crossing record. [Field letter](field-notes/46-one-ticket-two-folds.md) · [Runnable tokenizer lab](examples/fold_chat_ribbon.py).

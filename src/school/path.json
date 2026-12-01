@@ -245,6 +245,18 @@
       "type": "engineering article",
       "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
       "learn": "Follow caller request identifiers, atomically recorded outcomes, repeated requests and different intent under a reused identifier."
+    },
+    "sagas": {
+      "title": "Sagas · Garcia-Molina and Salem",
+      "type": "research paper",
+      "url": "https://doi.org/10.1145/38713.38742",
+      "learn": "How a long transaction can use local commits and compensating operations when later work fails."
+    },
+    "temporal_cleanup": {
+      "title": "Temporal · Compensating actions with sagas",
+      "type": "engineering article",
+      "url": "https://temporal.io/blog/compensating-actions-part-of-a-complete-breakfast-with-sagas",
+      "learn": "Why an activity that times out can still have changed the world, and why to register its compensation before starting it."
     }
   },
   "units": [
@@ -294,10 +306,12 @@
         "ngram_chapter",
         "makemore_lecture"
       ],
-      "lab": {
-        "url": "teahouse.html#counter",
-        "title": "Train a tiny language model at Koko’s Teahouse"
-      }
+      "labs": [
+        {
+          "url": "teahouse.html#counter",
+          "title": "Train a tiny language model at Koko’s Teahouse"
+        }
+      ]
     },
     {
       "id": "route-02",
@@ -428,10 +442,12 @@
         "hf_template",
         "sclar_format"
       ],
-      "lab": {
-        "url": "origami.html#pier",
-        "title": "Fold a conversation aboard Origami Ferry"
-      }
+      "labs": [
+        {
+          "url": "origami.html#pier",
+          "title": "Fold a conversation aboard Origami Ferry"
+        }
+      ]
     },
     {
       "id": "route-05",
@@ -683,12 +699,20 @@
         "openai_sdk",
         "openai_trace",
         "chubby",
-        "aws_idempotency"
+        "aws_idempotency",
+        "sagas",
+        "temporal_cleanup"
       ],
-      "lab": {
-        "url": "clocktower.html#bell",
-        "title": "Race two workers at Plum Bell Clocktower"
-      }
+      "labs": [
+        {
+          "url": "clocktower.html#bell",
+          "title": "Race two workers at Plum Bell Clocktower"
+        },
+        {
+          "url": "hanami.html#cart",
+          "title": "Recover two shop reservations at Hanami Picnic Cart"
+        }
+      ]
     },
     {
       "id": "route-11",
@@ -775,10 +799,12 @@
         "codex_cli",
         "codex_loop"
       ],
-      "lab": {
-        "url": "forge.html#gate",
-        "title": "Spend twelve lanterns in Tanuki Patch Forge"
-      }
+      "labs": [
+        {
+          "url": "forge.html#gate",
+          "title": "Spend twelve lanterns in Tanuki Patch Forge"
+        }
+      ]
     },
     {
       "id": "route-13",

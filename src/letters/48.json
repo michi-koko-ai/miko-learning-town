@@ -1,0 +1,21 @@
+{
+  "example": "Koko holds two bentos. Fig orders one. The ferry has a single seat left for Koko’s party of two.",
+  "stages": [
+    {
+      "label": "Kitchen hold",
+      "detail": "The coordinator registers a kitchen release, then asks the shop to hold two lunches under picnic-bento. The shop sends its receipt."
+    },
+    {
+      "label": "Ferry full",
+      "detail": "Fig books a separate lunch. The ferry can seat only one guest, so Koko chooses to cancel the group picnic."
+    },
+    {
+      "label": "Target an order",
+      "detail": "Release the two lunches under picnic-bento. One lunch is still held under Fig’s order ID."
+    },
+    {
+      "label": "Read the receipt",
+      "detail": "A missing release reply leaves the coordinator waiting. Asking again with the same ID can recover a receipt without releasing anything twice."
+    }
+  ]
+}

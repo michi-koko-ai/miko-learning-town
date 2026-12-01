@@ -1987,5 +1987,14 @@
     "goal": "Recover a worker lease and keep one effect across retries",
     "area": "Plum Bell Clocktower",
     "level": 2
+  },
+  "hanami.html#cart": {
+    "problem": "Koko’s ferry sells out after the kitchen holds two picnic lunches. Fig buys lunch there too. Which reservations should Koko release?",
+    "mechanism": "A saga coordinates local shop actions. Record the matching release before sending each hold, then use the same order ID to retry cleanup until each shop replies.",
+    "example": "The kitchen holds two bentos for Koko and one for Fig. Releasing Koko’s order leaves one lunch held. Restoring a snapshot from before Koko arrived would erase Fig’s order.",
+    "name": "Hanami Picnic Cart",
+    "goal": "Compensate a partially completed agent booking",
+    "area": "Hanami Picnic Cart",
+    "level": 2
   }
 }

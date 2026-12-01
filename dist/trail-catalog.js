@@ -353,6 +353,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Serving'], 'origami.html#pier', () => raw('miko-origami-v1/stamp/pier') === true);
     add('Plum Bell Clocktower', 'Worker leases, fencing tokens and idempotent tool effects', 'Plum Bell Clocktower', 2,
       ['Harnesses', 'Serving'], 'clocktower.html#bell', () => raw('miko-clocktower-v1/stamp/bell') === true);
+    add('Hanami Picnic Cart', 'Compensating partially completed tool actions', 'Hanami Picnic Cart', 2,
+      ['Harnesses', 'Planning'], 'hanami.html#cart', () => raw('miko-hanami-v1/stamp/cart') === true);
     return entries;
   }
   return { ranks, collect };
