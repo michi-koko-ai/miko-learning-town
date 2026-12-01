@@ -1,0 +1,261 @@
+main {
+  max-width: 1140px;
+  margin: auto;
+  padding: 1.1rem clamp(0.75rem, 3vw, 2rem) 2.5rem;
+}
+main [hidden] {
+  display: none !important;
+}
+body {
+  background: #f7f1e4;
+  color: #273e45;
+}
+main > h1 {
+  margin: 0.25rem 0;
+  font:
+    700 clamp(2rem, 5vw, 3.8rem)/1.1 Georgia,
+    serif;
+  color: #40354a;
+}
+.lead {
+  max-width: 52rem;
+  font-size: 1.08rem;
+  margin: 0.6rem 0 1rem;
+}
+.counterroom {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 0.8rem;
+}
+.night {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid #98869b;
+  min-height: 270px;
+  background: #45405d;
+}
+.night > img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.windows {
+  display: flex;
+  justify-content: space-around;
+  gap: 0.4rem;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.8rem;
+}
+button,
+select,
+input {
+  font: inherit;
+}
+button {
+  background: #365c52;
+  color: #fff8df;
+  border: 1px solid #315546;
+  border-radius: 8px;
+  padding: 0.47rem 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+button.quiet,
+.windows button,
+.buttons [data-guest] {
+  background: #fff1d6;
+  color: #44394a;
+  border: 1px solid #a89680;
+}
+.windows button[aria-pressed='true'],
+.buttons [data-guest][aria-pressed='true'] {
+  background: #493f65;
+  color: #fff8df;
+  border: 1px solid #493f65;
+}
+#satchel {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.65rem;
+  color: #443547;
+  background: #fff3dfed;
+  border: 1px dashed #8a6a76;
+  border-radius: 6px;
+  padding: 0.18rem 0.48rem;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+.countercard,
+.desk {
+  background: #fffbee;
+  border: 1px solid #cab79c;
+  border-radius: 13px;
+  padding: clamp(0.85rem, 2vw, 1.35rem);
+}
+.desk {
+  margin: 0.85rem 0;
+}
+h2,
+h3 {
+  color: #423649;
+}
+.desk h2,
+.countercard h2 {
+  margin: 0.36rem 0;
+  font:
+    700 clamp(1.35rem, 3vw, 1.85rem)/1.16 Georgia,
+    serif;
+}
+#claim {
+  border-left: 3px solid #988071;
+  background: #f6ecd5;
+  padding: 0.57rem 0.7rem;
+  margin: 0.55rem 0;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+#feedback:not(:empty),
+#guidance {
+  border-left: 3px solid #7e8e69;
+  background: #eaf1de;
+  padding: 0.5rem 0.8rem;
+  color: #34483b;
+}
+#settings,
+#custom,
+.recipes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+label {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.91rem;
+  font-weight: 800;
+}
+input,
+select {
+  border: 1px solid #9b9585;
+  padding: 0.44rem;
+  border-radius: 6px;
+  background: #fffdf5;
+  color: #383745;
+  width: 100%;
+  min-width: 0;
+}
+#custom {
+  grid-template-columns: 0.8fr 1fr 1fr auto;
+  align-items: end;
+}
+.recipes {
+  margin-top: 0.7rem;
+}
+.recipe,
+.ledger-row {
+  border: 1px dashed #b5a485;
+  border-radius: 7px;
+  padding: 0.52rem;
+  background: #fcf4e1;
+}
+.recipe h3,
+.desk p {
+  margin: 0.45rem 0;
+}
+.recipe ol,
+.recordlist {
+  margin: 0.38rem 0;
+  padding-left: 1.5rem;
+}
+code {
+  overflow-wrap: anywhere;
+}
+#reward:not(:empty),
+.receipt {
+  margin: 0.65rem 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #beab78;
+  border-radius: 8px;
+  background: #fff1c9;
+}
+#result details,
+#custom-result details {
+  border-bottom: 1px dashed #afa18a;
+  padding: 0.4rem 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+.ledger-row {
+  margin: 0.28rem 0;
+}
+.desk button:focus-visible,
+.night button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid #98648c;
+  outline-offset: 2px;
+}
+#cubbies {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3rem;
+  margin: 0.35rem 0 0.65rem;
+}
+#rack p {
+  margin: 0.3rem 0;
+}
+.door {
+  display: grid;
+  place-items: center;
+  gap: 0.12rem;
+  border: 2px solid #b18a62;
+  border-bottom-width: 4px;
+  background: #f2dec1;
+  color: #513b3e;
+  padding: 0.25rem;
+}
+.door span {
+  font-size: 1.25rem;
+  color: #9a4c58;
+}
+.door[aria-pressed='true'] {
+  background: #514969;
+  color: #fff5d9;
+  border-color: #807195;
+}
+.door[aria-pressed='true'] span {
+  color: #f2d292;
+}
+@media (max-width: 720px) {
+  .counterroom {
+    grid-template-columns: 1fr;
+  }
+  .night {
+    min-height: 205px;
+  }
+  .recipes,
+  #settings {
+    grid-template-columns: 1fr;
+  }
+  #custom {
+    grid-template-columns: 1fr 1fr;
+  }
+  .countercard,
+  .desk {
+    padding: 0.85rem;
+  }
+}
