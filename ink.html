@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inkcap Spellbook Dungeon · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <link rel="stylesheet" href="ink.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="ink-scores.js"></script>
+    <script defer src="ink-rules.js"></script>
+    <script defer src="ink.js"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Dungeon navigation">
+        <a href="school.html#unit/route-13">Expert capstone</a
+        ><a href="dojo.html#mat">Beginner dojo</a><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main>
+      <section class="ink-title">
+        <p class="eyebrow">Expert · Learning to use tools</p>
+        <h1>Inkcap Spellbook Dungeon</h1>
+        <p>
+          Which tool calls belong in a model’s training book? Enter three rooms with Michi and Koko.
+          Each creature guards a page of a story whose ending is already known.
+        </p>
+      </section>
+      <div class="descent">
+        <section class="maze" id="maze" aria-label="Three-floor dungeon">
+          <div class="kittens"><i></i><i></i></div>
+          <div id="shelves"></div>
+          <span id="map-seal"></span>
+        </section>
+        <section class="ink-panel command">
+          <p class="eyebrow" id="depth"></p>
+          <h2 id="task" tabindex="-1"></h2>
+          <p id="target"></p>
+          <p id="tip"></p>
+          <div id="moves"></div>
+          <p id="response" role="status" aria-live="polite"></p>
+          <div id="floor-seals" aria-label="Collected dungeon seals"></div>
+        </section>
+      </div>
+      <section class="ink-panel" id="measurement">
+        <h2>The manuscript under the lens</h2>
+        <p id="story"></p>
+        <div id="meter"></div>
+        <div id="strip"></div>
+        <p id="token-info" role="status"></p>
+      </section>
+      <section class="ink-panel" id="dragon-shelf" hidden>
+        <h2>The dragon’s seven-page shelf</h2>
+        <p id="shelf-rule"></p>
+        <div id="keepers"></div>
+      </section>
+      <details class="ink-panel">
+        <summary>How does the dungeon score a tool call?</summary>
+        <div id="ink-flow"></div>
+        <p>
+          A training example includes the true continuation. For each of its first five tokens, we
+          asked how much probability the same frozen language model assigned to that token given the
+          preceding true tokens. Each token’s loss is −ln(probability). We give the five losses
+          weights of 5/15, 4/15, 3/15, 2/15 and 1/15. The resulting weighted loss is in nats. Lower
+          is better.
+        </p>
+      </details>
+      <section class="ink-panel">
+        <h2>From the dungeon to a training pipeline</h2>
+        <p>
+          Toolformer samples candidate calls, executes them, filters the training examples by
+          improvement over two baselines, then fine-tunes on the augmented text. This dungeon lets
+          you operate the filtering step with seven hand-authored candidates and a local town
+          register. The browser uses recorded SmolLM2-135M scores. Its model weights stay fixed
+          throughout play.
+        </p>
+        <p>
+          Reproduce the measurements with PyTorch and Transformers using the pinned base model and
+          the scoring program. It checks the weight and tokenizer files before measuring.
+          <a href="examples/score_ink_runes.py" download>Download the scorer</a> ·
+          <a
+            href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+            >Model checkpoint</a
+          >
+        </p>
+        <pre>python score_ink_runes.py /path/to/model --out measurements.json</pre>
+        <ul>
+          <li>
+            Follow the sampling, execution and two-baseline filter in section 2.
+            <a href="https://arxiv.org/abs/2302.04761">Toolformer research paper</a>
+          </li>
+          <li>
+            Connect next-token log likelihood to language-model evaluation.
+            <a href="https://huggingface.co/docs/transformers/perplexity"
+              >Hugging Face evaluation guide</a
+            >
+          </li>
+          <li>
+            Inspect the model family and its training scope.
+            <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M">SmolLM2 base model card</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <a href="school.html#unit/route-13">Return to the expert unit</a
+      ><a href="field-note-51.html">Letter from the dungeon</a>
+    </footer>
+  </body>
+</html>

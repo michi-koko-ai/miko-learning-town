@@ -359,6 +359,8 @@ const TownTrail = (() => {
       ['Foundations', 'Harnesses'], 'dojo.html#mat', () => raw('miko-rain-dojo-v1/stamp/mat') === true);
     add('Orchard Lantern Trio', 'Parallel worker failures, sibling cancellation and partial results', 'Orchard Lantern Trio', 2,
       ['Harnesses', 'Planning'], 'trio.html#stage', () => raw('miko-orchard-trio-v1/stamp/stage') === true);
+    add('Inkcap Spellbook Dungeon', 'Toolformer-style training-example filtering with measured token losses', 'Inkcap Spellbook Dungeon', 3,
+      ['Harnesses', 'Evaluation'], 'ink.html#book', () => raw('miko-ink-dungeon-v1/stamp/book') === true);
     return entries;
   }
   return { ranks, collect };
