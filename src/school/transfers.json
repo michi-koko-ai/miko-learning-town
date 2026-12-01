@@ -254,5 +254,9 @@
   "koinobori.html": {
     "problem": "An agent reads multilingual tool outputs under a fixed context limit. A character count can misestimate its input, and cutting a result can separate it from its call.",
     "transfer": "Measure with the model’s tokenizer, budget for the reply, and retain the matching call ID and the evidence used in the answer. Account for provider framing in a deployed system."
+  },
+  "washi.html": {
+    "problem": "A search tool can lose the subject of a sentence when it cuts up a document.",
+    "transfer": "A support agent can use a product heading to find a warranty exception and check the current policy before promising a replacement."
   }
 }

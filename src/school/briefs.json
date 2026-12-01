@@ -2158,5 +2158,14 @@
     "problem": "A seven-letter name must fit two cloth pieces. Later, a bakery request must carry both its observation and source slip across an 84-token bridge.",
     "mechanism": "Train three byte-pair merges, reconstruct a Japanese sign under two encodings, and change the contents of a measured agent envelope.",
     "example": "猫 is three tokens with cl100k_base and one with o200k_base. A compact stock envelope occupies 76 cl100k_base tokens, leaving eight spaces for a reply."
+  },
+  "washi.html#archive": {
+    "name": "Washi Ferry Archive",
+    "area": "Washi Ferry Archive",
+    "level": 1,
+    "goal": "Find a passage that lost its heading and use the current source to answer.",
+    "problem": "A paper moth tore the route names off two boarding slips. Both slips start with “It”. Which ferry boards where?",
+    "mechanism": "Tie each slip to its own heading, compare two ways to encode the sentence, then open the signed notice before issuing a boarding pass.",
+    "example": "A title tells the search tool that “It” means Sun Fox. A later signed edition moves the Sun Fox from the west dock to the south dock."
   }
 }

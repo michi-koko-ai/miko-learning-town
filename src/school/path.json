@@ -723,6 +723,30 @@
       "type": "research-team post",
       "url": "https://x.com/AnthropicAI/status/1858976458330505639",
       "learn": "Find the original public announcement and companion explanation for reporting uncertainty in model evaluations."
+    },
+    "stanford_ir": {
+      "title": "Stanford CS276 · Information Retrieval and Web Search",
+      "type": "course",
+      "url": "https://web.stanford.edu/class/cs276/index.html",
+      "learn": "Work through Boolean retrieval and ranked search. Predict which words must occur together in a ferry notice."
+    },
+    "contextual_retrieval": {
+      "title": "Anthropic · Introducing Contextual Retrieval",
+      "type": "engineering blog",
+      "url": "https://www.anthropic.com/research/contextual-retrieval",
+      "learn": "Follow one chunk from its parent document to its generated context, lexical index and embedding."
+    },
+    "late_chunks": {
+      "title": "Günther and colleagues · Late Chunking",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2409.04701",
+      "learn": "Locate the chunk boundary between the transformer and mean pooling. Trace which surrounding tokens can inform a pronoun."
+    },
+    "jina_chunks": {
+      "title": "Jina AI · Late Chunking in Long-Context Embedding Models",
+      "type": "engineering blog",
+      "url": "https://jina.ai/news/late-chunking-in-long-context-embedding-models/",
+      "learn": "Use the Berlin example to distinguish the text seen by the encoder from the tokens included in one chunk average."
     }
   },
   "units": [
@@ -918,12 +942,21 @@
         "google_agents",
         "berkeley_agents",
         "anthropic_context",
-        "memgpt"
+        "memgpt",
+        "stanford_ir",
+        "contextual_retrieval",
+        "sqlite_fts5"
       ],
       "reading": {
         "source": "anthropic_context",
         "question": "Two ferry notices disagree. Which details would you keep so the agent can tell which sailing each notice describes?"
-      }
+      },
+      "labs": [
+        {
+          "url": "washi.html#archive",
+          "title": "Repair the torn notices at Washi Ferry Archive"
+        }
+      ]
     },
     {
       "id": "route-04",
@@ -1059,7 +1092,9 @@
         "garg_icl",
         "openai_tiktoken",
         "hf_bpe",
-        "lg_checkpoints"
+        "lg_checkpoints",
+        "late_chunks",
+        "jina_chunks"
       ],
       "labs": [
         {
@@ -1077,6 +1112,10 @@
         {
           "url": "koinobori.html#loom",
           "title": "Train a token loom and pack a measured agent request at Koinobori Token Tailor"
+        },
+        {
+          "url": "washi.html#archive",
+          "title": "Test how a heading changes a stored passage embedding"
         }
       ],
       "reading": {

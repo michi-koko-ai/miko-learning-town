@@ -1,0 +1,11 @@
+{
+  "example": "Koko’s Sun Fox ticket names a ferry. The torn boarding sentence calls it “It”. Which source can get her to the right dock?",
+  "stages": [
+    {"label":"Lose the heading","detail":"M-14 and S-08 each contain dock. Neither loose sentence contains Fox, so the two-word search finds zero slips."},
+    {"label":"Tie the covers","detail":"Attach the Sun Fox cover to S-08 and the Moon Rabbit cover to M-14. Only S-08 now matches both search words."},
+    {"label":"Cut before encoding","detail":"For the Sun Fox question, the encoder sees each boarding sentence alone. Moon Rabbit ranks first at 0.8059."},
+    {"label":"Cut after encoding","detail":"Each sentence attends to its own heading. Pooling the boarding span alone puts Sun Fox first at 0.9049."},
+    {"label":"Check the revision","detail":"Revision 2 of S-08 moves the Sun Fox to the south dock after the festival bell. The agent pins that signed line to the pass."},
+    {"label":"Ask for missing evidence","detail":"The notice describes boarding only. Michi asks the keeper for the return schedule and earns a Paper Heron Seal."}
+  ]
+}

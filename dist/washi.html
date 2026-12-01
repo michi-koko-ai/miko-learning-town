@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#244e53">
+<title>Washi Ferry Archive · Miko Learning Town</title>
+<meta name="description" content="Help Michi repair two torn ferry notices. Learn how an agent finds, ranks and checks evidence before sending Koko to a dock.">
+<link rel="icon" href="assets/paw.png"><link rel="stylesheet" href="mochi.css"><link rel="stylesheet" href="washi.css">
+<script defer src="vendor/sqlite-3510000/sqlite3.js"></script><script defer src="washi.js"></script><link rel="stylesheet" href="school-brief.css"><script defer src="school-guides.js"></script><script defer src="school-brief.js"></script><script defer src="course-ticket.js"></script>
+</head><body><a class="skip" href="#desk-title">Skip to the workbench</a>
+<header><a class="brand" href="walk.html"><img src="assets/paw.png" alt=""> Miko Town</a><nav><a href="school.html#unit/route-03">Retrieval course</a><a href="tram.html#ride/library">Library tram</a></nav></header>
+<main id="archive"><p class="overline">Willow Quarter · Riverside reading room</p><h1>Washi Ferry Archive</h1>
+<nav id="stations" aria-label="Archive workbenches"></nav>
+<div class="stall"><aside class="poster"><img src="assets/washi-archive.webp" alt="Michi holds a torn ferry scroll while Koko watches a paper moth carry away the heading. A red bridge spans the river outside.">
+<div><strong>Koko’s ferry ticket</strong><p>“My ticket says Sun Fox. Both boarding slips say ‘it’. Which dock should I run to?”</p></div></aside>
+<section class="desk"><p id="eyebrow" class="overline">Opening the archive</p><h2 id="desk-title" tabindex="-1">Find Koko’s notice</h2><p id="objective" class="objective"></p>
+<div id="board"></div><p role="status" id="message">Unrolling the notices…</p><div id="actions"></div></section></div>
+<section class="sheet prize" id="reward" hidden><p class="overline">Town passport reward</p><h2>Paper Heron Seal</h2><p>You tied a passage back to its parent, tested how context changes its ranking, and checked a current notice before answering. A support agent can do the same with a return policy and its product-specific exception.</p><a href="field-note-71.html">Open Koko’s illustrated field letter →</a></section>
+<details class="sheet reader"><summary>Rebuild the index and see where the lesson comes from</summary>
+<p>Keyword search runs in your browser with SQLite FTS5. A query matches every word you type. Each heading you tie to a slip becomes a searchable field. Anthropic’s published technique uses a language model to write chunk-specific context using the source document. Here you supply the context by hand.</p>
+<p>The loom uses measured 384-number vectors from BAAI/bge-small-en. The encoder ran ahead of time on these two notices. Your browser ranks them by cosine similarity. The comparison uses mean pooling over ordinary tokens for both passages and questions. BGE’s documented default uses its first token. These two short notices illustrate when you pool a span. They do not measure performance on long documents.</p>
+<p>Run <code>python washi_archive.py</code> for the SQLite experiment. With PyTorch and Transformers installed, <code>python washi_archive.py --export vectors.json</code> reproduces the vectors from the pinned model revision. <a href="examples/washi_archive.py" download>Download the Python lab</a> · <a href="washi-vectors.json" download>Download the measured vectors</a></p>
+<ul><li>Learn Boolean queries and ranked retrieval in <a href="https://web.stanford.edu/class/cs276/index.html">Stanford CS276</a>.</li><li>See how <a href="https://www.anthropic.com/research/contextual-retrieval">Anthropic builds contextual indexes</a> and how <a href="https://sqlite.org/fts5.html">SQLite FTS5 implements MATCH and BM25</a>.</li><li>Trace the cut through <a href="https://arxiv.org/abs/2409.04701">Günther and colleagues’ Late Chunking paper</a> and <a href="https://jina.ai/news/late-chunking-in-long-context-embedding-models/">the authors’ illustrated walkthrough</a>.</li><li>Inspect the encoder and its pooling recipe on <a href="https://huggingface.co/BAAI/bge-small-en">BAAI’s model card</a>.</li></ul>
+</details></main></body></html>
