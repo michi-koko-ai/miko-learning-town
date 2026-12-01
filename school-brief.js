@@ -86,10 +86,25 @@
         (graduate ? 'Continue your study path' : 'Visit first agent school') +
         ' →</a> · <a href="walk.html?lesson=bell">Play the bell hunt</a>';
     } else if (started) {
-      panel.querySelector('.first-cta').textContent = 'Continue building your first agent →';
+      document.querySelector('.first-cta').textContent = 'Continue building your first agent →';
     }
   }
   window.SchoolBrief = { door, arrival };
+  const workbench = document.getElementById('agent-components');
+  if (workbench) {
+    const narrow = matchMedia('(max-width: 760px)');
+    const dock = document.getElementById('mobile-workbench');
+    const intro = document.querySelector('.welcome-copy');
+    function placeWorkbench() {
+      const previous = workbench.contains(document.activeElement) ? document.activeElement : null;
+      if (narrow.matches) dock.append(workbench);
+      else intro.after(workbench);
+      if (previous) previous.focus({ preventScroll: true });
+    }
+    placeWorkbench();
+    narrow.addEventListener('change', placeWorkbench);
+    document.getElementById('find-components').onclick = () => workbench.querySelector('[aria-pressed="true"]').focus();
+  }
   const roleText = {
     model:
       'A language model learns patterns from training data and predicts what to generate next. It can suggest checking the bakery. The shop record opens when the tool runs.',
@@ -102,13 +117,15 @@
   document.querySelector('.role-tabs')?.addEventListener('click', (e) => {
     const b = e.target.closest('[data-role-demo]');
     if (!b) return;
-    for (const t of b.parentNode.querySelectorAll('button'))
+    for (const t of b.closest('.role-tabs').querySelectorAll('button'))
       t.setAttribute('aria-pressed', String(t === b));
     document.getElementById('role-demo-text').textContent = roleText[b.dataset.roleDemo];
     const toy = document.getElementById('model-toy');
     if (toy) toy.hidden = b.dataset.roleDemo !== 'model';
     const stall = document.getElementById('harness-stall');
     if (stall) stall.hidden = b.dataset.roleDemo !== 'harness';
+    const cavern = document.getElementById('tool-cavern');
+    if (cavern) cavern.hidden = b.dataset.roleDemo !== 'tool';
     const house = document.getElementById('runtime-house');
     if (house) house.hidden = b.dataset.roleDemo !== 'runtime';
   });

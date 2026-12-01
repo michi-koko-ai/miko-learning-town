@@ -367,6 +367,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Hozuki Lantern Cavern', 'Tool discovery, valid calls and structured observations', 'Hozuki Lantern Cavern', 0,
+      ['Foundations', 'Harnesses'], 'hozuki.html#cavern', () => raw('miko-hozuki-v1/stamp/cavern') === true);
     add('Aizome Dye House', 'Parallel supersteps, reducers and checkpoint recovery', 'Aizome Dye House', 1,
       ['Harnesses', 'Memory'], 'aizome.html#house', () => raw('miko-aizome-v1/stamp/house') === true);
     add('Maneki Yatai', 'Tool hooks, effect ordering and shared reservations', 'Maneki Yatai', 1,

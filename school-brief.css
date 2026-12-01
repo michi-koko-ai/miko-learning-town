@@ -89,10 +89,24 @@
   font-size: 0.84rem;
 }
 .role-tabs {
+  display: grid;
+  gap: .2rem;
+}
+.role-loop, .role-runtime {
   display: flex;
-  gap: 0.25rem;
   align-items: center;
   flex-wrap: wrap;
+  gap: .28rem;
+}
+.role-return, .role-runtime span {
+  font-size: .78rem;
+  line-height: 1.25;
+  color: #385740;
+}
+.role-return { padding-left: .35rem; }
+.role-runtime {
+  border-top: 1px dashed #adad8e;
+  padding-top: .26rem;
 }
 .role-tabs button {
   background: #fff9e6;
@@ -216,3 +230,30 @@ dialog .lesson-purpose {
 .town-syllabus ol { padding-left: 1.4rem; }
 .town-syllabus li { margin: .45rem 0; }
 .town-syllabus a { color: #285442; font-weight: 800; }
+#find-components, #mobile-workbench:empty,
+.school-arrival.visiting ~ #mobile-workbench { display: none; }
+@media (max-width: 760px) {
+  #find-components {
+    display: inline-block;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #285442;
+    font: inherit;
+    font-weight: 800;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  #mobile-workbench { margin-top: 1rem; }
+  #mobile-workbench p { margin: .3rem 0; }
+  #mobile-workbench .school-links { align-items: center; }
+  .welcome-copy .school-links { gap: .15rem .65rem; }
+  .welcome-copy .bench-link, #find-components { font-size: .84rem; }
+  #find-components { min-height: 32px; }
+}
+@media (max-width: 360px) {
+  .welcome-copy p { font-size: .92rem; }
+  .welcome-copy .bell-thumb { width: 2.9rem; }
+  .welcome-copy .school-links { gap: .1rem .45rem; }
+  .welcome-copy .bench-link, #find-components { font-size: .76rem; }
+}
