@@ -21,3 +21,7 @@ node proof/streets.cjs --doors --live; node proof/tram.cjs --live
 PASS 262 lesson URLs with a return ticket and learning information. All 83 game pages mapped to a tram platform and retained a clickable return ticket.
 
 The local browser suite ran against http://127.0.0.1:8316/. The six-order result describes two readers with one decision each and the displayed recovery schedule.
+
+Public acceptance of Pages commit 4ff885cb83d969d8d4ecd5c092e66cc83bb6d359
+
+GitHub reported the Pages build as built. Ten public files matched dist byte for byte, including the town catalog, the three new game pages, clocktower code, native receipts and clocktower artwork. Desktop and 375px public playthroughs passed for the clocktower, umbrella stand and bell relay. The first-agent introduction, all four course tiers and all 83 tram page returns also passed. The full public 262-door tour passed on retry after an earlier HTTP 503 for ticket.js. A fresh fetch confirmed that ticket.js matched the release before the retry.

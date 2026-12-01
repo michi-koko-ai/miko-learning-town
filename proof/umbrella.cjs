@@ -83,7 +83,10 @@ const base = process.env.TOWN_URL || "http://127.0.0.1:8316/",
       assert.ok(
         await p
           .locator(".hero img")
-          .evaluate((img) => img.complete && img.naturalWidth > 500),
+          .evaluate(async (img) => {
+            await img.decode();
+            return img.naturalWidth > 500;
+          }),
       );
       await snap("awning", ".hero", 1600);
       await click(".hero .go");

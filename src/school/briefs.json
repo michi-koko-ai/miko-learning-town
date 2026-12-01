@@ -227,38 +227,42 @@
   "harbor.html#sail/bell": {
     "problem": "Koko has a postcard that says six. The keeper has today’s timetable. Help Michi ring the bell for the right ferry.",
     "mechanism": "The model proposes an action. The harness executes the tool, feeds its result back into context, and stops after the goal is met.",
-    "example": "The available actions include “Ring bell”, “Read harbor board”, “Read postcard”. One observed result is: Michi rings for 17:00. The passengers can see the dated slip.",
+    "example": "Koko’s postcard says 18:00. The harbor tool returns Bell Pier at 17:00 today. Michi files the dated slip, rings the 17:00 bell and ends the run.",
     "name": "Wake the bell keeper",
-    "goal": "The model–tool loop",
+    "goal": "Use a tool result to answer a question about the world today.",
     "area": "Harbor Dispatch",
-    "level": 0
+    "level": 0,
+    "transfer": "A shipping helper reads the carrier’s latest scan before telling a customer where a parcel is."
   },
   "harbor.html#sail/satchel": {
     "problem": "Koko’s notes fill the satchel. The return crossing still needs a pier, a tide reading and the original request.",
     "mechanism": "Context assembly decides which material reaches the next model call. A useful summary carries the goal, unresolved work and pointers to original evidence.",
-    "example": "The available actions include “Roll a summary”, “Fetch tide slip”, “Pin request”. One observed result is: The short summary keeps the request and a pointer to tide slip T3.",
+    "example": "The passenger needs a way home today. Slip T3 says the east pier is open at low tide. Michi packs the request and a pointer to T3 into a short summary. The next turn can name the east pier and show why.",
     "name": "A satchel too small",
-    "goal": "Context, memory and compaction",
+    "goal": "Keep the goal and the evidence a later model turn will need.",
     "area": "Harbor Dispatch",
-    "level": 0
+    "level": 0,
+    "transfer": "A support agent compressing a long chat keeps the unresolved return request and its receipt number so the next shift can reopen the evidence."
   },
   "harbor.html#sail/seal": {
     "problem": "Michi may draft an invitation. Only the guest can approve the address and message before the pigeon leaves.",
     "mechanism": "A schema validates argument shape. Authorization checks whether this actor can perform this operation with these arguments.",
-    "example": "The available actions include “Ask guest”, “Release pigeon”, “Show envelope”. One observed result is: The guest seals the exact Blue Pier invitation.",
+    "example": "Michi drafts “Lantern picnic at five” for Blue Pier. The guest previews the envelope and seals that exact invitation. The pigeon carries one approved message to Blue Pier.",
     "name": "The ribbon seal",
-    "goal": "Tool contracts, permission and effects",
+    "goal": "Bind an approval to the message and destination the guest saw.",
     "area": "Harbor Dispatch",
-    "level": 0
+    "level": 0,
+    "transfer": "An email assistant previews the recipients and message. Changing a recipient after approval calls for another decision before sending."
   },
   "harbor.html#sail/baton": {
     "problem": "A lost ticket needs a reservation specialist. The passenger wants one cat to own the conversation through the final answer.",
     "mechanism": "A handoff changes the active agent. In a manager-and-tool pattern, the specialist returns a result and the manager retains final responsibility.",
-    "example": "The available actions include “Consult as a tool”, “Pack case file”, “Pass captain’s bell”. One observed result is: The specialist sends advice back. Koko still owns the conversation.",
+    "example": "Koko packs the missing seat question with ticket B17 and passes the captain’s bell to Michi. Michi reads seat 12 and replies to the guest. Calling the specialist for advice would leave Koko responsible for that reply.",
     "name": "Who holds the bell?",
-    "goal": "Handoff versus agent-as-tool",
+    "goal": "Choose who owns the case after a specialist helps.",
     "area": "Harbor Dispatch",
-    "level": 1
+    "level": 1,
+    "transfer": "A billing specialist can advise the lead agent or take over the customer case. Record who will send the final reply."
   },
   "harbor.html#sail/three-piers": {
     "problem": "Three piers hang different clues. Koko can visit all of them alone, or send friends out with separate envelopes.",
@@ -272,29 +276,32 @@
   "harbor.html#sail/pi": {
     "problem": "A passenger changes piers while Koko’s tide tool is running. The new destination must reach the next model decision.",
     "mechanism": "Pi’s core loop exposes events to its host. Steering can redirect subsequent work. Extensions subscribe to lifecycle events and can register tools; a UI notification alone does not change model context.",
-    "example": "The available actions include “Start tide call”, “Paint a toast”, “Queue steering”. One observed result is: Tool execution starts for the original pier.",
+    "example": "The passenger switches to East Pier during the original tide lookup. A notice on the terminal tells the human. Queuing a steering message also gives the model the new pier after the ongoing call completes. Its next action can check East Pier.",
     "name": "Pi’s message in a bottle",
-    "goal": "Pi events, steering and extensions",
+    "goal": "Get a passenger’s correction into the next model decision.",
     "area": "Harbor Dispatch",
-    "level": 1
+    "level": 1,
+    "transfer": "A user changes the target file while a coding agent is reading a directory. Queue the correction for the next model decision and inspect which file the agent opens."
   },
   "harbor.html#sail/claude": {
     "problem": "Michi finds a typo in a lantern stencil. A helper can inspect the jam while the lead edits an isolated practice copy and verifies the print.",
     "mechanism": "A coding harness closes the loop with workspace tools and observable tests. A subagent can return a finding from its own context while the lead controls the edit.",
-    "example": "The available actions include “Print failing sample”, “Delegate inspection”, “Inspect stencil”. One observed result is: The practice print reads “Peir” instead of “Pier.”",
+    "example": "The sample reads “Peir.” Koko inspects the stencil and reports the reversed letters. Michi edits the practice copy, prints another sample and sees “Pier.” That new print is the evidence for closing the repair.",
     "name": "Fix the lantern press",
-    "goal": "Claude Code, tool interfaces and verification",
+    "goal": "Repair a faulty file and verify the result with a fresh run.",
     "area": "Harbor Dispatch",
-    "level": 2
+    "level": 2,
+    "transfer": "A coding assistant fixes a misspelled label in a workspace. The lead checks the rendered label after editing before telling the developer it is fixed."
   },
   "harbor.html#sail/codex": {
     "problem": "The pier radio drops just after a task starts. The host is still running. A second radio needs the same thread and its actual outcome.",
     "mechanism": "The App Server exposes a client protocol around the harness. Thread identity, streamed items and terminal turn status let a client distinguish reconnecting from starting unrelated work.",
-    "example": "The available actions include “Start new thread”, “Resume thread”, “Follow existing turn”. One observed result is: A new empty thread appears. The original job is elsewhere.",
+    "example": "The radio disconnects while a depth reading is in progress. A second client resumes the retained thread and follows the existing turn. It reads the measured depth from the completed tool item and displays the result once.",
     "name": "Reconnect the radio",
-    "goal": "Codex threads, turns, items and clients",
+    "goal": "Reconnect to a running task and report what it actually finished.",
     "area": "Harbor Dispatch",
-    "level": 2
+    "level": 2,
+    "transfer": "An editor window closes during a build. When it reconnects to the same active service, use the retained thread and turn to show the completed build output."
   },
   "harbor.html#sail/bridge": {
     "problem": "The plank team and rope team can work at once. Koko must inspect both repairs before hanging the “open” lantern.",
@@ -308,11 +315,12 @@
   "harbor.html#sail/receipt": {
     "problem": "A seat exists at the far pier. Its acknowledgement blew into the sea. Restore the run without booking a second seat.",
     "mechanism": "A checkpoint recovers local progress. A stable operation key plus remote deduplication or reconciliation handles an uncertain external effect.",
-    "example": "The available actions include “Restore checkpoint”, “Use new key”, “Recover original key”. One observed result is: The local journal says the reservation was attempted.",
+    "example": "The journal says booking B17 was attempted. Michi recovers B17 and asks the office for its receipt. The office returns seat 12. Now she can confirm one purchase even though the original reply was lost.",
     "name": "The twice-stamped ticket",
-    "goal": "Checkpoint, replay and idempotent effects",
+    "goal": "Recover a lost acknowledgement without reserving a second seat.",
     "area": "Harbor Dispatch",
-    "level": 3
+    "level": 3,
+    "transfer": "A reservation service times out after accepting a booking. Look up the original booking key before promising a refund or buying another ticket."
   },
   "harbor.html#sail/one-pier": {
     "problem": "Koko bets three scouts can finish every task faster. This parcel has a lookup, a translation, and a final check, each needing the last slip.",
