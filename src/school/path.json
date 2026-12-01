@@ -18,7 +18,11 @@
     },
     {
       "name": "Advanced",
-      "capstone": "Compare a workflow, one agent, and a small agent team on the same task, then defend the simplest reliable design with protocol and recovery evidence."
+      "capstone": "Compare a workflow, one agent, and a small agent team on the same task, then defend the simplest reliable design with protocol and recovery evidence.",
+      "project": {
+        "url": "relay.html#race",
+        "title": "Captain the Swarm Orchard Relay"
+      }
     },
     {
       "name": "Expert",
@@ -421,6 +425,24 @@
       "type": "SDK documentation",
       "url": "https://openai.github.io/openai-agents-python/human_in_the_loop/",
       "learn": "Follow a tool-call interruption through inspection, approval, and a resumed run. Decide which proposed booking arguments to check before granting access."
+    },
+    "agent_scaling": {
+      "title": "Towards a Science of Scaling Agent Systems",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2512.08296",
+      "learn": "Compare agent architectures under controlled tasks, tools and compute. Ask which task dependencies change the result."
+    },
+    "anthropic_research_crew": {
+      "title": "How we built our multi-agent research system",
+      "type": "engineering article",
+      "url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "learn": "Follow the research lead, parallel subagents and independent context windows through a real research architecture."
+    },
+    "jsonrpc_spec": {
+      "title": "JSON-RPC 2.0 · Batch responses",
+      "type": "protocol specification",
+      "url": "https://www.jsonrpc.org/specification",
+      "learn": "Match out-of-order responses to their request IDs and keep application-level replay handling separate."
     }
   },
   "units": [
@@ -857,12 +879,19 @@
         "asyncio_tasks",
         "structured_concurrency",
         "pycon_groups",
-        "ms_multi"
+        "ms_multi",
+        "agent_scaling",
+        "anthropic_research_crew",
+        "jsonrpc_spec"
       ],
       "labs": [
         {
           "url": "trio.html#stage",
           "title": "Conduct three parallel workers at Orchard Lantern Trio"
+        },
+        {
+          "url": "relay.html#race",
+          "title": "Race three architectures on identical orchard trails"
         }
       ],
       "reading": {

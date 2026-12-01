@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[59 · The satchel that changed the race](59-the-satchel-that-changed-the-race.md) changes one batch limit and follows the same four groves through three different architectures.
+
 [58 · The moth behind the ticket window](58-the-moth-behind-the-ticket-window.md) follows two identical missing replies into different seat ledgers.
 
 [57 · A window into Koko’s order](57-a-window-into-kokos-order.md) follows the first game’s choices into the Python code that implements a model, harness, tools and runtime.

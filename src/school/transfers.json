@@ -214,5 +214,9 @@
   "starlit.html": {
     "problem": "A customer support agent must protect the exact ticket a person approved and recover after a booking service loses its reply.",
     "transfer": "Scope approval to the arguments, persist the logical request, reject conflicting reuse and grade the final records and confirmations together."
+  },
+  "relay.html": {
+    "problem": "A research assistant must gather independent sources by a deadline while retaining their provenance across a worker restart.",
+    "transfer": "Benchmark a fixed workflow, a batching single agent and parallel specialists on the same cases. Count coordination overhead, match replies by ID and retain the evidence for the simplest qualifying design."
   }
 }

@@ -1,0 +1,202 @@
+{
+  "maps": {
+    "posted": {
+      "manifest": [
+        {
+          "lane": "Pear",
+          "start": "Pear gate"
+        },
+        {
+          "lane": "Plum",
+          "start": "Plum gate"
+        }
+      ],
+      "world": {
+        "Pear gate": {
+          "seal": "Leaf"
+        },
+        "Plum gate": {
+          "seal": "Bell"
+        }
+      },
+      "expected": [
+        {
+          "lane": "Pear",
+          "at": "Pear gate",
+          "seal": "Leaf"
+        },
+        {
+          "lane": "Plum",
+          "at": "Plum gate",
+          "seal": "Bell"
+        }
+      ]
+    },
+    "ribbon": {
+      "manifest": [
+        {
+          "lane": "Peach",
+          "start": "Peach gate"
+        }
+      ],
+      "world": {
+        "Peach gate": {
+          "next": "Mill"
+        },
+        "Mill": {
+          "next": "Moon bridge"
+        },
+        "Moon bridge": {
+          "next": "Tea porch"
+        },
+        "Tea porch": {
+          "seal": "Crane"
+        }
+      },
+      "expected": [
+        {
+          "lane": "Peach",
+          "at": "Tea porch",
+          "seal": "Crane"
+        }
+      ]
+    },
+    "groves": {
+      "manifest": [
+        {
+          "lane": "Pear",
+          "start": "Pear gate"
+        },
+        {
+          "lane": "Plum",
+          "start": "Plum gate"
+        },
+        {
+          "lane": "Peach",
+          "start": "Peach gate"
+        },
+        {
+          "lane": "Yuzu",
+          "start": "Yuzu gate"
+        }
+      ],
+      "world": {
+        "Pear gate": {
+          "next": "Bell path"
+        },
+        "Bell path": {
+          "next": "Ink well"
+        },
+        "Ink well": {
+          "seal": "Star"
+        },
+        "Plum gate": {
+          "next": "Paper path"
+        },
+        "Paper path": {
+          "next": "Kite well"
+        },
+        "Kite well": {
+          "seal": "Fish"
+        },
+        "Peach gate": {
+          "next": "Pond path"
+        },
+        "Pond path": {
+          "next": "Iris well"
+        },
+        "Iris well": {
+          "seal": "Crane"
+        },
+        "Yuzu gate": {
+          "next": "Fern path"
+        },
+        "Fern path": {
+          "next": "Plum well"
+        },
+        "Plum well": {
+          "seal": "Leaf"
+        }
+      },
+      "expected": [
+        {
+          "lane": "Pear",
+          "at": "Ink well",
+          "seal": "Star"
+        },
+        {
+          "lane": "Plum",
+          "at": "Kite well",
+          "seal": "Fish"
+        },
+        {
+          "lane": "Peach",
+          "at": "Iris well",
+          "seal": "Crane"
+        },
+        {
+          "lane": "Yuzu",
+          "at": "Plum well",
+          "seal": "Leaf"
+        }
+      ]
+    }
+  },
+  "contracts": [
+    {
+      "name": "The posted seals",
+      "map": "posted",
+      "width": 2,
+      "deadline": 8,
+      "tools": 4,
+      "turns": 6,
+      "guest": "Fig needs the two seals printed at the grove gates. Bring her both signed notices.",
+      "reason": "posted",
+      "slots": 4
+    },
+    {
+      "name": "The wandering ribbon",
+      "map": "ribbon",
+      "width": 2,
+      "deadline": 13,
+      "tools": 5,
+      "turns": 7,
+      "guest": "A peach ribbon leads past three signposts. The next address becomes visible when a cat reads its notice.",
+      "reason": "dependent",
+      "slots": 4
+    },
+    {
+      "name": "Four groves before dusk",
+      "map": "groves",
+      "width": 2,
+      "deadline": 12,
+      "tools": 12,
+      "turns": 8,
+      "guest": "Each of four groves has a three-notice trail. Gather all four seals before the dusk bell.",
+      "reason": "overlap",
+      "slots": 4
+    },
+    {
+      "name": "The wider satchel",
+      "map": "groves",
+      "width": 4,
+      "deadline": 12,
+      "tools": 12,
+      "turns": 8,
+      "guest": "Run the same four groves with a satchel that carries four requests per worker turn. Keep the same deadline and budgets.",
+      "reason": "batch",
+      "slots": 4
+    },
+    {
+      "name": "Fog on the courier bridge",
+      "map": "groves",
+      "width": 4,
+      "deadline": 12,
+      "tools": 12,
+      "turns": 8,
+      "slots": 2,
+      "guest": "Fog closes half of the shared bridge. Four requests still fit in a satchel, but only two reads can cross together. Can anyone return all four seals by tick twelve?",
+      "reason": "capacity"
+    }
+  ]
+}

@@ -2068,5 +2068,14 @@
     "problem": "A model can ask for more seats than a guest approved. A lost reply also leaves the worker unsure whether the booth recorded a booking.",
     "mechanism": "Fit an approval rule, an operation key and a recovery rule. Run the helper against a real SQLite ledger and inspect the replies and receipts from seven fixed shifts.",
     "example": "Koko approves one Firefly seat. One curtain drops before the booth records it and another after. Restoring the same request ID lets both runs finish with one seat and a supporting receipt."
+  },
+  "relay.html#race": {
+    "name": "Swarm Orchard Relay",
+    "area": "Swarm Orchard Relay",
+    "level": 2,
+    "goal": "Compare a workflow, one agent and a team on identical tasks",
+    "problem": "Adding scouts can overlap independent work, but delegating a dependent trail costs turns and may miss the deadline.",
+    "mechanism": "Run three crews against one manifest, compare evidence, model turns, tool reads and elapsed ticks, then restore a saved batch using its request IDs.",
+    "example": "Four three-notice trails take eighteen ticks for a solo reader with two slots and eleven for a team. Widen the solo batch to four and the same task takes nine ticks."
   }
 }

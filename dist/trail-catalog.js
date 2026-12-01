@@ -371,6 +371,8 @@ const TownTrail = (() => {
       ['Foundations', 'Evaluation'], 'wisteria.html#window', () => raw('miko-wisteria-apprentice-v1/stamp/window') === true);
     add('Starlit Ticket Theatre', 'Guard a write and recover its ticket receipt', 'Starlit Ticket Theatre', 1,
       ['Harnesses', 'Evaluation'], 'starlit.html#booth', () => raw('miko-starlit-theatre-v1/stamp/booth') === true);
+    add('Swarm Orchard Relay', 'Compare workflow, batched single agent and team with recovery evidence', 'Swarm Orchard Relay', 2,
+      ['Harnesses', 'Planning'], 'relay.html#race', () => raw('miko-orchard-relay-v1/stamp/race') === true);
     return entries;
   }
   return { ranks, collect };

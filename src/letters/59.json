@@ -1,0 +1,21 @@
+{
+  "example": "Four groves each hide a seal two redirects beyond their gate. A scout can send two independent requests per turn. The dusk bell rings at tick twelve.",
+  "stages": [
+    {
+      "label": "Post the same task",
+      "detail": "All three crews receive the four gate addresses, a twelve-read allowance and an eight-turn allowance. Each local read takes two simulated ticks."
+    },
+    {
+      "label": "Follow replies",
+      "detail": "The clockwork route only reads the posted gates. Michi follows redirects. Two scouts split the groves, match reordered replies by ID and follow their own redirects."
+    },
+    {
+      "label": "Compare the spans",
+      "detail": "At width two the solo reader makes twelve reads in eighteen ticks. The team makes the same twelve reads in eleven ticks, including dispatch and join."
+    },
+    {
+      "label": "Change one condition",
+      "detail": "At width four a solo worker can send all four gate requests together. Its three adaptive batches finish in nine ticks. Both adaptive crews now meet the deadline."
+    }
+  ]
+}
