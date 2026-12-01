@@ -2,6 +2,7 @@
 from pathlib import Path
 import ast
 import html
+import hashlib
 import json
 import re
 import shutil
@@ -57,11 +58,6 @@ packed = json.dumps(payload, ensure_ascii=False, separators=(',',':')).replace('
 (DIST/'index.html').write_text((ROOT/'index.template.html').read_text().replace('__LEARNING_DATA__',packed))
 trail = [{k: q[k] for k in ('id','title','concept','district')} for q in quests]
 catalog_scripts = ['playhouse-data', 'harbor-missions', 'midway-lessons', 'dream-book', 'signal-contracts', 'trials-book', 'maker-book', 'archive-book', 'oven-book', 'orchard-book', 'stacks-book', 'costume-book', 'ticket-book', 'tram-book', 'trace-book', 'cafe-book', 'cinema-book', 'jelly-book', 'picnic-book', 'radio-book', 'reward-book', 'lighthouse-book', 'puppet-book', 'mill-book', 'prism-book', 'flight-book', 'news-book', 'clue-book', 'port-book', 'lantern-book', 'bazaar-book', 'onsen-book', 'post-book', 'dome-book', 'bento-book', 'vector-book', 'kite-book', 'koi-book', 'lake-book', 'trail-catalog']
-script_tags = ''.join('<script defer src="'+name+'.js"></script>' for name in catalog_scripts)
-for page in ('journey', 'tram', 'walk'):
-    source = (ROOT / 'src' / 'journey' / (page+'.template.html')).read_text()
-    (DIST / (page+'.html')).write_text(source.replace('__CATALOG_SCRIPTS__', script_tags).replace(
-        '__TRAIL_DATA__', json.dumps(trail, ensure_ascii=False).replace('<', r'\u003c')))
 
 letters = sorted((ROOT/'field-notes').glob('[0-9]*.md'))
 series_cards = []
@@ -223,4 +219,13 @@ ink = json.loads((ROOT / 'src/ink/results.json').read_text())
 (DIST / 'ink-scores.js').write_text('/* Recorded token losses from the pinned SmolLM2 base model. */\nconst InkScores = ' +
     json.dumps(ink, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c') +
     ';\nif(typeof module!=="undefined" && module.exports)module.exports=InkScores;\n')
+# A town entrance needs every route. Fetch the shared catalog in one request.
+catalog = '\n;\n'.join((DIST / (name + '.js')).read_text() for name in catalog_scripts)
+(DIST / 'town-catalog.js').write_text(catalog)
+revision = hashlib.sha256(catalog.encode()).hexdigest()[:12]
+script_tags = f'<script defer src="town-catalog.js?v={revision}"></script>'
+for page in ('journey', 'tram', 'walk'):
+    source = (ROOT / 'src' / 'journey' / (page+'.template.html')).read_text()
+    (DIST / (page+'.html')).write_text(source.replace('__CATALOG_SCRIPTS__', script_tags).replace(
+        '__TRAIL_DATA__', json.dumps(trail, ensure_ascii=False).replace('<', r'\u003c')))
 runpy.run_path(str(ROOT / 'src/school/build_school.py'))['build_school'](script_tags, trail)

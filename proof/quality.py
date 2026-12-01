@@ -3,6 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import json
+from hashlib import sha256
 import re
 root=Path(__file__).resolve().parents[1]
 dist=root/'dist'
@@ -32,7 +33,13 @@ class Dependencies(HTMLParser):
         for k,v in attrs:
             if k not in ('href','src') or not v or v.startswith(('https://','#','data:')):continue
             assert (dist/urlsplit(v).path).is_file(),v
+catalog_hash = sha256((dist / 'town-catalog.js').read_bytes()).hexdigest()[:12]
 for f in dist.glob('*.html'):
-    Dependencies().feed(f.read_text())
+    markup = f.read_text()
+    Dependencies().feed(markup)
+    if f.stem in {'walk', 'school', 'journey', 'tram'}:
+        scripts = re.findall(r'<script[^>]+src="([^"]+)"', markup)
+        assert scripts.count('town-catalog.js?v=' + catalog_hash) == 1, f
+        assert not {'trail-catalog.js', 'archive-book.js', 'lantern-book.js'}.intersection(scripts), f
 assert all((dist/u).exists() for u in re.findall(r'url\(([^)]+)\)',(dist/'town.css').read_text()))
 print('PASS 24 quests, 52 rounds, six districts, four mechanics, embedded curriculum, local assets and article links.')
