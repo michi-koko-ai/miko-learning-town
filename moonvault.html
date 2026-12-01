@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#313447" />
+    <title>Moonseal Memory Vault · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <link rel="stylesheet" href="moonvault.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="moonvault-book.js"></script>
+    <script defer src="moonvault-engine.js"></script>
+    <script defer src="moonvault.js"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Vault navigation">
+        <a href="school.html#tier/3">Expert curriculum</a><a href="forge.html#gate">Patch Forge</a
+        ><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main>
+      <p class="eyebrow">Expert practical · Coding-agent harnesses</p>
+      <h1>Moonseal Memory Vault</h1>
+      <p class="lead">
+        “I erased my plum note,” says Koko. “Why does my helper still think I like plums?” Descend
+        with Michi, catch the faulty repair, and bring the Moonseal Dragon proof.
+      </p>
+      <div class="scene">
+        <div class="art">
+          <img
+            src="assets/moonseal-vault.webp"
+            alt="Michi and Koko carry torn pages through a moonlit archive guarded by a pearl dragon."
+          />
+          <div class="depth" id="depth"></div>
+        </div>
+        <section class="panel pad">
+          <p class="eyebrow">Repair bench</p>
+          <h2>Fit the memory reader</h2>
+          <p>
+            Koko’s rule is to match the guest and topic, choose the largest revision and use the
+            larger event sequence to break a tie. A blank value on the winning page means forgotten.
+          </p>
+          <form id="patch">
+            <label
+              >Which shelf?<select name="scope">
+                <option value="guest">Every topic for this guest</option>
+                <option value="shelf">Only this guest and topic</option>
+              </select></label
+            ><label
+              >Erased pages<select name="erase">
+                <option value="skip">Discard before choosing</option>
+                <option value="keep">Keep until the latest event is chosen</option>
+              </select></label
+            ><label
+              >Choose a page<select name="order">
+                <option value="arrival">Last arrival</option>
+                <option value="revision">Largest revision</option>
+                <option value="sequence">Largest revision, then event sequence</option>
+              </select></label
+            >
+          </form>
+          <p class="commit" id="revision"></p>
+          <details>
+            <summary>Open the actual patch</summary>
+            <pre id="diff"></pre>
+          </details>
+        </section>
+      </div>
+      <section class="panel floor pad">
+        <nav class="stairs" aria-label="Dungeon floors">
+          <button data-floor="gate">1 · Paper Gate</button
+          ><button data-floor="shelves">2 · Ghost Shelves</button
+          ><button data-floor="seal">3 · Moonseal Dragon</button>
+        </nav>
+        <p class="eyebrow" id="floor-label"></p>
+        <h2 id="floor-name"></h2>
+        <p id="lesson"></p>
+        <button id="test">Run floor tests</button> <span id="worker-status" role="status"></span>
+        <div id="receipt"></div>
+        <div id="next"></div>
+      </section>
+      <section class="panel pad" id="desk">
+        <p class="eyebrow">Model → harness → tool → observation</p>
+        <h2>Michi’s coding helper</h2>
+        <p>
+          Give the scripted helper a failing test. It can propose changing one setting at a time.
+          You can apply its edit, inspect the diff, or try your own repair at the bench.
+        </p>
+        <div class="buttons">
+          <button id="suggest">Ask for a repair</button
+          ><button class="quiet" id="apply" hidden>Apply the proposed edit</button>
+        </div>
+        <p id="suggestion" role="status"></p>
+      </section>
+      <section class="panel pad" id="dragon">
+        <p class="eyebrow">Moonseal Dragon</p>
+        <h2>Defend your revision</h2>
+        <div id="defence"></div>
+        <p id="judgment" role="status"></p>
+      </section>
+      <section class="panel pad">
+        <h2>Tool cost and elapsed time</h2>
+        <p id="cost"></p>
+        <details>
+          <summary>Inspect the run ledger</summary>
+          <ol id="history"></ol>
+        </details>
+        <div class="buttons">
+          <button id="save-report">Save the investigation</button
+          ><button class="quiet" id="save-patch">Save current reader.js</button>
+        </div>
+        <p id="save-status" role="status"></p>
+      </section>
+      <section class="panel pad">
+        <h2>Rebuild the lab locally</h2>
+        <p>
+          The Python lab creates twelve detached Git worktrees, runs Node tests in separate
+          processes, and records the exact commit, source and case digests, elapsed wall time, and
+          evaluation CPU time. The browser checks the same Git identities and exercises the
+          candidate in a fresh Web Worker.
+        </p>
+        <a href="examples/moonseal_lab.py" download>Download the complete lab</a> ·
+        <a href="examples/moonseal-native.json" download>Download the measured native runs</a>
+        <pre>
+python3 moonseal_lab.py --check moonseal-native.json
+python3 moonseal_lab.py --patch reader.js --record my-run.json</pre>
+        <p>
+          Run your own reader with Python 3, Git, and Node 18 or newer. It should define
+          <code>recall(events, guest, topic)</code> and return the value or null.
+        </p>
+      </section>
+      <section class="panel pad">
+        <h2>Why a green gate can miss a ghost</h2>
+        <div id="flow"></div>
+        <ul>
+          <li>
+            <a href="https://www.swebench.com/SWE-bench/guides/evaluation/"
+              >SWE-bench · Patch evaluation harness</a
+            >
+          </li>
+          <li>
+            <a href="https://arxiv.org/abs/2405.15793"
+              >SWE-agent paper · An interface for coding agents</a
+            >
+          </li>
+          <li>
+            <a href="https://arxiv.org/abs/2407.01489"
+              >Agentless paper · Localization, repair and validation</a
+            >
+          </li>
+          <li><a href="https://git-scm.com/docs/git-worktree">Git · Isolated worktrees</a></li>
+        </ul>
+        <a href="field-note-60.html">Read the published failure analysis</a>
+      </section>
+    </main>
+    <footer><a href="walk.html">Return to town</a></footer>
+  </body>
+</html>

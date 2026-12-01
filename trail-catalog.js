@@ -373,6 +373,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Evaluation'], 'starlit.html#booth', () => raw('miko-starlit-theatre-v1/stamp/booth') === true);
     add('Swarm Orchard Relay', 'Compare workflow, batched single agent and team with recovery evidence', 'Swarm Orchard Relay', 2,
       ['Harnesses', 'Planning'], 'relay.html#race', () => raw('miko-orchard-relay-v1/stamp/race') === true);
+    add('Moonseal Memory Vault', 'Measured coding-agent repair and revision-bound acceptance', 'Moonseal Memory Vault', 3,
+      ['Harnesses', 'Evaluation'], 'moonvault.html#door', () => raw('miko-moonvault-v1/stamp/door') === true);
     return entries;
   }
   return { ranks, collect };
