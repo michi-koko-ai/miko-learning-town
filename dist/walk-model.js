@@ -161,6 +161,7 @@ const WalkTown = (() => {
     'newsroom.html#brake': 'Cancellation races',
     'newsroom.html#socket': 'Client state repair',
     'newsroom.html#edition': 'Agent harness loops',
+    'starlit.html#booth': 'Build a guarded ticket helper and face the Echo Moth',
     'wisteria.html#window': 'Build a read-only café helper and test its evidence',
     'parcels.html#yard': 'Tool calls, observations and final replies',
     'ryokan.html#inn': 'How a coding harness finds project instructions',

@@ -146,6 +146,10 @@ parcels = {key: json.loads((ROOT / 'src/parcels' / filename).read_text())
            for key, filename in [('data', 'traces.json'), ('lesson', 'lesson.json')]}
 (DIST / 'parcel-book.js').write_text('const ParcelBook = ' + json.dumps(parcels, ensure_ascii=False).replace('<', r'\u003c') + ';\n')
 shutil.copyfile(ROOT / 'examples/run_parcel_counters.py', DIST / 'examples/run_parcel_counters.py')
+starlit = json.loads((ROOT / 'src/starlit/shifts.json').read_text())
+starlit['flow'] = json.loads((ROOT / 'src/letters/58.json').read_text())
+(DIST / 'starlit-book.js').write_text('const StarlitBook = ' + json.dumps(starlit, ensure_ascii=False).replace('<', r'\u003c') + ';\n')
+shutil.copyfile(ROOT / 'examples/starlit-engine.cjs', DIST / 'starlit-engine.js')
 wisteria = {key: json.loads((ROOT / 'src/wisteria' / (key + '.json')).read_text()) for key in ('tickets', 'lesson')}
 (DIST / 'wisteria-book.js').write_text('const WisteriaBook = ' + json.dumps(wisteria, ensure_ascii=False).replace('<', r'\u003c') + ';\n')
 shutil.copyfile(ROOT / 'examples/wisteria-engine.cjs', DIST / 'wisteria-engine.js')

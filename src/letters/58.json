@@ -1,0 +1,21 @@
+{
+  "example": "Koko authorizes one Firefly seat. The booth loses its reply. A second worker picks up request K-7.",
+  "stages": [
+    {
+      "label": "Read the stamp",
+      "detail": "The model proposes Koko, Firefly, one seat. The harness checks the proposed arguments against the guest’s signed request."
+    },
+    {
+      "label": "Try the write",
+      "detail": "The ticket tool takes request K-7. A missing reply looks the same whether the call reached the booth or stopped at the curtain."
+    },
+    {
+      "label": "Restore and retry",
+      "detail": "The worker restores K-7. Its second call carries the original operation key and intent. The booth can issue a missing slip or return the one it already recorded."
+    },
+    {
+      "label": "Check the ledger",
+      "detail": "One seat and one matching slip prove the booking. Confirming from an empty hand fails the evidence check even if a seat happens to exist."
+    }
+  ]
+}

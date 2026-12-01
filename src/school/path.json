@@ -10,7 +10,11 @@
     },
     {
       "name": "Intermediate",
-      "capstone": "Build a ticket helper with one guarded write, a visible trace, durable state, and a small frozen evaluation set."
+      "capstone": "Build a ticket helper with one guarded write, a visible trace, durable state, and a small frozen evaluation set.",
+      "project": {
+        "url": "starlit.html#booth",
+        "title": "Build the Starlit Theatre ticket helper"
+      }
     },
     {
       "name": "Advanced",
@@ -411,6 +415,12 @@
       "type": "team post",
       "url": "https://x.com/OpenAIDevs/status/1899531857143972051",
       "learn": "The original OpenAI Developers announcement introduces the open-source Agents SDK and its relationship to Swarm."
+    },
+    "openai_approval": {
+      "title": "OpenAI Agents SDK · Human-in-the-loop approvals",
+      "type": "SDK documentation",
+      "url": "https://openai.github.io/openai-agents-python/human_in_the_loop/",
+      "learn": "Follow a tool-call interruption through inspection, approval, and a resumed run. Decide which proposed booking arguments to check before granting access."
     }
   },
   "units": [
@@ -632,7 +642,9 @@
         "pi_author",
         "codex_project_files",
         "pi_project_files",
-        "claude_project_files"
+        "claude_project_files",
+        "openai_approval",
+        "aws_idempotency"
       ],
       "labs": [
         {
@@ -642,6 +654,10 @@
         {
           "url": "ryokan.html#inn",
           "title": "Pack measured project instructions at Rulebook Ryokan"
+        },
+        {
+          "url": "starlit.html#booth",
+          "title": "Guard a booking at Starlit Ticket Theatre"
         }
       ],
       "reading": {

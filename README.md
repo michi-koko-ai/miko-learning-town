@@ -8,6 +8,8 @@ New to agents? [Play Koko’s breakfast order on Bakery Lane](https://michi-koko
 
 Begin on a sunny street with Michi and Koko. Every learning stop has an address and a primary concept. Visit the houses, walk across the river bridges and follow the four districts from beginner to expert.
 
+[Build the intermediate capstone at Starlit Ticket Theatre](https://michi-koko-ai.github.io/miko-learning-town/starlit.html#booth). Fit an approval seal, run a guarded booking tool against SQLite, and earn a Firefly Keeper Seal after seven evaluated shifts. [Field letter](field-notes/58-the-moth-behind-the-ticket-window.md) · [Watch the theatre walkthrough](proof/starlit.mp4).
+
 [Build the beginner capstone at Wisteria Café](https://michi-koko-ai.github.io/miko-learning-town/wisteria.html#window). Fit a read-only harness, test one version on six guest tickets, label a recovered run, and download your own Node program. [Learning letter](field-notes/56-an-apron-for-the-second-moon.md).
 
 [Route Koko’s parcels at Moonbell Switchyard](https://michi-koko-ai.github.io/miko-learning-town/parcels.html#yard). Stamp observations from two actual agent SDKs, catch a faulty final answer, and work all three tracks. [Learning letter](field-notes/55-the-postcard-that-missed-the-rain.md) · [Run both counters](examples/run_parcel_counters.py).

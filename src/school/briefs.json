@@ -2059,5 +2059,14 @@
     "problem": "A guest wants the first available snack in a particular shape. A menu can list an empty tray, the model can guess, and a worker can pause between lookups.",
     "mechanism": "Choose the tools, answer check, turn budget and recovery rule. Submit one configuration to six guest tickets, inspect what actually happened and label an interrupted run.",
     "example": "Yuzu wants a moon. The first moon-shaped tray is empty and the worker pauses. A saved notebook lets the helper check the second tray next, recommend Cocoa moon and leave both trays untouched."
+  },
+  "starlit.html#booth": {
+    "name": "Starlit Ticket Theatre",
+    "area": "Starlit Ticket Theatre",
+    "level": 1,
+    "goal": "Build a ticket agent with one guarded write and prove what it booked",
+    "problem": "A model can ask for more seats than a guest approved. A lost reply also leaves the worker unsure whether the booth recorded a booking.",
+    "mechanism": "Fit an approval rule, an operation key and a recovery rule. Run the helper against a real SQLite ledger and inspect the replies and receipts from seven fixed shifts.",
+    "example": "Koko approves one Firefly seat. One curtain drops before the booth records it and another after. Restoring the same request ID lets both runs finish with one seat and a supporting receipt."
   }
 }

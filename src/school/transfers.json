@@ -210,5 +210,9 @@
   "wisteria.html": {
     "problem": "A support assistant can look up an item but must avoid changing the customer’s order while recommending it.",
     "transfer": "Choose a read-only tool set, use observations to validate recommendations, persist the run notebook and test the exact same program against changed inventory and an interruption."
+  },
+  "starlit.html": {
+    "problem": "A customer support agent must protect the exact ticket a person approved and recover after a booking service loses its reply.",
+    "transfer": "Scope approval to the arguments, persist the logical request, reject conflicting reuse and grade the final records and confirmations together."
   }
 }

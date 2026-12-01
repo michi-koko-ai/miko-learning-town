@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[58 · The moth behind the ticket window](58-the-moth-behind-the-ticket-window.md) follows two identical missing replies into different seat ledgers.
+
 [57 · A window into Koko’s order](57-a-window-into-kokos-order.md) follows the first game’s choices into the Python code that implements a model, harness, tools and runtime.
 
 [56 · An apron for the second moon](56-an-apron-for-the-second-moon.md) follows a learner-built helper from a failed rehearsal to a verified read-only café shift.
