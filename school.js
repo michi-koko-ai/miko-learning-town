@@ -295,13 +295,19 @@
         break;
       }
     }
-    if (!introDone) next = { url: '#first-agent', title: 'Start with the first agent' };
+    if (!introDone) {
+      let bellPlayed = false;
+      try { bellPlayed = JSON.parse(localStorage.getItem('miko-welcome-bell-v1'))?.stamped?.length > 0; } catch {}
+      next = bellPlayed || get('moves')?.length
+        ? { url: '#first-agent', title: 'Build the bakery agent' }
+        : { url: 'walk.html?lesson=bell', title: 'Start with Koko’s lost bell' };
+    }
     if (route === 'resume') {
       location.replace(next.url);
       return;
     }
     let html =
-      '<section class="pathhead"><span class="eyebrow">Michi’s course map</span><h1>Learn to build AI agents</h1><p>Start with the bakery agent, then follow thirteen units from a single tool call to reliable multi-agent systems. Every unit pairs a real problem with playable practice, an assessment and original sources.</p><div class="choices"><a class="cta" href="' +
+      '<section class="pathhead"><span class="eyebrow">Michi’s course map</span><h1>Learn to build AI agents</h1><p>Start with Koko’s lost bell, build the bakery agent, then follow thirteen units from a single tool call to reliable multi-agent systems. Every unit pairs a real problem with playable practice, an assessment and original sources.</p><div class="choices"><a class="cta" href="' +
       esc(next.url) +
       '">' +
       esc(next.title) +
@@ -320,7 +326,9 @@
         tierNames[tier] +
         '</h2><p><b>Capstone</b> ' +
         esc(t.capstone) +
-        '</p>' +
+        '</p><div class="tier-study"><h3>' + esc(t.study.question) + '</h3>' +
+        reference(t.study.source) + '<p>' + esc(t.study.assignment) +
+        '</p><a href="#unit/' + esc(t.study.unit) + '">Practice this in town →</a></div>' +
         '<a class="subcta" href="#postcards/' + esc(P.postcards[tier].key) + '">Try a ' + tierNames[tier].toLowerCase() + ' postcard</a> ' +
         (t.project ? '<a class="subcta" href="' + esc(t.project.url) + '">' + (byUrl.get(t.project.url)?.done() ? '✓ ' : '') + esc(t.project.title) + ' →</a>' : '') +
         '</div>';

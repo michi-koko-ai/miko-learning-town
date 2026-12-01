@@ -1,0 +1,232 @@
+.bell-start,
+.bell-button {
+  font:
+    800 0.95rem Nunito,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  border-radius: 0.7rem;
+  border: 1px solid #174936;
+  background: #23593f;
+  color: #fff9e5;
+  padding: 0.62rem 0.9rem;
+}
+.school-arrival .school-links .breakfast-launch {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #31583f;
+  padding: 0.4rem 0;
+  text-decoration: underline;
+  font-size: 0.9rem;
+}
+#bell-gate {
+  width: min(55rem, 95vw);
+  max-height: 92dvh;
+  padding: 0;
+  border: 2px solid #885b36;
+  border-radius: 1.25rem;
+  background: #fff8e7;
+  color: #353b32;
+  box-shadow: 0 16px 80px #392e3a66;
+}
+#bell-gate::backdrop {
+  background: #1e3032bd;
+}
+.bell-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid #d7bc94;
+  background: #f7e6c7;
+}
+.bell-top button,
+.bell-choice,
+.bell-days button {
+  font: inherit;
+  cursor: pointer;
+  color: #355140;
+  background: #fff9e8;
+  border: 1px solid #9a9679;
+  border-radius: 0.6rem;
+  padding: 0.49rem 0.7rem;
+}
+.bell-top button {
+  font-size: 0.83rem;
+}
+.bell-layout {
+  padding: clamp(0.8rem, 2vw, 1.35rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.2fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+.bell-picture,
+.bell-thumb {
+  background-image: url(assets/bell-search.webp);
+  background-size: 300% 200%;
+  background-position: 0 0;
+  aspect-ratio: 1;
+}
+.bell-picture {
+  width: 100%;
+  border: 1px solid #b69470;
+  border-radius: 1rem;
+}
+.bell-thumb {
+  width: 4.2rem;
+  border-radius: 0.75rem;
+  float: left;
+  margin: 0.05rem 0.72rem 0.25rem 0;
+}
+.bell-picture[data-scene='bakery'] {
+  background-position: 50% 0;
+}
+.bell-picture[data-scene='bridge'] {
+  background-position: 100% 0;
+}
+.bell-picture[data-scene='post'] {
+  background-position: 0 100%;
+}
+.bell-picture[data-scene='found'] {
+  background-position: 50% 100%;
+}
+.bell-picture[data-scene='rain'] {
+  background-position: 100% 100%;
+}
+.bell-caption {
+  font-size: 0.86rem;
+  margin: 0.4rem 0;
+}
+.bell-dialogue h2 {
+  font:
+    800 clamp(1.5rem, 3vw, 2.05rem) / 1.09 Georgia,
+    serif;
+  color: #653b2b;
+  margin: 0.2rem 0 0.5rem;
+}
+.bell-dialogue h2:focus {
+  outline: none;
+}
+.bell-dialogue p {
+  margin: 0.5rem 0;
+}
+.bell-goal {
+  background: #eaf0dd;
+  border-left: 3px solid #628658;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.3rem;
+  font-size: 0.92rem;
+}
+.bell-choices,
+.bell-days,
+.bell-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.65rem 0;
+}
+.bell-choice:hover,
+.bell-days button:hover {
+  background: #e5ebd6;
+}
+.bell-feedback {
+  color: #71431d;
+  font-weight: 750;
+  min-height: 1.2em;
+}
+.bell-flow {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0;
+  margin: 0.55rem 0;
+}
+.bell-flow li {
+  border-radius: 0.5rem;
+  padding: 0.28rem 0.48rem;
+  border: 1px solid #cec6a4;
+  background: #faf1d9;
+  font-size: 0.84rem;
+}
+.bell-flow li[aria-current='step'] {
+  background: #305f48;
+  color: white;
+  border-color: #305f48;
+}
+.bell-book {
+  padding: 0 clamp(0.85rem, 2vw, 1.35rem) 1rem;
+}
+.bell-book summary,
+.bell-dialogue summary {
+  cursor: pointer;
+  color: #345940;
+  font-weight: 800;
+}
+.bell-book ol {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+.bell-days [aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px #668263;
+}
+.bell-next a {
+  color: #24563b;
+}
+.bell-morning,
+.bell-book small {
+  color: #665038;
+  font-size: 0.81rem;
+}
+.bell-pieces {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem 0.65rem;
+  margin: 0.45rem 0;
+  font-size: 0.87rem;
+}
+.bell-pieces div {
+  border-top: 1px solid #d4cbb0;
+  padding-top: 0.28rem;
+}
+.bell-pieces dt {
+  font-weight: 850;
+  color: #305a46;
+}
+.bell-pieces dd {
+  margin: 0;
+}
+@media (max-width: 620px) {
+  .bell-layout {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+  .bell-illustration {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .bell-picture {
+    width: clamp(5.2rem, 25vw, 8rem);
+    flex-shrink: 0;
+  }
+  .bell-caption {
+    max-width: 17rem;
+  }
+  .bell-top {
+    gap: 0.4rem;
+  }
+}
+
+.bell-goal strong {
+  display: block;
+  font-size: 0.76rem;
+  letter-spacing: 0.035em;
+  color: #375c45;
+}
+.bell-next .bell-button {
+  color: #fff9e5;
+}
