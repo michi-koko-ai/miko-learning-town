@@ -1,0 +1,326 @@
+body {
+  background: #f4efdf;
+  color: #39384a;
+}
+header,
+footer {
+  background: #35314f;
+}
+main {
+  max-width: 1080px;
+}
+.hero {
+  background: #49425c url('assets/starbell-dome.webp') center 48% / cover;
+  min-height: clamp(360px, 47vw, 545px);
+}
+.hero-box {
+  width: 100%;
+  padding: 94px clamp(18px, 4vw, 52px) 30px;
+  background: linear-gradient(transparent, rgba(29, 28, 53, 0.92) 56%);
+}
+.hero-box p {
+  max-width: 60ch;
+}
+.hero-box .btn {
+  display: inline-flex;
+  background: #ffe0a2;
+  color: #43374d;
+}
+.cards a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.cards a:hover {
+  background: #fff2d0;
+}
+.ticket h3 {
+  margin: 0.28em 0;
+}
+.rank {
+  font-size: 0.81rem;
+  color: #706079;
+  letter-spacing: 0.095em;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.floorhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0;
+}
+.floorhead > div {
+  max-width: 760px;
+}
+.floorhead h1 {
+  font-size: clamp(32px, 4.8vw, 57px);
+}
+.floorhead img {
+  width: clamp(75px, 12vw, 134px);
+}
+.rooms {
+  gap: 6px;
+}
+.rooms a {
+  padding: 7px 12px;
+}
+.rooms a[aria-current='page'],
+.primary {
+  background: #514866;
+  color: #fff2ce;
+}
+.board {
+  margin-bottom: 14px;
+  box-shadow: 0 4px 0 #c7b9a6;
+}
+.board h2 {
+  font-size: clamp(23px, 3.4vw, 35px);
+}
+.controls,
+.settings,
+.tabs,
+.meter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 9px 0;
+}
+.plates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 9px;
+  margin: 12px 0;
+}
+.plate {
+  background: linear-gradient(125deg, #f1e7d4, #f3ebdf);
+  border: 1px solid #ccbc9c;
+  border-radius: 8px;
+  padding: 11px;
+}
+.plate strong,
+.plate small {
+  display: block;
+}
+.plate small,
+.minor {
+  font-size: 0.91rem;
+}
+.beads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 53px;
+  border-radius: 30px;
+  background: #3e3e59;
+  padding: 9px 14px;
+  align-items: center;
+}
+.beads i {
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  box-shadow: inset 0 -3px #6a5d7655;
+}
+.gold {
+  background: #f4cf7f;
+  color: #684c48;
+}
+.blue {
+  background: #b9c2e7;
+  color: #423751;
+}
+.reading,
+.status {
+  background: #ede8ef;
+  border-left: 4px solid #8a79a1;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 9px 0;
+}
+.status {
+  background: #e9efde;
+  border-color: #71836c;
+  min-height: 43px;
+}
+.field,
+.side {
+  margin: 14px 0;
+}
+.gift {
+  background: #f7dca0;
+  border-radius: 9px;
+  padding: 13px;
+  font-weight: bold;
+  color: #5f414f;
+}
+.settings label {
+  display: grid;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+.settings select {
+  background: #fff6e4;
+  padding: 5px 8px;
+  border: 1px solid #bda992;
+  border-radius: 6px;
+  color: #443c4f;
+  font: inherit;
+}
+.hud {
+  background: #454057;
+  color: #fff0c7;
+  padding: 8px 12px;
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px;
+  margin: 8px 0;
+  font-weight: 700;
+}
+.optics {
+  position: relative;
+  aspect-ratio: 1.93;
+  overflow: hidden;
+  background: #24223e;
+  border: 2px solid #75627a;
+  border-radius: 12px;
+}
+.optics canvas,
+.optics-paper {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.optics [hidden] {
+  display: none;
+}
+.optics-paper {
+  padding: 2.3% 7%;
+  background: radial-gradient(ellipse at center, #484969, #2d2943);
+}
+.sky-cells {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+.sky-tile,
+.glass {
+  min-width: 0;
+  color: #f8e4b1;
+  background: #4e506a;
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 3px;
+  padding: 0;
+  font:
+    700 clamp(10px, 1.5vw, 17px) Georgia,
+    serif;
+}
+.glass {
+  background: #e1b882;
+  color: #433954;
+}
+.lit {
+  box-shadow: inset 0 0 0 2px #efc974;
+  background: #73644e;
+}
+.sky-carousel {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 5px;
+}
+.sky-carousel button,
+.tabs button[aria-pressed='true'] {
+  background: #514966;
+  color: #fff4d2;
+}
+.sky-carousel button[aria-pressed='true'] {
+  background: #f3cea3;
+  color: #47374b;
+}
+.tabs {
+  padding: 8px;
+  background: #eee8da;
+  border-radius: 8px;
+}
+.receipt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: linear-gradient(120deg, #e5deee, #f8ebcd);
+  border: 1px solid #bba8c2;
+  border-radius: 10px;
+}
+.receipt img {
+  width: clamp(52px, 8vw, 94px);
+}
+.chart {
+  display: block;
+  width: min(100%, 590px);
+  margin: 13px auto;
+  border-radius: 6px;
+}
+details {
+  margin: 10px 0;
+}
+summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+.side a {
+  display: inline-block;
+}
+@media (max-width: 650px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .floorhead img {
+    width: 67px;
+  }
+  .ticket,
+  .board {
+    padding: 12px;
+  }
+  .rooms a {
+    padding: 6px 8px;
+  }
+  .controls button,
+  .tabs button {
+    padding: 7px 9px;
+  }
+  .plates {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 111px), 1fr));
+  }
+  .plate {
+    padding: 9px;
+  }
+  .optics {
+    aspect-ratio: 1.55;
+  }
+  .optics-paper {
+    padding: 4% 2%;
+  }
+  .controls,
+  .settings {
+    gap: 5px;
+  }
+}
+@media (max-width: 375px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
