@@ -1,0 +1,19 @@
+Nekomata Catbus Depot · release verification
+
+Local commands passed
+python3 build.py
+python3 proof/quality.py
+ruff check dist/examples/nekomata_depot.py
+node proof/nekomata.cjs
+node proof/first-look.cjs --live
+node proof/streets.cjs --live
+node proof/tram.cjs --live
+node proof/school.cjs --live
+
+Browser tests used TOWN_URL at the active local test server, NODE_PATH for Playwright, and GYM_PYTHON for the Python environment with Gymnasium 1.4.0. The source file includes inline dependencies for uv run.
+
+Each desktop (1120×820) and phone (375×812) playthrough opened the platform from the town, tried an invalid boarding action and a blocked road, drove by keyboard or touch, restored a partial ride, contrasted identical Alight lights on red and green tickets, checked the visible map after both Blue Pier transfer tests, raced three policies, paused a run, restored a replay and earned the 960×660 illustrated conductor ticket. The tests checked both return routes and the interactive field-letter diagram. A separate browser retried a failed map request and ran twelve audits from the expert door before checking the five-shift reward gate.
+
+The downloaded Python project reproduced the complete 500-state fixture. All 3,000 state-action transitions matched the deterministic Gymnasium environment, including reward, termination and next action mask. The 18-turn audits delivered 52, 152 and 300 tickets with the beeline, nearest-open-road and full-map drivers respectively. Seventeen turns with the planner delivered 292. No model inference or policy training is used in this game.
+
+The release contains fourteen desktop and mobile screenshots and a 19.88-second H.264 demonstration. Town regressions passed the opening above-the-fold beginner activity, 288 lesson door mappings, three walkable bridges, 101 tram game pages, 13 units and 78 core stops. The source shelf contains 271 entries and the field-letter series contains 110 issues.

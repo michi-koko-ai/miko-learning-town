@@ -1,0 +1,25 @@
+{
+  "example": "Koko is on the bus at Red Bakery. The doors are available for both a red ticket and a green ticket. Which passenger has arrived?",
+  "stages": [
+    {
+      "label": "Observe",
+      "detail": "The harness reads row 1, column 1, Koko aboard and a ticketed destination."
+    },
+    {
+      "label": "Check the mask",
+      "detail": "The action lights read 1, 0, 1, 0, 0, 1. Alight can change the state."
+    },
+    {
+      "label": "Match the goal",
+      "detail": "Red Bakery matches the red ticket. It differs from Green Tea House on the green ticket."
+    },
+    {
+      "label": "Execute",
+      "detail": "Opening the door on red earns +20 and completes the trip. Opening it on green earns −1 and leaves Koko waiting at Red Bakery."
+    },
+    {
+      "label": "Plan",
+      "detail": "For green, keep Koko aboard, route around the stone wall and open the door after reaching the requested stop."
+    }
+  ]
+}

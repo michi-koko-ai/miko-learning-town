@@ -175,6 +175,8 @@ const WalkTown = (() => {
     'clocktower.html#bell': 'Worker leases and fencing tokens',
     'origami.html#pier': 'Chat templates and reply boundaries',
     'dojo.html#mat': 'Learning a model’s action policy from demonstrations',
+    'nekomata.html#platform': 'Can an open bus door leave Koko at the wrong stop?',
+    'nekomata.html#inspector': 'Can one timetable deliver every passenger in the valley?',
     'pipepost.html#counter': 'Where does a tool reply go when its paper ticket tears?',
     'pipepost.html#switchyard': 'How can Koko get the first reply if Michi asked first?',
     'kanzashi.html#atelier': 'Why do two true notes leave Koko without a pickup time?',

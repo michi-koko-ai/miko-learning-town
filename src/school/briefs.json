@@ -2580,5 +2580,23 @@
     "problem": "Michi asks first but Koko’s slip comes back first. An error and a service notification also need the right destinations.",
     "mechanism": "Keep a table of pending calls. Route a success or error to its matching request. Give notifications their own handling.",
     "example": "Request 40 belongs to Michi and 41 belongs to Koko. Reply 41 sends Koko to the ferry while Michi still waits for the shutter."
+  },
+  "nekomata.html#platform": {
+    "name": "Nekomata Catbus Depot",
+    "area": "Nekomata Catbus Depot",
+    "level": 0,
+    "goal": "Read a changing action mask and check the passenger’s goal",
+    "problem": "The bus is one block from Koko. At the wrong stop an open door can leave her stranded.",
+    "mechanism": "Drive beside Koko, inspect the six action lights and compare the current stop with her ticket before unloading.",
+    "example": "At Red Bakery the Alight light is 1 for both passengers. A Red ticket completes for +20. A Green ticket ends up on the wrong platform for −1."
+  },
+  "nekomata.html#inspector": {
+    "name": "Nekomata Night Inspector",
+    "area": "Nekomata Catbus Depot",
+    "level": 3,
+    "goal": "Evaluate local action selection and full-map planning on all starting orders",
+    "problem": "Driving toward the guest can point straight at a wall. Filtering for open roads can still send a bus around in circles.",
+    "mechanism": "Race three drivers from one square, trace their decisions and test a fixed turn budget on all 300 starting orders.",
+    "example": "The full-map planner delivers 292 orders within 17 turns and all 300 within 18. One missed 17-turn ticket gives you a concrete route to replay."
   }
 }
