@@ -172,7 +172,7 @@ const pass = (text) => {
     await has(m, '.win', 'Lighthouse seal');
     assert.ok(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await m.goto(new URL('journey.html#courses', base).href);
-    const courseIds = ['harness', 'memory', 'swarm', 'serving', 'observer', 'cache', 'projection', 'smith', 'keeper', 'radio', 'gardener', 'keeperlight', 'puppeteer', 'miller', 'glazier', 'instructor', 'editor', 'archivist', 'aeronaut', 'keeperfox', 'switchkeeper', 'quiltkeeper', 'postmaster', 'skykeeper', 'bentochef', 'cartographer', 'kitepilot'];
+    const courseIds = ['harness', 'memory', 'swarm', 'serving', 'observer', 'cache', 'projection', 'smith', 'keeper', 'radio', 'gardener', 'keeperlight', 'puppeteer', 'miller', 'glazier', 'instructor', 'editor', 'archivist', 'aeronaut', 'keeperfox', 'switchkeeper', 'quiltkeeper', 'postmaster', 'skykeeper', 'bentochef', 'cartographer', 'kitepilot', 'kilnguard'];
     assert.equal(await m.locator('.course-list a').count(), courseIds.length);
     await m.locator('.course-list a[href="#course-memory"]').tap();
     await has(m, '.project-card .mini', '1 / 6');

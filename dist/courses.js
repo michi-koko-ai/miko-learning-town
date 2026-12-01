@@ -14,6 +14,19 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    kilnguard: {
+      name: 'Moon kiln guardian', image: 'kintsugi-koi-studio.webp',
+      summary: 'Follow a streamed tool call from its first broken character to the receipt for one festival lamp.',
+      project: 'Earn the four pottery relics, return the echo dragon’s receipt and save the festival postcard.',
+      steps: [
+        ['koi.html#ripple','Carry the three bytes of a koi through one decoder.'],
+        ['newsroom.html#copy','Recognize the boundary between a preview and a complete order.'],
+        ['koi.html#tails','Route interleaved pottery ribbons by item identity.'],
+        ['jelly.html#inspect','Inspect and validate the completed order before dispatch.'],
+        ['koi.html#kiln','Quarantine a cancelled attempt and start a clean retry.'],
+        ['koi.html#dragon','Resolve the return address and reuse one effect receipt.'],
+      ],
+    },
     kitepilot: {
       name: 'Kitsune kite pilot', image: 'kitsune-kite-derby.webp',
       summary: 'Tune instructions and examples under a fixed development budget, then fly one held-out championship.',

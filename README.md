@@ -4,6 +4,8 @@
 
 Begin on a sunny street with Michi and Koko. Every learning stop has an address and a primary concept. Visit the houses, walk across the river bridges and follow the four districts from beginner to expert.
 
+[Descend the Kintsugi Koi Dungeon](https://michi-koko-ai.github.io/miko-learning-town/koi.html). Restore a koi rune, untangle two function calls and defeat the echo dragon to earn a festival postcard. [Field letter](field-notes/41-the-dragon-that-lit-one-lamp-twice.md) · [Watch the four battles](proof/koi.mp4).
+
 [Fly the Kitsune Kite Derby](https://michi-koko-ai.github.io/miko-learning-town/kite.html). Compare a tempting minibatch win with the full weather course, tune demonstrations or reflect on traces, and steer a champion through the fox’s moon gates. [Field letter](field-notes/40-the-kite-that-won-the-short-race.md) · [Run the DSPy adapter](examples/kite-dspy.py) · [Watch the kite derby](proof/kite.mp4).
 
 [Walk the Firefly Vector Terraces](https://michi-koko-ai.github.io/miko-learning-town/vector.html). Search two garden cells and cross a five-node graph with one or three lantern bowls. Compare candidate and final recall, resolve a stale memory, and earn a route atlas. [Field letter](field-notes/39-the-bridge-that-looked-farther-away.md) · [Run the memory adapter](examples/firefly-memory.cjs) · [Watch the terrace expedition](proof/vector.mp4).

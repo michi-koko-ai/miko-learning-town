@@ -93,7 +93,7 @@
       ? 'Play bridge lesson'
       : e.url === 'playhouse.html#bakery'
         ? 'Enter bakery'
-        : e.url.startsWith('catacomb')
+        : (e.url.startsWith('catacomb.html#') || e.url.startsWith('koi.html#'))
           ? 'Enter dungeon'
           : 'Enter house';
     for (const b of $('door-signs').children)

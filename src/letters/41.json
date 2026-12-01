@@ -1,0 +1,17 @@
+{
+  "example": "A new delivery asks the town to light the same amber lamp. The original festival job already has Kiln slip 1.",
+  "stages": [
+    {
+      "label": "Assemble",
+      "detail": "The two streams feed separate buffers. Item fc_9 carries the amber lamp arguments."
+    },
+    {
+      "label": "Return",
+      "detail": "Release the validated call after success. Link its result to call_gold and record the festival job with Kiln slip 1."
+    },
+    {
+      "label": "Replay",
+      "detail": "The retry has a new call ID. The same town job and arguments return Kiln slip 1. One lamp remains lit."
+    }
+  ]
+}

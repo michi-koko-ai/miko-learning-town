@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[41 · The dragon that lit one lamp twice](41-the-dragon-that-lit-one-lamp-twice.md) follows three broken bytes through a pottery dungeon to one lamp and its receipt.
+
 [40 · The kite that won the short race](40-the-kite-that-won-the-short-race.md) follows a minibatch winner through two different prompt-tuning routes and a held-out championship.
 
 [39 · The bridge that looked farther away](39-the-bridge-that-looked-farther-away.md) follows one discarded graph edge through a search miss and a wider replay.

@@ -1,0 +1,21 @@
+# Letter 41 · The dragon that lit one lamp twice
+
+The dragon brought two slips to Koko’s counter. Both asked for amber light at the same festival stall. Michi looked outside. One amber lantern was already glowing. What could she send back to the dragon without lighting a second one? [Enter the Kintsugi Koi Dungeon](https://michi-koko-ai.github.io/miko-learning-town/koi.html)
+
+## First paint the fish
+
+The first bowl should say 鯉, or koi. Its character takes three UTF-8 bytes, E9 AF 89. The slime delivers them one at a time. A fresh decoder per delivery paints three replacement marks. Keep one decoder across all three and the fish appears. The kiln sends two SSE data lines, one reading Moon bowl and another carrying the fish. An empty line dispatches one event containing the two values joined by a newline. The line end, event boundary and JSON argument boundary each do different work. [WHATWG event-stream interpretation](https://html.spec.whatwg.org/multipage/server-sent-events.html#event-stream-interpretation)
+
+## Give the two tails their own wheels
+
+One wheel assembles the sign text and the other the lamp color. In the OpenAI Responses fixture, a shard for fc_9 goes into the lamp buffer even if a sign shard just arrived. The generated SDK event type carries item_id, output_index, delta and sequence_number. The harness gets the response identity when the response starts and keeps that context while reading its stream. At the arguments-done event our adapter compares the accumulated string with the final arguments, parses the object, and validates the town tool’s fields. At item-done it checks the final item against that buffer. [OpenAI function calling](https://developers.openai.com/api/docs/guides/function-calling#streaming) · [Generated Python SDK delta event](https://github.com/openai/openai-python/blob/main/src/openai/types/responses/response_function_call_arguments_delta_event.py)
+
+Anthropic exposes another shape. A tool_use content block starts with an ID and an input placeholder. Its input_json_delta events carry partial_json at the block index. At block stop an adapter can parse the joined text. It must also handle the message’s stop reason, including output cut short by max_tokens, and return the result to the original tool_use_id. Pi presents toolcall_start, toolcall_delta and toolcall_end events with a contentIndex. Its partial arguments are suitable for a preview. Application validation still belongs between the complete call and the tool. The playable wheels use the Responses fixture. [Anthropic streaming Messages](https://platform.claude.com/docs/en/build-with-claude/streaming) · [Pi’s pinned streaming interface](https://github.com/earendil-works/pi/blob/459edb38d6e2f948c1089838099a08376926b8ee/packages/ai/README.md) · [Mario Zechner’s talk on building Pi](https://www.youtube.com/watch?v=RjfbvDXpFls)
+
+## Put the late shard down
+
+Dusk has received the beginning of the sign. The guest cancels and another shard arrives on dusk’s stream. The ash tray records that late event. Dawn starts with empty buffers even when the classroom fixture reuses its item numbers. Cancelling an attempt suppresses future local dispatch. A committed effect needs its own record because cancellation cannot rewind what already happened. [OpenAI streaming response events](https://developers.openai.com/api/docs/guides/streaming-responses)
+
+## Give the dragon its slip
+
+Here the town waits for validated items and a successful response before releasing tools. In the final battle, fc_9 identifies the stream item and call_gold addresses the function result. Koko files the lamp under the stable town job festa-7:lamp. A retry brings a new call ID for the same order. The dragon gets the original receipt at its new return address. The ledger still contains one lamp. This game keeps the receipt in a simulated ledger. A deployed service needs durable storage and coordination with the system applying the effect, including reconciliation if it crashes between applying and recording. [OpenAI function-call outputs](https://developers.openai.com/api/docs/guides/function-calling) · [Fight the Moon-Glaze Dragon](https://michi-koko-ai.github.io/miko-learning-town/koi.html#dragon)

@@ -333,6 +333,11 @@ const TownTrail = (() => {
         ['Harnesses', 'Evaluation'], 'kite.html#' + id,
         () => raw('miko-kite-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(KoiBook)) {
+      add(room.name, room.topic, 'Kintsugi Koi Dungeon', ranks.indexOf(room.rank),
+        ['Harnesses', 'Protocols'], 'koi.html#' + id,
+        () => raw('miko-koi-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };
