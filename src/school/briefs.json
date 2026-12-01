@@ -2562,5 +2562,23 @@
     "problem": "A three-slot case repeats an early note if the reranker forgets it. A guest later changes the evidence needed for an answer.",
     "mechanism": "Compare last-only and whole-case scores, find independent place witnesses, and ask for an unavailable timetable.",
     "example": "Chrysanthemum scores about 0.153 against the last pin alone and −0.015 against both. Camellia wins the third slot for the requested silk information."
+  },
+  "pipepost.html#counter": {
+    "name": "Kudagitsune Pipe Post",
+    "area": "Kudagitsune Pipe Post",
+    "level": 1,
+    "goal": "Carry tool calls across process boundaries using MCP stdio",
+    "problem": "A ticket reply arrives in fragments. The keeper also writes a diagnostic. How does the harness recover one usable answer?",
+    "mechanism": "Route requests through stdin, read protocol records from stdout, and hold partial UTF-8 bytes until a complete line arrives.",
+    "example": "The character 猫 spans three bytes. A cut after E7 leaves the first byte waiting. The physical LF ends the reply."
+  },
+  "pipepost.html#switchyard": {
+    "name": "Pipe Fox Switchyard",
+    "area": "Kudagitsune Pipe Post",
+    "level": 3,
+    "goal": "Dispatch concurrent responses by request ID",
+    "problem": "Michi asks first but Koko’s slip comes back first. An error and a service notification also need the right destinations.",
+    "mechanism": "Keep a table of pending calls. Route a success or error to its matching request. Give notifications their own handling.",
+    "example": "Request 40 belongs to Michi and 41 belongs to Koko. Reply 41 sends Koko to the ferry while Michi still waits for the shutter."
   }
 }

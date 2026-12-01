@@ -1661,6 +1661,36 @@
       "type": "video",
       "url": "https://www.youtube.com/watch?v=kG-EJQPN8Sk",
       "learn": "Follow a two-slot selection and say what a second result adds to the first."
+    },
+    "pipe_stdio": {
+      "title": "MCP specification · Transports (2025-11-25)",
+      "type": "specification",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports",
+      "learn": "Draw the two protocol directions and mark where the server may log."
+    },
+    "pipe_hf": {
+      "title": "Hugging Face MCP Course · The Communication Protocol",
+      "type": "course",
+      "url": "https://huggingface.co/learn/mcp-course/unit1/communication-protocol",
+      "learn": "Compare a request, a response and a notification. Identify which message has no matching reply."
+    },
+    "pipe_blog": {
+      "title": "Hugging Face · Building the Hugging Face MCP Server",
+      "type": "engineering blog",
+      "url": "https://huggingface.co/blog/building-hf-mcp",
+      "learn": "Explain why a locally launched tool process and a hosted MCP server can use different transports."
+    },
+    "pipe_class": {
+      "title": "DeepLearning.AI with Anthropic · MCP course introduction",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=IkBslShH5to",
+      "learn": "Identify the role of the client and server before following Koko’s lookup."
+    },
+    "pipe_rpc": {
+      "title": "Birrell and Nelson · Implementing Remote Procedure Calls",
+      "type": "research paper",
+      "url": "https://www.microsoft.com/en-us/research/publication/implementing-remote-procedure-calls/",
+      "learn": "Compare the purpose of a call identifier in the historical RPC design with the ID in a JSON-RPC reply."
     }
   },
   "units": [
@@ -2070,7 +2100,10 @@
         "hyakume_academy",
         "hyakume_stanford",
         "kingyo_standard",
-        "kingyo_claude"
+        "kingyo_claude",
+        "pipe_hf",
+        "pipe_stdio",
+        "pipe_class"
       ],
       "labs": [
         {
@@ -2128,6 +2161,10 @@
         {
           "url": "kingyo.html#pond",
           "title": "Compare a tool that pushes with a tool that waits for its reader"
+        },
+        {
+          "url": "pipepost.html#counter",
+          "title": "Reassemble a real tool reply in the bamboo post office"
         }
       ],
       "reading": {
@@ -2712,7 +2749,11 @@
         "inari_host",
         "stencil_json",
         "stencil_paper",
-        "stencil_course"
+        "stencil_course",
+        "jsonrpc_spec",
+        "pipe_rpc",
+        "pipe_blog",
+        "pipe_stdio"
       ],
       "reading": {
         "source": "mcp",
@@ -2734,6 +2775,10 @@
         {
           "url": "katazome.html#press",
           "title": "Stamp real MCP output against old and new reader stencils"
+        },
+        {
+          "url": "pipepost.html#switchyard",
+          "title": "Route two concurrent replies and a notification"
         }
       ],
       "question": "How do tools and independent agents agree on messages?",

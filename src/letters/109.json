@@ -1,0 +1,25 @@
+{
+  "example": "Two cats ask a pickup tool for their tickets. Michi requests hers first, but the bookshop shutter delays her reply.",
+  "stages": [
+    {
+      "label": "Ask",
+      "detail": "One harness sends request 40 for Michi and request 41 for Koko on the same client connection."
+    },
+    {
+      "label": "Wait",
+      "detail": "The tool for Michi waits on the bookshop shutter. The ferry tool can finish immediately."
+    },
+    {
+      "label": "Read",
+      "detail": "The harness collects UTF-8 bytes through the physical line feed. It decodes a complete response carrying 41 and Ferry."
+    },
+    {
+      "label": "Deliver",
+      "detail": "The pending table maps 41 to Koko. She takes the ferry slip while Michi keeps her place."
+    },
+    {
+      "label": "Release",
+      "detail": "Request 42 opens the shutter. Reply 40 carries Bookshop and the harness returns it to Michi."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#183d35" />
+    <title>Kudagitsune Pipe Post · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="pipepost.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=109"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html#at/pipepost.html%23counter">‹ Back to town</a
+      ><a href="school.html#unit/route-09">Protocol course ↗</a>
+    </header>
+    <main>
+      <section class="arrival" id="counter">
+        <img
+          src="assets/pipepost-station.webp"
+          alt="Michi operates the bamboo post office as Koko catches the ferry ticket and a tiny fox peeks out of a pipe."
+        />
+        <div class="intro">
+          <p class="eyebrow">Bluebell Works · Tool connections</p>
+          <h1>Kudagitsune <br />Pipe Post</h1>
+          <p>
+            Michi ordered a bookshop ticket first. Koko’s ferry ticket came back
+            first. Which cat should get the envelope?
+          </p>
+          <a class="start" href="#game">Work the counter ↓</a>
+        </div>
+      </section>
+      <section class="primer" aria-labelledby="aim">
+        <div>
+          <p class="eyebrow">Your lesson</p>
+          <h2 id="aim">Bring a tool’s answer back to the right agent turn.</h2>
+          <p>
+            A model can suggest looking up a ticket. The harness runs the
+            lookup. When two lookups overlap, it needs a way to tell whose
+            answer just arrived.
+          </p>
+        </div>
+        <figure>
+          <figcaption>Follow Koko’s ticket</figcaption>
+          <ol class="flow">
+            <li>Model requests a lookup</li>
+            <li>Harness sends ticket <b>41</b></li>
+            <li>Tool replies <b>41 · Ferry</b></li>
+            <li>Koko gets Ferry</li>
+          </ol>
+        </figure>
+      </section>
+      <section id="game" aria-labelledby="shift">
+        <nav id="stages" aria-label="Post office shifts"></nav>
+        <div class="worktop">
+          <div>
+            <p class="eyebrow" id="rank">First shift</p>
+            <h2 id="shift" tabindex="-1">Open the mail tubes</h2>
+          </div>
+          <output id="score">0 / 5 postmarks</output>
+        </div>
+        <p id="task">
+          Connect the harness to the ticket tool, then follow the reply home.
+        </p>
+        <div id="board" aria-label="Postal workbench"></div>
+        <p id="message" role="status" aria-atomic="true"></p>
+        <div id="actions"></div>
+        <div id="advance"></div>
+        <noscript
+          ><p>
+            The station diagram and field letter work here. Enable JavaScript to
+            operate the tube switches and earn the fox postmark.
+          </p></noscript
+        >
+      </section>
+      <div data-lesson-guide></div>
+      <details class="manual">
+        <summary>Look inside the real mail tube</summary>
+        <p>
+          The browser replays a capture from a local Model Context Protocol
+          (MCP) server. MCP gives a harness and a tool server a shared message
+          format. This station uses standard input and output to carry those
+          messages between processes.
+        </p>
+        <p>
+          Run <code>uv run pipepost.py</code> to launch the server, race the two
+          calls and verify the frames. The file pins the SDK version. The game
+          and the native lab both work without a model account.
+        </p>
+        <p>
+          <a href="examples/pipepost.py" download>Download the Python lab</a> ·
+          <a href="examples/pipepost-wire.json"
+            >Inspect the recorded exchange</a
+          >
+        </p>
+        <pre id="trace"></pre>
+      </details>
+      <footer>
+        <a href="walk.html?lesson=workbench">Build Koko’s first agent</a
+        ><a href="field-note-109.html">Field letter and course readings</a
+        ><a href="walk.html#at/pipepost.html%23switchyard"
+          >Find the switchyard in town</a
+        >
+      </footer>
+    </main>
+    <script type="module" src="pipepost.mjs"></script>
+  </body>
+</html>

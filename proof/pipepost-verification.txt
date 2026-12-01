@@ -1,0 +1,17 @@
+Kudagitsune Pipe Post · local release verification
+
+Passed
+python3 build.py
+python3 proof/quality.py
+ruff check dist/examples/pipepost.py
+node proof/pipepost.cjs
+node proof/first-look.cjs --live
+node proof/streets.cjs --live
+node proof/tram.cjs --live
+node proof/school.cjs --live
+
+The downloaded client launched the MCP 2.3.0 server and negotiated protocol version 2025-11-25. The first three replies (initialize, list tools, fetch Yuki’s slip) survived all 1,187 fixed-width chunkings. The two calls sent in order 40 and 41 completed first at 41, with 40 blocked by an asyncio.Event. A third call (42) raised the shutter. The result table contained 40 Bookshop, 41 Ferry and 42 open. The browser uses the captured wire reply and the measured race result. Its final notice and error shift is an authored transfer exercise.
+
+The 1120×820 keyboard and drag run and 375×812 touch run passed both street entrances, the bakery transfer example, all five shifts, incorrect deliveries, saved partial byte and receipt states, field-letter diagram, illustrated 960×680 PNG and course return ticket. Each browser downloaded the Python lab and compared its entire output with the checked-in capture. A failed first fixture request recovered with the retry control. Entering from the expert door allowed practice and still required all five seals for the reward. Successful visits had zero browser or first-party HTTP errors.
+
+The seven-scene demonstration is H.264, 1120×820 and 20.84 seconds. Local regressions passed the opening lesson without JavaScript, above-the-fold first action at both widths, three walkable bridges, 286 doors, all 100 tram game pages, 13 curriculum units, 78 core stops, 29 journeys and 109 field letters. The reading shelf contains 263 entries.

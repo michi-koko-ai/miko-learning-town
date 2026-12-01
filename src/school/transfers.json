@@ -394,5 +394,9 @@
   "kanzashi.html": {
     "problem": "A small evidence budget can fill with near-duplicate notes while part of the request stays unanswered.",
     "transfer": "Inspect the retrieved pool and compare query relevance with redundancy across the selected set. Check the returned facts and their sources against the current task."
+  },
+  "pipepost.html": {
+    "problem": "One process can read half a tool reply, several replies or a later request’s answer first.",
+    "transfer": "Keep a byte buffer until a protocol record ends, then use the response ID to wake the matching pending call. A server diagnostic goes to its logging channel."
   }
 }

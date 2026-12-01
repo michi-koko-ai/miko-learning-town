@@ -1494,7 +1494,7 @@ const TramBook = {
       x: 79,
       y: 24,
       angle: -43,
-      pages: ['harbor', 'maker', 'costume', 'orchard', 'signal', 'cinema', 'jelly', 'radio', 'puppet', 'newsroom', 'bazaar', 'onsen', 'koi', 'lake', 'origami', 'clocktower', 'hanami', 'trio', 'ryokan', 'parcels', 'starlit', 'relay', 'tengu', 'tanabata', 'yatai', 'aizome', 'hozuki', 'kagura', 'ribbon', 'cascade', 'cranegate', 'noren', 'yoriai', 'hojicha', 'suirin', 'shigure', 'karakuri', 'inari', 'mikoshi', 'kingyo', 'katazome'],
+      pages: ['harbor', 'maker', 'costume', 'orchard', 'signal', 'cinema', 'jelly', 'radio', 'puppet', 'newsroom', 'bazaar', 'onsen', 'koi', 'lake', 'origami', 'clocktower', 'hanami', 'trio', 'ryokan', 'parcels', 'starlit', 'relay', 'tengu', 'tanabata', 'yatai', 'aizome', 'hozuki', 'kagura', 'ribbon', 'cascade', 'cranegate', 'noren', 'yoriai', 'hojicha', 'suirin', 'shigure', 'karakuri', 'inari', 'mikoshi', 'kingyo', 'katazome', 'pipepost'],
     },
     fair: {
       name: 'Lantern Fair',
@@ -5469,6 +5469,10 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Kudagitsune Pipe Post', 'Carry a tool reply through MCP stdio', 'Kudagitsune Pipe Post', 1,
+      ['Harnesses', 'Foundations'], 'pipepost.html#counter', () => has(raw('miko-pipepost-v1')?.seals, 2));
+    add('Pipe Fox Switchyard', 'Dispatch out-of-order replies by ID', 'Kudagitsune Pipe Post', 3,
+      ['Harnesses', 'Evaluation'], 'pipepost.html#switchyard', () => has(raw('miko-pipepost-v1')?.seals, 4));
     add('Kanzashi Hairpin Atelier', 'Diversify a memory search under a two-note budget', 'Kanzashi Hairpin Atelier', 1,
       ['Memory', 'Foundations'], 'kanzashi.html#atelier', () => has(raw('miko-kanzashi-v1')?.seals, 'score'));
     add('Kanzashi Moth Commission', 'Compare full-set redundancy and check evidence coverage', 'Kanzashi Hairpin Atelier', 3,
