@@ -2,6 +2,8 @@
 
 **First time in town? [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/) and choose “Build my first delivery agent.”** Michi has a pastry and yesterday’s address. Try the model on its own, connect its tools, and use a saved slip to finish the order. Then follow a clue with Koko, build the bakery agent in Python, and choose the next stage from the [four-stage study map](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap). [Field letter](field-notes/77-kokos-changing-address.md) · [Gameplay](proof/delivery.mp4).
 
+[Ring the bell at Ribbon Bell Post](https://michi-koko-ai.github.io/miko-learning-town/ribbon.html#post). Time Koko’s correction against a real Pi tool round, tag a Codex turn, and work out what a Claude Code checkpoint can restore. [Native experiment](dist/examples/ribbon_counter.mjs) · [Field letter](field-notes/83-the-ribbon-that-came-after-the-parcel.md).
+
 [Play Mistbell Bridge](https://michi-koko-ai.github.io/miko-learning-town/mistbridge.html#gate). Draw a delivery agent’s plan across five lantern festivals. Buy clues, cross the bridge with the cats, and price a shortcut that is worth taking only on certain nights. [Read the illustrated field letter](field-notes/82-the-fox-who-flipped-the-map.md).
 
 [Grow one agent through the Bento Recipe Workshop](https://michi-koko-ai.github.io/miko-learning-town/bentobook.html#workshop). Build a helper with Michi, recover an amended order, hand the parcel to Koko and outwit a tanuki who hides delivery receipts. Earn four charms across eight orders and download the exact JavaScript recipe you built. [Read field letter 81](field-notes/81-four-bells-one-bakery.md).

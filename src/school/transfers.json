@@ -302,5 +302,9 @@
   "mistbridge.html": {
     "problem": "A support agent may buy every diagnostic or give up after the first ambiguous response.",
     "transfer": "Compare a guaranteed response with policies that gather observations conditionally. Account for each call on the branches that use it and test how the choice changes with accuracy and cost."
+  },
+  "ribbon.html": {
+    "problem": "A support tool may dispatch an old order while a new user message waits, or a delayed message may reach the next job.",
+    "transfer": "Check the intended turn on delivery, validate the business revision at commit, and inspect the external receipt before deciding whether to forward or compensate."
   }
 }

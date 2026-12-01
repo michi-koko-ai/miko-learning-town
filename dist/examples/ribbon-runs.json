@@ -1,0 +1,1319 @@
+{
+  "pi": "0.79.3",
+  "codex": "codex-cli 0.160.0",
+  "contracts": {
+    "turn/steer": {
+      "required": [
+        "expectedTurnId",
+        "input",
+        "threadId"
+      ],
+      "fields": [
+        "clientUserMessageId",
+        "expectedTurnId",
+        "input",
+        "threadId"
+      ]
+    },
+    "turn/interrupt": {
+      "required": [
+        "threadId",
+        "turnId"
+      ],
+      "fields": [
+        "threadId",
+        "turnId"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "layout": "split",
+      "queue": "steer",
+      "gate": "plain",
+      "timing": "reading",
+      "events": [
+        {
+          "kind": "model",
+          "detail": "read_slip · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Willow r1"
+        },
+        {
+          "kind": "queued",
+          "detail": "steer · register now Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "injected",
+          "detail": "Correction entered the transcript."
+        },
+        {
+          "kind": "model",
+          "detail": "read_slip · saw correction"
+        },
+        {
+          "kind": "read",
+          "detail": "Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "dispatch · saw correction"
+        },
+        {
+          "kind": "receipt",
+          "detail": "R1 · Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · saw correction"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        }
+      ],
+      "decisions": [
+        {
+          "turn": 1,
+          "sawNote": false,
+          "proposal": "read_slip"
+        },
+        {
+          "turn": 2,
+          "sawNote": true,
+          "proposal": "read_slip"
+        },
+        {
+          "turn": 3,
+          "sawNote": true,
+          "proposal": "dispatch"
+        },
+        {
+          "turn": 4,
+          "sawNote": true,
+          "proposal": "reply"
+        }
+      ],
+      "ledger": [
+        {
+          "receipt": "R1",
+          "desk": "Maple",
+          "rev": 2
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "queue": "steer",
+      "gate": "plain",
+      "timing": "dispatched",
+      "events": [
+        {
+          "kind": "model",
+          "detail": "read_slip · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Willow r1"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "dispatch · original request"
+        },
+        {
+          "kind": "receipt",
+          "detail": "R1 · Willow r1"
+        },
+        {
+          "kind": "queued",
+          "detail": "steer · register now Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "injected",
+          "detail": "Correction entered the transcript."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · saw correction"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        }
+      ],
+      "decisions": [
+        {
+          "turn": 1,
+          "sawNote": false,
+          "proposal": "read_slip"
+        },
+        {
+          "turn": 2,
+          "sawNote": false,
+          "proposal": "dispatch"
+        },
+        {
+          "turn": 3,
+          "sawNote": true,
+          "proposal": "reply"
+        }
+      ],
+      "ledger": [
+        {
+          "receipt": "R1",
+          "desk": "Willow",
+          "rev": 1
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "queue": "steer",
+      "gate": "checked",
+      "timing": "reading",
+      "events": [
+        {
+          "kind": "model",
+          "detail": "read_slip · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Willow r1"
+        },
+        {
+          "kind": "queued",
+          "detail": "steer · register now Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "injected",
+          "detail": "Correction entered the transcript."
+        },
+        {
+          "kind": "model",
+          "detail": "read_slip · saw correction"
+        },
+        {
+          "kind": "read",
+          "detail": "Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "dispatch · saw correction"
+        },
+        {
+          "kind": "receipt",
+          "detail": "R1 · Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · saw correction"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        }
+      ],
+      "decisions": [
+        {
+          "turn": 1,
+          "sawNote": false,
+          "proposal": "read_slip"
+        },
+        {
+          "turn": 2,
+          "sawNote": true,
+          "proposal": "read_slip"
+        },
+        {
+          "turn": 3,
+          "sawNote": true,
+          "proposal": "dispatch"
+        },
+        {
+          "turn": 4,
+          "sawNote": true,
+          "proposal": "reply"
+        }
+      ],
+      "ledger": [
+        {
+          "receipt": "R1",
+          "desk": "Maple",
+          "rev": 2
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "queue": "steer",
+      "gate": "checked",
+      "timing": "dispatched",
+      "events": [
+        {
+          "kind": "model",
+          "detail": "read_slip · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Willow r1"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "dispatch · original request"
+        },
+        {
+          "kind": "receipt",
+          "detail": "R1 · Willow r1"
+        },
+        {
+          "kind": "queued",
+          "detail": "steer · register now Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "injected",
+          "detail": "Correction entered the transcript."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · saw correction"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        }
+      ],
+      "decisions": [
+        {
+          "turn": 1,
+          "sawNote": false,
+          "proposal": "read_slip"
+        },
+        {
+          "turn": 2,
+          "sawNote": false,
+          "proposal": "dispatch"
+        },
+        {
+          "turn": 3,
+          "sawNote": true,
+          "proposal": "reply"
+        }
+      ],
+      "ledger": [
+        {
+          "receipt": "R1",
+          "desk": "Willow",
+          "rev": 1
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "queue": "follow",
+      "gate": "plain",
+      "timing": "reading",
+      "events": [
+        {
+          "kind": "model",
+          "detail": "read_slip · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Willow r1"
+        },
+        {
+          "kind": "queued",
+          "detail": "follow · register now Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "dispatch · original request"
+        },
+        {
+          "kind": "receipt",
+          "detail": "R1 · Willow r1"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · original request"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        },
+        {
+          "kind": "injected",
+          "detail": "Correction entered the transcript."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · saw correction"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        }
+      ],
+      "decisions": [
+        {
+          "turn": 1,
+          "sawNote": false,
+          "proposal": "read_slip"
+        },
+        {
+          "turn": 2,
+          "sawNote": false,
+          "proposal": "dispatch"
+        },
+        {
+          "turn": 3,
+          "sawNote": false,
+          "proposal": "reply"
+        },
+        {
+          "turn": 4,
+          "sawNote": true,
+          "proposal": "reply"
+        }
+      ],
+      "ledger": [
+        {
+          "receipt": "R1",
+          "desk": "Willow",
+          "rev": 1
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "queue": "follow",
+      "gate": "plain",
+      "timing": "dispatched",
+      "events": [
+        {
+          "kind": "model",
+          "detail": "read_slip · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Willow r1"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "dispatch · original request"
+        },
+        {
+          "kind": "receipt",
+          "detail": "R1 · Willow r1"
+        },
+        {
+          "kind": "queued",
+          "detail": "follow · register now Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · original request"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        },
+        {
+          "kind": "injected",
+          "detail": "Correction entered the transcript."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · saw correction"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        }
+      ],
+      "decisions": [
+        {
+          "turn": 1,
+          "sawNote": false,
+          "proposal": "read_slip"
+        },
+        {
+          "turn": 2,
+          "sawNote": false,
+          "proposal": "dispatch"
+        },
+        {
+          "turn": 3,
+          "sawNote": false,
+          "proposal": "reply"
+        },
+        {
+          "turn": 4,
+          "sawNote": true,
+          "proposal": "reply"
+        }
+      ],
+      "ledger": [
+        {
+          "receipt": "R1",
+          "desk": "Willow",
+          "rev": 1
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "queue": "follow",
+      "gate": "checked",
+      "timing": "reading",
+      "events": [
+        {
+          "kind": "model",
+          "detail": "read_slip · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Willow r1"
+        },
+        {
+          "kind": "queued",
+          "detail": "follow · register now Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "dispatch · original request"
+        },
+        {
+          "kind": "rejected",
+          "detail": "Request r1 · register r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "read_slip · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "dispatch · original request"
+        },
+        {
+          "kind": "receipt",
+          "detail": "R1 · Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · original request"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        },
+        {
+          "kind": "injected",
+          "detail": "Correction entered the transcript."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · saw correction"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        }
+      ],
+      "decisions": [
+        {
+          "turn": 1,
+          "sawNote": false,
+          "proposal": "read_slip"
+        },
+        {
+          "turn": 2,
+          "sawNote": false,
+          "proposal": "dispatch"
+        },
+        {
+          "turn": 3,
+          "sawNote": false,
+          "proposal": "read_slip"
+        },
+        {
+          "turn": 4,
+          "sawNote": false,
+          "proposal": "dispatch"
+        },
+        {
+          "turn": 5,
+          "sawNote": false,
+          "proposal": "reply"
+        },
+        {
+          "turn": 6,
+          "sawNote": true,
+          "proposal": "reply"
+        }
+      ],
+      "ledger": [
+        {
+          "receipt": "R1",
+          "desk": "Maple",
+          "rev": 2
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "queue": "follow",
+      "gate": "checked",
+      "timing": "dispatched",
+      "events": [
+        {
+          "kind": "model",
+          "detail": "read_slip · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Willow r1"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "dispatch · original request"
+        },
+        {
+          "kind": "receipt",
+          "detail": "R1 · Willow r1"
+        },
+        {
+          "kind": "queued",
+          "detail": "follow · register now Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · original request"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        },
+        {
+          "kind": "injected",
+          "detail": "Correction entered the transcript."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · saw correction"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        }
+      ],
+      "decisions": [
+        {
+          "turn": 1,
+          "sawNote": false,
+          "proposal": "read_slip"
+        },
+        {
+          "turn": 2,
+          "sawNote": false,
+          "proposal": "dispatch"
+        },
+        {
+          "turn": 3,
+          "sawNote": false,
+          "proposal": "reply"
+        },
+        {
+          "turn": 4,
+          "sawNote": true,
+          "proposal": "reply"
+        }
+      ],
+      "ledger": [
+        {
+          "receipt": "R1",
+          "desk": "Willow",
+          "rev": 1
+        }
+      ]
+    },
+    {
+      "layout": "batch",
+      "queue": "steer",
+      "gate": "plain",
+      "timing": "reading",
+      "events": [
+        {
+          "kind": "model",
+          "detail": "read_slip + dispatch · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Willow r1"
+        },
+        {
+          "kind": "queued",
+          "detail": "steer · register now Maple r2"
+        },
+        {
+          "kind": "receipt",
+          "detail": "R1 · Willow r1"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 2 tool result(s)."
+        },
+        {
+          "kind": "injected",
+          "detail": "Correction entered the transcript."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · saw correction"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        }
+      ],
+      "decisions": [
+        {
+          "turn": 1,
+          "sawNote": false,
+          "proposal": "read_slip + dispatch"
+        },
+        {
+          "turn": 2,
+          "sawNote": true,
+          "proposal": "reply"
+        }
+      ],
+      "ledger": [
+        {
+          "receipt": "R1",
+          "desk": "Willow",
+          "rev": 1
+        }
+      ]
+    },
+    {
+      "layout": "batch",
+      "queue": "steer",
+      "gate": "plain",
+      "timing": "dispatched",
+      "events": [
+        {
+          "kind": "model",
+          "detail": "read_slip + dispatch · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Willow r1"
+        },
+        {
+          "kind": "receipt",
+          "detail": "R1 · Willow r1"
+        },
+        {
+          "kind": "queued",
+          "detail": "steer · register now Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 2 tool result(s)."
+        },
+        {
+          "kind": "injected",
+          "detail": "Correction entered the transcript."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · saw correction"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        }
+      ],
+      "decisions": [
+        {
+          "turn": 1,
+          "sawNote": false,
+          "proposal": "read_slip + dispatch"
+        },
+        {
+          "turn": 2,
+          "sawNote": true,
+          "proposal": "reply"
+        }
+      ],
+      "ledger": [
+        {
+          "receipt": "R1",
+          "desk": "Willow",
+          "rev": 1
+        }
+      ]
+    },
+    {
+      "layout": "batch",
+      "queue": "steer",
+      "gate": "checked",
+      "timing": "reading",
+      "events": [
+        {
+          "kind": "model",
+          "detail": "read_slip + dispatch · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Willow r1"
+        },
+        {
+          "kind": "queued",
+          "detail": "steer · register now Maple r2"
+        },
+        {
+          "kind": "rejected",
+          "detail": "Request r1 · register r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 2 tool result(s)."
+        },
+        {
+          "kind": "injected",
+          "detail": "Correction entered the transcript."
+        },
+        {
+          "kind": "model",
+          "detail": "read_slip · saw correction"
+        },
+        {
+          "kind": "read",
+          "detail": "Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "dispatch · saw correction"
+        },
+        {
+          "kind": "receipt",
+          "detail": "R1 · Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · saw correction"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        }
+      ],
+      "decisions": [
+        {
+          "turn": 1,
+          "sawNote": false,
+          "proposal": "read_slip + dispatch"
+        },
+        {
+          "turn": 2,
+          "sawNote": true,
+          "proposal": "read_slip"
+        },
+        {
+          "turn": 3,
+          "sawNote": true,
+          "proposal": "dispatch"
+        },
+        {
+          "turn": 4,
+          "sawNote": true,
+          "proposal": "reply"
+        }
+      ],
+      "ledger": [
+        {
+          "receipt": "R1",
+          "desk": "Maple",
+          "rev": 2
+        }
+      ]
+    },
+    {
+      "layout": "batch",
+      "queue": "steer",
+      "gate": "checked",
+      "timing": "dispatched",
+      "events": [
+        {
+          "kind": "model",
+          "detail": "read_slip + dispatch · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Willow r1"
+        },
+        {
+          "kind": "receipt",
+          "detail": "R1 · Willow r1"
+        },
+        {
+          "kind": "queued",
+          "detail": "steer · register now Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 2 tool result(s)."
+        },
+        {
+          "kind": "injected",
+          "detail": "Correction entered the transcript."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · saw correction"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        }
+      ],
+      "decisions": [
+        {
+          "turn": 1,
+          "sawNote": false,
+          "proposal": "read_slip + dispatch"
+        },
+        {
+          "turn": 2,
+          "sawNote": true,
+          "proposal": "reply"
+        }
+      ],
+      "ledger": [
+        {
+          "receipt": "R1",
+          "desk": "Willow",
+          "rev": 1
+        }
+      ]
+    },
+    {
+      "layout": "batch",
+      "queue": "follow",
+      "gate": "plain",
+      "timing": "reading",
+      "events": [
+        {
+          "kind": "model",
+          "detail": "read_slip + dispatch · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Willow r1"
+        },
+        {
+          "kind": "queued",
+          "detail": "follow · register now Maple r2"
+        },
+        {
+          "kind": "receipt",
+          "detail": "R1 · Willow r1"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 2 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · original request"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        },
+        {
+          "kind": "injected",
+          "detail": "Correction entered the transcript."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · saw correction"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        }
+      ],
+      "decisions": [
+        {
+          "turn": 1,
+          "sawNote": false,
+          "proposal": "read_slip + dispatch"
+        },
+        {
+          "turn": 2,
+          "sawNote": false,
+          "proposal": "reply"
+        },
+        {
+          "turn": 3,
+          "sawNote": true,
+          "proposal": "reply"
+        }
+      ],
+      "ledger": [
+        {
+          "receipt": "R1",
+          "desk": "Willow",
+          "rev": 1
+        }
+      ]
+    },
+    {
+      "layout": "batch",
+      "queue": "follow",
+      "gate": "plain",
+      "timing": "dispatched",
+      "events": [
+        {
+          "kind": "model",
+          "detail": "read_slip + dispatch · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Willow r1"
+        },
+        {
+          "kind": "receipt",
+          "detail": "R1 · Willow r1"
+        },
+        {
+          "kind": "queued",
+          "detail": "follow · register now Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 2 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · original request"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        },
+        {
+          "kind": "injected",
+          "detail": "Correction entered the transcript."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · saw correction"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        }
+      ],
+      "decisions": [
+        {
+          "turn": 1,
+          "sawNote": false,
+          "proposal": "read_slip + dispatch"
+        },
+        {
+          "turn": 2,
+          "sawNote": false,
+          "proposal": "reply"
+        },
+        {
+          "turn": 3,
+          "sawNote": true,
+          "proposal": "reply"
+        }
+      ],
+      "ledger": [
+        {
+          "receipt": "R1",
+          "desk": "Willow",
+          "rev": 1
+        }
+      ]
+    },
+    {
+      "layout": "batch",
+      "queue": "follow",
+      "gate": "checked",
+      "timing": "reading",
+      "events": [
+        {
+          "kind": "model",
+          "detail": "read_slip + dispatch · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Willow r1"
+        },
+        {
+          "kind": "queued",
+          "detail": "follow · register now Maple r2"
+        },
+        {
+          "kind": "rejected",
+          "detail": "Request r1 · register r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 2 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "read_slip · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "dispatch · original request"
+        },
+        {
+          "kind": "receipt",
+          "detail": "R1 · Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 1 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · original request"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        },
+        {
+          "kind": "injected",
+          "detail": "Correction entered the transcript."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · saw correction"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        }
+      ],
+      "decisions": [
+        {
+          "turn": 1,
+          "sawNote": false,
+          "proposal": "read_slip + dispatch"
+        },
+        {
+          "turn": 2,
+          "sawNote": false,
+          "proposal": "read_slip"
+        },
+        {
+          "turn": 3,
+          "sawNote": false,
+          "proposal": "dispatch"
+        },
+        {
+          "turn": 4,
+          "sawNote": false,
+          "proposal": "reply"
+        },
+        {
+          "turn": 5,
+          "sawNote": true,
+          "proposal": "reply"
+        }
+      ],
+      "ledger": [
+        {
+          "receipt": "R1",
+          "desk": "Maple",
+          "rev": 2
+        }
+      ]
+    },
+    {
+      "layout": "batch",
+      "queue": "follow",
+      "gate": "checked",
+      "timing": "dispatched",
+      "events": [
+        {
+          "kind": "model",
+          "detail": "read_slip + dispatch · original request"
+        },
+        {
+          "kind": "read",
+          "detail": "Willow r1"
+        },
+        {
+          "kind": "receipt",
+          "detail": "R1 · Willow r1"
+        },
+        {
+          "kind": "queued",
+          "detail": "follow · register now Maple r2"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 2 tool result(s)."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · original request"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        },
+        {
+          "kind": "injected",
+          "detail": "Correction entered the transcript."
+        },
+        {
+          "kind": "model",
+          "detail": "reply · saw correction"
+        },
+        {
+          "kind": "turn_end",
+          "detail": "Closed a turn with 0 tool result(s)."
+        }
+      ],
+      "decisions": [
+        {
+          "turn": 1,
+          "sawNote": false,
+          "proposal": "read_slip + dispatch"
+        },
+        {
+          "turn": 2,
+          "sawNote": false,
+          "proposal": "reply"
+        },
+        {
+          "turn": 3,
+          "sawNote": true,
+          "proposal": "reply"
+        }
+      ],
+      "ledger": [
+        {
+          "receipt": "R1",
+          "desk": "Willow",
+          "rev": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+PASS Keyboard and pointer played four shifts, distinguished queued and injected input, checked early/late receipts, tested Codex stale and idle turns, restored a label and forwarded one parcel, recovered state after reload and reproduced the archive with the downloaded native experiment.
+PASS Touch played four shifts, distinguished queued and injected input, checked early/late receipts, tested Codex stale and idle turns, restored a label and forwarded one parcel, recovered state after reload and reproduced the archive with the downloaded native experiment.
+PASS recovered a failed archive request.

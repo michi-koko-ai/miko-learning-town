@@ -760,13 +760,13 @@ Choose town model → Resolve provider auth → Translate request → Normalize 
 
 ### Pi steering versus follow-up
 
-In Pi, steering queues new user guidance for injection after the current tool round so it can redirect ongoing work; follow-up waits until current work would otherwise finish and then starts another turn. Neither rewinds a tool call that already completed.
+In Pi agent-core 0.79.3, the current tool batch finishes before queued steering reaches the next model call. A follow-up waits until the agent would otherwise stop. At Ribbon Bell Post you can ring inside a read tool and inspect which address the next dispatch actually uses.
 
 While Koko checks ferries, Michi steers her away from the closed east pier and queues a follow-up asking for a final accessibility summary.
 
 Run ferry tools → Steer after tool round → Finish revised task → Inject follow-up → Summarize access
 
-[Pi agent steering and follow-up](https://raw.githubusercontent.com/earendil-works/pi/main/packages/agent/README.md)
+[Pi 0.79.3 agent steering and follow-up](https://github.com/earendil-works/pi/blob/v0.79.3/packages/agent/README.md)
 
 ### Tool schema
 

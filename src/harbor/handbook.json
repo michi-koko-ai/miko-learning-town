@@ -1159,7 +1159,7 @@
     },
     {
       "term": "Pi steering versus follow-up",
-      "definition": "In Pi, steering queues new user guidance for injection after the current tool round so it can redirect ongoing work; follow-up waits until current work would otherwise finish and then starts another turn. Neither rewinds a tool call that already completed.",
+      "definition": "In Pi agent-core 0.79.3, the current tool batch finishes before queued steering reaches the next model call. A follow-up waits until the agent would otherwise stop. At Ribbon Bell Post you can ring inside a read tool and inspect which address the next dispatch actually uses.",
       "example": "While Koko checks ferries, Michi steers her away from the closed east pier and queues a follow-up asking for a final accessibility summary.",
       "flow": [
         "Run ferry tools",

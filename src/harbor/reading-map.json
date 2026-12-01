@@ -136,8 +136,8 @@
     "https://github.com/earendil-works/pi/tree/main/packages/ai"
   ],
   "Pi steering versus follow-up": [
-    "Pi agent steering and follow-up",
-    "https://raw.githubusercontent.com/earendil-works/pi/main/packages/agent/README.md"
+    "Pi 0.79.3 agent steering and follow-up",
+    "https://github.com/earendil-works/pi/blob/v0.79.3/packages/agent/README.md"
   ],
   "Tool schema": [
     "OpenAI Agents SDK function tools",

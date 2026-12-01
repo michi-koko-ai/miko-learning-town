@@ -2266,5 +2266,14 @@
     "problem": "A fox can flip the lantern legend. One tool reply may look useless until the agent can combine it with a second observation.",
     "mechanism": "Choose a move for each possible clue. A bridge simulator runs the sealed policy on every night, subtracts actual branch tolls, and compares zero-, one- and two-read plans.",
     "example": "On Mirror Market, neither peach nor mirror alone identifies a gate. Together they select east. Two readings cost 2 and the open gate pays 10, so this night nets 8."
+  },
+  "ribbon.html#post": {
+    "name": "Ribbon Bell Post",
+    "area": "Ribbon Bell Post",
+    "level": 1,
+    "goal": "Trace a user correction through a running harness and identify the receiver effect it can still change.",
+    "problem": "A customer changes desks while an order is in flight. A message can be queued while the old instructions are still being executed.",
+    "mechanism": "Move the correction between steering and follow-up, split or batch the proposals, and check the revision at dispatch. Compare active-turn delivery with file and conversation rewind.",
+    "example": "Pi receives a steering message while read_slip runs. With dispatch already in the same tool batch, an ordinary receiver issues R1 at Willow before the note enters model history."
   }
 }

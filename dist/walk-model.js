@@ -175,6 +175,7 @@ const WalkTown = (() => {
     'clocktower.html#bell': 'Worker leases and fencing tokens',
     'origami.html#pier': 'Chat templates and reply boundaries',
     'dojo.html#mat': 'Learning a model’s action policy from demonstrations',
+    'ribbon.html#post': 'When a correction reaches a running agent and which effects remain',
     'mistbridge.html#gate': 'Value of two future tool observations and branch-dependent stopping',
     'bentobook.html#workshop': 'Build one working delivery agent from beginner to expert',
     'ember.html#kiln': 'Transformer KV cache reuse and prefix repair',

@@ -1015,6 +1015,24 @@
       "type": "lecture",
       "url": "https://www.youtube.com/watch?v=E2i3YUtZ8p4",
       "learn": "Use a decision network to price information before paying for a lookup."
+    },
+    "ribbon_pi": {
+      "title": "Pi 0.79.3 · steering and follow-up",
+      "type": "source",
+      "url": "https://github.com/earendil-works/pi/blob/v0.79.3/packages/agent/README.md",
+      "learn": "Read the event order for a tool batch and find when each input queue is drained."
+    },
+    "ribbon_codex": {
+      "title": "Codex app-server · turn steering",
+      "type": "protocol",
+      "url": "https://developers.openai.com/codex/app-server",
+      "learn": "Compare the expected active turn on a steering note with the addressed turn on an interrupt."
+    },
+    "ribbon_cc": {
+      "title": "Claude Code · checkpointing",
+      "type": "guide",
+      "url": "https://code.claude.com/docs/en/checkpointing",
+      "learn": "Compare restoring conversation and code, then identify which external effects need a separate operation."
     }
   },
   "units": [
@@ -1317,7 +1335,10 @@
         "codex_hooks",
         "bair_compound",
         "openai_handoff_patterns",
-        "adk_stage_modes"
+        "adk_stage_modes",
+        "ribbon_pi",
+        "ribbon_codex",
+        "ribbon_cc"
       ],
       "labs": [
         {
@@ -1347,6 +1368,10 @@
         {
           "title": "Direct the two-turn handoff at Kagura Mask Stage",
           "url": "kagura.html#stage"
+        },
+        {
+          "url": "ribbon.html#post",
+          "title": "Deliver a correction through Pi, Codex and Claude Code at Ribbon Bell Post"
         }
       ],
       "reading": {
@@ -1919,7 +1944,10 @@
         "cherny_verifies",
         "swe_eval",
         "agentless",
-        "git_worktree"
+        "git_worktree",
+        "ribbon_pi",
+        "ribbon_codex",
+        "ribbon_cc"
       ],
       "labs": [
         {
@@ -1929,6 +1957,10 @@
         {
           "url": "moonvault.html#door",
           "title": "Verify an exact memory-reader revision in Moonseal Memory Vault"
+        },
+        {
+          "url": "ribbon.html#post",
+          "title": "Deliver a correction through Pi, Codex and Claude Code at Ribbon Bell Post"
         }
       ],
       "reading": {
