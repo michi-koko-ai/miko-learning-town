@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[72 · The gold stamp that came out green](72-the-gold-stamp-that-came-out-green.md) follows a token prediction through a sampler and a receipt-checking harness.
+
 [71 · The heading that flew away](71-the-heading-that-flew-away.md) follows two boarding slips through a search index, an embedding model and a changing signed register.
 
 [70 · The mochi spirit who made copies](70-the-mochi-spirit-who-made-copies.md) uncovers four regressions behind a higher score and tests what changes when a helper reruns one customer order.

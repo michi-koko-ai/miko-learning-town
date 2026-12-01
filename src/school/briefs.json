@@ -2167,5 +2167,14 @@
     "problem": "A paper moth tore the route names off two boarding slips. Both slips start with “It”. Which ferry boards where?",
     "mechanism": "Tie each slip to its own heading, compare two ways to encode the sentence, then open the signed notice before issuing a boarding pass.",
     "example": "A title tells the search tool that “It” means Sun Fox. A later signed edition moves the Sun Fox from the west dock to the south dock."
+  },
+  "temari.html#counter": {
+    "name": "Temari Capsule Counter",
+    "area": "Temari Capsule Counter",
+    "level": 0,
+    "goal": "Explain what a language model predicts and decide when a helper needs to look inside a capsule.",
+    "problem": "Maple and Pine have identical tags and different stamps. A fluent color guess can send the wrong label to the printer.",
+    "mechanism": "Compare next-token scores, turn a probability wheel, then wire an inspection tool and check the returned capsule ID before printing.",
+    "example": "Even with the keeper’s gold observation in the prompt, this small model favors green. Copying the gold field from the matching receipt fixes this order."
   }
 }

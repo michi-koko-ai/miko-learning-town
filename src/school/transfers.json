@@ -258,5 +258,9 @@
   "washi.html": {
     "problem": "A search tool can lose the subject of a sentence when it cuts up a document.",
     "transfer": "A support agent can use a product heading to find a warranty exception and check the current policy before promising a replacement."
+  },
+  "temari.html": {
+    "problem": "A model can produce a plausible word without knowing which item a customer received.",
+    "transfer": "A parcel agent can look up the current order, match its tracking ID and report the recorded status. A missing or unrelated receipt calls for another check."
   }
 }

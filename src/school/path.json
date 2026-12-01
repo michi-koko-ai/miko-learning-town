@@ -747,6 +747,24 @@
       "type": "engineering blog",
       "url": "https://jina.ai/news/late-chunking-in-long-context-embedding-models/",
       "learn": "Use the Berlin example to distinguish the text seen by the encoder from the tokens included in one chunk average."
+    },
+    "nucleus_sampling": {
+      "title": "Holtzman and colleagues · The Curious Case of Neural Text Degeneration",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1904.09751",
+      "learn": "Trace how a changing token distribution changes the size of a nucleus at a fixed probability mass."
+    },
+    "hf_decoding": {
+      "title": "Hugging Face · How to generate text",
+      "type": "engineering blog",
+      "url": "https://huggingface.co/blog/how-to-generate",
+      "learn": "Try greedy decoding, temperature and top-p on one set of next-token scores."
+    },
+    "buys_nucleus_talk": {
+      "title": "Jan Buys at IndabaX · The Curious Case of Neural Text Degeneration",
+      "type": "recorded talk",
+      "url": "https://www.youtube.com/watch?v=RtvkbfSDZac",
+      "learn": "Hear the paper coauthor explain how decoding choices affect open-ended text generation."
     }
   },
   "units": [
@@ -809,12 +827,20 @@
         "hf_bpe",
         "sennrich_bpe",
         "liang_tokenization",
-        "openai_tiktoken"
+        "openai_tiktoken",
+        "smollm2_base",
+        "hf_decoding",
+        "nucleus_sampling",
+        "buys_nucleus_talk"
       ],
       "labs": [
         {
           "url": "bellwright.html#bench",
           "title": "Build three helpers for Koko and see which problems they can solve"
+        },
+        {
+          "url": "temari.html#counter",
+          "title": "See what a model predicts inside the Temari toy shop"
         },
         {
           "url": "teahouse.html#counter",
@@ -1032,6 +1058,10 @@
         {
           "url": "tengu.html#gate",
           "title": "Outwit the Tengu Ledger keepers with direct, parallel and programmatic tool calls"
+        },
+        {
+          "url": "temari.html#counter",
+          "title": "Wire an ID-checked receipt into the Temari printer"
         }
       ],
       "reading": {

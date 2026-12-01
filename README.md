@@ -2,6 +2,8 @@
 
 **First time in town? Start with [Koko’s lost bell](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=bell).** Help Michi follow a clue, learn what each part of an AI agent does, and decide when there is enough evidence to stop. Then build the bakery agent and follow the [thirteen-unit study path](https://michi-koko-ai.github.io/miko-learning-town/school.html#path). [Field letter 66](field-notes/66-the-bell-on-the-red-ribbon.md) · [Watch the opening case](proof/bell-gate.mp4).
 
+[Turn the wheel at Temari Capsule Counter](https://michi-koko-ai.github.io/miko-learning-town/temari.html#counter). Open two identically labeled capsules, draw tokens from a measured model, and repair a helper that prints green for a gold stamp. [Field letter](field-notes/72-the-gold-stamp-that-came-out-green.md) · [Measure the logits](dist/examples/measure_temari.py) · [Gameplay video](proof/temari.mp4).
+
 [Visit Washi Ferry Archive](https://michi-koko-ai.github.io/miko-learning-town/washi.html#archive). Catch a paper moth, tie two ferry notices back to their covers, and test which passage a real encoder ranks first. Check a signed revision before sending Koko to the dock. [Field letter](field-notes/71-the-heading-that-flew-away.md) · [Reproduce the measurements](dist/examples/washi_archive.py) · [Watch the playthrough](proof/washi.mp4).
 
 [Join the Mochitsuki Moon Jury](https://michi-koko-ai.github.io/miko-learning-town/mochi.html#jury). Tie receipts to the same customer, sort improved and regressed orders, catch a mochi spirit copying the evidence, and open a small pilot at the qualifying fair. [Field letter](field-notes/70-the-mochi-spirit-who-made-copies.md) · [Runnable jury](dist/mochi-jury.mjs) · [Watch the festival playthrough](proof/mochi.mp4).

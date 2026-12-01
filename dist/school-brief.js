@@ -105,6 +105,8 @@
     for (const t of b.parentNode.querySelectorAll('button'))
       t.setAttribute('aria-pressed', String(t === b));
     document.getElementById('role-demo-text').textContent = roleText[b.dataset.roleDemo];
+    const toy = document.getElementById('model-toy');
+    if (toy) toy.hidden = b.dataset.roleDemo !== 'model';
   });
   if (file === 'walk.html' || file === 'school.html' || !data.pages[file]) return;
   const first = data.pages[file].first,

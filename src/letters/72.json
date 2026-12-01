@@ -1,0 +1,11 @@
+{
+  "example":"Koko’s keeper sees a gold stamp. Why does the label printer still print green, and which part of the helper can fix it?",
+  "stages":[
+    {"label":"Read the shared tag","detail":"The model sees the same text on Maple and Pine. Green and blue are its two highest scoring allowed next tokens."},
+    {"label":"Peek inside","detail":"Maple contains blue and Pine contains green. Inspection supplies information that the sealed tag never contained."},
+    {"label":"Build a nucleus","detail":"At temperature 1 and top-p 85%, the sealed wheel keeps three colors. After a green observation, green alone covers 88.6%."},
+    {"label":"Read the gold receipt","detail":"The tool returns T-14 and gold. The model still ranks green first among the four label words."},
+    {"label":"Wire the printer","detail":"The harness checks that the receipt says T-14 and copies its stamp field. The guest receives a gold label."},
+    {"label":"Catch the late reply","detail":"A reply to N-21 carries T-11. The harness holds that print job, asks the keeper, and serves the next guest with a matching receipt."}
+  ]
+}
