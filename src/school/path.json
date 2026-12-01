@@ -1079,6 +1079,36 @@
       "type": "learning science paper",
       "url": "https://pubmed.ncbi.nlm.nih.gov/20804289/",
       "learn": "Andrew Butler tested whether learners could apply studied material to new questions. At the guild, explain a decision about a changed job slip after practicing the mechanism."
+    },
+    "relay_tail": {
+      "title": "The Tail at Scale",
+      "type": "research paper",
+      "url": "https://research.google/pubs/the-tail-at-scale/",
+      "learn": "Trace how delays accumulate when a request needs many services, and how a delayed duplicate can shorten selected waits."
+    },
+    "relay_grpc": {
+      "title": "gRPC · Request hedging",
+      "type": "official documentation",
+      "url": "https://grpc.io/docs/guides/request-hedging/",
+      "learn": "Compare a hedging delay, a cap on attempts and the deadline shared by a call. In town the client also requires the current board edition."
+    },
+    "relay_cancel": {
+      "title": "gRPC · Cancellation",
+      "type": "official documentation",
+      "url": "https://grpc.io/docs/guides/cancellation/",
+      "learn": "Inspect what the server handler must do after it learns the caller no longer needs an answer."
+    },
+    "relay_dean": {
+      "title": "Jeff Dean · Taming latency variability and scaling deep learning",
+      "type": "research talk",
+      "url": "https://www.youtube.com/watch?v=S9twUcX1Zp0",
+      "learn": "Follow the speaker’s discussion of variable latency in large services. Compare an individual worker with the slowest of a group."
+    },
+    "relay_serving": {
+      "title": "Carnegie Mellon · Serving models, containers, latency and cost",
+      "type": "course lesson",
+      "url": "https://kitchingroup.cheme.cmu.edu/f26-06763/lectures/l21/notes.html",
+      "learn": "Study the operational meaning of a latency distribution and how serving choices trade response time for resources."
     }
   },
   "units": [
@@ -1756,7 +1786,8 @@
         "adk_stage_modes",
         "autogen_original",
         "autogen_talk",
-        "openai_sdk_launch"
+        "openai_sdk_launch",
+        "relay_tail"
       ],
       "labs": [
         {
@@ -1782,6 +1813,10 @@
         {
           "url": "guild.html#scouts",
           "title": "Join the two scouts at the Pawprint Bridge Guild"
+        },
+        {
+          "url": "bellrelay.html#roof",
+          "title": "Race two read-only tool calls at Tanuki Bell Relay"
         }
       ],
       "reading": {
@@ -1905,7 +1940,9 @@
         "cmu_cc_talk",
         "lg_runtime_design",
         "lg_pending",
-        "lg_cloud_post"
+        "lg_cloud_post",
+        "relay_grpc",
+        "relay_cancel"
       ],
       "labs": [
         {
@@ -1935,6 +1972,10 @@
         {
           "url": "guild.html#ticket",
           "title": "Recover the parcel at the Pawprint Bridge Guild"
+        },
+        {
+          "url": "bellrelay.html#roof",
+          "title": "Race two read-only tool calls at Tanuki Bell Relay"
         }
       ],
       "reading": {
@@ -1986,7 +2027,12 @@
         "stanford_production",
         "hf_kv_cache",
         "vllm_prefix_blocks",
-        "vllm_serving_talk"
+        "vllm_serving_talk",
+        "relay_tail",
+        "relay_grpc",
+        "relay_cancel",
+        "relay_dean",
+        "relay_serving"
       ],
       "reading": {
         "source": "pagedattention",
@@ -1997,6 +2043,10 @@
         {
           "title": "Fire a cache cut and verify the scores at Ember Bun Kiln",
           "url": "ember.html#kiln"
+        },
+        {
+          "url": "bellrelay.html#roof",
+          "title": "Race two read-only tool calls at Tanuki Bell Relay"
         }
       ]
     },

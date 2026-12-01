@@ -2329,5 +2329,14 @@
     "problem": "A guest shares Koko’s nickname. A helper can serve the wrong tea or revive a forgotten preference.",
     "mechanism": "Start with a known recall. Change one guest or one note, then check which answers should change and which should stay the same.",
     "example": "Nori orders mint. Koko should still get barley. If Koko changes her own order to plum, her next cup should be plum."
+  },
+  "bellrelay.html#roof": {
+    "name": "Tanuki Bell Relay",
+    "area": "Tanuki Bell Relay",
+    "level": 2,
+    "goal": "Choose when a runtime should launch a second read before its first tool call finishes.",
+    "problem": "A ferry assistant needs a current board before the gate closes. Repeating a slow read too early consumes workers, and two readers in the same fog can both miss the gate.",
+    "mechanism": "Start Michi first, give Koko a different route when a reply is late, check the board edition and recall the unfinished reader. Count worker time as well as correct deliveries.",
+    "example": "Michi starts on bell 0 and is still waiting at bell 2. Send Koko to the ridge. Her current board arrives on bell 4. The two readers together spent six worker-bells."
   }
 }

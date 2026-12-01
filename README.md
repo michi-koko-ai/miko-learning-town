@@ -2,6 +2,16 @@
 
 **First time in town? [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/) and choose “Build my first delivery agent.”** Michi has a pastry and yesterday’s address. Try the model on its own, connect its tools, and use a saved slip to finish the order. Then follow a clue with Koko, build the bakery agent in Python, and choose the next stage from the [four-stage study map](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap). [Field letter](field-notes/77-kokos-changing-address.md) · [Gameplay](proof/delivery.mp4).
 
+[Race the ferry clock at Tanuki Bell Relay](https://michi-koko-ai.github.io/miko-learning-town/bellrelay.html#roof). Give Michi a head start, send Koko over the roofs when the board is late, and catch the tanuki’s stale pennant. Set one dispatch rule for a hundred passengers and see how many extra workers it costs. [Research letter](field-notes/87-two-bells-one-ferry.md) · [Two-server gRPC lab](dist/examples/bell_relay.py) · [Game film](proof/bellrelay.mp4).
+
+<details><summary>Tanuki Bell Relay artwork</summary>
+
+The built-in ImageGen tool painted the [racecourse](dist/assets/tanuki-bell-relay.webp) from this prompt.
+
+> Original Japanese anime storybook illustration for Tanuki Bell Relay, a landscape 3:2 scene. On a high tiled roof at morning, Michi, a small cream calico courier with a plum jacket, reaches for a brass ferry bell. Koko, a charcoal tabby with a green scarf, leaps across a lower rooftop carrying a folded board reading. The ropes of two distinct bell towers disappear into separate banks of mist over a cozy Japanese canal town. A mischievous round tanuki fog spirit plays with a loose ribbon. Dynamic silhouettes and diagonal rooftops, expressive faces, ochre morning sunlight against blue-green mist, indigo roofs, pockets of persimmon color. Hand-painted gouache, delicate lively ink, warm original character design. Keep central figures readable in a narrow crop. No text, writing, user interface, numbers or logos.
+
+</details>
+
 [Earn a field stamp at the Pawprint Bridge Guild](https://michi-koko-ai.github.io/miko-learning-town/guild.html#ferry). Move the ferry, lose a parcel receipt, race two scouts and mend a tea ledger. Each bridge asks you to prove what reached the passenger or receiver. Open **My passport** on Bakery Lane for your four commissions and download your finished field notes from the guild. [Field letter](field-notes/86-the-fox-who-always-said-done.md) · [Python and Google ADK experiment](dist/examples/guild_receipts.py) · [Gameplay](proof/guild.mp4).
 
 <details><summary>Pawprint Bridge Guild artwork</summary>

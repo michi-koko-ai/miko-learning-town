@@ -1,0 +1,21 @@
+Tanuki Bell Relay — local release verification
+
+python3 build.py; python3 proof/quality.py; git diff --check
+PASS 24 quests, 52 rounds, six districts, four mechanics, embedded curriculum, local assets and article links.
+
+node proof/bellrelay-engine.mjs
+PASS 3600 ticket/policy runs, three learning races, launch ties, accepted and rejected editions, work conservation, all eight shared-pool schedules and five live RPC records.
+
+ruff check --isolated --no-cache dist/examples/bell_relay.py
+All checks passed!
+Python 3.12 / grpcio 1.76.0: a second run started two new loopback gRPC servers per case and reproduced bell-relay.json byte for byte. The deadline case observed DEADLINE_EXCEEDED on both calls. The handlers observed cancellation.
+
+node proof/bellrelay.cjs
+PASS Desktop and 375px touch. Checked every sprite decode, three races, the shared-fog loss, an independent ridge win, rejected and accepted stale replies, saved shifts after reload and the manual and automatic clocks. The 100-ticket festival reported all six metrics. The shared-pool night shift recovered a passenger by freeing a seat. Two rewards persisted. The five real gRPC records and both downloads matched the lab. Street and study links returned to the right destinations.
+Captured and reviewed the screenshots and captioned H.264 game film.
+
+node proof/streets.cjs --doors --live
+PASS Opened all 260 town lesson URLs and checked each return ticket, the first-agent introduction, and the exact problem, learning mechanism, example and real-world use on every other destination.
+
+node proof/school.cjs --live; node proof/tram.cjs --live
+PASS Four levels, thirteen readings and practice questions, first-agent workbench and course returns. All 81 game pages appeared on exactly one tram platform and kept a clickable return ticket.

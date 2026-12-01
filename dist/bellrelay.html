@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#204d51" />
+    <meta
+      name="description"
+      content="Race two cat couriers against the ferry bell. Learn hedged reads, shared deadlines and the cost of an extra tool call."
+    />
+    <title>Tanuki Bell Relay · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="bellrelay.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="bellrelay.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#play">Skip to the race</a>
+    <header>
+      <a href="walk.html"
+        ><img src="assets/paw.png" alt="" />Miko Learning Town</a
+      >
+      <nav aria-label="Town navigation">
+        <a href="walk.html">Town streets</a
+        ><a href="school.html#unit/route-11">Study unit</a
+        ><a href="field-note-87.html">Field letter</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" id="roof">
+        <img
+          src="assets/tanuki-bell-relay.webp"
+          alt="Michi rings a copper bell above the town while Koko leaps toward the ridge and a tanuki carries off the ribbon."
+        />
+        <div>
+          <p class="kicker">Canal Works · Rooftop race</p>
+          <h1>Tanuki Bell Relay</h1>
+          <p>
+            <b>Should Koko run too?</b> The ferry gate is closing. Michi’s agent
+            asked a tower for today’s board. The tower hasn’t answered.
+          </p>
+          <p>
+            <b>You’ll learn hedged reads.</b> Give the first lookup a head
+            start. If it is still pending, the runtime can send a second read to
+            another tower, check the reply and recall the remaining runner. Both
+            share the ferry’s deadline.
+          </p>
+          <a class="btn primary" href="#play" id="enter"
+            >Take the bell rope ↓</a
+          >
+        </div>
+      </section>
+      <section id="play" tabindex="-1" aria-label="Bell relay game">
+        <div id="stage"><p>Opening the ferry board…</p></div>
+        <p id="notice" role="status"></p>
+      </section>
+      <details class="book" id="night">
+        <summary>Expert night shift · two worker seats</summary>
+        <div id="night-body"></div>
+      </details>
+      <details class="book" id="native">
+        <summary>Inside the real tool call · five gRPC runs</summary>
+        <div id="native-body"></div>
+      </details>
+      <details class="book" id="fan">
+        <summary>Expert lookout · what if an agent needs every tower?</summary>
+        <div>
+          <p>
+            An agent requests a reading from every shard and waits for all of
+            them. Each shard has a 1% chance of missing the bell. Set the number
+            of shards and compare two assumptions about their delays.
+          </p>
+          <label
+            >Towers in the group
+            <input
+              type="range"
+              id="shards"
+              min="1"
+              max="100"
+              value="20" /></label
+          ><output id="risk"></output>
+          <p>
+            Independent delays give the group more opportunities to encounter a
+            slow tower. If one fog bank always delays all of them together, the
+            whole group is late exactly when that fog appears. In the race, that
+            same shared fog also limits what a spare on the same canal can fix.
+          </p>
+        </div>
+      </details>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

@@ -318,5 +318,9 @@
   "guild.html": {
     "problem": "A support helper reports success even if it used yesterday’s data, retried a finished operation or changed the wrong account.",
     "transfer": "Write down the result the user should receive. Change one input, run two valid implementations and a deliberately faulty one, then check the receiver’s state on a fresh case."
+  },
+  "bellrelay.html": {
+    "problem": "A support agent needs a current read from a replicated inventory tool. A stalled replica can dominate the whole turn.",
+    "transfer": "Set a shared deadline, measure extra attempts and worker time, and check the returned revision. Test independent replicas separately from replicas that wait on the same dependency."
   }
 }

@@ -367,6 +367,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Tanuki Bell Relay', 'Race a spare tool read against a shared ferry deadline and a worker budget', 'Tanuki Bell Relay', 2,
+      ['Serving', 'Harnesses'], 'bellrelay.html#roof', () => Boolean(raw('miko-tanuki-relay-v1')?.winner));
     add('Find the ferry', 'Read a live tool observation before acting', 'Pawprint Bridge Guild', 0,
       ['Foundations', 'Evaluation'], 'guild.html#ferry', () => raw('miko-bridge-guild-v1/stamp/ferry')?.v === 1);
     add('Recover the parcel', 'Recover a committed delivery after a lost reply', 'Pawprint Bridge Guild', 1,
