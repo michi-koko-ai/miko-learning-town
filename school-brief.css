@@ -263,3 +263,22 @@ dialog .lesson-purpose {
 .other-first{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
 #find-components{margin-top:.25rem}
 .welcome-copy #bell-launch{background:transparent;color:#2c594a;padding:.25rem .12rem;box-shadow:none;border:0;text-decoration:underline;font-size:.88rem}
+
+.build-slip {
+  margin: .65rem 0;
+  padding: .55rem .8rem;
+  border-left: 3px solid #547c64;
+  background: #fff9e5;
+  color: #293f32;
+}
+.build-slip p { margin: .18rem 0; }
+
+@media (min-width: 761px) {
+  .first-bakery-art {
+    height: clamp(115px, 13vw, 165px);
+    margin-bottom: .9rem;
+    border: 1px solid #c4ac82;
+    border-radius: 10px;
+    background: url(assets/bakery-agent-school.webp) 70% 57% / cover;
+  }
+}

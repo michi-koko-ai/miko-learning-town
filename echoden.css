@@ -1,0 +1,558 @@
+:root {
+  color-scheme: light;
+  --ink: #2e273b;
+  --violet: #493c65;
+  --gold: #f5d8a1;
+  --paper: #fff9e9;
+  --line: #c3b094;
+  --rose: #843e57;
+  font:
+    17px/1.47 "Trebuchet MS",
+    ui-rounded,
+    system-ui,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: radial-gradient(
+    ellipse at top,
+    #45405e 0,
+    #2b2b47 46%,
+    #22233a 100%
+  );
+  min-height: 100vh;
+}
+a {
+  color: #603954;
+  text-underline-offset: 0.18em;
+}
+button,
+a,
+select {
+  touch-action: manipulation;
+}
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #b44b19;
+  outline-offset: 3px;
+}
+header {
+  border-bottom: 1px solid #d5c9af38;
+  color: var(--paper);
+}
+header,
+main {
+  max-width: 1080px;
+  margin: auto;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 15px 24px;
+}
+header img {
+  width: 31px;
+  height: 31px;
+}
+header a {
+  color: inherit;
+  text-decoration: none;
+}
+header > a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: bold;
+}
+nav {
+  display: flex;
+  gap: 20px;
+}
+main {
+  padding: 20px 24px 48px;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 6px;
+  top: 6px;
+  z-index: 10;
+  background: white;
+  padding: 8px;
+}
+.book-cover {
+  background: var(--paper);
+  border: 2px solid #ddbf9b;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  overflow: hidden;
+  box-shadow: 0 6px 0 #17182a;
+}
+.cover-copy {
+  padding: clamp(20px, 3vw, 40px);
+}
+.overline {
+  font-size: 0.77rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #75415c;
+}
+.cover-copy .overline,
+.floor-title .overline {
+  margin: 0;
+}
+.cover-art {
+  margin: 0;
+  min-height: 210px;
+  position: relative;
+}
+.cover-art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover-copy h1 {
+  font:
+    700 clamp(40px, 5vw, 69px)/0.99 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 12px 0;
+}
+.cover-copy p {
+  margin: 0.7rem 0;
+}
+.cta,
+button,
+select {
+  font: inherit;
+  font-weight: 700;
+}
+.cta,
+button {
+  border: 1.5px solid #8c715f;
+  border-radius: 10px;
+  box-shadow: 0 3px 0 #c4aa87;
+  background: #fff7df;
+  color: var(--ink);
+  padding: 9px 15px;
+  cursor: pointer;
+  display: inline-block;
+}
+.cta,
+.primary {
+  background: var(--violet);
+  color: white;
+  border-color: #302540;
+  box-shadow: 0 3px 0 #231e33;
+}
+.cta {
+  text-decoration: none;
+  margin-top: 6px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 5px;
+}
+button:hover,
+.cta:hover {
+  filter: brightness(1.07);
+}
+#dungeon,
+.reading {
+  margin-top: 20px;
+  border-radius: 18px;
+  background: #f7efd8;
+  border: 1px solid var(--line);
+}
+.game-head {
+  padding: 18px 22px;
+  background: #e8ddc3;
+  border-radius: 18px 18px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.game-head ol,
+.flow {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  padding: 0;
+}
+.game-head li {
+  font-size: 0.8rem;
+}
+.game-head li + li::before,
+.flow li + li::before {
+  content: "›";
+  margin-right: 10px;
+  color: #866749;
+}
+.game-head [aria-current] {
+  color: #652d47;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#board {
+  padding: 18px clamp(12px, 3vw, 30px) 6px;
+}
+.floor-title :is(h2, p),
+.card h3 {
+  margin: 4px 0 8px;
+}
+.floor-title h2 {
+  font:
+    700 clamp(27px, 3.4vw, 42px)/1.12 Georgia,
+    serif;
+}
+.floor-title p {
+  max-width: 780px;
+}
+.arena {
+  position: relative;
+  height: clamp(210px, 27vw, 300px);
+  overflow: hidden;
+  border-radius: 14px;
+  isolation: isolate;
+  margin: 16px 0;
+  border: 2px solid #5a475c;
+  background:
+    linear-gradient(0deg, #34273a85, transparent 75%),
+    url(assets/rain-bell-dojo.webp) center 65% / cover;
+}
+.nameplate,
+.beats,
+.clues,
+.effect {
+  position: absolute;
+  z-index: 2;
+  background: #29263eee;
+  color: #fff5db;
+  border: 1px solid #a68a70;
+  border-radius: 10px;
+  padding: 5px 11px;
+}
+.nameplate {
+  top: 10px;
+  left: 10px;
+}
+.nameplate small,
+.nameplate b {
+  display: block;
+}
+.nameplate small {
+  font-size: 0.7rem;
+  color: #ecd49e;
+}
+.beats {
+  top: 10px;
+  right: 10px;
+  font-size: 0.82rem;
+}
+.clues {
+  bottom: 9px;
+  right: 9px;
+  font-size: 0.8rem;
+}
+.kitten {
+  position: absolute;
+  bottom: 16%;
+  left: 7%;
+  width: min(20%, 135px);
+  aspect-ratio: 1;
+  background: 0 0/400% 100%;
+}
+.michi {
+  background-image: url(assets/michi-idle.webp);
+}
+.koko {
+  left: 26%;
+  width: min(18%, 115px);
+  background-image: url(assets/koko-idle.webp);
+}
+.spirit {
+  position: absolute;
+  right: 10%;
+  bottom: 15%;
+  height: 65%;
+  max-width: 45%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 3px #21172a90);
+  animation: float 2.4s ease-in-out infinite;
+}
+.effect {
+  left: 12%;
+  bottom: 5%;
+  background: #ffe3a4;
+  color: #452f3f;
+  font-weight: bold;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-5px) rotate(1deg);
+  }
+}
+.card,
+.reading {
+  background: var(--paper);
+  padding: clamp(12px, 2vw, 22px);
+  margin-bottom: 12px;
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.card p,
+.reading p {
+  margin: 0.5rem 0;
+}
+.flow {
+  padding: 10px 12px;
+  background: #efe5cc;
+  border-radius: 8px;
+}
+.flow li {
+  font-weight: 700;
+  font-size: 0.89rem;
+}
+.tracks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+.tracks section {
+  border: 1px solid #b3afa1;
+  background: #f3f2e6;
+  border-radius: 10px;
+  padding: 10px;
+}
+.tracks section + section {
+  background: #f5e6e8;
+  border-color: #cda7ae;
+}
+.tracks h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+.tracks :is(p, small) {
+  font-size: 0.82rem;
+}
+.tracks small,
+.receipt small {
+  display: block;
+}
+.tracks ol,
+.receipt {
+  padding-left: 1.4em;
+}
+.tracks li,
+.receipt li {
+  margin: 0.45em 0;
+}
+.verdict {
+  font-size: 0.84rem;
+}
+.results {
+  border-left: 3px solid #9a815a;
+  padding-left: 12px;
+  margin: 10px 0 18px;
+}
+.results details {
+  border-top: 1px solid #d4c4aa;
+}
+.results summary {
+  padding: 7px 2px;
+}
+.results summary b {
+  margin-right: 12px;
+}
+.results summary span {
+  font-size: 0.8rem;
+  color: #6d3652;
+}
+summary {
+  cursor: pointer;
+}
+.selectors {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.selectors label {
+  display: grid;
+  gap: 3px;
+  text-transform: capitalize;
+  font-size: 0.86rem;
+  font-weight: bold;
+}
+select {
+  border: 1px solid #84705a;
+  border-radius: 8px;
+  padding: 8px;
+  background: white;
+  color: var(--ink);
+}
+.card .flow + button,
+.card details + button {
+  margin-top: 12px;
+}
+.prize {
+  border: 1px solid #be9144;
+  background: #ffeab0;
+  padding: 14px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+.dialogue {
+  font-style: italic;
+}
+#message:not(:empty),
+#save-status:not(:empty) {
+  background: #fff0c4;
+  border-left: 4px solid #966232;
+  padding: 10px 14px;
+}
+#message:empty,
+#save-status:empty {
+  display: none;
+}
+.reading {
+  margin-top: 18px;
+}
+#dungeon,
+#game {
+  scroll-margin: 10px;
+}
+button,
+select,
+a,
+summary {
+  min-height: 32px;
+}
+button {
+  min-height: 44px;
+}
+@media (max-width: 680px) {
+  :root {
+    font-size: 16px;
+  }
+  header {
+    padding: 10px 14px;
+    align-items: flex-start;
+  }
+  nav {
+    gap: 4px 12px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+  }
+  main {
+    padding: 12px 10px 36px;
+  }
+  .book-cover {
+    grid-template-columns: 1fr;
+  }
+  .cover-art {
+    min-height: 145px;
+    grid-row: 1;
+  }
+  .cover-copy {
+    padding: 16px;
+  }
+  .cover-copy h1 {
+    font-size: 37px;
+  }
+  .game-head {
+    padding: 12px;
+    gap: 6px;
+  }
+  .game-head li,
+  .clues {
+    font-size: 0.74rem;
+  }
+  .tracks {
+    gap: 6px;
+  }
+  .tracks section {
+    padding: 7px;
+  }
+  .tracks ol {
+    padding-left: 1.15em;
+  }
+  .effect {
+    bottom: 22%;
+    left: 5%;
+    font-size: 0.82rem;
+  }
+  .floor-title p {
+    margin-bottom: 4px;
+  }
+  .clues {
+    left: 8px;
+    right: auto;
+  }
+  .arena {
+    height: 208px;
+  }
+  .results {
+    padding-left: 7px;
+  }
+  .kitten {
+    bottom: 17%;
+  }
+  .spirit {
+    right: 7%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.skill-slip {
+  border-left: 3px solid #9a815a;
+  padding-left: 10px;
+}
+.arena:has(.effect) .spirit {
+  animation:
+    answer-beat 0.48s ease-out,
+    float 2.4s 0.48s ease-in-out infinite;
+}
+@keyframes answer-beat {
+  35% {
+    transform: translateY(-8px) rotate(-3deg);
+    filter: drop-shadow(0 0 9px #ffd878);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arena:has(.effect) .spirit {
+    animation: none;
+  }
+}
