@@ -363,6 +363,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Evaluation'], 'ink.html#book', () => raw('miko-ink-dungeon-v1/stamp/book') === true);
     add('Forget-Me-Not Paper Shrine', 'Scoped forgetting, summary provenance and delayed memory writes', 'Forget-Me-Not Paper Shrine', 2,
       ['Memory', 'Harnesses'], 'shrine.html#shrine', () => raw('miko-shrine-v1/stamp/shrine') === true);
+    add('Rulebook Ryokan', 'Project instructions in Codex, Pi and Claude Code', 'Rulebook Ryokan', 1,
+      ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     return entries;
   }
   return { ranks, collect };

@@ -1,0 +1,311 @@
+body {
+  background: #f3eddd;
+  color: #343743;
+}
+header {
+  background: #3d4351;
+}
+.inn-head {
+  margin-bottom: 1.1rem;
+}
+.inn-head h1 {
+  font-size: clamp(2.6rem, 6vw, 4.9rem);
+  color: #454153;
+}
+.inn-head p:last-child {
+  font-size: 1.05rem;
+  max-width: 53rem;
+}
+.inn-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+.inn-explore,
+.inn-task,
+.inn-evidence {
+  border: 1px solid #b8aa90;
+  border-radius: 14px;
+  background: #fff9ea;
+  box-shadow: 0 2px 0 #b7a999;
+  overflow: hidden;
+}
+.inn-map {
+  position: relative;
+  aspect-ratio: 1.58;
+  background: #ccbaa3 url(assets/rulebook-ryokan.webp) center/cover;
+}
+.inn-map button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #fff1c8;
+  color: #4f3f33;
+  border: 2px solid #765f45;
+  border-radius: 9px;
+  box-shadow: 0 3px 0 #593d29;
+  font-weight: 850;
+  font-size: clamp(0.77rem, 1.4vw, 1rem);
+  padding: 0.28rem 0.5rem;
+  z-index: 2;
+}
+.inn-map [data-room='lobby'] {
+  left: 17%;
+  top: 67%;
+}
+.inn-map [data-room='kitchen'] {
+  left: 46%;
+  top: 64%;
+}
+.inn-map [data-room='pantry'] {
+  left: 69%;
+  top: 28%;
+}
+.inn-map [data-room='garden'] {
+  left: 86%;
+  top: 68%;
+}
+.inn-map [aria-pressed='true'] {
+  background: #47485d;
+  color: #fff6d6;
+  border-color: #f9d997;
+}
+.inn-map #inn-cat {
+  position: absolute;
+  pointer-events: none;
+  width: clamp(17px, 4%, 27px);
+  aspect-ratio: 1;
+  transform: translate(-50%, 50%);
+  border: 2px solid #fff2aa;
+  border-radius: 50%;
+  background: #fff4d6 url(assets/paw.png) center/74% no-repeat;
+  transition:
+    top 0.4s,
+    left 0.4s;
+  filter: drop-shadow(0 2px 1px #453629);
+}
+.inn-task,
+.inn-evidence,
+.inn-shelf {
+  padding: clamp(0.8rem, 2vw, 1.25rem);
+}
+.inn-shelf h2,
+.inn-task h2,
+.inn-evidence h2 {
+  margin: 0.15rem 0 0.55rem;
+  color: #514252;
+}
+.inn-task h3,
+.inn-evidence h3 {
+  margin: 0.3rem 0;
+  color: #574953;
+}
+.inn-evidence {
+  margin-top: 1rem;
+}
+.inn-board p,
+.inn-evidence p {
+  line-height: 1.45;
+}
+.inn-bag {
+  background: #eee4cf;
+  border: 1px dashed #a48b67;
+  border-radius: 9px;
+  padding: 0.62rem 0.75rem;
+  margin: 0.7rem 0;
+}
+.inn-bag p {
+  margin: 0.2rem 0;
+  font-size: 0.86rem;
+}
+.inn-bag ol {
+  margin: 0.45rem 0 0;
+  padding-left: 1.55rem;
+}
+.inn-bag li {
+  margin: 0.22rem 0;
+}
+.inn-board button,
+.inn-evidence summary,
+.inn-evidence select {
+  cursor: pointer;
+}
+.inn-card {
+  display: block;
+  width: 100%;
+  margin: 0.4rem 0;
+  padding: 0.55rem 0.72rem;
+  text-align: left;
+  border: 1px solid #bfaa82;
+  border-left: 4px solid #ba814b;
+  border-radius: 7px;
+  background: #fff2d5;
+  color: #483e35;
+}
+.inn-card strong,
+.inn-card small {
+  display: block;
+}
+.inn-card small {
+  line-height: 1.3;
+  font-size: 0.84rem;
+}
+.inn-card[aria-pressed='true'] {
+  color: #2e392b;
+  background: #dae2cd;
+  border-color: #829973;
+}
+.inn-button {
+  font: inherit;
+  font-weight: 800;
+  background: #55516c;
+  color: #fff6df;
+  border: 1px solid #474056;
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  margin: 0.2rem 0.3rem 0.15rem 0;
+}
+.inn-button.light {
+  background: #f3e6ca;
+  color: #514634;
+  border-color: #b39e7b;
+}
+.inn-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.inn-evidence label,
+.inn-evidence summary {
+  font-weight: 750;
+}
+.inn-evidence select {
+  font: inherit;
+  border: 1px solid #a58f74;
+  background: #fff4d9;
+  border-radius: 6px;
+  padding: 0.25rem 0.4rem;
+}
+.inn-evidence details {
+  margin: 0.6rem 0;
+}
+.inn-row {
+  padding: 0.4rem 0.55rem;
+  margin: 0.4rem 0;
+  background: #f4ecdb;
+  border-radius: 7px;
+}
+.inn-row small {
+  display: block;
+}
+.inn-row code,
+.inn-board code,
+.inn-evidence code {
+  overflow-wrap: anywhere;
+}
+.inn-task #inn-feedback {
+  font-weight: 750;
+  color: #784d35;
+}
+.inn-task #inn-feedback:empty {
+  display: none;
+}
+.inn-bag li code {
+  font-size: 0.84rem;
+}
+.inn-evidence a {
+  color: #45486c;
+}
+.inn-task button:focus-visible,
+.inn-map button:focus-visible,
+.inn-card:focus-visible {
+  outline: 3px solid #b24a57;
+  outline-offset: 2px;
+}
+.inn-token {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  background: #f6d6ac;
+  border: 2px double #ba854c;
+  border-radius: 16px;
+  color: #674229;
+  font-weight: 800;
+}
+@media (max-width: 720px) {
+  .inn-board {
+    grid-template-columns: 1fr;
+  }
+  .inn-map {
+    aspect-ratio: 1.93;
+  }
+  .inn-task h2 {
+    font-size: 1.6rem;
+  }
+  .inn-shelf,
+  .inn-task {
+    padding: 0.8rem;
+  }
+  .inn-shelf h2 {
+    font-size: 1.25rem;
+  }
+  .inn-card {
+    margin: 0.22rem 0;
+  }
+  .inn-head h1 {
+    font-size: 2.6rem;
+  }
+}
+@media (max-width: 720px) {
+  .inn-board {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: stretch;
+    padding: 0.75rem;
+    background: #fff9ea;
+    border: 1px solid #b8aa90;
+    border-radius: 14px;
+  }
+  .inn-explore,
+  .inn-task {
+    display: contents;
+  }
+  #inn-leg {
+    order: 0;
+    margin: 0;
+  }
+  #inn-title {
+    order: 1;
+    margin: 0;
+  }
+  #inn-story {
+    order: 2;
+    margin: 0.1rem 0 0.35rem;
+  }
+  .inn-map {
+    order: 3;
+    border-radius: 9px;
+  }
+  .inn-shelf {
+    order: 4;
+    padding: 0.3rem 0;
+  }
+  #read-action {
+    order: 5;
+  }
+  .inn-bag {
+    order: 6;
+    margin: 0.2rem 0;
+  }
+  #inn-actions {
+    order: 7;
+  }
+  #inn-feedback {
+    order: 8;
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inn-map #inn-cat {
+    transition: none;
+  }
+}

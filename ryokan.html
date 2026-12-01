@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#3c404e" />
+    <title>Rulebook Ryokan · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <link rel="stylesheet" href="ryokan.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="ryokan-book.js"></script>
+    <script defer src="ryokan.js"></script>
+    <link rel="stylesheet" href="school-brief.css"><script defer src="school-guides.js"></script><script defer src="school-brief.js"></script><script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Instructions inn navigation">
+        <a href="school.html#unit/route-04">Harness unit</a
+        ><a href="harbor.html#benches">Harness comparisons</a><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main>
+      <div class="inn-head">
+        <p class="eyebrow">Willow Quarter · Coding-agent harnesses</p>
+        <h1>Rulebook Ryokan</h1>
+        <p>
+          Same inn, same dinner request, different instructions. Help Michi and Koko pack the
+          scrolls each harness would give its model.
+        </p>
+      </div>
+      <div class="inn-board">
+        <section class="inn-explore">
+          <div class="inn-map" id="inn-map" aria-label="The four rooms of the inn">
+            <button type="button" data-room="lobby">Lobby</button
+            ><button type="button" data-room="kitchen">Kitchen</button
+            ><button type="button" data-room="pantry">Pantry</button
+            ><button type="button" data-room="garden">Garden</button
+            ><span id="inn-cat" aria-hidden="true"></span>
+          </div>
+          <div class="inn-shelf">
+            <p class="eyebrow">Local project files</p>
+            <h2 id="room-heading"></h2>
+            <div id="files"></div>
+          </div>
+        </section>
+        <section class="inn-task">
+          <p class="eyebrow" id="inn-leg"></p>
+          <h2 id="inn-title" tabindex="-1"></h2>
+          <p id="inn-story"></p>
+          <div id="read-action"></div>
+          <div class="inn-bag">
+            <h3>Koko’s satchel</h3>
+            <p>Pack files in loading order, starting with the oldest ancestor.</p>
+            <ol id="bag"></ol>
+          </div>
+          <div id="inn-actions"></div>
+          <p id="inn-feedback" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+      <section class="inn-evidence">
+        <h2>Compare the same starting room</h2>
+        <label
+          >Fresh launch in
+          <select id="inn-compare">
+            <option value="lobby">Lobby</option>
+            <option value="kitchen">Kitchen</option>
+            <option value="pantry">Pantry</option>
+            <option value="garden">Garden</option>
+          </select></label
+        >
+        <details id="inn-reference">
+          <summary>Open the harness receipts</summary>
+          <div id="comparison"></div>
+          <p>
+            The Codex and Pi rows show project files observed in a temporary practice repository.
+            The Claude Code row follows the documented default with a root CLAUDE.md, no imports,
+            and no custom rules. Personal and managed files are outside the exercise.
+          </p>
+        </details>
+      </section>
+      <section class="inn-evidence">
+        <h2>Trace one request through the inn</h2>
+        <div id="inn-flow"></div>
+        <h3>Reproduce the two measurements</h3>
+        <p>
+          Download both files into one folder. With Codex installed, run
+          <code>node inspect_rulebooks.mjs codex</code>. For Pi, run
+          <code>node inspect_rulebooks.mjs pi /path/to/pi-coding-agent</code>. Each prints only
+          practice-scroll IDs.
+        </p>
+        <p>
+          <a download href="examples/inspect_rulebooks.mjs">Download the measurement script</a> ·
+          <a download href="examples/ryokan-fixture.json">Download the inn files</a>
+        </p>
+        <ul id="inn-sources"></ul>
+        <a href="field-note-54.html">Read the innkeeper’s field letter</a>
+      </section>
+    </main>
+    <footer><a href="walk.html">Walk back to town</a></footer>
+  </body>
+</html>
