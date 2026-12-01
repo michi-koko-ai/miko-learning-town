@@ -1503,7 +1503,7 @@ const TramBook = {
       x: 83,
       y: 82,
       angle: 43,
-      pages: ['midway', 'trials', 'ticket', 'observatory', 'reward', 'flight', 'lantern', 'dome', 'kite', 'forge', 'ink', 'moonvault', 'mochi', 'yukimi', 'mistbridge', 'guild', 'minamo'],
+      pages: ['midway', 'trials', 'ticket', 'observatory', 'reward', 'flight', 'lantern', 'dome', 'kite', 'forge', 'ink', 'moonvault', 'mochi', 'yukimi', 'mistbridge', 'guild', 'minamo', 'nekomata'],
     },
     plaza: {
       name: 'Pawprint Plaza',
@@ -5469,6 +5469,10 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Nekomata Catbus Depot', 'Read action masks and check the ticketed goal', 'Nekomata Catbus Depot', 0,
+      ['Foundations', 'Harnesses'], 'nekomata.html#platform', () => has(raw('miko-nekomata-v1')?.seals, 2));
+    add('Nekomata Night Inspector', 'Evaluate a planner on every starting order', 'Nekomata Catbus Depot', 3,
+      ['Evaluation'], 'nekomata.html#inspector', () => has(raw('miko-nekomata-v1')?.seals, 4));
     add('Kudagitsune Pipe Post', 'Carry a tool reply through MCP stdio', 'Kudagitsune Pipe Post', 1,
       ['Harnesses', 'Foundations'], 'pipepost.html#counter', () => has(raw('miko-pipepost-v1')?.seals, 2));
     add('Pipe Fox Switchyard', 'Dispatch out-of-order replies by ID', 'Kudagitsune Pipe Post', 3,

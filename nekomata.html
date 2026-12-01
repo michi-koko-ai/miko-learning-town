@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#173e45" />
+    <meta
+      name="description"
+      content="Drive Michi’s bus through a five-by-five Japanese cat town. Learn action masks, goal checks and planning with Koko’s ticket."
+    />
+    <title>Nekomata Catbus Depot · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="nekomata.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=110"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html#at/nekomata.html%23platform">‹ Town streets</a
+      ><a href="school.html#unit/route-06">Planning course ↗</a>
+    </header>
+    <main>
+      <section class="arrival">
+        <div class="sign">
+          <small>Willow Valley Bus Service</small>
+          <h1>Nekomata <br />Catbus Depot</h1>
+          <p>
+            Koko’s ticket says <b>Green Tea House</b>. The doors open at Red
+            Bakery too. Help Michi get her to the stop she asked for.
+          </p>
+          <a href="#cab" class="primary" id="start">Take the wheel ↓</a>
+        </div>
+        <img
+          src="assets/nekomata-depot.webp"
+          width="1280"
+          height="720"
+          alt="Michi welcomes Koko aboard a mint-green bus beside a stone bridge. Koko carries the green leaf ticket."
+        />
+      </section>
+      <section class="primer">
+        <div>
+          <small>Your first driving lesson</small>
+          <h2>Which actions can my agent take right now?</h2>
+          <p>
+            An <b>action mask</b> lists the controls that can work in the
+            current state. When Koko waits across the street, Board is dark.
+            Move beside her and it lights up. The planner also needs her
+            destination to decide where to take her.
+          </p>
+        </div>
+        <figure>
+          <figcaption>One turn in the harness</figcaption>
+          <ol>
+            <li>Read the location and ticket</li>
+            <li>Check available actions</li>
+            <li>Choose and run a move</li>
+            <li>Observe who is on board</li>
+          </ol>
+        </figure>
+      </section>
+      <section id="cab" tabindex="-1">
+        <nav id="shifts" aria-label="Depot shifts"></nav>
+        <div class="head">
+          <div>
+            <small id="rank">First shift</small>
+            <h2 id="title" tabindex="-1">Meet Koko at Red Bakery</h2>
+          </div>
+          <b id="stamps">0 / 5 punches</b>
+        </div>
+        <p id="task">Find her stop and ring the boarding bell.</p>
+        <div class="cockpit">
+          <section class="street-panel" aria-label="Bus route">
+            <div class="map-top">
+              <b>Valley street map</b><span id="meter"></span>
+            </div>
+            <div
+              id="map"
+              role="img"
+              aria-label="A five by five street map."
+            ></div>
+            <p class="legend">
+              <span>R · Red Bakery</span> <span>G · Green Tea House</span>
+              <span>Y · Yellow Inn</span> <span>B · Blue Pier</span>
+            </p>
+            <p id="ticket"></p>
+          </section>
+          <section class="dash" aria-label="Driver controls">
+            <div id="lesson"></div>
+            <div id="controls"></div>
+            <p id="feedback" aria-live="polite" role="status"></p>
+            <div id="next"></div>
+          </section>
+        </div>
+      </section>
+      <div data-lesson-guide></div>
+      <details class="manual">
+        <summary>Open the conductor’s handbook</summary>
+        <p>
+          The three drivers use explicit rules. You can inspect every choice
+          without a model account. The street map, door controls, rewards and
+          ending conditions come from Gymnasium’s deterministic Taxi-v4
+          environment. Its 500 encoded states each have six actions. The initial
+          passenger and destination differ on all 300 possible starting orders.
+        </p>
+        <p>
+          On a real support desk, an enabled appointment tool tells the harness
+          it can make a booking. The customer’s requested date tells the agent
+          which booking would fulfill the goal.
+        </p>
+        <p>
+          <code>uv run nekomata_depot.py</code> recreates the town’s driving
+          data, checks 3,000 transitions against the environment and evaluates
+          three drivers on every starting order.
+        </p>
+        <p>
+          <a href="examples/nekomata_depot.py" download
+            >Download the Python depot</a
+          >
+          ·
+          <a href="examples/nekomata-streets.json"
+            >Inspect its streets and runs</a
+          >
+          ·
+          <a href="field-note-110.html"
+            >Research, courses and worked examples</a
+          >
+        </p>
+      </details>
+      <footer>
+        <a href="walk.html?lesson=workbench">Build Koko’s first agent</a
+        ><a href="walk.html#at/nekomata.html%23inspector"
+          >Find the night inspector in town</a
+        >
+      </footer>
+    </main>
+    <script type="module" src="nekomata.mjs"></script>
+  </body>
+</html>
