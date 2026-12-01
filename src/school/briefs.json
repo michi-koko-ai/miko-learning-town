@@ -1969,5 +1969,14 @@
     "goal": "Explain how a language model predicts and how an agent checks the world",
     "area": "Token Teahouse",
     "level": 0
+  },
+  "origami.html#pier": {
+    "problem": "Koko’s ferry messages are in order, but reusing one chat format when switching models can give the next assistant turn the wrong boundary.",
+    "mechanism": "Apply the target model’s chat template, inspect its token IDs and choose whether to start a reply or continue a draft.",
+    "example": "After “Plum Pier.” Zephyr adds an assistant header and goes from 40 to 47 IDs. The pinned Mistral template already opens the reply after its instruction boundary and stays at 28.",
+    "name": "Origami Ferry",
+    "goal": "Turn chat messages into the input a particular model expects",
+    "area": "Origami Ferry",
+    "level": 1
   }
 }

@@ -170,5 +170,9 @@
   "teahouse.html": {
     "problem": "An assistant can predict a plausible package status without any evidence about this specific delivery.",
     "transfer": "Use training patterns to propose a next step. Let the support agent read the current carrier record before it claims a parcel arrived."
+  },
+  "origami.html": {
+    "problem": "A local chat agent changes model and starts continuing the user’s words or opening an extra assistant turn.",
+    "transfer": "When moving a harness between local inference engines, reproduce a fixed conversation with the pinned tokenizer and compare the actual input IDs before measuring response quality."
   }
 }

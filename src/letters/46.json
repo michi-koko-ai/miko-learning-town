@@ -1,0 +1,21 @@
+{
+  "example": "Koko tells the assistant “Plum Pier.” The same three turns need different folds to reach two local models.",
+  "stages": [
+    {
+      "label": "Arrange turns",
+      "detail": "Keep the user request, assistant question and user clarification in order."
+    },
+    {
+      "label": "Fold for model",
+      "detail": "A new assistant header takes Zephyr from 40 to 47 token IDs. The pinned Mistral template stays at 28."
+    },
+    {
+      "label": "Inspect IDs",
+      "detail": "Direct Mistral tokenization has one beginning ID. Adding special tokens again yields two leading 1s."
+    },
+    {
+      "label": "Continue draft",
+      "detail": "Continuing Zephyr’s partial “One ticket for” leaves the final assistant message open."
+    }
+  ]
+}

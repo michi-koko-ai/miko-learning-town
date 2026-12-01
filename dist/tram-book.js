@@ -16,7 +16,7 @@ const TramBook = {
       x: 79,
       y: 24,
       angle: -43,
-      pages: ['harbor', 'maker', 'costume', 'orchard', 'signal', 'cinema', 'jelly', 'radio', 'puppet', 'newsroom', 'bazaar', 'onsen', 'koi', 'lake'],
+      pages: ['harbor', 'maker', 'costume', 'orchard', 'signal', 'cinema', 'jelly', 'radio', 'puppet', 'newsroom', 'bazaar', 'onsen', 'koi', 'lake', 'origami'],
     },
     fair: {
       name: 'Lantern Fair',

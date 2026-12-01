@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[46 · One ticket, two folds](46-one-ticket-two-folds.md) follows one ferry conversation through two real chat tokenizers.
+
 [45 · The kettle that changed its answer](45-the-kettle-that-changed-its-answer.md) follows a next-word prediction into a shop where the stock changes between guests.
 
 [44 · The gate that admitted zero cats](44-the-gate-that-admitted-zero-cats.md) shows why two repairs pass the reported case and only one preserves the moon gate’s old rules.

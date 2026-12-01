@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#243e4e" />
+    <title>Origami Ferry · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <link rel="stylesheet" href="origami.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="origami-tapes.js"></script>
+    <script defer src="origami-folds.js"></script>
+    <script defer src="origami.js"></script>
+    <link rel="stylesheet" href="school-brief.css"><script defer src="school-guides.js"></script><script defer src="school-brief.js"></script><script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Ferry navigation">
+        <a href="school.html#unit/route-04">Harness unit</a
+        ><a href="teahouse.html#counter">Token Teahouse</a><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main>
+      <section class="pier-cover">
+        <div>
+          <span class="eyebrow">Harness Harbor · Intermediate</span>
+          <h1>Origami Ferry</h1>
+          <p>
+            Fold a conversation into a paper boat with Michi. Koko will steer it through three
+            lantern gates to Plum Pier.
+          </p>
+          <button type="button" id="board">Board the ferry ↓</button>
+        </div>
+      </section>
+      <section id="workshop" class="pier-panel" aria-labelledby="phase-title">
+        <p id="phase" class="eyebrow"></p>
+        <h2 id="phase-title" tabindex="-1">Fold the conversation</h2>
+        <div id="play"></div>
+        <p id="notice" aria-live="polite" role="status"></p>
+      </section>
+      <details class="pier-panel">
+        <summary>Follow a request through the harness</summary>
+        <div id="process"></div>
+      </details>
+      <section class="pier-panel">
+        <h2>Try the real tokenizers</h2>
+        <p>
+          Chat software stores messages with a role and content. For a local model, its harness can
+          pass those records to a model-specific template. A tokenizer turns the formatted text into
+          numerical IDs. This ferry checks your folds against outputs from the two pinned
+          tokenizers. Model generation is a later step.
+        </p>
+        <p>
+          Run the same ferry conversation on your computer. The example downloads tokenizer files
+          and prints both the text and the IDs.
+          <a download href="examples/fold_chat_ribbon.py">Download the Python example</a>
+        </p>
+        <pre><code>uv run fold_chat_ribbon.py zephyr start
+uv run fold_chat_ribbon.py mistral start
+uv run fold_chat_ribbon.py zephyr continue</code></pre>
+        <p>
+          Use the
+          <a href="https://huggingface.co/learn/agents-course/en/unit1/messages-and-special-tokens"
+            >Agents Course lesson on messages</a
+          >
+          for the role vocabulary. The
+          <a href="https://huggingface.co/docs/transformers/en/chat_templating"
+            >Transformers chat-template guide</a
+          >
+          covers generation prompts, continuing the last message, and special tokens. Inspect the
+          pinned source for
+          <a
+            href="https://huggingface.co/HuggingFaceH4/zephyr-7b-beta/blob/892b3d7a7b1cf10c7a701c60881cd93df615734c/tokenizer_config.json"
+            >Zephyr</a
+          >
+          and
+          <a
+            href="https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.1/blob/b1e7b9fc50d01ccbe4a30510386aba6f6adb1806/chat_template.jinja"
+            >Mistral Instruct v0.1</a
+          >.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="school.html#unit/route-04">Return to my study unit</a
+      ><a href="field-note-46.html">Read the ferry letter</a>
+    </footer>
+  </body>
+</html>

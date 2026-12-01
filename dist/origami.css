@@ -1,0 +1,281 @@
+body {
+  background: #faf2e2;
+  color: #253d3c;
+}
+header,
+footer {
+  background: #273f49;
+}
+.pier-cover {
+  background:
+    linear-gradient(90deg, #162e3af5, #203747d6 28%, transparent 63%),
+    url(assets/harness-harbor.webp) center 45% / cover;
+  min-height: clamp(265px, 30vw, 395px);
+  border: 3px solid #aa9277;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  padding: clamp(18px, 4vw, 54px);
+  color: #fff3d0;
+  box-shadow: 0 5px #dfcfb4;
+}
+.pier-cover > div {
+  max-width: 38%;
+}
+.pier-cover h1 {
+  font-size: clamp(2.9rem, 5.9vw, 5rem);
+  letter-spacing: -0.025em;
+}
+.pier-cover .eyebrow {
+  color: #ffd595;
+}
+.pier-cover button,
+.pier-panel button {
+  background: #315965;
+  color: #fff8df;
+  border-color: #365461;
+}
+.pier-panel {
+  background: #fff9eb;
+  border: 2px solid #c2af8d;
+  border-radius: 16px;
+  box-shadow: 0 3px #e1d2b8;
+  padding: clamp(15px, 2.6vw, 32px);
+  margin: 1.1rem 0;
+  scroll-margin: 1rem;
+}
+.pier-panel h2 {
+  font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+}
+.pier-panel details,
+.pier-panel p {
+  margin: 0.65rem 0;
+}
+.pier-panel summary {
+  font-weight: 850;
+  cursor: pointer;
+}
+.pier-panel pre {
+  border-radius: 9px;
+  background: #233d45;
+  color: #fff6d7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0.75rem;
+  font-size: 0.91rem;
+}
+.pier-panel .description {
+  font-size: 1.08rem;
+}
+.fold-actions,
+.pockets,
+.manifest-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.7rem 0;
+}
+.pier-panel button:disabled {
+  background: #ebe2cd;
+  color: #766b58;
+  border-color: #b8ac92;
+  cursor: default;
+}
+.pockets button {
+  background: #fff2c9;
+  border: 2px dashed #9d7852;
+  color: #453c32;
+  min-width: 135px;
+  text-align: left;
+}
+.pockets button small {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.thread {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0.9rem 0;
+}
+.fold {
+  min-height: 72px;
+  border: 2px dashed #b6a78b;
+  border-radius: 8px;
+  background: #f8ecd3;
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem 0.65rem;
+}
+.fold b {
+  color: #76532d;
+  font-size: 0.79rem;
+}
+.fold.full {
+  border-style: solid;
+  background: #e2ebd9;
+}
+.hint {
+  padding: 0.58rem 0.8rem;
+  border-inline-start: 4px solid #6c8d85;
+  background: #e9f0df;
+}
+.ink-table {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 0.6rem;
+}
+.ink-table article {
+  border: 1px solid #c9b899;
+  border-radius: 11px;
+  padding: 0.65rem 0.8rem;
+  min-width: 0;
+}
+.ink-table h3 {
+  font-size: 1.18rem;
+  margin: 0;
+}
+.ink-table pre {
+  margin-bottom: 0;
+}
+.harbor-water {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 32%, #f6ffef62 32.3% 33%, transparent 33.5% 34%),
+    linear-gradient(100deg, #acc6ba, #83b5bb 65%, #789fa7);
+  border: 3px solid #756c55;
+  border-radius: 13px;
+  display: grid;
+  grid-template-columns: 23% 1fr;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.55rem;
+  min-height: 210px;
+}
+.gate-row {
+  display: contents;
+}
+.harbor-water button {
+  grid-column: 2;
+  background: #ffefc7;
+  color: #3f4439;
+  border: 2px solid #746448;
+  text-align: left;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.harbor-water button[aria-pressed='true'] {
+  border-color: #294f56;
+  background: #fdce77;
+  color: #352d25;
+  box-shadow: 0 0 0 2px #fff4d3;
+}
+.gate-berth {
+  grid-column: 1;
+  position: relative;
+  min-height: 52px;
+  display: grid;
+  place-items: center;
+}
+.paper-boat {
+  display: inline-block;
+  position: relative;
+  width: clamp(54px, 8vw, 105px);
+  aspect-ratio: 1.8;
+  background: linear-gradient(32deg, #f6b4a1 0 44%, #ffd8bb 45% 66%, #f1aa83 67%);
+  clip-path: polygon(0 44%, 30% 49%, 46% 7%, 62% 47%, 100% 34%, 77% 91%, 22% 95%);
+  animation: bob 2s ease-in-out infinite alternate;
+}
+.gate-berth.sailing .paper-boat {
+  animation: sail 0.32s ease-in-out;
+}
+.gate-berth.bump .paper-boat {
+  animation: bump 0.3s ease-in-out;
+}
+.seal {
+  border: 2px dashed #9b855e;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  background: #f8ebcc;
+}
+.pier-panel #notice {
+  font-weight: 850;
+  color: #68491c;
+}
+.manifest-tabs button[aria-pressed='true'] {
+  background: #f5ce7c;
+  color: #352f27;
+}
+.pier-panel a {
+  font-weight: 850;
+}
+#play table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.8rem 0;
+}
+#play td,
+#play th {
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #d8cbb0;
+}
+@keyframes bob {
+  to {
+    translate: 0 -3px;
+    rotate: 3deg;
+  }
+}
+@keyframes sail {
+  to {
+    translate: 75% -2px;
+  }
+}
+@keyframes bump {
+  50% {
+    translate: 8px 0;
+    rotate: -8deg;
+  }
+}
+@media (max-width: 650px) {
+  .pier-cover {
+    min-height: 340px;
+    align-items: end;
+    background-image:
+      linear-gradient(0deg, #17343bf5 1%, #17343be5 30%, transparent 73%),
+      url(assets/harness-harbor.webp);
+  }
+  .pier-cover > div {
+    max-width: 100%;
+  }
+  .pockets button {
+    min-width: 0;
+    flex: 1 1 95px;
+  }
+  .thread {
+    gap: 0.25rem;
+  }
+  .fold {
+    padding: 0.35rem;
+    font-size: 0.91rem;
+  }
+  .ink-table {
+    grid-template-columns: 1fr;
+  }
+  .harbor-water {
+    min-height: 225px;
+  }
+  .pier-cover h1 {
+    font-size: 2.8rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper-boat,
+  .gate-berth.sailing .paper-boat,
+  .gate-berth.bump .paper-boat {
+    animation: none;
+  }
+}

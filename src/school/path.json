@@ -221,6 +221,18 @@
       "type": "author lecture",
       "url": "https://www.youtube.com/watch?v=PaCmpygFfXo",
       "learn": "Watch Karpathy build a character-level bigram language model from counts and then from a neural network."
+    },
+    "hf_template": {
+      "title": "Chat templates for language models",
+      "type": "official documentation",
+      "url": "https://huggingface.co/docs/transformers/en/chat_templating",
+      "learn": "Inspect role serialization, assistant generation prompts, final-message continuation and the token IDs given to a local model."
+    },
+    "sclar_format": {
+      "title": "Quantifying language models’ sensitivity to spurious features in prompt design",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2310.11324",
+      "learn": "Distinguish exact prompt serialization from measuring how meaning-preserving formatting affects task performance."
     }
   },
   "units": [
@@ -400,8 +412,14 @@
         "claude_loop",
         "codex_cli",
         "codex_loop",
-        "openai_sdk"
-      ]
+        "openai_sdk",
+        "hf_template",
+        "sclar_format"
+      ],
+      "lab": {
+        "url": "origami.html#pier",
+        "title": "Fold a conversation aboard Origami Ferry"
+      }
     },
     {
       "id": "route-05",

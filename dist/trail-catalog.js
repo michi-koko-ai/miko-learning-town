@@ -349,6 +349,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Evaluation'], 'forge.html#gate', () => raw('miko-forge-v1/stamp/gate') === true);
     add('Koko’s Token Teahouse', 'Next-token prediction, training examples and live tool observations', 'Token Teahouse', 0,
       ['Foundations', 'Harnesses'], 'teahouse.html#counter', () => raw('miko-tea-v1/stamp/counter') === true);
+    add('Origami Ferry', 'Chat templates, control tokens and reply boundaries', 'Origami Ferry', 1,
+      ['Harnesses', 'Serving'], 'origami.html#pier', () => raw('miko-origami-v1/stamp/pier') === true);
     return entries;
   }
   return { ranks, collect };
