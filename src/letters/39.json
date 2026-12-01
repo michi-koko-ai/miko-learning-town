@@ -1,0 +1,17 @@
+{
+  "example": "At E the search inspects A at distance squared 4 and B at 9. With width one, A stays and B drops. With width three, B later opens the only bridge to N at 0.01.",
+  "stages": [
+    {
+      "label": "Enter",
+      "detail": "Start at E with a candidate frontier, a bounded best set and a visited set."
+    },
+    {
+      "label": "Expand",
+      "detail": "Pop the nearest frontier entry. Consider unseen neighbors and retain competitive candidates."
+    },
+    {
+      "label": "Finish",
+      "detail": "Stop when the nearest frontier entry is farther than the worst retained item, or when the frontier empties."
+    }
+  ]
+}

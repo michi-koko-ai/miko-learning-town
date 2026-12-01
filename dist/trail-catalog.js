@@ -323,6 +323,11 @@ const TownTrail = (() => {
         ['Serving', 'Harnesses'], 'bento.html#' + id,
         () => raw('miko-bento-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(VectorBook)) {
+      add(room.name, room.topic, 'Firefly Vector Terraces', ranks.indexOf(room.rank),
+        ['Memory', 'Evaluation'], 'vector.html#' + id,
+        () => raw('miko-vector-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };

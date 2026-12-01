@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "design": "v1-112",
+  "commands": [
+    "go:L",
+    "step",
+    "step",
+    "step",
+    "step",
+    "right",
+    "left",
+    "go:L",
+    "step",
+    "use",
+    "go:Tea",
+    "step",
+    "step",
+    "step",
+    "step",
+    "step",
+    "step",
+    "use",
+    "go:L",
+    "step",
+    "step",
+    "step",
+    "step",
+    "step",
+    "step",
+    "use",
+    "go:R",
+    "step",
+    "step",
+    "step",
+    "step",
+    "step",
+    "step",
+    "use",
+    "go:Tea",
+    "step",
+    "step",
+    "step",
+    "step",
+    "step",
+    "step",
+    "use",
+    "go:E",
+    "step",
+    "step",
+    "use",
+    "go:A",
+    "step",
+    "step",
+    "step",
+    "use",
+    "go:C",
+    "step",
+    "step",
+    "step",
+    "use",
+    "go:Tea",
+    "step",
+    "step",
+    "step",
+    "step",
+    "use",
+    "rank:N",
+    "rank:N",
+    "rank:N",
+    "refill",
+    "rank:C",
+    "go:E",
+    "step",
+    "step",
+    "use",
+    "go:A",
+    "step",
+    "step",
+    "step",
+    "use",
+    "go:C",
+    "step",
+    "step",
+    "step",
+    "use",
+    "go:B",
+    "step",
+    "step",
+    "step",
+    "step",
+    "step",
+    "step",
+    "step",
+    "step",
+    "step",
+    "use",
+    "go:N",
+    "step",
+    "step",
+    "step",
+    "use",
+    "go:Tea",
+    "step",
+    "step",
+    "step",
+    "step",
+    "use",
+    "rank:A",
+    "red:empty",
+    "red:C",
+    "go:Bell",
+    "step",
+    "step",
+    "use",
+    "record:suppress"
+  ],
+  "wards": [
+    "Coarse moon",
+    "Frontier moon",
+    "Revision moon"
+  ],
+  "experiments": [
+    {
+      "kind": "IVFFlat",
+      "probes": 1,
+      "lists": [
+        "L"
+      ],
+      "winner": "P",
+      "visited": 1
+    },
+    {
+      "kind": "IVFFlat",
+      "probes": 2,
+      "lists": [
+        "L",
+        "R"
+      ],
+      "winner": "X",
+      "visited": 2
+    },
+    {
+      "kind": "layer",
+      "ef": 1,
+      "expanded": [
+        "E",
+        "A",
+        "C"
+      ],
+      "candidates": [
+        "C"
+      ],
+      "uniqueDistances": 4
+    },
+    {
+      "kind": "rerank",
+      "ef": 1,
+      "candidates": [
+        "C"
+      ],
+      "ranked": [
+        "C"
+      ],
+      "candidateRecall": 0,
+      "finalRecall": 0
+    },
+    {
+      "kind": "layer",
+      "ef": 3,
+      "expanded": [
+        "E",
+        "A",
+        "C",
+        "B",
+        "N"
+      ],
+      "candidates": [
+        "N",
+        "C",
+        "A"
+      ],
+      "uniqueDistances": 5
+    },
+    {
+      "kind": "rerank",
+      "ef": 3,
+      "candidates": [
+        "N",
+        "C",
+        "A"
+      ],
+      "ranked": [
+        "A",
+        "N",
+        "C"
+      ],
+      "candidateRecall": 1,
+      "finalRecall": 0
+    }
+  ],
+  "events": [
+    {
+      "kind": "filter",
+      "post": [],
+      "scoped": "C"
+    },
+    {
+      "kind": "fetch",
+      "id": "m17",
+      "indexRevision": 7,
+      "state": "unavailable"
+    },
+    {
+      "kind": "answer",
+      "state": "unavailable"
+    }
+  ],
+  "footsteps": 68,
+  "won": true
+}

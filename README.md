@@ -4,6 +4,8 @@
 
 Begin on a sunny street with Michi and Koko. Every learning stop has an address and a primary concept. Visit the houses, walk across the river bridges and follow the four districts from beginner to expert.
 
+[Walk the Firefly Vector Terraces](https://michi-koko-ai.github.io/miko-learning-town/vector.html). Search two garden cells and cross a five-node graph with one or three lantern bowls. Compare candidate and final recall, resolve a stale memory, and earn a route atlas. [Field letter](field-notes/39-the-bridge-that-looked-farther-away.md) · [Run the memory adapter](examples/firefly-memory.cjs) · [Watch the terrace expedition](proof/vector.mp4).
+
 [Cook at Sakura Bento Conveyor](https://michi-koko-ai.github.io/miko-learning-town/bento.html). Compare six train tickets under two schedulers, run a two-lamp station, and defeat the red panda chef by reconciling every lunch receipt. [Field letter](field-notes/38-four-guests-and-one-late-lunch.md) · [Replay a shift](examples/replay-bento.cjs) · [Watch the lunch rush](proof/bento.mp4).
 
 [Enter Starbell Telescope Dome](https://michi-koko-ai.github.io/miko-learning-town/dome.html) to plan under uncertainty with Michi and Koko. Wire real mirror paths, weigh the price of another observation, and earn a replayable sky chart and bell chime. [Read the illustrated field letter](field-notes/37-the-bell-that-was-worth-a-turn.md) · [Inspect the exact belief model](dist/dome-belief.js) · [Play the sample star chime](proof/dome-star-chime.wav) · [Watch the mirror duel](proof/dome.mp4).
@@ -44,7 +46,7 @@ Each act includes a worked example and an interactive flow. The [reading tent](h
 
 ## Canal Signal House and the game trail
 
-[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 142 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
+[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches the town’s playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
 
 [Switch the canal rails](https://michi-koko-ai.github.io/miko-learning-town/signal.html) to dispatch 18 envelopes across five contracts. Compare two MCP revisions, route resources/prompts/tools, carry an opaque catalog cursor, resume an A2A task, and pick up the output artifact. The diagrams and fixture envelopes use version-pinned references. [Field letter](field-notes/07-a-postcard-with-two-protocols.md) · [Playthrough results](proof/signal-verification.txt) · [Gameplay film](proof/signal.mp4)
 
@@ -156,7 +158,7 @@ The first two commands return the same three facts. The third withholds publicat
 
 [Try three memory evaluation desks](https://michi-koko-ai.github.io/miko-learning-town/archive.html). Choose original evidence, swap search and reader independently, then score a six-case synthetic benchmark. Export the receipts to inspect what each reader received. [Field letter 14](field-notes/14-where-did-the-memory-go.md) · [Browser checks](proof/archive-verification.txt) · [Walkthrough](proof/archive.mp4).
 
-[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Each of the twenty-five apprenticeships connects six games. Start as a Harness builder or Memory keeper, investigate graph evidence as a Moon key archivist, or evaluate tool choices as a Foxfire ledger keeper. Your next stop follows the completion records already in your passport.
+[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Each of the twenty-six apprenticeships connects six games. Start as a Harness builder or Memory keeper, investigate graph evidence as a Moon key archivist, or evaluate tool choices as a Foxfire ledger keeper. Your next stop follows the completion records already in your passport.
 
 
 ## Firefly Ticket Office

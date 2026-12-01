@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[39 · The bridge that looked farther away](39-the-bridge-that-looked-farther-away.md) follows one discarded graph edge through a search miss and a wider replay.
+
 [38 · Four guests and one late lunch](38-four-guests-and-one-late-lunch.md) follows four on-time meals and one newly late guest through a change in scheduler.
 
 [37 · The bell that was worth a turn](37-the-bell-that-was-worth-a-turn.md) follows one noisy observation through a belief update, a contingent plan and a fogged sensor.
