@@ -1,0 +1,3 @@
+PASS Entered through Bakery Lane and returned to the same house. Cleared all six floors, including swapped merge sides, the clean merge trap, a dirty restamp, and an always-allow patch that fails regressions.
+PASS Walked all three bridges, started overlapping workers, recovered from a port collision, resumed after reload, verified volunteer consent, parried the koi’s receipt volley, and exported the exact same replay and quilt from a fresh touch-only tile-map session.
+PASS Verified 22 courses, the six-stamp quiltkeeper passport and return ticket, 35 field letters, an interactive source-linked diagram, and no page errors.

@@ -1,0 +1,17 @@
+{
+  "example": "Plum Bath has eight towels. Each branch schedules seven guests. Combining the morning and evening changes schedules ten. Two Fox guests have offered to come tomorrow.",
+  "stages": [
+    {
+      "label": "West branch",
+      "detail": "Michi’s morning change fits against the old evening booking."
+    },
+    {
+      "label": "East branch",
+      "detail": "Koko’s evening change fits against the old morning booking."
+    },
+    {
+      "label": "Integrate",
+      "detail": "Both files merge cleanly. Count the integrated guest list, then move the volunteers to tomorrow."
+    }
+  ]
+}

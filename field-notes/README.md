@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[35 · The quilt that booked ten guests](35-the-quilt-that-booked-ten-guests.md) follows two green worktrees across a clean merge and into a full bath.
+
 [34 · The stall that moved](34-the-stall-that-moved.md) follows a tool from a folded catalog sign to a checked runtime effect.
 
 [33 · The fox and the unopened door](33-the-fox-and-the-unopened-door.md) follows one tool-selection receipt from an unopened socket to a counterfactual policy estimate.

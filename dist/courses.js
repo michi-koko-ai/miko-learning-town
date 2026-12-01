@@ -14,6 +14,19 @@ const TownCourses = (() => {
         ['radio.html#cut', 'Reconcile three interruptions against the actual playout head.'],
       ],
     },
+    quiltkeeper: {
+      name: 'Mountain quiltkeeper', image: 'patchwork-onsen.webp',
+      summary: 'Work on two booking branches, untangle their merge, and prove the repaired candidate can open the bathhouse.',
+      project: 'Walk three cedar bridges to weave a koi quilt and export a replay tied to the accepted Git commit.',
+      steps: [
+        ['onsen.html#lockers', 'Stitch a patch and return six worktree tags.'],
+        ['onsen.html#slats', 'Resolve the opening time from both merge orientations.'],
+        ['onsen.html#join', 'Fit ten bookings into today and tomorrow.'],
+        ['onsen.html#lantern', 'Reissue the receipts for a restamped revision.'],
+        ['onsen.html#inspector', 'Pass the exact-fit and regression suites together.'],
+        ['onsen.html#koi', 'Cross the cedar bridges and weave a certified quilt.'],
+      ],
+    },
     switchkeeper: {
       name: 'Tanuki switchkeeper', image: 'tanuki-tool-bazaar.webp',
       summary: 'Take a tool from its folded catalog sign through search, loading, selection and a checked local call.',
