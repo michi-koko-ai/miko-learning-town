@@ -231,6 +231,8 @@ input:focus-visible,
 }
 .cat {
   position: absolute;
+  left: 22%;
+  top: 75%;
   z-index: 2;
   width: clamp(61px, 8.4vw, 113px);
   aspect-ratio: 1;
@@ -240,6 +242,8 @@ input:focus-visible,
   filter: drop-shadow(0 3px 2px #37271366);
 }
 .cat.buddy {
+  left: 15%;
+  top: 76%;
   background-image: url(assets/koko-idle.webp);
   width: clamp(54px, 7.6vw, 100px);
   z-index: 1;

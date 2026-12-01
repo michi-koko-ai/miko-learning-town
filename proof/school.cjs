@@ -162,6 +162,44 @@ const course = require('../src/school/path.json'),
     await m.locator('town-flow [data-step="2"]').tap();
     await has(m, '.flow-detail', 'same order');
     await phone.close();
+    const firstVisit = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+    const slow = await firstVisit.newPage();
+    let resumeGuide;
+    const gate = new Promise(resolve => { resumeGuide = resolve; });
+    await slow.route('**/school-guides.js', async route => {
+      await gate;
+      await route.continue();
+    });
+    const requested = slow.waitForRequest('**/school-guides.js');
+    const navigation = go(slow, 'walk.html');
+    try {
+      await requested;
+      await slow.locator('#street-art').evaluate(image => image.decode());
+      assert.ok(await slow.locator('#street-art').evaluate(image => image.naturalWidth > 0));
+      for (const cat of ['#michi', '#koko']) {
+        assert.ok(await slow.locator(cat).evaluate(el => {
+          const pet = el.getBoundingClientRect(), street = el.parentElement.getBoundingClientRect();
+          return pet.left >= street.left && pet.right <= street.right && pet.top >= street.top && pet.bottom <= street.bottom;
+        }));
+      }
+      for (const [role, meaning] of [['harness','code around'],['tool','function'],['model','predicts'],['runtime','same case']]) {
+        await slow.locator('[data-role-demo="'+role+'"]').tap();
+        await has(slow,'#role-demo-text',meaning);
+        assert.equal(await slow.locator('[data-role-link]:visible').count(),1);
+        await slow.locator('[data-role-link="'+role+'"]:visible').waitFor();
+      }
+      await slow.locator('#find-components').tap();
+      assert.equal(await slow.evaluate(() => document.activeElement?.dataset.roleDemo), 'runtime');
+      resumeGuide();
+      await navigation;
+      await has(slow, '#role-demo-text', 'same case');
+      await slow.locator('#mobile-workbench [data-role-demo="runtime"][aria-pressed="true"]').waitFor();
+    } finally {
+      resumeGuide();
+      await navigation.catch(() => {});
+      await firstVisit.close();
+    }
+    pass('Bakery Lane, both cats, all four first-visit definitions and their game links were available before the course guide loaded. The chosen role survived mobile workbench setup.');
     assert.deepEqual(errors, []);
     pass(
       'Verified the published-style Python download, touch controls, saved progress, field-letter flow and no first-party browser errors.',
