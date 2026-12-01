@@ -1,0 +1,854 @@
+{
+  "sdk": "0.26.1",
+  "warm": {
+    "stored": [
+      {
+        "role": "user",
+        "text": "Desk ticket · Cedar 2"
+      },
+      {
+        "role": "assistant",
+        "text": "Filed at the desk."
+      },
+      {
+        "role": "user",
+        "text": "Desk ticket · Plum 7"
+      },
+      {
+        "role": "assistant",
+        "text": "Filed at the desk."
+      },
+      {
+        "role": "user",
+        "text": "The buns smell lovely today."
+      },
+      {
+        "role": "assistant",
+        "text": "Filed at the desk."
+      }
+    ],
+    "input": [
+      {
+        "role": "user",
+        "text": "Desk ticket · Cedar 2"
+      },
+      {
+        "role": "assistant",
+        "text": "Filed at the desk."
+      },
+      {
+        "role": "user",
+        "text": "Desk ticket · Plum 7"
+      },
+      {
+        "role": "assistant",
+        "text": "Filed at the desk."
+      },
+      {
+        "role": "user",
+        "text": "The buns smell lovely today."
+      },
+      {
+        "role": "assistant",
+        "text": "Filed at the desk."
+      },
+      {
+        "role": "user",
+        "text": "Which hook is on my latest ticket?"
+      }
+    ],
+    "answer": "Plum 7"
+  },
+  "runs": [
+    {
+      "storage": "paper",
+      "visit": "winter",
+      "frame": "all",
+      "stored": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Cedar 2"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Plum 7"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        }
+      ],
+      "input": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Cedar 2"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Plum 7"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Plum 7"
+    },
+    {
+      "storage": "paper",
+      "visit": "winter",
+      "frame": "tail",
+      "stored": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Cedar 2"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Plum 7"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        }
+      ],
+      "input": [
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Please show me your ticket."
+    },
+    {
+      "storage": "paper",
+      "visit": "winter",
+      "frame": "first",
+      "stored": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Cedar 2"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Plum 7"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        }
+      ],
+      "input": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Cedar 2"
+        },
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Cedar 2"
+    },
+    {
+      "storage": "paper",
+      "visit": "winter",
+      "frame": "latest",
+      "stored": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Cedar 2"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Plum 7"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        }
+      ],
+      "input": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Plum 7"
+        },
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Plum 7"
+    },
+    {
+      "storage": "paper",
+      "visit": "spring",
+      "frame": "all",
+      "stored": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Iris 4"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Reed 9"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        }
+      ],
+      "input": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Iris 4"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Reed 9"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Reed 9"
+    },
+    {
+      "storage": "paper",
+      "visit": "spring",
+      "frame": "tail",
+      "stored": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Iris 4"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Reed 9"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        }
+      ],
+      "input": [
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Please show me your ticket."
+    },
+    {
+      "storage": "paper",
+      "visit": "spring",
+      "frame": "first",
+      "stored": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Iris 4"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Reed 9"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        }
+      ],
+      "input": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Iris 4"
+        },
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Iris 4"
+    },
+    {
+      "storage": "paper",
+      "visit": "spring",
+      "frame": "latest",
+      "stored": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Iris 4"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Reed 9"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        }
+      ],
+      "input": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Reed 9"
+        },
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Reed 9"
+    },
+    {
+      "storage": "slate",
+      "visit": "winter",
+      "frame": "all",
+      "stored": [],
+      "input": [
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Please show me your ticket."
+    },
+    {
+      "storage": "slate",
+      "visit": "winter",
+      "frame": "tail",
+      "stored": [],
+      "input": [
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Please show me your ticket."
+    },
+    {
+      "storage": "slate",
+      "visit": "winter",
+      "frame": "first",
+      "stored": [],
+      "input": [
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Please show me your ticket."
+    },
+    {
+      "storage": "slate",
+      "visit": "winter",
+      "frame": "latest",
+      "stored": [],
+      "input": [
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Please show me your ticket."
+    },
+    {
+      "storage": "slate",
+      "visit": "spring",
+      "frame": "all",
+      "stored": [],
+      "input": [
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Please show me your ticket."
+    },
+    {
+      "storage": "slate",
+      "visit": "spring",
+      "frame": "tail",
+      "stored": [],
+      "input": [
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Please show me your ticket."
+    },
+    {
+      "storage": "slate",
+      "visit": "spring",
+      "frame": "first",
+      "stored": [],
+      "input": [
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Please show me your ticket."
+    },
+    {
+      "storage": "slate",
+      "visit": "spring",
+      "frame": "latest",
+      "stored": [],
+      "input": [
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Please show me your ticket."
+    }
+  ],
+  "windows": [
+    {
+      "limit": 1,
+      "stored": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Cedar 2"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Plum 7"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        }
+      ],
+      "input": [
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Please show me your ticket."
+    },
+    {
+      "limit": 2,
+      "stored": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Cedar 2"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Plum 7"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        }
+      ],
+      "input": [
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Please show me your ticket."
+    },
+    {
+      "limit": 3,
+      "stored": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Cedar 2"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Plum 7"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        }
+      ],
+      "input": [
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Please show me your ticket."
+    },
+    {
+      "limit": 4,
+      "stored": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Cedar 2"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Plum 7"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        }
+      ],
+      "input": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Plum 7"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Plum 7"
+    },
+    {
+      "limit": 5,
+      "stored": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Cedar 2"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Plum 7"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        }
+      ],
+      "input": [
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Plum 7"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Plum 7"
+    },
+    {
+      "limit": 6,
+      "stored": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Cedar 2"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Plum 7"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        }
+      ],
+      "input": [
+        {
+          "role": "user",
+          "text": "Desk ticket · Cedar 2"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Desk ticket · Plum 7"
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "The buns smell lovely today."
+        },
+        {
+          "role": "assistant",
+          "text": "Filed at the desk."
+        },
+        {
+          "role": "user",
+          "text": "Which hook is on my latest ticket?"
+        }
+      ],
+      "answer": "Plum 7"
+    }
+  ]
+}
