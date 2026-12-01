@@ -346,7 +346,7 @@
           '</ol><div class="assessment"><b>Prove you understand</b><p>' +
           esc(u.mastery) +
           '</p>' +
-          (u.lab ? '<a class="subcta" href="' + esc(u.lab.url) + '">' + esc(u.lab.title) + ' →</a>' : '') +
+          (u.labs || []).map(lab => '<a class="subcta" href="' + esc(lab.url) + '">' + esc(lab.title) + ' →</a>').join(' ') +
           '</div><p class="refs">' +
           u.sources.map(reference).join(' ') +
           '</p></div></details>';
