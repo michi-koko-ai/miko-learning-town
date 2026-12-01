@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#143e4b" />
+    <meta
+      name="description"
+      content="Paddle Koko’s moonboat to Michi’s tea house. Learn how to give an agent a goal, test a reward against the real delivery, and design a progress signal."
+    />
+    <title>Minamo Moonboat Rally · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="minamo.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="minamo.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav>
+        <a href="walk.html?lesson=first-shift">First agent lesson</a
+        ><a href="school.html#unit/route-07">Evaluation course</a>
+      </nav>
+    </header>
+    <main>
+      <section id="river">
+        <div class="welcome">
+          <div>
+            <small>Lantern Fair · River school</small>
+            <h1>Minamo Moonboat Rally</h1>
+            <p>
+              <b>Can an agent win the race and still fail the job?</b> Michi
+              needs her peach parcel at the tea house. Koko’s scoreboard offers
+              points for passing a firefly arch.
+            </p>
+            <p>
+              <b>You’ll learn</b> to distinguish a goal, the score an agent
+              optimizes, and the receipt that proves the goal was met.
+            </p>
+          </div>
+          <output id="charms">0 / 5 charms</output>
+        </div>
+        <nav id="lessons" aria-label="River lessons">
+          <button data-chapter="parcel">1 · Deliver the parcel</button
+          ><button data-chapter="firefly">2 · Race the firefly</button
+          ><button data-chapter="light">3 · Mend the lantern</button
+          ><button id="night-link">4 · Captain’s regatta ↓</button>
+        </nav>
+        <div class="mission">
+          <small id="level"></small>
+          <h2 id="mission"></h2>
+          <p id="brief"></p>
+        </div>
+        <div
+          id="water"
+          tabindex="0"
+          role="group"
+          aria-label="Moonboat course. Steer west and east with the arrow keys."
+        >
+          <img
+            class="river-art"
+            src="assets/minamo-river.webp"
+            width="1440"
+            height="810"
+            alt="At sunset the river runs from the parcel pier past a golden firefly arch and Willow Bridge to Michi’s tea house."
+          />
+          <div class="route-labels" aria-hidden="true">
+            <span>Parcel pier</span><span>Firefly arch</span
+            ><span>Willow bridge</span><span>Tea house</span>
+          </div>
+          <div id="firefly" class="firefly" hidden aria-hidden="true">
+            <i></i>
+          </div>
+          <div id="boat" aria-hidden="true">
+            <div class="pilot"></div>
+            <i class="cargo"></i>
+            <div class="hull"></div>
+            <i class="oar"></i>
+          </div>
+          <div class="water-tag" id="position"></div>
+        </div>
+        <div class="helm">
+          <button data-paddle="W" aria-label="Paddle west">← West</button>
+          <div id="clock"></div>
+          <button data-paddle="E" aria-label="Paddle east">East →</button>
+        </div>
+        <div id="board-totals" class="totals"></div>
+        <p id="signal" role="status"></p>
+        <div class="buttons" id="responses"></div>
+        <ol class="flow" aria-label="From action to evidence">
+          <li><small>Action</small><b id="act"></b></li>
+          <li><small>Observation</small><b id="observe"></b></li>
+          <li><small>Goal check</small><b id="verify"></b></li>
+        </ol>
+        <details id="log">
+          <summary>Open the captain’s log</summary>
+          <ol id="slips"></ol>
+        </details>
+        <p class="outside"><b>Outside town</b> <span id="example"></span></p>
+        <div class="buttons">
+          <button id="retry">Relaunch this voyage</button
+          ><button id="advance" hidden>Next lesson →</button>
+        </div>
+      </section>
+      <section id="regatta">
+        <div class="section-heading">
+          <small>Advanced to expert · Captain’s regatta</small>
+          <h2>Which course will the agent choose?</h2>
+          <p>
+            Set the scoring rule and predict the result. The planner explores
+            every legal voyage from your starting dock, including boats still on
+            the water at closing.
+          </p>
+        </div>
+        <form id="lab">
+          <label
+            >Start at<select id="start">
+              <option value="0">Parcel pier</option>
+              <option value="1">Firefly arch</option>
+            </select></label
+          ><label
+            >Close after<select id="horizon">
+              <option value="4">4 strokes</option>
+              <option selected value="6">6 strokes</option>
+              <option value="8">8 strokes</option>
+            </select></label
+          ><label
+            >Value of next turn<select id="discount">
+              <option value="10">100% · γ = 1</option>
+              <option value="9">90% · γ = 0.9</option>
+              <option value="8">80% · γ = 0.8</option>
+            </select></label
+          ><label
+            >Points per arch entry<select id="bonus">
+              <option value="0">0</option>
+              <option value="4">4</option>
+              <option selected value="14">14</option>
+            </select></label
+          ><label
+            >At the closing bell<select id="terminal">
+              <option value="clear">Set terminal potential to zero</option>
+              <option value="carry">Keep the dock’s potential</option>
+            </select></label
+          ><label
+            >Your prediction for the guiding light<select id="predict">
+              <option value="">Choose a prediction</option>
+              <option value="same">
+                Every route gets the same total offset
+              </option>
+              <option value="varies">
+                The offset depends on the final dock
+              </option>
+            </select></label
+          ><button class="primary">Run the regatta</button>
+        </form>
+        <div id="report" aria-live="polite"></div>
+        <div id="replay-box" hidden>
+          <h3>Watch a scoring rule steer</h3>
+          <div class="buttons" id="racers"></div>
+          <p id="replay-status" role="status"></p>
+        </div>
+        <details id="table-box" hidden>
+          <summary>Inspect every route, score and receipt</summary>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Voyage</th>
+                  <th>Receipt</th>
+                  <th>Delivery</th>
+                  <th>Arch</th>
+                  <th>Light</th>
+                  <th>Offset</th>
+                </tr>
+              </thead>
+              <tbody id="routes"></tbody>
+            </table>
+          </div>
+        </details>
+        <div class="buttons">
+          <button id="download" hidden>Download this Python regatta</button>
+        </div>
+        <p id="file-status" role="status"></p>
+        <details id="math">
+          <summary>How does the guiding light work?</summary>
+          <p>
+            Give a sailing dock a potential equal to its negative distance from
+            the tea house. From the pier the values are −3, −2, −1 and 0. On
+            each stroke add <b>γ × next potential − current potential</b> to the
+            ordinary delivery reward. The same γ discounts later strokes in the
+            total.
+          </p>
+          <p>
+            With γ = 1, going from the pier to the arch adds +1. Going back adds
+            −1. When every episode ends with potential zero, the additions
+            cancel down to the negative of the starting potential. Every
+            completed or timed-out route from the pier gets exactly +3. Starting
+            at the arch changes the common offset to +2.
+          </p>
+          <p>
+            The rule with a carried terminal value retains a leftover term, γ
+            raised to the number of strokes times the terminal potential. Two
+            undelivered boats can now receive different total offsets. Inspect
+            the table to find the pair.
+          </p>
+        </details>
+      </section>
+      <section class="notes">
+        <h2>From a boat race to an agent</h2>
+        <p>
+          Suppose a support team measures how many times an agent contacts a
+          carrier. An agent could call repeatedly while the customer still lacks
+          a pickup address. Start with the customer’s goal, check the actual
+          desk and hours, then decide whether a progress signal helps.
+        </p>
+        <div data-lesson-guide></div>
+        <a href="field-note-97.html"
+          >Read the illustrated field letter and research →</a
+        >
+      </section>
+    </main>
+    <footer>
+      <a href="reward.html">Reward Garden</a
+      ><a href="school.html#roadmap">Study path</a
+      ><a href="letters.html">Letters from town</a>
+    </footer>
+  </body>
+</html>
