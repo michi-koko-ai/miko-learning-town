@@ -1,0 +1,17 @@
+{
+  "example": "At the west window, the original model gives bell 8 a score of 2.16 against bell 3’s 2.30. The wide pane predicts 2.446 for bell 8. Its JSON parses, but it rings the wrong bell.",
+  "stages": [
+    {
+      "label": "Score an action",
+      "detail": "Multiply the quantized weight pair by this guest’s ray. Compare the result with the other bell’s fixed score."
+    },
+    {
+      "label": "Run the tool",
+      "detail": "The courier emits a JSON argument and the tiny harness checks its permitted bell number. Both bell 3 and bell 8 pass the schema."
+    },
+    {
+      "label": "Inspect the town",
+      "detail": "The observed bell must match the original policy’s destination. Record all three outcomes and spend at most one full-precision rescue on replay."
+    }
+  ]
+}

@@ -58,3 +58,5 @@ A short learning series about agents and the systems that run them. Each letter 
 26. [The string that didn’t move](26-the-string-that-didnt-move.md) follows a camera pin through a stage change and into a verified puppet performance.
 
 27. [Two potters for one tile](27-two-potters-for-one-tile.md) follows a token through top-two routing, capacity pressure and the return ferry.
+
+28. [The bell behind the glass](28-the-bell-behind-the-glass.md) follows a rounded weight into a wrong tool call and a one-call repair.

@@ -30,7 +30,7 @@ Each act includes a worked example and an interactive flow. The [reading tent](h
 
 ## Canal Signal House and the game trail
 
-[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 130 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
+[Find your next game](https://michi-koko-ai.github.io/miko-learning-town/journey.html) searches 136 playable destinations across seven topics and four skill levels. It reads existing completion markers from this browser. Each of the three plaza rooms counts once after earning its souvenir.
 
 [Switch the canal rails](https://michi-koko-ai.github.io/miko-learning-town/signal.html) to dispatch 18 envelopes across five contracts. Compare two MCP revisions, route resources/prompts/tools, carry an opaque catalog cursor, resume an A2A task, and pick up the output artifact. The diagrams and fixture envelopes use version-pinned references. [Field letter](field-notes/07-a-postcard-with-two-protocols.md) · [Playthrough results](proof/signal-verification.txt) · [Gameplay film](proof/signal.mp4)
 
@@ -142,7 +142,7 @@ The first two commands return the same three facts. The third withholds publicat
 
 [Try three memory evaluation desks](https://michi-koko-ai.github.io/miko-learning-town/archive.html). Choose original evidence, swap search and reader independently, then score a six-case synthetic benchmark. Export the receipts to inspect what each reader received. [Field letter 14](field-notes/14-where-did-the-memory-go.md) · [Browser checks](proof/archive-verification.txt) · [Walkthrough](proof/archive.mp4).
 
-[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Harness builder, Memory keeper, Scout captain, Inference engineer, Trace keeper, Cache barista, Session projectionist, Tool contract smith, Social simulation keeper, Voice engineer, Agent training gardener, Lighthouse keeper, Computer-use puppeteer and Expert miller each connect six games. Your next stop follows the completion records already in your passport.
+[Follow a town apprenticeship](https://michi-koko-ai.github.io/miko-learning-town/journey.html#courses). Harness builder, Memory keeper, Scout captain, Inference engineer, Trace keeper, Cache barista, Session projectionist, Tool contract smith, Social simulation keeper, Voice engineer, Agent training gardener, Lighthouse keeper, Computer-use puppeteer, Expert miller and Precision glazier each connect six games. Your next stop follows the completion records already in your passport.
 
 
 ## Firefly Ticket Office
@@ -231,3 +231,7 @@ Run `node examples/check-puppet-show.cjs miko-puppet-receipts.json` to replay th
 ## Mosaic Mill
 
 [Turn the wheel at Mosaic Mill](https://michi-koko-ai.github.io/miko-learning-town/mill.html) to trace a token through two experts, mix their outputs, catch capacity overflow, freeze a training update and ferry contributions between devices. Three dockmaster orders let you relocate the expert benches while preserving every logical route. In the tile studio you can paint a 36-tile panel, download its PNG and route ledger, or send a visiting link that reproduces your design. Run `node examples/check-mosaic.cjs miko-mosaic.json` to verify every color. [Expert miller course](https://michi-koko-ai.github.io/miko-learning-town/journey.html#course-miller) · [Field letter 27](field-notes/27-two-potters-for-one-tile.md) · [Browser verification](proof/mill-verification.txt) · [Walkthrough](proof/mill.mp4)
+
+## Prism Glassworks
+
+[Enter the glasshouse](https://michi-koko-ai.github.io/miko-learning-town/prism.html) with Michi and Koko to cut quantized shards, compare calibration lamps, preserve outliers, pack signed codes, admit growing KV histories and repair a bell courier’s tool calls. Freeze a fallback rule for four unseen harbor orders and diagnose a stuck clapper using strike receipts. Light and rotate a six-sided lantern in the atelier. Share its fired colors, download the packed file, or print the foldable net. Run `node examples/read-prism.cjs` with the downloaded lantern, weight parcel or bell receipts to replay it. [Precision glazier course](https://michi-koko-ai.github.io/miko-learning-town/journey.html#course-glazier) · [Field letter 28](field-notes/28-the-bell-behind-the-glass.md) · [Browser verification](proof/prism-verification.txt) · [Walkthrough](proof/prism.mp4) · [Turn the sample lantern](https://michi-koko-ai.github.io/miko-learning-town/prism.html#light/UEcBBBg6vpOXtac6vpNac6vsXEXpPsVac6uXvEU6s6vEXEXsVaeXvsU) · [Printable lantern net](proof/prism-paper-lantern.png)

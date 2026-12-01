@@ -34,7 +34,7 @@ const TramBook = {
       x: 18,
       y: 82,
       angle: 137,
-      pages: ['index', 'playhouse', 'oven', 'tram', 'cafe', 'mill'],
+      pages: ['index', 'playhouse', 'oven', 'tram', 'cafe', 'mill', 'prism'],
     },
   },
   games: {

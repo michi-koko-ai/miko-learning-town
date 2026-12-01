@@ -268,6 +268,11 @@ const TownTrail = (() => {
         ['Serving', 'Foundations'], 'mill.html#' + id,
         () => raw('miko-mill-v1/stamp/' + id) === true);
     }
+    for (const [id, room] of Object.entries(PrismBook)) {
+      add(room.name, room.topic, 'Prism Glassworks', ranks.indexOf(room.rank),
+        ['Serving', 'Evaluation'], 'prism.html#' + id,
+        () => raw('miko-prism-v1/stamp/' + id) === true);
+    }
     return entries;
   }
   return { ranks, collect };
