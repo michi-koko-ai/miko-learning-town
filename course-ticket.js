@@ -3,7 +3,7 @@
   const query = new URLSearchParams(location.search);
   const course = query.get('course'),
     tram = query.get('tram');
-  const fromCourse = ['harness', 'memory', 'swarm', 'serving', 'observer', 'cache', 'projection', 'smith', 'keeper', 'radio', 'gardener', 'keeperlight', 'puppeteer', 'miller', 'glazier', 'instructor'].includes(course);
+  const fromCourse = ['harness', 'memory', 'swarm', 'serving', 'observer', 'cache', 'projection', 'smith', 'keeper', 'radio', 'gardener', 'keeperlight', 'puppeteer', 'miller', 'glazier', 'instructor', 'editor'].includes(course);
   const fromTram = ['library', 'works', 'fair', 'plaza'].includes(tram);
   if (!fromCourse && !fromTram) return;
   const bar = document.querySelector('header nav, .mast nav, footer');
