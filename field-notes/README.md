@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[49 · The charm that guessed the ferry](49-the-charm-that-guessed-the-ferry.md) follows three misleading demonstrations into a corrected decision tree and two verified crossings.
+
 [48 · The picnic that left Fig’s lunch alone](48-the-picnic-that-left-figs-lunch-alone.md) follows a failed two-shop booking and a missing reply through the spring market.
 
 [47 · The bell that heard the old seal](47-the-bell-that-heard-the-old-seal.md) follows a delayed tool effect through a worker handoff and both arrival orders.

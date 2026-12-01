@@ -257,6 +257,30 @@
       "type": "engineering article",
       "url": "https://temporal.io/blog/compensating-actions-part-of-a-complete-breakfast-with-sagas",
       "learn": "Why an activity that times out can still have changed the world, and why to register its compensation before starting it."
+    },
+    "mit_tree": {
+      "title": "MIT 6.034 · Identification trees and disorder",
+      "type": "author lecture",
+      "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-11-learning-identification-trees-disorder/",
+      "learn": "Build a tree by comparing the disorder left by candidate questions, with a worked example from Patrick Winston."
+    },
+    "id3": {
+      "title": "Induction of decision trees · J. R. Quinlan",
+      "type": "research paper",
+      "url": "https://doi.org/10.1007/BF00116251",
+      "learn": "Understand how ID3 uses information gain to choose splits from labeled examples."
+    },
+    "pi_author": {
+      "title": "Building Pi · Mario Zechner",
+      "type": "engineering article",
+      "url": "https://mariozechner.at/posts/2025-11-30-pi-coding-agent/",
+      "learn": "Trace the original design from provider adapters and an agent loop to a terminal coding harness. Compare the design notes with the current source."
+    },
+    "cherny_verifies": {
+      "title": "A verification loop for Claude Code · Boris Cherny",
+      "type": "author post",
+      "url": "https://x.com/bcherny/status/2007179861115511237",
+      "learn": "A practitioner’s example of giving a coding agent a way to check its work. In the patch forge, name a test whose result could disprove the candidate repair."
     }
   },
   "units": [
@@ -304,12 +328,18 @@
         "react",
         "react_talk",
         "ngram_chapter",
-        "makemore_lecture"
+        "makemore_lecture",
+        "mit_tree",
+        "id3"
       ],
       "labs": [
         {
           "url": "teahouse.html#counter",
           "title": "Train a tiny language model at Koko’s Teahouse"
+        },
+        {
+          "url": "dojo.html#mat",
+          "title": "Train an action policy at Rain Bell Dojo"
         }
       ]
     },
@@ -440,7 +470,8 @@
         "codex_loop",
         "openai_sdk",
         "hf_template",
-        "sclar_format"
+        "sclar_format",
+        "pi_author"
       ],
       "labs": [
         {
@@ -797,7 +828,9 @@
         "pi_source",
         "claude_code",
         "codex_cli",
-        "codex_loop"
+        "codex_loop",
+        "pi_author",
+        "cherny_verifies"
       ],
       "labs": [
         {

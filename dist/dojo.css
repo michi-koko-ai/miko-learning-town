@@ -1,0 +1,256 @@
+body {
+  background: #eff4ef;
+  color: #234645;
+}
+header,
+footer {
+  background: #284b50;
+}
+.dojo-title {
+  margin: 1.3rem 0;
+}
+.dojo-title h1 {
+  font-size: clamp(2.5rem, 5vw, 4.1rem);
+  margin: 0.1rem 0;
+  color: #213f49;
+}
+.dojo-title > p {
+  max-width: 77ch;
+}
+.dojo-title .eyebrow,
+.console .eyebrow {
+  color: #83562c;
+}
+.session {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+  gap: 0.9rem;
+  align-items: stretch;
+}
+.river-scene {
+  aspect-ratio: 3/2;
+  position: relative;
+  isolation: isolate;
+  align-self: start;
+  background: #557671 url(assets/rain-bell-dojo.webp) center/cover;
+  border: 2px solid #50706b;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px #c0d5cc;
+}
+.river-scene .station,
+.board {
+  position: absolute;
+  border: 2px solid #725c41;
+  background: #fff5dced;
+  color: #3a493d;
+  border-radius: 8px;
+  padding: 0.3rem 0.55rem;
+  transform: translateX(-50%);
+  font-size: clamp(0.75rem, 1.3vw, 1rem);
+  font-weight: 850;
+}
+.port {
+  top: 47%;
+  left: 21%;
+}
+.span {
+  top: 47%;
+  left: 80%;
+}
+.board {
+  left: 50%;
+  bottom: 2%;
+  display: flex;
+  gap: 0.5rem;
+  background: #274c4ef0;
+  color: #fff5dc;
+  border-color: #c9b78b;
+}
+.board b {
+  color: #ffe095;
+}
+.team {
+  position: absolute;
+  left: 50%;
+  top: 86%;
+  width: 25%;
+  aspect-ratio: 1.7;
+  transform: translate(-50%, -100%);
+  transition:
+    top 0.7s ease-in-out,
+    left 0.7s ease-in-out;
+}
+.team i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  aspect-ratio: 1;
+  background: url(assets/michi-idle.webp) 0 50%/400% 100%;
+  filter: drop-shadow(0 2px 2px #263d4b60);
+}
+.team i + i {
+  left: 42%;
+  background-image: url(assets/koko-idle.webp);
+}
+.river-scene[data-at='ferry'] .team {
+  left: 22%;
+  top: 66%;
+}
+.river-scene[data-at='bridge'] .team {
+  left: 78%;
+  top: 63%;
+}
+.river-scene[data-at='board'] .team {
+  left: 48%;
+  top: 72%;
+}
+.dojo-panel {
+  background: #fffaf0;
+  border: 2px solid #a5b7a8;
+  border-radius: 15px;
+  padding: clamp(15px, 2vw, 24px);
+  margin: 1rem 0;
+  box-shadow: 0 3px #d2dfd0;
+}
+.session .console {
+  margin: 0;
+  align-self: start;
+}
+.dojo-panel h2 {
+  margin: 0.2rem 0 0.45rem;
+}
+.action-row,
+.dojo-cards,
+.clues {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.action-row button {
+  background: #265e5a;
+  color: #fff7e5;
+  border: 2px solid #234f4e;
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+}
+.dojo-cards article {
+  flex: 1 1 155px;
+  background: #f4e5c9;
+  border: 1px solid #be9e70;
+  border-radius: 9px;
+  padding: 0.6rem 0.8rem;
+}
+.dojo-cards article b,
+.dojo-cards article span {
+  display: block;
+}
+.dojo-cards article span {
+  font-size: 0.92rem;
+}
+.dojo-cards article b {
+  color: #66502b;
+}
+.clues span,
+#trace li {
+  background: #e9f1e8;
+  border-radius: 7px;
+  padding: 0.4rem 0.65rem;
+}
+.clues {
+  margin: 0.45rem 0;
+}
+#trace {
+  padding-left: 2rem;
+}
+#trace li {
+  margin: 0.4rem 0;
+}
+#feedback {
+  font-weight: 780;
+  color: #734325;
+}
+#feedback:empty {
+  display: none;
+}
+.badge {
+  padding: 0.6rem 1rem;
+  background: #f1e4b4;
+  color: #594f23;
+  border: 2px dashed #b3934f;
+  border-radius: 9px;
+  display: inline-block;
+}
+.dojo-panel summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+.dojo-panel pre,
+.dojo-panel code {
+  overflow-wrap: anywhere;
+}
+#results table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.93rem;
+}
+#results td,
+#results th {
+  padding: 0.3rem;
+  border-bottom: 1px solid #c4d5c8;
+  text-align: left;
+}
+@media (max-width: 730px) {
+  .session {
+    grid-template-columns: 1fr;
+  }
+  .dojo-cards article {
+    flex-basis: 120px;
+  }
+  .river-scene {
+    aspect-ratio: 1.55;
+  }
+  .board {
+    white-space: nowrap;
+  }
+  .dojo-panel {
+    padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .team {
+    transition: none;
+  }
+}
+
+.river-scene button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.river-scene button:not(:disabled) {
+  outline: 3px solid #ffdd85;
+  outline-offset: 2px;
+  box-shadow: 0 3px #655b38;
+  cursor: pointer;
+}
+.river-scene button:focus-visible {
+  outline: 4px solid #fff;
+  box-shadow: 0 0 0 6px #244e59;
+}
+.river-scene .team {
+  pointer-events: none;
+}
+
+.river-scene.graduated::after {
+  content: '🔔  Rain Bell Guide';
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  transform: translateX(-50%);
+  padding: 0.4rem 0.9rem;
+  background: #fff0be;
+  color: #534329;
+  border: 2px solid #917247;
+  border-radius: 18px;
+  font-weight: 850;
+  white-space: nowrap;
+}

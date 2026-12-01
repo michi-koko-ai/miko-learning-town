@@ -1,0 +1,2 @@
+PASS Desktop trained two different policies, tried an unsafe crossing, corrected its demonstration, resumed a pending model proposal, inspected both live boards and crossed by both routes. The saved notebook reproduced both trips and all five held-out cases.
+PASS Touch trained two different policies, tried an unsafe crossing, corrected its demonstration, resumed a pending model proposal, inspected both live boards and crossed by both routes. The saved notebook reproduced both trips and all five held-out cases.

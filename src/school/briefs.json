@@ -1996,5 +1996,14 @@
     "goal": "Compensate a partially completed agent booking",
     "area": "Hanami Picnic Cart",
     "level": 2
+  },
+  "dojo.html#mat": {
+    "name": "Rain Bell Dojo",
+    "area": "Rain Bell Dojo",
+    "goal": "Train a model to choose the next agent action",
+    "level": 0,
+    "problem": "Pip wants the fastest open crossing. Three demonstrations accidentally teach the guide to pick a route from a charm on Pip’s bag.",
+    "mechanism": "A model learns a proposal from examples. The harness checks that proposal, the tool reads the river, and the runtime sends the observation back for the next decision.",
+    "example": "A blossom charm with an unread board leads to a ferry proposal. The harness blocks it. Teach the guide to read the board in that same state, retrain it, and see what changes."
   }
 }

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rain Bell Dojo · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school.css" />
+    <link rel="stylesheet" href="learning-flow.css" />
+    <link rel="stylesheet" href="dojo.css" />
+    <script defer src="learning-flow.js"></script>
+    <script defer src="dojo-policy.js"></script>
+    <script defer src="dojo.js"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"><img src="assets/paw.png" alt="" />Miko Town</a>
+      <nav aria-label="Dojo navigation">
+        <a href="school.html#first-agent">First agent school</a
+        ><a href="school.html#unit/route-01">Beginner unit</a><a href="walk.html">Town streets</a>
+      </nav>
+    </header>
+    <main>
+      <section class="dojo-title">
+        <p class="eyebrow">Beginner · Model, harness and runtime</p>
+        <h1>Rain Bell Dojo</h1>
+        <p>
+          Train a little crossing guide with Michi. Koko’s guests want the fastest open route home.
+          The ferry is faster when it’s running. The bridge is always open.
+        </p>
+      </section>
+      <div class="session">
+        <div
+          class="river-scene"
+          id="river-scene"
+          data-at="dojo"
+          role="group"
+          aria-label="Michi and Koko at the riverside dojo between the ferry and bridge"
+        >
+          <button type="button" class="station port" data-route="ferry">Ferry dock</button
+          ><button type="button" class="station span" data-route="bridge">Moon bridge</button
+          ><span class="team"><i></i><i></i></span
+          ><button type="button" data-route="inspect" class="board">
+            <strong>River board</strong><b id="known">Unread</b>
+          </button>
+        </div>
+        <section class="dojo-panel console">
+          <p id="round" class="eyebrow"></p>
+          <h2 id="task" tabindex="-1"></h2>
+          <p id="help"></p>
+          <div id="moves" class="action-row"></div>
+          <p id="feedback" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+      <section class="dojo-panel">
+        <h2>Michi’s demonstration cards</h2>
+        <p>
+          Each card pairs something the guide can see with the action its teacher took. Look for two
+          different ways to explain the first three cards.
+        </p>
+        <div id="cards" class="dojo-cards"></div>
+        <div id="tree"></div>
+      </section>
+      <section class="dojo-panel" id="trace-panel">
+        <h2>Inside the crossing agent</h2>
+        <p id="who"></p>
+        <ol id="trace"></ol>
+        <div id="results"></div>
+      </section>
+      <details class="dojo-panel">
+        <summary>Follow one guest through the agent loop</summary>
+        <div id="dojo-flow"></div>
+      </details>
+      <section class="dojo-panel">
+        <h2>Build the crossing guide</h2>
+        <p>
+          The model in this game is a small decision tree. It learns which visible clue to use from
+          labeled examples. An LLM-based agent can propose actions using a language model. Both need
+          a harness that checks proposals, tools that read or change the world, and a runtime that
+          brings observations back to the model.
+        </p>
+        <p>
+          Run <code>node examples/train-rain-policy.cjs</code> in a copy of the town repository.
+          Change one demonstration and compare the learned rule, the held-out score, and what the
+          two guests actually do.
+          <a
+            href="https://github.com/michi-koko-ai/miko-learning-town/blob/main/examples/train-rain-policy.cjs"
+            >Runnable example</a
+          >
+        </p>
+        <ul>
+          <li>
+            Build a first agent and follow actions into observations.
+            <a href="https://huggingface.co/learn/agents-course/en/unit1/introduction"
+              >Hugging Face Agents Course, Unit 1</a
+            >
+          </li>
+          <li>
+            See why a tree chooses one question over another.
+            <a
+              href="https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-11-learning-identification-trees-disorder/"
+              >Patrick Winston’s MIT lecture</a
+            >
+            · <a href="https://doi.org/10.1007/BF00116251">Quinlan’s decision-tree paper</a>
+          </li>
+          <li>
+            Go deeper on collecting demonstrations in states a learned policy visits. The dojo uses
+            one teacher correction.
+            <a href="https://proceedings.mlr.press/v15/ross11a.html"
+              >Ross, Gordon and Bagnell on imitation learning</a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <a href="school.html#unit/route-01">Return to the first unit</a
+      ><a href="field-note-49.html">Letter from the dojo</a>
+    </footer>
+  </body>
+</html>

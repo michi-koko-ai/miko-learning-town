@@ -1,0 +1,21 @@
+{
+  "example": "Pip’s charm has a blossom on it. Koko has yet to read the board. The trained guide proposes the ferry.",
+  "stages": [
+    {
+      "label": "Fit the cards",
+      "detail": "Three demonstrations let either the charm or the board predict all the teacher actions. The trainer keeps the first clue on a tie."
+    },
+    {
+      "label": "Try the rule",
+      "detail": "Pip’s blossom charm leads to a ferry proposal. The harness requires an observed board before dispatching a crossing."
+    },
+    {
+      "label": "Teach again",
+      "detail": "Pair the same blossom charm with an unread board and the teacher’s read-board action. The four cards now favor splitting on the board."
+    },
+    {
+      "label": "Follow a guest",
+      "detail": "The guide reads Fig’s board, observes an open ferry, chooses that route and stops after the crossing tool moves Fig."
+    }
+  ]
+}
