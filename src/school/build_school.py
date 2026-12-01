@@ -56,6 +56,11 @@ def build_school(script_tags, trail):
             if not lesson[field]:
                 raise ValueError(f"Missing {field} in {key}")
     for level, tier in enumerate(path["tiers"]):
+        project = tier["apprenticeship"]
+        if not all(project.get(k) for k in ("title", "problem", "check")) or any(
+            project[k] not in path["sources"] for k in ("course", "companion")
+        ):
+            raise ValueError(f"Incomplete stage guide for {tier['name']}")
         study = tier["study"]
         if study["source"] not in path["sources"] or not any(u["id"] == study["unit"] and u["tier"] == level for u in path["units"]):
             raise ValueError(f"Invalid course or practice unit in {tier['name']}")
@@ -63,6 +68,8 @@ def build_school(script_tags, trail):
             raise ValueError(f"Unknown tier project for {tier['name']}")
     placements, routes = {}, {}
     for unit in path["units"]:
+        if not unit.get("question"):
+            raise ValueError(f"Missing opening question for {unit['id']}")
         stops = [stop["url"] for stop in unit["stops"]]
         for key in stops:
             if key not in briefs:

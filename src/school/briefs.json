@@ -2212,5 +2212,14 @@
     "problem": "Two delivery helpers tie on average, but one customer wants a single usable plan and the other needs every delivery to arrive.",
     "mechanism": "Grade the final mailbox, assemble groups of trials on the same order, then ring one bell for any success and the other for all successes.",
     "example": "Sparrow has two passing Plum runs and two misses. Five of six pairs contain a pass. Only one pair contains two passes."
+  },
+  "delivery.html#counter": {
+    "name": "Taiyaki Delivery School",
+    "area": "Taiyaki Delivery School",
+    "level": 0,
+    "goal": "Build a first agent that uses evidence to decide where a pastry goes.",
+    "problem": "Koko’s envelope has an old address. A confident note could send lunch to an empty desk.",
+    "mechanism": "Give a model an order, check its tool request in the harness, read the current register and carry the finding across a shift change.",
+    "example": "Yesterday’s envelope says Lantern Pier. The current slip for TAI-12 says Red Bridge. Delivering it there produces receipt SLIP-12. A rain hold produces zero delivery receipts."
   }
 }

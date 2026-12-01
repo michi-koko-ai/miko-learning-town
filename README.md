@@ -1,6 +1,6 @@
 # Miko Learning Town
 
-**First time in town? Start with [Koko’s lost bell](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=bell).** Help Michi follow a clue, learn what each part of an AI agent does, and decide when there is enough evidence to stop. Then build the bakery agent and follow the [thirteen-unit study path](https://michi-koko-ai.github.io/miko-learning-town/school.html#path). [Field letter 66](field-notes/66-the-bell-on-the-red-ribbon.md) · [Watch the opening case](proof/bell-gate.mp4).
+**First time in town? [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/) and choose “Build my first delivery agent.”** Michi has a pastry and yesterday’s address. Try the model on its own, connect its tools, and use a saved slip to finish the order. Then follow a clue with Koko, build the bakery agent in Python, and choose the next stage from the [four-stage study map](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap). [Field letter](field-notes/77-kokos-changing-address.md) · [Gameplay](proof/delivery.mp4).
 
 [Visit Yukimi Snow-Globe Pavilion](https://michi-koko-ai.github.io/miko-learning-town/yukimi.html#pavilion). Grade parcel deliveries, shake pairs of snow globes and recompute two reliability scores from 600 historical airline agent trials. [Field letter](field-notes/76-the-hare-with-two-bells.md) · [Reproduce the archive](dist/examples/yukimi_scores.py) · [Gameplay](proof/yukimi.mp4).
 

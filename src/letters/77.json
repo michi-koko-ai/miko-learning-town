@@ -1,0 +1,11 @@
+{
+  "example": "Michi has Koko’s taiyaki and an envelope marked Lantern Pier. How can the helper earn a receipt for the right desk?",
+  "stages": [
+    {"label":"Set the goal","detail":"Deliver one pastry under order TAI-12. A correct result must include the receipt, or an explanation if the current order is on hold."},
+    {"label":"Ask the model","detail":"A scripted model can draft a note. Give it a lookup tool and it can instead propose looking up TAI-12. At this point the basket and the register are unchanged."},
+    {"label":"Check the call","detail":"The harness checks the ticket scope. Looking up another guest’s TAI-99 is refused. The approved TAI-12 lookup reaches the register."},
+    {"label":"Read the tool","detail":"The tool returns Red Bridge. The old envelope still says Lantern Pier. The next model turn receives the current result."},
+    {"label":"Resume the run","detail":"Save TAI-12 together with its observation. The next shift can load the checkpoint without opening the address register again."},
+    {"label":"Check the ending","detail":"The delivery tool records one receipt at Red Bridge. Run the rainy order through the same parts and a hold leaves the ledger empty."}
+  ]
+}

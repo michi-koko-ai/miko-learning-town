@@ -9,9 +9,16 @@
       },
       "study": {
         "question": "How does an idea turn into an action?",
-        "source": "hf_what_agent",
-        "assignment": "Play the bell hunt, then fill the Bellwright’s four orders. Find one job a single response can finish, one fixed routine and one investigation that follows a clue. At the bakery, trace how a proposed reservation becomes a receipt.",
+        "source": "ms_agent_uses",
+        "assignment": "Start at Taiyaki Delivery School. Try a model alone, attach the address tool, and reopen a saved order after the shift changes. Then hunt for the lost bell and identify the observation that changes the next action.",
         "unit": "route-01"
+      },
+      "apprenticeship": {
+        "title": "Get one order right",
+        "problem": "Yesterday’s envelope may name the wrong desk. Build a helper that reads the register and can show the delivery receipt.",
+        "course": "ms_agent_uses",
+        "companion": "fsdl_augmented",
+        "check": "Identify the model proposal, the checked tool call, and the receipt that proves the pastry arrived."
       }
     },
     {
@@ -26,6 +33,13 @@
         "source": "langgraph_academy",
         "assignment": "Work through Module 2 on state and Module 5 on long-term memory. At the town’s memory games, predict what survives a resumed thread and what a new thread must retrieve.",
         "unit": "route-05"
+      },
+      "apprenticeship": {
+        "title": "Keep a promise across turns",
+        "problem": "The customer changes desks, then the worker restarts. Decide which update belongs to this order and which facts the next turn should receive.",
+        "course": "langgraph_academy",
+        "companion": "memgpt",
+        "check": "Recover one reservation after an interruption, then test the sold-out branch without inventing a booking."
       }
     },
     {
@@ -40,6 +54,13 @@
         "source": "berkeley_f25",
         "assignment": "Pair the October 6 evaluation class with either multi-agent lecture. Race the same parcels with one worker and a crew. Record one case where coordination costs more than it saves.",
         "unit": "route-08"
+      },
+      "apprenticeship": {
+        "title": "Coordinate a busy town",
+        "problem": "Three runners share a queue. Assign independent deliveries and reconcile the receipts when one runner retries.",
+        "course": "berkeley_f25",
+        "companion": "anthropic_research_crew",
+        "check": "Race one runner against a crew on the same orders. Explain one gain, one coordination cost, and how you handled a repeated action."
       }
     },
     {
@@ -54,6 +75,13 @@
         "source": "stanford_production",
         "assignment": "Start with offline evaluation, deployment and monitoring. In the serving unit measure a quality failure and a latency cost. Explain which metric would make you hold a release.",
         "unit": "route-11"
+      },
+      "apprenticeship": {
+        "title": "Decide whether to ship",
+        "problem": "A faster helper loses an order on a difficult case. Track the failing revision and measure what an extra attempt costs.",
+        "course": "berkeley_advanced",
+        "companion": "agents_that_matter",
+        "check": "Test the exact candidate on an unseen case. Use a failure trace and a cost measurement to defend your release decision."
       }
     }
   ],
@@ -885,6 +913,30 @@
       "type": "research team post",
       "url": "https://sierra.ai/blog/benchmarking-ai-agents",
       "learn": "Read the origin of the reliability metric and why a single successful execution can hide repeat failures."
+    },
+    "ms_agent_uses": {
+      "title": "Microsoft AI Agents for Beginners · Agent use cases",
+      "type": "hands-on course",
+      "url": "https://microsoft.github.io/ai-agents-for-beginners/01-intro-to-ai-agents/",
+      "learn": "Sketch a helper for one goal. Name what it must observe and which actions it may take."
+    },
+    "bair_compound": {
+      "title": "The Shift from Models to Compound AI Systems · BAIR",
+      "type": "research blog",
+      "url": "https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/",
+      "learn": "Inspect the pieces around a model. Identify which component can actually change a downstream result."
+    },
+    "fsdl_augmented": {
+      "title": "Augmented Language Models · Full Stack LLM Bootcamp",
+      "type": "course lecture",
+      "url": "https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/augmented-language-models/",
+      "learn": "Watch the tool-use or retrieval segment, then trace the data returned to the model."
+    },
+    "agents_that_matter": {
+      "title": "AI Agents That Matter · Kapoor and colleagues",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2407.01502",
+      "learn": "Compare cost and accuracy and decide what belongs in a held-out evaluation."
     }
   },
   "units": [
@@ -951,9 +1003,15 @@
         "smollm2_base",
         "hf_decoding",
         "nucleus_sampling",
-        "buys_nucleus_talk"
+        "buys_nucleus_talk",
+        "ms_agent_uses",
+        "bair_compound"
       ],
       "labs": [
+        {
+          "url": "delivery.html#counter",
+          "title": "Build your first delivery agent"
+        },
         {
           "url": "bellwright.html#bench",
           "title": "Build three helpers for Koko and see which problems they can solve"
@@ -986,7 +1044,8 @@
       "reading": {
         "source": "hf_action_cycle",
         "question": "Koko asks for one bun. Which event first tells her something the old menu could not tell her?"
-      }
+      },
+      "question": "When does a job need a model, a fixed recipe or an agent?"
     },
     {
       "id": "route-02",
@@ -1034,7 +1093,8 @@
         "adk_tools_lab",
         "openai_sdk_launch",
         "hf_mcp_sdk",
-        "mcp_typed_tools"
+        "mcp_typed_tools",
+        "fsdl_augmented"
       ],
       "reading": {
         "source": "anthropic_tools",
@@ -1053,7 +1113,8 @@
           "url": "hozuki.html#cavern",
           "title": "Build a read-only stock call and guide four parties across Hozuki Lantern Cavern"
         }
-      ]
+      ],
+      "question": "How can a proposed tool call become one authorized action?"
     },
     {
       "id": "route-03",
@@ -1108,7 +1169,8 @@
           "url": "washi.html#archive",
           "title": "Repair the torn notices at Washi Ferry Archive"
         }
-      ]
+      ],
+      "question": "Where did this answer come from, and is the source current?"
     },
     {
       "id": "route-04",
@@ -1170,7 +1232,8 @@
         "pi_tool_hooks",
         "oai_tool_guards",
         "claude_code_hooks",
-        "codex_hooks"
+        "codex_hooks",
+        "bair_compound"
       ],
       "labs": [
         {
@@ -1201,7 +1264,8 @@
       "reading": {
         "source": "codex_loop",
         "question": "Follow one tool request. Which part proposes it, which part executes it, and how does its result reach the next model call?"
-      }
+      },
+      "question": "What happens between the model asking and a tool running?"
     },
     {
       "id": "route-05",
@@ -1285,7 +1349,8 @@
       "reading": {
         "source": "langgraph_academy",
         "question": "Read the state and memory module. If Koko changes her nickname, which current messages, summaries and stored facts might still contain the old one?"
-      }
+      },
+      "question": "What should this run remember, and what should another run retrieve?"
     },
     {
       "id": "route-06",
@@ -1331,7 +1396,8 @@
       "reading": {
         "source": "react",
         "question": "A locked gate interrupts a plan. Which observation would make the next action change? Find the corresponding turn in a town trace."
-      }
+      },
+      "question": "When should a helper change its plan or ask for help?"
     },
     {
       "id": "route-07",
@@ -1383,7 +1449,8 @@
         "humaneval_original",
         "tau_historic_runs",
         "tau_aims",
-        "tau_launch"
+        "tau_launch",
+        "agents_that_matter"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -1402,7 +1469,8 @@
           "url": "yukimi.html#pavilion",
           "title": "Compare repeated runs and ring the two bells at Yukimi Snow-Globe Pavilion"
         }
-      ]
+      ],
+      "question": "How can you tell whether a change really helped?"
     },
     {
       "id": "route-08",
@@ -1474,7 +1542,8 @@
       "reading": {
         "source": "ms_multi",
         "question": "Two scouts return different sightings. Who owns the combined answer, and which parts of the search can run at the same time?"
-      }
+      },
+      "question": "Which tasks can a swarm split, and who checks the joined answer?"
     },
     {
       "id": "route-09",
@@ -1535,7 +1604,8 @@
           "url": "hozuki.html#cavern",
           "title": "Build a read-only stock call and guide four parties across Hozuki Lantern Cavern"
         }
-      ]
+      ],
+      "question": "How do tools and independent agents agree on messages?"
     },
     {
       "id": "route-10",
@@ -1617,7 +1687,8 @@
       "reading": {
         "source": "aws_idempotency",
         "question": "The bakery recorded a hold, but the reply went missing. Which identifier should the caller reuse, and what result should the shop return?"
-      }
+      },
+      "question": "How do you recover a lost receipt without doing the job twice?"
     },
     {
       "id": "route-11",
@@ -1664,7 +1735,8 @@
       "reading": {
         "source": "pagedattention",
         "question": "Two guests generate replies of different lengths. When their key/value blocks share a fixed-size pool, what space can another request actually use?"
-      }
+      },
+      "question": "Which queue, cache or model call is slowing the service down?"
     },
     {
       "id": "route-12",
@@ -1728,7 +1800,8 @@
       "reading": {
         "source": "swe_agent",
         "question": "A coding agent proposes a patch. Which interface gives it feedback about the change, and what evidence would convince you the issue is fixed?"
-      }
+      },
+      "question": "How do you know which code a coding agent actually tested?"
     },
     {
       "id": "route-13",
@@ -1774,7 +1847,8 @@
         "miller_pairs",
         "hf_eval_build",
         "humaneval_original",
-        "tau_historic_runs"
+        "tau_historic_runs",
+        "agents_that_matter"
       ],
       "labs": [
         {
@@ -1793,7 +1867,8 @@
       "reading": {
         "source": "toolformer_filter",
         "question": "A tool returns a correct fact. If the model already predicted the next words confidently, how much did the tool example improve their loss?"
-      }
+      },
+      "question": "When is another attempt worth the time and compute?"
     }
   ]
 }

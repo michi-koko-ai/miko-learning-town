@@ -296,26 +296,30 @@
       }
     }
     if (!introDone) {
-      let bellPlayed = false;
+      let bellPlayed = false, deliveryPlayed = false;
+      try { deliveryPlayed = Boolean(JSON.parse(localStorage.getItem('miko-taiyaki-v1'))?.stamps?.length); } catch {}
       try { bellPlayed = JSON.parse(localStorage.getItem('miko-welcome-bell-v1'))?.stamped?.length > 0; } catch {}
       next = bellPlayed || get('moves')?.length
         ? { url: '#first-agent', title: 'Build the bakery agent' }
-        : { url: 'walk.html?lesson=bell', title: 'Start with Koko’s lost bell' };
+        : deliveryPlayed ? { url: 'walk.html?lesson=bell', title: 'Follow the clues in Koko’s bell hunt' }
+          : { url: 'delivery.html#counter', title: 'Build your first delivery agent' };
     }
     if (route === 'resume') {
       location.replace(next.url);
       return;
     }
     let html =
-      '<section class="pathhead"><span class="eyebrow">Michi’s course map</span><h1>Learn to build AI agents</h1><p>Start with Koko’s lost bell, build the bakery agent, then follow thirteen units from a single tool call to reliable multi-agent systems. Every unit pairs a real problem with playable practice, an assessment and original sources.</p><div class="choices"><a class="cta" href="' +
+      '<section class="pathhead"><span class="eyebrow">Michi’s course map</span><h1>Learn to build AI agents</h1><p>Start on Bakery Lane with one pastry and a changing address. Follow that problem from a first model call to a team of agents you can test and operate. Each unit includes a worked example, a game and a way to check your understanding.</p><div class="choices"><a class="cta" href="' +
       esc(next.url) +
       '">' +
       esc(next.title) +
-      ' →</a><a class="subcta" href="#postcards">Preview the four stages</a><a href="#library">Browse sources</a></div><p class="course-count">' +
+      ' →</a><a class="subcta" href="#roadmap">See what each stage teaches</a><a class="subcta" href="#postcards">Preview the four stages</a><a href="#library">Browse sources</a></div><p class="course-count">' +
       completeUnits.size + '/' + P.units.length + ' units with all practice stops stamped · ' +
       earnedProjects.size + '/' + projects.length + ' capstone rewards earned on this device.</p></section><nav class="jump" aria-label="Curriculum tiers">' +
       tierNames.map((n, i) => '<a href="#tier/' + i + '">' + n + '</a>').join('') +
       '</nav>';
+    html += '<section class="course-road" id="roadmap"><h2>One town, four problems to solve</h2><p>Start with one delivery. Open a stage to see the project and what counts as a successful run.</p>' +
+      P.tiers.map((t, i) => '<details><summary><span>' + esc(t.name) + '</span> ' + esc(t.apprenticeship.title) + '</summary><div><p>' + esc(t.apprenticeship.problem) + '</p><p><b>Study</b> ' + reference(t.apprenticeship.course) + ' · ' + reference(t.apprenticeship.companion) + '</p><p><b>Show you can do it</b> ' + esc(t.apprenticeship.check) + '</p><a href="#tier/' + i + '">Open the ' + esc(t.name.toLowerCase()) + ' units</a> · <a href="' + esc(t.project.url) + '">' + esc(t.project.title) + '</a></div></details>').join('') + '</section>';
     for (const [tier, t] of P.tiers.entries()) {
       html +=
         '<section class="tier" id="tier-' +
@@ -343,7 +347,7 @@
           (P.units.indexOf(u) + 1) +
           '</small><strong>' +
           esc(u.title) +
-          '</strong></span><span>' +
+          '</strong><span class="unit-question">' + esc(u.question) + '</span></span><span>' +
           n +
           ' / ' +
           u.stops.length +
@@ -436,8 +440,9 @@
       SchoolPostcards.show(root, route.split('/')[1]);
       return;
     }
-    if (route === 'resume' || route === 'path' || route.startsWith('unit/') || route.startsWith('tier/')) {
+    if (route === 'resume' || route === 'path' || route === 'roadmap' || route.startsWith('unit/') || route.startsWith('tier/')) {
       path(route.startsWith('unit/') ? route.slice(5) : '');
+      if (route === 'roadmap') requestAnimationFrame(() => document.getElementById('roadmap')?.scrollIntoView());
       if (route.startsWith('tier/'))
         requestAnimationFrame(() =>
           document.getElementById('tier-' + route.slice(5))?.scrollIntoView(),
