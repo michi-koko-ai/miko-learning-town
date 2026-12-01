@@ -45,6 +45,17 @@ def run_tool(db, proposal):
     return {"receipt": "BUN-7"}
 
 
+def checked_answer(proposal, observations):
+    """Allow the two supported replies only when the shop supplied their evidence."""
+    receipt = observations.get("reserve_bun", {}).get("receipt")
+    if receipt and proposal["final"] == f"Reserved one sesame bun. Receipt {receipt}.":
+        return proposal["final"]
+    if not receipt and observations.get("read_stock", {}).get("count") == 0:
+        if proposal["final"] == "The live tray is empty. No bun was reserved.":
+            return proposal["final"]
+    raise ValueError("The observations do not support this answer.")
+
+
 def run(db, case, pause=False):
     """The runtime stores observations and resumes the same breakfast order."""
     db.executescript("""
@@ -68,7 +79,7 @@ def run(db, case, pause=False):
         proposal = model(observations)
         print("Model:", json.dumps(proposal))
         if "final" in proposal:
-            return proposal["final"]
+            return checked_answer(proposal, observations)
         result = run_tool(db, proposal)
         print("Tool:", result)
         if pause and proposal["tool"] == "reserve_bun":

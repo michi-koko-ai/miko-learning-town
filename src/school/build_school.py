@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import shutil
+import textwrap
 
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "dist"
@@ -13,6 +14,19 @@ def pack(value):
 
 
 def build_school(script_tags, trail):
+    # The builder view quotes the public, runnable file. A moved snippet must
+    # still resolve unambiguously before a release can present its line number.
+    code = (ROOT / "examples" / "bakery_agent.py").read_text().splitlines()
+    lenses = json.loads((SRC / "breakfast-lenses.json").read_text())
+    for lens in lenses.values():
+        start, end = lens.pop("lines")
+        starts = [i for i, line in enumerate(code) if line.strip() == start]
+        if len(starts) != 1:
+            raise ValueError(f"Missing or ambiguous bakery example line: {start}")
+        i = starts[0]
+        j = next(index for index in range(i, len(code)) if code[index].strip() == end)
+        lens.update(line=i + 1, code=textwrap.dedent("\n".join(code[i:j + 1])))
+    (DIST / "breakfast-code.js").write_text("const BreakfastLenses = " + pack(lenses) + ";\n")
     briefs = json.loads((SRC / "briefs.json").read_text())
     transfers = json.loads((SRC / "transfers.json").read_text())
     path = json.loads((SRC / "path.json").read_text())

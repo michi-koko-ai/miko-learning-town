@@ -195,6 +195,47 @@
 .breakfast-trace {
   padding: 0.65rem 0.15rem 0;
 }
+.breakfast-turn .breakfast-objective {
+  margin: 0.5rem 0;
+  border-left: 3px solid #638265;
+  padding: 0.34rem 0.65rem;
+  background: #eaf0dd;
+  color: #304b3a;
+}
+.breakfast-objective strong {
+  display: block;
+  font-size: 0.8rem;
+}
+.breakfast-builder {
+  margin-top: 0.7rem;
+  border: 1px solid #d4b99b;
+  border-radius: 10px;
+  padding: 0.58rem 0.75rem;
+  background: #fff2dd;
+  color: #513c31;
+}
+.breakfast-builder summary, .breakfast-builder a {
+  font-weight: 750;
+  color: #65402b;
+}
+.breakfast-builder summary { cursor: pointer; }
+.breakfast-builder p { margin: 0.55rem 0; }
+.breakfast-builder pre {
+  margin: 0.2rem 0;
+  padding: 0.65rem;
+  overflow-x: auto;
+  border-radius: 6px;
+  color: #fff5dc;
+  background: #293c35;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+.builder-command {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 0.84rem;
+}
+.breakfast-builder a { display: inline-block; margin-top: 0.45rem; }
 .breakfast-trace summary {
   cursor: pointer;
   color: #3c5846;
@@ -233,6 +274,10 @@
   outline-offset: 2px;
 }
 @media (max-width: 620px) {
+  .breakfast-builder pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
   #breakfast {
     max-height: 94dvh;
   }

@@ -45,6 +45,10 @@
   }
   const book = unpack();
   let hint = '';
+  let builderOpen = false;
+  try {
+    builderOpen = localStorage.getItem('miko-breakfast-show-code') === 'yes';
+  } catch {}
   function save() {
     try {
       localStorage.setItem(
@@ -183,11 +187,30 @@
         ];
     }
   }
+  function currentLesson(r) {
+    if (r.phase === 'recover') return 'recover';
+    if (r.phase === 'verify' || r.phase === 'done') return 'proof';
+    if (r.phase === 'tool') return r.pending.name === 'read_stock' ? 'read' : 'hold';
+    if (r.receipt) return 'reply';
+    const stock = r.observations.find((o) => o.name === 'read_stock');
+    if (stock) return stock.result.count === 0 ? 'empty' : 'available';
+    return 'propose';
+  }
+  function builderView(lens) {
+    return '<details class="breakfast-builder"' + (builderOpen ? ' open' : '') +
+      '><summary>See how to build this step in Python</summary><p>' + escape(lens.elsewhere) +
+      '</p><small>bakery_agent.py · line ' + lens.line + '</small><pre><code>' +
+      escape(lens.code) + '</code></pre><p>Run both mornings with Python 3. The model follows a teaching script. The shop reads and writes a SQLite database.</p>' +
+      '<code class="builder-command">python3 bakery_agent.py --case available</code> ' +
+      '<code class="builder-command">python3 bakery_agent.py --case empty</code>' +
+      '<a href="examples/bakery_agent.py" download>Download the complete bakery agent</a></details>';
+  }
   function draw(focus = false) {
     const state = book.orders[book.morning],
       r = state.run;
     const other = mornings.find((n) => n !== book.morning);
     const [role, title, description, actions] = prompt(r, book.orders[other].run.phase === 'done');
+    const lens = BreakfastLenses[currentLesson(r)];
     const observed = r.observations.some((x) => x.name === 'read_stock');
     const flow = [
       'Model proposes',
@@ -240,7 +263,8 @@
       '</span><h3 tabindex="-1">' +
       pin +
       escape(title) +
-      '</h3><p>' +
+      '</h3><p class="breakfast-objective"><strong>What you’re learning</strong> ' +
+      escape(lens.objective) + '</p><p>' +
       escape(description) +
       '</p><div class="breakfast-choices">' +
       choices +
@@ -254,8 +278,8 @@
       flow
         .map((name, i) => '<li ' + (i === step ? 'aria-current="step"' : '') + '>' + name + '</li>')
         .join('') +
-      '</ol><small>After a tool result the model chooses again. The runtime helps if a worker stops.</small></div>' +
-      trace +
+      '</ol><small>After a tool result the model chooses again. An empty tray leads to a sold-out reply. The runtime recovers the order if a worker stops.</small></div>' +
+      builderView(lens) + trace +
       (book.earned && !book.pinned
         ? '<p class="breakfast-keepsake">✦ Your breakfast pin is in your collection.</p>'
         : '');
@@ -327,6 +351,13 @@
     const b = e.target.closest('[data-breakfast]');
     if (b) act(b.dataset.breakfast);
   });
+  stage.addEventListener('toggle', (e) => {
+    if (!e.target.matches('.breakfast-builder') || !stage.contains(e.target)) return;
+    builderOpen = e.target.open;
+    try {
+      localStorage.setItem('miko-breakfast-show-code', builderOpen ? 'yes' : 'no');
+    } catch {}
+  }, true);
   launch.addEventListener('click', open);
   document.getElementById('breakfast-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {

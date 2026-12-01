@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[57 · A window into Koko’s order](57-a-window-into-kokos-order.md) follows the first game’s choices into the Python code that implements a model, harness, tools and runtime.
+
 [56 · An apron for the second moon](56-an-apron-for-the-second-moon.md) follows a learner-built helper from a failed rehearsal to a verified read-only café shift.
 
 [55 · The postcard that missed the rain](55-the-postcard-that-missed-the-rain.md) compares two SDK runs and a wrong answer that reached the final message.

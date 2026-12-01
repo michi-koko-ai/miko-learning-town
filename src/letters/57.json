@@ -1,0 +1,9 @@
+{
+  "example": "Koko wants one sesame bun. Yesterday’s menu says two. Today the shop can either hold the last bun or report an empty tray.",
+  "stages": [
+    {"label":"Propose","detail":"The model proposes reading sesame stock. Koko still has zero reservations."},
+    {"label":"Read the tray","detail":"The harness checks the request, then the stock tool returns one bun on market morning or zero on festival morning."},
+    {"label":"Follow the observation","detail":"A count of one permits a hold request. A count of zero supports a sold-out reply. Both branches began with the same guest request."},
+    {"label":"Recover and verify","detail":"After a market-morning disconnect, the shop returns receipt BUN-7 for the original order. The harness can now verify a confirmation. On festival morning, the zero count supports the sold-out answer."}
+  ]
+}

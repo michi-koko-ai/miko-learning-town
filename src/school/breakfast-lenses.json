@@ -1,0 +1,66 @@
+{
+  "propose": {
+    "objective": "Tell a model’s suggestion apart from a tool action.",
+    "elsewhere": "A support assistant can suggest checking a delivery. Its message does not tell you where the parcel is. The carrier has that information.",
+    "lines": [
+      "if \"read_stock\" not in observations:",
+      "return {\"tool\": \"read_stock\", \"arguments\": {\"item\": \"sesame\"}}"
+    ]
+  },
+  "read": {
+    "objective": "Follow a proposed tool call through the harness to a live observation.",
+    "elsewhere": "A parcel tracker can read the carrier’s latest scan after checking the tracking request. The scan supplies the evidence for the next decision.",
+    "lines": [
+      "if name == \"read_stock\" and args == {\"item\": \"sesame\"}:",
+      "return {\"count\": db.execute(\"SELECT count FROM tray\").fetchone()[0]}"
+    ]
+  },
+  "available": {
+    "objective": "Use a tool result to choose the next action.",
+    "elsewhere": "One free ferry seat makes a booking request possible. The seat belongs to the guest once the ferry records that booking.",
+    "lines": [
+      "if observations[\"read_stock\"][\"count\"] == 0:",
+      "return {\"tool\": \"reserve_bun\", \"arguments\": {\"item\": \"sesame\", \"quantity\": 1, \"order\": ORDER}}"
+    ]
+  },
+  "empty": {
+    "objective": "Recognize when new evidence lets the agent stop early.",
+    "elsewhere": "A fully booked ferry can answer a seat request immediately after reading its capacity. A booking attempt would serve no purpose.",
+    "lines": [
+      "if observations[\"read_stock\"][\"count\"] == 0:",
+      "return {\"final\": \"The live tray is empty. No bun was reserved.\"}"
+    ]
+  },
+  "hold": {
+    "objective": "Connect a tool that changes the world to the record it leaves behind.",
+    "elsewhere": "A ticket desk can sell its final seat to one guest. Saving the inventory change and receipt together keeps the count and the booking in agreement.",
+    "lines": [
+      "changed = db.execute(\"UPDATE tray SET count=count-1 WHERE count>0\").rowcount",
+      "db.execute(\"INSERT INTO slips VALUES (?, ?)\", (ORDER, \"BUN-7\"))"
+    ]
+  },
+  "recover": {
+    "objective": "Resume an interrupted action using the same order ID.",
+    "elsewhere": "If the ticket desk books a seat just before the connection drops, a restarted helper can use the original booking ID to recover the existing receipt.",
+    "lines": [
+      "row = db.execute(\"SELECT receipt FROM slips WHERE order_id=?\", (ORDER,)).fetchone()",
+      "return {\"receipt\": row[0]}"
+    ]
+  },
+  "reply": {
+    "objective": "Turn a recorded result into an answer for the guest.",
+    "elsewhere": "A customer asks for a booking number. Put the number from the ticket desk into the reply so they can use it at the gate.",
+    "lines": [
+      "if \"reserve_bun\" in observations:",
+      "return {\"final\": f\"Reserved one sesame bun. Receipt {slip}.\"}"
+    ]
+  },
+  "proof": {
+    "objective": "Check the final answer against the observations and stop the run.",
+    "elsewhere": "A support team can test whether a booking confirmation matches a receipt or a sold-out answer matches a current inventory reading.",
+    "lines": [
+      "receipt = observations.get(\"reserve_bun\", {}).get(\"receipt\")",
+      "raise ValueError(\"The observations do not support this answer.\")"
+    ]
+  }
+}

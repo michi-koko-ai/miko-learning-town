@@ -1,5 +1,7 @@
 # Miko Learning Town
 
+At the bakery, each move states what you are learning. Open **See how to build this step in Python** to follow Koko’s current order into the actual program. [Read the illustrated field letter](https://michi-koko-ai.github.io/miko-learning-town/field-note-57.html).
+
 New to agents? [Play Koko’s breakfast order on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=breakfast). Try the same request on two mornings and bring Koko the evidence. Then [build your first bakery agent](https://michi-koko-ai.github.io/miko-learning-town/school.html#first-agent), then [follow the thirteen-unit curriculum](https://michi-koko-ai.github.io/miko-learning-town/school.html#path). Each lesson explains its problem, mechanism, worked example and real-world use. [Course and research library](https://michi-koko-ai.github.io/miko-learning-town/school.html#library) · [Runnable Python agent](examples/bakery_agent.py) · [Watch the first lesson](proof/school.mp4).
 
 [Play the town](https://michi-koko-ai.github.io/miko-learning-town/) · [Start with the ferry bell](https://michi-koko-ai.github.io/miko-learning-town/#play/q01) · [Play Harbor Dispatch](https://michi-koko-ai.github.io/miko-learning-town/harbor.html) · [Read Letters from Miko Town](field-notes/README.md)

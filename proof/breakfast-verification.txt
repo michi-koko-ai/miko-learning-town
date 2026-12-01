@@ -1,2 +1,2 @@
-PASS Keyboard and mouse started at the town entrance, tested a premature confirmation, resumed a committed hold, verified two different mornings, applied the evidence rule to a ferry booking, and retained the pin on replay.
-PASS Touch started at the town entrance, tested a premature confirmation, resumed a committed hold, verified two different mornings, applied the evidence rule to a ferry booking, and retained the pin on replay.
+PASS Keyboard and mouse started at the town entrance, matched eight learning objectives to the exact lines of the hosted Python file, resumed a committed hold, finished both mornings, applied the evidence rule to a ferry booking, and retained the pin on replay.
+PASS Touch started at the town entrance, matched eight learning objectives to the exact lines of the hosted Python file, resumed a committed hold, finished both mornings, applied the evidence rule to a ferry booking, and retained the pin on replay.
