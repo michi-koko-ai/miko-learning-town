@@ -6,6 +6,8 @@ New to agents? [Build your first bakery agent](https://michi-koko-ai.github.io/m
 
 Begin on a sunny street with Michi and Koko. Every learning stop has an address and a primary concept. Visit the houses, walk across the river bridges and follow the four districts from beginner to expert.
 
+[Descend the Inkcap Spellbook Dungeon](https://michi-koko-ai.github.io/miko-learning-town/ink.html#book). Visit three creatures, inspect real token scores, and decide which tool examples earn a page in the ink dragon’s book. [Field letter](field-notes/51-the-dragon-that-already-knew-red.md) · [Reproduce the measurements](examples/score_ink_runes.py).
+
 [Conduct the Orchard Lantern Trio](https://michi-koko-ai.github.io/miko-learning-town/trio.html#stage). Cue three scouts and see how a failed worker changes its siblings under three real Python concurrency policies. [Field letter](field-notes/50-three-scouts-and-one-borrowed-lamp.md) · [Runnable rehearsal](examples/lantern_trio.py).
 
 [Train a crossing guide at Rain Bell Dojo](https://michi-koko-ai.github.io/miko-learning-town/dojo.html#mat). Teach a decision tree with four cards and trace how its proposals move two guests through a real tool loop in the browser. [Field letter](field-notes/49-the-charm-that-guessed-the-ferry.md) · [Run the trainer](examples/train-rain-policy.cjs).

@@ -1,5 +1,7 @@
 # Letters from Miko Town
 
+[51 · The dragon that already knew red](51-the-dragon-that-already-knew-red.md) compares three real language-model readings of the same dungeon page.
+
 [50 · Three scouts and one borrowed lamp](50-three-scouts-and-one-borrowed-lamp.md) compares who keeps working when a parallel worker fails.
 
 [49 · The charm that guessed the ferry](49-the-charm-that-guessed-the-ferry.md) follows three misleading demonstrations into a corrected decision tree and two verified crossings.

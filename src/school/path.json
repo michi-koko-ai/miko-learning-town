@@ -299,6 +299,18 @@
       "type": "author talk",
       "url": "https://www.youtube.com/watch?v=uARIj9eAZcQ",
       "learn": "Hear the PEP 654 co-author explain how Python groups independent failures and why it added exception-group syntax."
+    },
+    "toolformer_filter": {
+      "title": "Toolformer · Learning to use tools",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2302.04761",
+      "learn": "Follow the data pipeline from proposing a tool call through execution, two-baseline loss filtering and fine-tuning."
+    },
+    "smollm2_base": {
+      "title": "SmolLM2-135M · Base model card",
+      "type": "first-party model card",
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M",
+      "learn": "Inspect the model used for the dungeon’s teacher-forced token measurements and its published training scope."
     }
   },
   "units": [
@@ -904,7 +916,15 @@
       "sources": [
         "berkeley_advanced",
         "stanford_cs336",
-        "anthropic_evals"
+        "anthropic_evals",
+        "toolformer_filter",
+        "smollm2_base"
+      ],
+      "labs": [
+        {
+          "url": "ink.html#book",
+          "title": "Filter training examples inside Inkcap Spellbook Dungeon"
+        }
       ]
     }
   ]

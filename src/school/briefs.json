@@ -2014,5 +2014,14 @@
     "problem": "Three scouts read independent market notices. One fails while a sibling is still using a borrowed lamp. Can the conductor close the show?",
     "mechanism": "Use a task group for linked lifetimes, or collect independent results and explicitly label failures. Check whether the coordinator is done and whether each worker has actually finished.",
     "example": "Red files a notice, Gold fails, and Blue is waiting. Default gather raises while Blue still holds a lamp. A task group requests Blue’s cancellation and waits for cleanup."
+  },
+  "ink.html#book": {
+    "name": "Inkcap Spellbook Dungeon",
+    "area": "Inkcap Spellbook Dungeon",
+    "level": 3,
+    "goal": "Filter tool-use training examples with two predictive baselines",
+    "problem": "A register returns the right color, but the call already contains the word red. Should a model learn from that tool-call annotation?",
+    "mechanism": "Score the same known continuation with no call, an empty call and the answered call. Keep the annotation when the result reduces weighted token loss enough beyond the stronger baseline.",
+    "example": "The red-lantern story scores 2.888 nats with no call, 2.289 with an empty call and 2.376 with the result. The result does worse than the empty call and fails the 0.200-nat cutoff."
   }
 }

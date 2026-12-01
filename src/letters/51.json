@@ -1,0 +1,21 @@
+{
+  "example": "An ink dragon offers a lookup for “red lantern.” Its reply says “red.” Even the unanswered call already contains a clue to the next word.",
+  "stages": [
+    {
+      "label": "Measure the page",
+      "detail": "On the five known continuation tokens, the frozen model’s weighted loss is 2.888 nats with the story alone."
+    },
+    {
+      "label": "Hide the result",
+      "detail": "The call with its arguments but no result reduces the loss to 2.289 nats. Use this stronger baseline."
+    },
+    {
+      "label": "Add the result",
+      "detail": "With the real result the loss is 2.376 nats. Compared with the stronger baseline, the gain is about minus 0.087 nats."
+    },
+    {
+      "label": "Filter",
+      "detail": "This floor asks for a gain of at least 0.200 nats. Leave this annotation out. A lookup can return the right word and still add little predictive value."
+    }
+  ]
+}

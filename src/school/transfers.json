@@ -190,5 +190,9 @@
   "trio.html": {
     "problem": "A research coordinator sees one search worker fail while another still has an open connection. A missing source can invalidate the whole report or leave a useful partial bulletin.",
     "transfer": "Give the run an explicit completion policy. Await cleanup for required sibling work, and label each optional result with its success or error before publishing a partial answer."
+  },
+  "ink.html": {
+    "problem": "A team wants to fine-tune an assistant on tool traces. Some returns help predict the target answer, while others repeat hints that were already in the arguments.",
+    "transfer": "Build matched comparisons with the same target tokens and model. Record each baseline and the filtering threshold, then evaluate the trained agent’s real task outcomes separately."
   }
 }
