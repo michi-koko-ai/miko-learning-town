@@ -370,6 +370,8 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Yume Night Station', 'Sleep-time compute, reusable context and stale notes', 'Yume Night Station', 1,
+      ['Memory', 'Serving'], 'yume.html#station', () => raw('miko.yume.v1.complete') === true);
     add('Kakehashi Ticket Bridge', 'Tool identity and durable recovery across model providers', 'Kakehashi Ticket Bridge', 1,
       ['Harnesses', 'Memory'], 'kakehashi.html#pair', () => ['pair-messages', 'pair-responses', 'ledger-issued', 'ledger-unissued', 'stamp-vision', 'stamp-textOnly'].every(key => raw('miko.kakehashi.v1.' + key) === 'earned'));
     add('Irodori Card Press', 'Two-stage retrieval and search budgets', 'Bakery Lane', 0,

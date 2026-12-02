@@ -1,0 +1,163 @@
+[
+  {
+    "shift": "festival",
+    "guest": "Hana",
+    "question": "What time does the train arrive at Moon Pier?",
+    "expected": "08:18",
+    "readings": {
+      "raw": {
+        "context": "The train leaves the depot at 08:00. The next leg to Bakery takes 4 minutes. The next leg to Mill takes 6 minutes. The next leg to Bathhouse takes 5 minutes. The next leg to Moon Pier takes 3 minutes.",
+        "span": "08:00",
+        "supportedTime": false
+      },
+      "overnight": {
+        "context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.",
+        "span": "08:18",
+        "supportedTime": true
+      },
+      "current": {
+        "context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.",
+        "span": "08:18",
+        "supportedTime": true
+      }
+    }
+  },
+  {
+    "shift": "festival",
+    "guest": "Sora",
+    "question": "What time does the train arrive at Bathhouse?",
+    "expected": "08:15",
+    "readings": {
+      "raw": {
+        "context": "The train leaves the depot at 08:00. The next leg to Bakery takes 4 minutes. The next leg to Mill takes 6 minutes. The next leg to Bathhouse takes 5 minutes. The next leg to Moon Pier takes 3 minutes.",
+        "span": "08:00",
+        "supportedTime": false
+      },
+      "overnight": {
+        "context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.",
+        "span": "08:15",
+        "supportedTime": true
+      },
+      "current": {
+        "context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.",
+        "span": "08:15",
+        "supportedTime": true
+      }
+    }
+  },
+  {
+    "shift": "festival",
+    "guest": "Koko",
+    "question": "What time does the train arrive at Mill?",
+    "expected": "08:10",
+    "readings": {
+      "raw": {
+        "context": "The train leaves the depot at 08:00. The next leg to Bakery takes 4 minutes. The next leg to Mill takes 6 minutes. The next leg to Bathhouse takes 5 minutes. The next leg to Moon Pier takes 3 minutes.",
+        "span": "08:00",
+        "supportedTime": false
+      },
+      "overnight": {
+        "context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.",
+        "span": "08:10",
+        "supportedTime": true
+      },
+      "current": {
+        "context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.",
+        "span": "08:10",
+        "supportedTime": true
+      }
+    }
+  },
+  {
+    "shift": "fog",
+    "guest": "Jun",
+    "question": "What time does the train arrive at Garden?",
+    "expected": "09:07",
+    "readings": {
+      "raw": {
+        "context": "The train leaves the depot at 09:00. The next leg to Garden takes 7 minutes. The next leg to Shrine takes 3 minutes. The next leg to Orchard takes 4 minutes. The next leg to Reed Pier takes 8 minutes.",
+        "span": "09:00",
+        "supportedTime": false
+      },
+      "overnight": {
+        "context": "The train leaves the depot at 09:00. The train arrives at Garden at 09:07. The train arrives at Shrine at 09:10. The train arrives at Orchard at 09:14. The train arrives at Reed Pier at 09:22.",
+        "span": "09:07",
+        "supportedTime": true
+      },
+      "current": {
+        "context": "The train leaves the depot at 09:00. The train arrives at Garden at 09:07. The train arrives at Shrine at 09:10. The train arrives at Orchard at 09:14. The train arrives at Reed Pier at 09:22.",
+        "span": "09:07",
+        "supportedTime": true
+      }
+    }
+  },
+  {
+    "shift": "moth",
+    "guest": "Koko",
+    "question": "What time does the train arrive at Mill?",
+    "expected": "08:10",
+    "readings": {
+      "raw": {
+        "context": "The train leaves the depot at 08:00. The next leg to Bakery takes 4 minutes. The next leg to Mill takes 6 minutes. The next leg to Bathhouse takes 11 minutes. The next leg to Moon Pier takes 3 minutes.",
+        "span": "08:00",
+        "supportedTime": false
+      },
+      "overnight": {
+        "context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.",
+        "span": "08:10",
+        "supportedTime": true
+      },
+      "current": {
+        "context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:21. The train arrives at Moon Pier at 08:24.",
+        "span": "08:10",
+        "supportedTime": true
+      }
+    }
+  },
+  {
+    "shift": "moth",
+    "guest": "Hana",
+    "question": "What time does the train arrive at Moon Pier?",
+    "expected": "08:24",
+    "readings": {
+      "raw": {
+        "context": "The train leaves the depot at 08:00. The next leg to Bakery takes 4 minutes. The next leg to Mill takes 6 minutes. The next leg to Bathhouse takes 11 minutes. The next leg to Moon Pier takes 3 minutes.",
+        "span": "08:00",
+        "supportedTime": false
+      },
+      "overnight": {
+        "context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.",
+        "span": "08:18",
+        "supportedTime": false
+      },
+      "current": {
+        "context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:21. The train arrives at Moon Pier at 08:24.",
+        "span": "08:24",
+        "supportedTime": true
+      }
+    }
+  },
+  {
+    "shift": "moth",
+    "guest": "Sora",
+    "question": "What time does the train arrive at Bathhouse?",
+    "expected": "08:21",
+    "readings": {
+      "raw": {
+        "context": "The train leaves the depot at 08:00. The next leg to Bakery takes 4 minutes. The next leg to Mill takes 6 minutes. The next leg to Bathhouse takes 11 minutes. The next leg to Moon Pier takes 3 minutes.",
+        "span": "08:00",
+        "supportedTime": false
+      },
+      "overnight": {
+        "context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.",
+        "span": "08:15",
+        "supportedTime": false
+      },
+      "current": {
+        "context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:21. The train arrives at Moon Pier at 08:24.",
+        "span": "08:21",
+        "supportedTime": true
+      }
+    }
+  }
+]

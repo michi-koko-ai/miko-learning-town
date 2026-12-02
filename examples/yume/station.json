@@ -1,0 +1,102 @@
+{
+  "lines": {
+    "plum": {
+      "name": "Plum Line",
+      "origin": 480,
+      "stops": [
+        "Bakery",
+        "Mill",
+        "Bathhouse",
+        "Moon Pier"
+      ],
+      "legs": [
+        4,
+        6,
+        5,
+        3
+      ]
+    },
+    "reed": {
+      "name": "Reed Line",
+      "origin": 540,
+      "stops": [
+        "Garden",
+        "Shrine",
+        "Orchard",
+        "Reed Pier"
+      ],
+      "legs": [
+        7,
+        3,
+        4,
+        8
+      ]
+    }
+  },
+  "shifts": [
+    {
+      "id": "festival",
+      "name": "Blossom morning",
+      "forecast": "Three guests sent plum-blossom invitations. Each is meeting the same train at a different stop on the Plum Line.",
+      "goal": "Get all three guests to the Plum Line with zero additions while anyone waits.",
+      "guests": [
+        [
+          "Hana",
+          "plum",
+          4
+        ],
+        [
+          "Sora",
+          "plum",
+          3
+        ],
+        [
+          "Koko",
+          "plum",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fog",
+      "name": "Quiet morning",
+      "forecast": "The station expects one short journey. The line is uncertain. One guest may ask about the very first stop.",
+      "goal": "Serve the one guest with at most one addition across the whole shift.",
+      "guests": [
+        [
+          "Jun",
+          "reed",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "moth",
+      "name": "The clock moth",
+      "forecast": "A plum festival is booked again. The clock moth is circling the third stretch of track. Watch for the morning repair notice.",
+      "goal": "Deliver three correct slips with at most two dawn additions. Reuse the part of the route that still matches.",
+      "change": {
+        "line": "plum",
+        "leg": 3,
+        "minutes": 11
+      },
+      "guests": [
+        [
+          "Koko",
+          "plum",
+          2
+        ],
+        [
+          "Hana",
+          "plum",
+          4
+        ],
+        [
+          "Sora",
+          "plum",
+          3
+        ]
+      ]
+    }
+  ]
+}
