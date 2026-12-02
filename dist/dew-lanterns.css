@@ -1,0 +1,263 @@
+dew-lanterns {
+  display: block;
+  margin: 0.85rem auto;
+  max-width: 1160px;
+  scroll-margin-top: 1rem;
+  color: #293c3c;
+}
+.dew-box {
+  border: 2px solid #526e66;
+  border-radius: 0.8rem;
+  background: #f7f1da;
+  overflow: hidden;
+}
+.dew-box > summary {
+  cursor: pointer;
+  color: #f9efd1;
+  background: #234d46;
+  padding: 0.7rem 1rem;
+  font-weight: 800;
+}
+.dew-room {
+  padding: clamp(0.8rem, 2vw, 1.4rem);
+}
+.dew-room h2,
+.dew-room h3,
+.dew-room h4 {
+  color: #294c44;
+  margin: 0.35rem 0;
+  font-family: Georgia, serif;
+}
+.dew-head h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+}
+.dew-room p {
+  margin: 0.35rem 0;
+  line-height: 1.42;
+}
+.dew-small {
+  font-size: 0.78rem;
+  color: #557160;
+  font-weight: bold;
+}
+.dew-aim {
+  font-weight: 720;
+}
+.dew-flow {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0.7rem 0;
+  font-size: 0.87rem;
+  font-weight: 750;
+}
+.dew-flow li + li:before {
+  content: "→ ";
+  color: #7f6840;
+}
+.dew-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.dew-slips,
+.dew-lamps,
+.dew-report {
+  padding: 0.8rem;
+  border: 1px solid #b6ad8a;
+  border-radius: 0.65rem;
+  background: #fff9e8;
+  min-width: 0;
+}
+.dew-lamps {
+  background: #e9f0dd;
+}
+.dew-room button,
+.dew-chip {
+  background: #fff3ce;
+  color: #304a3e;
+  border: 1px solid #8a754b;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.45rem;
+  min-height: 42px;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+}
+.dew-buttons,
+.dew-links {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+.dew-room button[data-inspected="true"] {
+  color: #fff9d9;
+  background: #41634e;
+}
+.dew-string {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  list-style: none;
+  border-top: 3px solid #797354;
+  padding: 0 0.25rem 0.2rem;
+  margin: 0.9rem 0 0.4rem;
+}
+.dew-light {
+  background: #ffe194;
+  border: 2px solid #a87532;
+  border-radius: 0.35rem 0.35rem 1rem 1rem;
+  position: relative;
+  padding: 0.4rem 0.5rem;
+  text-align: center;
+  margin-top: 0.32rem;
+  min-width: 66px;
+  font-size: 0.87rem;
+}
+.dew-light:before {
+  position: absolute;
+  left: 50%;
+  height: 0.42rem;
+  top: -0.5rem;
+  border-left: 2px solid #786b46;
+  content: "";
+}
+.dew-light.free {
+  background: #d4eccb;
+  border-color: #538462;
+}
+.dew-light b,
+.dew-light span,
+.dew-paths b,
+.dew-paths span {
+  display: block;
+}
+.dew-empty {
+  padding: 0.5rem 0;
+}
+.dew-count {
+  font-weight: 750;
+}
+.dew-paths {
+  padding-left: 1rem;
+  margin: 0.25rem 0;
+  font-size: 0.91rem;
+}
+.dew-paths li {
+  margin: 0.3rem 0;
+}
+.dew-report {
+  margin-top: 0.7rem;
+}
+.dew-links a,
+.dew-history a {
+  color: #235348;
+  font-weight: 800;
+  text-underline-offset: 0.14rem;
+}
+.dew-history {
+  margin-top: 0.7rem;
+}
+.dew-history summary {
+  cursor: pointer;
+  font-weight: 750;
+}
+.dew-history pre {
+  max-height: 17rem;
+  overflow: auto;
+  background: #f2edde;
+  padding: 0.6rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dew-feedback:not(:empty) {
+  padding: 0.48rem 0.7rem;
+  border-left: 4px solid #ac7941;
+  color: #563c25;
+  background: #fff0be;
+  font-weight: 700;
+}
+.dew-room :focus-visible,
+.dew-box > summary:focus-visible {
+  outline: 3px solid #826092;
+  outline-offset: 2px;
+}
+@media (max-width: 660px) {
+  .dew-layout {
+    grid-template-columns: 1fr;
+  }
+  .dew-room {
+    padding: 0.65rem;
+  }
+  .dew-flow {
+    gap: 0.25rem;
+  }
+  .dew-buttons button {
+    font-size: 0.91rem;
+  }
+}
+
+.dew-prologue {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  background: #e3ead9;
+  border: 1px solid #b0b99f;
+  border-radius: 0.7rem;
+  overflow: hidden;
+}
+.dew-head {
+  padding: 0.9rem 1.15rem;
+}
+.dew-prologue img {
+  display: block;
+  width: 100%;
+  height: clamp(145px, 18vw, 220px);
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+@media (max-width: 620px) {
+  .dew-prologue {
+    grid-template-columns: 1fr;
+  }
+  .dew-head {
+    padding: 0.65rem 0.75rem;
+  }
+  .dew-prologue img {
+    height: 125px;
+    object-position: center 48%;
+  }
+}
+
+.dew-riddle {
+  margin: 0.6rem 0;
+  border: 1px dashed #939d77;
+  border-radius: 0.5rem;
+  background: #eef3dc;
+  padding: 0.35rem 0.6rem;
+  min-width: 0;
+}
+.dew-riddle legend,
+.dew-score {
+  font-weight: 800;
+  color: #345944;
+}
+.dew-riddle p {
+  font-size: 0.9rem;
+}
+.dew-room button small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  max-width: 17rem;
+}
+.dew-riddle .dew-buttons {
+  margin: 0.35rem 0;
+}
+.dew-riddle button {
+  min-height: 36px;
+}

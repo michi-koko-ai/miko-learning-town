@@ -1,0 +1,26 @@
+Dew Lantern Moth · Moonseed Conservatory · 2026-12-01
+
+Local build and curriculum
+python3 build.py
+python3 proof/quality.py
+PASS 24 original island quests, 58 rounds, six districts, six mechanics, embedded curriculum, local assets and article links.
+node proof/compass-order.mjs
+PASS 18 beginner, 24 intermediate, 18 advanced and 18 expert core stops, checks for missing stamps and stage projects. School has 13 units, 78 core stops, 299 registered lesson doors and 305 distinct referenced URLs.
+
+Runnable example
+node dist/examples/dew-ledger.mjs
+dusk {"H7":"stuck","H11":"stuck"} stuck
+dawn {"H9":"free","H10":"free","H12":"stuck"} mixed
+
+node proof/dew-lanterns.cjs
+PASS 48 possible sets of opened slips and simulated tests, checking each possible verdict against explicit expected results. Forward and reverse read orders, shared and missing sources, cycle termination, saved-state validation, terminal reports.
+PASS the same digest adds two new lanterns when read first and one when read after the H9 ribbon. Reading the ribbon last adds zero. Reload derives prediction results from the sources and ignores forged scores.
+PASS 1120px desktop keyboard and 375px phone touch. Enter from both the actual street and the syllabus. Pin a prediction, reload, unpack copies, try the dry and wet rigs, check both reports, inspect a late conflicting observation and a missing source, export the signed JSON, and replay while keeping earned stamps. Finish the core ledger lesson and follow both suitcase stops through to the archive regatta with the study and street tickets. Inspect the field letter's interactive diagram. No page or first-party HTTP errors.
+
+node proof/dream.cjs --live
+PASS six original conservatory experiments with saved moonseeds, two scopes, linked supersession, sleep-time work, two-slot compaction, drag, tap, keyboard and restored state.
+
+node proof/school.cjs --live
+PASS all 78 core stops, unit context for optional lab links, four tiers, thirteen first readings, the source shelf and fresh-player agent builder.
+
+Desktop and phone screenshots use the prefix dew-. The H.264 film is 24.80 seconds at 1120 × 820. Both rounds use fixed town records and real JavaScript traversal. No model API call is required.

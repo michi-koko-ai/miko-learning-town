@@ -46,11 +46,18 @@
     if(s.phase==='start')return '<h2>Pack a two-slot summary</h2><p>Drag a slip into the case, or tap it to pack. The recent tail travels separately.</p><div class="chips">'+p.cards.map(([id,label])=>btn('pack',id,label,'paperchip '+(s.packed.includes(id)?'on':''),'draggable="true" aria-pressed="'+s.packed.includes(id)+'"')).join('')+'</div><div class="droptray" id="tray">🧳 '+(s.packed.map(v=>cards.get(v)).join(' · ')||'Drop slips here')+'　'+s.packed.length+'/2</div><p>Retained tail · '+p.tail+'</p>'+btn('compact','','Close case & resume','primary');
     return '<h2>Fresh shift context</h2><div class="readout"><b>Summary</b> · '+(s.summary.map(v=>cards.get(v)).join(' · ')||'empty')+'<br><b>Recent tail</b> · '+p.tail+'</div>'+btn('lookup','','Read referenced archive')+(s.looked?'<p>'+p.record+'</p>':'')+'<div class="chips">'+p.choices.map(([v,label])=>btn('finish',v,label)).join('')+'</div>';
   }
+  function reward(){
+    const onward=window.SchoolBrief?.courseStep('dream.html#'+key);
+    const href=onward?.href||'#'+(keys[keys.indexOf(key)+1]||'conservatory');
+    const drawer=s.room==='ledger'?'<button type="button" data-dew-open>Play the Dew Lantern game</button>':'';
+    return '<h2>✧ Moonseed earned</h2><p>'+l().name+' · '+count()+' / 6 collected</p><div class="row">'+drawer+
+      '<a class="bigbutton" '+(onward?'id="dream-next-study" ':'')+'href="'+clean(href)+'">'+clean(onward?.label||'Continue the journey')+'</a></div>';
+  }
   function work(){
-    return scene()+'<div class="talk"><span class="face" style="background-image:url(assets/'+r().by.toLowerCase()+'-idle.webp)"></span><div><strong>'+r().by+'</strong><p id="message">'+clean(s.msg||l().goal)+'</p></div></div><div class="work">'+(s.won?'<h2>✧ Moonseed earned</h2><p>'+l().name+' · '+count()+' / 6 collected</p><a class="bigbutton" href="#'+(keys[keys.indexOf(key)+1]||'conservatory')+'">Continue the journey</a>':({loom:loomWork,ledger:ledgerWork,suitcase:suitcaseWork}[s.room]()))+'<div class="row">'+btn('rewind','','Rewind experiment')+'</div></div>';
+    return scene()+'<div class="talk"><span class="face" style="background-image:url(assets/'+r().by.toLowerCase()+'-idle.webp)"></span><div><strong>'+r().by+'</strong><p id="message">'+clean(s.msg||l().goal)+'</p></div></div><div class="work">'+(s.won?reward():({loom:loomWork,ledger:ledgerWork,suitcase:suitcaseWork}[s.room]()))+'<div class="row">'+btn('rewind','','Rewind experiment')+'</div></div>';
   }
   function roomView(){
-    return '<div class="heading"><div><div class="kicker">Moonseed Conservatory · Experiment '+(s.act+1)+'</div><h1>'+r().name+'</h1><p>'+l().goal+'</p></div><a class="head-link" href="#conservatory">‹ Garden</a></div><div class="game-grid"><section id="station" class="station">'+work()+'</section><aside class="notebook"><span class="mini">'+r().topic+'</span><h2>'+l().name+'</h2><div class="bar steps">'+r().lessons.map((ls,i)=>'<a href="#'+s.room+'/'+(i+1)+'" '+(i===s.act?'aria-current="step"':'')+'>'+ls.name+'</a>').join('')+'</div><details open><summary>Worked example &amp; flow</summary>'+MikoFlow.html(l().model)+'</details><ul class="rlist">'+r().sources.map(ref=>{const [title,by,url]=sources[ref];return '<li><a target="_blank" rel="noopener" href="'+url+'">'+title+'</a><br><small>'+by+'</small></li>';}).join('')+'</ul>'+(s.room==='loom'?'<small>The talk link is an author discussion verified from its publisher description. The paper and Letta article support the mechanism. Game beats are illustrative.</small>':'')+'</aside></div><nav class="garden-rooms" aria-label="Conservatory rooms">'+Object.entries(rooms).map(([id,rm])=>'<a '+(id===s.room?'aria-current="page"':'')+' href="#'+id+'/1">'+rm.icon+' '+rm.name+'</a>').join('')+'</nav>';
+    return '<div class="heading"><div><div class="kicker">Moonseed Conservatory · Experiment '+(s.act+1)+'</div><h1>'+r().name+'</h1><p>'+l().goal+'</p></div><a class="head-link" href="#conservatory">‹ Garden</a></div>'+(s.room==='ledger'?'<dew-lanterns core-done="'+complete('ledger/1')+'" round="'+(s.act?'dawn':'dusk')+'"></dew-lanterns>':'')+'<div class="game-grid"><section id="station" class="station">'+work()+'</section><aside class="notebook"><span class="mini">'+r().topic+'</span><h2>'+l().name+'</h2><div class="bar steps">'+r().lessons.map((ls,i)=>'<a href="#'+s.room+'/'+(i+1)+'" '+(i===s.act?'aria-current="step"':'')+'>'+ls.name+'</a>').join('')+'</div><details open><summary>Worked example &amp; flow</summary>'+MikoFlow.html(l().model)+'</details><ul class="rlist">'+r().sources.map(ref=>{const [title,by,url]=sources[ref];return '<li><a target="_blank" rel="noopener" href="'+url+'">'+title+'</a><br><small>'+by+'</small></li>';}).join('')+'</ul>'+(s.room==='loom'?'<small>The talk link is an author discussion verified from its publisher description. The paper and Letta article support the mechanism. Game beats are illustrative.</small>':'')+'</aside></div><nav class="garden-rooms" aria-label="Conservatory rooms">'+Object.entries(rooms).map(([id,rm])=>'<a '+(id===s.room?'aria-current="page"':'')+' href="#'+id+'/1">'+rm.icon+' '+rm.name+'</a>').join('')+'</nav>';
   }
   function load(){
     key=location.hash.slice(1);if(!keys.includes(key)){s=null;root.innerHTML=home();document.title='Moonseed Conservatory · Miko Town';}
@@ -66,11 +73,16 @@
       E.act(s,action,value);events.push([action,value]);if(s.won)save('done/'+key,true);
     }
     save('events/'+key,events);noteTone();document.getElementById('station').innerHTML=work();
+    const drawer=root.querySelector('dew-lanterns');
+    if(drawer && s.won && key==='ledger/1')drawer.setAttribute('core-done','true');
     document.getElementById('news').textContent=s.msg;
     if(focus){const same=[...root.querySelectorAll('#station [data-act]')].find(b=>b.dataset.act===action&&b.dataset.val===value);
       (same||root.querySelector('#station .bigbutton')||root.querySelector('#station button'))?.focus({preventScroll:true});}
   }
   root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)apply(b.dataset.act,b.dataset.val,document.activeElement===b);});
+  root.addEventListener('click',e=>{
+    if(e.target.closest('[data-dew-open]'))root.querySelector('dew-lanterns')?.openDrawer?.();
+  });
   root.addEventListener('dragstart',e=>{const b=e.target.closest('[draggable=true]');if(b){e.dataTransfer.setData('text/plain',b.dataset.val);e.dataTransfer.effectAllowed='copy';}});
   root.addEventListener('dragover',e=>{const tray=e.target.closest('#tray');if(tray){e.preventDefault();tray.classList.add('over');}});
   root.addEventListener('dragleave',e=>e.target.closest('#tray')?.classList.remove('over'));

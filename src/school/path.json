@@ -1919,6 +1919,30 @@
       "type": "engineering blog",
       "url": "https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html",
       "learn": "Try the missing-parameters cases. Decide whether the register can supply a pier ID or only the passenger can supply their intended landmark."
+    },
+    "dew_dependence": {
+      "title": "Integrating Conflicting Data · Dong, Berti-Équille and Srivastava",
+      "type": "research paper",
+      "url": "https://www.vldb.org/pvldb/vol2/vldb09-pvldb47.pdf",
+      "learn": "Explain why repeated claims can share a source. Compare the paper’s inference problem with the explicit citation threads in the ledger."
+    },
+    "dew_prov": {
+      "title": "W3C PROV Primer",
+      "type": "technical primer",
+      "url": "https://www.w3.org/TR/prov-primer/",
+      "learn": "Follow how an entity is derived from another entity. Trace a copied crew note back to the test that produced the original receipt."
+    },
+    "dew_reflection": {
+      "title": "Generative Agents · Park and colleagues",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2304.03442",
+      "learn": "Find the memory stream and reflection examples. Follow the pointers from a synthesized memory to the observations behind it."
+    },
+    "dew_seminar": {
+      "title": "Generative Agents · Joon Sung Park, Santa Clara University seminar",
+      "type": "research talk",
+      "url": "https://www.youtube.com/watch?v=gPeIgjHdB6w",
+      "learn": "Follow the simulated town’s memory, reflection and planning architecture. Trace a reflection to the events that informed it."
     }
   },
   "units": [
@@ -2494,7 +2518,7 @@
         },
         {
           "url": "dream.html#ledger/1",
-          "action": "Promote private notes with provenance."
+          "action": "Share one signed observation, then trace three lantern slips and count how many tests they represent."
         },
         {
           "url": "dream.html#suitcase/1",
@@ -2550,7 +2574,11 @@
         "emaki_model",
         "noren_bakker",
         "noren_stanford",
-        "hf_action_cycle"
+        "hf_action_cycle",
+        "dew_dependence",
+        "dew_prov",
+        "dew_reflection",
+        "dew_seminar"
       ],
       "labs": [
         {

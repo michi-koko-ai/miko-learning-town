@@ -493,58 +493,64 @@
     "transfer": "An inference service must make room for attention-key and value data while it runs requests together. The railcar models this with fixed block reservations."
   },
   "dream.html#loom/1": {
-    "problem": "Weave a useful seed count before Koko asks. Deliver a verified count in one morning beat.",
-    "mechanism": "First, the forecast points to the West bed. The two trays read 2 and 1. Then, the source still reads revision 4.",
+    "problem": "Koko needs the West seed count quickly at dawn. Michi has time to count only one bed tonight.",
+    "mechanism": "Choose a bed before the request arrives. At dawn compare its source revision and count how much work remains to serve the answer.",
     "example": "Michi counts the West trays at night. Koko’s morning ticket asks for that same bed. If its revision still matches, serving the woven answer takes one morning beat.",
     "name": "Before the bell",
-    "goal": "Sleep-time compute · Weave a useful seed count before Koko asks. Deliver a verified count in one morning beat.",
+    "goal": "Move useful computation into idle time and measure the morning cost",
     "area": "Moonseed Conservatory",
-    "level": 1
+    "level": 1,
+    "transfer": "A support assistant can prepare a likely case summary overnight and verify its source revision before using it the next morning."
   },
   "dream.html#loom/2": {
-    "problem": "Prepare the West estimate, then survive a changed source without delivering yesterday’s result.",
-    "mechanism": "First, prepare the total while the source is at revision 4. Then, reading the current trays costs three morning beats.",
+    "problem": "Rain changes the number of West seeds after Michi has prepared the old count. The woven answer still looks ready.",
+    "mechanism": "Compare the cached revision with the live trays. Recount the changed source and track the extra morning work.",
     "example": "Rain changes the West tray count from 2 + 1 to 2 + 3. The cached total belongs to revision 4. Refresh from revision 5 before delivering 5.",
     "name": "Rain on the glass",
-    "goal": "Sleep-time compute · Prepare the West estimate, then survive a changed source without delivering yesterday’s result.",
+    "goal": "Revalidate a prepared answer after its source changes",
     "area": "Moonseed Conservatory",
-    "level": 2
+    "level": 2,
+    "transfer": "A precomputed order summary can become stale after a customer edits the order. Read the current revision before sending the summary."
   },
   "dream.html#ledger/1": {
-    "problem": "Give the repair crew one verified wet-hinge observation. Check what Koko can retrieve.",
-    "mechanism": "First, persistence lets Michi resume. It gives Koko no automatic access to Michi’s notebook. Then, koko’s repair-crew role can retrieve the approved record without seeing Michi’s unrelated notes.",
+    "problem": "Koko needs the repair test. Michi’s private notebook mixes a signed wet-hinge result, a guess and a lunch note. Several later messages can repeat the same test.",
+    "mechanism": "Promote the signed finding to the repair crew and read it at Koko’s desk. In the lantern game, follow each copied note to its test ID and run the hinge again to obtain a second observation.",
     "example": "Michi’s private notes contain a hinge test, a hunch, and a lunch plan. Koko can retrieve the dated test once Michi promotes it with a source and crew scope.",
     "name": "Two desks, one hinge",
-    "goal": "Memory provenance and sharing · Give the repair crew one verified wet-hinge observation. Check what Koko can retrieve.",
+    "goal": "Share a scoped observation that another agent can trace to its source",
     "area": "Moonseed Conservatory",
-    "level": 2
+    "level": 2,
+    "transfer": "A support handoff, chat and digest may all repeat one failed test run. Follow their source links and count the run once."
   },
   "dream.html#ledger/2": {
-    "problem": "Update the crew’s old hinge note after repair. Keep its history and let Koko retrieve the current result.",
-    "mechanism": "First, h7 remains evidence about the earlier test. It is currently the crew’s active record. Then, the crew reads H9 as current.",
+    "problem": "The hinge passed after oiling. Koko still sees the earlier failure, and a later envelope can change what the crew knows about repeated tests.",
+    "mechanism": "Connect the new signed observation to the previous record. In the lantern game, trace both passing retests and the later failure before signing the morning report.",
     "example": "Crew record H7 says the wet hinge sticks. A later signed test H9 says it now swings freely. Publish H9 with an explicit link back to H7.",
     "name": "A repair changes the fact",
-    "goal": "Memory provenance and sharing · Update the crew’s old hinge note after repair. Keep its history and let Koko retrieve the current result.",
+    "goal": "Keep earlier evidence when a new observation changes shared memory",
     "area": "Moonseed Conservatory",
-    "level": 3
+    "level": 3,
+    "transfer": "After a server repair, keep the original incident and record which checks ran after the fix. A fresh failure belongs in the incident update alongside the passes."
   },
   "dream.html#suitcase/1": {
-    "problem": "Compact a long shift into a two-slot summary and a retained recent event. Resume and finish the pending check.",
-    "mechanism": "First, keep the goal and a stable source pointer. Decorations and duplicate tail events use scarce slots. Then, use T7 to retrieve the actual check and finish the open inspection.",
+    "problem": "The night worker has printed a ticket. The fresh worker has two summary slots and still needs the gate inspection order.",
+    "mechanism": "Pack the goal and the inspection ticket reference. Reopen the archive from the new context, then finish the pending check.",
     "example": "Prepare the ferry for Gate E. Keep the goal and evidence reference T7. The recent tail already says “Ticket printed, inspection pending”. The fresh worker can read T7 and inspect the gate.",
     "name": "The ferry handoff",
-    "goal": "Compaction and resumption · Compact a long shift into a two-slot summary and a retained recent event. Resume and finish the pending check.",
+    "goal": "Resume an interrupted agent from a compact summary and a source pointer",
     "area": "Moonseed Conservatory",
-    "level": 2
+    "level": 2,
+    "transfer": "A support agent can carry an open customer goal and the case ID into a new session, reopen the case, and avoid issuing a second ticket."
   },
   "dream.html#suitcase/2": {
-    "problem": "Carry a fresh source pointer and a delivery constraint across the boundary. Resume with the corrected pier.",
-    "mechanism": "First, p2 is superseded. P8 is the signed revision available in durable storage. Then, p8 names Reed Pier.",
+    "problem": "The depot changed piers during a long shift. A short summary can lose either the current notice or the guest’s quiet-cart requirement.",
+    "mechanism": "Keep the new source pointer and the quiet-cart constraint. In the fresh shift, read the notice and select a delivery that satisfies both.",
     "example": "A handoff mentions old map P2 and current notice P8. The retained tail says “route pending”. Carry P8 and the cart’s quiet-hour constraint, then retrieve P8 to route the cart.",
     "name": "Which pier changed?",
-    "goal": "Compaction and resumption · Carry a fresh source pointer and a delivery constraint across the boundary. Resume with the corrected pier.",
+    "goal": "Preserve the user’s constraint and the corrected source through compaction",
     "area": "Moonseed Conservatory",
-    "level": 3
+    "level": 3,
+    "transfer": "A shift handoff needs both a current delivery address and the customer’s no-doorbell instruction. Either one alone can produce the wrong delivery."
   },
   "signal.html#eras": {
     "problem": "Michi repairs one 2025 booth and one 2026 booth.",

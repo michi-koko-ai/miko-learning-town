@@ -1,0 +1,25 @@
+{
+  "example": "Michi’s minutes, Koko’s sketch and the moth’s lantern all mention a sticky hinge. How many wet tests can the crew cite?",
+  "stages": [
+    {
+      "label": "Read the question",
+      "detail": "The crew asks about the East hinge in wet conditions before it was oiled."
+    },
+    {
+      "label": "Follow derivations",
+      "detail": "Lantern → minutes → H7. Sketch → H7. The bundle cites the minutes and the dry run D2."
+    },
+    {
+      "label": "Count trials",
+      "detail": "H7 counts once. D2 stays visible but its dry trial cannot support a claim about the wet hinge."
+    },
+    {
+      "label": "Observe again",
+      "detail": "Michi mists the East hinge and signs H11. H7 and H11 are separate wet tests that both stuck."
+    },
+    {
+      "label": "Change the scope",
+      "detail": "After oiling, H9 and H10 swung free but H12 stuck. Koko reports all three matching outcomes."
+    }
+  ]
+}

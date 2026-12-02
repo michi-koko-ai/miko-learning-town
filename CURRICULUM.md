@@ -91,6 +91,8 @@ Michi’s field note. A tool contract tells an application how to call a capabil
 
 ## Memory Library · Intermediate
 
+In the [Dew Lantern game](https://michi-koko-ai.github.io/miko-learning-town/dream.html?study=route-05&lab=fireflies#ledger/1), trace a copy and a digest to the same signed trial. Run a second matching test, then decide how to report conflicting observations after the repair. [Sources and worked memory trace](field-notes/124-three-cats-one-wet-hinge.md).
+
 | Quest | What the player does | Evidence of learning |
 | --- | --- | --- |
 | Find the borrowed bell | Search a shelf for “money back” when the policy says “refund.” Then find the exact ticket ID B-17 among similar tickets. | Semantic similarity can find paraphrases. Exact identifiers benefit from lexical or structured lookup. Choose a method for each clue. |
