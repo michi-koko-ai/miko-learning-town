@@ -1,0 +1,21 @@
+{
+  "example": "Michi draws East from F1. The paper cat reaches the tea house at G1. Koko still holds the box. What would count as a delivery?",
+  "stages": [
+    {
+      "label": "Model proposes",
+      "detail": "Try moving East from F1 toward the tea house."
+    },
+    {
+      "label": "Harness checks",
+      "detail": "East is an allowed direction. Dispatch Draw to query the map or Walk to carry the wafers."
+    },
+    {
+      "label": "Tool acts",
+      "detail": "Draw predicts G1. Walk crosses to G1 and returns a signed delivery."
+    },
+    {
+      "label": "Runtime remembers",
+      "detail": "Record the actual tile and signature. End the delivery on the receipt."
+    }
+  ]
+}

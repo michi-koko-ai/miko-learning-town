@@ -3248,5 +3248,14 @@
     "goal": "Use a saved action history to choose a useful next tool, then learn and check a model of the kitchen.",
     "area": "Bakery Lane",
     "level": 0
+  },
+  "komichi.html#crossing": {
+    "name": "Komichi Bridge Couriers",
+    "area": "Bakery Lane",
+    "level": 0,
+    "problem": "Michi drew a bridge yesterday. Koko must deliver wafers before tea today.",
+    "goal": "Tell a route prediction from a delivery, and change a plan when an observation disagrees.",
+    "mechanism": "A world model predicts the next tile. The walking tool returns the real tile. The runtime saves that observation for the next decision.",
+    "example": "Draw East from F1 and the paper cat reaches G1. Walk East and the tea house signs for the box."
   }
 }

@@ -626,5 +626,9 @@
   "monaka.html": {
     "problem": "Two parcel cases report pending, but one already has a printed label.",
     "transfer": "Recover the correct guest’s checkpoint, inspect observed effects, and choose the next action from verified state."
+  },
+  "komichi.html": {
+    "problem": "A parcel helper predicted locker delivery, but the courier reports it is on the truck.",
+    "transfer": "Record the live carrier observation, update the answer, and stop when a delivery receipt confirms arrival."
   }
 }

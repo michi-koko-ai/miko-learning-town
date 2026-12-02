@@ -1,0 +1,15 @@
+Komichi Bridge Couriers · 2 December 2026
+
+The public town entrance has a “What will I learn?” link beside First walk. The four illustrated districts carry the same delivery service from one tray lookup to a team and a serving trace. Each includes a guest problem, a success check, a playable destination and an original course or engineering reference. The 13-unit map links the bridge game from the foundations, planning and expert learning units.
+
+Local gameplay
+Two fresh Chromium sessions started from the ordinary root at 1120 and 375 CSS pixels. Keyboard and touch players inspected the study route, drew a one-step route to G1 with zero deliveries, made the same physical move and received one delivery. They tried finishing the sparrow room without a paper itinerary and replayed with valid evidence. The bridge kappa gave F4 before the change and F3 after it. Refolding and drawing again used the new observation. Seven physical courier traces tested their dispatch rule. The final spirit required a genuine receipt where predicted and actual tiles differed. A new run in an earlier room retained the earned pin.
+
+Both sessions ran the worked Q update to 0.0855 with one real delivery and changed the experiment to closure, seed 11, five planning steps and bonus 0.006. Each downloaded a real shift plus its JavaScript and Python programs. Both implementations verified each shift and rejected an altered delivery total. The lesson, field letter, physical town door, course-aware route and preceding kitchen exit opened in both sessions. The 320px suite exercised slow module startup, malformed storage, memory-only play, unavailable workers and a no-JavaScript example.
+
+The twelve desktop and phone screenshots and a 10.48-second H.264 recording show the curriculum cards, first physical crossing, river changes, final spirit and learning workshop. Frames from the video and representative screenshots were inspected. The warm riverside and three spirit portraits use original generated artwork. The walking cat uses the town’s existing Koko sprite.
+
+Numerical and build checks
+The native engine suite checked 280 map moves, shortest open and closed routes, journal-based dungeon rewards, 28 guest/rule combinations, zero-planning controls, and 192 Dyna-Q/Dyna-Q+ runs across three board schedules and seeds 1–32. Independent Python replay reproduced four different JavaScript exports spanning all schedules and all available planning budgets. On the shortcut layout Dyna-Q used the opened bridge in 16/32 runs and Dyna-Q+ in 32/32. Their mean deliveries during the last 800 real moves were 55.40625 and 41.34375. These are deterministic town simulations at the specified settings.
+
+Python static generation, Node and Python school engines, Ruff check and format, Prettier for the new game and browser scripts, and git diff checks passed. The 42 preceding local browser suites passed across the release sweep and focused reruns. The earlier layout and duplicate kitchen-link failures were corrected and their journeys rerun. The door sweep visited 353 registered lesson destinations. The new courier and startup suites bring the checked set to 44.

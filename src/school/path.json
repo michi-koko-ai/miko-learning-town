@@ -3383,6 +3383,24 @@
       "type": "implementation and tutorial",
       "url": "https://github.com/DES-Lab/AALpy",
       "learn": "Fit a finite-state model with membership queries and test a hypothesis against an equivalence oracle."
+    },
+    "komichi_dyna": {
+      "title": "Richard Sutton · Integrated architectures for learning, planning, and reacting",
+      "type": "paper",
+      "url": "https://doi.org/10.1016/B978-1-55860-141-3.50030-4",
+      "learn": "Identify which updates use the environment and which use its learned model."
+    },
+    "komichi_lecture": {
+      "title": "David Silver · Integrating learning and planning",
+      "type": "recorded lecture",
+      "url": "https://davidstarsilver.wordpress.com/teaching/",
+      "learn": "Follow lecture 8 and trace the simulated backup for one saved crossing."
+    },
+    "komichi_q": {
+      "title": "Hugging Face · Introducing Q-learning",
+      "type": "course",
+      "url": "https://huggingface.co/learn/deep-rl-course/en/unit2/q-learning",
+      "learn": "Explain why one physical reward can change the scores for two consecutive moves."
     }
   },
   "units": [
@@ -3612,6 +3630,10 @@
         {
           "url": "monaka.html#kitchen",
           "title": "Read a guest’s earlier actions at Monaka Wafer Kitchen"
+        },
+        {
+          "url": "komichi.html#crossing",
+          "title": "Carry the first wafer and explain who moved the box"
         }
       ],
       "reading": {
@@ -3648,6 +3670,10 @@
           {
             "url": "ferry-dojo.html#school",
             "title": "Teach a kitten from your own ferry moves"
+          },
+          {
+            "url": "komichi.html#crossing",
+            "title": "Carry the first wafer and explain who moved the box"
           }
         ]
       }
@@ -4668,6 +4694,10 @@
           "url": "mizufusen.html#stall",
           "title": "Plan balloon catches and train a ferry tool router",
           "primary": true
+        },
+        {
+          "url": "komichi.html#crossing",
+          "title": "Repair Koko’s route when the footbridge opens"
         }
       ],
       "electives": [
@@ -4697,6 +4727,10 @@
           {
             "url": "mizufusen.html#stall",
             "title": "Try an unfamiliar hook and send your branch plan to a ferry agent"
+          },
+          {
+            "url": "komichi.html#crossing",
+            "title": "Repair Koko’s route when the footbridge opens"
           }
         ]
       }
@@ -6009,7 +6043,10 @@
         "narabikae_order",
         "narabikae_blank",
         "monaka_queries",
-        "monaka_aalpy"
+        "monaka_aalpy",
+        "komichi_dyna",
+        "komichi_lecture",
+        "komichi_q"
       ],
       "labs": [
         {
@@ -6113,6 +6150,10 @@
         {
           "url": "monaka.html#kitchen",
           "title": "Learn a four-state kitchen from queries and counterexamples"
+        },
+        {
+          "url": "komichi.html#crossing",
+          "title": "Compare five learners on the festival bridges"
         }
       ],
       "reading": {
@@ -6145,6 +6186,10 @@
           {
             "url": "madoromi.html#slide",
             "title": "Shoot a star ride and change a learned policy by cutting the film"
+          },
+          {
+            "url": "komichi.html#crossing",
+            "title": "Compare five learners on the festival bridges"
           }
         ]
       }
