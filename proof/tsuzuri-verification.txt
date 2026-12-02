@@ -20,3 +20,11 @@ TOWN_URL=http://127.0.0.1:8329/ NODE_PATH=<Playwright module directory> node pro
 PASS fresh sessions at 1120×820 with keyboard and 375×812 with touch. Entered through the pocket curriculum; recovered from an interrupted model-file request; resumed after the tool receipt was saved; completed both live shifts; stitched the two assistant targets; compared visible prefixes; repaired Shimi’s covered receipt and incorrectly graded stock word; and tested both models with recorded and live histories. The locked hatch produced zero reads. Expert workbench, free choices, three-file offline replay, rejection of an invented tool read, native trainer download, street return and the Unit 13 entry all passed. No first-party HTTP or page errors on the completed playthroughs.
 PASS fourteen local regression suites including Utsushi, Koyomi, tracing, loading, town navigation, school, the first agent and all 335 lesson destinations. No door survey retries.
 Ruff lint/format, Prettier, Node syntax and Git whitespace checks passed. Ten desktop/phone screenshots and a 17.72-second game film accompany these checks.
+
+Public acceptance, 2 December 2026
+Source release f4146438223feb0f80e40c0c91f60498756ae1d3
+Pages release 01cb5499b88432f140eef0a9565068a84da89538
+GitHub Pages reported built for that revision. All 22 changed public files matched SHA-256 digests of the tested files. The deployed tree was identical to the source dist tree.
+All sixteen public browser suites passed, including the complete bindery game on keyboard and touch, both previous new rooms, Utsushi and Koyomi, and the foundation, routing, tracing, post, cavern, planner and school regressions.
+All 335 public lesson destinations, return tickets and study links passed without a retry. The curriculum check covered four tiers, thirteen units and 78 core stops. Chromium replayed the real hosted journal with the actual downloaded weights and runtime, and it rejected an invented tool read.
+Fetched the public Python trainer and weights, verified their hashes, ran the trainer in a fresh output directory, and compared the results. Both models trained from the hosted recipe and every native reference prefix reproduced byte-for-byte. This is a two-dialogue educational experiment.
