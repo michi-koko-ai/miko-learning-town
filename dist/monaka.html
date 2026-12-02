@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#572e46" />
+    <title>Monaka Wafer Kitchen · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="monaka.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=180"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="monaka.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html#at/monaka.html%23kitchen"
+        ><img src="assets/paw.png" alt="" /> Miko Town</a
+      >
+      <nav>
+        <a href="first-walk.html#route">First walk</a
+        ><a data-study-return href="school.html#unit/route-04"
+          >Harness lessons</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="hero" id="kitchen">
+        <div>
+          <p class="kicker">Bakery Lane · Runtime memory</p>
+          <h1>Monaka Wafer Kitchen</h1>
+          <p>
+            <strong
+              >Two trays say “Waiting.” Which one can Koko finish in one
+              move?</strong
+            >
+          </p>
+          <p>
+            Learn why an agent saves its actions. You’ll use a guest’s order
+            book to decide what the kitchen tool should do next.
+          </p>
+          <a class="go" href="#counter">Help at the counter ↓</a>
+        </div>
+        <img
+          src="assets/monaka-kitchen.webp"
+          alt="Michi and Koko filling flower-shaped wafers together in their Japanese sweet shop."
+        />
+      </section>
+      <section class="paper" id="counter">
+        <p class="kicker">Beginner · Watch Michi, then take a turn</p>
+        <h2>Finish Koko’s wafer</h2>
+        <p>
+          Michi lays a shell, adds bean paste and presses the lid. The first two
+          tools both return <b>Waiting</b>. Only the last returns <b>Ready</b>.
+          Koko has already done the first two steps.
+        </p>
+        <ol class="recipe" aria-label="Worked example from an empty tray">
+          <li>
+            <button data-step="0" disabled>
+              <i class="tile t0"></i><b>Empty tray</b>Waiting
+            </button>
+          </li>
+          <li>
+            <button data-step="1" disabled>
+              <i class="tile t1"></i><b>Lay a shell →</b>Waiting
+            </button>
+          </li>
+          <li>
+            <button data-step="2" disabled>
+              <i class="tile t2"></i><b>Add bean paste →</b>Waiting
+            </button>
+          </li>
+          <li>
+            <button data-step="3" disabled>
+              <i class="tile t3"></i><b>Press the lid →</b>Ready
+            </button>
+          </li>
+        </ol>
+        <p id="demo" role="status">
+          Read Michi’s order from left to right. Select a picture to inspect
+          that moment in the recipe.
+        </p>
+        <div class="counter-grid">
+          <div class="order-art">
+            <div
+              id="tray-picture"
+              class="tile t2"
+              role="img"
+              aria-label="Filled shell"
+            ></div>
+            <strong id="lamp">Waiting</strong>
+          </div>
+          <div class="order-book">
+            <h3>Guest order book</h3>
+            <fieldset id="tools" disabled>
+              <legend>Choose a guest and propose a move</legend>
+              <label
+                >Order<select id="guest">
+                  <option value="koko">Koko · first wafer</option>
+                  <option value="michi">Michi · second wafer</option>
+                </select></label
+              >
+              <p id="journal">Koko’s order · Lay a shell → Add bean paste</p>
+              <div class="buttons">
+                <button data-action="shell">Lay a shell</button
+                ><button data-action="fill">Add bean paste</button
+                ><button data-action="press">Press the lid</button>
+              </div>
+              <div class="buttons">
+                <button class="light" id="reset-order">
+                  Reopen original ticket</button
+                ><button class="light" id="fresh">Take an empty tray</button>
+              </div>
+            </fieldset>
+            <p id="counter-status" class="receipt" role="status">
+              Try pressing the filled shell. A Ready receipt lets you serve this
+              guest.
+            </p>
+          </div>
+        </div>
+        <ol
+          id="turn-flow"
+          class="flow"
+          aria-label="The four jobs in this agent turn"
+        >
+          <li><b>Model proposes</b>You choose a move for Koko.</li>
+          <li>
+            <b>Harness checks</b>It checks the tool name, guest and remaining
+            turns.
+          </li>
+          <li>
+            <b>Tool runs</b>The kitchen changes that guest’s tray and reports
+            its lamp.
+          </li>
+          <li>
+            <b>Runtime remembers</b>It keeps the action history so the next turn
+            can use it.
+          </li>
+        </ol>
+        <p>
+          Switch guests, then return to Koko. Each guest has a separate history.
+          The kitchen gives each order six new moves before a handoff.
+        </p>
+        <a href="#cellar">Meet the three pantry spirits ↓</a>
+      </section>
+      <section id="cellar" class="paper">
+        <p class="kicker">Pantry dungeon · Three recipe seals</p>
+        <h2>The spirits under the shop</h2>
+        <nav class="rooms" aria-label="Pantry floors">
+          <button data-room="0" disabled><i></i>Wafer Moth</button
+          ><button data-room="1" disabled><i></i>Bean Fox</button
+          ><button data-room="2" disabled><i></i>Plum Crane</button>
+        </nav>
+        <h3 id="spirit" tabindex="-1">Wafer Moth’s last move</h3>
+        <div id="moth">
+          <p>
+            You inherit Koko’s shell and bean paste. You have <b>one move</b>.
+            Which tool will finish it, and what evidence lets you serve?
+          </p>
+          <fieldset id="moth-controls" disabled>
+            <legend>Finish the order</legend>
+            <div class="fields">
+              <label
+                >Last move<select id="last">
+                  <option value="shell">Lay a shell</option>
+                  <option value="fill">Add bean paste</option>
+                  <option value="press">Press the lid</option>
+                </select></label
+              ><label
+                >Evidence for serving<select id="evidence">
+                  <option value="proposal">A model proposed a finish</option>
+                  <option value="valid">
+                    The harness accepted the tool name
+                  </option>
+                  <option value="receipt">The kitchen returned Ready</option>
+                </select></label
+              >
+            </div>
+            <button id="moth-test">Try my last move</button>
+          </fieldset>
+        </div>
+        <div id="fox" hidden>
+          <p>
+            One covered tray is empty. Michi has put a shell on the other. Both
+            lamps say Waiting. Send <b>the same sequence</b> to both fresh
+            copies. Can you make their final lamps disagree in at most two
+            moves?
+          </p>
+          <fieldset id="probe-controls" disabled>
+            <legend>Choose your experiment</legend>
+            <div class="buttons">
+              <button data-probe="shell">Lay a shell</button
+              ><button data-probe="fill">Add bean paste</button
+              ><button data-probe="press">Press the lid</button
+              ><button id="clear" class="light">Clear</button>
+            </div>
+            <p id="probe-word">No tools selected.</p>
+            <button id="probe">Test both trays</button>
+          </fieldset>
+          <div
+            id="pair"
+            class="flow"
+            aria-label="Two experiment receipts"
+          ></div>
+        </div>
+        <div id="crane" hidden>
+          <p>
+            Plum Crane’s recipe has two faulty arrows. Find a sequence it
+            predicts incorrectly, replay that ticket, then repair the diagram
+            until its Ready receipts agree with the kitchen for every sequence.
+          </p>
+          <a href="#blueprint">Open the crane’s recipe diagram ↓</a>
+        </div>
+        <p id="judgment" class="receipt" role="status">
+          The moth is waiting for your order.
+        </p>
+        <button id="deeper" hidden>Open the next pantry door ↓</button>
+        <p class="award" id="trophy" hidden>
+          ✿ Plum Crane apron · Three spirits have signed your recipe.
+        </p>
+        <button id="replay-floors" class="light" hidden>
+          Replay the three rooms
+        </button>
+      </section>
+      <section class="paper" id="blueprint">
+        <p class="kicker">Advanced · Learn how a tool behaves</p>
+        <h2>Repair a recipe diagram</h2>
+        <p>
+          Each row is a possible tray. Each tool points to the tray it leaves
+          behind. Start in row 0. Use the Ready boxes to predict which histories
+          make a finished wafer. The two highlighted arrows smudged in the
+          starter recipe are <b>Open shell + Press</b> and
+          <b>Filled shell + Fill</b>.
+        </p>
+        <details>
+          <summary>Read a worked arrow</summary>
+          <p>
+            From an open shell, adding bean paste leads to a filled shell.
+            Pressing an open shell crushes it and leaves an empty tray. Adding
+            more paste to an already filled shell leaves it filled. Repeatedly
+            pressing a completed wafer keeps it Ready until a new shell is laid.
+          </p>
+        </details>
+        <fieldset id="chart-controls" disabled>
+          <legend>My kitchen diagram</legend>
+          <div id="chart"></div>
+          <div class="buttons">
+            <button id="check">Test my diagram</button
+            ><button id="reset-chart" class="light">
+              Restore scratched recipe
+            </button>
+          </div>
+        </fieldset>
+        <p id="verdict" class="receipt" role="status">
+          Test the scratched diagram to find a shortest disagreement.
+        </p>
+        <button id="trace" disabled>Play the disagreement on both trays</button>
+        <ol
+          class="trace"
+          id="witness"
+          aria-label="Kitchen and diagram receipts"
+        ></ol>
+        <p><a href="#cellar">Return to the pantry spirits ↑</a></p>
+      </section>
+      <section class="paper" id="schoolhouse">
+        <p class="kicker">Research challenge · Teach a kitchen model</p>
+        <h2>Be Michi’s recipe teacher</h2>
+        <p>
+          Could Michi discover those four states without seeing the trays? Her
+          learner can reset the kitchen and try a sequence, then see only its
+          final lamp. Predict one lamp together. Sometimes she offers a whole
+          diagram to the teacher for checking.
+        </p>
+        <fieldset id="learner" disabled>
+          <legend>Next experiment</legend>
+          <p id="lesson-query">Michi is opening the recipe book.</p>
+          <div class="buttons">
+            <button data-lamp="waiting">Predict Waiting</button
+            ><button data-lamp="ready">Predict Ready</button
+            ><button id="conjecture" hidden>Check Michi’s diagram</button
+            ><button class="light" id="finish-learning">
+              Run remaining experiments
+            </button>
+          </div>
+        </fieldset>
+        <p id="lesson-result" class="receipt" role="status">
+          Each new receipt goes into the learner’s table.
+        </p>
+        <ol
+          id="lesson-claims"
+          class="trace"
+          aria-label="Michi’s tested hypotheses"
+        ></ol>
+        <div class="buttons">
+          <button id="use-learned" disabled>
+            Use the learned diagram in my planner</button
+          ><button id="restart-learning" class="light" disabled>
+            Start a new notebook
+          </button>
+        </div>
+      </section>
+      <section class="paper" id="shift">
+        <p class="kicker">Expert · Deploy the diagram to a planner</p>
+        <h2>Reopen a guest’s shift</h2>
+        <p>
+          Your local planner looks for the shortest path to a Ready square in
+          <b>your diagram</b>. Test two ways to resume a Waiting order. One
+          starts its plan from Empty. The other reconstructs its starting row
+          from the guest’s saved actions. Both stop early if the real kitchen
+          says Ready.
+        </p>
+        <fieldset id="shift-controls" disabled>
+          <legend>Send my recipe to work</legend>
+          <div class="fields">
+            <label
+              >Guest history<select id="past">
+                <option value="filled">Shell → Fill</option>
+                <option value="open">Shell</option>
+                <option value="empty">Empty tray</option>
+                <option value="served">Shell → Fill → Press</option>
+                <option value="current">Current counter guest</option>
+              </select></label
+            ><label
+              >Planner memory<select id="recall">
+                <option value="false">Lamp only</option>
+                <option value="true">Replay the guest’s journal</option>
+              </select></label
+            ><label
+              >New moves allowed<select id="budget">
+                <option>1</option>
+                <option selected>2</option>
+                <option>3</option>
+              </select></label
+            >
+          </div>
+          <button id="deploy">Run my shift</button>
+        </fieldset>
+        <p id="shift-result" class="receipt" role="status">
+          Choose a history, a memory setting and a move budget.
+        </p>
+        <ol id="shift-tools" class="trace"></ol>
+        <div id="totals" class="flow"></div>
+        <button id="download" disabled>Download this shift</button>
+        <details>
+          <summary>Replay the experiment outside town</summary>
+          <p>
+            Save your shift and the
+            <a href="examples/monaka.mjs" download>JavaScript kitchen</a>
+            together. Run <code>node monaka.mjs monaka-shift.json</code>. The
+            independent
+            <a href="examples/monaka_learn.py" download
+              >Python learner and grader</a
+            >
+            checks the same shift with
+            <code>python3 monaka_learn.py monaka-shift.json</code>. Run the
+            Python file without a ticket to learn the kitchen from
+            reset-and-test queries.
+          </p>
+        </details>
+      </section>
+      <section class="paper">
+        <h2>Try this outside the bakery</h2>
+        <p>
+          A parcel locker may show “pending” before and after a label is
+          printed. Reopening the correct order and reading its action history
+          can tell the agent whether to print the label or scan the parcel. A
+          real service can also change outside the agent. Read its current
+          record before making a commitment.
+        </p>
+        <a href="field-note-180.html"
+          >Read the kitchen experiment, course and research →</a
+        >
+        · <a href="narabikae.html#station">Try the ferry’s tool menu</a> ·
+        <a href="walk.html#at/monaka.html%23kitchen">Back to Bakery Lane</a>
+      </section>
+      <noscript
+        ><p>
+          JavaScript powers the kitchen controls. Follow the illustrated recipe
+          or <a href="field-note-180.html">read the worked kitchen story</a>.
+        </p></noscript
+      >
+    </main>
+  </body>
+</html>

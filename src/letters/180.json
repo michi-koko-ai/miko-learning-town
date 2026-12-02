@@ -1,0 +1,21 @@
+{
+  "example": "Koko has laid a shell and added the filling. Michi has only laid a shell. Both lamps say Waiting, and there is one move left.",
+  "stages": [
+    {
+      "label": "Model proposes",
+      "detail": "Koko’s saved order suggests pressing a lid. Michi’s saved order suggests adding bean paste first."
+    },
+    {
+      "label": "Harness checks",
+      "detail": "Press is an allowed kitchen tool. Select Koko’s order and check that a move remains."
+    },
+    {
+      "label": "Tool runs",
+      "detail": "Koko’s filled shell becomes a finished wafer. Trying the same press on Michi’s empty shell crushes it."
+    },
+    {
+      "label": "Runtime remembers",
+      "detail": "Keep the action and its Ready or Waiting receipt with the correct guest. Ready lets Koko finish her order."
+    }
+  ]
+}

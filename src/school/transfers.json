@@ -622,5 +622,9 @@
   "narabikae.html": {
     "problem": "A support agent quotes a fee when the customer asks where to collect an order.",
     "transfer": "Keep the request fixed, vary labels and positions independently, and grade the returned fact. Include unsupported requests when measuring referrals."
+  },
+  "monaka.html": {
+    "problem": "Two parcel cases report pending, but one already has a printed label.",
+    "transfer": "Recover the correct guest’s checkpoint, inspect observed effects, and choose the next action from verified state."
   }
 }

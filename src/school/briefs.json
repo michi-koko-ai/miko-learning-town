@@ -3239,5 +3239,14 @@
     "goal": "Explain how a model choice becomes a tool call and test when it selects the wrong tool.",
     "area": "Bakery Lane",
     "level": 0
+  },
+  "monaka.html#kitchen": {
+    "problem": "Two trays say Waiting. Koko has one move to finish a wafer and only one tray is already filled.",
+    "mechanism": "An agent runtime can save each guest’s tool history. Replay the chosen guest’s actions to reconstruct the tray before proposing the next move.",
+    "example": "Koko laid a shell and added paste. Pressing now returns Ready. Pressing Michi’s unfilled shell returns Waiting.",
+    "name": "Monaka Wafer Kitchen",
+    "goal": "Use a saved action history to choose a useful next tool, then learn and check a model of the kitchen.",
+    "area": "Bakery Lane",
+    "level": 0
   }
 }

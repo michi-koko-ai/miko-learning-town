@@ -3371,6 +3371,18 @@
       "type": "research paper",
       "url": "https://proceedings.mlr.press/v139/zhao21c.html",
       "learn": "Measure a prompt’s label preference on a content-free input and test the adjustment on fresh requests."
+    },
+    "monaka_queries": {
+      "title": "Dana Angluin · Learning Regular Sets from Queries and Counterexamples",
+      "type": "research paper",
+      "url": "https://homepages.math.uic.edu/~lreyzin/papers/angluin87.pdf",
+      "learn": "Distinguish querying a resettable tool from submitting a complete hypothesis for comparison."
+    },
+    "monaka_aalpy": {
+      "title": "AALpy · Active automata learning",
+      "type": "implementation and tutorial",
+      "url": "https://github.com/DES-Lab/AALpy",
+      "learn": "Fit a finite-state model with membership queries and test a hypothesis against an equivalence oracle."
     }
   },
   "units": [
@@ -3596,6 +3608,10 @@
           "url": "ferry-dojo.html#school",
           "title": "Teach a ferry apprentice from demonstrations and repair its notebook",
           "primary": true
+        },
+        {
+          "url": "monaka.html#kitchen",
+          "title": "Read a guest’s earlier actions at Monaka Wafer Kitchen"
         }
       ],
       "reading": {
@@ -4027,7 +4043,9 @@
         "tegami_parallel",
         "tegami_google",
         "tegami_reason",
-        "sensu_pi"
+        "sensu_pi",
+        "monaka_queries",
+        "monaka_aalpy"
       ],
       "labs": [
         {
@@ -4114,6 +4132,11 @@
           "url": "sensu.html#shop",
           "title": "Fold a tool reply for a guest and a model at Sensu Fan Shop",
           "primary": false
+        },
+        {
+          "url": "monaka.html#kitchen",
+          "title": "Restore a guest’s tray and repair its runtime model",
+          "primary": true
         }
       ],
       "reading": {
@@ -4148,7 +4171,13 @@
           "url": "tegami.html#post",
           "title": "Return two locker replies and preserve the next model turn"
         },
-        "learn": "to build the loop that checks tool requests and sends results back to the model."
+        "learn": "to build the loop that checks tool requests and sends results back to the model.",
+        "followups": [
+          {
+            "url": "monaka.html#kitchen",
+            "title": "Finish a wafer from its saved guest history"
+          }
+        ]
       }
     },
     {
@@ -5978,7 +6007,9 @@
         "komon_qbc",
         "mizu_ts",
         "narabikae_order",
-        "narabikae_blank"
+        "narabikae_blank",
+        "monaka_queries",
+        "monaka_aalpy"
       ],
       "labs": [
         {
@@ -6078,6 +6109,10 @@
         {
           "title": "Compare neutral prompts and referral rules",
           "url": "narabikae.html#station"
+        },
+        {
+          "url": "monaka.html#kitchen",
+          "title": "Learn a four-state kitchen from queries and counterexamples"
         }
       ],
       "reading": {
