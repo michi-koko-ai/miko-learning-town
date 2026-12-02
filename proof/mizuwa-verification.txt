@@ -25,3 +25,10 @@ node proof/school.cjs --live
 node proof/streets.cjs --live
 node proof/mask-exchange.cjs --live
 Browser inventory · all 306 listed lesson destinations, goals, worked examples and return tickets.
+
+Public verification · December 1, 2026 (Pacific)
+Source 252eaab611fea5c9f46f766dfb209a822ea8b7ed
+Pages a4fc495de26f528db0b8339c4e17f348f9e3700d
+GitHub reported a successful Pages build for this revision and a public repository. Every one of the 22 changed site files matched its local SHA-256. The 25.48-second H.264 film is in the public repository.
+The desktop and mobile mill playthroughs passed with all four rewards. Both return routes, the two public downloads used by the check (native example and JSON receipt), the expert charter, drag and tap placement, rejected decisions, save and replay passed. Bakery Lane, school, streets, the dungeon and the neighboring mask market passed their public regression suites. The browser inventory visited all 306 lesson destinations and checked their goals, examples and return tickets without first-party browser or HTTP errors on the successful visits.
+Downloaded mizuwa_ray.py matched the tested source byte-for-byte (d309c8a654c908ec80711ffe4a70282a7d779671112eb247f2fbee67075df2f6). Running the published copy on two local Ray 2.49.2 nodes reproduced the hosted JSON exactly (dd3b8ebc7e9ac9e22b31230a13bba9686a524fec4349d7166261dca7feb57894).
