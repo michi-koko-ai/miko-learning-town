@@ -14,3 +14,7 @@ python3 build.py, both school-engine checks (Node and Python), node --check, Ruf
 
 Slow-loading first visit
 A delayed game script exposed a lost early tap on the ledger button. The initial page now explains that the clerk is opening the records and keeps both controls disabled until the handlers are installed. The desktop and phone delay checks held the game script, inspected the loading screen, released it, and opened both ledgers on the first available activation. The no-JavaScript visitor followed the printed example. Both full playthroughs passed again.
+
+Hosted acceptance, 2 December 2026
+GitHub Pages built 3d9d6a9d80e3c6f8574637f20357f96054e7cc38. All 19 changed hosted files matched their tested bytes. The corrected mask shop passed its full desktop and phone playthroughs, slow-script checks and JavaScript-disabled reading route. Twenty-seven of 28 public suites passed on the first run. The existing wind-chime library timed out waiting for the Morning post heading on its first visit. A fresh run of that same suite passed both desktop and phone, including its interrupted-download and retry cases.
+The regular street survey reached all 345 destinations on its first pass. A separate reusable public check, proof/lesson-purpose.cjs, compared the served lesson index with the source curriculum and visited every door again. Each standard room showed the authored goal, problem, mechanism, real-world application, worked example, unit link and street return. The school used its dedicated course opening. No retries were needed in this second survey.

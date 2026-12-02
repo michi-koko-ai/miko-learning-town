@@ -2,6 +2,18 @@
 
 **[Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/)**. Koko has two coins and yesterday’s menu. Take her breakfast order to learn what the model proposes, how the harness checks a tool call and how the runtime recovers the case after a shift change. [Play the first lesson](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter) · [Follow the illustrated 13-unit curriculum](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html).
 
+## Your first walk with Michi and Koko
+
+| Stop | What problem are you solving? | What can you show afterward? |
+| --- | --- | --- |
+| [Koko’s breakfast counter](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter) | Koko has two coins and an old menu. Can she afford breakfast today? | Point to the model’s proposal, the harness check, the tray tool’s result and the next runtime turn. Change the tray and explain Koko’s new answer. |
+| [Nashi Pear School](https://michi-koko-ai.github.io/miko-learning-town/nashi.html#orchard) | Two models learned from the same eight baskets. Which will trust an old slip with a blue ribbon? | Predict both moves, plant an example that separates the rules, then use the harness to catch a stale quote. |
+| [Awase Mask Counter](https://michi-koko-ai.github.io/miko-learning-town/awase.html#counter) | Two clerks say “reserved.” Which one saved a mask for Koko? | Find the receipt, change one ticket detail and show how a matching reply can hide a missing or duplicate booking. |
+
+For a first build, start with the breakfast helper. The [13-unit curriculum](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) takes it through memory, planning, swarms, protocols, reliable execution, serving and coding-agent evaluation. Each tier ends with a playable project.
+
+## Field letters from town
+
 [Meet the five masked clerks at Awase Mask Counter](https://michi-koko-ai.github.io/miko-learning-town/awase.html#counter). Two clerks can say “reserved” while only one saves Koko a mask. Write a paired test, inspect the ledger, and earn the five masks. [Episode 173 · Two promises and one receipt](field-notes/173-two-promises-and-one-receipt.md).
 
 [Walk two trained models at Nashi Pear School](https://michi-koko-ai.github.io/miko-learning-town/nashi.html#orchard). Label Koko’s price slips, follow the two cats’ decision trees, and see when the harness should ask the scale. [Episode 172 · The pear with the wrong ribbon](field-notes/172-the-pear-with-the-wrong-ribbon.md).
