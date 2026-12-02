@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#203852" />
+    <title>Hoshizora Lantern Railway · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="hoshizora.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=189"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="hoshizora.mjs"></script>
+    <script type="module" src="hoshizora-paper.mjs"></script>
+  </head>
+  <body>
+    <header class="room-nav">
+      <a href="walk.html#at/hoshizora.html%23depot">‹ Bakery Lane</a>
+      <nav aria-label="Study navigation">
+        <a href="first-walk.html#route">My first agent</a> ·
+        <a href="pocket-map.html">Course map</a>
+      </nav>
+    </header>
+    <main id="depot">
+      <section>
+        <small>Bakery Lane · Michi and Koko’s mountain line</small>
+        <h1>Hoshizora Lantern Railway</h1>
+        <p>
+          <b>Who should drive?</b> Koko wants her lantern taken to a glowing
+          station. Both roofs glow. An AI helper can cross the shared bridge
+          immediately, but it needs her preference to choose the right branch.
+        </p>
+        <p>
+          <b>Learn mixed-initiative control.</b> Drive, ask for a proposed move,
+          give Michi the lever and take it back. Watch the harness decide
+          whether a queued move can still run.
+        </p>
+        <a href="#cabinet">Board the lantern train ↓</a>
+      </section>
+      <section id="cabinet">
+        <fieldset id="rail-controls" disabled>
+          <legend>Drive the lantern train</legend>
+          <label
+            >Journey
+            <select id="ride">
+              <option value="first">1 · The first lantern</option>
+              <option value="mist">2 · Two glowing stations</option>
+              <option value="echo">3 · The echo conductor</option>
+            </select></label
+          >
+          <h2 id="ride-name">The first lantern</h2>
+          <p id="lesson">
+            A model proposes a move. A harness checks who may drive.
+          </p>
+          <div class="deck">
+            <div>
+              <div
+                class="railmap"
+                id="map"
+                aria-label="Railway from the cat depot over a shared bridge to Moon tower or Bloom shrine"
+              >
+                <i id="cab" aria-hidden="true"></i
+                ><img
+                  id="echo-monster"
+                  hidden
+                  src="assets/hoshizora-echo.webp"
+                  alt="The Echo Conductor is holding an old Moon ticket."
+                />
+              </div>
+              <p>
+                Tap a connected station to drive there. The glowing stop is
+                Michi’s proposal.
+              </p>
+              <p id="position" class="status"></p>
+            </div>
+            <div class="stand">
+              <h3>Koko’s ticket</h3>
+              <p id="note" class="slip"></p>
+              <p id="ghost" hidden></p>
+              <div class="controls">
+                <button id="ask">Ask Koko</button
+                ><button id="delegate">Give Michi the lever</button
+                ><button id="take">Take the lever back</button>
+              </div>
+              <h3 class="model-michi">Michi’s next move</h3>
+              <p id="proposal">
+                Ask for a move to see which track Michi suggests.
+              </p>
+              <div class="controls">
+                <button id="propose">Propose a move</button
+                ><button hidden id="guess">Try guessing Moon</button
+                ><button id="dispatch">Run this move</button
+                ><button id="ring">Deliver lantern</button>
+              </div>
+              <p id="reply" role="status"></p>
+              <p id="guide" class="slip"></p>
+            </div>
+          </div>
+          <div class="controls">
+            <button id="again">Replay this ride</button
+            ><button id="next" hidden>Board next ride →</button
+            ><button id="save" hidden>Download my lantern tickets</button>
+          </div>
+          <p id="book" role="status"></p>
+          <details>
+            <summary>Open the conductor’s log</summary>
+            <ol id="log"></ol>
+          </details>
+        </fieldset>
+        <noscript
+          >Two destinations share the bridge. Move to the junction, ask the
+          passenger which station she means, then take that branch. Enable
+          JavaScript to drive.</noscript
+        >
+      </section>
+      <details id="route-lab">
+  <summary>Run the same four journeys with three helpers</summary>
+  <p>
+    Koko can want Moon or Bloom. At the junction, a conductor sometimes reads
+    the ticket aloud. Each helper gets the same four combinations. Predict which
+    helper asks the fewest questions and which takes an unnecessary detour.
+  </p>
+  <div class="controls">
+    <label
+      >Guest’s destination
+      <select id="trial-goal">
+        <option value="bloom">Bloom shrine</option>
+        <option value="moon">Moon tower</option>
+      </select></label
+    ><label
+      >At the junction
+      <select id="trial-clue">
+        <option value="silent">No announcement</option>
+        <option value="heard">Conductor reads the ticket</option>
+      </select></label
+    >
+  </div>
+  <div class="trial-results">
+    <table>
+      <caption>
+        Measured trips in this teaching simulation
+      </caption>
+      <thead>
+        <tr>
+          <th>Helper</th>
+          <th>Track segments</th>
+          <th>Questions</th>
+          <th>Wrong stops rung</th>
+        </tr>
+      </thead>
+      <tbody id="trial-rows"></tbody>
+    </table>
+  </div>
+  <label
+    >Open one conductor’s log
+    <select id="trial-rule">
+      <option value="first">Ask at the depot</option>
+      <option value="fork">Take shared track, then ask</option>
+      <option value="moon">Assume Moon at a fork</option>
+    </select></label
+  >
+  <ol id="trial-log"></ol>
+  <p>
+    The game measures track segments, questions and mistaken deliveries
+    separately. It uses discrete known tracks. Javdani and colleagues studied
+    continuous robot assistance under uncertain goals, including how people
+    rated their control.
+    <a href="https://arxiv.org/abs/1503.07619"
+      >Shared Autonomy via Hindsight Optimization</a
+    >
+    · <a href="examples/hoshizora/route-trials.mjs" download>Trial program</a>.
+  </p>
+</details>
+ <section id="paper-desk">
+  <small>Outside the railway · Expert transfer</small>
+  <h2>The paper invitation</h2>
+  <p>
+    Hana wants to move her meeting to the morning. Two slots fit. Read the
+    calendar, fold a proposed time into her invitation and collect her seal. A
+    draft can be right when she approves it and out of date when the assistant
+    sends it.
+  </p>
+  <p>
+    <strong>Worked example</strong> · At nine in Tokyo it is midnight UTC. The
+    current invitation says Lantern Hall. If another clerk changes it to Rain
+    Pavilion while your draft waits, read the new room into your draft before
+    asking Hana again.
+  </p>
+  <ol class="flow" aria-label="From a guest’s wish to a calendar update">
+    <li><b>Ask</b>Resolve the time Hana meant.</li>
+    <li><b>Preview</b>Show time, room and version.</li>
+    <li><b>Approve</b>Attach the guest’s decision to that draft.</li>
+    <li>
+      <b>Dispatch</b>Check the sender and resource version before updating.
+    </li>
+  </ol>
+  <fieldset id="paper-controls" disabled>
+    <legend>Work the invitation desk</legend>
+    <label
+      >Shift
+      <select id="paper-shift">
+        <option value="blossom">Two morning slots</option>
+        <option value="rain">A room changes</option>
+        <option value="hand">Koko takes the seal</option>
+      </select></label
+    >
+    <p id="paper-goal"></p>
+    <div class="paper-board">
+      <div class="station-slip">
+        <h3>Guest and calendar</h3>
+        <p id="paper-guest"></p>
+        <p id="paper-seen"></p>
+        <div class="controls">
+          <button data-paper="read">Read calendar</button
+          ><button data-paper="ask">Ask Hana</button>
+        </div>
+      </div>
+      <div class="station-slip" id="paper-card">
+        <h3>Your paper invitation</h3>
+        <p id="paper-draft"></p>
+        <div class="controls">
+          <button data-paper="early">Fold 09:00 JST</button
+          ><button data-paper="late">Fold 10:00 JST</button>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button data-paper="approve">Show Hana the draft</button
+      ><button data-paper="send">Dispatch as Michi</button
+      ><button data-paper="hand">Hand to Koko</button>
+    </div>
+    <p class="slip" id="paper-status" role="status"></p>
+    <p id="paper-stamps"></p>
+    <div class="controls">
+      <button id="paper-again">Replay this shift</button
+      ><button id="paper-next" hidden>Next invitation →</button
+      ><button id="paper-export" hidden>Take my invitation book</button>
+    </div>
+  </fieldset>
+  <p>
+    This desk updates one existing event in a local simulation. Google Calendar
+    lets an application condition an update on the event’s ETag. An outdated
+    version yields a 412 response. Your program must separately track who may
+    send and what the guest approved.
+    <a
+      href="https://developers.google.com/workspace/calendar/api/guides/version-resources"
+      >Calendar version guide</a
+    >.
+  </p>
+  <noscript
+    >Hana chooses ten. Read the existing room, fold ten into the preview, get
+    approval and update once. If Koko takes over, leave sending to
+    her.</noscript
+  >
+</section>
+
+      <details id="signal-box">
+        <summary>Expert signal box · Can a saved approval go stale?</summary>
+        <p>
+          Pause an agent with permission to travel to Moon. Before it resumes,
+          the guest might edit the ticket or the operator might take the lever.
+          Predict whether a train actually departs.
+        </p>
+        <div class="controls">
+          <label
+            >Guest event
+            <select id="event">
+              <option value="approve">Approve Moon</option>
+              <option value="dismiss">Dismiss the suggestion</option>
+              <option value="edit">Explicitly approve Bloom instead</option>
+              <option value="guest_changed">
+                Guest changes ticket after the old approval
+              </option>
+              <option value="operator_takes_lever">
+                Operator takes the lever back
+              </option>
+            </select></label
+          ><label
+            >Harness rule
+            <select id="policy">
+              <option value="frozen">Use the saved approval alone</option>
+              <option value="current">Read the latest ticket and driver</option>
+            </select></label
+          >
+        </div>
+        <p id="signal-result" class="slip"></p>
+        <p>
+          These ten runs used LangGraph and SQLite. A fresh Python process
+          reopened each paused graph. Both rules honor a dismissal or an
+          expressly edited destination. Only the second rule checks whether the
+          old approval still applies at dispatch.
+        </p>
+        <p>
+          <a download href="examples/hoshizora/signal_box.py"
+            >Run the signal box</a
+          >
+          ·
+          <a download href="examples/hoshizora/signal-runs.json"
+            >Inspect ten records</a
+          >
+          ·
+          <a href="https://docs.langchain.com/oss/python/langgraph/interrupts"
+            >LangGraph interrupts</a
+          >.
+        </p>
+      </details>
+      <section>
+        <h2>Inside one railway turn</h2>
+        <ol class="flow">
+          <li><b>1 · Model</b>Suggest the shared bridge.</li>
+          <li>
+            <b>2 · Harness</b>Check the driver, position and ticket revision.
+          </li>
+          <li><b>3 · Tool</b>Move one track segment.</li>
+          <li>
+            <b>4 · Runtime</b>Keep the new location and listen for the next
+            message.
+          </li>
+        </ol>
+        <p>
+          The railway uses a scripted model. In a calendar assistant, the same
+          split lets a helper read candidate times while it waits for the guest
+          to choose. Confirm the chosen slot before sending an invitation.
+        </p>
+        <p>
+          <a
+            href="https://www.microsoft.com/en-us/research/publication/principles-mixed-initiative-user-interfaces/"
+            >Horvitz’s mixed-initiative paper</a
+          >
+          ·
+          <a href="https://arxiv.org/abs/1503.07619"
+            >Javdani and colleagues on shared autonomy</a
+          >
+          ·
+          <a href="https://www.youtube.com/watch?v=JppYmctp0a8"
+            >Microsoft Research’s HAX talk</a
+          >
+          ·
+          <a
+            href="https://microsoft.github.io/ai-agents-for-beginners/06-building-trustworthy-agents/"
+            >Trustworthy agents course</a
+          >.
+        </p>
+      </section>
+      <footer>
+        <a href="field-note-189.html">Read Koko’s railway letter</a
+        ><a download href="examples/hoshizora-workshop.zip"
+          >Take the runnable railway workshop (ZIP)</a
+        ><a data-study-return href="school.html#unit/route-04"
+          >Study the agent harness</a
+        >
+      </footer>
+    </main>
+    <script type="application/json" id="signal-data">
+      [{"policy": "frozen", "case": "approve", "pause": {"status": "paused", "proposed": "Moon", "revision": 1}, "result": {"status": "departed for Moon", "departures": ["Moon"]}, "expected": ["Moon"], "matches": true}, {"policy": "frozen", "case": "dismiss", "pause": {"status": "paused", "proposed": "Moon", "revision": 1}, "result": {"status": "dismissed", "departures": []}, "expected": [], "matches": true}, {"policy": "frozen", "case": "edit", "pause": {"status": "paused", "proposed": "Moon", "revision": 1}, "result": {"status": "departed for Bloom", "departures": ["Bloom"]}, "expected": ["Bloom"], "matches": true}, {"policy": "frozen", "case": "guest_changed", "pause": {"status": "paused", "proposed": "Moon", "revision": 1}, "result": {"status": "departed for Moon", "departures": ["Moon"]}, "expected": [], "matches": false}, {"policy": "frozen", "case": "operator_takes_lever", "pause": {"status": "paused", "proposed": "Moon", "revision": 1}, "result": {"status": "departed for Moon", "departures": ["Moon"]}, "expected": [], "matches": false}, {"policy": "current", "case": "approve", "pause": {"status": "paused", "proposed": "Moon", "revision": 1}, "result": {"status": "departed for Moon", "departures": ["Moon"]}, "expected": ["Moon"], "matches": true}, {"policy": "current", "case": "dismiss", "pause": {"status": "paused", "proposed": "Moon", "revision": 1}, "result": {"status": "dismissed", "departures": []}, "expected": [], "matches": true}, {"policy": "current", "case": "edit", "pause": {"status": "paused", "proposed": "Moon", "revision": 1}, "result": {"status": "departed for Bloom", "departures": ["Bloom"]}, "expected": ["Bloom"], "matches": true}, {"policy": "current", "case": "guest_changed", "pause": {"status": "paused", "proposed": "Moon", "revision": 1}, "result": {"status": "held for a fresh instruction", "departures": []}, "expected": [], "matches": true}, {"policy": "current", "case": "operator_takes_lever", "pause": {"status": "paused", "proposed": "Moon", "revision": 1}, "result": {"status": "held for a fresh instruction", "departures": []}, "expected": [], "matches": true}]
+    </script>
+  </body>
+</html>
