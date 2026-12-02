@@ -1,0 +1,397 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 0.7rem;
+}
+body {
+  margin: 0;
+  color: #392f31;
+  background: #f5ebd9;
+  font:
+    1rem/1.5 "Avenir Next",
+    system-ui,
+    sans-serif;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.78rem max(1rem, calc((100vw - 68rem) / 2));
+  background: #512d42;
+  color: #fff2d5;
+}
+a {
+  color: #6a3052;
+  font-weight: 700;
+  text-underline-offset: 0.18em;
+}
+header a {
+  color: inherit;
+}
+header img {
+  width: 1.45rem;
+  vertical-align: middle;
+}
+header nav {
+  display: flex;
+  gap: 1rem;
+}
+main {
+  max-width: 72rem;
+  margin: auto;
+  padding: 1rem;
+}
+.paper,
+.hero {
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+}
+.paper {
+  background: #fff9ed;
+  border: 1px solid #cbb99a;
+  padding: clamp(0.95rem, 2.7vw, 2rem);
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 1rem;
+  align-items: center;
+  background: #4e2b41;
+  color: #fff5dc;
+  padding: clamp(1rem, 2.8vw, 2rem);
+}
+.hero img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.65rem;
+}
+.hero p {
+  max-width: 40ch;
+}
+.kicker {
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  line-height: 1.09;
+  margin: 0.42em 0;
+}
+h1 {
+  font-size: clamp(2.65rem, 5.7vw, 4.85rem);
+  letter-spacing: -0.055em;
+}
+h2 {
+  font-size: clamp(1.95rem, 4.1vw, 3.2rem);
+  letter-spacing: -0.03em;
+}
+h3 {
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+}
+p {
+  margin: 0.55rem 0;
+  max-width: 87ch;
+}
+button,
+.go {
+  cursor: pointer;
+  border: 1px solid #633548;
+  border-radius: 0.48rem;
+  padding: 0.55rem 0.78rem;
+  font: inherit;
+  font-weight: 750;
+  background: #723e56;
+  color: #fff7e4;
+}
+.go {
+  display: inline-block;
+  margin-top: 0.6rem;
+  background: #f8cf78;
+  color: #452d36;
+}
+.light {
+  background: #f2e5d1;
+  color: #513644;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.buttons,
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.48rem;
+  margin: 0.6rem 0;
+}
+.fields label {
+  flex: 1 1 12rem;
+}
+fieldset {
+  min-width: 0;
+  border: 1px solid #c7b39b;
+  border-radius: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  margin: 0.75rem 0;
+}
+legend,
+summary,
+label {
+  font-weight: 700;
+}
+summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+details {
+  margin: 0.8rem 0;
+}
+select {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  font: inherit;
+  padding: 0.35rem;
+  border: 1px solid #977e73;
+  border-radius: 0.3rem;
+  background: #fffaf0;
+  color: #392b32;
+}
+code {
+  overflow-wrap: anywhere;
+}
+.recipe,
+.flow,
+.rooms,
+#chart,
+.counter-grid {
+  display: grid;
+  gap: 0.65rem;
+}
+.recipe,
+.flow,
+.trace {
+  padding: 0;
+  list-style: none;
+}
+.recipe {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 1rem 0;
+}
+.tile {
+  display: block;
+  aspect-ratio: 1.28;
+  background: url("assets/monaka-trays.webp") no-repeat 0% center/400% auto;
+  border-radius: 0.55rem;
+}
+.t1 {
+  background-position-x: 33.3333%;
+}
+.t2 {
+  background-position-x: 66.6667%;
+}
+.t3 {
+  background-position-x: 100%;
+}
+.recipe li {
+  background: #eedfc5;
+  border: 1px solid #c9ae8e;
+  border-radius: 0.6rem;
+  padding: 0.3rem 0.3rem 0.5rem;
+  text-align: center;
+  font-size: 0.86rem;
+}
+.recipe b,
+.flow b,
+.flow span {
+  display: block;
+}
+.recipe b {
+  font-size: 0.98rem;
+}
+.counter-grid {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
+  align-items: center;
+  border-top: 1px solid #d2c1a9;
+  padding-top: 0.75rem;
+}
+.order-art {
+  position: relative;
+  padding: 0.9rem;
+  background: #774d40;
+  border-radius: 0.65rem;
+  box-shadow: inset 0 -0.4rem #583a39;
+}
+.order-art .tile {
+  aspect-ratio: 1.25;
+}
+.order-art strong {
+  position: absolute;
+  bottom: 0.85rem;
+  right: 0.85rem;
+  background: #ffe4a4;
+  padding: 0.38rem 0.8rem;
+  border: 2px solid #6e4a37;
+  border-radius: 3rem;
+}
+.order-book {
+  min-width: 0;
+}
+.receipt,
+.award,
+.trace li {
+  padding: 0.68rem 0.84rem;
+  border-radius: 0.4rem;
+  background: #efe4d5;
+  border-left: 4px solid #aa7854;
+}
+.award {
+  background: #f9e4a5;
+  font-weight: 750;
+}
+.trace li {
+  margin-top: 0.35rem;
+}
+.flow {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  margin: 0.8rem 0;
+}
+.flow > * {
+  background: #edf0df;
+  padding: 0.68rem;
+  border-radius: 0.4rem;
+}
+.rooms {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0.65rem 0;
+}
+.rooms button {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 0 0.48rem;
+  background: #f2e0c8;
+  color: #462d3d;
+  border: 2px solid #bca18a;
+}
+.rooms i {
+  display: block;
+  aspect-ratio: 1.95;
+  background: url("assets/monaka-spirits.webp") no-repeat 0 50%/300% auto;
+  margin-bottom: 0.4rem;
+}
+.rooms button:nth-child(2) i {
+  background-position-x: 50%;
+}
+.rooms button:nth-child(3) i {
+  background-position-x: 100%;
+}
+.rooms button[aria-current="step"] {
+  border-color: #723e56;
+  box-shadow: 0 0 0 2px #723e56;
+}
+#chart {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+.chart-row {
+  min-width: 0;
+  border: 1px solid #c9b499;
+  background: #f3e9d6;
+  border-radius: 0.45rem;
+  padding: 0.65rem;
+}
+.chart-row h3 {
+  font-size: 1.2rem;
+}
+.chart-row label {
+  display: block;
+  font-size: 0.88rem;
+  margin: 0.4rem 0;
+}
+.chart-row select {
+  font-size: 0.95rem;
+}
+.smudge {
+  color: #713749;
+  background: #f3d9c2;
+  border-radius: 0.28rem;
+}
+.chart-row input {
+  width: 1.1rem;
+  height: 1.1rem;
+  vertical-align: middle;
+}
+:focus-visible {
+  outline: 3px solid #986523;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 680px) {
+  main {
+    padding: 0.6rem;
+  }
+  .hero,
+  .counter-grid {
+    grid-template-columns: 1fr;
+  }
+  .recipe {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .recipe .tile {
+    aspect-ratio: 1.32;
+  }
+  .order-art {
+    max-width: 27rem;
+  }
+  .rooms {
+    gap: 0.3rem;
+  }
+  .rooms button {
+    font-size: 0.8rem;
+  }
+  .rooms i {
+    aspect-ratio: 1.15;
+  }
+  .chart-row .smudge {
+    padding: 0.12rem;
+  }
+  .fields {
+    align-items: stretch;
+  }
+}
+
+.recipe li {
+  padding: 0;
+  overflow: hidden;
+}
+.recipe button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0.32rem 0.32rem 0.5rem;
+  border: 2px solid transparent;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: #422f32;
+  font-size: 0.87rem;
+}
+.recipe button[aria-pressed="true"] {
+  border-color: #713d56;
+  background: #f7e2ad;
+}
+.recipe button:disabled {
+  opacity: 1;
+}
+#demo {
+  margin: 0.5rem 0 1rem;
+}
