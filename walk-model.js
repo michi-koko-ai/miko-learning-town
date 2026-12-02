@@ -268,6 +268,7 @@ const WalkTown = (() => {
     'toki.html#loft': 'How could Koko receive a question before Michi sent it?',
     'night-watch.html#shift': 'Which receipt tells Koko the bridge is free?',
     'yomichi.html#cavern': 'Can two short routes collide on one bridge?',
+    'breakfast-order.html#crumb-case': 'Where did Koko’s four-coin price turn into a promise she could afford it?',
     'breakfast-order.html#counter': 'How can a model learn what is on today’s tray?',
     'first-turn.html#register': 'Which part can actually read today’s lunchbox slip?',
     'yoru.html#quay': 'Can the keeper hear a work order still crossing the river?',
