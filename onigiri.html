@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Onigiri Lunch Line · Miko Learning Town</title>
+    <meta name="theme-color" content="#24453f" />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="komorebi.css" />
+    <link rel="stylesheet" href="onigiri.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=155"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="onigiri.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#depot">Skip to the train</a>
+    <header>
+      <nav aria-label="Town navigation">
+        <a href="walk.html"><img alt="" src="assets/paw.png" /> Miko Town</a
+        ><a data-study-return href="school.html#unit/route-06"
+          >Planning and feedback course</a
+        >
+      </nav>
+    </header>
+    <main id="platform">
+      <section class="cover">
+        <div>
+          <p class="label">Rice Mill Station · Planning with actions</p>
+          <h1>Onigiri Lunch Line</h1>
+          <p>
+            Two lunchboxes. Three stations. One basket. A rice spirit says Michi
+            can deliver both lunches in six moves. Can that train actually run?
+          </p>
+          <p>
+            <strong>You’ll learn</strong> to build a plan, check what each
+            action needs, and track what becomes true or stops being true after
+            a move.
+          </p>
+          <a class="go" href="#depot">Clock in at the platform ↓</a>
+        </div>
+        <figure>
+          <img
+            src="assets/onigiri-line.webp"
+            width="1050"
+            height="700"
+            alt="A country railway links a waterwheel mill, a red arch and a hillside café."
+          /><img
+            class="engine"
+            src="assets/onigiri-trolley.webp"
+            width="480"
+            height="320"
+            alt="Michi drives a little red train with a wicker lunch basket."
+          />
+        </figure>
+      </section>
+      <section class="intro">
+        <h2>What does a planner give an agent?</h2>
+        <ol class="flow">
+          <li><b>Goal</b>Koko wants the plum lunch at Red Arch.</li>
+          <li>
+            <b>State</b>Michi and the lunch start at the mill. The basket is
+            empty.
+          </li>
+          <li>
+            <b>Action</b>Load the lunch. It’s now in the basket and the mill
+            counter is clear.
+          </li>
+          <li>
+            <b>Plan</b>Load → ride to the arch → serve. The last state satisfies
+            Koko’s goal.
+          </li>
+        </ol>
+        <p>
+          A language model could translate Koko’s request into a goal. A planner
+          searches for a sequence of actions. The harness checks each action’s
+          preconditions against the current state. The runtime keeps the results
+          for the next turn. Here Koko’s requests are written in advance so you
+          can test different plans on the same order.
+        </p>
+        <a href="first-turn.html#register"
+          >New to agents? Play one model and tool turn with Koko →</a
+        >
+      </section>
+      <section id="depot" class="station" aria-labelledby="title">
+        <div class="top">
+          <p class="label">Michi’s stationmaster desk</p>
+          <b id="badge"></b>
+        </div>
+        <h2 id="title" tabindex="-1">The first lunch</h2>
+        <p id="aim"></p>
+        <nav id="chapters" aria-label="Lunch shifts"></nav>
+        <form id="maker" hidden>
+          <h3>Write a lunch order</h3>
+          <div id="settings"></div>
+          <button type="submit">Deal this order</button>
+        </form>
+        <div class="yard">
+          <div>
+            <div
+              class="rail-map"
+              id="map"
+              role="group"
+              aria-label="Railway with three selectable stations"
+            >
+              <div class="rider" id="rider" aria-hidden="true"></div>
+              <button
+                class="keeper"
+                id="keeper"
+                type="button"
+                aria-label="Talk to Koko at the café"
+              >
+                <span>Koko</span>
+              </button>
+              <div id="stops"></div>
+            </div>
+            <p id="where"></p>
+            <p id="koko-says" role="status" hidden></p>
+            <div class="order-board">
+              <strong>Kitchen tickets</strong>
+              <ul id="tickets"></ul>
+            </div>
+            <div id="controls"></div>
+          </div>
+          <div class="signal-panel">
+            <h3>Inside the harness</h3>
+            <p id="turn"></p>
+            <ol id="punches" aria-hidden="true" hidden></ol>
+            <p id="message" role="status"></p>
+            <div id="change"></div>
+            <h4>Facts in the running train</h4>
+            <ul id="facts"></ul>
+            <div id="ghost-panel" hidden>
+              <h4>Facts on the spirit’s timetable</h4>
+              <ul id="imagined"></ul>
+            </div>
+          </div>
+        </div>
+        <div id="finish"></div>
+        <details id="log">
+          <summary>Read the move-by-move log</summary>
+          <ol id="history"></ol>
+        </details>
+      </section>
+      <section class="notes">
+        <h2>Build the same planning problem</h2>
+        <p>
+          The domain file defines what riding, loading and serving do. A problem
+          file gives the starting facts and the required deliveries. The ticket
+          desk can export the problem for the order you choose. Pyperplan’s
+          breadth-first search finds a shortest plan for these unit-cost rides.
+        </p>
+        <a href="examples/onigiri-domain.pddl" download
+          >Download the PDDL domain</a
+        >
+        ·
+        <a id="problem" download="lunch-order.pddl"
+          >Download this order’s PDDL problem</a
+        >
+        ·
+        <a href="examples/onigiri.py" download
+          >Download the Python planner and trip reader</a
+        >
+        ·
+        <a href="field-note-155.html"
+          >Worked examples, readings and planner instructions</a
+        >
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>
