@@ -1,0 +1,21 @@
+{
+  "example": "Koko asks where to board. The morning fare register returns two coins. Trace the choice to find why a working lookup supplied the wrong fact.",
+  "stages": [
+    {
+      "label": "Model scores",
+      "detail": "Gate has badge A and fare has B. On the boarding question the higher-scoring allowed token is B."
+    },
+    {
+      "label": "Harness dispatches",
+      "detail": "The program maps B to the fare clerk and calls the fare tool. Its morning receipt says two coins."
+    },
+    {
+      "label": "Swap one thing",
+      "detail": "Keep the clerks in place. Swap only A and B. The model again chooses B, now mapped to the gate clerk."
+    },
+    {
+      "label": "Check the fact",
+      "detail": "The morning gate register returns Pear Gate. On the evening sailing the very same gate call returns Willow Gate."
+    }
+  ]
+}

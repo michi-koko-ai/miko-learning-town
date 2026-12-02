@@ -3230,5 +3230,14 @@
     "mechanism": "Make a catch, wire both outcome branches, send your plan to a ferry agent, then compare four online routers across matched shifts.",
     "example": "With one try, cotton at 55% beats reed at 50%. With two tries, test reed first. A catch raises its estimate to two thirds and a slip sends the final try to cotton.",
     "transfer": "Route a ferry lookup to one of two readers, verify its edition and use only the selected tool’s receipt to update the next choice."
+  },
+  "narabikae.html#station": {
+    "problem": "Koko asks for the boarding gate. Her agent visits the fare window and returns two coins.",
+    "mechanism": "The model scores two tokens. The harness maps its choice to a clerk and executes the corresponding lookup. The runtime keeps the receipt.",
+    "example": "Put badge B on the gate clerk and repeat the same question. Koko now gets Pear Gate on the morning sailing.",
+    "name": "Narabikae Ticket Windows",
+    "goal": "Explain how a model choice becomes a tool call and test when it selects the wrong tool.",
+    "area": "Bakery Lane",
+    "level": 0
   }
 }

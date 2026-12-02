@@ -1,5 +1,7 @@
 # Miko Learning Town
 
+[Play Narabikae Ticket Windows](https://michi-koko-ai.github.io/miko-learning-town/narabikae.html#station). Help Koko trace a mistaken ferry lookup from model choice through tool execution. [Episode 179 · The letter that bought a fare](field-notes/179-the-letter-that-bought-a-fare.md).
+
 [Fish at Mizufusen Balloon Pool](https://michi-koko-ai.github.io/miko-learning-town/mizufusen.html#stall). Choose a hook, build a plan for catches and slips, and run it as a ferry agent. [Episode 178 · The hook worth a second try](field-notes/178-the-hook-worth-a-second-try.md).
 
 [Fold a tool reply at Sensu Fan Shop](https://michi-koko-ai.github.io/miko-learning-town/sensu.html#shop). Follow one gate from a lookup to two readers, befriend three paper spirits and inspect native Pi and MCP captures. [Episode 177 · The gate on the other side of the fan](field-notes/177-the-gate-on-the-other-side-of-the-fan.md).

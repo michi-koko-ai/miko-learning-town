@@ -618,5 +618,9 @@
   "mizufusen.html": {
     "problem": "Koko has two tries at a balloon. When should her agent give up a little immediate success to learn which hook to use next?",
     "transfer": "Route a ferry lookup to one of two readers, verify its edition and use only the selected tool’s receipt to update the next choice."
+  },
+  "narabikae.html": {
+    "problem": "A support agent quotes a fee when the customer asks where to collect an order.",
+    "transfer": "Keep the request fixed, vary labels and positions independently, and grade the returned fact. Include unsupported requests when measuring referrals."
   }
 }

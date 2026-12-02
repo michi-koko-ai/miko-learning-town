@@ -3359,6 +3359,18 @@
       "type": "university lecture",
       "url": "https://rail.eecs.berkeley.edu/deeprlcourse-fa19/static/slides/lec-18.pdf",
       "learn": "Compare optimism and posterior sampling when only one action is observed."
+    },
+    "narabikae_order": {
+      "title": "Pezeshkpour and Hruschka · Option-order sensitivity",
+      "type": "research paper",
+      "url": "https://aclanthology.org/2024.findings-naacl.130/",
+      "learn": "Change menu order and compare which semantic answer survived."
+    },
+    "narabikae_blank": {
+      "title": "Zhao et al. · Calibrate Before Use",
+      "type": "research paper",
+      "url": "https://proceedings.mlr.press/v139/zhao21c.html",
+      "learn": "Measure a prompt’s label preference on a content-free input and test the adjustment on fresh requests."
     }
   },
   "units": [
@@ -3694,7 +3706,9 @@
         "sugar_talk",
         "hotaru_toolsandbox",
         "sensu_observations",
-        "sensu_pi"
+        "sensu_pi",
+        "narabikae_order",
+        "narabikae_blank"
       ],
       "reading": {
         "source": "anthropic_tools",
@@ -3754,6 +3768,11 @@
           "url": "sensu.html#shop",
           "title": "Fold a tool reply for a guest and a model at Sensu Fan Shop",
           "primary": true
+        },
+        {
+          "title": "Test two tool windows on the same question",
+          "url": "narabikae.html#station",
+          "primary": true
         }
       ],
       "question": "How can a proposed tool call become one authorized action?",
@@ -3776,6 +3795,10 @@
           {
             "url": "sensu.html#shop",
             "title": "Compare Koko’s painted fan with the model’s tool result"
+          },
+          {
+            "url": "narabikae.html#station",
+            "title": "Swap two ferry signs and see the model’s actual choice"
           }
         ]
       }
@@ -4763,7 +4786,9 @@
         "komon_qbc",
         "komon_testing",
         "komon_cmu",
-        "mizu_ucb"
+        "mizu_ucb",
+        "narabikae_order",
+        "narabikae_blank"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -4899,6 +4924,10 @@
           "url": "mizufusen.html#stall",
           "title": "Plan balloon catches and train a ferry tool router",
           "primary": false
+        },
+        {
+          "title": "Evaluate a router on sixteen transfer guests",
+          "url": "narabikae.html#station"
         }
       ],
       "question": "How can you tell whether a change really helped?",
@@ -5947,7 +5976,9 @@
         "dojo_bc",
         "dojo_ross",
         "komon_qbc",
-        "mizu_ts"
+        "mizu_ts",
+        "narabikae_order",
+        "narabikae_blank"
       ],
       "labs": [
         {
@@ -6043,6 +6074,10 @@
           "url": "mizufusen.html#stall",
           "title": "Plan balloon catches and train a ferry tool router",
           "primary": false
+        },
+        {
+          "title": "Compare neutral prompts and referral rules",
+          "url": "narabikae.html#station"
         }
       ],
       "reading": {

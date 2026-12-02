@@ -65,7 +65,7 @@ const base = process.env.TOWN_URL || "http://127.0.0.1:8329/",
         await act("#first-walk-start");
         await current("0 of 3");
         await shot("passport", "#route");
-        await act("#bag summary");
+        assert(await q("#bag").evaluate((el) => el.open));
         await see("#bag .flow", "two plum buns");
         assert.equal(await q("#bag .flow li:visible").count(), 4);
         await shot("bag", "#bag");

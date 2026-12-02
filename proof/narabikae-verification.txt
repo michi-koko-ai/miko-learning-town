@@ -1,0 +1,16 @@
+Narabikae Ticket Windows · 2 December 2026
+
+The home street gives an illustrated bakery problem and a four-role tour. Koko’s first walk now opens its component diagram by default. On the pocket curriculum a single ferry office poses four progressively harder jobs with links to playable projects and primary courses. A new Bakery Lane door, the first walk, the bakery workbench and Unit 2 of the pocket course all lead into the same ticket game.
+
+Local play
+A 1120px keyboard run and a 375px touch run began at the town root. Both opened the visible first-walk diagram, entered the counter and observed a wrong fare lookup, an unchanged lookup after moving the windows, a corrected gate after swapping badges, and a different gate after changing the ferry. They reloaded, checked an ambiguous clue, rewound, completed all three spirit floors, compared raw and adjusted rules, widened the referral band, found one repaired and one incomplete ticket, and retained the pass after replay. They downloaded a real shift plus its harness and captures, replayed it in Node and verified that an altered tool receipt was rejected. Both followed the field letter, walked through the door and returned, and entered from Unit 2 and the bakery. Ten screenshots and an 8.48-second H.264 recording accompany the release.
+
+A separate 320px touch test checked the rendered worked example and disabled ticket buttons while capture data was held, rejected an impossible stored reward, played with storage blocked, recovered to a field letter when the capture request failed, and read the four-part flow and field letter with JavaScript disabled.
+
+Model and checks
+We ran the 135M SmolLM2 instruction checkpoint locally on Apple silicon. Python 3.11, MLX 0.22.0 and mlx-lm 0.21.1 reproduced all 90 captured distributions byte for byte. The program checked six checkpoint file hashes and the token boundary for every candidate. The browser reads the frozen next-token scores and executes the selected lookup against its local board. There is no hosted inference dependency.
+
+The engine check verified candidate masses and IDs, 24 practice letter choices, 56 possible semantic rules over two panels and three sailings, 4,032 individual receipts, valid and invalid dungeon evidence and revision-aware replay. The new route completed on desktop and mobile. The 38 earlier browser suites passed locally after shortening the arrival copy to restore the full before-scroll exercise on mobile and retaining wording used by existing journeys. The curriculum survey checked 351 destinations. The build, Node school engine, Python bakery verification, prior Sensu and Mizufusen engine suites, Python lint and formatting, Prettier and git diff checks passed.
+
+Art
+Two original ImageGen illustrations show Michi and Koko at a Japanese ferry counter and three station spirits. The proportions are retained in dist/assets/narabikae-windows.webp and dist/assets/narabikae-spirits.webp.

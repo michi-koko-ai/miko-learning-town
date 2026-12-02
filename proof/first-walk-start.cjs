@@ -91,7 +91,7 @@ const base = process.env.TOWN_URL || "http://127.0.0.1:8329/";
     const plain = await browser.newContext({ javaScriptEnabled: false });
     const n = await plain.newPage();
     await n.goto(base + "first-walk.html#route");
-    await n.locator("#bag summary").click();
+    assert(await n.locator("#bag").evaluate((el) => el.open));
     assert.equal(await n.locator("#bag .flow li:visible").count(), 4);
     await n
       .locator("#bag")
