@@ -18,3 +18,10 @@ PASS fresh Bakery Lane entry on 1120 × 820 keyboard and 375 × 812 touch. One p
 PASS the saved bell, return to the same street, four-level course map, all 13 learning objectives and checks, field letter, and downloaded example executed by Node. No first-party HTTP or browser errors occurred on the new lesson playthrough.
 PASS full town door survey (329 destinations), 78 core study stops and existing school, streets, first-look, first-turn, parcel desk, Onigiri and Tegami regressions.
 Twelve screenshots and the H.264 demo in this directory show the street entrance, first order, harness check, receipt, reward and course map. The teaching model is deterministic. Stock reads, case persistence and the shutdown/reopen exercise execute in the browser.
+
+Public acceptance · 2026-12-02
+Source release b94224bd3869f8f00f7fe03be6c3e39a403c0256
+GitHub Pages build 29f73c60cf913964b4284b6f070e143458d4182e
+Source dist and Pages tree 6104de58501187fefd31d5b97dd3f2ace89d70a1
+PASS GitHub reported PUBLIC visibility and a built Pages release. All 21 changed publication files matched the tested SHA-256 hashes. The GitHub API returned the recorded 2,637,701-byte H.264 walkthrough, blob 7e60c846ecb54335376075e2d0bd029fa4123c3f (21.56 seconds).
+PASS Nine hosted suites passed: breakfast-order, Tegami, all doors, parcel desk, school, streets, first look, first turn and Onigiri. Desktop and phone both started from the public root, completed all three breakfast cases and the job board, recovered the case after a reload, downloaded and executed the agent example, visited the curriculum and returned to their original door. Verified 329 public lesson destinations and 78 core study stops.
