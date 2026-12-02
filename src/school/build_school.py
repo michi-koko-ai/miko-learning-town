@@ -73,7 +73,12 @@ def build_school(script_tags, trail):
                      f'<ol class="units">{"".join(cards_html)}</ol><p><b>Graduation project</b> · '
                      f'<a href="{escape(project["url"])}">{escape(project["title"])}</a></p>'
                      f'<p><b>Show what you learned</b> {escape(tier["apprenticeship"]["check"])}</p></section>' )
-    (DIST / "pocket-map.html").write_text((SRC / "pocket.template.html").read_text().replace("__POCKET_UNITS__", "".join(tiers)))
+    pocket_template = (SRC / "pocket.template.html").read_text()
+    pocket_styles = (DIST / "pocket-map.css").read_text()
+    (DIST / "pocket-map.html").write_text(
+        pocket_template.replace("__POCKET_STYLES__", pocket_styles)
+        .replace("__POCKET_UNITS__", "".join(tiers))
+    )
     cards = json.loads((SRC / "postcards.json").read_text())
     native = json.loads((ROOT / "src/moonvault/native.json").read_text())["candidates"]
     for card in cards:
