@@ -184,6 +184,16 @@ async function play(browser, phone) {
     await wait("#board", "Order held");
     assert.equal((await state()).observed, null);
     await wait(".reward", "Sugar-Star Abacus earned");
+    const sugarShop = p.url();
+    await press(
+      p.getByRole("link", {
+        name: "Test a question at Kagami Lantern Parade →",
+      }),
+    );
+    await wait("#door-name", "Kagami Lantern Parade");
+    await press(p.locator("#door-enter"));
+    await wait("h1", "Kagami Lantern Parade");
+    await p.goto(sugarShop);
     await p.reload();
     assert.equal((await state()).badge, true);
     await shot("hold", "#board .result");
