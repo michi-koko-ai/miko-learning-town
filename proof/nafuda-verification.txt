@@ -38,3 +38,12 @@ Follow-up local verification
 PASS all 127 optional practice links carry the selected unit in the school browser check.
 PASS fresh unit-two entrance into the completed studio and onward to the theater on desktop and phone. Screenshots and film show the study route.
 PASS all twelve Moonlight Midway acts with specific learning goals, problems, mechanisms and real-world examples, from the street entry to all twelve persisted stamps.
+
+Final public acceptance · 2026-12-01
+Source 76a06e49c29888dbd5554f90dbc3c8209e1d121c
+GitHub Pages 044c19df584e4ee896ec080cf570080c6dad5ad9 · built with no reported error
+PASS all five files changed by the course follow-up matched the tested bytes on Pages.
+PASS public 1120px and 375px opening, building, ferry shifts, practice, trace download and both onward routes.
+PASS 127 optional lab links, 78 core stops, thirteen units and four stages.
+PASS all twelve Moonlight Midway games, their specific teaching cards, saved stamps and touch play.
+PASS all 299 public lesson destinations, study links, worked examples and street return tickets with no first-party browser or HTTP errors in the final sweep.
