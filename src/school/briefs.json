@@ -2970,5 +2970,15 @@
     "mechanism": "Sample a pair, compare a snapshot with dispatch records, then inspect the service time behind each count.",
     "example": "Four one-bell turns sent to Mint finish at bell four. Alternating Mint and Apricot finishes the same burst at bell two.",
     "transfer": "An inference frontend can compare sampled endpoints and account for in-flight dispatches while fresh queue reports travel back."
+  },
+  "kogin.html#shop": {
+    "name": "Kogin Star Quilt",
+    "area": "Moonseed Conservatory",
+    "level": 1,
+    "goal": "Recover a damaged cue, identify a stable pattern nobody stored and verify the recipe on the current order.",
+    "problem": "The recipe label is missing and the moth reversed some colored stitches. A plausible repair can point to an old card or to no card at all.",
+    "mechanism": "Train symmetric links from the gallery, update one stitch or the whole ribbon, compare the result with stored cards, then check the signed order.",
+    "example": "On order K21 the quilt settles on the majority colors of three crests. None matches the entire cloth. Koko’s signed order identifies Rain and sesame glaze.",
+    "transfer": "An agent can ask an approximate memory tool for a candidate, check its source identity and verify the current revision before acting."
   }
 }

@@ -1,0 +1,21 @@
+{
+  "example": "K21’s torn cloth settles into a crest no one filed. What should Michi put on the label?",
+  "stages": [
+    {
+      "label": "Submit the cue",
+      "detail": "The agent has sixteen observed stitch colors and an order number. It can ask the quilt tool for a candidate."
+    },
+    {
+      "label": "Apply neighbor votes",
+      "detail": "Update one loose stitch at a time. The K21 cloth settles into the majority colors of Bridge, River and Rain."
+    },
+    {
+      "label": "Check the gallery",
+      "detail": "The cloth is stable. Comparing all sixteen squares with each card finds zero exact matches."
+    },
+    {
+      "label": "Read the order",
+      "detail": "K21’s signed recipe names Rain and sesame glaze. The harness verifies that source before printing."
+    }
+  ]
+}

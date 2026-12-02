@@ -44,13 +44,20 @@ def build_school(script_tags, trail):
             reading = path["sources"][unit["reading"]["source"]]
             title = escape(unit["title"])
             url = escape(unit["id"])
+            followup = pocket.get("followup")
+            extra = ""
+            if followup:
+                if followup["url"] not in {lab["url"] for lab in unit.get("labs", [])}:
+                    raise ValueError(f"Unknown follow-up lab for {url}")
+                dest = followup["url"].replace("#", "?study=" + unit["id"] + "#", 1)
+                extra = f'<p><a href="{escape(dest)}">{escape(followup["title"])}</a></p>'
             cards_html.append(
                 f'<li><span class="label">Unit {url[-2:]} · {title}</span><h3>{escape(pocket["case"])}</h3>'
                 f'<p><a href="{escape(page)}?study={url}#{escape(anchor)}">Play {escape(briefs[game]["name"])}</a></p>'
                 f'<p><b>Can you do it?</b> {escape(pocket["check"])}</p>'
                 f'<details><summary>Study and practice</summary><p>{escape(unit["reading"]["question"])}</p>'
                 f'<a href="{escape(reading["url"])}">{escape(reading["title"])}</a> · '
-                f'<a href="school.html#unit/{url}">Full unit</a></details></li>')
+                f'<a href="school.html#unit/{url}">Full unit</a>{extra}</details></li>')
         name = escape(tier["name"])
         project = tier["project"]
         course = path["sources"][tier["lessonPlan"]["course"]]

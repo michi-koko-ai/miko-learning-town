@@ -514,5 +514,9 @@
   "tenbin.html": {
     "problem": "Two kitchens both look empty on an old report. Four agent turns arrive before the next report.",
     "transfer": "An inference frontend can compare sampled endpoints and account for in-flight dispatches while fresh queue reports travel back."
+  },
+  "kogin.html": {
+    "problem": "The recipe label is missing and the moth reversed some colored stitches. A plausible repair can point to an old card or to no card at all.",
+    "transfer": "An agent can ask an approximate memory tool for a candidate, check its source identity and verify the current revision before acting."
   }
 }

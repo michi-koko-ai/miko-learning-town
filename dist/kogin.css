@@ -1,0 +1,399 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding: 0.7rem;
+}
+body {
+  margin: 0;
+  color: #283345;
+  background: #f4efdf;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+}
+a {
+  color: #285a6a;
+  text-underline-offset: 0.16em;
+}
+header {
+  background: #293751;
+  color: #fff5df;
+}
+header nav,
+main {
+  max-width: 67rem;
+  margin: auto;
+  padding: 1rem;
+}
+header nav,
+.top,
+.cloth-head,
+#chapters,
+#after,
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+header a {
+  color: inherit;
+  font-weight: 720;
+}
+header img {
+  width: 22px;
+  vertical-align: middle;
+}
+.skip {
+  position: absolute;
+  left: -100vw;
+}
+.skip:focus {
+  left: 1rem;
+  background: white;
+  z-index: 2;
+}
+.cover {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #2f3853;
+  color: #fff7e5;
+  border-radius: 1.2rem;
+  overflow: hidden;
+}
+.cover > div {
+  padding: clamp(1.2rem, 3vw, 2.3rem);
+  align-self: center;
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.label {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.cover .label {
+  color: #f6ce8a;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  line-height: 1.13;
+  margin: 0.45em 0;
+}
+h1 {
+  font-size: clamp(2.7rem, 5.8vw, 4.8rem);
+  letter-spacing: -0.04em;
+}
+h2 {
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+}
+h3 {
+  font-size: 1.4rem;
+}
+.go,
+button,
+.buttons a {
+  font: inherit;
+  font-weight: 700;
+  display: inline-block;
+  border: 1px solid #857d78;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.78rem;
+  background: #fff9e8;
+  color: #293d50;
+  cursor: pointer;
+}
+.go,
+.next {
+  background: #f3c988;
+  color: #2b3445;
+  text-decoration: none;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #bb5335;
+  outline-offset: 3px;
+}
+.intro,
+.notes,
+.studio {
+  background: #fffbef;
+  border: 1px solid #cbbfa7;
+  border-radius: 1rem;
+  margin: 1rem 0;
+  padding: clamp(1rem, 2.6vw, 1.7rem);
+}
+.flow {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  padding: 0;
+}
+.flow li {
+  padding: 0.6rem 0.7rem;
+  background: #e9ebf1;
+  border-radius: 0.5rem;
+}
+.flow b {
+  display: block;
+}
+.flow li:not(:last-child) b::after {
+  content: " →";
+  color: #677687;
+}
+.top .label {
+  margin: 0;
+}
+#reward {
+  font-weight: 750;
+  color: #6f512c;
+}
+#chapters,
+#after,
+.buttons {
+  justify-content: flex-start;
+}
+#chapters button {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.88rem;
+}
+button[aria-current="step"] {
+  color: white;
+  background: #384866;
+}
+.benches {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.cloth,
+.drawer {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #c5bca7;
+  border-radius: 0.85rem;
+}
+.cloth {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 10px, #d9cdaf45 10px 11px),
+    #eae1ca;
+}
+.drawer {
+  background: #f3f1e9;
+}
+#board,
+.mini {
+  display: grid;
+  grid-template-columns: repeat(var(--side), 1fr);
+  gap: 0.25rem;
+  margin: 0.8rem auto;
+  max-width: 16rem;
+}
+#board {
+  background: #77563e;
+  border: 8px solid #ae8960;
+  border-radius: 0.75rem;
+  padding: 0.4rem;
+  box-shadow: 0 2px 4px #4a423b40;
+}
+.tile {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border: 1px dashed currentColor;
+  border-radius: 0.25rem;
+  padding: 0;
+  font:
+    1.25rem Georgia,
+    serif;
+}
+.ink {
+  color: #fff2d1;
+  background: #33496e;
+}
+.linen {
+  color: #655c49;
+  background: #efe3bd;
+}
+.tile:disabled {
+  opacity: 1;
+  cursor: default;
+}
+#key {
+  text-align: center;
+  margin: 0.3rem 0;
+}
+.cloth-head {
+  font-size: 0.91rem;
+}
+#meter {
+  font-variant-numeric: tabular-nums;
+}
+#vote {
+  min-height: 2.8em;
+  margin: 0.65rem 0 0;
+  font-size: 0.94rem;
+}
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.swatch {
+  margin: 0;
+  text-align: center;
+  font-weight: 720;
+  font-size: 0.85rem;
+}
+.mini {
+  width: 4.4rem;
+  gap: 1px;
+  padding: 3px;
+  border: 1px solid #847a6f;
+  background: #9b8977;
+  margin: 0.2rem auto;
+}
+.mini i {
+  aspect-ratio: 1;
+}
+.drawer label {
+  display: block;
+  margin: 0.4rem 0;
+}
+.drawer select {
+  font: inherit;
+  max-width: 100%;
+}
+.drawer p {
+  margin: 0.65rem 0;
+}
+.buttons {
+  margin: 0.55rem 0;
+}
+#feedback:not(:empty),
+#receipt {
+  background: #f7e9c7;
+  border-left: 4px solid #bd8048;
+  padding: 0.65rem 0.85rem;
+}
+#finish p {
+  margin: 0.5rem 0;
+}
+#finish h3 {
+  margin: 0.8rem 0 0.45rem;
+}
+#after {
+  margin-top: 0.7rem;
+}
+#book {
+  min-height: 5rem;
+}
+#distances {
+  margin: 0.6rem 0;
+  font-size: 0.94rem;
+}
+#distances-list {
+  padding-left: 1.25rem;
+  margin: 0.4rem 0;
+}
+#moves:empty {
+  display: none;
+}
+#trail {
+  display: flex;
+  gap: 0.3rem;
+  list-style: none;
+  padding: 0;
+  flex-wrap: wrap;
+}
+#trail li {
+  padding: 0.3rem 0.55rem;
+  background: #e4e9ee;
+  border-radius: 0.4rem;
+}
+#trail li + li::before {
+  content: "→ ";
+  color: #66768b;
+}
+summary {
+  cursor: pointer;
+  font-weight: 750;
+}
+.notes p {
+  max-width: 78ch;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 650px) {
+  main {
+    padding: 0.65rem;
+  }
+  .cover,
+  .benches {
+    grid-template-columns: 1fr;
+  }
+  .cover img {
+    max-height: 13rem;
+  }
+  .flow {
+    grid-template-columns: 1fr 1fr;
+  }
+  .benches {
+    gap: 0.55rem;
+  }
+  .cloth,
+  .drawer {
+    padding: 0.75rem;
+  }
+  #board {
+    max-width: 14rem;
+  }
+  .drawer .mini {
+    width: 3.9rem;
+  }
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+.moth-portrait {
+  width: 5.3rem;
+  height: 3.5rem;
+  flex: none;
+  border: 2px solid #dcc597;
+  border-radius: 0.6rem;
+  background: url("assets/kogin-quilt.webp") 80% 19% / 350% auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tile.touched {
+    animation: stitch-in 0.25s ease-out;
+  }
+  @keyframes stitch-in {
+    from {
+      transform: scale(0.88) rotate(-5deg);
+    }
+  }
+}

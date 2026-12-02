@@ -5582,6 +5582,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Evaluation'], 'yoriai.html#council', () => raw('miko-yoriai-council-v1')?.stamps?.includes('unanimous'));
     add('Noren Lunchbox Carousel', 'Design a tool response and stage the right box after a belt turn', 'Noren Lunchbox Carousel', 0,
       ['Foundations', 'Harnesses'], 'noren.html#stall', () => raw('miko-noren-carousel-v1')?.stamps?.includes('twins'));
+    add('Kogin Star Quilt', 'Repair noisy cues, find spurious memories and check the current order', 'Moonseed Conservatory', 1,
+      ['Memory', 'Evaluation'], 'kogin.html#shop', () => raw('miko-kogin-v1')?.badge === true);
     add('Asagao Memory Nursery', 'Recall, retention and checking a surviving note', 'Moonseed Conservatory', 1,
       ['Memory', 'Evaluation'], 'asagao.html#nursery', () => raw('miko-asagao-v1/mirror') === true);
     add('Hoshi’s Last Lantern', 'Queries, Signals and tracked Updates in an agent runtime', 'Hoshi Wish Grove', 2,

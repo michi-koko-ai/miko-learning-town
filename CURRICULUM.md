@@ -4,6 +4,8 @@ On your first visit, [take the four parcel-desk jobs](https://michi-koko-ai.gith
 
 Start with [one complete agent turn](https://michi-koko-ai.github.io/miko-learning-town/first-turn.html#register). Koko needs today’s lunchbox. Take the register seat, decide what counts as success, inspect the allowed lookup and save the observation. Earn the three stamps by following a named keeper, asking about a blank slip and recognizing a signed return. Continue into the [beginner builder](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=workbench).
 
+[Repair a crest at Kogin Star Quilt](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/kogin.html%23shop). Fit a torn recipe, discover why a quiet quilt can match no card and compare two memory searches on 1,680 damaged crests. [Field Letter 153](field-notes/153-the-quilt-with-no-recipe.md).
+
 [Start with Koko’s pocket curriculum](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html). Follow one problem, one playable game and one skill check per unit. At [Tenbin Bell Kitchens](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/tenbin.html%23kitchens), route model turns, compare queue reports and beat the steam spirit. [Field Letter 152](field-notes/152-two-kitchens-one-late-bell.md).
 
 [Open Suzuri Ink Loft](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/suzuri.html%23loft). Stamp a six-well summary, defeat the ink squid on two session branches, then print a glaze label against the current file. Export your own Pi-compatible session history. [Field Letter 151](field-notes/151-the-recipe-outside-the-ribbon.md).

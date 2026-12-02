@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#293751" />
+    <title>Kogin Star Quilt · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="kogin.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=153"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="kogin.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#loom">Skip to the quilt loom</a>
+    <header>
+      <nav aria-label="Town navigation">
+        <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a
+        ><a data-study-return href="school.html#unit/route-05"
+          >Context and memory course</a
+        >
+      </nav>
+    </header>
+    <main id="shop">
+      <section class="cover">
+        <div>
+          <p class="label">Memory district · Associative recall</p>
+          <h1>Kogin Star Quilt</h1>
+          <p>
+            A moth changed two stitches on Koko’s recipe crest. The label has
+            fallen off. Can Michi find the recipe using only the cloth?
+          </p>
+          <p>
+            <strong>You’ll learn</strong> how an associative memory fills in a
+            damaged pattern, why two repair schedules can disagree, and what to
+            verify before an agent uses the result.
+          </p>
+          <a class="go" href="#loom">Take the embroidery hoop ↓</a>
+        </div>
+        <img
+          src="assets/kogin-quilt.webp"
+          width="1080"
+          height="720"
+          alt="Michi holds an embroidery hoop in an indigo quilt shop while Koko reads a recipe card and a patchwork moth scatters stitches."
+        />
+      </section>
+      <section class="intro">
+        <h2>Follow the clue through the agent</h2>
+        <ol class="flow">
+          <li><b>Goal</b>Label Koko’s order.</li>
+          <li><b>Model proposal</b>Look up this torn crest.</li>
+          <li><b>Memory tool</b>Let the stitches vote on a repair.</li>
+          <li><b>Harness check</b>Match the candidate to the current order.</li>
+        </ol>
+        <p>
+          The model proposal is scripted. The quilt runs a small Hopfield
+          network in your browser. For example, if the blue band usually goes
+          across the middle, the other stitches can vote to restore a damaged
+          corner. The order book holds the current recipe.
+        </p>
+        <a href="first-turn.html#register"
+          >First visit? See what the model, harness, tool and runtime do →</a
+        >
+      </section>
+      <section class="studio" id="loom" aria-labelledby="title">
+        <div class="top">
+          <p class="label">Michi’s stitching table</p>
+          <span id="reward"></span>
+        </div>
+        <h2 id="title" tabindex="-1">The torn bridge</h2>
+        <p id="mission"></p>
+        <nav id="chapters" aria-label="Quilt rooms"></nav>
+        <div class="benches">
+          <div class="cloth">
+            <div class="cloth-head">
+              <b id="cloth-title">Cloth in the hoop</b><span id="meter"></span>
+            </div>
+            <div id="board" aria-label="Quilt stitches"></div>
+            <p id="key">✦ Indigo &nbsp; ◇ Linen</p>
+            <p id="vote" aria-live="polite"></p>
+          </div>
+          <div class="drawer">
+            <div class="drawer-head">
+              <h3 id="drawer-title">Stored crests</h3>
+              <span
+                class="moth-portrait"
+                role="img"
+                aria-label="The patchwork moth peeks at the gallery"
+              ></span>
+            </div>
+            <div id="book"></div>
+            <details id="distances">
+              <summary>Compare the cloth to each card</summary>
+              <ul id="distances-list"></ul>
+            </details>
+            <p id="receipt" hidden></p>
+            <div id="moves"></div>
+          </div>
+        </div>
+        <p id="feedback" role="status"></p>
+        <section id="finish"></section>
+        <div id="after"></div>
+      </section>
+      <section class="notes">
+        <h2>Why the vote works</h2>
+        <p>
+          When two squares share a color on a stored crest, their link votes for
+          agreement. Opposite colors vote for disagreement. Add those votes
+          across the stored crests and leave each square’s link to itself at
+          zero. A tie keeps its current color.
+        </p>
+        <details>
+          <summary>See the update and the energy</summary>
+          <p>
+            Write indigo as +1 and linen as −1. With N squares, the weight
+            linking i and j is the sum of their stored sign products divided by
+            N. The loom displays the integer vote before dividing by N, which
+            leaves its sign unchanged. One stitch follows the weighted sum from
+            its neighbors.
+          </p>
+          <p>
+            The energy is −½ times the sum of wᵢⱼ sᵢ sⱼ over all i and j.
+            Symmetric weights and a zero diagonal make each changed single
+            stitch lower it. A simultaneous update can cycle. A stable cloth
+            means each stitch agrees with its vote or has a tie.
+          </p>
+        </details>
+        <p>
+          <a href="field-note-153.html"
+            >Worked examples, diagram, paper and lecture</a
+          >
+          · <a href="examples/kogin.mjs" download>Download the memory tool</a> ·
+          <a href="asagao.html#nursery"
+            >Compare retention over time at Asagao Nursery</a
+          >
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

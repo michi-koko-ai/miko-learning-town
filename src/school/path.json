@@ -2741,6 +2741,36 @@
       "type": "conference talk slides",
       "url": "https://www.cl.cam.ac.uk/~dl516/slides/spaa23_slides.pdf",
       "learn": "Compare sequential placement with multiple allocations made against an older snapshot."
+    },
+    "kogin_original": {
+      "title": "Hopfield · Neural networks and physical systems with emergent collective computational abilities",
+      "type": "research paper",
+      "url": "https://www.dna.caltech.edu/courses/cs191/paperscs191/Hopfield82.pdf",
+      "learn": "Study recovery from a partial cue and how the dynamics can end at a stable state."
+    },
+    "kogin_lab": {
+      "title": "Foundations of Neural and Cognitive Modelling · Hopfield networks lab",
+      "type": "university course lab",
+      "url": "https://clclab.github.io/FNCM/Lab3-Hopfield.html",
+      "learn": "Train associations, corrupt a cue and trace the retrieval dynamics."
+    },
+    "kogin_lecture": {
+      "title": "John Hopfield · Princeton lecture and interview collection",
+      "type": "recorded lectures",
+      "url": "https://pni.princeton.edu/people/john-j-hopfield/videos",
+      "learn": "Watch the Nobel lecture or Posner lecture for the researcher’s account of collective computation."
+    },
+    "kogin_modern": {
+      "title": "Ramsauer and colleagues · Hopfield Networks is All You Need",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2008.02217",
+      "learn": "Compare the modern continuous update and its link to attention with the classical binary teaching loom."
+    },
+    "kogin_article": {
+      "title": "Hopfield layers · authors’ illustrated explanation",
+      "type": "engineering article",
+      "url": "https://ml-jku.github.io/hopfield-layers/",
+      "learn": "Follow the illustration from classical associations to continuous retrieval."
     }
   },
   "units": [
@@ -3493,12 +3523,19 @@
         "chalk_pybkt",
         "suzuri_pi_compact",
         "suzuri_memory",
-        "suzuri_eval"
+        "suzuri_eval",
+        "kogin_original",
+        "kogin_lab",
+        "kogin_lecture"
       ],
       "labs": [
         {
           "url": "suzuri.html#loft",
           "title": "Fit Koko’s order into six ink wells"
+        },
+        {
+          "url": "kogin.html#shop",
+          "title": "Reconstruct a damaged crest and challenge the patchwork moth"
         },
         {
           "url": "echoden.html#den",
@@ -3607,7 +3644,11 @@
       "pocket": {
         "case": "Can a summary tell you what is in the jar now?",
         "game": "suzuri.html#loft",
-        "check": "Recover a recipe from a branch, then check the current kitchen file."
+        "check": "Recover a recipe from a branch, then check the current kitchen file.",
+        "followup": {
+          "url": "kogin.html#shop",
+          "title": "Try another kind of memory · reconstruct a damaged quilt crest"
+        }
       }
     },
     {
@@ -4829,12 +4870,18 @@
         "tsubame_recording",
         "kagami_worlds",
         "kagami_class",
-        "kagami_talk"
+        "kagami_talk",
+        "kogin_modern",
+        "kogin_article"
       ],
       "labs": [
         {
           "url": "cascade.html#shop",
           "title": "Tune a candy fork and print a measured SmolLM2 tool argument at Konpeito Cascade"
+        },
+        {
+          "url": "kogin.html#shop",
+          "title": "Benchmark two retrieval approaches on every three-tear quilt"
         },
         {
           "url": "kagami.html#bridge",

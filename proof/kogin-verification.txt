@@ -1,0 +1,23 @@
+Miko Learning Town · Field Letter 153
+Kogin Star Quilt · Local acceptance, 2026-12-02
+
+Goal
+Repair a noisy cue with a classical bipolar associative memory, inspect a simultaneous-update cycle and two different single-stitch endings, check empty or stale matches against a signed order, then compare two memory tools on a learner-created gallery. Linked from the town, the pocket curriculum, units 05 and 13, and the nursery. The school continues to open on Bakery Lane.
+
+Build and engine
+python3 build.py
+python3 proof/quality.py
+PASS 24 original quests, 58 rounds, six districts, six original mechanics, embedded curriculum, local assets and field-letter links.
+node --check dist/kogin.mjs
+node --check dist/examples/kogin.mjs
+node proof/kogin-engine.mjs
+PASS every one of the 65,536 four-by-four cues agreed with an independent overlap-based reference for energy, the parallel update and the first single-stitch change. Every changed single stitch in the reference schedule lowered energy. Found 14 fixed points, of which 3 were stored. Checked the ribbon two-cycle, its stored and inverse endpoints, tie retention, all orders, corrupt records and fourth-pattern competition.
+node dist/examples/kogin.mjs --orders
+node dist/examples/kogin.mjs --audit 3
+PASS Bridge, unwritten majority, River. With exactly three reversed tiles across the original three crests, 1,680 tests reached 1,560 intended crests, 54 other stored crests, and 66 unwritten crests in the sequential loom. The nearest unique gallery card resolved all 1,680.
+
+Browser
+TOWN_URL=http://127.0.0.1:8329/ node proof/kogin.cjs
+PASS 1120 × 820 desktop keyboard and 375 × 812 touch. Open the workshop from the town through the pocket curriculum, repair by hand, inspect signed votes, make and break the cycle, find both stable ribbon outcomes, play all three order IDs and recover from wrong labels. Checked the signed order appears above label choices, the three-way distance tie is visible, the charm and custom fourth crest survive refresh, and the browser-exported record replays exactly using the simulator downloaded through the browser. Checked street return, both study-unit return targets, the field letter and first-party requests.
+PASS local regressions for the 325-door survey, school, streets, parcel desk, first look, first turn and Tenbin. The course suite covers all 78 core study stops.
+Five desktop and five phone screenshots plus the H.264 walkthrough are named kogin-* and kogin.mp4. Visual inspection included the restored quilt, reversed ribbon, distance comparison and signed order above the label press. The scripted model proposal and signed order fixtures run entirely in the browser.
