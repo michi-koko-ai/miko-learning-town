@@ -1,0 +1,757 @@
+{
+  "fastembed": "0.9.1",
+  "qdrant_client": "1.20.0",
+  "seed": 42,
+  "shelf": {
+    "pages": [
+      {
+        "id": "moon-dawn",
+        "station": "Moon Tower",
+        "sheet": "Morning trains",
+        "edition": "8 June · current",
+        "color": "#336466",
+        "mark": "☾",
+        "rows": [
+          [
+            "Fox",
+            "07:20",
+            "Gate 2"
+          ],
+          [
+            "Crane",
+            "08:10",
+            "Gate 4"
+          ],
+          [
+            "Koi",
+            "09:40",
+            "Gate 1"
+          ]
+        ]
+      },
+      {
+        "id": "moon-night-old",
+        "station": "Moon Tower",
+        "sheet": "Lantern Night trains",
+        "edition": "1 June · withdrawn",
+        "color": "#726877",
+        "mark": "☾",
+        "rows": [
+          [
+            "Fox",
+            "18:20",
+            "Gate 2"
+          ],
+          [
+            "Crane",
+            "19:10",
+            "Gate 4"
+          ],
+          [
+            "Koi",
+            "20:40",
+            "Gate 1"
+          ]
+        ]
+      },
+      {
+        "id": "moon-night",
+        "station": "Moon Tower",
+        "sheet": "Lantern Night trains",
+        "edition": "8 June · current",
+        "color": "#514877",
+        "mark": "☾",
+        "rows": [
+          [
+            "Fox",
+            "18:20",
+            "Gate 4"
+          ],
+          [
+            "Crane",
+            "19:10",
+            "Gate 2"
+          ],
+          [
+            "Koi",
+            "20:40",
+            "Gate 1"
+          ]
+        ]
+      },
+      {
+        "id": "bloom-night",
+        "station": "Bloom Shrine",
+        "sheet": "Lantern Night trains",
+        "edition": "8 June · current",
+        "color": "#944e5b",
+        "mark": "✿",
+        "rows": [
+          [
+            "Crane",
+            "18:20",
+            "Gate 1"
+          ],
+          [
+            "Fox",
+            "19:10",
+            "Gate 3"
+          ],
+          [
+            "Koi",
+            "20:40",
+            "Gate 2"
+          ]
+        ]
+      },
+      {
+        "id": "tea",
+        "station": "Tea House",
+        "sheet": "Festival deliveries",
+        "edition": "8 June · current",
+        "color": "#655e3c",
+        "mark": "♨",
+        "rows": [
+          [
+            "Jasmine",
+            "07:15",
+            "Pier 4"
+          ],
+          [
+            "Plum",
+            "08:30",
+            "Pier 2"
+          ],
+          [
+            "Mint",
+            "10:00",
+            "Pier 1"
+          ]
+        ]
+      }
+    ],
+    "asks": [
+      {
+        "id": "first",
+        "name": "The tea slip",
+        "q": "Which pier receives the Plum delivery at the Tea House?",
+        "page": "tea",
+        "row": 1,
+        "col": 2
+      },
+      {
+        "id": "moon",
+        "name": "A lantern ticket",
+        "q": "On the current Lantern Night timetable at Moon Tower, which gate does the Fox train use?",
+        "page": "moon-night",
+        "row": 0,
+        "col": 2
+      },
+      {
+        "id": "bloom",
+        "name": "Two flower stamps",
+        "q": "When does the Fox train leave Bloom Shrine on Lantern Night?",
+        "page": "bloom-night",
+        "row": 1,
+        "col": 1
+      },
+      {
+        "id": "archive",
+        "name": "The lost correction",
+        "q": "On the withdrawn 1 June Lantern Night timetable at Moon Tower, which gate did the Crane use?",
+        "page": "moon-night-old",
+        "row": 1,
+        "col": 2
+      },
+      {
+        "id": "absent",
+        "name": "The missing heron",
+        "q": "What gate is printed for the Heron train on the current Lantern Night sheet at Moon Tower?",
+        "page": "moon-night",
+        "row": null,
+        "col": null
+      }
+    ]
+  },
+  "model": "ModernVBERT/colmodernvbert",
+  "workshop": [
+    {
+      "name": "Pocket card",
+      "bits": 2,
+      "projected": 8,
+      "copies": 2,
+      "width": 64,
+      "jobs": [
+        {
+          "id": "first",
+          "order": [
+            "tea",
+            "moon-dawn",
+            "bloom-night",
+            "moon-night",
+            "moon-night-old"
+          ],
+          "proxy": [
+            3.31746,
+            -0.91278,
+            -1.8852,
+            -2.56077,
+            -3.54532
+          ],
+          "exact_order": [
+            "tea",
+            "moon-night-old",
+            "moon-dawn",
+            "moon-night",
+            "bloom-night"
+          ],
+          "moves": [
+            {
+              "capacity": 1,
+              "first": "tea",
+              "target_in_cart": true,
+              "exact_pairs": 27576
+            },
+            {
+              "capacity": 2,
+              "first": "tea",
+              "target_in_cart": true,
+              "exact_pairs": 55152
+            },
+            {
+              "capacity": 3,
+              "first": "tea",
+              "target_in_cart": true,
+              "exact_pairs": 82728
+            },
+            {
+              "capacity": 4,
+              "first": "tea",
+              "target_in_cart": true,
+              "exact_pairs": 110304
+            },
+            {
+              "capacity": 5,
+              "first": "tea",
+              "target_in_cart": true,
+              "exact_pairs": 137880
+            }
+          ]
+        },
+        {
+          "id": "moon",
+          "order": [
+            "moon-night",
+            "moon-dawn",
+            "moon-night-old",
+            "bloom-night",
+            "tea"
+          ],
+          "proxy": [
+            8.01162,
+            7.86767,
+            7.53603,
+            3.18817,
+            1.48146
+          ],
+          "exact_order": [
+            "moon-night",
+            "moon-night-old",
+            "moon-dawn",
+            "bloom-night",
+            "tea"
+          ],
+          "moves": [
+            {
+              "capacity": 1,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 36768
+            },
+            {
+              "capacity": 2,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 73536
+            },
+            {
+              "capacity": 3,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 110304
+            },
+            {
+              "capacity": 4,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 147072
+            },
+            {
+              "capacity": 5,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 183840
+            }
+          ]
+        },
+        {
+          "id": "bloom",
+          "order": [
+            "moon-dawn",
+            "moon-night",
+            "moon-night-old",
+            "bloom-night",
+            "tea"
+          ],
+          "proxy": [
+            4.90575,
+            3.795,
+            3.34047,
+            0.91972,
+            0.8791
+          ],
+          "exact_order": [
+            "bloom-night",
+            "moon-night",
+            "moon-night-old",
+            "moon-dawn",
+            "tea"
+          ],
+          "moves": [
+            {
+              "capacity": 1,
+              "first": "moon-dawn",
+              "target_in_cart": false,
+              "exact_pairs": 29874
+            },
+            {
+              "capacity": 2,
+              "first": "moon-night",
+              "target_in_cart": false,
+              "exact_pairs": 59748
+            },
+            {
+              "capacity": 3,
+              "first": "moon-night",
+              "target_in_cart": false,
+              "exact_pairs": 89622
+            },
+            {
+              "capacity": 4,
+              "first": "bloom-night",
+              "target_in_cart": true,
+              "exact_pairs": 119496
+            },
+            {
+              "capacity": 5,
+              "first": "bloom-night",
+              "target_in_cart": true,
+              "exact_pairs": 149370
+            }
+          ]
+        },
+        {
+          "id": "archive",
+          "order": [
+            "moon-night",
+            "moon-night-old",
+            "moon-dawn",
+            "bloom-night",
+            "tea"
+          ],
+          "proxy": [
+            7.04773,
+            7.0307,
+            6.25674,
+            3.02457,
+            2.87944
+          ],
+          "exact_order": [
+            "moon-night-old",
+            "moon-night",
+            "moon-dawn",
+            "bloom-night",
+            "tea"
+          ],
+          "moves": [
+            {
+              "capacity": 1,
+              "first": "moon-night",
+              "target_in_cart": false,
+              "exact_pairs": 39066
+            },
+            {
+              "capacity": 2,
+              "first": "moon-night-old",
+              "target_in_cart": true,
+              "exact_pairs": 78132
+            },
+            {
+              "capacity": 3,
+              "first": "moon-night-old",
+              "target_in_cart": true,
+              "exact_pairs": 117198
+            },
+            {
+              "capacity": 4,
+              "first": "moon-night-old",
+              "target_in_cart": true,
+              "exact_pairs": 156264
+            },
+            {
+              "capacity": 5,
+              "first": "moon-night-old",
+              "target_in_cart": true,
+              "exact_pairs": 195330
+            }
+          ]
+        },
+        {
+          "id": "absent",
+          "order": [
+            "moon-dawn",
+            "moon-night",
+            "moon-night-old",
+            "bloom-night",
+            "tea"
+          ],
+          "proxy": [
+            9.58004,
+            9.10874,
+            8.24622,
+            6.62685,
+            0.04355
+          ],
+          "exact_order": [
+            "moon-night",
+            "moon-night-old",
+            "moon-dawn",
+            "bloom-night",
+            "tea"
+          ],
+          "moves": [
+            {
+              "capacity": 1,
+              "first": "moon-dawn",
+              "target_in_cart": false,
+              "exact_pairs": 36768
+            },
+            {
+              "capacity": 2,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 73536
+            },
+            {
+              "capacity": 3,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 110304
+            },
+            {
+              "capacity": 4,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 147072
+            },
+            {
+              "capacity": 5,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 183840
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Festival card",
+      "bits": 5,
+      "projected": 16,
+      "copies": 8,
+      "width": 4096,
+      "jobs": [
+        {
+          "id": "first",
+          "order": [
+            "tea",
+            "moon-dawn",
+            "moon-night-old",
+            "bloom-night",
+            "moon-night"
+          ],
+          "proxy": [
+            42.39305,
+            28.68843,
+            26.86,
+            26.43186,
+            26.34693
+          ],
+          "exact_order": [
+            "tea",
+            "moon-night-old",
+            "moon-dawn",
+            "moon-night",
+            "bloom-night"
+          ],
+          "moves": [
+            {
+              "capacity": 1,
+              "first": "tea",
+              "target_in_cart": true,
+              "exact_pairs": 27576
+            },
+            {
+              "capacity": 2,
+              "first": "tea",
+              "target_in_cart": true,
+              "exact_pairs": 55152
+            },
+            {
+              "capacity": 3,
+              "first": "tea",
+              "target_in_cart": true,
+              "exact_pairs": 82728
+            },
+            {
+              "capacity": 4,
+              "first": "tea",
+              "target_in_cart": true,
+              "exact_pairs": 110304
+            },
+            {
+              "capacity": 5,
+              "first": "tea",
+              "target_in_cart": true,
+              "exact_pairs": 137880
+            }
+          ]
+        },
+        {
+          "id": "moon",
+          "order": [
+            "moon-night",
+            "moon-dawn",
+            "moon-night-old",
+            "bloom-night",
+            "tea"
+          ],
+          "proxy": [
+            45.29362,
+            44.75842,
+            42.39299,
+            36.3138,
+            27.17962
+          ],
+          "exact_order": [
+            "moon-night",
+            "moon-night-old",
+            "moon-dawn",
+            "bloom-night",
+            "tea"
+          ],
+          "moves": [
+            {
+              "capacity": 1,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 36768
+            },
+            {
+              "capacity": 2,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 73536
+            },
+            {
+              "capacity": 3,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 110304
+            },
+            {
+              "capacity": 4,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 147072
+            },
+            {
+              "capacity": 5,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 183840
+            }
+          ]
+        },
+        {
+          "id": "bloom",
+          "order": [
+            "bloom-night",
+            "moon-night",
+            "moon-dawn",
+            "moon-night-old",
+            "tea"
+          ],
+          "proxy": [
+            27.67164,
+            27.53177,
+            26.44234,
+            25.2692,
+            15.78181
+          ],
+          "exact_order": [
+            "bloom-night",
+            "moon-night",
+            "moon-night-old",
+            "moon-dawn",
+            "tea"
+          ],
+          "moves": [
+            {
+              "capacity": 1,
+              "first": "bloom-night",
+              "target_in_cart": true,
+              "exact_pairs": 29874
+            },
+            {
+              "capacity": 2,
+              "first": "bloom-night",
+              "target_in_cart": true,
+              "exact_pairs": 59748
+            },
+            {
+              "capacity": 3,
+              "first": "bloom-night",
+              "target_in_cart": true,
+              "exact_pairs": 89622
+            },
+            {
+              "capacity": 4,
+              "first": "bloom-night",
+              "target_in_cart": true,
+              "exact_pairs": 119496
+            },
+            {
+              "capacity": 5,
+              "first": "bloom-night",
+              "target_in_cart": true,
+              "exact_pairs": 149370
+            }
+          ]
+        },
+        {
+          "id": "archive",
+          "order": [
+            "moon-night-old",
+            "moon-dawn",
+            "moon-night",
+            "bloom-night",
+            "tea"
+          ],
+          "proxy": [
+            31.82472,
+            28.5799,
+            27.7717,
+            26.86869,
+            14.77539
+          ],
+          "exact_order": [
+            "moon-night-old",
+            "moon-night",
+            "moon-dawn",
+            "bloom-night",
+            "tea"
+          ],
+          "moves": [
+            {
+              "capacity": 1,
+              "first": "moon-night-old",
+              "target_in_cart": true,
+              "exact_pairs": 39066
+            },
+            {
+              "capacity": 2,
+              "first": "moon-night-old",
+              "target_in_cart": true,
+              "exact_pairs": 78132
+            },
+            {
+              "capacity": 3,
+              "first": "moon-night-old",
+              "target_in_cart": true,
+              "exact_pairs": 117198
+            },
+            {
+              "capacity": 4,
+              "first": "moon-night-old",
+              "target_in_cart": true,
+              "exact_pairs": 156264
+            },
+            {
+              "capacity": 5,
+              "first": "moon-night-old",
+              "target_in_cart": true,
+              "exact_pairs": 195330
+            }
+          ]
+        },
+        {
+          "id": "absent",
+          "order": [
+            "moon-night",
+            "moon-night-old",
+            "moon-dawn",
+            "bloom-night",
+            "tea"
+          ],
+          "proxy": [
+            37.26066,
+            36.39157,
+            30.97374,
+            26.74692,
+            9.79256
+          ],
+          "exact_order": [
+            "moon-night",
+            "moon-night-old",
+            "moon-dawn",
+            "bloom-night",
+            "tea"
+          ],
+          "moves": [
+            {
+              "capacity": 1,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 36768
+            },
+            {
+              "capacity": 2,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 73536
+            },
+            {
+              "capacity": 3,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 110304
+            },
+            {
+              "capacity": 4,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 147072
+            },
+            {
+              "capacity": 5,
+              "first": "moon-night",
+              "target_in_cart": true,
+              "exact_pairs": 183840
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
