@@ -422,5 +422,9 @@
   "ramune.html": {
     "problem": "A production workflow and an agent can produce identical tool calls on an ordinary request.",
     "transfer": "Inspect who chooses the next action, then test an unfamiliar case. A known status-to-queue table can branch in code. An investigation can delegate source selection to a model within a tool budget."
+  },
+  "nafuda.html": {
+    "problem": "A support search returns two tickets titled “Missing parcel.” Guessing the first row can open the wrong case.",
+    "transfer": "Show a distinguishing detail the customer can recognize and a stable ticket ID for the next tool. Ask for the order when the request is ambiguous, then check the selected ticket’s current status."
   }
 }

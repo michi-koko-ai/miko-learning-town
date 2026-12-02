@@ -1,0 +1,30 @@
+Nafuda Pier Studio · local release checks · 2026-12-01
+
+python3 build.py
+python3 proof/quality.py
+PASS 24 quests, 58 rounds, six districts, six mechanics, embedded curriculum, local assets and article links.
+
+node proof/compass-order.mjs
+PASS Beginner 18, Intermediate 24, Advanced 18 and Expert 18 ordered core stops. Each stage covers the missing-stamp and capstone cases.
+
+node dist/examples/nafuda-piers.mjs
+name only 0/4
+pier_id 0/4
+landmark 0/4
+landmark + pier_id 4/4
+
+node proof/nafuda.cjs
+PASS all eight plate designs across two destinations and both row orders, invalid arguments before execution, unknown pier after execution, suspended service, immutable and terminal state.
+PASS 1120px and 375px playthroughs from Bakery Lane and the two-handle wrench quest. Open all three bakery jobs, run their practice link, serve all three passengers, reject wrong or unsupported times, restore an open receipt, export and read the traces, replay without changing the three earned tickets, continue to Clockwork Tool Theater, and return to the stamped door.
+
+node proof/first-look.cjs --live
+PASS desktop and phone opening, four component definitions, interactive receipt and first build button before scrolling. The first receipt example works before JavaScript loads.
+
+node proof/school.cjs --live
+PASS four stages, thirteen starting readings, all 78 core stops, source shelf, game explanations, touch controls, local progress and public-style Python download.
+
+node proof/tram.cjs --live
+PASS every trail URL has one station. All 107 game pages return to their station, including modal island quests. Verified switch, relay, frozen policy and phone route.
+
+Inventory: 299 door briefs; 301 distinct course-library URLs. Three deterministic local passenger fixtures. No live model is called in the pier exercise.
+Film: proof/nafuda.mp4, 1120 × 820 H.264, 27.96 s. Desktop and phone screenshot series: proof/nafuda-*.jpg.

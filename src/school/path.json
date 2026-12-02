@@ -1907,6 +1907,18 @@
       "type": "official documentation",
       "url": "https://developers.openai.com/api/docs/guides/reasoning?api-mode=responses",
       "learn": "Identify an incomplete response when the generation reaches its output limit."
+    },
+    "nafuda_bfcl": {
+      "title": "The Berkeley Function Calling Leaderboard · Patil and colleagues, ICML 2025",
+      "type": "research paper",
+      "url": "https://proceedings.mlr.press/v267/patil25a.html",
+      "learn": "Compare a valid single call with a complete multi-turn task. Identify the user detail the ferry helper still needs."
+    },
+    "nafuda_multiturn": {
+      "title": "Berkeley Gorilla · Multi-turn and multi-step function calling",
+      "type": "engineering blog",
+      "url": "https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html",
+      "learn": "Try the missing-parameters cases. Decide whether the register can supply a pier ID or only the passenger can supply their intended landmark."
     }
   },
   "units": [
@@ -2149,13 +2161,19 @@
         "tea_google_auto",
         "inari_when",
         "inari_course",
-        "inari_talk"
+        "inari_talk",
+        "nafuda_bfcl",
+        "nafuda_multiturn"
       ],
       "reading": {
         "source": "anthropic_tools",
         "question": "A tool reports “success.” What fields would Koko need to verify which guest and order it changed?"
       },
       "labs": [
+        {
+          "url": "nafuda.html#booth",
+          "title": "Build a two-dock search tool and run the Nafuda timetable window"
+        },
         {
           "url": "cascade.html#shop",
           "title": "Tune a candy fork and print a measured SmolLM2 tool argument at Konpeito Cascade"
@@ -2803,7 +2821,8 @@
         "depot_hf",
         "emaki_lost",
         "emaki_data",
-        "emaki_nolima"
+        "emaki_nolima",
+        "nafuda_bfcl"
       ],
       "reading": {
         "source": "dlai_agentic",

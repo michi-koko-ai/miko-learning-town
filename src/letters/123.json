@@ -1,0 +1,21 @@
+{
+  "example": "Two search rows say Sakura Pier. Can your tool show Mari which dock she means and give Koko the ID for its timetable?",
+  "stages": [
+    {
+      "label": "Discover",
+      "detail": "Searching Sakura Pier returns two rows. Both piers even have the same paint."
+    },
+    {
+      "label": "Clarify",
+      "detail": "Mari recognizes the bakery landmark. The matching row carries ID SK-14."
+    },
+    {
+      "label": "Read",
+      "detail": "Use SK-14, today and outbound. The timetable returns 16:20."
+    },
+    {
+      "label": "Verify",
+      "detail": "Deliver that time to Mari. On Nana’s later shift the same pier reports a suspension, so explain the closure."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#204d48" />
+    <title>Nafuda Pier Studio · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="nafuda.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=123"></script>
+    <script defer src="school-brief.js?v=119b"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="nafuda.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html" class="brand"
+        ><img src="assets/paw.png" alt="" />Miko Town</a
+      >
+      <nav aria-label="Town navigation">
+        <a href="school.html#unit/route-02">Tool agent course</a
+        ><a href="field-note-123.html">Koko’s field letter</a>
+      </nav>
+    </header>
+    <main id="booth">
+      <section class="arrival" aria-labelledby="title">
+        <div class="arrival-copy">
+          <p class="eyebrow">Tool Workshop · Ferry wharf</p>
+          <h1 id="title">Nafuda Pier Studio</h1>
+          <p class="lead">
+            Two docks share one name. Build a tool that helps Koko take a
+            passenger to the right one.
+          </p>
+          <p>
+            <b>You’ll learn</b> which fields a search tool should return, when
+            to ask the passenger a question and how to interpret a failed
+            lookup.
+          </p>
+          <button id="enter">Step up to the booth ↓</button>
+        </div>
+        <img
+          class="scene"
+          src="assets/nafuda-pier.webp"
+          alt="Michi and Koko stamp wooden nameplates between the bakery and lily-pond ferry docks."
+        />
+      </section>
+      <section class="counter" id="counter" aria-labelledby="station-title">
+        <ol class="trail" aria-label="Your route">
+          <li>Cut the plate</li>
+          <li>Serve the passengers</li>
+          <li>Stamp the book</li>
+        </ol>
+        <div class="head">
+          <div>
+            <p class="eyebrow" id="stage"></p>
+            <h2 id="station-title" tabindex="-1"></h2>
+          </div>
+          <span id="stamp"></span>
+        </div>
+        <div id="work"></div>
+        <p id="feedback" role="status" aria-live="polite"></p>
+      </section>
+      <section class="under">
+        <h2>How the ferry helper works</h2>
+        <p>
+          You play the agent’s decision-maker. The register and timetable are
+          local JavaScript functions. You can replay the same shift and inspect
+          every call.
+        </p>
+        <ol class="flow">
+          <li>
+            <b>1 · Search</b
+            ><span>A name can return several matching piers.</span>
+          </li>
+          <li>
+            <b>2 · Identify</b
+            ><span>The passenger’s landmark identifies one result.</span>
+          </li>
+          <li>
+            <b>3 · Read</b
+            ><span
+              >The timetable accepts that pier’s stable ID, date and
+              direction.</span
+            >
+          </li>
+          <li>
+            <b>4 · Check</b
+            ><span
+              >Report the time or closure for the pier the passenger
+              meant.</span
+            >
+          </li>
+        </ol>
+        <details>
+          <summary>Try it outside town</summary>
+          <p>
+            Two support tickets are titled “Missing parcel.” Show the order
+            number and delivery address so the customer can identify the right
+            ticket. Pass its ticket ID to the next read.
+          </p>
+        </details>
+        <a href="field-note-123.html">Read the worked example and research</a> ·
+        <a href="examples/nafuda-piers.mjs" download
+          >Download the tool simulator</a
+        >
+      </section>
+      <aside data-lesson-guide></aside>
+    </main>
+  </body>
+</html>

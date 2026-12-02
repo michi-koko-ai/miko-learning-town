@@ -1,0 +1,335 @@
+@font-face {
+  font-family: Town;
+  src: local("Avenir Next"), local("Avenir");
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #faf5e9;
+  color: #302f26;
+  font:
+    16px/1.48 Town,
+    "Trebuchet MS",
+    sans-serif;
+}
+header {
+  background: #204d48;
+  color: #fff4df;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.73rem max(1rem, calc((100vw - 1080px) / 2));
+  flex-wrap: wrap;
+}
+a {
+  color: #255b52;
+  font-weight: 700;
+  text-underline-offset: 0.16em;
+}
+header a {
+  color: inherit;
+}
+header nav,
+.actions,
+.ink,
+.head,
+.brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.brand {
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand img {
+  width: 30px;
+  height: 30px;
+}
+header nav a {
+  padding: 0.15rem 0.3rem;
+}
+main {
+  max-width: 1120px;
+  padding: 1.1rem;
+  margin: auto;
+}
+.arrival,
+.counter,
+.under {
+  border: 1px solid #b6ada0;
+  border-radius: 1.1rem;
+  background: #fffaf0;
+  overflow: hidden;
+  margin: 0 0 1rem;
+}
+.arrival {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  background: #e3eddd;
+}
+.arrival-copy {
+  padding: clamp(1.2rem, 3.4vw, 2.6rem);
+  align-self: center;
+}
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 265px;
+  object-fit: cover;
+  object-position: 51% center;
+}
+.eyebrow {
+  font-size: 0.77rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #40634d;
+  font-weight: 800;
+  margin: 0 0 0.32rem;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  line-height: 1.13;
+  color: #284d42;
+}
+h1 {
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  margin: 0.2rem 0 0.7rem;
+}
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0.3rem 0;
+}
+h3 {
+  font-size: 1.17rem;
+  margin: 0.35rem 0;
+}
+.lead {
+  font-weight: 700;
+}
+button,
+.next {
+  font: inherit;
+  color: #294537;
+  background: #faf1d9;
+  border: 1px solid #997b51;
+  border-radius: 0.55rem;
+  padding: 0.5rem 0.82rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+button[aria-pressed="true"],
+#enter,
+.solid,
+.next {
+  color: #fff8e5;
+  background: #2c6053;
+  border-color: #385749;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #bd632d;
+  outline-offset: 3px;
+}
+.counter,
+.under {
+  padding: clamp(0.9rem, 2.4vw, 1.7rem);
+}
+.trail,
+.flow {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.trail {
+  margin: 0 0 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed #cabda2;
+  font-size: 0.84rem;
+}
+.trail li + li::before {
+  content: "→ ";
+  color: #9c7654;
+}
+.trail [aria-current] {
+  font-weight: 800;
+  color: #285c48;
+  text-decoration: underline;
+}
+.head {
+  justify-content: space-between;
+  align-items: end;
+}
+.head span {
+  background: #f2ddab;
+  color: #614320;
+  border-radius: 1rem;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.83rem;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0.9rem 0;
+}
+.panel,
+.ticket {
+  padding: 0.8rem;
+  border: 1px solid #c6bda7;
+  border-radius: 0.63rem;
+  background: #f6efdf;
+  min-width: 0;
+}
+.ticket {
+  background: #f1f5e8;
+}
+.board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin: 0.65rem 0;
+}
+.plate {
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #bd9969;
+  border-top: 4px solid #a98055;
+  border-radius: 0.6rem;
+  background: repeating-linear-gradient(
+    177deg,
+    #f6dfb8 0 12px,
+    #f8e2c1 12px 15px
+  );
+  overflow-wrap: anywhere;
+}
+.plate b,
+.plate span,
+.flow b,
+.flow span {
+  display: block;
+}
+.plate span {
+  font-size: 0.88rem;
+}
+.plate button {
+  margin-top: 0.45rem;
+}
+.actions {
+  margin: 0.75rem 0;
+}
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.flow li {
+  border-left: 3px solid #78a288;
+  padding-left: 0.65rem;
+}
+.under details,
+.counter details {
+  margin: 0.65rem 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #28453b;
+  background: #e6ebdc;
+  padding: 0.65rem;
+  border-radius: 0.4rem;
+  font-size: 0.84rem;
+}
+#feedback {
+  margin: 0.6rem 0 0;
+  color: #714122;
+  font-weight: 700;
+}
+#feedback:empty {
+  display: none;
+}
+.outcomes li {
+  margin: 0.35rem 0;
+}
+.next {
+  display: inline-block;
+  margin-right: 0.6rem;
+}
+.prompt {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.counter p {
+  margin: 0.45rem 0;
+}
+.case-log {
+  max-height: 15rem;
+  overflow: auto;
+  padding-left: 1.6rem;
+}
+@media (max-width: 720px) {
+  .arrival {
+    grid-template-columns: 1fr;
+  }
+  .arrival-copy {
+    padding: 1rem 1.1rem;
+  }
+  .scene {
+    min-height: 0;
+    max-height: 210px;
+    object-position: 50% 60%;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .flow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 430px) {
+  main {
+    padding: 0.6rem;
+  }
+  .arrival,
+  .counter,
+  .under {
+    border-radius: 0.75rem;
+  }
+  .board {
+    gap: 0.35rem;
+  }
+  .plate {
+    padding: 0.5rem;
+  }
+  .plate button {
+    padding: 0.4rem 0.5rem;
+  }
+  header {
+    gap: 0.4rem;
+  }
+  .scene {
+    max-height: 155px;
+  }
+  .trail {
+    gap: 0.3rem;
+    font-size: 0.78rem;
+  }
+}

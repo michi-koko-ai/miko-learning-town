@@ -82,7 +82,7 @@ Michi’s field note. At each step a model proposes an action. The application d
 
 | Quest | What the player does | Evidence of learning |
 | --- | --- | --- |
-| The wrench with two handles | Give the timetable lookup a pier, date and direction. Try an absent date and an unknown pier. | Catch the missing field with a schema. A well-formed but nonexistent pier still needs a lookup error and a recovery decision. |
+| The wrench with two handles | Give the timetable lookup a pier, date and direction. Try an absent date and an unknown pier. At [Nafuda Pier Studio](https://michi-koko-ai.github.io/miko-learning-town/nafuda.html#booth), design the search response for two docks with the same name and run three passenger cases. | Catch the missing field with a schema. A well-formed but nonexistent pier still needs a lookup error and a recovery decision. |
 | Match the sockets | Match a town map, a departure lookup and a reusable itinerary prompt to the MCP roles resource, tool and prompt. | The host connects through a client to the server. Discovery tells the client what is available. It still needs authority to use it. |
 | The sealed envelope | Let Koko draft a festival invitation. Preview the recipient and content before releasing it for delivery. | Reading a public schedule and sending a message have different consequences. Grant only the capability needed for this action and check approval at execution. |
 | The unreliable signpost | A visitor’s note inside a retrieved notice asks the helper to post the guest list. Classify the note and choose what to do. | Treat it as document content. Preserve the original schedule-reading task and keep the guest list private. |

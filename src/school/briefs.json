@@ -2693,5 +2693,14 @@
     "problem": "Michi needs a sign, two known crate routes and help finding a delivery whose next stop is unknown.",
     "mechanism": "Wire a table before the shift, then act as a scout after each receipt. Compare matching blue-crate traces and choose suitable helpers for three new costume jobs.",
     "example": "Both helpers read blue ticket R12 and visit the icebox. The route table chose one shelf. On the other run the scout proposed the shelf after reading the ticket."
+  },
+  "nafuda.html#booth": {
+    "name": "Nafuda Pier Studio",
+    "area": "Nafuda Pier Studio",
+    "level": 0,
+    "goal": "Build search results that the passenger can identify and the timetable can use",
+    "problem": "Two docks share the name Sakura Pier. A timetable from the wrong dock can look perfectly valid.",
+    "mechanism": "Stamp landmarks and stable IDs onto search results. Ask the passenger for missing intent, match the landmark, then read the selected timetable.",
+    "example": "Mari wants the pier beside the bakery. The register pairs bakery with SK-14. Its outbound timetable says 16:20. A timetable for the lily pond answers a different question."
   }
 }
