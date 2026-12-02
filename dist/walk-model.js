@@ -111,6 +111,7 @@ const WalkTown = (() => {
     'observatory.html#stars': 'Trace context',
     'observatory.html#clock': 'Critical-path timing',
     'observatory.html#shutter': 'Tail sampling',
+    'cafe.html#shelf': 'Tool-result cache admission',
     'cafe.html#press': 'Prefix reuse',
     'cafe.html#garden': 'Prefix branches',
     'cafe.html#windows': 'Cache eviction',

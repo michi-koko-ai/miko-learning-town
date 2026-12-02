@@ -1,0 +1,21 @@
+{
+  "example": "Both clips hold the regulars’ recipes. A crane wants Koi exactly once. Must Koko evict Plum to serve it?",
+  "stages": [
+    {
+      "label": "Receive",
+      "detail": "The model asks for the Koi recipe. The two clips hold Plum and Tea."
+    },
+    {
+      "label": "Read",
+      "detail": "The harness fetches Koi from the signed ledger and returns the current recipe to the guest."
+    },
+    {
+      "label": "Decide",
+      "detail": "Passing this result through leaves both regulars on the rail. Clipping Koi would replace the oldest card, Plum."
+    },
+    {
+      "label": "Measure",
+      "detail": "Four one-time specials followed by returning regulars need six total ledger reads with selective admission. Always clipping needs eight on the same queue."
+    }
+  ]
+}

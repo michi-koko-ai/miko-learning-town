@@ -2730,5 +2730,15 @@
     "goal": "Measure one agent’s contribution to a shared reward.",
     "area": "Swarm Orchard",
     "level": 2
+  },
+  "cafe.html#shelf": {
+    "name": "The Two-Clip Tea Rail",
+    "area": "Mochi Cache Café",
+    "level": 1,
+    "goal": "Decide when an agent can reuse, admit or evict a cached tool result.",
+    "problem": "Michi’s shelf has two clips. Recipes change, and a parade of one-time guests can crowd out the recipes the shop needs next.",
+    "mechanism": "Check the recipe edition before reuse. Serve misses from the ledger, then choose whether to clip a copy. Compare recency, frequency and aging on the same guest queue.",
+    "example": "Four one-time specials arrive between two pairs of regulars. Passing the specials along keeps both warm cards and saves two ledger reads.",
+    "transfer": "A support agent caches a versioned lookup. Check whether its source changed and measure how many authoritative reads a cache rule saves across typical and changing traffic."
   }
 }

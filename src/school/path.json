@@ -1991,6 +1991,30 @@
       "type": "course",
       "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html",
       "learn": "Work through why subtracting an action-independent baseline can preserve the expected policy gradient."
+    },
+    "shelf_tinylfu": {
+      "title": "TinyLFU · Einziger, Friedman and Manes",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/1512.00727",
+      "learn": "Study how a recent frequency estimate can guide admission after a cache miss."
+    },
+    "shelf_caffeine": {
+      "title": "Cache efficiency · Caffeine",
+      "type": "implementation",
+      "url": "https://github.com/ben-manes/caffeine/wiki/Efficiency",
+      "learn": "Trace how a small recency window and a frequency-based admission contest fit together."
+    },
+    "shelf_aws": {
+      "title": "Caching challenges and strategies · Amazon Builders’ Library",
+      "type": "engineering guide",
+      "url": "https://aws.amazon.com/builders-library/caching-challenges-and-strategies/",
+      "learn": "Identify the freshness and downstream-load assumptions for a cached tool result."
+    },
+    "shelf_cmu": {
+      "title": "Buffer pool management · CMU 15-445/645",
+      "type": "course",
+      "url": "https://15445.courses.cs.cmu.edu/fall2024/slides/06-bufferpool.pdf",
+      "learn": "Use a short sequence of page requests to see how a scan changes a recency-managed cache."
     }
   },
   "units": [
@@ -2279,6 +2303,10 @@
         {
           "url": "inari.html#counter",
           "title": "Carry the missing pickup form at Inari Mask Atelier"
+        },
+        {
+          "title": "Serve and cache one tool result at the Two-Clip Tea Rail",
+          "url": "cafe.html#shelf"
         }
       ],
       "question": "How can a proposed tool call become one authorized action?",
@@ -2634,7 +2662,11 @@
         "dew_dependence",
         "dew_prov",
         "dew_reflection",
-        "dew_seminar"
+        "dew_seminar",
+        "shelf_tinylfu",
+        "shelf_caffeine",
+        "shelf_aws",
+        "shelf_cmu"
       ],
       "labs": [
         {
@@ -2692,6 +2724,11 @@
         {
           "url": "twinveil.html#pocket",
           "title": "Carry a clue through the matching curtains at Firefly Noren Inn"
+        },
+        {
+          "title": "Serve and cache one tool result at the Two-Clip Tea Rail",
+          "url": "cafe.html#shelf",
+          "primary": true
         }
       ],
       "reading": {
@@ -3433,7 +3470,11 @@
         "kingyo_python",
         "kingyo_seda",
         "kingyo_standard",
-        "kingyo_claude"
+        "kingyo_claude",
+        "shelf_tinylfu",
+        "shelf_caffeine",
+        "shelf_aws",
+        "shelf_cmu"
       ],
       "reading": {
         "source": "pagedattention",
@@ -3456,6 +3497,10 @@
         {
           "url": "kingyo.html#lanterns",
           "title": "Test a slow sink and recover the complete answer under load"
+        },
+        {
+          "title": "Serve and cache one tool result at the Two-Clip Tea Rail",
+          "url": "cafe.html#shelf"
         }
       ],
       "electives": [

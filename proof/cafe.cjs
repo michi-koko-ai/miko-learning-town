@@ -207,7 +207,9 @@ const base = process.env.TOWN_URL || 'http://127.0.0.1:8205/',
     assert.equal(await p.locator('.course-stops li').count(), 6);
     await go('journey.html#serving');
     await p.locator('#query').fill('Mochi Cache Café');
-    await has(p, '#total', '3 matching destinations · 3 of ');
+    await has(p, '#total', '3 of ');
+    for (const shift of ['press','garden','windows']) await has(p, '#games a[href="cafe.html#'+shift+'"] strong', '★');
+    assert.equal(await p.locator('#games a[href="cafe.html#shelf"] strong').textContent(), 'The Two-Clip Tea Rail');
     await go('field-note-19.html');
     await p.locator('town-flow [data-step="2"]').click();
     await has(p, '.flow-detail', 'seven milliseconds faster');

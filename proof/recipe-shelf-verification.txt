@@ -1,0 +1,15 @@
+Episode 127 — The Two-Clip Tea Rail
+
+Local build and review
+python3 build.py and python3 proof/quality.py passed. Quality checked 24 island quests, 58 rounds, six districts, six mechanics, embedded content, local assets and article links.
+node proof/compass-order.mjs passed 18 beginner, 24 intermediate, 18 advanced and 18 expert core stops. The course guide contains 13 units and 317 source entries.
+node proof/cafe-engine.cjs passed all existing prompt-layout, radix-tree, page-fork and routing checks.
+node proof/recipe-shelf-checks.mjs compared all 3,280 queues over P/T/K of length zero through seven against Python’s functools.lru_cache and an independent forward-search optimum. Tests also checked edition changes, cold restart, fixture totals, the guest 19 counts, both receipt orders, duplicate receipts and attempts to skip a learning step.
+
+Browser play
+proof/recipe-shelf.cjs passed locally on 1160 × 840 desktop Chromium with keyboard controls and 375 × 812 mobile Chromium with touch emulation. Play covered the street and curricular entrances, stale answers, retrying the parade, both guest 19 receipts, reload, study-unit return, an editable queue, the earned stamp, replay and return to the street. An injected module-load failure recovered with the study route intact.
+proof/school.cjs --live and proof/cafe.cjs --live passed against the local site. A separate browser sweep opened all 301 destinations and checked the learning objective, problem, explanation, example, curriculum link and street return where applicable.
+Reviewed the desktop and phone room screenshots and the playthrough contact sheet. The film is H.264, 1160 × 840, 16.64 seconds. The six adjacent JPG files capture both viewports during each shift.
+
+Teaching assumptions
+The simulator supplies a trusted edition notice and counts authoritative ledger reads. Its comparisons use exact counters and a two-slot cache. The source letter distinguishes these rules from TinyLFU and Caffeine’s production policies.

@@ -86,7 +86,10 @@ def build_school(script_tags, trail):
             lab = activity["url"]
             if lab not in briefs:
                 raise ValueError(f"Unknown capstone lab {lab}")
-            placements.setdefault(lab, unit["id"])
+            if activity.get("primary"):
+                placements[lab] = unit["id"]
+            else:
+                placements.setdefault(lab, unit["id"])
             activity["studyUrl"] = lab.replace("#", "?study=" + unit["id"] + "#", 1)
         if unit["reading"]["source"] not in unit["sources"] or not unit["reading"]["question"]:
             raise ValueError(f"Missing first reading or practice question for {unit['id']}")

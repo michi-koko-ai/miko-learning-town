@@ -69,6 +69,8 @@
   function kitchen() {
     app.innerHTML =
       '<section class="cafe-hero"><div><span class="kicker">Michi &amp; Koko’s tea shop</span><h1>Mochi Cache Café</h1><p>Two serving windows, a warm rice press and a line of hungry guests. How much work can a pair of cats share?</p><a class="bigbutton" href="#press">Take the first order</a></div></section><nav class="cafe-doors" aria-label="Café counters">' +
+      '<a href="#shelf"><i class="bun-sign sage" aria-hidden="true"></i><span class="mini">Memory workshop</span><h2>The Two-Clip Tea Rail</h2><p>Serve the recipe, then decide whether to keep it.</p>' +
+      (get('badge/shelf', false) ? '<b>Brass Recipe Clip earned ✓</b>' : '') + '</a>' +
       keys
         .map(
           (id, i) =>
@@ -711,8 +713,25 @@
       msg = 'Saved your page tables and four dispatch receipts.';
     }
   }
+  let closeCounter;
   function start() {
+    closeCounter?.();
+    closeCounter = undefined;
     mode = location.hash.slice(1);
+    if (mode === 'shelf') {
+      document.title = 'The Two-Clip Tea Rail · Mochi Cache Café';
+      app.innerHTML = '<p role="status">Opening the recipe counter…</p>';
+      import('./recipe-counter.mjs').then(({openCounter}) => {
+        if (mode !== 'shelf') return;
+        closeCounter?.();
+        closeCounter = openCounter(app);
+      }).catch(() => {
+        if (mode !== 'shelf') return;
+        app.innerHTML = '<p>The recipe counter could not load. <button id="retry-shelf">Reopen the counter</button></p>';
+        document.getElementById('retry-shelf').addEventListener('click', () => location.reload(), {once:true});
+      });
+      return;
+    }
     if (!keys.includes(mode)) {
       document.title = 'Mochi Cache Café · Miko Town';
       kitchen();
