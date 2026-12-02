@@ -462,5 +462,9 @@
   "yoru.html": {
     "problem": "Michi, Koko and the keeper can all have empty desks while a crane carrying a new job is still crossing the river.",
     "transfer": "A coordinator whose workers spawn follow-up research jobs can track delegated obligations before declaring the run quiet. The output still needs its separate task-quality check."
+  },
+  "first-turn.html": {
+    "problem": "Yesterday’s label points to the bakery. Koko needs to find and recover her plum lunchbox today.",
+    "transfer": "A support agent looking for a missing parcel can verify the order, call a tracking tool, save its actual reply and choose its next step from that evidence."
   }
 }

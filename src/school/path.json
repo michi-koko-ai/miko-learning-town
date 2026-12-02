@@ -2345,6 +2345,18 @@
       "type": "engineering guide",
       "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
       "learn": "Trace one retained message from a state change through a retry and identify the key the consumer uses to ignore duplicate deliveries."
+    },
+    "hf_course_qa": {
+      "title": "Hugging Face · Agents Course introduction and Q&A",
+      "type": "course talk",
+      "url": "https://www.youtube.com/watch?v=iLVyYDbdSmM",
+      "learn": "Connect the course introduction with the goal, action and observation at the register."
+    },
+    "ms_orchestration_course": {
+      "title": "Microsoft Learn · Introduction to AI agent orchestration patterns",
+      "type": "course",
+      "url": "https://learn.microsoft.com/en-us/training/modules/agent-orchestration-patterns/",
+      "learn": "Choose a coordination pattern for workers checking different leads and explain how the results return to the coordinator."
     }
   },
   "units": [
@@ -2443,13 +2455,18 @@
         "potting_cs188",
         "potting_aima",
         "potting_gym",
-        "potting_fading"
+        "potting_fading",
+        "hf_course_qa"
       ],
       "labs": [
         {
           "url": "potting.html#bench",
           "title": "Give the nursery agent a world at Koko’s Potting Bench",
           "primary": true
+        },
+        {
+          "url": "first-turn.html#register",
+          "title": "Take the lunchbox register seat for one complete agent turn"
         },
         {
           "url": "ramune.html#sign",
@@ -3560,7 +3577,8 @@
         "yoru_mit",
         "yoru_talk",
         "yoru_chat",
-        "yoru_node"
+        "yoru_node",
+        "ms_orchestration_course"
       ],
       "labs": [
         {

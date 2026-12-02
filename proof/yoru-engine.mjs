@@ -138,11 +138,18 @@ for (const key of Object.keys(routes)) {
 const directory = fileURLToPath(new URL("../dist/examples/", import.meta.url));
 execFileSync("python3", [
   "-c",
-  `import sys,zipfile,pathlib
+  `import sys,zipfile,pathlib,tempfile,subprocess,json
 d=pathlib.Path(sys.argv[1])
 with zipfile.ZipFile(d/'yoru-workers.zip') as z:
  assert sorted(z.namelist())==['yoru-crew.mjs','yoru-quay.mjs','yoru-worker.mjs']
- for name in z.namelist(): assert z.read(name)==(d/name).read_bytes()`,
+ for name in z.namelist(): assert z.read(name)==(d/name).read_bytes()
+ with tempfile.TemporaryDirectory() as root:
+  root=pathlib.Path(root)
+  z.extractall(root/'kit')
+  (root/'linked-kit').symlink_to(root/'kit',target_is_directory=True)
+  for flags in [[],['--rejoin'],['--atlas']]:
+   got=subprocess.check_output(['node',str(root/'linked-kit'/'yoru-crew.mjs'),*flags])
+   assert json.loads(got) and got==subprocess.check_output(['node',str(d/'yoru-crew.mjs'),*flags])`,
   directory,
 ]);
 console.log(

@@ -8,7 +8,7 @@
   const commission = query.get('commission');
   const fromCommission = ['support', 'research', 'coding'].includes(commission);
   const street=query.get('street');
-  const fromStreet=typeof street==='string' && /^[a-z]+\.html#[a-z0-9/-]+$/i.test(street);
+  const fromStreet=typeof street==='string' && /^[a-z]+(?:-[a-z]+)*\.html#[a-z0-9/-]+$/i.test(street);
   if (!fromCourse && !fromTram && !fromStreet && !fromCommission) return;
   const bar = document.querySelector('header nav, .mast nav, footer');
   if (!bar) return;

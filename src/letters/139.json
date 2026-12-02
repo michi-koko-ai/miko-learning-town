@@ -1,0 +1,21 @@
+{
+  "example": "Koko’s ticket says the ferry keeper has the plum box. Should the agent close the case?",
+  "stages": [
+    {
+      "label": "Goal",
+      "detail": "Return the matching box to Koko. An old bakery label alone cannot establish that outcome."
+    },
+    {
+      "label": "Proposal and check",
+      "detail": "The model proposes reading K17. The harness checks the allowed function and Koko’s ticket, then calls it."
+    },
+    {
+      "label": "Observe and save",
+      "detail": "The register names the ferry keeper. The runtime keeps that observation with ticket K17."
+    },
+    {
+      "label": "Next decision",
+      "detail": "Follow the lead. If the keeper is unknown, ask for help. A confirmed matching return can close the case."
+    }
+  ]
+}
