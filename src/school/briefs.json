@@ -2870,5 +2870,15 @@
     "mechanism": "Multiply conditional scores along each route, compare children across parents and keep a bounded frontier. Inspect terminal tags before writing a delivery receipt.",
     "example": "Two lanterns keep the ferry locker at 21.06% but its tag says K71. Four lanterns also keep the attic chest at 14.553%, where both K17 and the crane seal match.",
     "transfer": "A planning agent can keep alternative itineraries, use observations to prioritize them and authorize a booking only after the selected itinerary satisfies the user’s request."
+  },
+  "futaba.html#table": {
+    "name": "Futaba Tea Table",
+    "area": "Futaba Tea Table",
+    "level": 1,
+    "goal": "Build a memory reader that distinguishes who spoke, whom a claim concerns, and when the claim applies.",
+    "problem": "Koko says Michi likes plum, but Michi has yet to confirm a standing order. A clerk who files every remark under its speaker can pour the wrong cup.",
+    "mechanism": "Index source slips by speaker and subject. Match the authorship, scope and time cutoff to the question, then return the source or ask the guest.",
+    "example": "At bell five Koko’s P5 supports reporting plum as Koko’s belief. Michi’s own P4 supports serving sencha as Michi’s usual.",
+    "transfer": "A group scheduling assistant can quote a teammate’s report, honor a single-visit change and ask the person concerned before recording a standing preference."
   }
 }

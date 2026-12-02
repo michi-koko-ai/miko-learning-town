@@ -1,0 +1,497 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  background: #f4eddf;
+  color: #302c24;
+  font:
+    16px/1.5 "Nunito",
+    ui-rounded,
+    system-ui,
+    sans-serif;
+}
+a {
+  color: #305641;
+  text-underline-offset: 0.17em;
+}
+header {
+  background: #314c3d;
+  color: #fff7e5;
+}
+nav,
+main {
+  width: min(1040px, 94vw);
+  margin: auto;
+}
+nav {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.7rem, 3vw, 2rem);
+}
+nav a {
+  color: inherit;
+  font-weight: 750;
+}
+.brand {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-right: auto;
+  text-decoration: none;
+}
+.brand img {
+  width: 30px;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 8px;
+  top: 5px;
+  background: white;
+  z-index: 2;
+}
+.opening {
+  margin: 1.35rem 0 1rem;
+  background: #fff9eb;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  overflow: hidden;
+  border: 1px solid #b6a27d;
+  border-radius: 18px;
+}
+.invite {
+  padding: clamp(1.2rem, 3.5vw, 2.7rem);
+  align-self: center;
+}
+.scene {
+  width: 100%;
+  height: 100%;
+  min-height: 270px;
+  object-fit: cover;
+}
+.eyebrow {
+  margin: 0 0 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.73rem;
+  font-weight: 850;
+  color: #795027;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Yu Mincho", serif;
+  line-height: 1.13;
+  color: #2c4937;
+}
+h1 {
+  font-size: clamp(2.5rem, 5.3vw, 4.5rem);
+  letter-spacing: -0.035em;
+  margin: 0.1em 0 0.25em;
+}
+.lead {
+  font:
+    1.17rem/1.4 Georgia,
+    serif;
+}
+.lead em {
+  display: block;
+}
+.launch,
+button {
+  background: #fff8e7;
+  color: #2d4838;
+  font: inherit;
+  font-weight: 730;
+  cursor: pointer;
+  border: 1px solid #998566;
+  border-radius: 8px;
+  padding: 0.52rem 0.8rem;
+  min-height: 42px;
+}
+.launch,
+.primary {
+  display: inline-block;
+  text-decoration: none;
+  background: #355944;
+  color: #fff8e5;
+  border-color: #355944;
+}
+.launch:hover,
+.primary:hover {
+  background: #254734;
+}
+.skip:focus,
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 3px solid #b66532;
+  outline-offset: 3px;
+}
+#play,
+.after {
+  margin: 1rem 0;
+  border: 1px solid #b6a27d;
+  background: #fff9ec;
+  border-radius: 14px;
+  overflow: hidden;
+  scroll-margin-top: 10px;
+}
+.rail {
+  display: flex;
+  flex-wrap: wrap;
+  background: #e6dfca;
+  border-bottom: 1px solid #c9bea5;
+}
+.rail span {
+  flex: 1 1 auto;
+  text-align: center;
+  padding: 0.6rem 0.35rem;
+  color: #524f41;
+  font-size: 0.85rem;
+  font-weight: 730;
+}
+.rail [aria-current] {
+  background: #345a46;
+  color: #fffaeb;
+}
+.game,
+.after {
+  padding: clamp(0.9rem, 2.6vw, 2rem);
+}
+h2 {
+  font-size: clamp(1.7rem, 3.5vw, 2.65rem);
+  margin: 0.2rem 0 0.7rem;
+}
+h3 {
+  font-size: 1.25rem;
+  margin: 0.4rem 0;
+}
+.game p,
+.after p {
+  margin: 0.5rem 0;
+}
+.paper {
+  background: #f6ecd3;
+  border: 1px solid #c2ad81;
+  border-inline-start: 5px solid #985844;
+  border-radius: 7px;
+  padding: 0.65rem 1rem;
+  margin: 0.65rem 0;
+}
+.paper strong,
+.paper small {
+  display: block;
+}
+.paper blockquote {
+  font:
+    1.23rem/1.4 Georgia,
+    serif;
+  margin: 0.3rem 0;
+  color: #342d28;
+}
+.ribbons,
+.pots,
+.studio,
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+  gap: 0.65rem;
+  margin: 0.8rem 0;
+}
+fieldset,
+.tile,
+.studio label,
+.cupboard {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid #cdbfa0;
+  border-radius: 9px;
+  padding: 0.6rem;
+  background: #fbf4e2;
+}
+fieldset legend,
+.cupboard legend,
+.studio label {
+  font-weight: 750;
+}
+fieldset label {
+  display: block;
+  padding: 0.3rem;
+  cursor: pointer;
+}
+input {
+  accent-color: #41694e;
+}
+select {
+  font: inherit;
+  border: 1px solid #9b896d;
+  border-radius: 5px;
+  background: #fffdf4;
+  color: #302c24;
+  max-width: 100%;
+  padding: 0.38rem;
+}
+.evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+}
+.evidence button[aria-pressed="true"],
+.pots button[aria-pressed="true"] {
+  background: #365b45;
+  color: #fff8ea;
+}
+.evidence button small {
+  display: block;
+  font-weight: 500;
+}
+.pot {
+  position: relative;
+  text-align: center;
+}
+.pot::before {
+  content: "♨";
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+.pot[data-tea="ask"]::before,
+.pot[data-tea="unknown"]::before {
+  content: "?";
+}
+.receipt,
+#message:not(:empty) {
+  border-inline-start: 4px solid #5c7e55;
+  padding: 0.5rem 0.8rem;
+  margin: 0.7rem 0;
+  background: #e6eedb;
+  color: #2d422d;
+}
+.ribs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 0.6rem;
+  margin: 0.7rem 0;
+}
+.flow {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: 0.5rem;
+}
+.flow li {
+  border-top: 3px solid #7c9677;
+  padding: 0.55rem;
+  background: #f3ebd7;
+}
+.flow b,
+.tile b,
+.studio select {
+  display: block;
+}
+.studio select {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+.stamp {
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #4b6737;
+}
+.explain {
+  margin: 0.8rem 0;
+}
+.explain summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.explain ul {
+  padding-left: 1.3rem;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.tile code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.case-list {
+  padding-left: 1.5rem;
+  max-height: 21rem;
+  overflow: auto;
+}
+.case-list li {
+  padding: 0.3rem;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 650px) {
+  .opening {
+    grid-template-columns: 1fr;
+  }
+  .scene {
+    min-height: 0;
+    height: clamp(145px, 46vw, 255px);
+    object-position: center 52%;
+  }
+  .invite {
+    padding: 1rem;
+  }
+  .invite p {
+    margin: 0.42rem 0;
+  }
+  .rail span {
+    font-size: 0.74rem;
+  }
+  .pots {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ribbons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ribbons fieldset:last-child {
+    grid-column: 1/-1;
+  }
+  .ribbons fieldset:last-child label {
+    display: inline-block;
+  }
+  nav {
+    font-size: 0.9rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.parasol {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #e6ede0;
+  border: 1px solid #b8c7a9;
+  border-radius: 12px;
+  margin: 0.85rem 0;
+  overflow: hidden;
+}
+.spirit {
+  flex: 0 0 clamp(76px, 14vw, 133px);
+  align-self: stretch;
+  min-height: 110px;
+  background-image: url(assets/futaba-tea.webp);
+  background-size: 350% auto;
+  background-position: 50% 45%;
+}
+.parasol > div:last-child {
+  padding: 0.5rem 0.6rem 0.5rem 0;
+}
+.parasol h3 {
+  margin: 0;
+}
+#order-meter {
+  accent-color: #416e47;
+  width: min(210px, 100%);
+}
+.parasol.folded {
+  background: #f4e6c4;
+  border-color: #b38a4f;
+}
+.pot[data-tea="plum"],
+.pot[data-tea="barley"],
+.pot[data-tea="sencha"],
+.pot[data-tea="yuzu"] {
+  --brew: #f0d38e;
+}
+.pot[data-tea="plum"] {
+  --brew: #eab8bc;
+}
+.pot[data-tea="barley"] {
+  --brew: #d8b98d;
+}
+.pot[data-tea="sencha"] {
+  --brew: #bdd2a3;
+}
+.pot[data-tea]:not([data-tea="ask"])::before {
+  color: #483c2b;
+  background: var(--brew);
+  width: 2.2rem;
+  margin: 0 auto 0.16rem;
+  border-radius: 20% 20% 47% 47%;
+  border-bottom: 2px solid #8f7653;
+  font-size: 1rem;
+  padding: 0.08rem 0.15rem;
+}
+
+.pair {
+  margin: 1rem 0;
+  padding: 0.8rem;
+  border: 1px solid #b8a17a;
+  border-radius: 12px;
+  background: #f6edd9;
+}
+.places {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+.cushion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: left;
+  background: #e5edde;
+  border: 2px dashed #78917a;
+}
+.cushion b,
+.cushion small {
+  display: block;
+}
+.portrait {
+  display: block;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid #ac9a75;
+  background-image: url(assets/futaba-tea.webp);
+  background-size: 320% auto;
+}
+.portrait.michi {
+  background-position: 7% 46%;
+}
+.portrait.koko {
+  background-position: 93% 48%;
+}
+#pair-reply:not(:empty) {
+  font-weight: 650;
+  color: #3a583d;
+}
+@media (max-width: 420px) {
+  .cushion {
+    flex-direction: column;
+    text-align: center;
+  }
+}

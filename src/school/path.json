@@ -2447,6 +2447,30 @@
       "type": "research paper",
       "url": "https://proceedings.mlr.press/v235/zhou24r.html",
       "learn": "Compare environmental feedback and tree search with a purely model-weighted route."
+    },
+    "futa_group": {
+      "title": "GroupMemBench · Benchmarking LLM Agent Memory in Multi-Party Conversations",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2605.14498",
+      "learn": "Compare the asker and the speaker a question concerns. Predict how a change in perspective affects the evidence needed."
+    },
+    "futa_speaker": {
+      "title": "SpeakerMem-R1 · Speaker-centered dual-track memory",
+      "type": "author project and demos",
+      "url": "https://2022hpsk.github.io/SpeakerMemR1/",
+      "learn": "Trace a speaker-labeled message and its derived person state. Find the original words that support each answer."
+    },
+    "futa_assist": {
+      "title": "One Assistant, Many Memories · GroupAssistBench",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2611.04867",
+      "learn": "Compare constrained group-memory recall with open-ended assistance grounded in the same conversation."
+    },
+    "futa_talk": {
+      "title": "Sai Krishna Rallabandi · Wearing the Agent, from group chats to glasses",
+      "type": "recorded talk",
+      "url": "https://www.youtube.com/watch?v=s67bE2Ur3bY",
+      "learn": "Sketch how moving from an individual conversation to a group changes the people whose words the agent must track."
     }
   },
   "units": [
@@ -3135,7 +3159,11 @@
         "omoide_slides",
         "omoide_engineering",
         "omoide_claude",
-        "omoide_sessions"
+        "omoide_sessions",
+        "futa_group",
+        "futa_speaker",
+        "futa_assist",
+        "futa_talk"
       ],
       "labs": [
         {
@@ -3208,6 +3236,10 @@
           "url": "omoide.html#inn",
           "title": "Serve breakfast from four memory drawers at Omoide Tea Inn",
           "primary": true
+        },
+        {
+          "title": "Tie two names to one slip at Futaba Tea Table",
+          "url": "futaba.html#table"
         }
       ],
       "reading": {
@@ -3465,7 +3497,9 @@
         "suriban_lee",
         "suriban_talk",
         "suriban_course",
-        "suriban_groups"
+        "suriban_groups",
+        "futa_group",
+        "futa_assist"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -3572,6 +3606,10 @@
           "url": "suriban.html#shop",
           "title": "Outsort the carbon-copy tanuki at Suriban Print Shop",
           "primary": true
+        },
+        {
+          "title": "Test a memory reader with two swapped casts at Futaba Tea Table",
+          "url": "futaba.html#table"
         }
       ],
       "question": "How can you tell whether a change really helped?",

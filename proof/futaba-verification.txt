@@ -1,0 +1,9 @@
+Futaba Tea Table, episode 143
+
+Local acceptance
+python3 build.py, python3 proof/quality.py and git diff --check passed.
+node proof/futaba-engine.mjs used SQLite and an independent array reader to compare 6,144 queries across all 16 policies, both casts, two people, four visits, eight cutoffs and three question modes. All 22 hand-authored and name-swapped order receipts matched under the house rules. The tangled reader passed 4 of 22. A tentative wrong filing changed the sandbox result and was rolled back. Tested 128 guest seats for cited or declined service, repeated handovers and separate sitting receipts.
+proof/futaba.cjs passed at 1120×820 and 375×812. Players entered from the street or evaluation unit, tied and corrected source tags, refused hearsay, reopened progress, repaired the parasol, ran a swapped-cast query with inspectable SQL, collected the brooch and replayed. Dragging a tag on desktop and tapping on phone delivered sencha to Michi and barley to Koko. Duplicate service returned the existing seat and an empty ledger allowed a question without pouring.
+proof/parcel-desk.cjs tested the full route from earning four beginner job stamps to the correct street door and the opening tea-table puzzle. The first-look, curriculum, original Omoide inn and streets suites passed. The complete door survey opened 315 lesson destinations, checked each problem, worked example and return link.
+The twelve desktop and phone screenshots and 15.24-second 1120×820 H.264 video record this release. The arrival, boss, both seat portraits on the phone and the video rendering were inspected.
+Downloadable lab uses Node SQLite and no hosted model. The integrated classroom data are seven fictional source slips. The two-cast trial uses 11 questions in two name assignments.

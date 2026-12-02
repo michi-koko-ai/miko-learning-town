@@ -131,6 +131,10 @@ async function run(browser, phone) {
       );
       await lab.close();
     }
+    await press(page.locator('#desk-finish a[href*="futaba.html"]'));
+    await see("#door-name","Futaba Tea Table");
+    await press(page.locator("#door-enter"));
+    await see("#title","Tie two names");
     await page.evaluate(() => {
       localStorage.setItem("miko-agent-school-v1/graduated", "true");
       sessionStorage.setItem(

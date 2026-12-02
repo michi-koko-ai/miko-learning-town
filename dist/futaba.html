@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3b5142" />
+    <meta
+      name="description"
+      content="Help Michi and Koko serve the right guest. Tie a speaker ribbon, read a dated tea order and untangle a multi-person memory agent."
+    />
+    <title>Futaba Tea Table · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="futaba.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="vendor/sqlite-3510000/sqlite3.js"></script>
+    <script defer src="school-guides.js?v=143"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="futaba.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#play">Skip to the tea table</a>
+    <header>
+      <nav>
+        <a class="brand" href="walk.html"
+          ><img src="assets/paw.png" alt="" /> Miko Town</a
+        ><a data-study-return href="school.html#unit/route-05">Memory course</a
+        ><a href="omoide.html#inn">Tea inn</a>
+      </nav>
+    </header>
+    <main id="table">
+      <section class="opening">
+        <div class="invite">
+          <p class="eyebrow">Omoide Tea Inn · Guest room</p>
+          <h1>Futaba Tea Table</h1>
+          <p class="lead">
+            “Michi likes plum,” says Koko. <em>Whose cup gets the plum tea?</em>
+          </p>
+          <p>
+            <strong>You’ll learn</strong> how an agent remembers who said
+            something, who it was about and when it applies. Help the night
+            clerk decide whether to pour a cup or ask the guest.
+          </p>
+          <a class="launch" href="#play">Take the tea tray ↓</a>
+        </div>
+        <img
+          class="scene"
+          src="assets/futaba-tea.webp"
+          alt="Calico Michi and charcoal Koko share a tea tray as a little paper parasol peeks over their two ribbon tags."
+          width="1080"
+          height="720"
+        />
+      </section>
+      <section id="play" aria-labelledby="title">
+        <div class="rail" aria-label="Tea-room shifts">
+          <span>Tie the tags</span><span>Serve breakfast</span
+          ><span>Parasol trial</span><span>Tea studio</span>
+        </div>
+        <div class="game">
+          <p class="eyebrow" id="chapter">Opening the guestbook</p>
+          <h2 id="title" tabindex="-1">Set the tea table</h2>
+          <div id="board"></div>
+          <p id="message" role="status" aria-live="polite"></p>
+        </div>
+        <noscript
+          ><p>
+            Koko’s report is evidence of what Koko thinks. Ask Michi before
+            using it as her standing order.
+            <a href="field-note-143.html"
+              >Read the worked lesson and diagram.</a
+            >
+          </p></noscript
+        >
+      </section>
+      <section class="after">
+        <h2>Inside the memory agent</h2>
+        <ol class="flow">
+          <li><b>Hear</b> Koko says Michi likes plum.</li>
+          <li>
+            <b>File</b> Link Koko’s words to Michi’s name and their source slip.
+          </li>
+          <li><b>Retrieve</b> Check the question, guest, visit and bell.</li>
+          <li>
+            <b>Act</b> Quote Koko’s report, ask Michi or pour a confirmed cup.
+          </li>
+        </ol>
+        <p>
+          The guest dialogue and house rules are scripted. SQLite runs the
+          lookups and the two-cast test in your browser.
+        </p>
+        <p>
+          <a href="field-note-143.html"
+            >Study the cases and original research →</a
+          >
+          ·
+          <a href="examples/futaba.mjs" download
+            >Download the SQLite memory lab</a
+          >
+        </p>
+        <p>
+          With Node 22.13 or newer, run <code>node futaba.mjs</code> for the
+          house rules or <code>node futaba.mjs --tangled</code> for the
+          parasol’s rules. Try <code>node futaba.mjs --breakfast</code> to seat both cats and inspect their receipts.
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "example": "Koko says Michi likes plum. Later Michi asks for her usual. Who supplied the evidence and which cup can the clerk serve?",
+  "stages": [
+    {
+      "label": "Hear",
+      "detail": "At bell one Koko says that she thinks Michi usually drinks plum. P1 records Koko as speaker and Michi as the guest concerned."
+    },
+    {
+      "label": "Choose the question",
+      "detail": "To report Koko’s belief, retrieve her words about Michi. To pour a usual tea, look for Michi’s own applicable request."
+    },
+    {
+      "label": "Respect the visit",
+      "detail": "P2 supports plum at spring breakfast only. Until Michi confirms a usual, the next visit calls for a question."
+    },
+    {
+      "label": "Return evidence",
+      "detail": "By bell five Michi’s P4 supports pouring sencha. Koko’s P5 still supports reporting that Koko thinks the answer is plum."
+    }
+  ]
+}
