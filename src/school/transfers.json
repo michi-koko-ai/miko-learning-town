@@ -586,5 +586,9 @@
   "ajisai.html": {
     "problem": "Michi’s paper fan says 95%. How often does Koko actually reach the correct booth when it rains?",
     "transfer": "A support agent routes requests to specialists. Measure mistakes among automatic handoffs and the workload referred to people on separately labeled tickets."
+  },
+  "tsubaki.html": {
+    "problem": "Michi read a two-guest list. Koko added Sora. Which stamp can add Kuri and keep all three waiting guests?",
+    "transfer": "Two support assistants can share a case file. Use the edit operation that preserves other fields, check the identity or version you depend on, and reread after a conflict."
   }
 }

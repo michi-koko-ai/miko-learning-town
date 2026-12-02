@@ -1,0 +1,21 @@
+{
+  "example": "Michi’s slip puts Yuzu in slot one. Follow one farewell request after Sora joins the front.",
+  "stages": [
+    {
+      "label": "Model · propose",
+      "detail": "The intended guest is Yuzu. On the morning slip the guests are Miso and Yuzu."
+    },
+    {
+      "label": "Coworker · update",
+      "detail": "Koko inserts Sora. The live order becomes Sora, Miso, Yuzu."
+    },
+    {
+      "label": "Harness and service · check",
+      "detail": "The request stages a gold ribbon, tests slot one for Yuzu and removes that slot. The name test sees Miso. This service returns 409 and leaves the ribbon white."
+    },
+    {
+      "label": "Runtime · recover",
+      "detail": "Michi reads the same notice again, walks to slot two and sends the checked patch. Sora and Miso stay on the board. The ribbon is gold."
+    }
+  ]
+}

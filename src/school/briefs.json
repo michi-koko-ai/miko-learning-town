@@ -3150,5 +3150,15 @@
     "mechanism": "Flip practice fans, run the same routing rule in two test parades, and fit a new score by pooling the counts on your rehearsal racks.",
     "example": "At a 90% cutoff the raw stamps send eight guests automatically in both parades. One goes astray in clear weather and five in rain. The clerk handles the other sixteen.",
     "transfer": "A support agent routes requests to specialists. Measure mistakes among automatic handoffs and the workload referred to people on separately labeled tickets."
+  },
+  "tsubaki.html#house": {
+    "name": "Tsubaki Sign House",
+    "area": "Willow Quarter",
+    "level": 1,
+    "goal": "Update a shared agent record while preserving another worker’s changes, then recover from a refused edit.",
+    "problem": "Michi read a two-guest list. Koko added Sora. Which stamp can add Kuri and keep all three waiting guests?",
+    "mechanism": "Stamp two copies of a parade notice, compare each final guest list, walk Michi to Yuzu’s tile and arrange real Pi edit calls in the carving loft.",
+    "example": "An append yields Sora, Miso, Yuzu, Kuri. Replacing the array with Michi’s old list plus Kuri removes Sora. A name test catches a moved guest before a farewell patch can change the ribbon.",
+    "transfer": "Two support assistants can share a case file. Use the edit operation that preserves other fields, check the identity or version you depend on, and reread after a conflict."
   }
 }

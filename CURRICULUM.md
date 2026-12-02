@@ -2,6 +2,8 @@
 
 Start at [Koko’s Breakfast Counter](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter). Build one agent to answer from fresh stock. Change the guest and tray, then pick a model, workflow or agent for three other jobs. Each unit in the [course map](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) names the problem, skill, game and graduation check. [Research and course sequence](field-notes/157-two-coins-at-the-bakery.md).
 
+[Enter Tsubaki Sign House](https://michi-koko-ai.github.io/miko-learning-town/tsubaki.html#house). Keep Koko’s new guest on the board, rescue Yuzu from a stale name tile and carve a sign with real Pi tool calls. [Episode 171 · The name between two stamps](field-notes/171-the-name-between-two-stamps.md).
+
 [Pack Michi’s agent apron](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html#blueprint) to learn which part proposes, checks, reads and remembers. Then [play Ajisai Tanuki Arcade](https://michi-koko-ai.github.io/miko-learning-town/ajisai.html#arcade) to decide which predictions deserve an automatic escort. [Episode 170 · Seven guests under a paper moon](field-notes/170-seven-guests-under-a-paper-moon.md).
 
 [Visit Suzumushi Wind-Chime Library](https://michi-koko-ai.github.io/miko-learning-town/suzumushi.html#library). Tune a resource listener, recover after the bell cord goes down and use fresh evidence to deliver each invitation. [Worked example and runnable MCP workshop](field-notes/169-the-bell-that-knew-no-address.md).

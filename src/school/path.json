@@ -3209,6 +3209,36 @@
       "type": "conference talk",
       "url": "https://slideslive.com/38929409",
       "learn": "Relate the coverage of an answering system to the examples on which it chooses to answer."
+    },
+    "tsuba_patch": {
+      "title": "JSON Patch · RFC 6902",
+      "type": "protocol specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc6902",
+      "learn": "Use an ordered name test and removal on a guest list."
+    },
+    "tsuba_merge": {
+      "title": "JSON Merge Patch · RFC 7396",
+      "type": "protocol specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc7396",
+      "learn": "Explain why replacing a list can lose a concurrent addition and why a null member deletes a field."
+    },
+    "tsuba_mit": {
+      "title": "Key/value server · MIT 6.5840 Lab 2",
+      "type": "university lab",
+      "url": "https://pdos.csail.mit.edu/6.824/labs/lab-kvsrv1.html",
+      "learn": "Compare a conditional write with a version from an earlier read. Explain why a lost reply makes a retry ambiguous."
+    },
+    "tsuba_pi": {
+      "title": "Pi 0.79.3 text edit implementation",
+      "type": "harness source",
+      "url": "https://github.com/earendil-works/pi/blob/6f29450e1339b37582796775749de3957936cd8d/packages/coding-agent/src/core/tools/edit.ts",
+      "learn": "Arrange disjoint old-text matches within one call and dependent replacements across calls."
+    },
+    "tsuba_docs": {
+      "title": "Collaborative document updates · Google Docs API",
+      "type": "API documentation",
+      "url": "https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/batchUpdate",
+      "learn": "Distinguish requiring the latest read revision from applying edits against intervening changes."
     }
   },
   "units": [
@@ -4036,7 +4066,12 @@
         "chidori_sql",
         "chidori_video",
         "suzu_resources",
-        "suzu_reopen"
+        "suzu_reopen",
+        "tsuba_patch",
+        "tsuba_merge",
+        "tsuba_mit",
+        "anthropic_tools",
+        "tsuba_docs"
       ],
       "labs": [
         {
@@ -4145,6 +4180,11 @@
           "url": "suzumushi.html#library",
           "title": "Tune a listening harness and deliver fresh evidence at Suzumushi Library",
           "primary": false
+        },
+        {
+          "url": "tsubaki.html#house",
+          "title": "Preserve another agent’s name tile and build Pi tool calls at Tsubaki Sign House",
+          "primary": true
         }
       ],
       "reading": {
@@ -4188,6 +4228,10 @@
           {
             "url": "chidori.html#bridges",
             "title": "Test a delivery promise after two bridges rise"
+          },
+          {
+            "url": "tsubaki.html#house",
+            "title": "Edit a shared guest list without losing a newer name"
           }
         ]
       }
@@ -5099,7 +5143,10 @@
         "mizuhiki_edges",
         "hibiki_delta",
         "hibiki_runtime",
-        "hibiki_prefix"
+        "hibiki_prefix",
+        "tsuba_patch",
+        "tsuba_mit",
+        "tsuba_docs"
       ],
       "labs": [
         {
@@ -5189,6 +5236,11 @@
         {
           "url": "hibiki.html#loft",
           "title": "Play the drum ledger and reopen a checkpoint at Hibiki Taiko Loft",
+          "primary": false
+        },
+        {
+          "url": "tsubaki.html#house",
+          "title": "Preserve another agent’s name tile and build Pi tool calls at Tsubaki Sign House",
           "primary": false
         }
       ],
@@ -5469,7 +5521,9 @@
         "suzuri_pi_projection",
         "suzuri_pi_talk",
         "tegami_pi",
-        "tegami_responses"
+        "tegami_responses",
+        "tsuba_pi",
+        "anthropic_tools"
       ],
       "labs": [
         {
@@ -5503,6 +5557,11 @@
         {
           "url": "suriban.html#shop",
           "title": "Test a clerk on genuinely unseen counters"
+        },
+        {
+          "url": "tsubaki.html#house",
+          "title": "Preserve another agent’s name tile and build Pi tool calls at Tsubaki Sign House",
+          "primary": false
         }
       ],
       "reading": {

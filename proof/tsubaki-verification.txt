@@ -1,0 +1,15 @@
+Episode 171 · Tsubaki Sign House · 2 December 2026
+
+The physical Willow Quarter door leads to three notice-board floors, an ink-spirit escort and a Pi woodblock loft. The first bakery diagram links directly to the street door. The curriculum assigns the primary lesson to shared memory in Unit 5, with applications in Unit 10 and Unit 12. Each floor names the guest’s problem and shows both the old slip and the service readback.
+
+Native verification
+The Python workshop uses Python 3.12, jsonpatch 1.48 and json-merge-patch 0.3.0, calling an in-process WSGI service with version preconditions. The Pi workshop invokes @earendil-works/pi-coding-agent 0.79.3’s real edit tool against its own temporary files. The three rehearsal floors and carving plans replay captured examples. The gate runs the player’s actions in the browser and can export the complete history for independent Python replay.
+node proof/tsubaki-engine.mjs
+PASS all 30 Python patch scenarios, five Pi tool plans and all 24 three-block racks against fresh captures. For 1,808 valid partial and terminal gate histories up to five actions, all browser and Python event sequences, receipts, revisions, snapshots, final boards and outcomes matched. The tested histories cover stale seals, failed name tests, rereads, preserved ribbons, successful deliveries and wrong-guest removals.
+
+Local verification
+python3 build.py · python3 proof/quality.py · python3 proof/school-python.py · node proof/school-engine.cjs
+PASS course integrity, embedded assets, school building, agent evidence and state recovery. Ruff lint and formatting, the new files’ Prettier check and git diff --check passed.
+node proof/tsubaki.cjs
+PASS 1120×820 keyboard and 375×812 touch. Both players entered from the first bakery diagram through the actual house door, used all 30 notice stamps, reopened a finished fee case, earned the floor seals and completed four gate rehearsals. They recovered from a refused stamp on the same board, downloaded a receipt for each result, replayed it through the downloaded Python service and rejected altered status records. They played five native Pi plans and all 24 custom racks, restored an interrupted rack, opened the three study units and pocket guide, checked the field-letter diagram and returned to the street. Both hosted-source download paths were exercised locally and the bytes were checked before execution. A visual review found the guard selector falling back to its default after reload even though the saved event log retained the seal check. The fix restores the actual selection; the final playthrough asserts it for both refusal types. Ten screenshots and a 14.40-second desktop demo are included.
+All 23 previous local regression suites passed, including a first-pass survey of 343 lesson destinations, worked examples, study units and street-return tickets.
