@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#27394a" />
+    <title>Kasuri Loom House · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="kasuri.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=140"></script>
+    <script defer src="school-brief.js?v=130b"></script>
+    <script defer src="course-ticket.js?v=139"></script>
+    <script type="module" src="kasuri.mjs?v=140"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html">🐾 Town streets</a
+        ><a data-study-return href="school.html#unit/route-13"
+          >Model learning course</a
+        ><a href="field-note-140.html">Field letter</a>
+      </nav>
+    </header>
+    <main id="loom">
+      <section class="cover">
+        <img
+          src="assets/kasuri-loom.webp"
+          width="1080"
+          height="720"
+          alt="Michi weaves crane-pattern cloth on an indigo loom while Koko holds the ferry register."
+        />
+        <div>
+          <p class="label">Michi’s weaving quarter</p>
+          <h1>Kasuri Loom House</h1>
+          <p>
+            Koko asks where her parcel went. The model keeps suggesting an
+            answer from yesterday. How can Michi teach it to check?
+          </p>
+          <p>
+            <b>You’ll learn</b> how an adapter, a small set of learned weights,
+            changes which action a model proposes. Then you’ll fit two shops’
+            adapters on one serving rack.
+          </p>
+          <button class="start" id="start" disabled>Opening the loom…</button>
+        </div>
+      </section>
+      <section id="room" aria-labelledby="title">
+        <div class="rail"></div>
+        <div class="inside">
+          <p id="stage" class="label">First shift · Koko’s register</p>
+          <h2 id="title" tabindex="-1">Where does today’s answer live?</h2>
+          <p id="goal">Compare the same ticket on two shop days.</p>
+          <div id="game"></div>
+          <p role="status" aria-live="polite" id="notice"></p>
+          <div id="actions"></div>
+        </div>
+        <noscript
+          ><p>
+            Enable JavaScript to run the loom. The field letter walks through
+            the numbers and the example below shows the agent loop.
+          </p></noscript
+        >
+      </section>
+      <section class="notes">
+        <h2>Follow the lookup</h2>
+        <ol class="flow">
+          <li>
+            <b>Score</b>A layer in the model scores “reply” and “look up.”
+          </li>
+          <li>
+            <b>Adjust</b>The adapter adds a learned correction. A lookup can now
+            win.
+          </li>
+          <li>
+            <b>Check</b>The harness checks the proposed ticket before calling
+            the register.
+          </li>
+          <li>
+            <b>Observe</b>Koko gets the recorded keeper for this day. The next
+            turn can use the clue.
+          </li>
+        </ol>
+        <details>
+          <summary>What the loom actually computes</summary>
+          <p>
+            The game trains a rank-one adapter for a two-output linear layer
+            using batch gradient descent. Input features and action scores are
+            visible. We use scale α/r = 1 and a squared-error training
+            objective. A language model has many more layers and usually trains
+            on token predictions.
+          </p>
+          <p>
+            The serving rack uses fixed teaching pages for adapters and
+            per-request key/value (KV) state used by attention. It illustrates
+            residency and sharing. Hardware timing, attention kernels and
+            network latency are outside the simulation.
+          </p>
+          <p>
+            <a href="examples/kasuri.mjs" download
+              >Download the runnable JavaScript lab</a
+            >. Run <code>node kasuri.mjs</code> with Node 22 or later for
+            training scores, a merged-weight check and the rack schedules.
+          </p>
+        </details>
+        <p>
+          <a href="https://arxiv.org/abs/2106.09685">Original LoRA paper</a> ·
+          <a href="https://huggingface.co/learn/llm-course/en/chapter11/4"
+            >Hugging Face LoRA course</a
+          >
+          ·
+          <a href="field-note-140.html">Worked example and serving research</a>
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>
