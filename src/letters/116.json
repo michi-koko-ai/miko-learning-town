@@ -1,0 +1,25 @@
+{
+  "example": "One Weather Reader selection carries Koko across a flooded four-stone corridor in six primitive moves.",
+  "stages": [
+    {
+      "label": "May it start?",
+      "detail": "Koko holds the entry pass at stone zero. The controller can wind Weather Reader."
+    },
+    {
+      "label": "Walk to the sign",
+      "detail": "Two east actions bring Koko to stone two. Only here can the internal policy observe that the main crossing is flooded."
+    },
+    {
+      "label": "Choose inside the skill",
+      "detail": "The policy chooses up, east, east and down. The same option remains active across all four moves."
+    },
+    {
+      "label": "Return control",
+      "detail": "Koko lands at the bell and the termination condition fires. The controller must still choose to ring."
+    },
+    {
+      "label": "Count the time",
+      "detail": "Six primitive rewards of −1 and a continuation worth 16, discounted by 0.8 per step, give 0.505024 at launch."
+    }
+  ]
+}

@@ -1811,6 +1811,30 @@
       "type": "video",
       "url": "https://www.youtube.com/watch?v=0sJjdxn5kcI",
       "learn": "Use the tabletop and kitchen examples to distinguish success detection from an instruction or a scene description."
+    },
+    "geta_options": {
+      "title": "Sutton, Precup and Singh · Between MDPs and semi-MDPs",
+      "type": "research paper",
+      "url": "https://ics.uci.edu/~dechter/courses/ics-295/winter-2018/papers/Sutton-Precup-Singh-AIJ99.pdf",
+      "learn": "Define the initiation set, internal policy and termination condition for one option. Trace a changed action after an observed flood."
+    },
+    "geta_berkeley": {
+      "title": "Berkeley CS 185/285 · Multi-Task and Hierarchical RL",
+      "type": "course lesson",
+      "url": "https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/slides/lec-24.pdf",
+      "learn": "Read the options slides. For a six-step skill, write the discount on the continuation value after the sixth primitive action."
+    },
+    "geta_critic": {
+      "title": "Bacon, Harb and Precup · The Option-Critic Architecture",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/1609.05140",
+      "learn": "Compare the hand-authored policy and natural stop in the dungeon with policies and termination functions learned from interaction."
+    },
+    "geta_robot": {
+      "title": "Steckelmacher and Delvaux · Hierarchical Reinforcement Learning on Robots with Options",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=qxvk9DBboI0",
+      "learn": "Identify a subtask with several physical actions. Describe what the parent controller needs to observe when that subtask returns."
     }
   },
   "units": [
@@ -1887,7 +1911,9 @@
         "karakuri_fading",
         "daruma_uci",
         "inner_monologue",
-        "inner_monologue_video"
+        "inner_monologue_video",
+        "geta_options",
+        "geta_berkeley"
       ],
       "labs": [
         {
@@ -1949,6 +1975,10 @@
         {
           "url": "daruma.html#dojo",
           "title": "Catch a model’s wrong delivery at the Daruma Stamp Dojo"
+        },
+        {
+          "url": "geta.html#gate",
+          "title": "Wind a multi-step skill and outwit the rain sprite"
         }
       ],
       "reading": {
@@ -2531,7 +2561,10 @@
         "depot_talk",
         "depot_post",
         "inner_monologue",
-        "inner_monologue_video"
+        "inner_monologue_video",
+        "geta_options",
+        "geta_berkeley",
+        "geta_robot"
       ],
       "reading": {
         "source": "react",
@@ -2554,6 +2587,10 @@
         {
           "url": "nekomata.html#platform",
           "title": "Drive the valley bus and check what a tool can do"
+        },
+        {
+          "url": "geta.html#gate",
+          "title": "Wind a multi-step skill and outwit the rain sprite"
         }
       ],
       "electives": [
@@ -3374,7 +3411,10 @@
         "daruma_tiny",
         "daruma_course",
         "daruma_talk",
-        "daruma_uci"
+        "daruma_uci",
+        "geta_options",
+        "geta_berkeley",
+        "geta_critic"
       ],
       "labs": [
         {
@@ -3404,6 +3444,10 @@
         {
           "url": "daruma.html#exam",
           "title": "Freeze and audit a continual learner’s rehearsal satchel"
+        },
+        {
+          "url": "geta.html#ledger",
+          "title": "Audit eight variable-duration dungeon crossings"
         }
       ],
       "reading": {

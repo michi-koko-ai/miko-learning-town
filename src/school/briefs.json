@@ -2643,5 +2643,23 @@
     "problem": "A customer wants pickup instructions. Yesterday’s sticker says only that the parcel was on a van.",
     "mechanism": "Read the permitted ticket and decide whether the observation supplies a pickup desk. Try the same loop at the ferry research and coding counters.",
     "example": "P17 names Willow Desk and its closing time. P18 records a transfer without a desk, so Michi asks the carrier before sending Koko."
+  },
+  "geta.html#gate": {
+    "name": "Wind-up Geta Dungeon",
+    "area": "Wind-up Geta Dungeon",
+    "level": 0,
+    "goal": "Trace a reusable skill from its start rule to its natural stop",
+    "problem": "Koko needs to reach a bell across stones that can flood while she is walking.",
+    "mechanism": "Wind a charm with a valid pass, advance one primitive step at a time and see which decisions belong to the charm. At the fork a supervisor can interrupt and choose another skill.",
+    "example": "Cedar March takes four east steps on a dry route. At the bell it returns control. Koko still has to ring the bell to finish the errand."
+  },
+  "geta.html#ledger": {
+    "name": "Moonbell Duration Ledger",
+    "area": "Wind-up Geta Dungeon",
+    "level": 3,
+    "goal": "Evaluate multi-step skills under decision and duration budgets",
+    "problem": "Two controllers can earn eight bells with different numbers of high-level selections, and one skill can take four or six steps.",
+    "mechanism": "Run eight matched corridors per controller. Count decisions and primitive moves separately, then back up each reward over its actual duration.",
+    "example": "On the wet four-stone route a single Weather Reader selection takes six steps. With step reward −1, discount 0.8 and continuation value 16, its return at launch is 0.505024."
   }
 }

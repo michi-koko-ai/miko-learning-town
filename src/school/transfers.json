@@ -410,5 +410,9 @@
   "daruma.html": {
     "problem": "Updating a classifier in a running agent can damage previously reliable predictions.",
     "transfer": "Retain representative training examples, inspect old and new cohorts separately, and evaluate a frozen candidate on independent data before deployment."
+  },
+  "geta.html": {
+    "problem": "A reusable agent skill can run for several tool calls before the supervisor gets another decision.",
+    "transfer": "State what permits the skill to start, what evidence guides every internal action and what returns control. Record primitive costs and duration across the whole skill."
   }
 }

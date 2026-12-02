@@ -1,0 +1,10 @@
+Wind-up Geta Dungeon · release 116
+Local build: python3 build.py && python3 proof/quality.py
+PASS foundation quests, curriculum references, embedded assets and field-letter links.
+Independent numeric check: python3 proof/geta-model.py
+PASS all 24 controller/corridor pairs against a rational per-tick reward oracle and independently derived route lengths, outcomes and option boundaries.
+Desktop 1120 × 820 and touch 375 × 812: proof/geta.cjs
+PASS ordinary street and expert doors, above-the-fold opening action, missing pass, stepping by keyboard and touch, natural option termination, separate final bell, failed flood, retry, restored active subskill and sprite shield, early interruption and two lit lanterns. Three public floor achievements persisted. Starting a practice replay preserved the winning audit records.
+PASS three matched strategies, a losing contract, wrong duration, correct six-step backup, crest withheld before all three floor clears, printable artwork and downloadable JSON. Downloaded Node program emitted identical traces to the browser for all three controllers. Both passport stamps, the study-unit links and the illustrated field letter worked.
+Regression tests: first-look.cjs, school.cjs, streets.cjs, tram.cjs. PASS four beginner component definitions, 78 core placements, 295 street doors/bridge lessons, 104 tram game pages, 29 learning journeys and 116 field letters.
+Visual review: six desktop screenshots, six phone screenshots and a 14.68-second H.264 film. Checked the first-screen play button, map labels and sprite shield, ledger and collectible artwork.

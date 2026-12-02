@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#294743" />
+    <title>Wind-up Geta Dungeon · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Wind a wooden sandal charm, outwit the rain sprite and learn how agents use skills made of several actions."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="geta.css?v=116" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=116"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="geta.mjs?v=116"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"
+        ><img src="assets/paw.png" alt="" /> Miko Town</a
+      >
+      <nav>
+        <a href="school.html#unit/route-06">Planning course</a
+        ><a href="field-note-116.html">Research letter</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <img
+          src="assets/geta-dungeon.webp"
+          alt="Michi winds a wooden sandal as Koko holds a bell near a sleeping blue rain sprite."
+        />
+        <div>
+          <p class="eyebrow">Under Bakery Lane · Four dungeon floors</p>
+          <h1>Wind-up Geta Dungeon</h1>
+          <p>
+            <b>Your problem</b> Koko must ring the bell beyond a stream. Some
+            mornings the stepping stones flood while her wooden sandals are
+            already moving.
+          </p>
+          <p>
+            <b>You’ll learn</b> how an agent starts a reusable skill, lets it
+            choose individual steps, and takes control again when conditions
+            change.
+          </p>
+          <a class="primary" id="play" href="#chamber">Enter the dungeon ↓</a>
+        </div>
+      </section>
+      <section class="primer">
+        <b>One agent run</b>
+        <ol>
+          <li>Goal · ring the bell</li>
+          <li>Choose a skill</li>
+          <li>Check the pass</li>
+          <li>Observe and step ↻</li>
+          <li>Return control</li>
+          <li>Ring the bell</li>
+        </ol>
+        <p>
+          In reinforcement learning, a skill that runs over several steps is
+          called an <b>option</b>. Its start rule, internal policy and stop rule
+          each do a different job. Here you play the controller. Each charm
+          follows a programmed policy.
+        </p>
+      </section>
+      <section id="chamber" tabindex="-1" aria-label="Playable dungeon">
+        <nav id="levels" aria-label="Dungeon floors"></nav>
+        <div class="chamber-title">
+          <div>
+            <p id="rank" class="eyebrow"></p>
+            <h2 id="floor"></h2>
+          </div>
+          <b id="seals"></b>
+        </div>
+        <p id="aim"></p>
+        <div id="game"></div>
+        <p id="message" role="status" aria-live="polite"></p>
+      </section>
+      <div data-lesson-guide></div>
+      <footer>
+        <a href="walk.html#at/geta.html%23gate">Return to the dungeon gate</a> ·
+        <a href="school.html#unit/route-13"
+          >Expert search and learning course</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
