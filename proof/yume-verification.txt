@@ -9,3 +9,8 @@ PASS proof/yume.cjs at 1120, 375 and 320 pixels. Began on Bakery Lane, played th
 PASS affected course and game regressions. satchel, satchel-entry, school, first-look, pocket-opening, breakfast-order, first-walk and kakehashi-start.
 PASS all 365 lesson destinations, their study-unit links, examples and return tickets. No first-party network or browser errors in the successful local sweep.
 Desktop and phone screenshots and an H.264 demonstration are in this directory. The browser replays stored model outputs. Timetable additions are the only work counted by the game.
+
+Public acceptance on December 2, 2026
+GitHub repository visibility PUBLIC. Source 7eb26bd73a9fe85d8772d6f55626ae38f082ffbf. Pages build ca81037d5a66e606d664ac3675132b3fdf4169ab reached built.
+PASS SHA-256 readback of all 29 changed published site files against the tested checkout.
+PASS ten live Chromium suites: yume, satchel, satchel-entry, school, first-look, pocket-opening, breakfast-order, first-walk, kakehashi-start and lesson-purpose. The final suite opened all 365 curriculum destinations and checked each lesson, example, unit and street return. The new bakery and station games passed at 1120, 375 and 320 pixels. Seven model cases in each of three input modes, blocked browser storage, and the printable no-JavaScript example also passed on the hosted site.
