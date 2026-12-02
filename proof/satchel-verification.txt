@@ -1,0 +1,13 @@
+Koko’s Study Satchel · local acceptance
+
+The direct curriculum link opens the whole album. Each of the 13 unit links opens its own pair and points back to the matching full unit and town game. A new learner can also reach the first pair after earning a real bakery receipt through touch controls. The first playable choice stays ahead of the longer bakery explanation.
+
+At 1120, 375 and 320 pixels the browser played all 26 orders. Each order rejected an incorrect move and incorrect evidence, accepted the matching pair, displayed its explanation and flow, and counted exactly once. All 13 seals survived reload. The album sent the player to Unit 11 and its serving game, and the direct Unit 10 link opened at the work desk. Other checks exercised malformed records, storage-blocked play, keyboard operation, mobile touch and the no-script example.
+
+The 10 local suites for the satchel and affected routes passed on the final runs. A rebuild reproduced all 1,523 dist files byte for byte. JavaScript syntax, Python compilation and whitespace checks passed. Ten screenshots and a 10.52-second 1120×812 H.264 film cover the opening, an incorrect clue, a complete pair, time-to-first-token diagnosis and the full album.
+
+Reproduce the new checks with the town served at TOWN_URL and Playwright on NODE_PATH.
+
+python3 build.py
+node proof/satchel.cjs --live
+node proof/satchel-entry.cjs --live

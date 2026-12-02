@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Koko’s Study Satchel · Miko Town</title>
+    <link rel="stylesheet" href="satchel.css" />
+    <link rel="icon" href="assets/paw.png" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html">‹ Bakery Lane</a
+        ><a href="pocket-map.html">Curriculum</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Michi’s after-school club</p>
+          <h1>Koko’s study satchel</h1>
+          <p>
+            Can you teach Koko when an agent should change its mind? Open two
+            orders, pick a move and show her the clue that made you choose it.
+          </p>
+          <a class="cta" href="#desk">Open the order ↓</a>
+        </div>
+        <img
+          src="assets/terakoya-chalk.webp"
+          alt="Michi and Koko at their illustrated town chalk house."
+        />
+      </section>
+      <section class="desk" id="desk">
+        <div class="rail">
+          <label for="lesson">Choose a lesson</label
+          ><select id="lesson" disabled></select>
+          <p id="tally">13 lessons · Two orders in each.</p>
+        </div>
+        <div class="paper">
+          <p class="eyebrow" id="rank">Beginner · Unit 1</p>
+          <h2 id="question" tabindex="-1">Which jobs need an agent?</h2>
+          <p id="setting">Koko runs the town post counter.</p>
+          <div class="tickets">
+            <button data-ticket="0" disabled>Morning order</button
+            ><button data-ticket="1" disabled>Evening order</button>
+          </div>
+          <blockquote id="clue">
+            Every paid order already has a verified address. Print one label and
+            file its receipt.
+          </blockquote>
+          <div id="decide">
+            <h3>What should Michi do?</h3>
+            <div class="options" id="moves"></div>
+          </div>
+          <div id="support" hidden>
+            <h3>Which clue supports your move?</h3>
+            <div class="options" id="witnesses"></div>
+          </div>
+          <p id="note" role="status">Read the order, then choose a move.</p>
+          <div id="explain" hidden>
+            <h3>Follow the decision</h3>
+            <ol id="flow"></ol>
+            <p id="why"></p>
+            <button id="next"></button>
+          </div>
+          <details id="lesson-links">
+            <summary>Study this concept with Michi</summary>
+            <p>
+              <a id="game" href="first-turn.html#register"
+                >Play this unit’s town game</a
+              >
+              · <a id="unit" href="school.html#unit/route-01">Full unit</a>
+            </p>
+            <p>
+              <a
+                id="reading"
+                href="https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure"
+                >Hugging Face’s lesson on agent steps</a
+              >
+            </p>
+          </details>
+          <noscript
+            ><p>
+              The morning label run has fixed steps. At night Koko investigates
+              missing deliveries and chooses her next tool from what the carrier
+              reports. Enable JavaScript to play both orders.
+            </p></noscript
+          >
+        </div>
+      </section>
+      <details class="notes">
+        <summary>Open my seal album</summary>
+        <p>
+          Each envelope has space for a morning and an evening stamp. Pick an
+          envelope to revisit its lesson.
+        </p>
+        <div id="album"></div>
+      </details>
+      <details class="notes">
+        <summary>About the practice</summary>
+        <p>
+          Try giving your reason aloud before opening the choices. In the
+          morning and evening orders one fact changes the right action. Your
+          satchel records which decisions you have practiced on this browser.
+          These exercises adapt ideas from research on explaining worked
+          examples and applying a concept to different cases.
+        </p>
+        <p>
+          <a href="https://doi.org/10.1207/s15516709cog1302_1"
+            >Chi and colleagues on self-explanation</a
+          >
+          ·
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29265856/"
+            >Butler and colleagues on varied application questions</a
+          >.
+        </p>
+      </details>
+    </main>
+    <script type="application/json" id="cases">
+      [{"question":"Which jobs need an agent?","setting":"Koko runs the town post counter.","moves":["Run a fixed workflow","Use a model to choose the next step"],"tickets":[{"clue":"Every paid order already has a verified address. Print one label and file its receipt.","answer":0,"why":"The steps are known in advance. A fixed program can run all three.","flow":"Paid order → verified address → print → file receipt"},{"clue":"Customers bring lost letters with different clues. The helper can ask a question, check a locker or contact a shop, depending on what it learns.","answer":1,"why":"A model can choose the next authorized action as new clues arrive.","flow":"Missing letter → lookup → unexpected clue → choose another action"}],"witnesses":["Every order follows the same steps","New clues can change which tool to use"],"unit":"route-01","reading":{"title":"Anthropic on workflows and agents","url":"https://www.anthropic.com/research/building-effective-agents"},"tier":0,"game":"first-turn.html?study=route-01#register","unitUrl":"school.html#unit/route-01"},{"question":"Who may use the tool?","setting":"The parcel tool is about to disclose a locker number. The booth serves only the signed-in guest’s parcels.","moves":["Run this lookup","Ask for a matching order"],"tickets":[{"clue":"Koko is signed in. Order P17 belongs to Hana.","answer":1,"why":"The tool request names a real order, but the guest and order owner differ.","flow":"Model proposes P17 → harness checks owner → ask Koko for her order"},{"clue":"Hana is signed in. Order P17 belongs to Hana and she asks for its locker.","answer":0,"why":"The owner and requested read scope both match. The tool can now supply a current locker number.","flow":"Model proposes P17 → owner check passes → call tool → locker slip"}],"witnesses":["The signed-in guest and owner match","P17 belongs to a different guest"],"unit":"route-02","reading":{"title":"Writing effective tools for AI agents","url":"https://www.anthropic.com/research/writing-tools-for-agents"},"tier":0,"game":"nafuda.html?study=route-02#booth","unitUrl":"school.html#unit/route-02"},{"question":"Which page supports the answer?","setting":"Michi has to tell Fox his departure time at Bloom Shrine.","moves":["Report the departure time","Ask the archive for the missing evidence"],"tickets":[{"clue":"An old Moon Tower sheet says Fox departs at 18:20. The cart has no Bloom Shrine sheet.","answer":1,"why":"The retrieved row names the wrong station. Retrieve the current Bloom edition before quoting its time.","flow":"Guest + station → inspect title → mismatch → retrieve another sheet"},{"clue":"The current Bloom Shrine sheet has a row marked Fox. Its departure cell reads 19:10.","answer":0,"why":"The named guest, station, edition and cell support the answer.","flow":"Current Bloom sheet → Fox row → 19:10 → cite the cell"}],"witnesses":["The current Bloom sheet names Fox and 19:10","The candidate mentions Moon Tower alone"],"unit":"route-03","reading":{"title":"Effective context engineering for AI agents","url":"https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"},"tier":0,"game":"washi.html?study=route-03#archive","unitUrl":"school.html#unit/route-03"},{"question":"Which reply belongs to Koko?","setting":"Koko’s lookup has ID plum. Hana’s lookup has ID crane. The tool replies can arrive in either order.","moves":["Send Koko to Gate 2","Send Koko to Gate 4"],"tickets":[{"clue":"The first reply says crane, Gate 2. The second says plum, Gate 4.","answer":1,"why":"Koko’s call shares plum with the Gate 4 reply.","flow":"Koko → plum call → plum result → Gate 4"},{"clue":"The first reply says plum, Gate 2. The second says crane, Gate 4.","answer":0,"why":"The first reply belongs to Koko this time. Match the ID again.","flow":"Koko → plum call → plum result → Gate 2"}],"witnesses":["The result with ID plum says Gate 2","The result with ID plum says Gate 4"],"unit":"route-04","reading":{"title":"Pi on cross-provider handoffs","url":"https://github.com/earendil-works/pi/tree/main/packages/ai#cross-provider-handoffs"},"tier":1,"game":"newsroom.html?study=route-04#copy","unitUrl":"school.html#unit/route-04"},{"question":"Which memory should the clerk use?","setting":"The ferry clerk needs Koko’s current pickup desk for order P17. A notebook contains two dated entries.","moves":["Use the updated desk","Keep the original desk"],"tickets":[{"clue":"Monday’s East Desk entry was replaced Tuesday with West Desk for Koko’s P17.","answer":0,"why":"The newer entry explicitly supersedes the earlier one for the same guest and order.","flow":"P17 + Koko → follow replacement → West Desk"},{"clue":"Monday says East Desk for Koko’s P17. Tuesday says West Desk for Hana’s P77.","answer":1,"why":"Hana’s later update belongs to a different order. Time alone cannot select Koko’s record.","flow":"P17 + Koko → filter guest and order → East Desk"}],"witnesses":["West Desk replaces an earlier entry for the same order","The newer entry refers to Hana’s P77"],"unit":"route-05","reading":{"title":"Introduction to LangGraph · State and Memory","url":"https://academy.langchain.com/courses/intro-to-langgraph"},"tier":1,"game":"suzuri.html?study=route-05#loft","unitUrl":"school.html#unit/route-05"},{"question":"When should a plan change?","setting":"Michi plans to roll a tea cart across Willow Bridge. A current bridge check comes in.","moves":["Continue across Willow","Replan through the market"],"tickets":[{"clue":"The gatekeeper confirms Willow is open and the cart fits. The market detour takes longer.","answer":0,"why":"The new observation supports the existing route and its constraints.","flow":"Plan Willow → observe open → cross → check delivery"},{"clue":"The gatekeeper closes Willow for repairs. The market route is open and fits the cart.","answer":1,"why":"The bridge closure invalidates the next planned action. Use the available route.","flow":"Plan Willow → observe closed → choose market → check delivery"}],"witnesses":["The direct bridge is open and wide enough","The bridge is closed and the market route is open"],"unit":"route-06","reading":{"title":"ReAct: Synergizing Reasoning and Acting in Language Models","url":"https://arxiv.org/abs/2210.03629"},"tier":1,"game":"mistbridge.html?study=route-06#gate","unitUrl":"school.html#unit/route-06"},{"question":"Which run is a fair test?","setting":"Koko wants to know whether her new answer policy generalizes beyond the orders used to design it.","moves":["Use this score as a held-out check","Set aside fresh orders first"],"tickets":[{"clue":"The team revised the policy after reading the answers to all five evaluation orders.","answer":1,"why":"Those answers influenced the design. Keep them for development and make a fresh held-out set.","flow":"Inspect five answers → revise policy → reserve new cases → score"},{"clue":"Five orders were set aside before development. The policy is frozen and the team has never reviewed their answers.","answer":0,"why":"These orders meet the stated holdout condition. Five cases still give a limited estimate.","flow":"Freeze policy → open unseen orders → compare to grading rule"}],"witnesses":["The answers were held back until after the policy froze","The answers influenced a policy revision"],"unit":"route-07","reading":{"title":"Scikit-learn on held-out testing","url":"https://scikit-learn.org/stable/modules/cross_validation.html"},"tier":1,"game":"suriban.html?study=route-07#shop","unitUrl":"school.html#unit/route-07"},{"question":"Who owns the next turn?","setting":"Michi coordinates a bakery specialist and a ferry specialist. Koko still needs one final reply.","moves":["Return control to Michi","Let the ferry specialist continue"],"tickets":[{"clue":"Michi invokes a specialist as a tool. It returns a gate number to its caller.","answer":0,"why":"The specialist returned data to the coordinating agent. Michi still owns the guest’s reply.","flow":"Michi → ferry tool → gate number → Michi replies"},{"clue":"Michi hands the guest conversation to the ferry specialist under a transfer that makes it the active agent.","answer":1,"why":"The receiving specialist owns the next turn under this handoff contract.","flow":"Michi → transfer conversation → ferry specialist → guest"}],"witnesses":["The call returned a result to its caller","The transfer made the specialist the active agent"],"unit":"route-08","reading":{"title":"Microsoft AI Agents for Beginners · Multi-agent design patterns","url":"https://microsoft.github.io/ai-agents-for-beginners/08-multi-agent/"},"tier":2,"game":"trio.html?study=route-08#stage","unitUrl":"school.html#unit/route-08"},{"question":"Which interface fits this job?","setting":"Michi can connect to a tool server or give a task to an independent partner agent.","moves":["Call a tool through MCP","Track a delegated task through A2A"],"tickets":[{"clue":"She needs the timetable returned by a published read_schedule tool with typed arguments.","answer":0,"why":"The tool interface answers this bounded request. Its result returns to Michi’s agent.","flow":"Discover tool → validate arguments → call → timetable"},{"clue":"A partner agent accepts a planning task, sends working-status updates, and eventually returns its plan as an artifact.","answer":1,"why":"The partner owns work with a task lifecycle. Track its status and final artifact.","flow":"Send task → working status → completed → plan artifact"}],"witnesses":["The partner publishes a bounded callable function","The partner owns a task that returns an artifact"],"unit":"route-09","reading":{"title":"A2A task lifecycle","url":"https://a2a-protocol.org/latest/topics/life-of-a-task/"},"tier":2,"game":"signal.html?study=route-09#catalogs","unitUrl":"school.html#unit/route-09"},{"question":"Which move finishes with the fewest additional issuer calls?","setting":"P17’s issuer enforces one receipt per operation key. Koko lost the chat reply.","moves":["Give Koko the recorded pass","Issue a pass under P17’s original key"],"tickets":[{"clue":"Michi opened the issuer’s register. P17 already has pass #1.","answer":0,"why":"The register proves the pass exists and supplies the number Koko needs. The existing receipt can be handed over.","flow":"Missing reply → inspect issuer → pass #1 → deliver"},{"clue":"Michi opened the issuer’s register. P17 has no pass, and Koko still needs one.","answer":1,"why":"There is no pass to hand over. Reuse the stable operation key so a repeated issue returns the same pass.","flow":"Missing reply → inspect issuer → empty → same key → one pass"}],"witnesses":["The issuer’s register already has pass #1","The issuer’s register is empty"],"unit":"route-10","reading":{"title":"Making retries safe with idempotent APIs","url":"https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"},"tier":2,"game":"yamabiko.html?study=route-10#oven","unitUrl":"school.html#unit/route-10"},{"question":"Where did the delay happen?","setting":"The inference counter recorded three timestamps. Diagnose this one request before choosing a fix.","moves":["Investigate waiting before the first token","Investigate generation after the first token"],"tickets":[{"clue":"Request at 0 s, first token at 9 s, final token at 10 s.","answer":0,"why":"Nine of ten seconds passed before the first token. Inspect queue, prompt and prefill timings next.","flow":"0 request → 9 first token → 10 done"},{"clue":"Request at 0 s, first token at 1 s, final token at 10 s.","answer":1,"why":"Nine seconds elapsed after generation began. Check output length and time per output token.","flow":"0 request → 1 first token → 10 done"}],"witnesses":["Nine seconds elapsed before generation began","Nine seconds elapsed after the first token"],"unit":"route-11","reading":{"title":"vLLM serving metrics","url":"https://docs.vllm.ai/en/stable/design/metrics/"},"tier":3,"game":"tenbin.html?study=route-11#kitchens","unitUrl":"school.html#unit/route-11"},{"question":"Which code was tested?","setting":"Michi is deciding whether the candidate can go to the town review desk. The agreed check must pass on the candidate revision.","moves":["Attach the passing result for review","Run the check on the candidate"],"tickets":[{"clue":"The recorded run passed on revision A. The candidate now contains a new change and is revision B.","answer":1,"why":"A successful test on A does not establish B’s behavior. Run the case against B.","flow":"Result A → candidate B → rerun on B → record revision"},{"clue":"The candidate is revision B. The agreed test ran on B and produced the required receipt.","answer":0,"why":"The check and the candidate share a revision. Attach that evidence for the reviewer.","flow":"Candidate B → check B → matching receipt → review"}],"witnesses":["The passing receipt names candidate B","The passing receipt names revision A"],"unit":"route-12","reading":{"title":"SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering","url":"https://arxiv.org/abs/2405.15793"},"tier":3,"game":"onsen.html?study=route-12#join","unitUrl":"school.html#unit/route-12"},{"question":"Which branch earns the search budget?","setting":"A puzzle agent samples two route plans. The verifier can check whether a path reaches the guest without crossing a closed gate.","moves":["Choose the verified plan","Use the remaining budget to find a valid plan"],"tickets":[{"clue":"One proposal has the highest model score but crosses a closed gate. The other reaches the guest and passes the verifier.","answer":0,"why":"One candidate meets the actual condition. Select it using the verified outcome.","flow":"Generate two plans → verify both → select valid route"},{"clue":"Both proposals fail the verifier. One more search attempt is available before the limit.","answer":1,"why":"A higher proposal score cannot make either failed path valid. Spend the remaining attempt, then report the outcome.","flow":"Generate two plans → both fail → use one attempt → verify or stop"}],"witnesses":["A candidate passed the route verifier","Both candidates failed and a search attempt remains"],"unit":"route-13","reading":{"title":"Tree of Thoughts paper","url":"https://arxiv.org/abs/2305.10601"},"tier":3,"game":"kite.html?study=route-13#bench","unitUrl":"school.html#unit/route-13"}]
+    </script>
+    <script src="satchel.js"></script>
+  </body>
+</html>

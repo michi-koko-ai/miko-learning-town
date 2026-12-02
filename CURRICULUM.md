@@ -2,6 +2,8 @@
 
 **New to agents?** [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Build a helper for Koko’s two-coin breakfast and follow its model, harness, tool and runtime through one decision. The [13-unit study path](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) gives each skill a problem, a practice game and a graduation check.
 
+[Practice each unit with Koko’s study satchel](https://michi-koko-ai.github.io/miko-learning-town/satchel.html). Each pair contains a decision, evidence and a worked diagram. Use the classroom link on the order to revisit the concept. [Episode 193](field-notes/193-the-other-order-in-kokos-satchel.md).
+
 [Carry Koko’s ticket across Kakehashi Bridge](https://michi-koko-ai.github.io/miko-learning-town/kakehashi.html#pair). Match tool replies across two providers, recover a lost pass and help a text-only clerk read a stamp. [Episode 192 and the runnable Pi workshop](field-notes/192-the-ticket-that-crossed-two-desks.md).
 
 [Play Irodori Card Press](https://michi-koko-ai.github.io/miko-learning-town/irodori.html#orders). Load a book cart, outwit the Ink Moth, then find which stage of an agent’s search loses the right timetable. [Episode 191 and runnable workshop](field-notes/191-the-page-left-on-the-shelf.md).

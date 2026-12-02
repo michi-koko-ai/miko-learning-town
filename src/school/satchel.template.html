@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Koko’s Study Satchel · Miko Town</title>
+    <link rel="stylesheet" href="satchel.css" />
+    <link rel="icon" href="assets/paw.png" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html">‹ Bakery Lane</a
+        ><a href="pocket-map.html">Curriculum</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Michi’s after-school club</p>
+          <h1>Koko’s study satchel</h1>
+          <p>
+            Can you teach Koko when an agent should change its mind? Open two
+            orders, pick a move and show her the clue that made you choose it.
+          </p>
+          <a class="cta" href="#desk">Open the order ↓</a>
+        </div>
+        <img
+          src="assets/terakoya-chalk.webp"
+          alt="Michi and Koko at their illustrated town chalk house."
+        />
+      </section>
+      <section class="desk" id="desk">
+        <div class="rail">
+          <label for="lesson">Choose a lesson</label
+          ><select id="lesson" disabled></select>
+          <p id="tally">13 lessons · Two orders in each.</p>
+        </div>
+        <div class="paper">
+          <p class="eyebrow" id="rank">Beginner · Unit 1</p>
+          <h2 id="question" tabindex="-1">Which jobs need an agent?</h2>
+          <p id="setting">Koko runs the town post counter.</p>
+          <div class="tickets">
+            <button data-ticket="0" disabled>Morning order</button
+            ><button data-ticket="1" disabled>Evening order</button>
+          </div>
+          <blockquote id="clue">
+            Every paid order already has a verified address. Print one label and
+            file its receipt.
+          </blockquote>
+          <div id="decide">
+            <h3>What should Michi do?</h3>
+            <div class="options" id="moves"></div>
+          </div>
+          <div id="support" hidden>
+            <h3>Which clue supports your move?</h3>
+            <div class="options" id="witnesses"></div>
+          </div>
+          <p id="note" role="status">Read the order, then choose a move.</p>
+          <div id="explain" hidden>
+            <h3>Follow the decision</h3>
+            <ol id="flow"></ol>
+            <p id="why"></p>
+            <button id="next"></button>
+          </div>
+          <details id="lesson-links">
+            <summary>Study this concept with Michi</summary>
+            <p>
+              <a id="game" href="first-turn.html#register"
+                >Play this unit’s town game</a
+              >
+              · <a id="unit" href="school.html#unit/route-01">Full unit</a>
+            </p>
+            <p>
+              <a
+                id="reading"
+                href="https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure"
+                >Hugging Face’s lesson on agent steps</a
+              >
+            </p>
+          </details>
+          <noscript
+            ><p>
+              The morning label run has fixed steps. At night Koko investigates
+              missing deliveries and chooses her next tool from what the carrier
+              reports. Enable JavaScript to play both orders.
+            </p></noscript
+          >
+        </div>
+      </section>
+      <details class="notes">
+        <summary>Open my seal album</summary>
+        <p>
+          Each envelope has space for a morning and an evening stamp. Pick an
+          envelope to revisit its lesson.
+        </p>
+        <div id="album"></div>
+      </details>
+      <details class="notes">
+        <summary>About the practice</summary>
+        <p>
+          Try giving your reason aloud before opening the choices. In the
+          morning and evening orders one fact changes the right action. Your
+          satchel records which decisions you have practiced on this browser.
+          These exercises adapt ideas from research on explaining worked
+          examples and applying a concept to different cases.
+        </p>
+        <p>
+          <a href="https://doi.org/10.1207/s15516709cog1302_1"
+            >Chi and colleagues on self-explanation</a
+          >
+          ·
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29265856/"
+            >Butler and colleagues on varied application questions</a
+          >.
+        </p>
+      </details>
+    </main>
+    <script type="application/json" id="cases">
+      __CASES__
+    </script>
+    <script src="satchel.js"></script>
+  </body>
+</html>

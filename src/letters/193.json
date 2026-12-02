@@ -1,0 +1,21 @@
+{
+  "example": "Koko’s two ferry orders take ten seconds each. Different observations point to different kinds of delay.",
+  "stages": [
+    {
+      "label": "Morning order",
+      "detail": "Request at zero, first token at nine, final token at ten seconds."
+    },
+    {
+      "label": "Morning evidence",
+      "detail": "The first token took nine seconds. Investigate queue, prompt and prefill timing."
+    },
+    {
+      "label": "Evening order",
+      "detail": "Request at zero, first token at one, final token at ten seconds."
+    },
+    {
+      "label": "Evening evidence",
+      "detail": "Nine seconds passed after generation began. Inspect output length and time per output token."
+    }
+  ]
+}

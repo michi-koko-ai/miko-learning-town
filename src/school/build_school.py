@@ -36,6 +36,25 @@ def build_school(script_tags, trail):
     briefs = json.loads((SRC / "briefs.json").read_text())
     transfers = json.loads((SRC / "transfers.json").read_text())
     path = json.loads((SRC / "path.json").read_text())
+    pairs = json.loads((SRC / "satchel.json").read_text())
+    exercises = {case["unit"]: case for case in pairs}
+    if len(exercises) != len(pairs) or set(exercises) != {unit["id"] for unit in path["units"]}:
+        raise ValueError("Every course unit needs its own pair of study orders")
+    ordered = []
+    for unit in path["units"]:
+        case = exercises[unit["id"]]
+        if len(case["tickets"]) != 2 or {ticket["answer"] for ticket in case["tickets"]} != {0, 1}:
+            raise ValueError(f"Expected two contrasting study orders in {unit['id']}")
+        if len(case["moves"]) != 2 or len(case["witnesses"]) != 2:
+            raise ValueError(f"Missing actions or evidence in {unit['id']}")
+        reading = path["sources"][unit["reading"]["source"]]
+        case.setdefault("reading", {"title": reading["title"], "url": reading["url"]})
+        game, anchor = unit["pocket"]["game"].split("#", 1)
+        case.update(tier=unit["tier"], game=f"{game}?study={unit['id']}#{anchor}",
+                    unitUrl=f"school.html#unit/{unit['id']}")
+        ordered.append(case)
+    satchel = (SRC / "satchel.template.html").read_text()
+    (DIST / "satchel.html").write_text(satchel.replace("__CASES__", pack(ordered)))
     tiers = []
     for i, tier in enumerate(path["tiers"]):
         cards_html = []
@@ -64,7 +83,7 @@ def build_school(script_tags, trail):
                 f'<p><b>Can you do it?</b> {escape(pocket["check"])}</p>'
                 f'<details><summary>Study and practice</summary><p>{escape(unit["reading"]["question"])}</p>'
                 f'<a href="{escape(reading["url"])}">{escape(reading["title"])}</a> · '
-                f'<a href="school.html#unit/{url}">Full unit</a>{extra}</details></li>')
+                f'<a href="school.html#unit/{url}">Full unit</a> · <a href="satchel.html#{url}">Explain two orders to Koko</a>{extra}</details></li>')
         name = escape(tier["name"])
         project = tier["project"]
         course = path["sources"][tier["lessonPlan"]["course"]]
