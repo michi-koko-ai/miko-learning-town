@@ -16,3 +16,5 @@ node proof/kakehashi-start.cjs --live
 node proof/lesson-purpose.cjs
 
 Unpack dist/examples/kakehashi-workshop.zip and follow its README to reproduce the native adapter and cold-process issuer traces.
+
+GitHub Pages built d5fc26fe0486063d19e47cbac66d7d9ed2f53974. All 26 changed live files matched their local SHA-256 hashes. The desktop and two phone bridge playthroughs, bakery route and 364-destination curriculum walk passed on the public site. Of the 66 hosted suites, 65 passed on the first run. An Onigiri workshop download returned HTTP 503. The entire Onigiri suite passed on both desktop and phone on the independent retry, including downloading and replaying the planning files.
