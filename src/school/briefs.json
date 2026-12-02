@@ -3329,5 +3329,14 @@
     "goal": "Choose when to suggest, ask, act or hand control back to the guest.",
     "mechanism": "The model proposes a track. The harness checks the current driver and ticket revision before the movement tool runs.",
     "example": "Cross the bridge shared by both routes. At the junction ask which roof Koko means. If she changes her ticket, withdraw the waiting move."
+  },
+  "ehon.html#desk": {
+    "name": "Ehon Picture Library",
+    "area": "Bakery Lane",
+    "level": 0,
+    "problem": "Two Lantern Night sheets mention Fox. Which edition and cell tell Koko where to go?",
+    "goal": "Find the right scanned page and point to the cell that supports your answer.",
+    "mechanism": "A trained visual encoder ranks the five scans. The harness checks the source and cell, then files the answer with its page fingerprint.",
+    "example": "Fox leaves Moon Tower from Gate 4 on the current sheet. The withdrawn edition puts Fox at Gate 2. Read the date before stamping the platform."
   }
 }

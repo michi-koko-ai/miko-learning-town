@@ -662,5 +662,9 @@
   "hoshizora.html": {
     "problem": "A calendar helper has an approved invitation when another clerk changes the room or Koko takes over sending.",
     "transfer": "Carry the time and resource version into a draft. Recheck the current sender and event before updating the invitation."
+  },
+  "ehon.html": {
+    "problem": "An invoice assistant finds two scans from the same vendor, each showing the same line items and different charges.",
+    "transfer": "Search both scans, check the revision, and cite the exact item and amount. If a charge is absent, name the document and rows you inspected."
   }
 }

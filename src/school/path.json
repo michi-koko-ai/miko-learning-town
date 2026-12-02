@@ -3563,6 +3563,36 @@
       "type": "API guide",
       "url": "https://developers.google.com/workspace/calendar/api/guides/version-resources",
       "learn": "Explain what an event version checks when another clerk edits the room."
+    },
+    "ehon_colpali": {
+      "title": "ColPali · visual document retrieval",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2407.01449",
+      "learn": "Follow an image and a question into late-interaction retrieval."
+    },
+    "ehon_moderne": {
+      "title": "ModernVBERT · ColModernVBERT",
+      "type": "model card",
+      "url": "https://huggingface.co/ModernVBERT/colmodernvbert",
+      "learn": "Reproduce the image encoder and inspect which page ranks first."
+    },
+    "ehon_course": {
+      "title": "Building Multimodal Search and RAG · DeepLearning.AI and Weaviate",
+      "type": "course",
+      "url": "https://www.deeplearning.ai/alpha/short-courses/building-multimodal-search-and-rag",
+      "learn": "Compare image retrieval with a text search pipeline."
+    },
+    "ehon_talk": {
+      "title": "Vision-driven document retrieval · Haystack and Vespa",
+      "type": "talk",
+      "url": "https://www.youtube.com/watch?v=lURz8Tf3uQk",
+      "learn": "Trace indexing and ranking for scanned pages."
+    },
+    "ehon_multivector": {
+      "title": "Multi-Vector Image Retrieval · DeepLearning.AI and Qdrant",
+      "type": "course",
+      "url": "https://www.deeplearning.ai/courses/multi-vector-image-retrieval",
+      "learn": "Build a ColPali image index and compare its patch matches with the library game."
     }
   },
   "units": [
@@ -4125,7 +4155,12 @@
         "utsushi_prov",
         "utsushi_dependence",
         "utsushi_slides",
-        "utsushi_hf"
+        "utsushi_hf",
+        "ehon_colpali",
+        "ehon_moderne",
+        "ehon_course",
+        "ehon_talk",
+        "ehon_multivector"
       ],
       "reading": {
         "source": "anthropic_context",
@@ -4152,6 +4187,11 @@
         {
           "url": "utsushi.html#pressroom",
           "title": "Trace a research claim through Utsushi Print Shop",
+          "primary": true
+        },
+        {
+          "url": "ehon.html#desk",
+          "title": "Find evidence on a picture at Ehon Picture Library",
           "primary": true
         }
       ],
@@ -4180,7 +4220,13 @@
         "followup": {
           "url": "koyomi.html#tea",
           "title": "Try two-date retrieval at Koyomi Tea House"
-        }
+        },
+        "followups": [
+          {
+            "url": "ehon.html#desk",
+            "title": "Stamp a scan at Ehon Picture Library"
+          }
+        ]
       }
     },
     {

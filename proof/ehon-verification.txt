@@ -1,0 +1,19 @@
+Ehon Picture Library and Bakery Lane · local acceptance
+
+The default town entry opens Bakery Lane. The first card states the breakfast problem and learning goal. Changing the price from two coins to three changes the next decision with JavaScript disabled. The model, harness, tool and runtime each have a job in the example. The cats, street and first live trace fit on a 375-by-812 screen with the optional card folded.
+
+On desktop and phone, the library trolley returned five visual candidates for every request. The game rejected the withdrawn edition, wrong row and wrong column, accepted five evidence slips, required all three train names for the absent Heron and restored all five seals. The two-patch exercise and MaxSim/mean-vector comparison both passed. A separate 320-pixel browser check covered keyboard input, two simultaneous desks, malformed saves, unavailable storage, no-script reading, a real street door, the curriculum link and the street return.
+
+A clean extraction of the ten-file workshop reproduced all 25 model scores and their rank order on CPU. The authors’ base and adapter revisions, image digests and package versions are in the capture. Qdrant and a direct matrix calculation matched Sentence Transformers within 0.0001 for every query/page pair. The separate dense layer contains the merged trained output projection. The model ranked the requested page first for all five fixture questions, and mean pooling on the same vectors ranked it first once.
+
+The local 60-suite regression included all 362 lesson doors. Two initial failures exposed first-screen overflow and a missing yesterday’s-price cue. Both were repaired, then five affected beginner routes passed. Both new library suites passed. The 18.52-second H.264 film and phone screenshots show the final revision. Ruff, JS syntax, deterministic build, prior workshop ZIP preservation and whitespace checks passed.
+
+Reproduce with the site served at TOWN_URL and Playwright on NODE_PATH.
+
+python3 build.py
+node proof/ehon.cjs --live
+node proof/ehon-start.cjs
+node proof/lesson-purpose.cjs
+ruff check dist/examples/ehon/measure.py
+
+The downloadable README covers the CPU replay and public model download.

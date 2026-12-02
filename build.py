@@ -198,11 +198,20 @@ rail_room = rail_room.replace('__ROUTE_LAB__', (rail_source / 'trials.html').rea
 rail_runs = json.loads((DIST / 'examples/hoshizora/signal-runs.json').read_text())
 (DIST / 'hoshizora.html').write_text(rail_room.replace('__SIGNALS__', json.dumps(rail_runs, ensure_ascii=False).replace('<', r'\u003c')))
 
-for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora'):
+ehon_source = ROOT / 'src/ehon'
+ehon_kit = DIST / 'examples/ehon'
+ehon_data = json.loads((ehon_kit / 'shelf.json').read_text())
+ehon_data['layout'] = json.loads((ehon_source / 'layout.json').read_text())
+ehon_data['readings'] = json.loads((ehon_kit / 'rankings.json').read_text())
+ehon_room = (ehon_source / 'room.template.html').read_text()
+(DIST / 'ehon.html').write_text(ehon_room.replace('__MATERIALS__', json.dumps(ehon_data, ensure_ascii=False).replace('<', r'\u003c')))
+
+for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon'):
     with zipfile.ZipFile(DIST / 'examples' / (workshop + '-workshop.zip'), 'w') as archive:
-        for source in sorted((DIST / 'examples' / workshop).iterdir()):
+        workshop_root = DIST / 'examples' / workshop
+        for source in sorted(workshop_root.rglob('*')):
             if source.is_file() and not source.name.startswith('.'):
-                info = zipfile.ZipInfo(source.name, date_time=(2026, 12, 2, 0, 0, 0))
+                info = zipfile.ZipInfo(source.relative_to(workshop_root).as_posix(), date_time=(2026, 12, 2, 0, 0, 0))
                 info.external_attr = 0o644 << 16
                 archive.writestr(info, source.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
 

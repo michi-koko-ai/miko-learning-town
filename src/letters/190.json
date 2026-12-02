@@ -1,0 +1,21 @@
+{
+  "example": "Koko asks for the Fox train’s gate. The library has a current Moon Tower timetable and a withdrawn edition with the same train names.",
+  "stages": [
+    {
+      "label": "Search the pictures",
+      "detail": "Encode the actual question and scanned pages. Return a ranked trolley of pages."
+    },
+    {
+      "label": "Read the edition",
+      "detail": "Moon Tower has two Lantern Night sheets. Open the current one for an upcoming trip."
+    },
+    {
+      "label": "Check the cell",
+      "detail": "Find Fox on the left. Follow that row to Platform. Gate 4 is printed there."
+    },
+    {
+      "label": "File the receipt",
+      "detail": "Keep station, sheet, edition, row and column with the answer. A missing train needs a scoped reply."
+    }
+  ]
+}
