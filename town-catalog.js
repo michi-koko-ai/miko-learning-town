@@ -5480,6 +5480,8 @@ const TownTrail = (() => {
       ['Evaluation', 'Harnesses'], 'suriban.html#shop', () => raw('miko-suriban-v1')?.earned === true);
     add('Koko’s Potting Bench', 'Design the environment, read its sensors and test what an agent changes', 'Bell Bakery', 0,
       ['Foundations', 'Evaluation'], 'potting.html#bench', () => raw('miko-potting-bench-v1')?.earned === true);
+    add('Kage-e Shadow Theatre', 'In-context learning, induction heads and verified tool proposals', 'Kage-e Shadow Theatre', 1,
+      ['Harnesses', 'Evaluation'], 'kage.html#stage', () => raw('miko-kage-shadow-v1')?.badge === true);
     add('Futaba Tea Table', 'Speaker, subject and scope in multi-person memory', 'Futaba Tea Table', 1,
       ['Memory', 'Evaluation'], 'futaba.html#table', () => raw('miko-futaba-v1/stamp/table') === true);
     add('Omoide Tea Inn', 'Choose among working, episodic, semantic and procedural memory', 'Rulebook Ryokan', 1,

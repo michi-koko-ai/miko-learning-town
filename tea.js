@@ -200,7 +200,7 @@
       shiftLog() +
       '</div><p>The plum prediction stayed the same for two guests. Their actual orders ended differently. The yuzu guest got a cup even though the model had never seen a yuzu ticket.</p><div class="tea-actions">' +
       button('replay', 'Play another shift') +
-      '<a class="subcta" href="school.html#first-agent">Build a bakery agent →</a></div>'
+      '<a class="subcta" href="school.html#first-agent">Build a bakery agent →</a> <a class="subcta" href="kage.html#stage">Change the examples in the shadow theatre →</a></div>'
     );
   }
   function draw(message = '', focus = false) {
