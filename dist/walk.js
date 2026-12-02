@@ -38,6 +38,30 @@
     };
   const room = () => town.scenes[scene],
     chosen = () => room().entries[slot];
+  let errand, errandLoad;
+  function nearbyErrandDoor() {
+    const i = nearest(), p = W.arrive(room(), i);
+    return Math.hypot(pos.x - p.x, pos.y - p.y) <= 7 ? room().entries[i].url : '';
+  }
+  async function openBunRun(event) {
+    if (event && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
+    event?.preventDefault();
+    try {
+      errandLoad ||= import('./bellflower.mjs?v=114');
+      const module = await errandLoad;
+      errand ||= module.bunRun({
+        home: () => jump('playhouse.html#bakery', 'The baker has an order for Koko.'),
+        current: nearbyErrandDoor,
+        bridge: () => $('bridge-road').click(),
+        focus: () => { frame.scrollIntoView({block:'start'}); frame.focus({preventScroll:true}); }
+      });
+      errand.open();
+    } catch (error) {
+      errandLoad = undefined;
+      $('walk-talk').textContent = 'The bakery order could not open. Try the bakery link again.';
+      console.error(error);
+    }
+  }
   function remember() {
     try {
       if (
@@ -77,6 +101,7 @@
     place($('koko'), cap(pos.x - 6 * face, 4, 96), cap(pos.y - 1, 47, 93), face);
     frame.dataset.x = pos.x.toFixed(1);
     frame.dataset.y = pos.y.toFixed(1);
+    if (errand?.active) errand.position(nearbyErrandDoor());
   }
   function card() {
     const e = chosen(),
@@ -92,6 +117,7 @@
     window.SchoolBrief?.arrival(room(),e);
     const a = $('door-enter');
     a.href = W.entryLink(e.url);
+    $('bun-bakery-start').hidden = e.url !== 'playhouse.html#bakery' || !!errand?.active;
     const crossing = $('guild-crossing');
     const commission = bridge && guild[room().grade];
     if (crossing) crossing.hidden = !commission;
@@ -308,6 +334,7 @@
     slot = i;
     card();
     remember();
+    if (errand?.active && errand.interact(chosen().url)) return;
     location.assign($('door-enter').href);
   }
   frame.addEventListener('click', (e) => {
@@ -565,4 +592,7 @@
   });
   new ResizeObserver(align).observe(frame);
   arriveFromUrl();
+  $('bun-launch').addEventListener('click', openBunRun);
+  $('bun-bakery-start').addEventListener('click', openBunRun);
+  if (new URL(location.href).searchParams.get('lesson') === 'bun-run') openBunRun();
 })();

@@ -1,0 +1,11 @@
+Bellflower Bun Run · release 114
+Local build and quality gate: python3 build.py && python3 proof/quality.py
+PASS 24 foundation quests and 52 rounds, embedded curriculum, local assets and article links.
+
+Local browser acceptance: proof/bellflower.cjs
+PASS 1120 × 820 and 375 × 812. Started at the town welcome, read the learning goal, attempted to interact with an empty bag, visited the wrong desk, exhausted a budget, retried the order, walked all five runs, restored a forwarding slip after reload, crossed Willow Footbridge and referred a missing address to the baker. Verified keyboard movement and E on desktop and touch controls on mobile.
+PASS Four signed street orders and one open investigation. The inspector withholds the seal before three required comparisons and after an incorrect claim. A correct claim unlocks an original downloadable WebP and JSON record that survive reload.
+PASS Downloaded Node program reproduced the browser traces. At three calls the feedback courier earns six signatures and two case numbers in 22 calls over eight fixture orders. A first-address-only courier earns two signatures; a printed school route earns one.
+PASS Leaving the quest restores ordinary bakery entry. Unit 6 opens the quest, and field letter 114 has an interactive five-stage diagram.
+PASS Screenshots reviewed with the desktop film and phone map, ledger and reward. H.264 recording is 1120 × 820.
+Regression checks passed for the initial town experience, request commissions, 13 units and 78 core practice stops, all four districts, three bridges, six dungeon floors, 293 map entries, 29 course trails and 114 field letters.

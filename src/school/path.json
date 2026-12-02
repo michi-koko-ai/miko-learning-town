@@ -1799,6 +1799,18 @@
       "type": "video",
       "url": "https://www.youtube.com/watch?v=gsS9RPWiSvY",
       "learn": "Sketch the replay buffer beside the learner and locate the step that changes the weights."
+    },
+    "inner_monologue": {
+      "title": "Inner Monologue · Huang et al.",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2207.05608",
+      "learn": "Identify the signal that lets a planner revise an action after a failed attempt."
+    },
+    "inner_monologue_video": {
+      "title": "Inner Monologue · authors’ robot demonstrations",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=0sJjdxn5kcI",
+      "learn": "Use the tabletop and kitchen examples to distinguish success detection from an instruction or a scene description."
     }
   },
   "units": [
@@ -1873,7 +1885,9 @@
         "minamo_silver",
         "karakuri_track",
         "karakuri_fading",
-        "daruma_uci"
+        "daruma_uci",
+        "inner_monologue",
+        "inner_monologue_video"
       ],
       "labs": [
         {
@@ -1944,7 +1958,11 @@
       "question": "When does a job need a model, a fixed recipe or an agent?",
       "electives": [
         "school.html#first-agent"
-      ]
+      ],
+      "streetPractice": {
+        "title": "Carry a bun through town and revise the delivery plan",
+        "url": "walk.html?lesson=bun-run"
+      }
     },
     {
       "id": "route-02",
@@ -2510,7 +2528,9 @@
         "depot_saycan",
         "depot_google",
         "depot_talk",
-        "depot_post"
+        "depot_post",
+        "inner_monologue",
+        "inner_monologue_video"
       ],
       "reading": {
         "source": "react",
@@ -2544,7 +2564,11 @@
         "dome.html#gears",
         "dome.html#fog",
         "dome.html#comet"
-      ]
+      ],
+      "streetPractice": {
+        "title": "Carry a bun through town and revise the delivery plan",
+        "url": "walk.html?lesson=bun-run"
+      }
     },
     {
       "id": "route-07",

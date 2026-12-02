@@ -1,0 +1,25 @@
+{
+  "example": "A keeper moves from Taiyaki School to the Bell Archive while Koko carries order B03.",
+  "stages": [
+    {
+      "label": "Set the goal",
+      "detail": "One keeper must sign for the bun. The runtime begins order B03 with five available tool calls."
+    },
+    {
+      "label": "Pick up",
+      "detail": "The bakery tool issues slip r1 for Taiyaki School. The courier proposes offering the bun there."
+    },
+    {
+      "label": "Read the reply",
+      "detail": "At the school, offer returns a revised slip. The archive is now authorized. The bun stays in the bag."
+    },
+    {
+      "label": "Revise the plan",
+      "detail": "The runtime preserves r2. The harness can present this order at the archive after Koko walks to its door."
+    },
+    {
+      "label": "Check the outcome",
+      "detail": "The archive signs B03-R2. A smudged slip on B05 instead opens B05-HELP and leaves the delivery unresolved."
+    }
+  ]
+}
