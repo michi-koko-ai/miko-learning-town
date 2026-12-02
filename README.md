@@ -8,6 +8,8 @@
 
 [Trace Koko’s first agent on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Tap Model, Harness, Tool or Runtime, then swap the register slip. Follow the exact lookup, clue, next move and saved case for each outcome. [Watch the opening](proof/first-look.mp4).
 
+[Make Michi’s sugar-star recipe executable](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/konpeito.html%23shop). Build a program from tiles, catch a rounding mistake on a second order, and ask for a missing head count. [Read the program-aided reasoning field letter](https://michi-koko-ai.github.io/miko-learning-town/field-note-148.html).
+
 [Catch the ink spirits at Terakoya Chalk House](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/terakoya.html%23house). Meet four parts of an agent, diagnose a new case and recover Koko’s umbrella after a shift change. [Read how Koko’s tutoring agent chooses the next case](https://michi-koko-ai.github.io/miko-learning-town/field-note-147.html).
 
 [Join Michi and Koko at Nagashi Noodle Flume](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/nagashi.html%23flume). Wire four tool inputs, race a streaming plan and fix the topping branch when the broth spirit empties a shelf. [Field letter and sources](field-notes/146-two-cooks-one-bowl.md) · [Watch the kitchen](proof/nagashi.mp4).

@@ -1,0 +1,22 @@
+Konpeitō Counting House · Field Letter 148
+December 2, 2026
+
+Local acceptance
+
+Bakery Lane and the earned reward in Terakoya Chalk House lead to the new door. It appears in the beginner tool-agent and expert coding-agent units. The first screen names the learning goal and asks whether nine sweets can serve four guests who want three each. Five playable floors lead to the Sugar-Star Abacus and an editable kitchen. The curriculum contains thirteen units, 78 core stops, 421 distinct research URLs and 320 exact lesson doors.
+
+python3 build.py, python3 proof/quality.py, node --check dist/konpeito.mjs, node proof/konpeito-engine.mjs and git diff --check passed. The independent inventory simulation bought a new whole bag only when the next guest needed a candy and the loose stock was empty. The interpreter agreed with it on all 8,320 studio orders. Tests compared instruction traces, minimum whole bags, type errors before execution, literal overfitting, missing, zero and confirmed attendance, oversized counts and invalid bag sizes. The Comet duel conserved stock through every individual move and survived state serialization in two guest orders. A shortcut that ignores attendance passed all three rehearsal tickets and missed four servings on a seven-guest ticket. Four downloaded-module CLI modes ran from a new symlink.
+
+The Playwright suite used desktop keyboard and drag-and-drop at 1120×820 and phone touch at 375×812. It checked the town and expert-course entrances, opened the nine-star example, exposed a hard-coded twelve on a second ticket, repaired an ill-typed addition, compared four- and five-guest plans, poured exactly three stars into the last tray, resumed an interrupted duel, and retained the two spare stars. Editing a stamped recipe cleared its order stamps. The suite completed three orders, asked for a missing count, reloaded confirmed replies of both five and seven, held an unanswered ticket without a receipt and restored the earned reward. The phone run built Comet’s shortcut from scratch, earned three rehearsal stamps, challenged it with seven guests and repaired the program while preserving the observed head count. It also checked the download, illustrated letter, resolved return route, horizontal fit and first-party browser errors.
+
+The local town survey reached all 320 lesson doors with purpose, examples, study units and return tickets. Six additional browser suites passed for the parcel desk, school, streets and dungeon, first look, first turn and Terakoya. Twenty game screenshots and a 16.64-second 1120×820 H.264 demo accompany this record. Desktop arrival, mobile duel and shortcut results, and frames from the final recording were visually inspected.
+
+Research
+
+The sources include Gao and colleagues’ PAL paper and examples, Chen and colleagues’ Program of Thoughts paper, Hugging Face’s course and engineering article, and an interview with PAL coauthors Aman Madaan and Shuyan Zhou. Public oEmbed metadata confirmed the Data Skeptic recording. Shunyu Yao’s original ReAct post was checked against public oEmbed text and author metadata. In the classroom, model proposals are scripted. The typed instruction set, stock allocation, counterexamples, conversational branch and downloadable interpreter execute locally.
+
+Art
+
+The built-in image generation tool produced dist/assets/konpeito-shop.webp, 1080×720. Generation prompt follows.
+
+Original, exquisitely detailed Japanese children's anime picture-book illustration, landscape 3:2. Interior of an old Kyoto konpeito sugar candy counting shop at the summer festival, turquoise timber shelves and a vermilion awning, cream paper lantern. Michi the calico cat with orange neckerchief slides pink mint and yellow spiky star-shaped konpeito sweets down a polished wooden chute into shallow bamboo trays. Koko the gray tabby cat with green neckerchief checks little paper bags beside a huge wooden soroban with jade beads. A single fluffy tiny golden star candy spirit rides the chute laughing. Two real cute cat faces and both scarves clearly visible, faces centrally framed; hand-painted gouache and fine warm ink on paper, confectionery pinks, antique jade, sunlit apricot. Deliberate elegant composition, inviting playable anime festival scene with an open shopfront showing lanterns and a bridge. No letters or numbers, no logos, no diagram or UI elements.

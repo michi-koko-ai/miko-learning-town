@@ -2920,5 +2920,15 @@
     "mechanism": "Choose the chalk responsible for each job. The harness checks the ticket, the rack reader returns its entry, and the runtime restores that observation for a fresh worker.",
     "example": "Send U4 through the permission check. Read Bridge rack, store that result, and use the saved slip to collect the umbrella after reopening.",
     "transfer": "A support agent can propose looking up a parcel, check who may see it, fetch the current scan and resume the same case after a worker changes."
+  },
+  "konpeito.html#shop": {
+    "name": "Konpeitō Counting House",
+    "area": "Bell Bakery",
+    "level": 0,
+    "goal": "Turn a request into an executable program and test whether the result satisfies the actual order.",
+    "problem": "A plausible guess leaves a guest without sugar stars. A program can also run successfully while buying too few bags.",
+    "mechanism": "A harness checks the tile types. An interpreter computes from ticket values. Pack the trays, vary the guest count, and ask for any missing input.",
+    "example": "Five guests need fifteen stars. Two in the pantry leave thirteen to buy. Three five-star bags cover the order and leave two spare stars.",
+    "transfer": "A fulfillment assistant can calculate shipping boxes from confirmed item counts, check capacity on another order and ask for a missing quantity before quoting."
   }
 }

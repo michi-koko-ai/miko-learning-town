@@ -2615,6 +2615,30 @@
       "type": "paper",
       "url": "https://research-portal.uu.nl/ws/files/269108220/1-s2.0-S0959475225001203-main.pdf",
       "learn": "Compare predicting the next step and receiving feedback with restudying a worked example."
+    },
+    "sugar_pal": {
+      "title": "Gao et al. · PAL: Program-aided Language Models",
+      "type": "paper",
+      "url": "https://proceedings.mlr.press/v202/gao23f.html",
+      "learn": "Identify what the language model generates and what an interpreter computes."
+    },
+    "sugar_examples": {
+      "title": "PAL authors · Worked programs",
+      "type": "author examples",
+      "url": "https://reasonwithpal.com/",
+      "learn": "Change the inputs to one program and trace its return value."
+    },
+    "sugar_pot": {
+      "title": "Chen et al. · Program of Thoughts prompting",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2211.12588",
+      "learn": "Compare translating a numerical problem with executing the translated operations."
+    },
+    "sugar_talk": {
+      "title": "Aman Madaan and Shuyan Zhou · Program Aided Language Models",
+      "type": "author interview",
+      "url": "https://www.youtube.com/watch?v=QQLI0cAR0Ds",
+      "learn": "Hear two PAL coauthors discuss arithmetic tasks and evaluating generated programs."
     }
   },
   "units": [
@@ -2887,7 +2911,10 @@
         "inari_course",
         "inari_talk",
         "nafuda_bfcl",
-        "nafuda_multiturn"
+        "nafuda_multiturn",
+        "sugar_pal",
+        "sugar_examples",
+        "sugar_talk"
       ],
       "reading": {
         "source": "anthropic_tools",
@@ -2897,6 +2924,10 @@
         {
           "url": "nafuda.html#booth",
           "title": "Build a two-dock search tool and run the Nafuda timetable window"
+        },
+        {
+          "url": "konpeito.html#shop",
+          "title": "Build a program that fills every sugar-star tray"
         },
         {
           "url": "cascade.html#shop",
@@ -4458,12 +4489,19 @@
         "shiori_pi",
         "shiori_claude",
         "postmark_checklist",
-        "postmark_talk"
+        "postmark_talk",
+        "sugar_pal",
+        "sugar_pot",
+        "hf_code_agents"
       ],
       "labs": [
         {
           "url": "forge.html#gate",
           "title": "Spend twelve lanterns in Tanuki Patch Forge"
+        },
+        {
+          "url": "konpeito.html#shop",
+          "title": "Test a runnable recipe against a counterexample and a missing fact"
         },
         {
           "url": "moonvault.html#door",

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#22483e" />
+    <title>Konpeitō Counting House · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="konpeito.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=148"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="konpeito.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#counter">Skip to the orders</a>
+    <header>
+      <nav>
+        <a class="brand" href="walk.html"
+          ><img src="assets/paw.png" alt="" />Miko Town</a
+        ><a data-study-return href="school.html#unit/route-02"
+          >Tool-agent course</a
+        ><a href="terakoya.html#house">Chalk house</a>
+      </nav>
+      <script>
+        if (new URLSearchParams(location.search).get("study") === "route-12") {
+          const a = document.querySelector("[data-study-return]");
+          a.href = "school.html#unit/route-12";
+          a.textContent = "Coding-agent course";
+        }
+      </script>
+    </header>
+    <main id="shop">
+      <section class="hero">
+        <div>
+          <p class="over">Bakery Lane · Program-aided reasoning</p>
+          <h1>
+            Konpeitō<br />
+            Counting House
+          </h1>
+          <p class="lead">
+            Four guests want three sugar stars each. Michi’s first guess is
+            nine. Will every guest get a full tray?
+          </p>
+          <p>
+            <strong>You’ll learn</strong> how a model can propose a program, how
+            a harness checks it, and why running it on a second order can reveal
+            a mistake.
+          </p>
+          <a class="primary" href="#counter">Open the sugar chute ↓</a>
+        </div>
+        <img
+          src="assets/konpeito-shop.webp"
+          width="1080"
+          height="720"
+          alt="Michi pours pastel sugar stars down a wooden chute. Koko holds a candy bag beside a jade abacus while a golden sugar spirit slides past."
+        />
+      </section>
+      <section id="counter" aria-labelledby="room-title">
+        <div class="awning" aria-hidden="true"></div>
+        <div class="pad">
+          <div class="bar">
+            <p class="over" id="floor">Floor 1 of 5</p>
+            <span id="progress"></span>
+          </div>
+          <h2 id="room-title" tabindex="-1">Fill a tray for every guest</h2>
+          <p id="task">
+            A language model can suggest multiplying the guest count by the
+            sweets per guest. Try building that recipe and running it on the
+            order.
+          </p>
+          <div id="board"></div>
+          <div id="report" aria-live="polite"></div>
+          <div id="next"></div>
+        </div>
+      </section>
+      <section class="lesson">
+        <h2>Where the program fits</h2>
+        <ol class="flow">
+          <li><b>Model</b>Turns Koko’s request into a candidate recipe.</li>
+          <li>
+            <b>Harness</b>Checks the tiles and their units before running them.
+          </li>
+          <li>
+            <b>Interpreter</b>Executes each instruction using today’s ticket.
+          </li>
+          <li>
+            <b>Agent’s next move</b>Check the trays, fix the recipe, ask for a
+            missing fact, or stop.
+          </li>
+        </ol>
+        <p>
+          With four guests and three stars each, the recipe returns twelve. With
+          five guests it returns fifteen. A tile that always says “12” looks
+          right on the first order. The second order exposes it.
+        </p>
+        <p>
+          The proposals in this shop are scripted. The ticket reads, program
+          execution and packing checks run on your device.
+        </p>
+      </section>
+      <section class="reading">
+        <h2>From the counter to code</h2>
+        <p>
+          <a href="field-note-148.html">Open the illustrated field letter</a> ·
+          <a href="https://proceedings.mlr.press/v202/gao23f.html"
+            >Read the PAL paper</a
+          >
+          ·
+          <a
+            href="https://huggingface.co/learn/agents-course/en/unit2/smolagents/code_agents"
+            >Try the Hugging Face code-agent course</a
+          >
+        </p>
+        <p>
+          <a download href="examples/konpeito.mjs"
+            >Download the JavaScript interpreter</a
+          >
+          · <a href="school.html#roadmap">Explore the curriculum</a>
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

@@ -494,5 +494,9 @@
   "terakoya.html": {
     "problem": "Koko needs her umbrella back, but the model has only yesterday’s shelf and the night worker is leaving.",
     "transfer": "A support agent can propose looking up a parcel, check who may see it, fetch the current scan and resume the same case after a worker changes."
+  },
+  "konpeito.html": {
+    "problem": "A plausible guess leaves a guest without sugar stars. A program can also run successfully while buying too few bags.",
+    "transfer": "A fulfillment assistant can calculate shipping boxes from confirmed item counts, check capacity on another order and ask for a missing quantity before quoting."
   }
 }

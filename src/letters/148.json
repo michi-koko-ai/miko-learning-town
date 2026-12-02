@@ -1,0 +1,9 @@
+{
+  "example":"Five dancers need three sugar stars each. Two are in the pantry. Why do two executable bag recipes disagree?",
+  "stages":[
+    {"label":"Translate the order","detail":"Michi’s recipe reads the guest count and the stars per guest. Multiplying five by three gives fifteen stars. A literal twelve would only fit the earlier order."},
+    {"label":"Check and execute","detail":"The harness checks tile types first. The interpreter subtracts two pantry stars, clamping the shortage at zero. Thirteen stars still need to be bought."},
+    {"label":"Pack the actual trays","detail":"Two five-star bags cover ten missing stars. The fifth dancer’s three star slots stay empty. Three bags cover all thirteen and leave two spare stars. On four guests both recipes had passed."},
+    {"label":"Get a missing input","detail":"If attendance is blank, the runtime cannot finish. Ask the organizer, run the same recipe on the confirmed head count, or hold the unsigned order if attendance is still unknown."}
+  ]
+}
