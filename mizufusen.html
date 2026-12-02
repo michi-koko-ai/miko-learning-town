@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#174c5b" />
+    <title>Mizufusen Balloon Pool · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="mizufusen.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=178"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="mizufusen.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html#at/mizufusen.html%23stall"
+        ><img src="assets/paw.png" alt="" /> Miko Town</a
+      >
+      <nav>
+        <a href="sensu.html#shop">Fan shop</a
+        ><a data-study-return href="school.html#unit/route-06"
+          >Planning lessons</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="hero" id="stall">
+        <img
+          src="assets/mizufusen-pool.webp"
+          alt="Michi dips a paper hook into a summer festival pool. Koko lifts a striped water balloon while a little axolotl watches."
+        />
+        <div>
+          <p class="label">Willow Quarter · Online learning</p>
+          <h1>Mizufusen<br />Balloon Pool</h1>
+          <p>
+            Koko has two tries. Should she take the familiar hook or spend one
+            try learning how well a new hook works?
+          </p>
+          <p>
+            <b
+              >You’ll learn how an agent chooses a tool while learning from its
+              results.</b
+            >
+            Make a catch, plan for a miss, then dispatch a ferry agent with the
+            same problem.
+          </p>
+          <a class="go" href="#pond">Fish with Michi ↓</a>
+        </div>
+      </section>
+      <section class="card" id="pond">
+        <p class="label">First catch · Explore or use what you know</p>
+        <h2>Pick a hook. Tap a balloon.</h2>
+        <p>
+          Cotton catches 55% of the time. Reed has a fixed chance for this
+          visit, but you don’t know it. Before seeing a catch, every reed
+          success rate from 0 to 1 is equally plausible. Each try reveals only
+          the chosen hook’s result.
+        </p>
+        <fieldset id="net" disabled>
+          <legend>Michi’s hook basket</legend>
+          <div class="hooks">
+            <button data-hook="0" type="button" aria-pressed="true">
+              Cotton hook <small>Known · 55%</small></button
+            ><button data-hook="1" type="button" aria-pressed="false">
+              Reed hook <small id="reed-label">Estimate · 50%</small>
+            </button>
+          </div>
+          <div class="water" id="water" aria-label="Festival pool">
+            <span aria-hidden="true" class="wave w1"></span
+            ><span aria-hidden="true" class="wave w2"></span
+            ><button
+              class="balloon plum"
+              data-bob="0"
+              type="button"
+              aria-label="Cast at the plum balloon"
+            >
+              <i aria-hidden="true"></i></button
+            ><button
+              class="balloon lemon"
+              data-bob="1"
+              type="button"
+              aria-label="Cast at the lemon balloon"
+            >
+              <i aria-hidden="true"></i></button
+            ><button
+              class="balloon sky"
+              data-bob="2"
+              type="button"
+              aria-label="Cast at the sky balloon"
+            >
+              <i aria-hidden="true"></i>
+            </button>
+          </div>
+        </fieldset>
+        <p id="pool-count" class="tag">Two tries left</p>
+        <p id="pool-result" role="status" class="receipt">
+          The balloon color is yours to choose. The hook determines the catch
+          chance.
+        </p>
+        <div class="controls">
+          <button id="again" disabled>Replay this water</button
+          ><button id="fresh" disabled>Visit a new pool</button>
+        </div>
+        <details id="math">
+          <summary>Why would the best first hook change?</summary>
+          <p>
+            On the last try, cotton’s 55% beats reed’s 50%. With two tries, reed
+            can tell you which hook to use next. A catch moves its estimate to
+            2/3. A slip moves it to 1/3. Use reed again after a catch and cotton
+            after a slip.
+          </p>
+          <ol class="flow">
+            <li><b>Start with reed</b>First catch chance ½.</li>
+            <li>
+              <b>Read the result</b>Catch → reed at ⅔. Slip → cotton at 0.55.
+            </li>
+            <li>
+              <b>Count both tries</b>½ + ½ × ⅔ + ½ × 0.55 = 133/120 expected
+              catches. Cotton first gives 11/10.
+            </li>
+          </ol>
+          <p>
+            The difference is just 1/120 of a catch on average. Both plans can
+            win a single round.
+          </p>
+        </details>
+      </section>
+      <section class="card" id="grotto">
+        <p class="label">Festival dungeon · Three pools</p>
+        <h2>Raise the moon lantern</h2>
+        <p>
+          Give each water spirit a plan before it draws a balloon. A turn can
+          end in a catch or a slip. Set a hook for each possible branch to earn
+          the spirit’s light.
+        </p>
+        <nav id="rooms" class="rooms" aria-label="Grotto floors">
+          <button data-room="0" disabled>
+            <i></i><b>Bubble Snail</b><small>One try</small></button
+          ><button data-room="1" disabled>
+            <i></i><b>Ribbon Newt</b><small>Two tries</small></button
+          ><button data-room="2" disabled>
+            <i></i><b>Moon Axolotl</b><small>Three tries</small>
+          </button>
+        </nav>
+        <h3 id="floor-title" tabindex="-1">Bubble Snail’s pool</h3>
+        <p id="floor-spec">
+          One try, one familiar cotton hook and one untested reed hook.
+        </p>
+        <p id="prior-note">
+          Catch and slip counts affect only an uncertain hook. A Beta(1, 1)
+          starts with one unit on each side. Add one to the first number after a
+          catch or to the second after a slip. Divide the first number by their
+          sum for the next catch estimate.
+        </p>
+        <div id="tree" class="tree" aria-label="Your decision tree"></div>
+        <div class="controls">
+          <button id="test-tree" disabled>Light the branches</button
+          ><button id="deeper" hidden>Swim down a floor ↓</button>
+        </div>
+        <p class="receipt" id="tree-result" role="status">
+          Aim for the most expected catches across all possible paths.
+        </p>
+        <p class="award" id="moon" hidden>
+          ☾ Moon-bubble lantern · All three spirits are swimming beside you.
+        </p>
+        <button id="redo" hidden>Play the grotto again</button>
+        <div class="pilot">
+          <h3>Let your plan steer a ferry agent</h3>
+          <p>
+            Send the hooks you set above to two ferry readers with the same
+            reliability assumptions. Cotton calls the buoy register. Reed calls
+            the dock runner. Follow the catch branch for a verified answer and
+            the slip branch for a stale reply.
+          </p>
+          <div class="controls">
+            <button id="pilot" disabled>Run my branch program</button
+            ><button id="pilot-day" hidden>Cross with another crew</button>
+          </div>
+          <ol id="crossing" aria-live="polite"></ol>
+          <p id="pilot-files" hidden>
+            <button id="plan-download">Download my branch program</button> ·
+            <a href="examples/mizufusen_exact.py" download>Python plan grader</a
+            >. Run
+            <code>python3 mizufusen_exact.py mizufusen-plan.json</code> to
+            compare your program with every possible plan in the room.
+          </p>
+        </div>
+      </section>
+      <section class="card" id="ferry">
+        <p class="label">Advanced workshop · Tool selection</p>
+        <h2>Put a ferry agent on shift</h2>
+        <p>
+          Here a small routing program plays the agent’s decision-making role.
+          You can run every tool call locally. A language-model assistant could
+          use the same router inside its harness to select a source before
+          composing a reply.
+        </p>
+        <p>
+          The agent must answer “Which gate today?” Two local tools read ferry
+          notices. A lookup can return a current or an old edition. Ask one tool
+          per guest. The harness checks the ticket and edition, then the runtime
+          keeps the result for the next decision.
+        </p>
+        <ol class="flow">
+          <li>
+            <b>Agent picks</b>Use past verified lookups to choose one reader.
+          </li>
+          <li>
+            <b>Tool replies</b>Get a ticket, edition and gate from that reader.
+          </li>
+          <li>
+            <b>Harness checks</b>Give directions for a current match. Ask the
+            harbor master if it is stale.
+          </li>
+          <li>
+            <b>Runtime learns</b>Count the verified success or failure only for
+            the called tool.
+          </li>
+        </ol>
+        <fieldset id="router" disabled>
+          <legend>Run the dispatch desk</legend>
+          <div class="settings">
+            <label
+              >Tool-selection policy<select id="policy">
+                <option value="greedy">Best catch rate</option>
+                <option value="ucb">Upper confidence bound</option>
+                <option value="window">Recent-window UCB</option>
+                <option value="posterior">Thompson sampling</option>
+              </select></label
+            ><label
+              >Harbor conditions<select id="weather">
+                <option value="calm">Calm all shift</option>
+                <option value="turning">Tide changes after 40 guests</option>
+              </select></label
+            >
+          </div>
+          <p id="method"></p>
+          <small
+            >Changing policy or tide starts the shift again on the same
+            day.</small
+          >
+          <div class="controls">
+            <button id="one">Send one guest</button
+            ><button id="all">Finish 80 guests</button
+            ><button id="day">Try a new day</button>
+          </div>
+        </fieldset>
+        <p class="tag" id="shift-count">0 of 80 guests</p>
+        <div class="receipt" id="shift-result" role="status">
+          Send a guest to see which tool runs and which observation comes back.
+        </div>
+        <div id="timeline" aria-label="Tool calls in arrival order"></div>
+        <label id="inspect-label" hidden
+          >Inspect guest
+          <select id="inspect"></select
+        ></label>
+        <ol class="flow" id="trace" hidden></ol>
+        <p id="pack" hidden>
+          <button id="download">Download my shift</button> ·
+          <a href="examples/mizufusen.mjs" download
+            >Get the native JavaScript router</a
+          >. Run <code>node mizufusen.mjs mizufusen-shift.json</code> beside
+          both files.
+        </p>
+        <h3>Race four agents on matching days</h3>
+        <p>
+          All four face the same 64 festival days and the same potential tool
+          outcomes on each guest. The scorekeeper knows the simulated rates.
+          Each router sees its own receipts.
+        </p>
+        <button id="race" disabled>Race 64 days</button>
+        <div id="ranking" role="status"></div>
+        <p>
+          Expected lost answers sums the difference between the best tool’s
+          success chance and the chosen tool’s chance on each guest. It can
+          differ from the count of actual missed ferries.
+        </p>
+      </section>
+      <section class="card">
+        <h2>Try it on another job</h2>
+        <p>
+          A support agent can route a ticket to a fast index or a slower carrier
+          lookup. Here we valued each correct answer equally and charged each
+          tool one turn. If one lookup costs more or changes the world, include
+          that cost or effect before adopting the policy.
+        </p>
+        <a href="field-note-178.html"
+          >Read the worked examples, course and papers →</a
+        >
+        ·
+        <a href="lantern.html#duel"
+          >Evaluate an older agent from logged tickets</a
+        >
+        ·
+        <a href="walk.html#at/mizufusen.html%23stall"
+          >Return to Willow Quarter</a
+        >
+      </section>
+      <noscript
+        ><p>
+          The worked example and field letter can be read with JavaScript turned
+          off. Enable JavaScript to fish.
+        </p></noscript
+      >
+    </main>
+  </body>
+</html>
