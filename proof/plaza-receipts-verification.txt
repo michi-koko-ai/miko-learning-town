@@ -24,3 +24,9 @@ Post: dispatch independent routes together; on the third shift try to send Sun b
 Cross-check all nine desktop shifts and one shift in each room on mobile. Make incorrect and correct predictions, reload the completed reviews, verify stamp counts, and compare the JSON download with the stored browser receipt.
 Check a pre-existing passport, damaged receipt, long interaction log and two tabs reviewing different shifts.
 Screenshots show the opening, bakery and three room cases. The H.264 walkthrough covers the opening and all three rooms.
+
+Public acceptance
+GitHub Pages reported built at 52f636efd5412fef2de7e439735b6f427f06b3bd, from source 4f83ac81d1ee14bdf8b84a6b4fb0af94b35f477e. All twelve changed site files matched the locally tested SHA-256 contents.
+The live receipt suite passed nine desktop shifts, three touch shifts, JSON export, immutable original outcomes, individually saved reviews, legacy passports, truncated logs and a stale second tab.
+The public opening, first-agent school and curriculum-reward suites passed on desktop and phone. All 78 core lesson handoffs matched their curriculum order.
+An additional browser sweep opened all 298 public lesson destinations, checked their worked examples and study links, and checked their return tickets and first-party responses.
