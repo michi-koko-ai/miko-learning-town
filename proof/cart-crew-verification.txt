@@ -9,3 +9,12 @@ PASS proof/school.cjs --live at the local town. Checked the opening lesson, all 
 PASS proof/orchard.cjs --live at the local town. Original handoff, parallel crew and provenance outings remained playable. Their badges appeared beside the unearned cart destination in the journey catalog.
 PASS Desktop and mobile screenshots inspected. H.264 demo reviewed at 1180×850, 16.48 seconds, including both crews, a counterfactual comparison, the policy trainer and the illustrated field letter.
 PASS All 300 local town learning doors rendered their expected lesson, worked example, study unit and return ticket, with no first-party browser or HTTP errors.
+
+Public release
+Source 3b2c21527518083cbe868eb2f59790a58400f32a
+Pages a408d60e684ecbdda1b5a10ac0cfbfad93bef0d2
+GitHub Pages reported built for this Pages commit with no error. The SHA-256 digests of all 19 changed hosted files matched the local release.
+PASS proof/cart-crew.cjs --live. Public 1180×850 keyboard and 375×812 touch playthroughs covered the three shifts, original and hypothetical crews, expert bag swap, eight trainer updates, saved progress, replay and passport, school/street routes and source letter.
+PASS proof/orchard.cjs --live. The existing public handoff, parallel-crew and provenance outings passed, including independent receipts, persisted progress and touch navigation.
+PASS proof/school.cjs --live. The public first-agent workbench, four levels, all 78 core stops in 13 units, linked labs, primary-source library and source-code download passed. The course indexes 313 distinct source URLs.
+PASS All 300 public lesson destinations, study-unit links, worked examples and return tickets. Every destination passed with zero first-party HTTP or browser errors on its verified visit.
