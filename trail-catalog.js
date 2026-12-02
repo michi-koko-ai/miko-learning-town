@@ -370,6 +370,8 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Komon Sorting House', 'Active learning, committee disagreement and agent routing', 'Willow Quarter', 1,
+      ['Evaluation', 'Planning'], 'komon.html#house', () => raw('miko-komon-feather-v1') === true);
     add('Hotaru Apprentice Dojo', 'Learning a policy from demonstrations', 'Bakery Lane', 0,
       ['Foundations', 'Evaluation'], 'ferry-dojo.html#school', () => raw('miko-ferry-dojo-moth-v1') === true);
     add('Hotaru Ferry School', 'Dependent tool calls, runtime evidence and handoff', 'Bakery Lane', 0,
