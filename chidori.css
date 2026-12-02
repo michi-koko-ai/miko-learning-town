@@ -1,0 +1,393 @@
+:root {
+  font:
+    16px/1.5 "Atkinson Hyperlegible Next",
+    system-ui,
+    sans-serif;
+  color: #263e41;
+  background: #fff5dd;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  max-width: 1090px;
+  margin: auto;
+  padding: 1.1rem;
+}
+h1,
+h2,
+p {
+  margin: 0.3rem 0 0.7rem;
+}
+h1,
+h2 {
+  font-family: Georgia, serif;
+  color: #674722;
+}
+h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+button {
+  background: #fff5d8;
+  color: #263e41;
+  border: 1.5px solid #527377;
+  border-radius: 0.65rem;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 3px solid #8e3552;
+  outline-offset: 2px;
+}
+button[aria-current] {
+  background: #174f50;
+  color: white;
+}
+button:hover {
+  border-color: #773a47;
+}
+button:disabled {
+  cursor: default;
+}
+.panel button:disabled {
+  opacity: 0.58;
+}
+header p {
+  max-width: 73ch;
+}
+.job {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #6c5239;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.basin {
+  position: relative;
+  aspect-ratio: 3/2;
+  background: #b1e4df url("assets/chidori-tide-bridges.webp") center/cover;
+  border: 2px solid #477c77;
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+.basin canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stop {
+  position: absolute;
+  transform: translate(-50%, -10%);
+  padding: 0.12rem 0.38rem;
+  min-height: 27px;
+  font-weight: bold;
+  font-size: clamp(0.72rem, 2vw, 0.9rem);
+  background: #fff6dcf7;
+  box-shadow: 0 2px 2px #315c5860;
+}
+.sprite {
+  position: absolute;
+  width: 11%;
+  aspect-ratio: 1;
+  background: url("assets/koko-idle.webp") left top/400% 100% no-repeat;
+  pointer-events: none;
+  transform: translate(-50%, -95%);
+  transition:
+    left 0.5s,
+    top 0.5s;
+  z-index: 1;
+}
+.panel,
+.log {
+  background: #fffcef;
+  border: 1px solid #d9c599;
+  border-radius: 1rem;
+  padding: 1rem;
+}
+.panel .acts {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.log {
+  margin-top: 0.8rem;
+}
+.step {
+  color: #8b462f;
+  font-size: 0.82rem;
+  font-weight: bold;
+}
+#result {
+  color: #623434;
+  min-height: 2.5em;
+}
+.route {
+  font-weight: bold;
+  color: #18534a;
+}
+#advance {
+  background: #245d53;
+  color: #fff;
+}
+button[hidden] {
+  display: none;
+}
+details summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+@media (max-width: 680px) {
+  body {
+    padding: 0.65rem;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    padding: 0.7rem;
+  }
+  .stop {
+    padding: 0 0.21rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sprite {
+    transition: none;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+a {
+  color: #275956;
+  text-underline-offset: 3px;
+}
+nav,
+.row,
+.pickers,
+.actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+nav {
+  margin-bottom: 0.7rem;
+}
+nav a,
+.paperlink {
+  padding: 0.28rem 0.45rem;
+}
+nav img {
+  width: 1.5rem;
+  vertical-align: middle;
+}
+h3 {
+  margin: 0.6rem 0 0.3rem;
+}
+fieldset {
+  border: 1px solid #d0c3ab;
+  border-radius: 0.6rem;
+  margin: 0.5rem 0;
+  padding: 0.45rem;
+}
+.pickers button,
+.row button {
+  font-size: 0.89rem;
+  padding: 0.36rem 0.48rem;
+}
+.pickers button[aria-pressed="true"],
+.row button[aria-pressed="true"],
+.levels [aria-current] {
+  background: #234e4a;
+  color: #fff;
+}
+.levels button {
+  font-size: 0.89rem;
+}
+.stop[data-glow="true"] {
+  background: #ffe287;
+  border-color: #795019;
+  box-shadow: 0 0 0.55rem 0.18rem #fff0a0;
+}
+.stop[data-mark="true"] {
+  background: #453658;
+  color: #fff;
+  border: 2px dashed #fbd6ff;
+}
+.stop[aria-current="location"] {
+  background: #174f50;
+  color: #fff;
+}
+.stop:disabled {
+  color: inherit;
+}
+.stop[data-mark="true"]:disabled {
+  color: #fff;
+}
+.sprite {
+  z-index: 1;
+}
+.guide {
+  position: absolute;
+  background: url("assets/michi-wave.webp") left center/400% 100% no-repeat;
+  width: 8%;
+  aspect-ratio: 1;
+  top: 3%;
+  left: 2%;
+  pointer-events: none;
+}
+.basin:has(.stop[data-mark="true"]) .guide {
+  filter: drop-shadow(0 0 4px #ffe396);
+}
+.flow {
+  padding-left: 1.4rem;
+}
+.flow li {
+  padding-left: 0.2rem;
+  margin: 0.25rem 0;
+}
+.badge {
+  font-weight: bold;
+  color: #654827;
+}
+.legend {
+  font-size: 0.84rem;
+  color: #32504b;
+}
+.stand {
+  font-size: 0.89rem;
+  border-left: 4px solid #b69354;
+  padding: 0.45rem 0.65rem;
+  background: #fff8d9;
+}
+.shift-action {
+  background: #245d53;
+  color: white;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #993858;
+  outline-offset: 3px;
+}
+main {
+  scroll-margin-top: 1rem;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 0.5rem;
+}
+.tiles section {
+  border: 1px solid #cbbfa2;
+  border-radius: 0.65rem;
+  padding: 0.45rem 0.65rem;
+  background: #fff8df;
+}
+.tiles p {
+  margin: 0.15rem 0;
+}
+.paperlink {
+  display: inline-block;
+}
+.litnames {
+  font-weight: bold;
+  color: #255347;
+}
+.after {
+  margin-top: 1.1rem;
+}
+.levels button:disabled {
+  opacity: 0.65;
+}
+.paperlink,
+nav a {
+  font-weight: 650;
+}
+.log > summary {
+  font-weight: bold;
+}
+#studio select {
+  padding: 0.45rem;
+}
+.notes {
+  max-width: 75ch;
+}
+.stop {
+  min-width: 2.15rem;
+}
+.levels [aria-current] {
+  border-color: #275953;
+}
+#message {
+  min-height: 1.8rem;
+  font-weight: 600;
+  color: #62423a;
+}
+#controls {
+  margin: 0.65rem 0;
+}
+#controls:empty {
+  margin: 0;
+}
+
+#spirit {
+  position: absolute;
+  left: 61%;
+  top: 28%;
+  width: 8.5%;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    ellipse at 36% 32%,
+    #fff0bd 8%,
+    #f5c8e9 45%,
+    #aa7ab6 92%
+  );
+  border: 2px solid #674b75;
+  border-radius: 50% 50% 38% 38%;
+  box-shadow: 0 0.2rem 0.6rem #5d41605c;
+  animation: spirit-bob 1.6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+#spirit::before,
+#spirit::after {
+  content: "";
+  position: absolute;
+  background: #352f50;
+  top: 39%;
+  width: 8%;
+  aspect-ratio: 0.7;
+  border-radius: 90%;
+}
+#spirit::before {
+  left: 27%;
+}
+#spirit::after {
+  right: 27%;
+}
+#spirit i {
+  position: absolute;
+  left: 39%;
+  top: 58%;
+  width: 22%;
+  height: 12%;
+  border-bottom: 2px solid #493c56;
+  border-radius: 50%;
+}
+@keyframes spirit-bob {
+  to {
+    transform: translateY(-18%) rotate(6deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #spirit {
+    animation: none;
+  }
+}

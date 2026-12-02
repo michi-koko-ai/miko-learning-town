@@ -379,3 +379,6 @@ summary {
 #counter {
   scroll-margin-top: 5rem;
 }
+
+.runtime-frame { border: 2px solid #9da986; border-radius: .8rem; background: #f6f6e9; padding: .6rem .8rem; }
+.runtime-frame > p { color: #344b3c; margin-top: 0; }
