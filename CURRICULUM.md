@@ -1,5 +1,7 @@
 # Miko Learning Town
 
+Start at [Koko’s Breakfast Counter](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter). Build one agent to answer from fresh stock. Change the guest and tray, then pick a model, workflow or agent for three other jobs. Each unit in the [course map](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) names the problem, skill, game and graduation check. [Research and course sequence](field-notes/157-two-coins-at-the-bakery.md).
+
 On your first visit, [take the four parcel-desk jobs](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=parcel-desk). Read a scan as the model, check the ticket as the harness, query a current record as the tool and reopen a file as the runtime. Each job links to a matching beginner lab. [Episode 142](field-notes/142-four-jobs-for-one-parcel.md).
 
 Start with [one complete agent turn](https://michi-koko-ai.github.io/miko-learning-town/first-turn.html#register). Koko needs today’s lunchbox. Take the register seat, decide what counts as success, inspect the allowed lookup and save the observation. Earn the three stamps by following a named keeper, asking about a blank slip and recognizing a signed return. Continue into the [beginner builder](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=workbench).

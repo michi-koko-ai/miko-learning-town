@@ -1,0 +1,27 @@
+# Two coins at the bakery
+
+Koko has two coins and a menu from yesterday. Before opening the bakery door, predict what a language model can tell her from that menu. What information would it need to answer her question about today? [Play the breakfast order](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter).
+
+## One model reply, one useful tool
+
+Koko asks whether she can afford a plum bun. The model can turn yesterday’s price into a sentence. Asking for a more confident sentence changes the wording. It still leaves today’s stock unknown. Give the program a goal, describe its tools to the model and let the model request the relevant tray. The harness checks the request, executes the tool and feeds the result back into the conversation. This is one of the loops studied in the Hugging Face course. ReAct investigates how actions can gather information that changes subsequent reasoning. [Hugging Face Agents Course, Unit 1](https://huggingface.co/learn/agents-course/en/unit1/what-are-agents) · [ReAct paper and examples](https://react-lm.github.io/) · [Shunyu Yao’s Berkeley lecture](https://www.youtube.com/watch?v=RM6ZArd2nVc).
+
+## One order, three endings
+
+Try each tray. Two plum buns at two coins fit Koko’s purse. With no sesame buns left, Michi can ask about a different shop. Three peach buns at four coins put the decision back with Koko, who authorized two coins. The same helper should give different answers. Each one names a fact the model obtained during the run. A real shopping assistant might also have permission to place an order. In this game the harness grants read access only. A purchase request produces a blocked receipt.
+
+## What happens when the clerk goes home?
+
+Hand over just the guest’s name. The next clerk cannot reconstruct the price. Now file the order and tray result together. Reload the game and ring the shift bell. The runtime reopens the saved case, and the next turn can answer from that observation. The example uses browser storage. A service can use a database-backed checkpointer for restartable runs. A stored observation can age while a worker is away. A service that actually promises current stock should recheck or enforce a freshness window. [LangGraph persistence documentation](https://docs.langchain.com/oss/python/langgraph/persistence) · [OpenAI’s explanation of the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/).
+
+## A curriculum you can play in order
+
+**Beginner · Units 1–3.** Learn what a model receives, what a tool can observe and how a harness returns that observation to the next turn. A fixed price check can also be programmed as a workflow. At the job board, decide between drafting a sign, printing paid-order labels and following an unfamiliar trail of parcel clues. To pass, point to the information that changed the next move. [Anthropic’s guide to workflows and agents](https://www.anthropic.com/research/building-effective-agents) · [Full Stack Deep Learning lecture on tool use and retrieval](https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/augmented-language-models/).
+
+**Intermediate · Units 4–7.** Keep an order across shifts, select the context needed for a turn and measure the effect of a proposed repair on fresh tickets. Compare the final booking with its action trace. Google and Kaggle’s sessions on memory and quality give two views of the same job. Andrew Ng’s Agentic AI course adds tool use, reflection and evaluation exercises. [Google and Kaggle course](https://www.kaggle.com/learn-guide/5-day-agents) · [DeepLearning.AI Agentic AI course](https://www.deeplearning.ai/courses/agentic-ai/) · [τ-bench research paper](https://arxiv.org/abs/2406.12045).
+
+**Advanced · Units 8–10.** Send orchard scouts along independent routes. Compare their work with one scout doing the whole job, account for the cost of combining results, then recover a repeated delivery without taking payment twice. Berkeley’s agent course gives the broader landscape. Anthropic’s engineering report gives a team design to compare with the orchard. [Berkeley Agentic AI course and talks](https://rdi.berkeley.edu/agentic-ai/f25) · [Anthropic’s multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system).
+
+**Expert · Units 11–13.** Investigate a slow serving queue, verify a coding agent’s patch and decide when extra inference buys a better result. Compare Pi, Claude Code and Codex by tracing a single tool call through each harness. In the serving lab, distinguish conversation memory from the model server’s key/value cache. Stanford’s systems material and the PagedAttention paper explain why requests compete for device memory. [Pi author’s implementation notes](https://mariozechner.at/posts/2025-11-30-pi-coding-agent/) · [Claude Code’s agent loop](https://code.claude.com/docs/en/how-claude-code-works) · [Stanford CS336](https://cs336.stanford.edu/) · [PagedAttention paper](https://arxiv.org/abs/2309.06180).
+
+The four districts have a graduation project each. Use the check beside each game to decide when to move on. The breakfast counter uses a scripted model and a runnable JavaScript tool so you can repeat the same experiment with a different guest. [Open the 13-unit course map](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) · [Read the counter implementation](https://michi-koko-ai.github.io/miko-learning-town/examples/breakfast-order.mjs).

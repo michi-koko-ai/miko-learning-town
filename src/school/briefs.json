@@ -3010,5 +3010,15 @@
     "mechanism": "Walk the sorting room, file reversed replies by call ID, wind a streamed seal and inspect the outgoing history at three provider shutters.",
     "example": "Koko’s Pier 2 result arrives first under call_ink. Filing it as call_peach sends Michi to Pier 2 even though her K17 register says Locker 3.",
     "transfer": "A support or coding-agent harness can preserve native call IDs and provider metadata, associate each observation with its own tool invocation, and test the history it sends on the next turn."
+  },
+  "breakfast-order.html#counter": {
+    "name": "Koko’s Breakfast Counter",
+    "area": "Bakery Lane",
+    "level": 0,
+    "goal": "Build a first agent and explain what its model, harness, tool and runtime each contribute.",
+    "problem": "Yesterday a plum bun cost one coin. Koko has two coins. The old menu cannot tell her what is on the tray today.",
+    "mechanism": "Attach a tray reader, give the harness a read-only request, save the observation at shift change and use it to answer the guest.",
+    "example": "Two plum buns at two coins each fit Koko’s purse. Three peach buns at four coins each require asking before raising the budget.",
+    "transfer": "A shop assistant can read current stock, check a customer’s limit and answer from the actual inventory record."
   }
 }

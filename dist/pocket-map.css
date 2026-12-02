@@ -172,3 +172,10 @@ summary {
     padding: 0.7rem;
   }
 }
+
+.study-sequence {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:0 0 1rem}
+.study-sequence a {display:block;padding:.75rem;border-bottom:3px solid #9d8258;border-radius:.5rem;background:#efe7cf;color:#2c453c;text-decoration:none;font-size:.92rem}
+.study-sequence a:hover,.study-sequence a:focus-visible {background:#e3ebdc;text-decoration:underline}
+.study-sequence b {display:block;margin-bottom:.25rem}
+.tier .course-task {padding:.75rem 1rem;background:#f0f1df;border-radius:.5rem;margin:.7rem 0}
+@media(max-width:760px){.study-sequence{grid-template-columns:repeat(2,minmax(0,1fr))}}

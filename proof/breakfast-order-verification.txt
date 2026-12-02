@@ -1,0 +1,20 @@
+Koko’s Breakfast Counter and the four-district curriculum · 2026-12-02
+
+Local acceptance
+python3 build.py
+PASS 21 changed public files retained their SHA-256 hashes after rebuilding.
+python3 proof/quality.py
+PASS 24 original quests, 58 rounds, six districts, six mechanics, embedded curriculum, local assets and article links.
+python3 proof/school-python.py
+node proof/school-engine.cjs
+PASS downloadable Python bakery worker, process recovery, one reservation, task choice, tool checks, both inventory outcomes and trace replay.
+PASS syntax and Prettier checks on the new game, its downloadable JavaScript example and its browser proof.
+PASS 192 combinations of tray stock, price and purse size against independently calculated answers, including an empty tray, zero price and an exact budget. A purchase and a lookup for a different bun were both denied.
+node dist/examples/breakfast-order.mjs peach
+PASS the CLI printed the peach lookup, its saved stock of three at four coins, and the over-budget answer.
+
+TOWN_URL=http://127.0.0.1:8329/ node proof/breakfast-order.cjs
+PASS fresh Bakery Lane entry on 1120 × 820 keyboard and 375 × 812 touch. One primary lesson action fit in both viewports. The first case showed the effect of a stale menu, a rejected purchase, a real read-only tool observation, an incomplete file and a good checkpoint recovered after a reload. Both players answered the plum, sesame and peach cases, made mistakes and corrected them, then selected designs for the three job-board tasks.
+PASS the saved bell, return to the same street, four-level course map, all 13 learning objectives and checks, field letter, and downloaded example executed by Node. No first-party HTTP or browser errors occurred on the new lesson playthrough.
+PASS full town door survey (329 destinations), 78 core study stops and existing school, streets, first-look, first-turn, parcel desk, Onigiri and Tegami regressions.
+Twelve screenshots and the H.264 demo in this directory show the street entrance, first order, harness check, receipt, reward and course map. The teaching model is deterministic. Stock reads, case persistence and the shutdown/reopen exercise execute in the browser.

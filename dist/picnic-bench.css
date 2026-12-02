@@ -547,3 +547,12 @@
 #parcel-desk #desk-runlog { display:block; list-style:decimal; margin:.4rem 0 .65rem; padding-left:1.6rem; }
 #parcel-desk #desk-runlog[hidden],#parcel-desk [hidden] { display:none; }
 #parcel-desk #desk-runlog li { display:list-item; border:0; padding:0; color:inherit; }
+
+.lane-opening #breakfast-start { display:inline-block; padding:.58rem .9rem; border-radius:.5rem; background:#285641; color:#fffced; text-decoration:none; font-weight:800; }
+.lane-opening .welcome-copy .lane-practice { margin:.32rem 0 0; font-size:.82rem; }
+.lane-opening .lane-practice #turn-start,.lane-opening .lane-practice #bench-start { padding:0; border:0; border-radius:0; color:#285641; background:none; box-shadow:none; font-size:inherit; text-decoration:underline; text-underline-offset:.15em; }
+
+@media (max-width:760px) {
+  .school-arrival.lane-opening .welcome-copy > .lane-practice { font-size:.8rem; margin:.2rem 0; line-height:1.25; }
+  .lane-opening .welcome-copy .lane-practice #turn-start,.lane-opening .welcome-copy .lane-practice #bench-start { font-size:inherit; }
+}

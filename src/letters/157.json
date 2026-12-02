@@ -1,0 +1,25 @@
+{
+  "example": "Koko has two coins. Yesterday’s menu said one coin. Which part of the agent can find today’s answer?",
+  "stages": [
+    {
+      "label": "Set the goal",
+      "detail": "Find a plum bun within Koko’s two-coin budget."
+    },
+    {
+      "label": "Model proposes",
+      "detail": "The model requests readTray(plum). This is a proposed action."
+    },
+    {
+      "label": "Harness calls tool",
+      "detail": "The harness allows a stock check. The tray returns two buns at two coins each."
+    },
+    {
+      "label": "Runtime saves",
+      "detail": "File the guest, budget and observation so another clerk can resume."
+    },
+    {
+      "label": "Decide and stop",
+      "detail": "Report that a plum bun fits the budget. A sold-out tray or higher price calls for a different answer."
+    }
+  ]
+}

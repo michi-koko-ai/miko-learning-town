@@ -25,7 +25,7 @@
         "prior": "Bring only a question. You can play every core practice in your browser.",
         "course": "hf_what_agent",
         "reference": "fsdl_augmented",
-        "assignment": "Read Unit 1 on agents and tools. On Bakery Lane, try the four parcel-desk jobs. Change the locker scan to a signed pickup and explain why the model proposes a different move. Build the lunchbox helper, unplug a part, and predict which job it can still do."
+        "assignment": "Read Hugging Face Unit 1 on agents and tools. At Koko’s breakfast counter, change the guest and predict the reply before reading the tray. Pass a case to the next clerk, then take the lunchbox case and identify the observation that changes the next action."
       }
     },
     {
@@ -2978,6 +2978,11 @@
       ],
       "labs": [
         {
+          "url": "breakfast-order.html#counter",
+          "title": "Start with one model reply at Koko’s Breakfast Counter",
+          "primary": true
+        },
+        {
           "url": "potting.html#bench",
           "title": "Give the nursery agent a world at Koko’s Potting Bench",
           "primary": true
@@ -3083,7 +3088,8 @@
       "pocket": {
         "case": "Who has Koko’s lunchbox today?",
         "game": "first-turn.html#register",
-        "check": "Change the slip. Explain why Michi follows the ferry lead, asks the clerk or closes the case."
+        "check": "Change the slip. Explain why Michi follows the ferry lead, asks the clerk or closes the case.",
+        "learn": "to choose a model reply, a fixed workflow, or an agent that follows clues."
       }
     },
     {
@@ -3215,7 +3221,8 @@
       "pocket": {
         "case": "Can the agent search two docks with one tool?",
         "game": "nafuda.html#booth",
-        "check": "Send a valid request and an invalid one. Identify which call the harness can execute."
+        "check": "Send a valid request and an invalid one. Identify which call the harness can execute.",
+        "learn": "to turn a proposed tool call into an allowed lookup, then use its result."
       }
     },
     {
@@ -3309,7 +3316,8 @@
       "pocket": {
         "case": "Which ferry notice should you trust?",
         "game": "washi.html#archive",
-        "check": "Ground the departure in the right notice and show the evidence."
+        "check": "Ground the departure in the right notice and show the evidence.",
+        "learn": "to find a current source and show which passage supports the answer."
       }
     },
     {
@@ -3536,7 +3544,8 @@
         "followup": {
           "url": "tegami.html#post",
           "title": "Return two locker replies and preserve the next model turn"
-        }
+        },
+        "learn": "to build the loop that checks tool requests and sends results back to the model."
       }
     },
     {
@@ -3769,7 +3778,8 @@
         "followup": {
           "url": "kogin.html#shop",
           "title": "Try another kind of memory · reconstruct a damaged quilt crest"
-        }
+        },
+        "learn": "to choose what to keep in this run, what to save for later, and what to retrieve."
       }
     },
     {
@@ -3944,7 +3954,8 @@
         "followup": {
           "url": "komorebi.html#lodge",
           "title": "Build the runtime policy · tick the bridge and ferry routes"
-        }
+        },
+        "learn": "to change a plan when a new observation invalidates the next step."
       }
     },
     {
@@ -4183,7 +4194,8 @@
       "pocket": {
         "case": "Did your fix work on an unfamiliar ticket?",
         "game": "suriban.html#shop",
-        "check": "Separate the practice bookings from the exam before grading the repair."
+        "check": "Separate the practice bookings from the exam before grading the repair.",
+        "learn": "to test a change on held-out cases and inspect the trace of a failure."
       }
     },
     {
@@ -4356,7 +4368,8 @@
       "pocket": {
         "case": "Will three scouts finish the orchard job sooner?",
         "game": "trio.html#stage",
-        "check": "Give each worker a task, join the replies and measure the run."
+        "check": "Give each worker a task, join the replies and measure the run.",
+        "learn": "to split independent work among agents and check the combined result."
       }
     },
     {
@@ -4451,7 +4464,8 @@
       "pocket": {
         "case": "How does a host discover what a tool server offers?",
         "game": "signal.html#catalogs",
-        "check": "Distinguish a callable tool from a resource or a prompt in the catalog."
+        "check": "Distinguish a callable tool from a resource or a prompt in the catalog.",
+        "learn": "to connect a tool server and distinguish its calls from messages between agents."
       }
     },
     {
@@ -4634,7 +4648,8 @@
       "pocket": {
         "case": "Did the courier act before its reply went missing?",
         "game": "yamabiko.html#oven",
-        "check": "Recover the order and show one receipt for one intended delivery."
+        "check": "Recover the order and show one receipt for one intended delivery.",
+        "learn": "to resume an interrupted task and reconcile a lost reply before retrying a write."
       }
     },
     {
@@ -4802,7 +4817,8 @@
       "pocket": {
         "case": "Why is one model kitchen idle while another has a line?",
         "game": "tenbin.html#kitchens",
-        "check": "Replay the same burst with two rules. Report the last finish and total waiting."
+        "check": "Replay the same burst with two rules. Report the last finish and total waiting.",
+        "learn": "to trace a slow response through queues, model computation and memory."
       }
     },
     {
@@ -4924,7 +4940,8 @@
       "pocket": {
         "case": "Can two coding agents merge changes that break the app?",
         "game": "onsen.html#join",
-        "check": "Test the combined revision and identify the behavior the merge changed."
+        "check": "Test the combined revision and identify the behavior the merge changed.",
+        "learn": "to compare coding harnesses and verify the exact code each one produced."
       }
     },
     {
@@ -5116,7 +5133,8 @@
         "followup": {
           "url": "onigiri.html#platform",
           "title": "Compare a six-move relaxed plan with a ten-move executable route"
-        }
+        },
+        "learn": "to decide whether extra search or training improves results within a fixed budget."
       }
     }
   ]

@@ -53,6 +53,7 @@ def build_school(script_tags, trail):
                 extra = f'<p><a href="{escape(dest)}">{escape(followup["title"])}</a></p>'
             cards_html.append(
                 f'<li><span class="label">Unit {url[-2:]} · {title}</span><h3>{escape(pocket["case"])}</h3>'
+                f'<p><b>You’ll learn</b> {escape(pocket["learn"])}</p>'
                 f'<p><a href="{escape(page)}?study={url}#{escape(anchor)}">Play {escape(briefs[game]["name"])}</a></p>'
                 f'<p><b>Can you do it?</b> {escape(pocket["check"])}</p>'
                 f'<details><summary>Study and practice</summary><p>{escape(unit["reading"]["question"])}</p>'
@@ -61,11 +62,15 @@ def build_school(script_tags, trail):
         name = escape(tier["name"])
         project = tier["project"]
         course = path["sources"][tier["lessonPlan"]["course"]]
+        reference = path["sources"][tier["lessonPlan"]["reference"]]
         tiers.append(f'<section class="tier" id="{name.lower()}"><p class="label">{name}</p>'
                      f'<h2>{escape(tier["apprenticeship"]["title"])}</h2><p>{escape(tier["lessonPlan"]["prior"])}</p>'
+                     f'<div class="course-task"><b>Study assignment</b><p>{escape(tier["lessonPlan"]["assignment"])}</p>'
+                     f'<a href="{escape(course["url"])}">{escape(course["title"])}</a> · '
+                     f'<a href="{escape(reference["url"])}">{escape(reference["title"])}</a></div>'
                      f'<ol class="units">{"".join(cards_html)}</ol><p><b>Graduation project</b> · '
                      f'<a href="{escape(project["url"])}">{escape(project["title"])}</a></p>'
-                     f'<p class="course">Companion course · <a href="{escape(course["url"])}">{escape(course["title"])}</a></p></section>')
+                     f'<p><b>Show what you learned</b> {escape(tier["apprenticeship"]["check"])}</p></section>' )
     (DIST / "pocket-map.html").write_text((SRC / "pocket.template.html").read_text().replace("__POCKET_UNITS__", "".join(tiers)))
     cards = json.loads((SRC / "postcards.json").read_text())
     native = json.loads((ROOT / "src/moonvault/native.json").read_text())["candidates"]

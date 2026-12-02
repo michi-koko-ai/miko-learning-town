@@ -530,5 +530,9 @@
   "tegami.html": {
     "problem": "Two cats use the same locker tool. The second call finishes first, and a transcript-only replay can lose both the guest binding and a returned provider item.",
     "transfer": "A support or coding-agent harness can preserve native call IDs and provider metadata, associate each observation with its own tool invocation, and test the history it sends on the next turn."
+  },
+  "breakfast-order.html": {
+    "problem": "Yesterday a plum bun cost one coin. Koko has two coins. The old menu cannot tell her what is on the tray today.",
+    "transfer": "A shop assistant can read current stock, check a customer’s limit and answer from the actual inventory record."
   }
 }

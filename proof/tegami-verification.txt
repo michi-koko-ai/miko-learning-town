@@ -19,3 +19,10 @@ PASS 1120 × 820 keyboard and 375 × 812 touch. Started on Bakery Lane, followed
 PASS replayed all three tanuki routes against one wiring, persisted the earned plum lantern postmark, and restored the selected custom order after reload. Verified the special shared-locker case, exported its swapped bindings, corrected the join and checked both orders again. The browser downloaded the classroom register, Pi reader and three receipts. The reader reproduced the correct fixture histories and independently regraded the candidate packets and local receipt trails. Checked course returns, town street returns, field letter, layout width and first-party request results.
 PASS local regressions for 328 lesson destinations and their case examples and return tickets, plus the school (78 core stops), streets, parcel desk, first look, first turn and Onigiri.
 Six screenshots per viewport and a 1120 × 820 H.264 walkthrough (15.88 s) accompany the game. Visual inspection covered the opening, playable sorting room, both cats, spool and same-locker diagnostic. This release tests client-side packing and replay. Live service acceptance and model replies require a separate integration test.
+
+Public acceptance · 2026-12-02
+Source release 085cbf367f7bf4083d80d6fd5f516adaee8d5534
+GitHub Pages build fdf37cf730c61f2b2444dd75ba515e155d9327fc
+Source dist and Pages tree 66417917cba5c3efbffabb4cf40ba1c3911dc69e
+PASS All 22 changed publication files matched their tested SHA-256 hashes. GitHub reported PUBLIC visibility.
+PASS Eight hosted suites covered both post-office viewports and Pi downloads, all 328 destinations, 78 core stops, streets, parcel desk, first look, first turn and Onigiri.
