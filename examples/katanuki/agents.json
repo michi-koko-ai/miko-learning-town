@@ -1,0 +1,143 @@
+[
+  {
+    "id": "split-serial",
+    "label": "Separate read and write · one cat at a time",
+    "start": 1,
+    "expected": true,
+    "ops": [
+      {
+        "id": "Michi",
+        "client": 0,
+        "kind": "claim",
+        "call": 1,
+        "out": "bag",
+        "end": 2
+      },
+      {
+        "id": "Koko",
+        "client": 1,
+        "kind": "claim",
+        "call": 3,
+        "out": "empty",
+        "end": 4
+      },
+      {
+        "id": "Clerk",
+        "client": 2,
+        "kind": "read",
+        "call": 5,
+        "out": "0",
+        "end": 6
+      }
+    ],
+    "bags": [
+      "Michi"
+    ]
+  },
+  {
+    "id": "split-overlap",
+    "label": "Separate read and write · overlapping cats",
+    "start": 1,
+    "expected": false,
+    "ops": [
+      {
+        "id": "Michi",
+        "client": 0,
+        "kind": "claim",
+        "call": 1,
+        "out": "bag",
+        "end": 3
+      },
+      {
+        "id": "Koko",
+        "client": 1,
+        "kind": "claim",
+        "call": 2,
+        "out": "bag",
+        "end": 4
+      },
+      {
+        "id": "Clerk",
+        "client": 2,
+        "kind": "read",
+        "call": 5,
+        "out": "0",
+        "end": 6
+      }
+    ],
+    "bags": [
+      "Koko",
+      "Michi"
+    ]
+  },
+  {
+    "id": "guarded-serial",
+    "label": "Guarded update · one cat at a time",
+    "start": 1,
+    "expected": true,
+    "ops": [
+      {
+        "id": "Michi",
+        "client": 0,
+        "kind": "claim",
+        "call": 1,
+        "out": "bag",
+        "end": 2
+      },
+      {
+        "id": "Koko",
+        "client": 1,
+        "kind": "claim",
+        "call": 3,
+        "out": "empty",
+        "end": 4
+      },
+      {
+        "id": "Clerk",
+        "client": 2,
+        "kind": "read",
+        "call": 5,
+        "out": "0",
+        "end": 6
+      }
+    ],
+    "bags": [
+      "Michi"
+    ]
+  },
+  {
+    "id": "guarded-overlap",
+    "label": "Guarded update · overlapping cats",
+    "start": 1,
+    "expected": true,
+    "ops": [
+      {
+        "id": "Michi",
+        "client": 0,
+        "kind": "claim",
+        "call": 1,
+        "out": "bag",
+        "end": 3
+      },
+      {
+        "id": "Koko",
+        "client": 1,
+        "kind": "claim",
+        "call": 2,
+        "out": "empty",
+        "end": 4
+      },
+      {
+        "id": "Clerk",
+        "client": 2,
+        "kind": "read",
+        "call": 5,
+        "out": "0",
+        "end": 6
+      }
+    ],
+    "bags": [
+      "Michi"
+    ]
+  }
+]
