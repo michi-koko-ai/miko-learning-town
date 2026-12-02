@@ -3275,5 +3275,14 @@
     "goal": "Catch an outdated tool result and resume with the right memory bookmark.",
     "mechanism": "Pin the lowest acceptable page to the thread and the book. Wait for a copy or check a source with that page.",
     "example": "West has Willow on page 1. Koko carries her receipt for page 2. Deliver page 2 and West can answer Maple."
+  },
+  "ayatori.html#theatre": {
+    "name": "Ayatori Thread Theatre",
+    "area": "Bakery Lane",
+    "level": 0,
+    "problem": "Michi knows the ticket. Koko holds the bell. How does the next actor get enough evidence to deliver the lantern?",
+    "goal": "Trace who controls the next turn and what evidence travels in a specialist call, graph and swarm.",
+    "mechanism": "A specialist returns to its caller. A graph follows its wired edge. A swarm actor can hand the task and selected context to a peer.",
+    "example": "Both actors finish after Michi passes an empty pocket. The pickup ledger stays empty. Passing PLUM-A17 lets the bellkeeper verify the guest’s lantern."
   }
 }

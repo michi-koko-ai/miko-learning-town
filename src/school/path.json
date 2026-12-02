@@ -3455,6 +3455,18 @@
       "type": "course lesson",
       "url": "https://strandsagents.com/docs/learning/multi-agent-patterns-agent-swarms/",
       "learn": "Draw who owns the next turn after a handoff, then compare that path with an agent called as a tool."
+    },
+    "strands_helpers": {
+      "title": "Strands lesson 10 · Agents as tools",
+      "url": "https://strandsagents.com/docs/learning/multi-agent-patterns-agents-as-tools/",
+      "type": "course lesson",
+      "learn": "Follow the result from the specialist back to its caller."
+    },
+    "strands_graph": {
+      "title": "Strands lesson 11 · Graph workflows",
+      "url": "https://strandsagents.com/docs/learning/multi-agent-patterns-graph-workflows/",
+      "type": "course lesson",
+      "learn": "Compare a wired edge with the data that the next node actually receives."
     }
   },
   "units": [
@@ -3813,7 +3825,8 @@
         "sensu_observations",
         "sensu_pi",
         "narabikae_order",
-        "narabikae_blank"
+        "narabikae_blank",
+        "strands_helpers"
       ],
       "reading": {
         "source": "anthropic_tools",
@@ -3878,6 +3891,10 @@
           "title": "Test two tool windows on the same question",
           "url": "narabikae.html#station",
           "primary": true
+        },
+        {
+          "url": "ayatori.html#theatre",
+          "title": "Give Michi a bellkeeper tool at the puppet theatre"
         }
       ],
       "question": "How can a proposed tool call become one authorized action?",
@@ -3904,6 +3921,10 @@
           {
             "url": "narabikae.html#station",
             "title": "Swap two ferry signs and see the model’s actual choice"
+          },
+          {
+            "url": "ayatori.html#theatre",
+            "title": "Give Michi a bellkeeper tool at the puppet theatre"
           }
         ]
       }
@@ -5229,7 +5250,9 @@
         "mizuhiki_course",
         "mizuhiki_snakes",
         "mizuhiki_edges",
-        "strands_swarms"
+        "strands_swarms",
+        "strands_helpers",
+        "strands_graph"
       ],
       "labs": [
         {
@@ -5324,6 +5347,10 @@
           "url": "komon.html#house",
           "title": "Spend three teaching stamps at Komon Sorting House",
           "primary": false
+        },
+        {
+          "url": "ayatori.html#theatre",
+          "title": "Compare specialist calls, graphs and swarms at Ayatori"
         }
       ],
       "reading": {
@@ -5355,6 +5382,10 @@
           {
             "url": "mizuhiki.html#house",
             "title": "Decide which worker results belong together at the knot house"
+          },
+          {
+            "url": "ayatori.html#theatre",
+            "title": "Compare specialist calls, graphs and swarms at Ayatori"
           }
         ]
       }

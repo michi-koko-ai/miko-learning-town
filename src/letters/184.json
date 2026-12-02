@@ -1,0 +1,21 @@
+{
+  "example": "Koko’s bellkeeper needs PLUM-A17 before the lantern can be released.",
+  "stages": [
+    {
+      "label": "Model proposes",
+      "detail": "Michi proposes looking up ticket A17 and asking the bellkeeper."
+    },
+    {
+      "label": "Harness calls",
+      "detail": "The lookup returns the guest slip. A nested call passes it to the specialist."
+    },
+    {
+      "label": "Tool rings",
+      "detail": "The bellkeeper checks the slip against the order. The ledger gains one pickup receipt."
+    },
+    {
+      "label": "Runtime returns",
+      "detail": "Michi receives the specialist result and answers the guest. Compare a graph edge or a peer handoff."
+    }
+  ]
+}

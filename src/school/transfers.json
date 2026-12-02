@@ -638,5 +638,9 @@
   "bunko.html": {
     "problem": "A support agent saves a new pickup address and reopens the order from a delayed copy.",
     "transfer": "Carry the session bookmark for that order and route reads to a copy that can satisfy it. Track a newer read too if the guest must never go backward."
+  },
+  "ayatori.html": {
+    "problem": "A support assistant asks a shipping specialist about a missing parcel and closes the customer case with no confirmed pickup.",
+    "transfer": "Trace which actor owns the reply, whether the specialist received the order reference, and whether the shipping tool recorded a matching result."
   }
 }

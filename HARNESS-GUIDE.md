@@ -4,6 +4,8 @@ Follow a request from the user to a model, a tool, its observation and the next 
 
 [Play Harbor Dispatch](https://michi-koko-ai.github.io/miko-learning-town/harbor.html) · [Compare real harnesses](https://michi-koko-ai.github.io/miko-learning-town/harbor.html#benches) · [Open the research room](https://michi-koko-ai.github.io/miko-learning-town/harbor.html#research)
 
+In Ayatori Thread Theatre the same order reaches a bellkeeper by a specialist call, a graph edge or a swarm handoff. Compare five native Strands recordings and follow the actual pickup receipt. [Play the puppet theatre](https://michi-koko-ai.github.io/miko-learning-town/ayatori.html#play) · [Read the worked example](field-notes/184-the-string-that-stayed-with-michi.md).
+
 ## Build a three-cat swarm
 
 Give Koko the north notice, Michi the east notice, and Tama the west notice. The lead must receive one verified slip per pier before issuing a bulletin.

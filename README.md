@@ -2,6 +2,8 @@
 
 **New to agents?** [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Build a helper for Koko’s two-coin breakfast and follow its model, harness, tool and runtime through one decision. The [13-unit study path](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) gives each skill a problem, a practice game and a graduation check.
 
+[Raise the curtain at Ayatori Thread Theatre](https://michi-koko-ai.github.io/miko-learning-town/ayatori.html#theatre). Direct Michi and Koko through a specialist call, a graph and a swarm, then repair the rules for six guests. [Episode 184 and course sources](field-notes/184-the-string-that-stayed-with-michi.md).
+
 [Board the Bunko Canal Bookboats](https://michi-koko-ai.github.io/miko-learning-town/bunko.html#canal). Carry Koko’s new address across three docks, collect spirit bookmarks and repair the Moon Heron’s out-of-order deliveries. [Episode 183 and readings](field-notes/183-the-page-on-the-other-boat.md).
 
 [Enter Surimono Print House](https://michi-koko-ai.github.io/miko-learning-town/surimono.html#press). Move Koko’s stop bell across the ink step, repair a print tool, and compare the run with twelve native Pi recordings. [Episode 182 and sources](field-notes/182-the-bell-that-rang-after-the-ink.md).
