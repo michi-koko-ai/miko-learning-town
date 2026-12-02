@@ -2801,6 +2801,42 @@
       "type": "conference paper",
       "url": "https://www.ijcai.org/proceedings/2025/980",
       "learn": "Examine a code-driven approach to constructing task trees from language-model outputs."
+    },
+    "onigiri_text": {
+      "title": "Poole and Mackworth · Representing states, actions and goals",
+      "type": "open textbook",
+      "url": "https://artint.info/3e/html/ArtInt3e.Ch6.S1.html",
+      "learn": "State what a pickup requires and which facts it changes."
+    },
+    "onigiri_edin": {
+      "title": "University of Edinburgh · What is planning?",
+      "type": "course lecture",
+      "url": "https://www.youtube.com/watch?v=yCZQ18SPP44",
+      "learn": "Give an initial state and a goal before suggesting a sequence of actions."
+    },
+    "onigiri_strips": {
+      "title": "Fikes and Nilsson · STRIPS",
+      "type": "research paper",
+      "url": "https://ijcai.org/proceedings/1971/63",
+      "learn": "Specify an action by its conditions, additions and deletions."
+    },
+    "onigiri_basel": {
+      "title": "University of Basel · Finding relaxed plans",
+      "type": "course slides",
+      "url": "https://ai.dmi.unibas.ch/_files/teaching/hs24/po/slides/po-d03-handout.pdf",
+      "learn": "Explain how leaving old facts in a world can produce an optimistic plan."
+    },
+    "onigiri_llmp": {
+      "title": "Liu and colleagues · LLM+P",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2304.11477",
+      "learn": "Explain what a language model translates and what the classical planner solves."
+    },
+    "onigiri_pyperplan": {
+      "title": "Pyperplan · STRIPS planner",
+      "type": "official implementation",
+      "url": "https://github.com/aibasel/pyperplan",
+      "learn": "Solve a small PDDL problem with unit-cost breadth-first search."
     }
   },
   "units": [
@@ -3776,7 +3812,11 @@
         "flume_claude",
         "tea_openai_fn",
         "komorebi_llm",
-        "komorebi_code"
+        "komorebi_code",
+        "onigiri_text",
+        "onigiri_edin",
+        "onigiri_strips",
+        "onigiri_llmp"
       ],
       "reading": {
         "source": "react",
@@ -3787,6 +3827,10 @@
         {
           "url": "mistbridge.html#gate",
           "title": "Draw a two-clue delivery policy at Mistbell Bridge"
+        },
+        {
+          "url": "onigiri.html#platform",
+          "title": "Drive the one-basket lunch train and revise a delivery plan"
         },
         {
           "url": "komorebi.html#lodge",
@@ -4919,12 +4963,18 @@
         "kagami_class",
         "kagami_talk",
         "kogin_modern",
-        "kogin_article"
+        "kogin_article",
+        "onigiri_basel",
+        "onigiri_pyperplan"
       ],
       "labs": [
         {
           "url": "cascade.html#shop",
           "title": "Tune a candy fork and print a measured SmolLM2 tool argument at Konpeito Cascade"
+        },
+        {
+          "url": "onigiri.html#platform",
+          "title": "Compare a six-move relaxed plan with a ten-move executable route"
         },
         {
           "url": "kogin.html#shop",
@@ -5008,7 +5058,11 @@
       "pocket": {
         "case": "When does searching for a better agent actually help?",
         "game": "kite.html#bench",
-        "check": "Freeze a metric and a held-out set before comparing candidate programs."
+        "check": "Freeze a metric and a held-out set before comparing candidate programs.",
+        "followup": {
+          "url": "onigiri.html#platform",
+          "title": "Compare a six-move relaxed plan with a ten-move executable route"
+        }
       }
     }
   ]

@@ -522,5 +522,9 @@
   "komorebi.html": {
     "problem": "Michi’s delivery takes two bells. A bridge permit or a higher-priority route can change while the previous action is still running.",
     "transfer": "An agent harness can revalidate a changing approval before resuming work and give a restarted tool operation a stable receipt for that order."
+  },
+  "onigiri.html": {
+    "problem": "A rice spirit claims it can deliver two lunches in six moves. Its train tries to load a lunch from a station it left.",
+    "transfer": "A support agent can turn a pickup request into a goal, validate tool preconditions, and replan from the actual order state when the guest changes a destination."
   }
 }

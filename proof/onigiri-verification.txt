@@ -1,0 +1,20 @@
+Miko Learning Town · Field Letter 155
+Onigiri Lunch Line · Local acceptance, 2026-12-02
+
+The game opens on an explicit problem involving two lunches and one basket, explains initial state, goals, preconditions and effects, and links the model, harness and runtime to their roles. The five shifts cover one legal delivery, a relaxed plan challenged step by step, a ten-move relay, replanning a changed pickup after two completed actions, and a custom problem with downloadable PDDL and trip receipts.
+
+Build and planning checks
+python3 build.py
+PASS all 23 changed publication files were byte-identical after rebuilding.
+python3 proof/quality.py
+PASS 24 original quests, 58 original rounds, six districts, six original mechanics, embedded curriculum, local assets and letter links.
+PASS node --check for both game modules and the two JavaScript proof scripts. Prettier checked the new HTML, CSS, modules, JavaScript proof scripts and letter flow.
+ONIGIRI_PYTHON=/path/to/pyperplan-venv/bin/python node proof/onigiri-engine.mjs
+PASS all 27 one-lunch and 243 two-lunch orders, including all starting stations, origins, destinations and co-located guests. The browser and Pyperplan 2.1 agreed on 540 shortest lengths across the real and relaxed rules. The Python implementation replayed every move of each selected browser plan and matched its states and effects. The real relay took ten punches and the relaxed relay took six. The demonstrated ghost plan failed at punch three while the real state held. Checked unknown actions and invalid problem data.
+
+Browser acceptance
+TOWN_URL=http://127.0.0.1:8329/ ONIGIRI_PYTHON=/path/to/pyperplan-venv/bin/python node proof/onigiri.cjs
+PASS 1120 × 820 keyboard and 375 × 812 touch. Started in town, opened the pocket curriculum and followed the live course return. Talked to Koko, attempted a disconnected ride and invalid delivery, inspected a legal pickup, moved the train, diagnosed the ghost’s old mill fact and verified that its basket could appear empty while carrying both boxes. Tried both a twelve- and ten-move relay. Accepted a revised pickup from Koko at the arch, kept the earlier work and earned the golden rice whistle.
+PASS reload of the earned shift and custom workshop order. Exported the PDDL domain, problem and completed trip and replayed every receipt frame in Python using the files served to the browser. Audited an unrealizable relaxed route with equal optimal lengths and a four-step co-located route that also worked in the real train. Verified no page or first-party HTTP errors on either playthrough.
+PASS full local school, streets, first look, first turn, parcel desk and Komorebi suites, plus 327 lesson door destinations, examples, course return tickets and 78 core study stops.
+Five screenshots per viewport and a 1120 × 820 H.264 walkthrough (13.16 s) accompany the game. Checked the map, characters, wrong move and workshop comparison visually. Language-model requests and the guest’s changed slip are authored fixtures. The state updates, search, and plan checking actually execute.

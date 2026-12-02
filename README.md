@@ -8,6 +8,8 @@
 
 [Trace Koko’s first agent on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Tap Model, Harness, Tool or Runtime, then swap the register slip. Follow the exact lookup, clue, next move and saved case for each outcome. [Watch the opening](proof/first-look.mp4).
 
+[Drive the Onigiri Lunch Line](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/onigiri.html%23platform). Load two lunches into a one-box train, catch the rice spirit using an old station fact and replan after a changed pickup. [Field Letter 155](field-notes/155-the-train-that-stayed-at-the-mill.md) · [Watch the lunch train](proof/onigiri.mp4).
+
 [Take a delivery through Komorebi Crossing](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/komorebi.html%23lodge). Predict the next route, wire a behavior tree, and earn a maple bell by catching a changed permit and a repeat fare. [Field Letter 154](field-notes/154-the-bell-after-the-bridge-closed.md) · [Watch the crossing](proof/komorebi.mp4).
 
 [Repair a crest at Kogin Star Quilt](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/kogin.html%23shop). Fit a torn recipe, discover why a quiet quilt can match no card and compare two memory searches on 1,680 damaged crests. [Field Letter 153](field-notes/153-the-quilt-with-no-recipe.md).

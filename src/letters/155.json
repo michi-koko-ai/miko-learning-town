@@ -1,0 +1,21 @@
+{
+  "example": "A rice spirit claims six moves will deliver two lunches in one basket. Compare its third move with Michi’s actual location.",
+  "stages": [
+    {
+      "label": "Load the real state",
+      "detail": "Both boxes and the empty train start at Rice Mill. The café guests each want one lunch."
+    },
+    {
+      "label": "Ride twice",
+      "detail": "The train reaches the café. Each ride removes the old station fact. The spirit keeps every visited station."
+    },
+    {
+      "label": "Test the third move",
+      "detail": "The spirit tries loading plum at the mill. The real harness refuses because Michi is at the café."
+    },
+    {
+      "label": "Find a working route",
+      "detail": "Take one box per trip. Ten real moves deliver both lunches, including the return for the second box."
+    }
+  ]
+}

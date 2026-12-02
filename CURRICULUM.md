@@ -4,6 +4,8 @@ On your first visit, [take the four parcel-desk jobs](https://michi-koko-ai.gith
 
 Start with [one complete agent turn](https://michi-koko-ai.github.io/miko-learning-town/first-turn.html#register). Koko needs today’s lunchbox. Take the register seat, decide what counts as success, inspect the allowed lookup and save the observation. Earn the three stamps by following a named keeper, asking about a blank slip and recognizing a signed return. Continue into the [beginner builder](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=workbench).
 
+[Drive the Onigiri Lunch Line](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/onigiri.html%23platform). Load two lunches into a one-box train, catch the rice spirit using an old station fact and replan after a changed pickup. [Field Letter 155](field-notes/155-the-train-that-stayed-at-the-mill.md).
+
 [Take a delivery through Komorebi Crossing](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/komorebi.html%23lodge). Predict the next route, wire a behavior tree, and earn a maple bell by catching a changed permit and a repeat fare. [Field Letter 154](field-notes/154-the-bell-after-the-bridge-closed.md).
 
 [Repair a crest at Kogin Star Quilt](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/kogin.html%23shop). Fit a torn recipe, discover why a quiet quilt can match no card and compare two memory searches on 1,680 damaged crests. [Field Letter 153](field-notes/153-the-quilt-with-no-recipe.md).

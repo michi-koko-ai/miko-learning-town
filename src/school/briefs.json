@@ -2990,5 +2990,15 @@
     "mechanism": "Move a bookmark between a sequence and a selector. Ring each bell, compare live node statuses, and inspect the ferry receipt after a route change.",
     "example": "On D12 a bookmarked sequence resumes Carry after the bridge closes. A fresh check detects CLOSED, interrupts Carry and holds the order.",
     "transfer": "An agent harness can revalidate a changing approval before resuming work and give a restarted tool operation a stable receipt for that order."
+  },
+  "onigiri.html#platform": {
+    "name": "Onigiri Lunch Line",
+    "area": "Mistbell Bridge",
+    "level": 1,
+    "goal": "Build a symbolic plan by checking action preconditions, applying add and delete effects, and replanning after a changed delivery request.",
+    "problem": "A rice spirit claims it can deliver two lunches in six moves. Its train tries to load a lunch from a station it left.",
+    "mechanism": "Drive a one-basket train, compare a relaxed timetable with an executable route, and watch which facts each move adds or removes.",
+    "example": "Ride from the mill to the arch and then to the café. Loading plum at the mill now fails because the current train is at the café.",
+    "transfer": "A support agent can turn a pickup request into a goal, validate tool preconditions, and replan from the actual order state when the guest changes a destination."
   }
 }
