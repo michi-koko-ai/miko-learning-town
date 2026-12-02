@@ -1,0 +1,21 @@
+{
+  "example": "Hana wants the Moon Pier arrival. A clock moth changed the third Plum leg after Michi wrote the overnight board.",
+  "stages": [
+    {
+      "label": "Prepare at night",
+      "detail": "08:00 + 4 + 6 + 5 + 3 gives 08:18 at the pier."
+    },
+    {
+      "label": "Check at dawn",
+      "detail": "The first two legs still take 4 and 6 minutes. Reuse the Mill note at 08:10."
+    },
+    {
+      "label": "Repair the rest",
+      "detail": "08:10 + 11 + 3 gives 08:24. Save both corrected downstream arrivals."
+    },
+    {
+      "label": "Serve the guest",
+      "detail": "Issue 08:24 to Hana. Sora can now reuse the corrected 08:21 Bathhouse time."
+    }
+  ]
+}

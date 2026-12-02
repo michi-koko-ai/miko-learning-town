@@ -469,3 +469,29 @@ summary {
 .turn-slips li {counter-increment:turn;background:#fffaf0;border-left:3px solid #bd865b;padding:.5rem .65rem;border-radius:.35rem;font-size:.95rem}
 .turn-slips b {display:block;color:#284d42}
 .turn-slips b::before {content:counter(turn) " · "}
+
+#job-game {
+  min-width: 0;
+  margin: 1rem 0;
+  padding: .8rem 1rem 1rem;
+  border: 1px solid #b9ad83;
+  border-radius: .8rem;
+  background: #fffdf2;
+}
+#job-game legend { padding: 0 .35rem; color: #6f492a; font-weight: 700; }
+#job-options { display: flex; flex-wrap: wrap; gap: .45rem; }
+#job-options button, #job-next {
+  padding: .5rem .75rem;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 650;
+  color: #294638;
+  background: #f1f4da;
+  border: 1px solid #8d996f;
+  border-radius: .5rem;
+  cursor: pointer;
+}
+#job-next { margin-top: .5rem; background: #ffe2a4; }
+#job-flow { counter-reset: jobstep; }
+#job-flow li { counter-increment: jobstep; }
+#job-flow li::before { content: counter(jobstep) ". "; font-weight: 700; }

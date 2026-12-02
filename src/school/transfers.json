@@ -674,5 +674,9 @@
   "kakehashi.html": {
     "problem": "A customer changes support desks after a refund tool was called, and its reply is missing.",
     "transfer": "Match tool replies by ID. Check the payment ledger or use the same supported idempotency key before issuing a refund again."
+  },
+  "yume.html": {
+    "problem": "A support agent wants fast answers from a manual that sometimes changes.",
+    "transfer": "Prepare answers for likely questions during idle time, track the source each answer used, and compare total work with response-time work across fresh and changed cases."
   }
 }

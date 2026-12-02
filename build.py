@@ -217,7 +217,12 @@ bridge_records['register'] = {'ticket': 'P17', 'mark': 'paw'}
 bridge_room = (ROOT / 'src/kakehashi/room.template.html').read_text()
 (DIST / 'kakehashi.html').write_text(bridge_room.replace('__RECORDS__', json.dumps(bridge_records, ensure_ascii=False).replace('<', r'\u003c')))
 
-for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon', 'irodori', 'kakehashi'):
+station = DIST / 'examples/yume'
+station_data = {name: json.loads((station / (name + '.json')).read_text()) for name in ('station', 'readings')}
+station_room = (ROOT / 'src/yume/room.template.html').read_text()
+(DIST / 'yume.html').write_text(station_room.replace('__STATION__', json.dumps(station_data, ensure_ascii=False).replace('<', r'\u003c')))
+
+for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon', 'irodori', 'kakehashi', 'yume'):
     with zipfile.ZipFile(DIST / 'examples' / (workshop + '-workshop.zip'), 'w') as archive:
         workshop_root = DIST / 'examples' / workshop
         for source in sorted(workshop_root.rglob('*')):

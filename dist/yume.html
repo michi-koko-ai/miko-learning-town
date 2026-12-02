@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#27203b" />
+    <title>Yume Night Station · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="yume.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=194"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Town">
+        <a href="walk.html#at/yume.html%23station">‹ Walk the town</a
+        ><a href="pocket-map.html">Study map</a><a href="#reader">Reader lab</a>
+      </nav>
+    </header>
+    <main>
+      <section class="opening">
+        <img
+          src="assets/yume-night-station.webp"
+          width="1672"
+          height="941"
+          alt="Michi and Koko unroll their railway map beneath the lanterns. A little clock moth waits beside the ticket stamps."
+        />
+        <div class="invite">
+          <p class="eyebrow">Memory district · Unit 5</p>
+          <h1>Yume Night Station</h1>
+          <h2>Can Koko answer before the train leaves?</h2>
+          <p>
+            <strong>You’ll learn when an agent should work ahead.</strong> At
+            night, prepare train times before anyone asks. At dawn, send guests
+            to their stops and see which preparations paid off. Engineers call
+            this <em>sleep-time compute</em>.
+          </p>
+          <a class="button" href="#station">Take the night shift ↓</a>
+        </div>
+      </section>
+      <section class="glass" id="station">
+        <p class="eyebrow">Railway game · Three shifts</p>
+        <h2>Michi’s ticket window</h2>
+        <noscript
+          ><p>
+            JavaScript opens the playable window. Follow the worked route and
+            the source notes below to study the lesson offline in print.
+          </p></noscript
+        >
+        <fieldset id="controls" disabled>
+          <legend class="sr">Night station controls</legend>
+          <label for="shift">Choose a shift</label>
+          <select id="shift"></select
+          ><strong id="album" aria-live="polite"></strong>
+          <h3 id="shift-name"></h3>
+          <p id="forecast"></p>
+          <p><b>Stamp challenge</b> · <span id="mission"></span></p>
+          <div id="night">
+            <h3>What should Michi do before bed?</h3>
+            <p>
+              One line board lists four arrivals. Preparing it costs four
+              additions. A blank board costs zero.
+            </p>
+            <div class="actions" id="boards">
+              <button data-board="plum">✿ Prepare Plum</button
+              ><button data-board="reed">♧ Prepare Reed</button
+              ><button data-board="none">Leave it blank</button>
+            </div>
+            <p id="preview" aria-live="polite">
+              Pick a board to preview the night’s work.
+            </p>
+            <button id="bell" class="primary" disabled>
+              Ring the dawn bell
+            </button>
+          </div>
+          <div id="day" hidden>
+            <p id="notice"></p>
+            <div class="ticket">
+              <p class="eyebrow">At the window</p>
+              <h3 id="order" tabindex="-1"></h3>
+              <p id="order-help">
+                Tap the guest’s stop. Then choose how Koko will fill and issue
+                their ticket.
+              </p>
+            </div>
+            <div id="platforms" aria-label="Station route diagram"></div>
+            <p id="platform-choice" aria-live="polite"></p>
+            <div id="methods" class="actions">
+              <button data-method="paper">Copy a saved time</button
+              ><button data-method="walk">Add from the depot</button
+              ><button data-method="check">Check and mend the board</button>
+            </div>
+            <p id="feedback" role="status"></p>
+          </div>
+          <div class="meters" aria-label="Addition counters">
+            <div>At night<b id="night-work">0</b></div>
+            <div>While guests wait<b id="day-work">0</b></div>
+            <div>Total additions<b id="all-work">0</b></div>
+          </div>
+          <details id="book">
+            <summary>Open Michi’s saved arrival board</summary>
+            <div id="notes"></div>
+          </details>
+          <div id="finish" hidden>
+            <h3 id="prize" tabindex="-1"></h3>
+            <p id="comparison"></p>
+            <div class="actions">
+              <button id="retry">Replay this shift</button
+              ><button id="next">Next shift →</button>
+            </div>
+          </div>
+        </fieldset>
+      </section>
+      <section class="paper">
+        <p class="eyebrow">Inside this agent</p>
+        <h2>Where does the answer come from?</h2>
+        <p>
+          The guest wants an arrival time. A model could propose a timetable
+          lookup. The harness decides which timetable tool may run. The runtime
+          keeps the board and the shift together. Here you play the dispatcher
+          and choose the tool.
+        </p>
+        <ol class="flow">
+          <li>
+            <b>Read the source</b
+            ><span>Plum leaves at 08:00. Bakery is four minutes away.</span>
+          </li>
+          <li>
+            <b>Prepare a note</b
+            ><span
+              >08:00 + 4 = 08:04. Write “Bakery, 08:04” with the leg it
+              used.</span
+            >
+          </li>
+          <li>
+            <b>Receive a request</b
+            ><span
+              >A guest asks for Bakery. Check that the departure and first leg
+              still match.</span
+            >
+          </li>
+          <li>
+            <b>Return or repair</b
+            ><span
+              >Hand over 08:04. If the first leg grew to six minutes, write
+              08:06 instead.</span
+            >
+          </li>
+        </ol>
+        <p>
+          A real support agent could prepare answers from a help manual between
+          conversations. Several readers may share the same work. When a rule
+          changes, the agent must find and refresh the answers that depended on
+          it.
+        </p>
+      </section>
+      <section id="reader" class="glass">
+        <p class="eyebrow">Expert lab · Recorded model runs</p>
+        <h2>Will the reader copy the right time?</h2>
+        <p>
+          Our timetable tool adds durations. A small trained question-answering
+          model, DistilBERT, selects a passage from the text it receives. Change
+          the text, compare its answer with the live timetable, and decide
+          whether to stamp it.
+        </p>
+        <fieldset id="lab" disabled>
+          <legend class="sr">Compare recorded model answers</legend>
+          <label
+            >Guest
+            <select id="guest"></select
+          ></label>
+          <label
+            >Model input
+            <select id="mode">
+              <option value="raw">Raw journey legs</option>
+              <option value="overnight">Overnight board</option>
+              <option value="current">Current board</option>
+            </select></label
+          >
+          <h3 id="question"></h3>
+          <blockquote id="context"></blockquote>
+          <p>Reader selected <strong id="span"></strong></p>
+          <p>Live timetable <b id="expected"></b></p>
+          <div class="actions">
+            <button data-vote="yes">Stamp · time matches</button
+            ><button data-vote="no">Hold · time differs</button>
+          </div>
+          <p id="verdict" role="status"></p>
+        </fieldset>
+        <p>
+          Seven guest cases × three passages give 21 recorded CPU runs. This
+          exercise checks the time in the extracted span. The station score
+          counts timetable additions. It excludes lookup and validation costs.
+          Model tokens and elapsed time are separate measurements.
+        </p>
+      </section>
+      <section class="paper" id="sources">
+        <h2>Study this shift</h2>
+        <ul>
+          <li>
+            <a
+              href="https://huggingface.co/learn/agents-course/en/unit1/what-are-agents"
+              >Hugging Face Agents Course, Unit 1</a
+            >
+            · Start here to trace a goal through a model and its tools.
+            <a href="breakfast-order.html">Try the first bakery order.</a>
+          </li>
+          <li>
+            <a href="https://academy.langchain.com/courses/intro-to-langgraph"
+              >Introduction to LangGraph</a
+            >
+            · Use the state and memory modules to decide which notes to keep
+            between guests.
+          </li>
+          <li>
+            <a href="https://arxiv.org/abs/2504.13171"
+              >Sleep-time Compute, Lin and colleagues</a
+            >
+            · Read the setup. What can be known before a query arrives?
+            <a href="https://github.com/letta-ai/sleep-time-compute"
+              >Authors’ experiments</a
+            >.
+          </li>
+          <li>
+            <a href="https://www.letta.com/blog/sleep-time-compute/"
+              >Letta engineering article</a
+            >
+            · Look for when several queries reuse one preparation.
+            <a href="https://www.youtube.com/watch?v=sgD-sw0RW78"
+              >Watch Charles Packer’s talk</a
+            >.
+          </li>
+          <li>
+            <a
+              href="https://huggingface.co/distilbert/distilbert-base-cased-distilled-squad"
+              >DistilBERT reader model card</a
+            >
+            and
+            <a
+              href="https://huggingface.co/Xenova/distilbert-base-cased-distilled-squad"
+              >ONNX conversion</a
+            >
+            · Compare an extractive reader with the arithmetic tool in the game.
+          </li>
+        </ul>
+        <p>
+          <a href="examples/yume-workshop.zip" download
+            >Download the runnable workshop</a
+          >
+          · <a href="field-note-194.html">Read Michi’s station letter</a> ·
+          <a href="school.html#unit/route-05">Return to the memory unit</a>
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+    <script id="station-data" type="application/json">
+      {"station": {"lines": {"plum": {"name": "Plum Line", "origin": 480, "stops": ["Bakery", "Mill", "Bathhouse", "Moon Pier"], "legs": [4, 6, 5, 3]}, "reed": {"name": "Reed Line", "origin": 540, "stops": ["Garden", "Shrine", "Orchard", "Reed Pier"], "legs": [7, 3, 4, 8]}}, "shifts": [{"id": "festival", "name": "Blossom morning", "forecast": "Three guests sent plum-blossom invitations. Each is meeting the same train at a different stop on the Plum Line.", "goal": "Get all three guests to the Plum Line with zero additions while anyone waits.", "guests": [["Hana", "plum", 4], ["Sora", "plum", 3], ["Koko", "plum", 2]]}, {"id": "fog", "name": "Quiet morning", "forecast": "The station expects one short journey. The line is uncertain. One guest may ask about the very first stop.", "goal": "Serve the one guest with at most one addition across the whole shift.", "guests": [["Jun", "reed", 1]]}, {"id": "moth", "name": "The clock moth", "forecast": "A plum festival is booked again. The clock moth is circling the third stretch of track. Watch for the morning repair notice.", "goal": "Deliver three correct slips with at most two dawn additions. Reuse the part of the route that still matches.", "change": {"line": "plum", "leg": 3, "minutes": 11}, "guests": [["Koko", "plum", 2], ["Hana", "plum", 4], ["Sora", "plum", 3]]}]}, "readings": [{"shift": "festival", "guest": "Hana", "question": "What time does the train arrive at Moon Pier?", "expected": "08:18", "readings": {"raw": {"context": "The train leaves the depot at 08:00. The next leg to Bakery takes 4 minutes. The next leg to Mill takes 6 minutes. The next leg to Bathhouse takes 5 minutes. The next leg to Moon Pier takes 3 minutes.", "span": "08:00", "supportedTime": false}, "overnight": {"context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.", "span": "08:18", "supportedTime": true}, "current": {"context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.", "span": "08:18", "supportedTime": true}}}, {"shift": "festival", "guest": "Sora", "question": "What time does the train arrive at Bathhouse?", "expected": "08:15", "readings": {"raw": {"context": "The train leaves the depot at 08:00. The next leg to Bakery takes 4 minutes. The next leg to Mill takes 6 minutes. The next leg to Bathhouse takes 5 minutes. The next leg to Moon Pier takes 3 minutes.", "span": "08:00", "supportedTime": false}, "overnight": {"context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.", "span": "08:15", "supportedTime": true}, "current": {"context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.", "span": "08:15", "supportedTime": true}}}, {"shift": "festival", "guest": "Koko", "question": "What time does the train arrive at Mill?", "expected": "08:10", "readings": {"raw": {"context": "The train leaves the depot at 08:00. The next leg to Bakery takes 4 minutes. The next leg to Mill takes 6 minutes. The next leg to Bathhouse takes 5 minutes. The next leg to Moon Pier takes 3 minutes.", "span": "08:00", "supportedTime": false}, "overnight": {"context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.", "span": "08:10", "supportedTime": true}, "current": {"context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.", "span": "08:10", "supportedTime": true}}}, {"shift": "fog", "guest": "Jun", "question": "What time does the train arrive at Garden?", "expected": "09:07", "readings": {"raw": {"context": "The train leaves the depot at 09:00. The next leg to Garden takes 7 minutes. The next leg to Shrine takes 3 minutes. The next leg to Orchard takes 4 minutes. The next leg to Reed Pier takes 8 minutes.", "span": "09:00", "supportedTime": false}, "overnight": {"context": "The train leaves the depot at 09:00. The train arrives at Garden at 09:07. The train arrives at Shrine at 09:10. The train arrives at Orchard at 09:14. The train arrives at Reed Pier at 09:22.", "span": "09:07", "supportedTime": true}, "current": {"context": "The train leaves the depot at 09:00. The train arrives at Garden at 09:07. The train arrives at Shrine at 09:10. The train arrives at Orchard at 09:14. The train arrives at Reed Pier at 09:22.", "span": "09:07", "supportedTime": true}}}, {"shift": "moth", "guest": "Koko", "question": "What time does the train arrive at Mill?", "expected": "08:10", "readings": {"raw": {"context": "The train leaves the depot at 08:00. The next leg to Bakery takes 4 minutes. The next leg to Mill takes 6 minutes. The next leg to Bathhouse takes 11 minutes. The next leg to Moon Pier takes 3 minutes.", "span": "08:00", "supportedTime": false}, "overnight": {"context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.", "span": "08:10", "supportedTime": true}, "current": {"context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:21. The train arrives at Moon Pier at 08:24.", "span": "08:10", "supportedTime": true}}}, {"shift": "moth", "guest": "Hana", "question": "What time does the train arrive at Moon Pier?", "expected": "08:24", "readings": {"raw": {"context": "The train leaves the depot at 08:00. The next leg to Bakery takes 4 minutes. The next leg to Mill takes 6 minutes. The next leg to Bathhouse takes 11 minutes. The next leg to Moon Pier takes 3 minutes.", "span": "08:00", "supportedTime": false}, "overnight": {"context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.", "span": "08:18", "supportedTime": false}, "current": {"context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:21. The train arrives at Moon Pier at 08:24.", "span": "08:24", "supportedTime": true}}}, {"shift": "moth", "guest": "Sora", "question": "What time does the train arrive at Bathhouse?", "expected": "08:21", "readings": {"raw": {"context": "The train leaves the depot at 08:00. The next leg to Bakery takes 4 minutes. The next leg to Mill takes 6 minutes. The next leg to Bathhouse takes 11 minutes. The next leg to Moon Pier takes 3 minutes.", "span": "08:00", "supportedTime": false}, "overnight": {"context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:15. The train arrives at Moon Pier at 08:18.", "span": "08:15", "supportedTime": false}, "current": {"context": "The train leaves the depot at 08:00. The train arrives at Bakery at 08:04. The train arrives at Mill at 08:10. The train arrives at Bathhouse at 08:21. The train arrives at Moon Pier at 08:24.", "span": "08:21", "supportedTime": true}}}]}
+    </script>
+    <script type="module" src="yume.mjs"></script>
+  </body>
+</html>

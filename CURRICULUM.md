@@ -2,6 +2,8 @@
 
 **New to agents?** [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Build a helper for Koko’s two-coin breakfast and follow its model, harness, tool and runtime through one decision. The [13-unit study path](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) gives each skill a problem, a practice game and a graduation check.
 
+[Try three jobs at the first bakery counter](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html#jobs). Choose a model, a fixed workflow or a tool-using agent. Later, [take a shift at Yume Night Station](https://michi-koko-ai.github.io/miko-learning-town/yume.html). Prepare a timetable before guests arrive and repair it when the clock moth changes a leg. [Episode 194](field-notes/194-the-train-before-the-question.md).
+
 [Practice each unit with Koko’s study satchel](https://michi-koko-ai.github.io/miko-learning-town/satchel.html). Each pair contains a decision, evidence and a worked diagram. Use the classroom link on the order to revisit the concept. [Episode 193](field-notes/193-the-other-order-in-kokos-satchel.md).
 
 [Carry Koko’s ticket across Kakehashi Bridge](https://michi-koko-ai.github.io/miko-learning-town/kakehashi.html#pair). Match tool replies across two providers, recover a lost pass and help a text-only clerk read a stamp. [Episode 192 and the runnable Pi workshop](field-notes/192-the-ticket-that-crossed-two-desks.md).

@@ -3356,5 +3356,14 @@
     "goal": "Match tool results to their calls, then recover a missing receipt from the ticket issuer.",
     "mechanism": "The harness adapts both sides of each call to the receiving API. The runtime can check the original issuer or reuse a stable operation key after a lost reply.",
     "example": "Hana’s result arrives first with Gate 2. Koko’s matching ticket says Gate 4. Both Pi adapters preserve those pairs."
+  },
+  "yume.html#station": {
+    "name": "Yume Night Station",
+    "area": "Yume Night Station",
+    "level": 1,
+    "goal": "Decide when to prepare reusable context before a request and repair a stale dependency.",
+    "problem": "Three guests want arrivals on the same train. What can Michi work out before the first guest walks in?",
+    "mechanism": "A background task derives arrival notes from a versioned timetable. Morning requests reuse the notes. When a journey leg changes, only arrivals that depend on it need new sums.",
+    "example": "Plum leaves at 08:00. Four minutes to Bakery and six to Mill gives 08:10. A delay after Mill changes the pier arrival but preserves the Mill answer."
   }
 }

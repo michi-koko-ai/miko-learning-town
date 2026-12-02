@@ -1,0 +1,11 @@
+Yume Night Station and the first bakery job diagrams · Episode 194
+
+Local verification on December 2, 2026
+PASS deterministic build. All 29 changed dist files had the same SHA-256 digest before and after the second build.
+PASS node dist/examples/yume/audit.mjs. Checked 171 dispatch policies, exploratory work, stale source repair, invalid receipts, 21 recorded model selections and live timetable targets.
+PASS ruff check dist/examples/yume/reader.py and node syntax checks. Python 3.12.10 CPU replay of all 21 ONNX extracts produced identical readings.json, SHA-256 04913004739ff69f62a71e8e85f5d6030465f9b3cc0661b1fd761e6bf99bf217. Raw times matched 0/7, overnight 5/7 and repaired/current 7/7 in this fixture.
+PASS workshop ZIP. Exactly seven expected files, each byte-identical to its loose source.
+PASS proof/yume.cjs at 1120, 375 and 320 pixels. Began on Bakery Lane, played three job types and changed their evidence. Used a town door, earned three railway stamps, checked 21 reader selections, restored stamps after reload and returned to Unit 13. Tested a wrong platform, stale slip, missed stamp, empty note, blocked storage and no-JavaScript reading.
+PASS affected course and game regressions. satchel, satchel-entry, school, first-look, pocket-opening, breakfast-order, first-walk and kakehashi-start.
+PASS all 365 lesson destinations, their study-unit links, examples and return tickets. No first-party network or browser errors in the successful local sweep.
+Desktop and phone screenshots and an H.264 demonstration are in this directory. The browser replays stored model outputs. Timetable additions are the only work counted by the game.

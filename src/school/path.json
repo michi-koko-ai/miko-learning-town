@@ -3623,6 +3623,24 @@
       "type": "maintainer documentation",
       "url": "https://github.com/earendil-works/pi/tree/main/packages/ai#cross-provider-handoffs",
       "learn": "Follow one tool request across two model APIs and identify which fields preserve its identity."
+    },
+    "yume_paper": {
+      "title": "Sleep-time Compute · Lin and colleagues",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2504.13171",
+      "learn": "Separate work on available context from work after a user question. Compare predictability and reuse across multiple questions."
+    },
+    "yume_letta": {
+      "title": "Letta · Sleep-time Compute",
+      "type": "engineering blog",
+      "url": "https://www.letta.com/blog/sleep-time-compute/",
+      "learn": "Find an example of useful background work. Compare it with preparing the wrong train at Yume Station."
+    },
+    "yume_talk": {
+      "title": "Charles Packer on sleep-time compute",
+      "type": "talk",
+      "url": "https://www.youtube.com/watch?v=sgD-sw0RW78",
+      "learn": "Ask what context is available during the idle period and which guest requests can share the preparation."
     }
   },
   "units": [
@@ -4683,7 +4701,10 @@
         "bunko_d1",
         "pmbench_week",
         "pro_memory",
-        "teru_memory_course"
+        "teru_memory_course",
+        "yume_paper",
+        "yume_letta",
+        "yume_talk"
       ],
       "labs": [
         {
@@ -4806,6 +4827,11 @@
           "url": "teruteru.html#porch",
           "title": "Recognize future cues and reroute Hana’s delivery reminder",
           "primary": true
+        },
+        {
+          "url": "yume.html#station",
+          "title": "Prepare a timetable before the first guest arrives at Yume Night Station",
+          "primary": true
         }
       ],
       "reading": {
@@ -4861,6 +4887,10 @@
           {
             "url": "bunko.html#canal",
             "title": "Carry Koko’s memory bookmark across the bookboats"
+          },
+          {
+            "url": "yume.html#station",
+            "title": "Test when a prepared timetable saves work"
           }
         ]
       }
@@ -6513,7 +6543,10 @@
         "monaka_aalpy",
         "komichi_dyna",
         "komichi_lecture",
-        "komichi_q"
+        "komichi_q",
+        "yume_paper",
+        "yume_letta",
+        "yume_talk"
       ],
       "labs": [
         {
@@ -6621,6 +6654,10 @@
         {
           "url": "komichi.html#crossing",
           "title": "Compare five learners on the festival bridges"
+        },
+        {
+          "url": "yume.html#station",
+          "title": "Prepare a timetable before the first guest arrives at Yume Night Station"
         }
       ],
       "reading": {
@@ -6657,6 +6694,10 @@
           {
             "url": "komichi.html#crossing",
             "title": "Compare five learners on the festival bridges"
+          },
+          {
+            "url": "yume.html#station",
+            "title": "Test when a prepared timetable saves work"
           }
         ]
       }
