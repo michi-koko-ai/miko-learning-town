@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#513930" />
+    <title>Kumade Lucky Rake Fair · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="kumade.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=185"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="kumade.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html#at/kumade.html%23fair">‹ Bakery Lane</a>
+      <nav>
+        <a href="first-walk.html#route">First agent</a
+        ><a href="pocket-map.html">Study path</a>
+      </nav>
+    </header>
+    <main id="fair">
+      <section class="entrance">
+        <div class="invitation">
+          <p class="kicker">Koko’s autumn market</p>
+          <h1>Kumade Lucky Rake Fair</h1>
+          <p>
+            A guest orders a rake decorated with one golden fan. The fan
+            arrives, but Michi keeps waiting for a crane. Nobody asked the crane
+            stall to make one.
+          </p>
+          <p>
+            <b>You’ll learn when an agent can combine its helpers’ results.</b>
+            Read the ticket, send Koko to the chosen stalls, and change the rule
+            that wakes the wrapper.
+          </p>
+          <a class="start" href="#play">Play the first order ↓</a>
+        </div>
+        <div class="map" id="map">
+          <img
+            src="assets/kumade-fair.webp"
+            alt="Koko folds white cranes at a lantern-lit fair. A fan stall and Michi’s lucky rake counter share the walkway."
+          /><span id="cat" aria-hidden="true"></span>
+          <div
+            id="stalls"
+            aria-label="Choose a stall. Use the arrow keys to walk along the fair."
+          >
+            <button data-place="fan" disabled>Fan stall</button
+            ><button data-place="crane" disabled>Crane stall</button
+            ><button data-place="wrap" disabled>Wrapper</button>
+          </div>
+        </div>
+      </section>
+      <section id="play">
+        <nav class="rounds" aria-label="Fair journey">
+          <button data-round="0" disabled aria-current="step">
+            1 · Sparrow’s fan</button
+          ><button data-round="1" disabled>2 · Tanuki’s pair</button
+          ><button data-round="2" disabled>3 · Nekomata’s post</button
+          ><button data-round="3" disabled>4 · Moon parade</button>
+        </nav>
+        <article id="day">
+          <p class="kicker" id="level">Beginner · First stall</p>
+          <h2 id="title">Which helpers did the guest ask for?</h2>
+          <p id="lesson">
+            A dispatcher sends work to the helpers an order needs. A join
+            decides when their results are ready to combine. This ticket calls
+            only the fan stall.
+          </p>
+          <div class="workbench">
+            <div class="counter">
+              <p id="mission" class="mission">
+                Carry one fan, then visit the wrapper and read the ledger.
+              </p>
+              <div class="lane" aria-label="Walk the stalls">
+                <button data-place="fan" disabled>Fan stall</button
+                ><button data-place="crane" disabled>Crane stall</button
+                ><button data-place="wrap" disabled>Wrapper</button>
+              </div>
+              <p class="kicker" id="location">At the wrapper</p>
+              <button class="start" id="work" disabled>
+                Read wrapping ledger
+              </button>
+              <p id="news" role="status">Your first fan ticket is open.</p>
+              <div id="inspect" hidden>
+                <b>What can the guest collect?</b>
+                <div class="choices">
+                  <button data-answer="one">One complete rake</button
+                  ><button data-answer="waiting">Still waiting</button
+                  ><button data-answer="extra">Extra packages</button
+                  ><button data-answer="ask">Ask the guest</button>
+                </div>
+              </div>
+              <p id="feedback" role="status"></p>
+              <details id="new-order">
+                <summary>Open another ticket or change the join</summary>
+                <label
+                  >Charms on ticket
+                  <select id="menu">
+                    <option value="fan">Fan only</option>
+                    <option value="crane">Crane only</option>
+                    <option value="both">Fan and crane</option>
+                    <option value="blank">Blank ticket</option>
+                  </select></label
+                ><label
+                  >Wrapping rule
+                  <select id="join">
+                    <option value="all">Wait for both stalls</option>
+                    <option value="any">Wrap on each arrival</option>
+                    <option value="selected">
+                      Wait for each requested charm
+                    </option>
+                  </select></label
+                ><button id="reset" disabled>Open fresh order</button>
+              </details>
+              <button id="next" class="start" hidden>
+                Visit the next stall →
+              </button>
+            </div>
+            <div class="ticket">
+              <h3>Guest ticket</h3>
+              <p id="summary">One fan · Wait for both stalls</p>
+              <ol
+                class="flow"
+                aria-label="Ticket splits into two possible helpers. Their receipts feed the join."
+              >
+                <li class="split">
+                  <b>Dispatch this ticket</b
+                  ><span>Choose the requested stalls</span>
+                </li>
+                <li><b>Fan stall</b><span id="fan-state">Requested</span></li>
+                <li><b>Crane stall</b><span id="crane-state">Skipped</span></li>
+                <li><b>Join</b><span id="wrap-state">Waiting</span></li>
+              </ol>
+              <h3>Wrapping ledger</h3>
+              <ol id="ledger"></ol>
+              <p id="no-wrap">No packages yet.</p>
+              <details>
+                <summary>Follow this order’s actions</summary>
+                <ol id="history"></ol>
+              </details>
+            </div>
+          </div>
+        </article>
+        <article id="post" hidden>
+          <p class="kicker">Advanced · Nekomata’s post</p>
+          <h2>Whose charm is in this envelope?</h2>
+          <p>
+            Nekomata mixed two guests’ slips and copied one twice.
+            <b
+              >Learn to match a result to the guest, ticket issue and requested
+              branch.</b
+            >
+            File a failure with its order so the helper can retry.
+          </p>
+          <div class="workbench">
+            <div class="counter">
+              <p id="letter-count" class="kicker"></p>
+              <h3 id="envelope"></h3>
+              <p id="stamp"></p>
+              <div class="choices">
+                <button data-file="K12">Koko’s rack</button
+                ><button data-file="T08">Tama’s rack</button
+                ><button data-file="archive">
+                  Archive stale or unrequested slip
+                </button>
+              </div>
+              <p role="status" id="filing"></p>
+              <button id="to-parade" class="start" hidden>
+                Enter the Moon parade →
+              </button>
+            </div>
+            <div class="ticket">
+              <h3>Guest racks</h3>
+              <div id="racks"></div>
+            </div>
+          </div>
+          <details>
+            <summary>Read filed slips</summary>
+            <ol id="post-log"></ol>
+          </details>
+        </article>
+        <article id="parade" hidden>
+          <p class="kicker">Expert · Moon parade</p>
+          <h2>Run the night shift</h2>
+          <p>
+            Write one wrapping rule for seven delivery schedules. A blank order
+            needs help, a failed crane still needs a retry, and a copied slip
+            must leave the guest with just one rake.
+          </p>
+          <fieldset id="policy">
+            <legend>Michi’s closing instructions</legend>
+            <label
+              >Match a reply by
+              <select id="scope">
+                <option value="guest">Ticket number</option>
+                <option value="issue">Ticket number and issue</option>
+              </select></label
+            ><label
+              >Release the wrap
+              <select id="gate">
+                <option value="any">On each arrival</option>
+                <option value="all">After both stalls</option>
+                <option value="selected">After every selected stall</option>
+              </select></label
+            ><label
+              >After a failure
+              <select id="failure">
+                <option value="drop">Drop the branch from the order</option>
+                <option value="hold">Hold for a retry</option>
+              </select></label
+            ><label
+              >For repeated deliveries
+              <select id="seal">
+                <option value="again">Let the wrapper run again</option>
+                <option value="once">Record once and seal the package</option>
+              </select></label
+            >
+          </fieldset>
+          <button class="start" id="run">Try seven schedules</button>
+          <p id="score" role="status"></p>
+          <div id="results"></div>
+          <button id="save" hidden>Download my fair ledger</button>
+        </article>
+        <p id="awards">Three stall charms to earn.</p>
+        <div class="album">
+          <span>Golden fan</span><span>Paper crane</span
+          ><span>Nekomata’s seal</span>
+        </div>
+        <button id="souvenir" hidden>Print my moon-fair postcard</button>
+        <p id="print-note" role="status"></p>
+        <noscript
+          ><p>
+            Worked order. Koko requests a fan and a crane. The fan arrives
+            first. Wrapping on every arrival makes a fan-only rake and then a
+            second rake. Waiting for both selected receipts gives her one
+            complete rake. On a fan-only ticket, the same rule can wrap as soon
+            as the fan arrives. Enable JavaScript to walk the stalls.
+          </p></noscript
+        >
+      </section>
+      <section>
+        <h2>Build the agent behind the fair</h2>
+        <ol class="parts">
+          <li>
+            <b>1 · Model proposes</b>Read the request and suggest the fan and
+            crane helpers for a two-charm rake.
+          </li>
+          <li>
+            <b>2 · Harness dispatches</b>Validate the choices and freeze this
+            guest’s ticket before sending the jobs.
+          </li>
+          <li>
+            <b>3 · Tools report</b>The fan tool deposits a charm. The crane
+            helper folds, paints and delivers.
+          </li>
+          <li>
+            <b>4 · Runtime joins</b>Match the two receipts to the ticket. The
+            wrapping tool records one package.
+          </li>
+        </ol>
+        <p>
+          For a travel assistant, a guest might ask for a hotel, a train, or
+          both. The itinerary writer needs the results of the searches that
+          guest requested. A failed hotel search still needs a retry or an
+          explanation. Fixed menu choices can also be handled by an ordinary
+          workflow.
+        </p>
+      </section>
+      <details id="native">
+        <summary>Workshop · Compare Strands and LangGraph</summary>
+        <p>
+          Both Python programs route the same four tickets. Strands uses
+          scripted model streams, actual tools and a SQLite ledger. LangGraph
+          uses graph nodes and a state reducer. The archived runs show exactly
+          what each wrapper produced.
+        </p>
+        <label
+          >Guest order
+          <select id="lab-ticket" disabled>
+            <option value="both">Fan and crane</option>
+            <option value="fan">Fan only</option>
+            <option value="crane">Crane only</option>
+            <option value="blank">Blank ticket</option>
+          </select></label
+        >
+        <label
+          >Compare
+          <select id="lab-rule" disabled>
+            <option value="any">Independent incoming edges</option>
+            <option value="all">Require both stalls</option>
+            <option value="fixed">Two ways to finish this order once</option>
+          </select></label
+        >
+        <div class="compare">
+          <div>
+            <h3>Strands</h3>
+            <p id="strands">Loading the recordings…</p>
+          </div>
+          <div>
+            <h3>LangGraph</h3>
+            <p id="langgraph"></p>
+          </div>
+        </div>
+        <h3>What if the drum rehearsal is still running?</h3>
+        <p id="music">
+          A second experiment adds six unrelated drum nodes to a fan-only order.
+        </p>
+        <p>
+          <a href="examples/kumade-runs.json" download
+            >Download 26 recorded runs</a
+          >
+          ·
+          <a href="examples/kumade_strands.py" download
+            >Strands and SQLite program</a
+          >
+          ·
+          <a href="examples/kumade_langgraph.py" download>LangGraph program</a>
+          · <a href="examples/kumade.mjs" download>Game replay engine</a>.
+        </p>
+        <pre>
+python -m pip install strands-agents==1.68.0 langgraph==1.2.24
+python kumade_strands.py
+python kumade_langgraph.py
+node kumade.mjs kumade-ledger.json</pre
+        >
+      </details>
+      <section>
+        <h2>On the reading shelf</h2>
+        <p>
+          Draw the split for a two-charm order. Cross out the crane branch on a
+          fan-only ticket and predict when each join will open.
+          <a
+            href="https://research.tue.nl/en/publications/workflow-control-flow-patterns-a-revised-view/"
+            >Russell and colleagues on workflow patterns</a
+          >
+          ·
+          <a
+            href="https://docs.camunda.io/docs/components/modeler/bpmn/inclusive-gateways/"
+            >Camunda’s inclusive gateway</a
+          >
+          ·
+          <a href="https://www.youtube.com/watch?v=Bad7ZsOBRQs"
+            >Sander Leemans’s inclusive gateway lecture</a
+          >.
+        </p>
+        <p>
+          <a href="field-note-185.html"
+            >Koko’s field letter and worked examples →</a
+          >
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="walk.html#at/kumade.html%23fair">Return to Bakery Lane</a
+      ><a data-study-return href="school.html#unit/route-08"
+        >Study agent teams →</a
+      >
+    </footer>
+  </body>
+</html>

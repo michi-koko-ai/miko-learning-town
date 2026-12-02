@@ -1,0 +1,439 @@
+{
+  "strands": [
+    {
+      "selected": [],
+      "policy": "any",
+      "status": "completed",
+      "nodes": {
+        "desk": 1,
+        "fan": 0,
+        "paint": 0,
+        "dry": 0,
+        "crane": 0,
+        "wrap": 0,
+        "help": 1
+      },
+      "wraps": []
+    },
+    {
+      "selected": [],
+      "policy": "all",
+      "status": "completed",
+      "nodes": {
+        "desk": 1,
+        "fan": 0,
+        "paint": 0,
+        "dry": 0,
+        "crane": 0,
+        "wrap": 0,
+        "help": 1
+      },
+      "wraps": []
+    },
+    {
+      "selected": [],
+      "policy": "selected",
+      "status": "completed",
+      "nodes": {
+        "desk": 1,
+        "fan": 0,
+        "paint": 0,
+        "dry": 0,
+        "crane": 0,
+        "wrap": 0,
+        "help": 1
+      },
+      "wraps": []
+    },
+    {
+      "selected": [
+        "fan"
+      ],
+      "policy": "any",
+      "status": "completed",
+      "nodes": {
+        "desk": 1,
+        "fan": 1,
+        "paint": 0,
+        "dry": 0,
+        "crane": 0,
+        "wrap": 1,
+        "help": 0
+      },
+      "wraps": [
+        [
+          "fan"
+        ]
+      ]
+    },
+    {
+      "selected": [
+        "fan"
+      ],
+      "policy": "all",
+      "status": "completed",
+      "nodes": {
+        "desk": 1,
+        "fan": 1,
+        "paint": 0,
+        "dry": 0,
+        "crane": 0,
+        "wrap": 0,
+        "help": 0
+      },
+      "wraps": []
+    },
+    {
+      "selected": [
+        "fan"
+      ],
+      "policy": "selected",
+      "status": "completed",
+      "nodes": {
+        "desk": 1,
+        "fan": 1,
+        "paint": 0,
+        "dry": 0,
+        "crane": 0,
+        "wrap": 1,
+        "help": 0
+      },
+      "wraps": [
+        [
+          "fan"
+        ]
+      ]
+    },
+    {
+      "selected": [
+        "crane"
+      ],
+      "policy": "any",
+      "status": "completed",
+      "nodes": {
+        "desk": 1,
+        "fan": 0,
+        "paint": 1,
+        "dry": 1,
+        "crane": 1,
+        "wrap": 1,
+        "help": 0
+      },
+      "wraps": [
+        [
+          "crane"
+        ]
+      ]
+    },
+    {
+      "selected": [
+        "crane"
+      ],
+      "policy": "all",
+      "status": "completed",
+      "nodes": {
+        "desk": 1,
+        "fan": 0,
+        "paint": 1,
+        "dry": 1,
+        "crane": 1,
+        "wrap": 0,
+        "help": 0
+      },
+      "wraps": []
+    },
+    {
+      "selected": [
+        "crane"
+      ],
+      "policy": "selected",
+      "status": "completed",
+      "nodes": {
+        "desk": 1,
+        "fan": 0,
+        "paint": 1,
+        "dry": 1,
+        "crane": 1,
+        "wrap": 1,
+        "help": 0
+      },
+      "wraps": [
+        [
+          "crane"
+        ]
+      ]
+    },
+    {
+      "selected": [
+        "crane",
+        "fan"
+      ],
+      "policy": "any",
+      "status": "completed",
+      "nodes": {
+        "desk": 1,
+        "fan": 1,
+        "paint": 1,
+        "dry": 1,
+        "crane": 1,
+        "wrap": 2,
+        "help": 0
+      },
+      "wraps": [
+        [
+          "fan"
+        ],
+        [
+          "crane",
+          "fan"
+        ]
+      ]
+    },
+    {
+      "selected": [
+        "crane",
+        "fan"
+      ],
+      "policy": "all",
+      "status": "completed",
+      "nodes": {
+        "desk": 1,
+        "fan": 1,
+        "paint": 1,
+        "dry": 1,
+        "crane": 1,
+        "wrap": 1,
+        "help": 0
+      },
+      "wraps": [
+        [
+          "crane",
+          "fan"
+        ]
+      ]
+    },
+    {
+      "selected": [
+        "crane",
+        "fan"
+      ],
+      "policy": "selected",
+      "status": "completed",
+      "nodes": {
+        "desk": 1,
+        "fan": 1,
+        "paint": 1,
+        "dry": 1,
+        "crane": 1,
+        "wrap": 1,
+        "help": 0
+      },
+      "wraps": [
+        [
+          "crane",
+          "fan"
+        ]
+      ]
+    }
+  ],
+  "langgraph": [
+    {
+      "policy": "any",
+      "selected": [],
+      "wraps": [],
+      "help": true,
+      "music": false,
+      "wrap_steps": []
+    },
+    {
+      "policy": "all",
+      "selected": [],
+      "wraps": [],
+      "help": true,
+      "music": false,
+      "wrap_steps": []
+    },
+    {
+      "policy": "defer",
+      "selected": [],
+      "wraps": [],
+      "help": true,
+      "music": false,
+      "wrap_steps": []
+    },
+    {
+      "policy": "any",
+      "selected": [
+        "fan"
+      ],
+      "wraps": [
+        [
+          "fan"
+        ]
+      ],
+      "help": false,
+      "music": false,
+      "wrap_steps": [
+        3
+      ]
+    },
+    {
+      "policy": "all",
+      "selected": [
+        "fan"
+      ],
+      "wraps": [],
+      "help": false,
+      "music": false,
+      "wrap_steps": []
+    },
+    {
+      "policy": "defer",
+      "selected": [
+        "fan"
+      ],
+      "wraps": [
+        [
+          "fan"
+        ]
+      ],
+      "help": false,
+      "music": false,
+      "wrap_steps": [
+        3
+      ]
+    },
+    {
+      "policy": "any",
+      "selected": [
+        "crane"
+      ],
+      "wraps": [
+        [
+          "crane"
+        ]
+      ],
+      "help": false,
+      "music": false,
+      "wrap_steps": [
+        5
+      ]
+    },
+    {
+      "policy": "all",
+      "selected": [
+        "crane"
+      ],
+      "wraps": [],
+      "help": false,
+      "music": false,
+      "wrap_steps": []
+    },
+    {
+      "policy": "defer",
+      "selected": [
+        "crane"
+      ],
+      "wraps": [
+        [
+          "crane"
+        ]
+      ],
+      "help": false,
+      "music": false,
+      "wrap_steps": [
+        5
+      ]
+    },
+    {
+      "policy": "any",
+      "selected": [
+        "crane",
+        "fan"
+      ],
+      "wraps": [
+        [
+          "fan"
+        ],
+        [
+          "crane",
+          "fan"
+        ]
+      ],
+      "help": false,
+      "music": false,
+      "wrap_steps": [
+        3,
+        5
+      ]
+    },
+    {
+      "policy": "all",
+      "selected": [
+        "crane",
+        "fan"
+      ],
+      "wraps": [
+        [
+          "crane",
+          "fan"
+        ]
+      ],
+      "help": false,
+      "music": false,
+      "wrap_steps": [
+        5
+      ]
+    },
+    {
+      "policy": "defer",
+      "selected": [
+        "crane",
+        "fan"
+      ],
+      "wraps": [
+        [
+          "crane",
+          "fan"
+        ]
+      ],
+      "help": false,
+      "music": false,
+      "wrap_steps": [
+        5
+      ]
+    },
+    {
+      "policy": "any",
+      "selected": [
+        "fan"
+      ],
+      "wraps": [
+        [
+          "fan"
+        ]
+      ],
+      "help": false,
+      "music": true,
+      "wrap_steps": [
+        3
+      ]
+    },
+    {
+      "policy": "defer",
+      "selected": [
+        "fan"
+      ],
+      "wraps": [
+        [
+          "fan"
+        ]
+      ],
+      "help": false,
+      "music": true,
+      "wrap_steps": [
+        7
+      ]
+    }
+  ]
+}
