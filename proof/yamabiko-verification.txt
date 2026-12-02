@@ -22,3 +22,9 @@ Art
 Built-in image generation supplied the original illustration, exported as the 1080×720 dist/assets/yamabiko-oven.webp.
 
 Original Japanese storybook anime key art for a small educational game, landscape 3:2. Midnight in a rural Japanese wooden bun bakery on a cozy little covered bridge with a navy noren. A sleepy joyful calico cat called Michi in a burnt-orange scarf holds a wooden peel with two identical rabbit-shaped moon buns. Koko, a soft gray tabby with a green scarf, holds a pale blank order ticket beside three small plum, cream and gold paper order slips clipped in sequence on a string. A mischievous translucent blue mountain echo spirit, tiny round with two ear tufts, peeks into the copper tile oven and has just caused a second bun to appear. Paint the warm peach copper dawn glow of the oven against cobalt and violet night, playful determined cat expressions, simple large subjects, wide enough to take in the whole bakery interior. Original ink and gouache anime style, clean silhouetted rounded shapes, a few sharply observed kitchen details. No labels, no text, no symbols on tickets, no letters, no speech balloon, no watermarks.
+
+Public acceptance
+
+GitHub Pages built 1db69d72638460ad944fccf6cc0a4c6db7419dd8, paired with source bea9c06bb4d1fa68ebee0722e26036709f63831b. The 20 changed hosted files matched their local SHA-256 digests. The public interpreter download matched the tested file and ran --echo, --swap, --pin and --night in Node.
+
+All eight hosted browser suites passed. The bakery played from the street on desktop and from the durable-execution unit on touch. The previous lantern parade's earned invitation led to the correct door, and both learners returned to their saved workshops. All 322 public lesson destinations loaded the goal, example, study unit and return ticket with zero first-party browser or HTTP errors on their successful visits.
