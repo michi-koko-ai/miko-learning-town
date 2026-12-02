@@ -17,3 +17,10 @@ PASS 1120×820 keyboard and 375×812 touch. Entered from the normal bakery, foll
 Koko’s custom tide had the return lane from Pond to Bell already closed, then lifted Bakery → Reed. The player relit Bell, Pond and Pier through Plum. Koko walked Bakery → Plum → Bell → Pond and filed the field observation. The downloaded Python replay opened eight receipts in a separate process and rejected an altered tool and a closed-bridge walk. Both browsers reproduced the 128-map SQLite reference from the downloaded workshop. Verified the street return, previous room, pocket curriculum, both full units and illustrated field letter.
 All 18 local regression suites passed on the final opening. Earlier wording displaced some phone content and failed existing entry checks. The final wording kept the familiar roles and lunchbox cue, shortened the bakery problem and retained the direct primary action. The verified phone view fit the town, first action, four roles and worked outcome. All 339 lesson destinations passed with their examples, study units and street returns, without a door-survey retry.
 Ten screenshots and the 30.08-second desktop playthrough are in proof/.
+
+Public acceptance · 2 December 2026
+Source release fdc46b561f6c9d80319b60a0b1d261f8dc1adecb
+Pages release b554423ca473389ee3a6096174eb1b4648dacb6d
+GitHub Pages reported built for this commit. All 25 distributed files matched the tested SHA-256 digests. The Pages tree equaled the source dist tree.
+All 20 hosted browser suites passed. The 339-door survey verified learning goals, examples, units and street returns with no retries. Both Chidori playthroughs opened the five-part first-agent diagram and finished a custom map. Both downloaded the actual Python and player journal, regenerated the reference atlas, reopened eight SQLite receipts and rejected two altered records.
+A separate clean-directory download reproduced the native atlas byte-for-byte and checked the published breakfast, bridge and field-letter pages against the release.
