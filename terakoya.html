@@ -23,6 +23,13 @@
           >Beginner course</a
         ><a href="first-turn.html#register">Lunchbox register</a>
       </nav>
+      <script>
+        if (new URLSearchParams(location.search).get("study") === "route-05") {
+          const back = document.querySelector("[data-study-return]");
+          back.href = "school.html#unit/route-05";
+          back.textContent = "Memory course";
+        }
+      </script>
     </header>
     <main id="house">
       <section class="hero">
