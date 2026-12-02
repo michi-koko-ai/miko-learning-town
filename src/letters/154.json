@@ -1,0 +1,21 @@
+{
+  "example": "Koko closes the bridge between the two steps of order D12. Does the harness notice before it delivers?",
+  "stages": [
+    {
+      "label": "Read once",
+      "detail": "On bell one the sequence sees OPEN and starts Carry. Carry returns RUNNING."
+    },
+    {
+      "label": "Move the sign",
+      "detail": "Koko changes the source to CLOSED. The previous observation remains in the trace."
+    },
+    {
+      "label": "Choose the next child",
+      "detail": "A sequence with memory resumes Carry. A sequence without memory begins again at ReadPermit."
+    },
+    {
+      "label": "Compare the receipts",
+      "detail": "Resuming produces SUCCESS here. Rereading produces FAILURE and changes the interrupted Carry to INVALID."
+    }
+  ]
+}

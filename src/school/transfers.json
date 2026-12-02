@@ -518,5 +518,9 @@
   "kogin.html": {
     "problem": "The recipe label is missing and the moth reversed some colored stitches. A plausible repair can point to an old card or to no card at all.",
     "transfer": "An agent can ask an approximate memory tool for a candidate, check its source identity and verify the current revision before acting."
+  },
+  "komorebi.html": {
+    "problem": "Michi’s delivery takes two bells. A bridge permit or a higher-priority route can change while the previous action is still running.",
+    "transfer": "An agent harness can revalidate a changing approval before resuming work and give a restarted tool operation a stable receipt for that order."
   }
 }

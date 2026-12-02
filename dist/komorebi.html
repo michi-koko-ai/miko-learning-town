@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#264c42" />
+    <title>Komorebi Crossing · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="komorebi.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=154"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="komorebi.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#counter">Skip to the crossing</a>
+    <header>
+      <nav aria-label="Town navigation">
+        <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a
+        ><a data-study-return href="school.html#unit/route-04"
+          >Harness engineering course</a
+        >
+      </nav>
+    </header>
+    <main id="lodge">
+      <section class="cover">
+        <div>
+          <p class="label">Maple river · Behavior trees</p>
+          <h1>Komorebi Crossing</h1>
+          <p>
+            Koko closes the bridge while Michi is carrying a dumpling order.
+            Will the delivery helper see the new sign before it finishes?
+          </p>
+          <p>
+            <strong>You’ll learn</strong> how a harness decides which step to
+            run again, when it can resume a task, and what survives when it
+            interrupts one.
+          </p>
+          <a class="go" href="#counter">Ring the first bell ↓</a>
+        </div>
+        <img
+          src="assets/komorebi-lodge.webp"
+          width="1080"
+          height="720"
+          alt="Michi carries dumplings toward a maple-shaded bridge while Koko turns the crossing signal and a leaf spirit rings the bell."
+        />
+      </section>
+      <section class="intro">
+        <h2>What runs between the model’s turns?</h2>
+        <ol class="flow">
+          <li><b>Model</b>Proposes getting dumplings to the café.</li>
+          <li><b>Harness</b>Offers a checked bridge route and a ferry tool.</li>
+          <li><b>Runtime</b>Ticks the behavior tree once per bell.</li>
+          <li><b>Tools</b>Read the sign, move the order, issue a ticket.</li>
+        </ol>
+        <p>
+          A behavior tree is a program that chooses which checks and actions to
+          run. A tick is one pass through that program. Crossing takes two ticks
+          here. A leaf can report RUNNING on the first and SUCCESS on the
+          second. A closed gate reports FAILURE. An interrupted running leaf
+          becomes INVALID in this library.
+        </p>
+        <p>
+          The model’s proposal is scripted. You control the tree and its tools.
+          <a href="first-turn.html#register"
+            >Meet the four parts of an agent on Bakery Lane →</a
+          >
+        </p>
+      </section>
+      <section id="counter" class="station" aria-labelledby="title">
+        <div class="top">
+          <p class="label">Michi’s dispatch lodge</p>
+          <b id="badge"></b>
+        </div>
+        <h2 id="title" tabindex="-1">The closing gate</h2>
+        <p id="aim"></p>
+        <nav id="chapters" aria-label="Crossing shifts"></nav>
+        <form id="maker" hidden>
+          <label
+            >Order ID
+            <input id="order-id" maxlength="16" value="PICNIC" /></label
+          ><label
+            >Bell signals
+            <input
+              id="weather"
+              maxlength="8"
+              value="COCOO"
+              aria-describedby="weather-hint" /></label
+          ><label
+            >Routes
+            <select id="shape">
+              <option value="choice">Bridge and ferry</option>
+              <option value="bridge">Bridge only</option>
+            </select></label
+          ><button>Deal my route card</button>
+          <p id="weather-hint">
+            O opens the bridge. C closes it. Deal one to eight bells.
+          </p>
+          <p id="form-error" role="status"></p>
+        </form>
+        <div class="controls">
+          <fieldset id="switches">
+            <legend>Wire the harness</legend>
+            <label id="sequence-row"
+              >Bridge sequence
+              <select id="sequence">
+                <option value="true">Resume the running step</option>
+                <option value="false">Recheck the permit</option>
+              </select></label
+            ><label id="selector-row"
+              >Route selector
+              <select id="selector">
+                <option value="true">Stay on the running route</option>
+                <option value="false">Recheck bridge priority</option>
+              </select></label
+            ><label id="fare-row"
+              >Ferry counter
+              <select id="fare">
+                <option value="false">Charge each new boarding</option>
+                <option value="true">Reuse this order’s receipt</option>
+              </select></label
+            >
+          </fieldset>
+          <p id="switch-help"></p>
+        </div>
+        <div class="playgrid">
+          <div>
+            <div
+              class="map"
+              id="map"
+              aria-label="Michi’s route on the river map"
+            >
+              <div id="michi" class="cat" aria-hidden="true"></div>
+              <div id="koko" class="cat" aria-hidden="true"></div>
+              <span id="map-sign"></span>
+              <div
+                id="markers"
+                role="group"
+                aria-label="Place Koko’s prediction"
+              >
+                <button type="button" data-route="bridge">Bridge</button
+                ><button type="button" data-route="ferry">Ferry</button
+                ><button type="button" data-route="hold">Hold</button>
+              </div>
+            </div>
+            <p id="forecast" role="status"></p>
+            <p id="position"></p>
+            <ol id="signals" aria-label="Bell signals"></ol>
+            <div class="actions">
+              <button type="button" class="go" id="tick">Ring bell 1</button
+              ><button type="button" id="reset">Rewind order</button>
+            </div>
+          </div>
+          <div class="wiring">
+            <h3>Follow the tick</h3>
+            <ul class="tree">
+              <li id="tree-root">
+                <span>Route selector</span><output></output>
+              </li>
+              <li id="tree-sequence">
+                <span>Bridge sequence</span><output></output>
+              </li>
+              <li id="tree-permit">
+                <span>Read permit</span><output></output>
+              </li>
+              <li id="tree-bridge">
+                <span>Carry dumplings</span><output></output>
+              </li>
+              <li id="tree-ferry"><span>Ride ferry</span><output></output></li>
+            </ul>
+            <p id="ledger"></p>
+          </div>
+        </div>
+        <p id="feedback" role="status"></p>
+        <div id="ending"></div>
+        <div id="next-slot"></div>
+        <details id="audit">
+          <summary>Read the bell-by-bell trace</summary>
+          <ol id="history"></ol>
+        </details>
+      </section>
+      <section class="notes">
+        <h2>Build the same crossing</h2>
+        <p>
+          The sequence reads a permit, then starts a two-tick action. The
+          selector tries that sequence first and falls back to the ferry if it
+          fails. A bookmark remembers the child that was running. The fare
+          ledger belongs to the order and lives outside the tree.
+        </p>
+        <details>
+          <summary>See the Python wiring for these switches</summary>
+          <pre><code id="code"></code></pre>
+        </details>
+        <p>
+          <a href="field-note-154.html"
+            >Worked examples, paper and course readings</a
+          >
+          ·
+          <a href="examples/komorebi.py" download
+            >Download the py_trees runner</a
+          >
+          ·
+          <a href="examples/komorebi.mjs" download
+            >Download the browser model for Node</a
+          >
+        </p>
+        <p>
+          Install <code>py_trees==2.6.0</code> for the optional Python replay.
+          The game runs in your browser without an API key.
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

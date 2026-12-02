@@ -2980,5 +2980,15 @@
     "mechanism": "Train symmetric links from the gallery, update one stitch or the whole ribbon, compare the result with stored cards, then check the signed order.",
     "example": "On order K21 the quilt settles on the majority colors of three crests. None matches the entire cloth. Koko’s signed order identifies Rain and sesame glaze.",
     "transfer": "An agent can ask an approximate memory tool for a candidate, check its source identity and verify the current revision before acting."
+  },
+  "komorebi.html#lodge": {
+    "name": "Komorebi Crossing",
+    "area": "Mistbell Bridge",
+    "level": 1,
+    "goal": "Trace behavior-tree ticks, choose when to recheck a condition and keep an interrupted ferry’s payment visible.",
+    "problem": "Michi’s delivery takes two bells. A bridge permit or a higher-priority route can change while the previous action is still running.",
+    "mechanism": "Move a bookmark between a sequence and a selector. Ring each bell, compare live node statuses, and inspect the ferry receipt after a route change.",
+    "example": "On D12 a bookmarked sequence resumes Carry after the bridge closes. A fresh check detects CLOSED, interrupts Carry and holds the order.",
+    "transfer": "An agent harness can revalidate a changing approval before resuming work and give a restarted tool operation a stable receipt for that order."
   }
 }

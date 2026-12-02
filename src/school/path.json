@@ -2771,6 +2771,36 @@
       "type": "engineering article",
       "url": "https://ml-jku.github.io/hopfield-layers/",
       "learn": "Follow the illustration from classical associations to continuous retrieval."
+    },
+    "komorebi_book": {
+      "title": "Colledanchise and Ögren · Behavior Trees in Robotics and AI",
+      "type": "open textbook",
+      "url": "https://arxiv.org/abs/1709.00084",
+      "learn": "Trace a sequence and selector and explain how ticks carry status through the tree."
+    },
+    "komorebi_kth": {
+      "title": "Petter Ögren · KTH video lectures on behavior trees",
+      "type": "university video lectures",
+      "url": "https://www.kth.se/profile/petter/page/video-lectures-on-behavior-trees",
+      "learn": "Follow the course’s introductory tree examples and predict which child gets the next tick."
+    },
+    "komorebi_sdk": {
+      "title": "py_trees · composites",
+      "type": "implementation reference",
+      "url": "https://py-trees.readthedocs.io/en/devel/composites.html",
+      "learn": "Compare a reactive sequence with a sequence that resumes a running child."
+    },
+    "komorebi_llm": {
+      "title": "LLM-BT · Performing Robotic Adaptive Tasks based on Large Language Models and Behavior Trees",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2404.05134",
+      "learn": "Separate using a model to propose or adapt a task from executing the resulting control structure."
+    },
+    "komorebi_code": {
+      "title": "Code-BT · Code-driven behavior-tree generation",
+      "type": "conference paper",
+      "url": "https://www.ijcai.org/proceedings/2025/980",
+      "learn": "Examine a code-driven approach to constructing task trees from language-model outputs."
     }
   },
   "units": [
@@ -3312,12 +3342,19 @@
         "lg_interrupt",
         "lg_interrupt_video",
         "yamabiko_academy",
-        "yamabiko_primm"
+        "yamabiko_primm",
+        "komorebi_book",
+        "komorebi_kth",
+        "komorebi_sdk"
       ],
       "labs": [
         {
           "url": "yamabiko.html#oven",
           "title": "Trace an approval gate at the moon bakery"
+        },
+        {
+          "url": "komorebi.html#lodge",
+          "title": "Wire a running delivery at Komorebi Crossing"
         },
         {
           "url": "origami.html#pier",
@@ -3737,7 +3774,9 @@
         "flume_video",
         "flume_ray",
         "flume_claude",
-        "tea_openai_fn"
+        "tea_openai_fn",
+        "komorebi_llm",
+        "komorebi_code"
       ],
       "reading": {
         "source": "react",
@@ -3748,6 +3787,10 @@
         {
           "url": "mistbridge.html#gate",
           "title": "Draw a two-clue delivery policy at Mistbell Bridge"
+        },
+        {
+          "url": "komorebi.html#lodge",
+          "title": "Predict when a bridge plan should switch to the ferry"
         },
         {
           "url": "umbrella.html#stand",
@@ -3805,7 +3848,11 @@
       "pocket": {
         "case": "What if the bridge closes halfway through a delivery?",
         "game": "mistbridge.html#gate",
-        "check": "Choose a different action after a new observation and explain what changed."
+        "check": "Choose a different action after a new observation and explain what changed.",
+        "followup": {
+          "url": "komorebi.html#lodge",
+          "title": "Build the runtime policy · tick the bridge and ferry routes"
+        }
       }
     },
     {

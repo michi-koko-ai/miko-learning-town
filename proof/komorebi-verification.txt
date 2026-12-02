@@ -1,0 +1,19 @@
+Miko Learning Town · Field Letter 154
+Komorebi Crossing · Local acceptance, 2026-12-02
+
+The first screen on Bakery Lane names the model’s and harness’s jobs before play. The two cats, the walkable street, four component definitions and first result fit the tested phone viewport. Unit 04 (harness engineering) and unit 06 (planning and feedback) both lead to the crossing. The pocket curriculum includes the crossing as a follow-up to the changing-bridge case.
+
+Build and engine
+python3 build.py
+python3 proof/quality.py
+PASS 24 original quests, 58 original rounds, six districts, local assets, letter links and embedded curriculum.
+PASS node --check for the game module, downloadable JavaScript interpreter and both game proof scripts. Prettier checked the new HTML, CSS, JS, proofs and letter flow.
+KOMOREBI_PYTHON=/path/to/py-trees-venv/bin/python node proof/komorebi-engine.mjs
+PASS 8,160 finite route cards matched py_trees 2.6.0 event for event through their terminal status or final supplied bell. Coverage includes both tree shapes, eight policies, and every binary signal strip of length one through eight. Exactly one wiring passed both relay contracts. Validation and replay checked malformed inputs and recomputation from the inputs.
+
+Browser
+TOWN_URL=http://127.0.0.1:8329/ KOMOREBI_PYTHON=/path/to/py-trees-venv/bin/python node proof/komorebi.cjs
+PASS 1120 × 820 keyboard and 375 × 812 touch. Started on Bakery Lane and followed the pocket curriculum. Moved Koko to predict a turn and observed actual and predicted paths. On the closed bridge, both gate policies and an incorrect debrief answer behaved as expected. After switching from a running ferry, the action was INVALID while its paid receipt stayed in the ledger. Two boardings charged twice on the first boss attempt. Reusing the order’s receipt charged once. The saved wiring survived reload, passed a new delivery, and earned the golden maple bell.
+PASS Custom workshop rejected an invalid signal strip and ran a single-bell unfinished order. A five-bell route downloaded as JSON and produced identical events in the Node and py_trees runners fetched through the browser. The town return, course return, field letter, first-party requests and mobile signal/button positions passed.
+PASS 326 lesson door destinations, worked examples and return links, plus the school, streets, parcel desk, first look, first turn and Kogin suites. The course suite exercises 78 core stops. The first-run phone suite verifies the four definitions and first outcome fit without scrolling.
+Four screenshots each for desktop and phone plus H.264 video in proof/komorebi*. The lodge, the interrupted ferry and the phone control layout were visually inspected. The browser model implements the two documented example trees, with a scripted proposal and simulated delivery tools. No hosted model is called.
