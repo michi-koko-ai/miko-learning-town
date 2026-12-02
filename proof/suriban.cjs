@@ -55,6 +55,24 @@ async function play(browser, phone) {
     await hold();
   }
   const street = "walk.html#at/suriban.html%23shop";
+  let arrived, resumeModule;
+  if (!phone) {
+    arrived = new Promise((resolve) =>
+      page.route(
+        "**/suriban.mjs*",
+        async (route) => {
+          if (new URL(route.request().url()).pathname.includes("/examples/"))
+            return route.continue();
+          resolve();
+          await new Promise((unblock) => {
+            resumeModule = unblock;
+          });
+          await route.continue();
+        },
+        { times: 1 },
+      ),
+    );
+  }
   if (phone) {
     await go("school.html#unit/route-12");
     await press(
@@ -65,7 +83,15 @@ async function play(browser, phone) {
   } else {
     await go(street);
     await see("#door-name", "Suriban Print Shop");
-    await press(page.locator("#door-enter"));
+    await page.locator("#door-enter").press("Enter", { noWaitAfter: true });
+  }
+  if (!phone) {
+    await arrived;
+    const opening = page.getByRole("button", { name: "Opening the press" });
+    await opening.waitFor();
+    assert.equal(await opening.isDisabled(), true);
+    assert.equal(new URL(page.url()).hash, "#shop");
+    resumeModule();
   }
   await see(".learn-goal", "Choose the unit to hold out");
   assert.equal(
@@ -77,12 +103,13 @@ async function play(browser, phone) {
     scrollTo(0, 0);
   });
   assert.ok(
-    await page
-      .locator(".poster img")
-      .evaluate((e) => e.complete && e.naturalWidth === 1080),
+    await page.locator(".poster img").evaluate(async (e) => {
+      await e.decode();
+      return e.naturalWidth === 1080 && e.naturalHeight === 720;
+    }),
   );
   await shot("arrival");
-  await press(page.getByRole("link", { name: "Lift the first print" }));
+  await press(page.getByRole("button", { name: "Lift the first print" }));
   assert.equal(new URL(page.url()).hash, "#shop");
   await cmd("tray-copy");
   await see("#feedback", "Lift the print first");
