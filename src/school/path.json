@@ -2591,6 +2591,30 @@
       "type": "documentation",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
       "learn": "Associate tool replies with the original requests and examine who chooses the execution order."
+    },
+    "chalk_tracing": {
+      "title": "Corbett and Anderson · Knowledge tracing",
+      "type": "paper",
+      "url": "https://link.springer.com/article/10.1007/BF01099821",
+      "learn": "Trace how a tutor estimates a hidden skill from successive attempts."
+    },
+    "chalk_cmu": {
+      "title": "Carnegie Mellon DataLab · Key concepts",
+      "type": "university guide",
+      "url": "https://www.cmu.edu/datalab/getting-started/key-concepts.html",
+      "learn": "Distinguish a visible answer from the hidden skill being estimated."
+    },
+    "chalk_pybkt": {
+      "title": "CAHLR · pyBKT",
+      "type": "research implementation",
+      "url": "https://github.com/CAHLR/pyBKT",
+      "learn": "Compare a four-parameter classroom example with a research toolkit that can fit parameters to data."
+    },
+    "chalk_stepwise": {
+      "title": "Van den Broek, van Wermeskerken and van Gog · Retrieval practice in stepwise worked examples",
+      "type": "paper",
+      "url": "https://research-portal.uu.nl/ws/files/269108220/1-s2.0-S0959475225001203-main.pdf",
+      "learn": "Compare predicting the next step and receiving feedback with restudying a worked example."
     }
   },
   "units": [
@@ -2690,13 +2714,19 @@
         "potting_aima",
         "potting_gym",
         "potting_fading",
-        "hf_course_qa"
+        "hf_course_qa",
+        "chalk_stepwise",
+        "chalk_cmu"
       ],
       "labs": [
         {
           "url": "potting.html#bench",
           "title": "Give the nursery agent a world at Koko’s Potting Bench",
           "primary": true
+        },
+        {
+          "url": "terakoya.html#house",
+          "title": "Catch ink spirits with the four agent jobs"
         },
         {
           "url": "first-turn.html#register",
@@ -3289,12 +3319,19 @@
         "futa_group",
         "futa_speaker",
         "futa_assist",
-        "futa_talk"
+        "futa_talk",
+        "chalk_tracing",
+        "chalk_cmu",
+        "chalk_pybkt"
       ],
       "labs": [
         {
           "url": "echoden.html#den",
           "title": "Teach a charm and measure which new spirits it helps at Echo Charm Den"
+        },
+        {
+          "url": "terakoya.html#house",
+          "title": "Read the tutor’s notebook and test an alternative first answer"
         },
         {
           "title": "Open Koko’s ticket drawer in a new worker at Ume Cloakroom",

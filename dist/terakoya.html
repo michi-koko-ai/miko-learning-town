@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#26483d" />
+    <title>Terakoya Chalk House · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="terakoya.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=147"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="terakoya.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#slate">Skip to the chalkboard</a>
+    <header>
+      <nav>
+        <a class="brand" href="walk.html"
+          ><img src="assets/paw.png" alt="" /> Miko Town</a
+        ><a data-study-return href="school.html#unit/route-01"
+          >Beginner course</a
+        ><a href="first-turn.html#register">Lunchbox register</a>
+      </nav>
+    </header>
+    <main id="house">
+      <section class="hero">
+        <img
+          src="assets/terakoya-chalk.webp"
+          width="1080"
+          height="720"
+          alt="Michi raises a chalk stick as Koko catches a tiny purple ink spirit in a red sketchbook."
+        />
+        <div>
+          <p class="eyebrow">Bakery Lane · Agent foundations</p>
+          <h1>Terakoya <br />Chalk House</h1>
+          <p class="lead">
+            An ink spirit scrambled Koko’s umbrella case. Which part of her
+            agent can put it right?
+          </p>
+          <p>
+            <strong>You’ll learn</strong> how a model proposes a move, a harness
+            checks it, a tool gets a fact, and a runtime remembers it after the
+            shop closes.
+          </p>
+          <a class="cta" href="#slate">Pick up the chalk ↓</a>
+        </div>
+      </section>
+      <section id="slate" aria-labelledby="title">
+        <div class="frame">
+          <div class="chalk">
+            <div class="hud">
+              <p id="chapter" class="eyebrow">The chalk lesson</p>
+              <span id="tally"></span>
+            </div>
+            <h2 id="title" tabindex="-1">Four jobs, one umbrella</h2>
+            <div id="stage">
+              <p>
+                Koko wants her umbrella back. The model proposes reading ticket
+                U4. The harness checks that U4 belongs to Koko. The tool looks
+                up today’s rack. The runtime saves the clue for the next shift.
+              </p>
+            </div>
+            <p id="status" role="status" aria-live="polite"></p>
+            <div id="advance"></div>
+          </div>
+          <div class="ledge"><i></i><i></i><i></i></div>
+        </div>
+      </section>
+      <section id="notebook">
+        <p class="eyebrow">Koko’s practice notebook</p>
+        <h2>Why this case next?</h2>
+        <p>
+          The tutor saves your first independent choice on this device. A hint
+          turns that case into guided practice. You can visit any town lesson at
+          any time.
+        </p>
+        <details id="album" hidden>
+          <summary id="album-title">Open my spirit sketchbook</summary>
+          <div id="sketches"></div>
+        </details>
+        <div id="book"></div>
+        <details id="math">
+          <summary>Try the tutor’s arithmetic</summary>
+          <p>
+            Suppose the tutor starts with a 25% chance you know a role. Even
+            someone who knows it can slip. With four chalks, someone can also
+            guess correctly.
+          </p>
+          <label for="guess"
+            >Chance of guessing correctly
+            <output id="guess-value">25%</output></label
+          ><input
+            id="guess"
+            type="range"
+            min="5"
+            max="70"
+            value="25"
+            step="5"
+          /><label for="outcome">First observation</label
+          ><select id="outcome">
+            <option value="yes">Correct on first try</option>
+            <option value="no">Miss on first try</option>
+            <option value="hint">Used a hint first</option>
+          </select>
+          <div id="calculation" aria-live="polite"></div>
+          <p>
+            The town uses a 10% slip chance and a 12% learning chance after an
+            independent observation. These are classroom settings. The estimates
+            guide practice and do not grade a person.
+          </p>
+        </details>
+      </section>
+      <section class="reading">
+        <h2>Take the lesson further</h2>
+        <p>
+          <a href="field-note-147.html"
+            >Read Michi’s illustrated field letter</a
+          >
+          · <a href="school.html#roadmap">See the full study path</a> ·
+          <a download href="examples/terakoya.mjs"
+            >Download the JavaScript tutor and rescue engine</a
+          >
+        </p>
+        <p>
+          <a
+            href="https://huggingface.co/learn/agents-course/en/unit1/introduction"
+            >Study agent actions at Hugging Face</a
+          >
+          ·
+          <a href="https://link.springer.com/article/10.1007/BF01099821"
+            >Read Corbett and Anderson’s knowledge tracing paper</a
+          >
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

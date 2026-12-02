@@ -5480,6 +5480,8 @@ const TownTrail = (() => {
       ['Evaluation', 'Harnesses'], 'suriban.html#shop', () => raw('miko-suriban-v1')?.earned === true);
     add('Koko’s Potting Bench', 'Design the environment, read its sensors and test what an agent changes', 'Bell Bakery', 0,
       ['Foundations', 'Evaluation'], 'potting.html#bench', () => raw('miko-potting-bench-v1')?.earned === true);
+    add('Terakoya Chalk House', 'Model, harness, tool and runtime in an adaptive case game', 'Bell Bakery', 0,
+      ['Foundations', 'Memory'], 'terakoya.html#house', () => raw('miko-terakoya-v1')?.badge === true);
     add('Nagashi Noodle Flume', 'Parallel tool calls, result references and selective replanning', 'Nagashi Noodle Flume', 1,
       ['Planning', 'Harnesses'], 'nagashi.html#flume', () => raw('miko-nagashi-v1')?.badge === true);
     add('Tsubame Courier Exchange', 'Sequential tool search, reservation values and correlated offers', 'Tsubame Courier Exchange', 1,

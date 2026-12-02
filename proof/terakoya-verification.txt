@@ -1,0 +1,20 @@
+Terakoya Chalk House · Letter 147
+December 2, 2026
+
+Local acceptance
+
+The town entry, the first-turn register and the beginner and memory courses lead into the chalk house. The first screen names the four jobs and asks how Koko can recover her missing umbrella. The playable transfer has twelve separate cases. Six catches open a five-step rescue with two ledger locations. The public curriculum build contains thirteen units, 78 core stops and 417 distinct source URLs.
+
+python3 build.py, python3 proof/quality.py, node --check dist/terakoya.mjs and git diff --check passed. node proof/terakoya-engine.mjs compared 808 updates with independent cohort arithmetic, checked all 256 combinations of right/missed and hinted/unhinted first rounds, checked selection through twelve distinct cards, and tested both permission-checked rescues through serialization, refusal and signed collection. node dist/examples/terakoya.mjs, --all-correct --bridge and --hint produced the expected distinct estimates, next cases and receipts.
+
+The new browser suite played at 1120×820 with a keyboard and 375×812 with touch. It entered from the town and a secondary study course, visited the four chalks, captured all twelve spirits, inspected the notebook, and changed the guess rate. A model miss led to a new model case. A harness miss led to a new permission case. Using the hint before a first answer kept the prior. Taking a hint after a recorded miss preserved the miss. The suite completed both umbrella rescues after reopening a saved shift, checked zero reads on rejected permission, one read per receipt, saved reward, course return, download bytes and field-letter flow. It checked for page errors, first-party HTTP errors and horizontal overflow. Sixteen screenshots and the 1120×820 H.264 recording accompany this verification.
+
+The first local mobile regression found that a third link above the town illustration pushed the first outcome below the viewport. Moving the chalk-house link after the worked example restored the first-screen requirement. Review of the phone screenshots also found a duplicated hint; the final UI shows it once in the live status region. The Hugging Face recording’s public oEmbed metadata identifies Hugging Face as the publisher.
+
+The final local town survey visited all 319 doors, checked study links and worked examples, and returned to every exact street destination. The parcel desk, school, streets, first look, first turn and Nagashi regressions all passed.
+
+Art
+
+The built-in image generation tool produced dist/assets/terakoya-chalk.webp at 1080×720. Generation prompt follows.
+
+Wide 3:2 landscape anime watercolor illustration, original Japanese mountain village terakoya chalk school at peach sunset. Seen at table height. On left a calico cat with orange neckerchief holds a white chalk stick; on right a grey tabby cat with jade neckerchief opens a red sketchbook to catch a tiny mischievous round violet ink spirit leaping from a green slate. Three gold chalk star sparks suspended in the air. Wooden lattice window shows tiled bakery roofs and a little footbridge. Warm ochre timber, indigo shadows, pale jade chalkboard. Both cats visibly cats on four paws, animated expressions, delicate gouache and ink outlines like an illustrated children's adventure book. Composition fills image, spirit centrally placed and characters visible when cropped to landscape. No letters, no writing, no numbers or diagram, no logos, no border.

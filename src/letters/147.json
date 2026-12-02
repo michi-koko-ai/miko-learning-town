@@ -1,0 +1,9 @@
+{
+  "example": "Koko’s umbrella was at the bakery yesterday. How can a new worker fetch it today and how does the tutor decide your next case?",
+  "stages": [
+    {"label":"Propose and check","detail":"The model proposes a rack lookup. The harness checks that ticket U4 belongs to Koko. Trying Sora’s ticket leaves the rack-read counter at zero."},
+    {"label":"Read and restore","detail":"The tool reads Bridge rack. The runtime saves the observed rack and ticket U4. A fresh worker uses that slip to collect the umbrella and gets Koko’s signature."},
+    {"label":"Keep the first choice","detail":"If you chose Tool for a permission check, correcting it catches the spirit. The independent first answer stays in the tutor’s notebook under Harness."},
+    {"label":"Choose another case","detail":"After trying all four jobs, Koko offers an unused case for a role with a low estimate. Test the oversized ink order to practice a different kind of harness check."}
+  ]
+}

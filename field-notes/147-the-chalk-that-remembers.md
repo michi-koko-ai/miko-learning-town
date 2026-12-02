@@ -1,0 +1,25 @@
+# The chalk that remembers
+
+Koko’s umbrella was on the bakery shelf yesterday. She needs it back today. At the chalk house, start by touching the four chalks to see what each can contribute. Then catch six ink spirits and take the umbrella case across a shift change. Twelve different spirits live in the village. [Walk to Terakoya Chalk House](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/terakoya.html%23house).
+
+## How the four jobs make an agent
+
+Koko supplies a goal and a claim ticket. The model proposes looking up the ticket. The harness checks who is signed in and dispatches the permitted request. The tool looks up the current rack. The runtime keeps the case alive through a worker change by saving the ticket and its observation. The next decision can use that evidence. A signed pickup receipt tells the agent when to stop. These are responsibilities you can trace in an implementation. A single library can provide several of them. Follow a coding assistant’s loop in OpenAI’s engineering article, then compare a fixed workflow and a model-chosen action in Anthropic’s guide. [Hugging Face introductory course](https://huggingface.co/learn/agents-course/en/unit1/what-are-agents) · [Course introduction and Q&A](https://www.youtube.com/watch?v=iLVyYDbdSmM) · [OpenAI’s Codex loop](https://openai.com/index/unrolling-the-codex-agent-loop/) · [Anthropic’s engineering guide](https://www.anthropic.com/engineering/building-effective-agents).
+
+## A tutor can remember the kind of mistake
+
+At the bathhouse, a model proposes fetching Sora’s pass for Koko. Suppose you choose the tool. Koko records the first choice against the skill the case tested: recognizing a permission check. When you correct it to “harness,” the spirit enters your sketchbook. Writing over the first answer with the correction would erase the evidence the tutor needs to choose another case. Ask Michi for a clue first and the visit counts as guided practice. The lesson still advances. An optional notebook shows exactly which entry changed the estimate.
+
+Corbett and Anderson studied a tutor for programming that updated an estimate as a student practiced. Here, the town first samples the four jobs. It then chooses an unused case from the skill with the lowest estimate. A missed harness check could bring you an excessive ink order to diagnose. The selection rule and handling of hints are design choices for this game. The classroom values are illustrative and have not been fitted to players. [Original knowledge tracing paper](https://link.springer.com/article/10.1007/BF01099821) · [CMU DataLab on observable evidence and hidden skills](https://www.cmu.edu/datalab/getting-started/key-concepts.html) · [pyBKT research implementation](https://github.com/CAHLR/pyBKT).
+
+## Work out one chalk mark
+
+Start with a 25% chance that the learner knows a role. In 400 imaginary attempts at that prior, 100 come from learners who know it. With a 10% slip chance, 90 of them answer correctly. The remaining 300 can guess, and a 25% guess chance gives 75 correct guesses. Among the 165 correct answers, 90 came from the known-skill group. The evidence moves the estimate to about 55%. Give the remaining probability a 12% chance of learning during practice and the next estimate becomes 60%. In the notebook, raise the guess chance. A correct answer then gives less evidence about the skill.
+
+The four chalks teach the agent loop. The notebook lets you inspect a second system: a small tutoring program that observes a first answer, updates per-skill state and selects a fresh case. Van den Broek, van Wermeskerken and van Gog studied asking learners to retrieve the next step during worked examples, with later feedback. Their experiment assessed a different task. This game borrows its step-by-step structure. [Read the worked-example study](https://research-portal.uu.nl/ws/files/269108220/1-s2.0-S0959475225001203-main.pdf).
+
+## Carry the lesson to a support desk
+
+An order assistant receives “Where is my parcel?” The model can propose a tracking lookup. The harness checks the customer may read this parcel, the tracking tool fetches a scan, and the runtime preserves the reply across a worker restart. A scan reading “locker” leads to pickup instructions. A signed delivery receipt can close the case. Try both situations at Koko’s parcel desk. The chalk house runs the tutor and the rack simulation locally with scripted scenarios. Its download exports the real probability update, next-case selector, permission check and checkpoint transitions. [Try the parcel desk](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=parcel-desk) · [Download the runnable module](https://michi-koko-ai.github.io/miko-learning-town/examples/terakoya.mjs).
+
+Run the downloaded file with `node terakoya.mjs`. The default learner misses the bathhouse permission check and next meets the ink order. Try `node terakoya.mjs --all-correct --bridge` to choose a different case and receive a different umbrella receipt. Add `--hint` to see the guided permission check leave its estimate at 25%.

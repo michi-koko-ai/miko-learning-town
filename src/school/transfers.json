@@ -490,5 +490,9 @@
   "nagashi.html": {
     "problem": "Two cooks can help one diner, but a topping chosen before the ticket arrives could be wrong.",
     "transfer": "A parcel agent can read an order and check depot hours concurrently, then use the confirmed address to request a route and ask before substituting a pickup point."
+  },
+  "terakoya.html": {
+    "problem": "Koko needs her umbrella back, but the model has only yesterday’s shelf and the night worker is leaving.",
+    "transfer": "A support agent can propose looking up a parcel, check who may see it, fetch the current scan and resume the same case after a worker changes."
   }
 }

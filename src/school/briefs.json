@@ -2910,5 +2910,15 @@
     "mechanism": "Wire references between tool calls. Dispatch each released call when its inputs and a worker are ready. If a topping fails, revise the affected branch and preserve completed work.",
     "example": "Ticket and rinse start at zero. Send the topping at two, chilling at three and serving at five. The plum bowl arrives at six after ten bells of total tool work.",
     "transfer": "A parcel agent can read an order and check depot hours concurrently, then use the confirmed address to request a route and ask before substituting a pickup point."
+  },
+  "terakoya.html#house": {
+    "name": "Terakoya Chalk House",
+    "area": "Bell Bakery",
+    "level": 0,
+    "goal": "Identify which part of an agent should propose, check, observe or recover work in a new situation.",
+    "problem": "Koko needs her umbrella back, but the model has only yesterday’s shelf and the night worker is leaving.",
+    "mechanism": "Choose the chalk responsible for each job. The harness checks the ticket, the rack reader returns its entry, and the runtime restores that observation for a fresh worker.",
+    "example": "Send U4 through the permission check. Read Bridge rack, store that result, and use the saved slip to collect the umbrella after reopening.",
+    "transfer": "A support agent can propose looking up a parcel, check who may see it, fetch the current scan and resume the same case after a worker changes."
   }
 }
