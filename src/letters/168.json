@@ -1,0 +1,21 @@
+{
+  "example": "Follow one glide from the old delivery into a training target. The reset observation starts a separate film.",
+  "stages": [
+    {
+      "label": "Agent · glide from Launch",
+      "detail": "The first hop reaches Middle cloud and pays zero stars."
+    },
+    {
+      "label": "Collector · camera cutoff",
+      "detail": "TimeLimit sets truncated. The guest’s untimed order remains open."
+    },
+    {
+      "label": "Vector reset · save the last frame",
+      "detail": "The returned slot already shows Launch. The final pocket contains Middle cloud from the interrupted ride."
+    },
+    {
+      "label": "Learner · forecast another hop",
+      "detail": "The full summit film supplies six as the continuation estimate. The target is 0 + 0.8 × 6 = 4.8."
+    }
+  ]
+}

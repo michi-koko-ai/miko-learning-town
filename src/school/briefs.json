@@ -3120,5 +3120,15 @@
     "mechanism": "Walk the islands, operate seven bridge switches, test three lantern rules and relight the map from surviving evidence before issuing a dispatch receipt.",
     "example": "Closing Reed → Bell still leaves Bakery → Plum → Bell → Pond → Pier. Close Plum → Bell too and the signs between Bell and Pond can keep each other lit even though the pier is cut off.",
     "transfer": "A delivery assistant must refresh its service zones after a route closes. A different current route can still support a promise to the same guest."
+  },
+  "madoromi.html#slide": {
+    "name": "Madoromi Star Slide",
+    "area": "Lantern Heights",
+    "level": 3,
+    "goal": "Record the cause and final observation of an episode ending, then test how they change a learned policy.",
+    "problem": "Koko’s film stops on the middle cloud. Is the delivery over, and what should the training harness save?",
+    "mechanism": "Ride four star deliveries, splice native same-step reset captures, then vary the film shelf and race three couriers.",
+    "example": "One uncapped ride supplies six stars for the second hop. The first hop at a camera cutoff has target 0 + 0.8 × 6 = 4.8. At a real one-beat order deadline its target is zero.",
+    "transfer": "A warehouse simulator needs the last observed cart position and the reason a run ended to train a delivery policy from partial recordings."
   }
 }

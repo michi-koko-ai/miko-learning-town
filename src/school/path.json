@@ -3131,6 +3131,30 @@
       "type": "video talk",
       "url": "https://www.youtube.com/watch?v=snZI5ojuMRc&t=123s",
       "learn": "Connect a delivery promise to semantic facts the dispatcher can use across shifts."
+    },
+    "madoromi_pardo": {
+      "title": "Time Limits in Reinforcement Learning · Pardo et al.",
+      "type": "research paper",
+      "url": "https://proceedings.mlr.press/v80/pardo18a.html",
+      "learn": "Explain why the finite-order clock belongs in the observation and what an external cutoff leaves unresolved."
+    },
+    "madoromi_flags": {
+      "title": "Handling Time Limits · Gymnasium",
+      "type": "official tutorial",
+      "url": "https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/",
+      "learn": "Choose when to carry forward the value of a final observation."
+    },
+    "madoromi_reset": {
+      "title": "Vector autoreset modes · Farama",
+      "type": "engineering blog",
+      "url": "https://farama.org/Vector-Autoreset-Mode",
+      "learn": "Trace the returned slot and final observation for a same-step vector reset."
+    },
+    "madoromi_td": {
+      "title": "Model-Free Prediction · David Silver, UCL and DeepMind",
+      "type": "course lecture",
+      "url": "https://www.youtube.com/watch?v=PnHCvfgC_ZA",
+      "learn": "Compute a one-step target from the reward and an estimate of the next state’s value."
     }
   },
   "units": [
@@ -4206,7 +4230,11 @@
         "chidori_bf",
         "chidori_class",
         "chidori_sql",
-        "chidori_video"
+        "chidori_video",
+        "madoromi_pardo",
+        "madoromi_flags",
+        "madoromi_reset",
+        "madoromi_td"
       ],
       "reading": {
         "source": "react",
@@ -4272,6 +4300,11 @@
         {
           "url": "chidori.html#bridges",
           "title": "Walk, close and relight the bridges at Chidori Tide Bridges",
+          "primary": false
+        },
+        {
+          "url": "madoromi.html#slide",
+          "title": "Ride and train the clock sheep’s couriers at Madoromi Star Slide",
           "primary": false
         }
       ],
@@ -5492,7 +5525,11 @@
         "onigiri_pyperplan",
         "bindery_sft",
         "bindery_stanford",
-        "bindery_history"
+        "bindery_history",
+        "madoromi_pardo",
+        "madoromi_flags",
+        "madoromi_reset",
+        "madoromi_td"
       ],
       "labs": [
         {
@@ -5568,6 +5605,11 @@
           "url": "tsuzuri.html#bindery",
           "title": "Run two trained bakery models at Tsuzuri Scroll Bindery",
           "primary": false
+        },
+        {
+          "url": "madoromi.html#slide",
+          "title": "Ride and train the clock sheep’s couriers at Madoromi Star Slide",
+          "primary": true
         }
       ],
       "reading": {
@@ -5595,7 +5637,13 @@
           "url": "onigiri.html#platform",
           "title": "Compare a six-move relaxed plan with a ten-move executable route"
         },
-        "learn": "to decide whether extra search or training improves results within a fixed budget."
+        "learn": "to decide whether extra search or training improves results within a fixed budget.",
+        "followups": [
+          {
+            "url": "madoromi.html#slide",
+            "title": "Shoot a star ride and change a learned policy by cutting the film"
+          }
+        ]
       }
     }
   ]

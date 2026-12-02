@@ -1,0 +1,381 @@
+:root {
+  font:
+    16px/1.45 "Atkinson Hyperlegible Next",
+    system-ui,
+    sans-serif;
+  color: #332d49;
+  background: #fff2df;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  max-width: 1050px;
+  padding: 1rem;
+  margin: auto;
+}
+h1,
+h2 {
+  font-family: Georgia, serif;
+  line-height: 1.08;
+  color: #533254;
+  margin: 0.35rem 0 0.6rem;
+}
+h1 {
+  font-size: clamp(2rem, 5.4vw, 3.4rem);
+}
+h2 {
+  font-size: 1.5rem;
+}
+p {
+  margin: 0.35rem 0 0.65rem;
+}
+.kicker {
+  font-weight: 750;
+  color: #754469;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+}
+.scene {
+  position: relative;
+  aspect-ratio: 3/2;
+  border: 2px solid #795779;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #ae9ccf url("assets/madoromi-star-slide.webp") center/cover;
+}
+.cat {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -80%);
+  width: 13%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: url("assets/koko-idle.webp") left center/400% 100% no-repeat;
+  transition:
+    left 0.55s ease-in-out,
+    top 0.55s ease-in-out;
+}
+.label {
+  position: absolute;
+  transform: translate(-50%, 0);
+  font-size: clamp(0.64rem, 1.4vw, 0.84rem);
+  background: #fff3dfee;
+  border: 1px solid #795779;
+  border-radius: 0.45rem;
+  padding: 0.08rem 0.35rem;
+  color: #442e51;
+  font-weight: 750;
+}
+.panel,
+.film {
+  border: 1px solid #c3a7ae;
+  background: #fffbef;
+  border-radius: 1rem;
+  padding: 0.85rem;
+}
+.film {
+  margin-top: 0.8rem;
+}
+.panel button {
+  background: #f5e7f4;
+  color: #422e50;
+  border: 1px solid #99799f;
+  padding: 0.48rem 0.7rem;
+  border-radius: 0.55rem;
+  font: inherit;
+  cursor: pointer;
+}
+.panel button:focus-visible {
+  outline: 3px solid #953752;
+  outline-offset: 2px;
+}
+.panel button[aria-pressed="true"],
+#next {
+  background: #5d3d6e;
+  color: white;
+}
+.panel button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.counter {
+  font-weight: 700;
+}
+.stamp {
+  padding: 0.4rem 0.55rem;
+  border-radius: 0.4rem;
+  background: #fff0cf;
+}
+.frames {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cell {
+  padding: 0.45rem 0.65rem;
+  background: #f0eafa;
+  border: 1px solid #bdabc9;
+  border-radius: 0.5rem;
+}
+.cell b {
+  display: block;
+}
+.sky {
+  position: absolute;
+  top: 4%;
+  right: 3%;
+  border-radius: 1rem;
+  padding: 0.2rem 0.6rem;
+  color: #fff6ef;
+  background: #493354db;
+  font-weight: 700;
+}
+.film strong {
+  color: #673b6b;
+}
+button[hidden],
+section[hidden] {
+  display: none;
+}
+#message {
+  min-height: 1.5rem;
+  color: #743751;
+  font-weight: 650;
+}
+.guide {
+  max-width: 70ch;
+}
+@media (max-width: 690px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  body {
+    padding: 0.65rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cat {
+    transition: none;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+a {
+  color: #643a6b;
+  text-underline-offset: 3px;
+}
+header nav,
+.floors,
+footer,
+.options,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+nav img {
+  width: 1.6rem;
+  vertical-align: middle;
+}
+nav a,
+footer a {
+  padding: 0.3rem 0.4rem;
+}
+nav {
+  margin: 0.5rem 0;
+}
+.floors {
+  margin: 0.85rem 0;
+}
+.floors button,
+.film button,
+.scene button,
+.row button,
+select {
+  appearance: auto;
+  font: inherit;
+  border: 1px solid #97789e;
+  color: #4a3155;
+  background: #fff5e8;
+  padding: 0.42rem 0.6rem;
+  border-radius: 0.55rem;
+  cursor: pointer;
+}
+.floors [aria-current],
+button[aria-pressed="true"] {
+  background: #593769;
+  color: white;
+}
+.floors button {
+  font-size: 0.86rem;
+}
+.lanes {
+  margin: 0.25rem 0 0.65rem;
+}
+.row button:disabled,
+.floors button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+.guide {
+  max-width: 74ch;
+}
+.rank {
+  font-weight: 750;
+  color: #755032;
+}
+.scene .spot {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, 0);
+  font-size: clamp(0.64rem, 1.4vw, 0.86rem);
+  font-weight: 750;
+  min-height: 27px;
+  padding: 0.15rem 0.38rem;
+  background: #fff4ddee;
+}
+.scene .spot:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.scene .spot[data-next="true"] {
+  box-shadow: 0 0 0 3px #ffcd68;
+}
+.cat[data-cat="michi"] {
+  background-image: url("assets/michi-idle.webp");
+}
+.cat small {
+  position: absolute;
+  font: 700 clamp(0.58rem, 1vw, 0.75rem) system-ui;
+  white-space: nowrap;
+  bottom: 81%;
+  left: 45%;
+  transform: translateX(-50%);
+  color: #fffaee;
+  background: #5b385c;
+  border-radius: 0.45rem;
+  padding: 1px 4px;
+}
+.cat[data-cat="planner"] {
+  background: none;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  font-size: clamp(1.4rem, 4vw, 2.8rem);
+}
+.race .cat {
+  width: 10%;
+}
+.scene .sky {
+  z-index: 5;
+}
+.panel select,
+.panel input,
+.film select {
+  font: inherit;
+}
+.panel fieldset,
+.film fieldset {
+  border: 1px solid #bea6b6;
+  border-radius: 0.6rem;
+  padding: 0.42rem 0.6rem;
+  margin: 0.45rem 0;
+}
+.panel legend,
+.film legend {
+  font-weight: bold;
+}
+.dial {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.tilegrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: 0.45rem;
+}
+.tilegrid article,
+.frame {
+  background: #f4eaf5;
+  border-radius: 0.6rem;
+  padding: 0.48rem 0.63rem;
+  border: 1px solid #cfbed2;
+}
+.tilegrid h3,
+.frame b {
+  margin: 0;
+  display: block;
+  font-size: 1rem;
+}
+.tilegrid p {
+  margin: 0.2rem 0;
+}
+.frame[data-current="true"] {
+  outline: 2px solid #85608e;
+}
+.stamp {
+  display: block;
+  margin: 0.65rem 0;
+}
+.action-help {
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+.film .frames {
+  max-height: 12rem;
+  overflow: auto;
+  padding: 0.2rem;
+}
+.scene:has(.spot:focus-visible) {
+  outline: 2px solid #ad7c62;
+}
+.film code {
+  overflow-wrap: anywhere;
+}
+.panel button:focus-visible,
+.floors button:focus-visible,
+.scene button:focus-visible,
+.film button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #a83e5f;
+  outline-offset: 2px;
+}
+.row .primary {
+  color: #fff;
+  background: #613d73;
+}
+.film {
+  scroll-margin-top: 1rem;
+}
+label {
+  display: inline-block;
+}
+.options label {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.brief-field {
+  margin: 0.3rem 0;
+}
+.subflow {
+  padding: 0.18rem 0.6rem;
+  border-left: 3px solid #b98372;
+}
+footer {
+  margin: 1rem 0;
+}

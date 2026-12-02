@@ -1,0 +1,18 @@
+Madoromi Star Slide · Episode 168 · 2 December 2026
+
+Start at the town entrance. The breakfast counter names the first problem, follows the selected guest and budget through a five-step diagram, and keeps today's price unknown until the player runs the tray reader. The permitted action, fresh stock and price, filed slip and final answer change with the order. A name-only handoff loses the slip. Reopening a properly filed case recovers it. The desktop and touch playthroughs serve all three guests and choose a design for three further jobs.
+
+Native trainer and recovery
+Python 3.12 with Gymnasium 1.4.0 · dist/examples/madoromi.py --archive fresh.json
+PASS 624 requested rides, 138 distinct action tapes, 25 SyncVectorEnv same-step resets and 120 training-shelf combinations. The independent recapture reproduced the checked-in archive byte for byte.
+node proof/madoromi-engine.mjs
+PASS browser simulator, final observations, continuation targets, action values and 360 policy paths against the native archive. Six altered journals rejected.
+Full summit and two one-frame cuts yield Launch glide values of 4.8 and 1.6 for the two trained couriers. The picnic pays two stars. The actual delivery deadline is an independent input.
+
+Local acceptance
+python3 build.py · python3 proof/quality.py · python3 proof/school-python.py · node proof/school-engine.cjs
+PASS curriculum, local assets, journal, native school agent and downloadable examples. Ruff check and format, Prettier on the game, engines and new browser proof, and git diff --check passed.
+node proof/madoromi.cjs · node proof/breakfast-order.cjs
+PASS 1120×820 keyboard and 375×812 touch. Four playable takes include all four combinations of ending flags. Rewind, unavailable jumps and wrong stamps, wrong reset observations, wrong target, interrupted book request and recovery, raced couriers, mid-race reload and an original WAIT then GLIDE film were exercised. Native replay checked the downloaded journal and rejected tampered copies. Both browsers followed the town door, study links and field letter.
+Nineteen local regression suites passed, including the first lesson diagram, first-view layout and all 340 lesson destinations with their examples, study-unit links and street returns. The final local door sweep completed on its first pass.
+Eight slide screenshots, desktop and phone breakfast diagram captures, the 28.76-second slide film and 22.84-second breakfast playthrough are in proof/. Twenty-four published site files are part of this change.

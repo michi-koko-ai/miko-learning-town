@@ -574,5 +574,9 @@
   "chidori.html": {
     "problem": "Yesterday the bakery could reach the pier. Which delivery promises can Koko keep after the tide raises a bridge?",
     "transfer": "A delivery assistant must refresh its service zones after a route closes. A different current route can still support a promise to the same guest."
+  },
+  "madoromi.html": {
+    "problem": "Koko’s film stops on the middle cloud. Is the delivery over, and what should the training harness save?",
+    "transfer": "A warehouse simulator needs the last observed cart position and the reason a run ended to train a delivery policy from partial recordings."
   }
 }
