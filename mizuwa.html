@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#223f42" />
+    <title>Mizuwa Paper Mill · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Run a water-powered paper mill with Michi and Koko. Learn why an agent can have a job and still need to wait for a machine."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="mizuwa.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=132"></script>
+    <script defer src="school-brief.js?v=130b"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="mizuwa.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#wheel">Skip to the mill floor</a>
+    <header>
+      <nav>
+        <a href="walk.html#at/mizuwa.html%23mill">🐾 Town street</a
+        ><a href="bento.html#ledger">Bento kitchen</a
+        ><a id="unit" data-study-return href="school.html#unit/route-11"
+          >Study route</a
+        >
+      </nav>
+    </header>
+    <main id="mill">
+      <section class="cover">
+        <img
+          src="assets/washi-mill.webp"
+          width="1200"
+          height="800"
+          alt="Michi lifts a blue sheet onto a drying rack while Koko pulls a wooden press and a little kappa watches the waterwheel."
+        />
+        <div>
+          <p class="eyebrow">The riverside workshops</p>
+          <h1>Mizuwa Paper Mill</h1>
+          <p>
+            <b>Both cats have jobs. Who gets the next turn at the mill?</b>
+            Michi’s paper needs lots of drying space. Koko’s stamp is heavy on
+            the wheel.
+          </p>
+          <p>
+            You’ll learn how an agent runtime shares CPU and memory, and why a
+            ready job can still have to wait.
+          </p>
+          <a class="play" href="#wheel">Pull the mill cord ↓</a>
+        </div>
+      </section>
+      <section class="map">
+        <h2>Follow one agent job</h2>
+        <ol>
+          <li><b>Model</b> proposes a lookup.</li>
+          <li><b>Harness</b> checks and queues it.</li>
+          <li><b>Runtime</b> finds room for the worker.</li>
+          <li><b>Tool</b> returns a result.</li>
+        </ol>
+        <p>
+          For example, a document search can hold an index in memory while a
+          verification tool needs more CPU. You operate the runtime in this
+          game. One wheel slot represents one logical CPU, and one drying space
+          represents one GB of RAM.
+        </p>
+      </section>
+      <section class="floor" id="wheel" aria-labelledby="room-title">
+        <div class="topline">
+          <div>
+            <p class="eyebrow">Michi &amp; Koko’s mill</p>
+            <h2 id="room-title">The sharing wheel</h2>
+          </div>
+          <label
+            >Choose a shift<select id="room">
+              <option value="morning">1 · The sharing wheel</option>
+              <option value="rain">2 · Four bells before rain</option>
+              <option value="gate">3 · Kappa’s twin print</option>
+              <option value="charter">4 · Write the festival charter</option>
+            </select></label
+          >
+        </div>
+        <p id="mission">Michi needs 1 CPU and 4 GB for a sheet. Koko needs 3 CPU and 1 GB for a stamp. Which job should get the next bell?</p>
+        <noscript><p>Enable JavaScript to operate the wheel, or <a href="field-note-132.html">work through the five bells in the illustrated lesson</a>.</p></noscript>
+        <div id="surface"></div>
+        <p id="news" role="status" aria-live="polite"></p>
+        <div id="moves"></div>
+        <div id="receipt"></div>
+        <div id="bag"></div>
+        <button type="button" id="rewind">Rewind this shift</button>
+      </section>
+      <div data-lesson-guide></div>
+      <footer>
+        <a href="field-note-132.html">Read the mill letter and sources</a
+        ><a href="examples/mizuwa_ray.py" download
+          >Download the Ray experiment</a
+        ><a href="mizuwa-native.json">Open the two-node receipt</a>
+        <a href="examples/mizuwa.mjs" download>Download the scheduling rules</a>
+      </footer>
+    </main>
+  </body>
+</html>

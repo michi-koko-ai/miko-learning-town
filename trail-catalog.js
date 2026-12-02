@@ -420,6 +420,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Planning'], 'mikoshi.html#hall', () => has(raw('miko-mikoshi-guild-v1')?.seals, 'crew'));
     add('Kitsune Mask Exchange', 'Use a price and a waiting queue to assign one job per agent', 'Mikoshi Ribbon Guild', 2,
       ['Harnesses', 'Planning'], 'kamen.html#exchange', () => raw('miko-mask-exchange-v1/moon') === true);
+    add('Mizuwa Paper Mill', 'Share CPU and RAM, then place an atomic pair of workers', 'Sakura Bento Conveyor', 3,
+      ['Serving', 'Harnesses'], 'mizuwa.html#mill', () => raw('miko-mizuwa-v1/gate') === true);
     add('Mikoshi Clock Tower', 'Compare total labor, last arrival and observed completion', 'Mikoshi Ribbon Guild', 3,
       ['Planning', 'Evaluation'], 'mikoshi.html#bells', () => has(raw('miko-mikoshi-guild-v1')?.seals, 'rain'));
     add('Inari Mask Atelier', 'Carry a missing pickup choice between a tool and its guest', 'Inari Mask Atelier', 0,
