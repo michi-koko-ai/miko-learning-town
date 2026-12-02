@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#8d3936" />
+    <title>Daruma Stamp Dojo · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Train a four-number reader with Michi and Koko. Battle the Ink Eater and test whether the reader still recognizes yesterday’s stamps."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="daruma.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=113"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html#at/daruma.html%23dojo">‹ Bakery Lane</a>
+      <nav>
+        <a id="course-link" href="school.html#unit/route-01"
+          >Beginner agent course</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="banner">
+        <img
+          src="assets/daruma-dojo.webp"
+          alt="Michi and Koko stamp parcels in a wooden dojo with a mischievous little ink spirit."
+        />
+        <div>
+          <p class="eyebrow">Michi &amp; Koko’s postal school</p>
+          <h1>Daruma Stamp Dojo</h1>
+          <p>
+            Koko’s reader learned houses <b>0 and 1</b> yesterday. She teaches
+            it <b>2 and 3</b> today. Now an old parcel is headed for the wrong
+            house.
+          </p>
+          <a href="#counter" class="primary" id="start"
+            >Take the morning shift ↓</a
+          >
+        </div>
+      </section>
+      <section class="lesson">
+        <div>
+          <span class="eyebrow">What you’ll learn</span>
+          <h2>How can learning a new job spoil an old one?</h2>
+          <p>
+            A model reads the ink using numbers called <b>weights</b>. Training
+            changes those shared numbers. Saved examples can help the next
+            training shift practice both jobs. This is called <b>replay</b>.
+          </p>
+        </div>
+        <figure>
+          <figcaption>One postal agent run</figcaption>
+          <ol>
+            <li>Read the parcel’s ink</li>
+            <li>Model proposes a house</li>
+            <li>Harness checks the signed tag</li>
+            <li>Route the parcel or hold it</li>
+          </ol>
+        </figure>
+      </section>
+      <section id="counter" tabindex="-1">
+        <nav id="rounds" aria-label="Dojo floors"></nav>
+        <div class="floor-head">
+          <div>
+            <span class="eyebrow" id="tier">Beginner · Morning shift</span>
+            <h2 id="floor" tabindex="-1">Light the first daruma</h2>
+          </div>
+          <b id="seals">0 / 4 stamps</b>
+        </div>
+        <p id="aim"></p>
+        <div id="arena" aria-busy="true">Opening the stamp drawers…</div>
+        <p id="feedback" role="status" aria-live="polite"></p>
+      </section>
+      <details id="studio" class="lab" hidden>
+        <summary>Carve your own stamp</summary>
+        <p>
+          Tap the cells to change the ink. With a keyboard, use the arrow keys
+          and press Space. Compare three readers on exactly the same drawing.
+        </p>
+        <div class="stamp-studio">
+          <div id="pixels" aria-label="Eight-by-eight stamp editor"></div>
+          <div>
+            <div class="actions">
+              <button type="button" id="copy-stamp">
+                Trace the original parcel</button
+              ><button type="button" id="clear-stamp">Wash the stamp</button>
+            </div>
+            <p id="predictions" role="status"></p>
+            <small
+              >The drawer supplies the rehearsal cards currently selected on the
+              practice floor. Your drawing has no official label.</small
+            >
+          </div>
+        </div>
+      </details>
+      <div data-lesson-guide></div>
+      <details class="lab">
+        <summary>Run the experiment and meet the researchers</summary>
+        <p>
+          The model is a linear four-class softmax classifier with 260 trainable
+          numbers. Six shuffled passes use a learning rate of 0.05. Rehearsal
+          averages one new and one stored example per update. A bare shift uses
+          one new example. Both take 1,152 updates in the afternoon. Rehearsal
+          evaluates an extra example for each update.
+        </p>
+        <p>
+          Adapted from E. Alpaydin and C. Kaynak’s
+          <a
+            href="https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
+            >UCI Optical Recognition of Handwritten Digits</a
+          >
+          under
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+          We selected four labels, split the original training records into
+          practice and training, and encoded pixel counts. The exam uses every
+          0–3 in UCI’s separate test file from different writers. The repeated
+          practice scores are feedback for choosing cards.
+        </p>
+        <p>
+          Download both files into one folder and run
+          <code>node daruma_lab.mjs 1 2 5 7</code>. The numbers are zero-based
+          drawer slots.
+          <a download href="examples/daruma_lab.mjs"
+            >Classifier and training loop</a
+          >
+          · <a download href="examples/daruma-digits.json">Digit drawers</a> ·
+          <a download href="examples/daruma_digits.py"
+            >Rebuild the data with Python</a
+          >.
+        </p>
+        <p>
+          <a href="field-note-113.html">Field letter and lesson diagram</a> ·
+          <a href="https://arxiv.org/abs/1902.10486"
+            >Tiny episodic memories paper</a
+          >
+          ·
+          <a href="https://course.continualai.org/lectures/strategies"
+            >ContinualAI course</a
+          >
+          ·
+          <a href="https://www.youtube.com/watch?v=gsS9RPWiSvY"
+            >Replay lecture</a
+          >.
+        </p>
+      </details>
+      <footer>
+        <a href="school.html#commission/support">Michi’s request counter</a
+        ><a href="walk.html#at/daruma.html%23exam">Find the night examiner</a>
+      </footer>
+    </main>
+    <script type="module" src="daruma.mjs"></script>
+  </body>
+</html>

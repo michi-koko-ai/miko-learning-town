@@ -367,6 +367,12 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Michi’s Request Counter', 'Choose an action from a parcel scan, ferry notice or test receipt', 'First Agent School', 0,
+      ['Foundations', 'Harnesses'], 'school.html#commission/support', () => raw('miko-school-commission-v1/support')?.stamps?.filter(Boolean).length === 2);
+    add('Daruma Stamp Dojo', 'Teach a postal model and catch a forgotten route', 'Daruma Stamp Dojo', 0,
+      ['Foundations', 'Memory'], 'daruma.html#dojo', () => has(raw('miko-daruma-v1')?.eyes, 1));
+    add('Daruma Night Examiner', 'Freeze a replay buffer and evaluate each house', 'Daruma Stamp Dojo', 3,
+      ['Memory', 'Evaluation'], 'daruma.html#exam', () => has(raw('miko-daruma-v1')?.eyes, 3));
     add('Emaki Scroll Bindery', 'Inspect the model input and verify a source revision', 'Emaki Scroll Bindery', 1,
       ['Memory', 'Harnesses'], 'emaki.html#bench', () => has(raw('miko-emaki-v1')?.seals, 2));
     add('Emaki Scroll Examiner', 'Measure source coverage across matched context positions', 'Emaki Scroll Bindery', 3,
