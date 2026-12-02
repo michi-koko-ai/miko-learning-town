@@ -222,6 +222,7 @@ const WalkTown = (() => {
     'cranegate.html#loft': 'What if the world changes before the agent acts?',
     'kagaribi.html#steps': 'Does the brightest route end at Koko’s parcel?',
     'kasuri.html#loom': 'How can two shuttles teach a model to request a lookup?',
+    'suzuri.html#loft': 'Which recipe evidence survives when Michi folds a conversation?',
     'yamabiko.html#oven': 'Why did one approved order make two moon buns?',
     'kagami.html#bridge': 'Does Michi count lanterns or just name the first float?',
     'konpeito.html#shop': 'Will the same executable recipe fill every guest’s tray on a second order?',

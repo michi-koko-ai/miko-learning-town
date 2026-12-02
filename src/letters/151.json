@@ -1,0 +1,21 @@
+{
+  "example": "Koko’s late order adds a gold bell. Which cards should the model see, and how can Michi check the actual glaze?",
+  "stages": [
+    {
+      "label": "Select the leaf",
+      "detail": "Follow D4’s parents through the tea trial. The later plum compaction E1 belongs to a sibling and does not enter this path."
+    },
+    {
+      "label": "Find the latest fold",
+      "detail": "D4 is the newest compaction on this branch. Its first kept entry is the tea verdict C4."
+    },
+    {
+      "label": "Project the history",
+      "detail": "Send summary D4 first, then C4, bell request D2 and note D3. The older compaction D1 stays in the archive."
+    },
+    {
+      "label": "Read the kitchen file",
+      "detail": "The summary describes matcha at r2. A current file read sees yuzu at r3. If the jar changes during printing, read the new revision before labeling."
+    }
+  ]
+}

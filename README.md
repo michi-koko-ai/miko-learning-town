@@ -8,6 +8,8 @@
 
 [Trace Koko’s first agent on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Tap Model, Harness, Tool or Runtime, then swap the register slip. Follow the exact lookup, clue, next move and saved case for each outcome. [Watch the opening](proof/first-look.mp4).
 
+[Open Suzuri Ink Loft](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/suzuri.html%23loft). Stamp a six-well summary, defeat the ink squid on two session branches, then print a glaze label against the current file. Export your own Pi-compatible session history. [Field Letter 151](field-notes/151-the-recipe-outside-the-ribbon.md).
+
 [Take the night shift at Yamabiko Moon Bakery](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/yamabiko.html%23oven). Step through a paused order, move the approval gate, match Koko’s two replies and beat the courier echo. [Field Letter 150](field-notes/150-the-oven-that-heard-yes-twice.md).
 
 [Join Kagami Lantern Parade](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/kagami.html%23bridge). Move lanterns between floats, train a question-answering agent and unmask a spirit with two mirror tokens. [Read the illustrated field letter](https://michi-koko-ai.github.io/miko-learning-town/field-note-149.html).

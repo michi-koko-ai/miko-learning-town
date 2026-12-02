@@ -2950,5 +2950,15 @@
     "mechanism": "Step through node re-entry, move the approval guard before the oven, pin the question order and stamp a logical key on each tool operation.",
     "example": "A yes to wrapping and a no to delivery hold the bun on the original recipe. Reversing the two questions on replay makes the yes authorize the courier.",
     "transfer": "An order agent can record customer approval on its own thread and reuse a shipment ID when the courier accepts a parcel but its confirmation goes missing."
+  },
+  "suzuri.html#loft": {
+    "name": "Suzuri Ink Loft",
+    "area": "Bell Bakery",
+    "level": 0,
+    "goal": "Choose the right session branch, compact its history and recheck the workspace before acting.",
+    "problem": "A coding agent’s old recipe receipt still says matcha even though Koko replaced the jar. A later summary on a sibling can also enter the wrong prompt if the harness reads the whole file.",
+    "mechanism": "Follow parent IDs, apply the newest compaction on that path, retain a complete tool call and result, then read the current file revision.",
+    "example": "Two summary stamps and four original cards fit six ink wells. On the evening leaf, D4 precedes C4, D2 and D3 even though E1 was appended last.",
+    "transfer": "A coding assistant can preserve a file-read receipt in a compressed session and rerun the tool before editing a file that a teammate may have changed."
   }
 }

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#283944" />
+    <title>Suzuri Ink Loft · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="suzuri.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=151"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="suzuri.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#table">Skip to the ink table</a>
+    <header>
+      <nav>
+        <a class="brand" href="walk.html"
+          ><img src="assets/paw.png" alt="" />Miko Town</a
+        ><a data-study-return href="school.html#unit/route-05"
+          >Context and memory course</a
+        ><a href="cinema.html#splice">Rewind cinema</a>
+      </nav>
+      <script>
+        if (new URLSearchParams(location.search).get("study") === "route-12") {
+          const a = document.querySelector("[data-study-return]");
+          a.href = "school.html#unit/route-12";
+          a.textContent = "Coding-agent course";
+        }
+      </script>
+    </header>
+    <main id="loft">
+      <section class="cover">
+        <div class="intro">
+          <p class="eyebrow">Town stationer · Pi coding-agent sessions</p>
+          <h1>Suzuri Ink Loft</h1>
+          <p class="lead">
+            Two recipe trials hang on Koko’s wall. Only one ribbon fits through
+            the model’s reading window.
+          </p>
+          <p>
+            <strong>You’ll learn</strong> how a coding harness chooses the
+            messages for its next turn, what survives a short summary, and when
+            the agent must read the real file again.
+          </p>
+          <a class="go" href="#table">Pick up the ink stamp ↓</a>
+        </div>
+        <img
+          src="assets/suzuri-ink.webp"
+          alt="Calico Michi stamps recipe cards while gray Koko arranges two branches of paper tickets above a blue ink spirit."
+          width="1080"
+          height="720"
+        />
+      </section>
+      <section class="legend">
+        <h2>A conversation is a trail of evidence</h2>
+        <ol>
+          <li><b>Save</b>The runtime keeps both trials.</li>
+          <li><b>Select</b>The harness follows one branch.</li>
+          <li>
+            <b>Pack</b>The model gets that branch’s summary and recent messages.
+          </li>
+          <li><b>Check</b>A tool reads the file as it is now.</li>
+        </ol>
+        <p>
+          Example: an old tool receipt says “plum.” Choosing that conversation
+          again brings back the receipt. Koko can still change the glaze in the
+          kitchen.
+        </p>
+      </section>
+      <section id="table" aria-labelledby="title">
+        <div class="head">
+          <p class="eyebrow" id="watch">First ribbon</p>
+          <span id="score"></span>
+        </div>
+        <h2 id="title" tabindex="-1">Read the two ribbons</h2>
+        <p id="mission"></p>
+        <div id="station"></div>
+        <div id="report" role="status" aria-live="polite"></div>
+        <div id="route"></div>
+      </section>
+      <section class="readings">
+        <h2>Carry the session home</h2>
+        <p>
+          In the workshop you can write a new guest note and download its branch
+          as Pi v3 JSONL. The game’s small reader runs in Node. The physical jar
+          and the shop’s receipts live outside that session file.
+        </p>
+        <p>
+          <a href="field-note-151.html">Worked example, diagram and sources</a>
+          · <a download href="examples/suzuri.mjs">Download the reader</a> ·
+          <a
+            href="https://github.com/earendil-works/pi/blob/a2195fa3a288731bab89a0f8ee086916995991c4/packages/coding-agent/docs/compaction.md"
+            >Pi’s compaction reference</a
+          >
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

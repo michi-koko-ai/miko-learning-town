@@ -2693,6 +2693,36 @@
       "type": "teaching article",
       "url": "https://suesentance.net/2017/09/01/primm-a-structured-approach-to-teaching-programming/",
       "learn": "Predict the trace before running the bakery program and vary one condition in the workshop."
+    },
+    "suzuri_pi_projection": {
+      "title": "Pi · Compaction-aware session projection",
+      "type": "source code",
+      "url": "https://github.com/earendil-works/pi/blob/a2195fa3a288731bab89a0f8ee086916995991c4/packages/coding-agent/src/core/session-manager.ts#L473-L576",
+      "learn": "Trace the retained interval, skipping an older compaction in its range."
+    },
+    "suzuri_pi_compact": {
+      "title": "Pi · Compaction reference",
+      "type": "implementation guide",
+      "url": "https://github.com/earendil-works/pi/blob/a2195fa3a288731bab89a0f8ee086916995991c4/packages/coding-agent/docs/compaction.md",
+      "learn": "Compare old message compaction with a recap brought onto a new branch."
+    },
+    "suzuri_pi_talk": {
+      "title": "Mario Zechner · I Hated Every Coding Agent, So I Built My Own",
+      "type": "developer talk",
+      "url": "https://www.youtube.com/watch?v=Dli5slNaJu0",
+      "learn": "Hear the author explain why the session and its context are inspectable."
+    },
+    "suzuri_memory": {
+      "title": "Agent Memory · Building Memory-Aware Agents",
+      "type": "course",
+      "url": "https://www.deeplearning.ai/courses/agent-memory-building-memory-aware-agents",
+      "learn": "Relate active context to persistent information an agent can retrieve across sessions."
+    },
+    "suzuri_eval": {
+      "title": "LongMemEval · Benchmarking long-term interactive memory",
+      "type": "research paper",
+      "url": "https://openreview.net/forum?id=wIonk5yTDq",
+      "learn": "Test whether a later update changes an answer and when the stored evidence is insufficient."
     }
   },
   "units": [
@@ -3422,9 +3452,16 @@
         "futa_talk",
         "chalk_tracing",
         "chalk_cmu",
-        "chalk_pybkt"
+        "chalk_pybkt",
+        "suzuri_pi_compact",
+        "suzuri_memory",
+        "suzuri_eval"
       ],
       "labs": [
+        {
+          "url": "suzuri.html#loft",
+          "title": "Fit Koko’s order into six ink wells"
+        },
         {
           "url": "echoden.html#den",
           "title": "Teach a charm and measure which new spirits it helps at Echo Charm Den"
@@ -4567,9 +4604,15 @@
         "postmark_talk",
         "sugar_pal",
         "sugar_pot",
-        "hf_code_agents"
+        "hf_code_agents",
+        "suzuri_pi_projection",
+        "suzuri_pi_talk"
       ],
       "labs": [
+        {
+          "url": "suzuri.html#loft",
+          "title": "Project and export a Pi coding session"
+        },
         {
           "url": "forge.html#gate",
           "title": "Spend twelve lanterns in Tanuki Patch Forge"

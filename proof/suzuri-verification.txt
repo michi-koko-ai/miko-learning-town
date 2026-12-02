@@ -1,0 +1,26 @@
+Suzuri Ink Loft · Field Letter 151
+December 2, 2026
+
+Local acceptance
+
+The town’s beginner-to-expert guide, the rewind cinema and the moon bakery’s earned reward lead to the ink loft. Units 05 and 12 include the new lab. The course has four tiers, 13 units and 78 core stops.
+
+python3 build.py, python3 proof/quality.py, node --check dist/suzuri.mjs and the engine verification passed. A per-file git diff --check covered all changed tracked files. The engine suite checked every combination of the seven bookmarks and 32 stamp sets. Exactly two of 224 preserved quantity, wrapping, tray and a complete tea tool exchange within six classroom ink units. The two nested and sibling compacted leaves emitted different, independently specified message sequences.
+
+node proof/suzuri-engine.mjs --pi-sdk /path/to/pi-coding-agent/dist/core/session-manager.js compared 2,727 selected-leaf projections to the installed @earendil-works/pi-coding-agent 0.79.3 implementation. It compared message objects and reopened a real exported branch with SessionManager.open in a temporary folder. The public source reference was separately inspected at upstream commit a2195fa3a288731bab89a0f8ee086916995991c4. The local reader models the three entry types emitted by the game. The publisher’s actual system prompt, tool declarations, token accounting, and model calls are outside this classroom projection.
+
+The engine covered fresh and superseded reads, preserved receipts on a branch switch, new guest notes, selected raw ancestry, and four CLI modes through a symlink. The JSONL contains raw ancestors before a fold. It excludes sibling entries, the kitchen file and printed labels.
+
+The Playwright suite used desktop keyboard plus drag at 1120×820 and phone touch at 375×812. It entered from the street and from the coding-agent course, inspected a branch recap and a tool receipt, tested a tool-result-only cut and an unsupported stamp, solved both viable folds, and fought the guardian on both branches. On desktop it inserted a missing card by dragging it before the last item. On phone it lifted and replaced cards by tapping. Both routes rejected an outdated revision, reread the file and earned a Golden Bookmark. A new note survived reload, including literal markup characters on desktop. Each browser’s downloaded JSONL reopened locally both with the standalone reader and with Pi’s SessionManager. The suite checked the illustrated letter and the cinema door. The preceding bakery regression earned its Copper Moon Bell and followed its new loft invitation on desktop and phone.
+
+All 323 local lesson destinations loaded a learning goal, example, relevant unit and return ticket. Additional suites passed for the parcel desk, school, town streets, first look, first turn and moon bakery. Screenshots and frames from the 18.20-second H.264 demo were reviewed, including the six-well fold, the guardian’s ordered rail and the first lesson view on a phone.
+
+Research
+
+The field letter links to Pi’s pinned sessions guide, compaction reference and session-manager implementation, Mario Zechner’s recorded developer talk, Anthropic’s context-engineering article, the LongMemEval paper and DeepLearning.AI’s memory-aware agents course. Ink wells model a bounded selection problem with a fixed price per stamp and raw card. The kitchen’s revision check is part of the example label tool.
+
+Art
+
+Built-in image generation supplied the original illustration in dist/assets/suzuri-ink.webp, exported at 1080×720.
+
+Original illustrated Japanese anime game storybook, landscape 3:2, warm late afternoon at an open loft above an old town stationery shop overlooking tiled rooftops. Michi, an orange-and-black calico cat with orange scarf, holds a lacquered vermilion seal over little folded paper recipe cards. Koko is a round gray tabby with a green scarf, pinning tiny rectangular indigo and apricot cards on a branching golden cord strung on a dark wooden frame, like a little family tree or mobile. A small playful blue-black ink squid spirit in a shimmery inkstone peeks from the foreground. A miniature box of three green tea cakes with a single gold bell sits on a shelf. The two cats, the ink spirit and the two differently colored branching lines are clear and inviting, delicate hand-drawn outlines, luminous gouache paint, crisp ears and eyes, quiet whimsical Japanese paper craft and cute fantasy RPG atmosphere. Economical storytelling, distinct shapes, focal subjects centered in the middle 80 percent. No text, no typography, no numbers, no marks resembling writing, no speech bubbles, no watermark.

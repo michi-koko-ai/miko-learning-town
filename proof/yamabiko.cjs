@@ -190,6 +190,15 @@ async function play(browser, phone) {
     await shot("boss", ".terminal");
     await next(4, "Make your own shift");
     await wait("#score", "Copper Moon Bell");
+    const savedShift = p.url();
+    await press(
+      p.getByRole("link", { name: "Carry the recipe to Suzuri Ink Loft →" }),
+    );
+    await wait("#door-name", "Suzuri Ink Loft");
+    await press(p.locator("#door-enter"));
+    await wait("h1", "Suzuri Ink Loft");
+    await p.goto(savedShift);
+    await wait("#title", "Make your own shift");
     await p.reload();
     assert.equal((await state()).seals.filter(Boolean).length, 4);
     await p.locator("#studioKey").selectOption("order");

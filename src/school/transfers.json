@@ -506,5 +506,9 @@
   "yamabiko.html": {
     "problem": "Koko approved one order. A worker restarted at line one, baked twice and can even send a declined order if the saved questions change places.",
     "transfer": "An order agent can record customer approval on its own thread and reuse a shipment ID when the courier accepts a parcel but its confirmation goes missing."
+  },
+  "suzuri.html": {
+    "problem": "A coding agent’s old recipe receipt still says matcha even though Koko replaced the jar. A later summary on a sibling can also enter the wrong prompt if the harness reads the whole file.",
+    "transfer": "A coding assistant can preserve a file-read receipt in a compressed session and rerun the tool before editing a file that a teammate may have changed."
   }
 }
