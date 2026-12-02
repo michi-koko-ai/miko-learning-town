@@ -454,3 +454,13 @@ summary {
 .counter-recipe span {font-size:.92rem}
 .counter-intro summary {cursor:pointer; font-weight:700; margin-top:.5rem}
 @media(max-width:620px){.counter-recipe{grid-template-columns:1fr 1fr}}
+
+.tray-preview {
+  margin-block: .75rem;
+  padding: .65rem .8rem;
+  background: #fffdf4;
+  border-inline-start: .25rem solid #32735c;
+}
+.tray-preview label { display: block; margin-bottom: .35rem; font-weight: 700; }
+.tray-preview select { max-width: 100%; font: inherit; }
+.tray-preview p { margin: .45rem 0 0; }
