@@ -1,0 +1,2416 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tsubaki Sign House · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="tsubaki.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=171"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Town navigation">
+        <a href="walk.html">Miko Town</a> ·
+        <a data-study-return href="school.html#unit/route-05">Memory course</a>
+      </nav>
+      <span class="seal" id="earned">0 / 3 camellia seals</span>
+    </header>
+    <main id="house">
+      <p class="eyebrow">Willow Quarter · Shared agent memory</p>
+      <h1>Tsubaki Sign House</h1>
+      <p>
+        <b>Learn to update a shared note while another agent is editing it.</b>
+        Michi and Koko both read the festival notice. Their models propose edits
+        and their harnesses send them to the service that owns the board. Koko
+        can change it before Michi stamps her edit. Can you deliver your guest’s
+        request and keep Koko’s work?
+      </p>
+      <figure class="scene">
+        <img
+          src="assets/tsubaki-sign-house.webp"
+          alt="Two apron-wearing cats compare wooden stamps beneath red camellias while a soot spirit reaches for the notice seal."
+        />
+        <figcaption>
+          <span id="placard">The guest list</span><small id="sign-ink"></small>
+        </figcaption>
+      </figure>
+      <nav class="tabs" id="tabs" aria-label="Workshop floors"></nav>
+      <section class="counter">
+        <p class="eyebrow" id="floor"></p>
+        <h2 id="case">Hang one new name tile</h2>
+        <p id="job">
+          Add Kuri after the last guest. Koko just hung Sora’s tile at the
+          front, so every name on the wall must survive your edit.
+        </p>
+        <ol class="steps">
+          <li>Read the note</li>
+          <li>Koko edits</li>
+          <li>Choose a patch</li>
+          <li>Check the board</li>
+        </ol>
+        <label
+          >Between the read and the stamp
+          <select id="visitor" disabled>
+            <option value="arrival">Sora joins the front</option>
+            <option value="quiet">The room stays quiet</option>
+            <option value="ribbon">Koko ties a red ribbon</option>
+          </select></label
+        >
+        <div class="quilt">
+          <figure class="board">
+            <h3>Michi’s morning copy</h3>
+            <div id="morning"></div>
+          </figure>
+          <figure class="board">
+            <h3>On the wall now</h3>
+            <div id="wall" aria-live="polite"></div>
+          </figure>
+        </div>
+        <h3>Which stamp will you use?</h3>
+        <div class="choices" id="methods"></div>
+        <div id="paper" class="tray" hidden>
+          <b id="kind"></b>
+          <pre id="patch"></pre>
+          <p id="explain"></p>
+          <label
+            >Predict the result
+            <select id="prediction">
+              <option value="">Choose an outcome</option>
+              <option value="deliver">
+                Guest request fulfilled and Koko’s work preserved
+              </option>
+              <option value="other">
+                Edit accepted but the board misses the goal
+              </option>
+              <option value="stop">
+                Edit refused and the current board preserved
+              </option>
+            </select></label
+          >
+          <button class="primary" id="stamp">Press the woodblock</button>
+        </div>
+        <h3 id="result-title" hidden>Read the ink</h3>
+        <p id="message" role="status"></p>
+        <div id="record" hidden>
+          <p id="wire"></p>
+          <p id="why"></p>
+          <details>
+            <summary>Inspect this harness run</summary>
+            <pre id="record-text"></pre>
+            <code id="cmd"></code>
+          </details>
+        </div>
+        <div class="actions">
+          <button id="next" hidden>Climb to the next floor</button
+          ><button id="retry" hidden>Rewind this rehearsal</button>
+          <a id="battle-ticket" href="#press-battle" hidden
+            >Face the ink spirit at the gate →</a
+          >
+          <a id="loft-ticket" href="#pi-room" hidden
+            >Use my three seals · Enter Pi’s woodblock loft →</a
+          >
+        </div>
+      </section>
+      <section
+        class="counter"
+        id="press-battle"
+        hidden
+        aria-labelledby="race-title"
+      >
+        <p class="eyebrow">Ink spirit boss · Two agents, one notice</p>
+        <h2 id="race-title">Escort Yuzu through the ink gate</h2>
+        <p>
+          Yuzu asks to go home with a gold ribbon. Walk Michi to a name on her
+          slip, then send the change. The spirit moves just as the first request
+          arrives. If the press refuses it, read the same notice again and
+          recover the delivery.
+        </p>
+        <label
+          >What happens on the first press?
+          <select id="battle-weather">
+            <option value="arrival">Sora jumps to the front</option>
+            <option value="ribbon">Koko ties a red ribbon</option>
+            <option value="quiet">The spirit sleeps</option>
+          </select></label
+        >
+        <div class="quilt">
+          <div class="board">
+            <h3>Michi’s slip</h3>
+            <p id="battle-slip"></p>
+            <div
+              id="battle-lane"
+              role="group"
+              aria-label="Choose a name tile"
+            ></div>
+          </div>
+          <div class="board">
+            <h3>Live festival notice</h3>
+            <p id="battle-board"></p>
+            <p id="battle-ribbon"></p>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="battle-read">Read the current notice</button
+          ><button id="battle-left" aria-label="Walk Michi left">←</button
+          ><button id="battle-right" aria-label="Walk Michi right">→</button>
+        </div>
+        <label
+          >Harness check
+          <select id="battle-guard">
+            <option value="name">Test the guest name</option>
+            <option value="seal">Require my slip’s seal</option>
+            <option value="bare">Use the slot alone</option>
+          </select></label
+        >
+        <button id="battle-stamp" class="primary">
+          Send the farewell stamp
+        </button>
+        <p id="battle-msg" role="status"></p>
+        <ol id="battle-log"></ol>
+        <p>
+          <button id="battle-restart">New rehearsal</button>
+          <button id="battle-download" hidden>Download this run</button>
+        </p>
+        <p>
+          Replay the receipt with
+          <code>python tsubaki-sign-house.py --journal tsubaki-run.json</code>.
+        </p>
+      </section>
+      <section class="counter" id="pi-room" hidden>
+        <p class="eyebrow">After the third seal · Pi’s woodblock loft</p>
+        <h2>Can one cut use ink from another?</h2>
+        <p>
+          Give the real Pi coding-agent edit tool two instructions for a tiny
+          sign. In one call, Pi looks for every old text block in the original
+          file. In two separate calls, a successful first call changes what the
+          second call reads.
+        </p>
+        <label
+          >Carving plan
+          <select id="pi-plan"></select
+        ></label>
+        <div class="quilt">
+          <div class="board">
+            <h3>Current sign</h3>
+            <pre id="pi-sign"></pre>
+          </div>
+          <div class="board">
+            <h3>Next Pi tool call</h3>
+            <pre id="pi-call"></pre>
+          </div>
+        </div>
+        <label
+          >Final gate
+          <select id="pi-prediction">
+            <option value="">Predict the gate</option>
+            <option>Plum</option>
+            <option>Wave</option>
+            <option>Bridge</option>
+          </select></label
+        >
+        <button id="pi-go" class="primary">Press one woodblock</button>
+        <button id="pi-rewind">Rewind the carving</button>
+        <p id="pi-out" role="status"></p>
+        <section class="tray" id="pi-lab">
+          <h3>Carve your own festival sign</h3>
+          <p>
+            The order is <strong>Bridge gate, red ribbon</strong>. Place all
+            three woodblocks in the order you want. A divider tells Pi to finish
+            one tool call and read the sign again before its next call. Can you
+            deliver the order in two calls?
+          </p>
+          <div class="choices" id="blocks">
+            <button data-key="P">Plum → Wave</button
+            ><button data-key="W">Wave → Bridge</button
+            ><button data-key="R">White → Red</button>
+          </div>
+          <ol id="my-blocks" aria-label="Your woodblocks"></ol>
+          <fieldset>
+            <legend>Begin a new tool call</legend>
+            <label
+              ><input type="checkbox" id="split-1" /> After the first
+              block</label
+            >
+            <label
+              ><input type="checkbox" id="split-2" /> After the second
+              block</label
+            >
+          </fieldset>
+          <div class="actions">
+            <button id="carve" class="primary">Run my carving</button
+            ><button id="unpick">Lift the last block</button
+            ><button id="clear-blocks">Clear the rack</button>
+          </div>
+          <p id="rack-msg" role="status"></p>
+          <ol id="my-calls"></ol>
+          <p><code id="pi-command"></code></p>
+        </section>
+        <p>
+          Each run was captured from Pi 0.79.3 editing a temporary text file.
+          The guest board downstairs uses an HTTP patch service. Its ordered
+          JSON Patch can test a value written by an earlier operation. Pi’s text
+          matcher has a different contract.
+          <a href="examples/tsubaki-pi-stamps.mjs" download
+            >Replay the Pi carving workshop locally</a
+          >
+          ·
+          <a
+            href="https://www.npmjs.com/package/@earendil-works/pi-coding-agent/v/0.79.3"
+            >Pi package used in the workshop</a
+          >.
+        </p>
+      </section>
+      <section class="books">
+        <h2>From the sign house to an agent</h2>
+        <p>
+          A support assistant and a booking worker can edit one customer record.
+          A merge patch replaces an array as a whole. A JSON Patch can add a
+          single item or check which guest occupies a slot. A version tag lets
+          the service check whether any accepted update has changed this board
+          since the read. The service applies each accepted patch atomically.
+        </p>
+        <p>
+          This workshop replays 30 requests captured from a local Python WSGI
+          application. It applies two real patch libraries and uses its own
+          revision tags and conflict responses. Each rewind starts a fresh
+          rehearsal. The seals stay in this browser.
+        </p>
+        <details>
+          <summary>How to run the tool workshops</summary>
+          <p>
+            Use Python 3.12 with
+            <code
+              >python -m pip install jsonpatch==1.48
+              json-merge-patch==0.3.0</code
+            >. Run
+            <code
+              >python tsubaki-sign-house.py --case farewell arrival guard</code
+            >
+            to inspect the refused edit and final read.
+          </p>
+          <p>
+            For the loft, put the downloaded JavaScript file in a Node project
+            with
+            <code>npm install @earendil-works/pi-coding-agent@0.79.3</code>. Run
+            <code>node tsubaki-pi-stamps.mjs --studio</code> to capture all 24
+            racks, or copy the command from your own rack. Each run creates its
+            own temporary sign.
+          </p>
+          <a
+            href="https://github.com/earendil-works/pi/blob/6f29450e1339b37582796775749de3957936cd8d/packages/coding-agent/src/core/tools/edit.ts"
+            >Read the Pi edit tool used in the workshop</a
+          >
+        </details>
+        <a href="examples/tsubaki-sign-house.py" download
+          >Download the Python workshop</a
+        ><a href="https://www.rfc-editor.org/rfc/rfc6902">JSON Patch</a
+        ><a href="https://www.rfc-editor.org/rfc/rfc7396">JSON Merge Patch</a
+        ><a href="https://www.rfc-editor.org/rfc/rfc5789"
+          >HTTP PATCH atomicity</a
+        ><a
+          href="https://kubernetes.io/docs/tasks/manage-kubernetes-objects/update-api-object-kubectl-patch/"
+          >Try the Kubernetes patch lesson</a
+        >
+      </section>
+      <p>
+        <a href="field-note-171.html">Read the field letter and sources</a> ·
+        <a href="breakfast-order.html#blueprint"
+          >Build the first bakery agent</a
+        >
+      </p>
+      <div data-lesson-guide></div>
+    </main>
+    <script type="application/json" id="studio-book">
+      [
+        {
+          "id": "studio-PWR-0",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Gate: Plum", "newText": "Gate: Wave" },
+                { "oldText": "Gate: Wave", "newText": "Gate: Bridge" },
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "refused",
+              "message": "Could not find edits[1] in notice.txt. The oldText must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: white\n"
+            }
+          ],
+          "final": "Gate: Plum\nRibbon: white\n"
+        },
+        {
+          "id": "studio-PWR-1",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [{ "oldText": "Gate: Plum", "newText": "Gate: Wave" }],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: white\n"
+            },
+            {
+              "edits": [
+                { "oldText": "Gate: Wave", "newText": "Gate: Bridge" },
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Wave\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 2 block(s) in notice.txt.",
+              "after": "Gate: Bridge\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Bridge\nRibbon: red\n"
+        },
+        {
+          "id": "studio-PWR-2",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Gate: Plum", "newText": "Gate: Wave" },
+                { "oldText": "Gate: Wave", "newText": "Gate: Bridge" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "refused",
+              "message": "Could not find edits[1] in notice.txt. The oldText must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: white\n"
+            },
+            {
+              "edits": [
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Plum\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Plum\nRibbon: red\n"
+        },
+        {
+          "id": "studio-PWR-3",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [{ "oldText": "Gate: Plum", "newText": "Gate: Wave" }],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: white\n"
+            },
+            {
+              "edits": [{ "oldText": "Gate: Wave", "newText": "Gate: Bridge" }],
+              "before": "Gate: Wave\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Bridge\nRibbon: white\n"
+            },
+            {
+              "edits": [
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Bridge\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Bridge\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Bridge\nRibbon: red\n"
+        },
+        {
+          "id": "studio-PRW-0",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Gate: Plum", "newText": "Gate: Wave" },
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" },
+                { "oldText": "Gate: Wave", "newText": "Gate: Bridge" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "refused",
+              "message": "Could not find edits[2] in notice.txt. The oldText must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: white\n"
+            }
+          ],
+          "final": "Gate: Plum\nRibbon: white\n"
+        },
+        {
+          "id": "studio-PRW-1",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [{ "oldText": "Gate: Plum", "newText": "Gate: Wave" }],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: white\n"
+            },
+            {
+              "edits": [
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" },
+                { "oldText": "Gate: Wave", "newText": "Gate: Bridge" }
+              ],
+              "before": "Gate: Wave\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 2 block(s) in notice.txt.",
+              "after": "Gate: Bridge\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Bridge\nRibbon: red\n"
+        },
+        {
+          "id": "studio-PRW-2",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Gate: Plum", "newText": "Gate: Wave" },
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 2 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: red\n"
+            },
+            {
+              "edits": [{ "oldText": "Gate: Wave", "newText": "Gate: Bridge" }],
+              "before": "Gate: Wave\nRibbon: red\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Bridge\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Bridge\nRibbon: red\n"
+        },
+        {
+          "id": "studio-PRW-3",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [{ "oldText": "Gate: Plum", "newText": "Gate: Wave" }],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: white\n"
+            },
+            {
+              "edits": [
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Wave\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: red\n"
+            },
+            {
+              "edits": [{ "oldText": "Gate: Wave", "newText": "Gate: Bridge" }],
+              "before": "Gate: Wave\nRibbon: red\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Bridge\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Bridge\nRibbon: red\n"
+        },
+        {
+          "id": "studio-WPR-0",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Gate: Wave", "newText": "Gate: Bridge" },
+                { "oldText": "Gate: Plum", "newText": "Gate: Wave" },
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "refused",
+              "message": "Could not find edits[0] in notice.txt. The oldText must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: white\n"
+            }
+          ],
+          "final": "Gate: Plum\nRibbon: white\n"
+        },
+        {
+          "id": "studio-WPR-1",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [{ "oldText": "Gate: Wave", "newText": "Gate: Bridge" }],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "refused",
+              "message": "Could not find the exact text in notice.txt. The old text must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: white\n"
+            },
+            {
+              "edits": [
+                { "oldText": "Gate: Plum", "newText": "Gate: Wave" },
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 2 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Wave\nRibbon: red\n"
+        },
+        {
+          "id": "studio-WPR-2",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Gate: Wave", "newText": "Gate: Bridge" },
+                { "oldText": "Gate: Plum", "newText": "Gate: Wave" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "refused",
+              "message": "Could not find edits[0] in notice.txt. The oldText must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: white\n"
+            },
+            {
+              "edits": [
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Plum\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Plum\nRibbon: red\n"
+        },
+        {
+          "id": "studio-WPR-3",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [{ "oldText": "Gate: Wave", "newText": "Gate: Bridge" }],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "refused",
+              "message": "Could not find the exact text in notice.txt. The old text must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: white\n"
+            },
+            {
+              "edits": [{ "oldText": "Gate: Plum", "newText": "Gate: Wave" }],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: white\n"
+            },
+            {
+              "edits": [
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Wave\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Wave\nRibbon: red\n"
+        },
+        {
+          "id": "studio-WRP-0",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Gate: Wave", "newText": "Gate: Bridge" },
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" },
+                { "oldText": "Gate: Plum", "newText": "Gate: Wave" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "refused",
+              "message": "Could not find edits[0] in notice.txt. The oldText must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: white\n"
+            }
+          ],
+          "final": "Gate: Plum\nRibbon: white\n"
+        },
+        {
+          "id": "studio-WRP-1",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [{ "oldText": "Gate: Wave", "newText": "Gate: Bridge" }],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "refused",
+              "message": "Could not find the exact text in notice.txt. The old text must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: white\n"
+            },
+            {
+              "edits": [
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" },
+                { "oldText": "Gate: Plum", "newText": "Gate: Wave" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 2 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Wave\nRibbon: red\n"
+        },
+        {
+          "id": "studio-WRP-2",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Gate: Wave", "newText": "Gate: Bridge" },
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "refused",
+              "message": "Could not find edits[0] in notice.txt. The oldText must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: white\n"
+            },
+            {
+              "edits": [{ "oldText": "Gate: Plum", "newText": "Gate: Wave" }],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: white\n"
+            }
+          ],
+          "final": "Gate: Wave\nRibbon: white\n"
+        },
+        {
+          "id": "studio-WRP-3",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [{ "oldText": "Gate: Wave", "newText": "Gate: Bridge" }],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "refused",
+              "message": "Could not find the exact text in notice.txt. The old text must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: white\n"
+            },
+            {
+              "edits": [
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Plum\nRibbon: red\n"
+            },
+            {
+              "edits": [{ "oldText": "Gate: Plum", "newText": "Gate: Wave" }],
+              "before": "Gate: Plum\nRibbon: red\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Wave\nRibbon: red\n"
+        },
+        {
+          "id": "studio-RPW-0",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" },
+                { "oldText": "Gate: Plum", "newText": "Gate: Wave" },
+                { "oldText": "Gate: Wave", "newText": "Gate: Bridge" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "refused",
+              "message": "Could not find edits[2] in notice.txt. The oldText must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: white\n"
+            }
+          ],
+          "final": "Gate: Plum\nRibbon: white\n"
+        },
+        {
+          "id": "studio-RPW-1",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Plum\nRibbon: red\n"
+            },
+            {
+              "edits": [
+                { "oldText": "Gate: Plum", "newText": "Gate: Wave" },
+                { "oldText": "Gate: Wave", "newText": "Gate: Bridge" }
+              ],
+              "before": "Gate: Plum\nRibbon: red\n",
+              "status": "refused",
+              "message": "Could not find edits[1] in notice.txt. The oldText must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Plum\nRibbon: red\n"
+        },
+        {
+          "id": "studio-RPW-2",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" },
+                { "oldText": "Gate: Plum", "newText": "Gate: Wave" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 2 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: red\n"
+            },
+            {
+              "edits": [{ "oldText": "Gate: Wave", "newText": "Gate: Bridge" }],
+              "before": "Gate: Wave\nRibbon: red\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Bridge\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Bridge\nRibbon: red\n"
+        },
+        {
+          "id": "studio-RPW-3",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Plum\nRibbon: red\n"
+            },
+            {
+              "edits": [{ "oldText": "Gate: Plum", "newText": "Gate: Wave" }],
+              "before": "Gate: Plum\nRibbon: red\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: red\n"
+            },
+            {
+              "edits": [{ "oldText": "Gate: Wave", "newText": "Gate: Bridge" }],
+              "before": "Gate: Wave\nRibbon: red\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Bridge\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Bridge\nRibbon: red\n"
+        },
+        {
+          "id": "studio-RWP-0",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" },
+                { "oldText": "Gate: Wave", "newText": "Gate: Bridge" },
+                { "oldText": "Gate: Plum", "newText": "Gate: Wave" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "refused",
+              "message": "Could not find edits[1] in notice.txt. The oldText must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: white\n"
+            }
+          ],
+          "final": "Gate: Plum\nRibbon: white\n"
+        },
+        {
+          "id": "studio-RWP-1",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Plum\nRibbon: red\n"
+            },
+            {
+              "edits": [
+                { "oldText": "Gate: Wave", "newText": "Gate: Bridge" },
+                { "oldText": "Gate: Plum", "newText": "Gate: Wave" }
+              ],
+              "before": "Gate: Plum\nRibbon: red\n",
+              "status": "refused",
+              "message": "Could not find edits[0] in notice.txt. The oldText must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Plum\nRibbon: red\n"
+        },
+        {
+          "id": "studio-RWP-2",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" },
+                { "oldText": "Gate: Wave", "newText": "Gate: Bridge" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "refused",
+              "message": "Could not find edits[1] in notice.txt. The oldText must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: white\n"
+            },
+            {
+              "edits": [{ "oldText": "Gate: Plum", "newText": "Gate: Wave" }],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: white\n"
+            }
+          ],
+          "final": "Gate: Wave\nRibbon: white\n"
+        },
+        {
+          "id": "studio-RWP-3",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Plum\nRibbon: red\n"
+            },
+            {
+              "edits": [{ "oldText": "Gate: Wave", "newText": "Gate: Bridge" }],
+              "before": "Gate: Plum\nRibbon: red\n",
+              "status": "refused",
+              "message": "Could not find the exact text in notice.txt. The old text must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: red\n"
+            },
+            {
+              "edits": [{ "oldText": "Gate: Plum", "newText": "Gate: Wave" }],
+              "before": "Gate: Plum\nRibbon: red\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Wave\nRibbon: red\n"
+        }
+      ]
+    </script>
+    <script type="application/json" id="pi-book">
+      [
+        {
+          "id": "pair",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Gate: Plum", "newText": "Gate: Wave" },
+                { "oldText": "Ribbon: white", "newText": "Ribbon: red" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 2 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: red\n"
+            }
+          ],
+          "final": "Gate: Wave\nRibbon: red\n"
+        },
+        {
+          "id": "chain",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [
+                { "oldText": "Gate: Plum", "newText": "Gate: Wave" },
+                { "oldText": "Gate: Wave", "newText": "Gate: Bridge" }
+              ],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "refused",
+              "message": "Could not find edits[1] in notice.txt. The oldText must match exactly including all whitespace and newlines.",
+              "after": "Gate: Plum\nRibbon: white\n"
+            }
+          ],
+          "final": "Gate: Plum\nRibbon: white\n"
+        },
+        {
+          "id": "two_calls",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [{ "oldText": "Gate: Plum", "newText": "Gate: Wave" }],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: white\n"
+            },
+            {
+              "edits": [{ "oldText": "Gate: Wave", "newText": "Gate: Bridge" }],
+              "before": "Gate: Wave\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Bridge\nRibbon: white\n"
+            }
+          ],
+          "final": "Gate: Bridge\nRibbon: white\n"
+        },
+        {
+          "id": "stale",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [{ "oldText": "Gate: Plum", "newText": "Gate: Wave" }],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Wave\nRibbon: white\n"
+            },
+            {
+              "edits": [{ "oldText": "Gate: Plum", "newText": "Gate: Bridge" }],
+              "before": "Gate: Wave\nRibbon: white\n",
+              "status": "refused",
+              "message": "Could not find the exact text in notice.txt. The old text must match exactly including all whitespace and newlines.",
+              "after": "Gate: Wave\nRibbon: white\n"
+            }
+          ],
+          "final": "Gate: Wave\nRibbon: white\n"
+        },
+        {
+          "id": "one_cut",
+          "initial": "Gate: Plum\nRibbon: white\n",
+          "trace": [
+            {
+              "edits": [{ "oldText": "Gate: Plum", "newText": "Gate: Bridge" }],
+              "before": "Gate: Plum\nRibbon: white\n",
+              "status": "written",
+              "message": "Successfully replaced 1 block(s) in notice.txt.",
+              "after": "Gate: Bridge\nRibbon: white\n"
+            }
+          ],
+          "final": "Gate: Bridge\nRibbon: white\n"
+        }
+      ]
+    </script>
+    <script type="application/json" id="native">
+      [
+        {
+          "task": "queue",
+          "visitor": "quiet",
+          "method": "copy_list",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": null,
+          "fresh": null,
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/merge-patch+json",
+            "patch": { "guests": ["Miso", "Yuzu", "Kuri"] },
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "target": {
+            "guests": ["Miso", "Yuzu", "Kuri"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "delivered": true
+        },
+        {
+          "task": "queue",
+          "visitor": "quiet",
+          "method": "append",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": null,
+          "fresh": null,
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/-", "value": "Kuri" }],
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "target": {
+            "guests": ["Miso", "Yuzu", "Kuri"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "delivered": true
+        },
+        {
+          "task": "queue",
+          "visitor": "quiet",
+          "method": "check_seal",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": null,
+          "fresh": null,
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/-", "value": "Kuri" }],
+            "ifMatch": "\"board-0\"",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "target": {
+            "guests": ["Miso", "Yuzu", "Kuri"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "delivered": true
+        },
+        {
+          "task": "queue",
+          "visitor": "quiet",
+          "method": "refresh_append",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": null,
+          "fresh": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/-", "value": "Kuri" }],
+            "ifMatch": "\"board-0\"",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "target": {
+            "guests": ["Miso", "Yuzu", "Kuri"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "delivered": true
+        },
+        {
+          "task": "queue",
+          "visitor": "arrival",
+          "method": "copy_list",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/0", "value": "Sora" }],
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "fresh": null,
+          "before": {
+            "guests": ["Sora", "Miso", "Yuzu"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/merge-patch+json",
+            "patch": { "guests": ["Miso", "Yuzu", "Kuri"] },
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": {
+              "guests": ["Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": {
+              "guests": ["Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "target": {
+            "guests": ["Sora", "Miso", "Yuzu", "Kuri"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "delivered": false
+        },
+        {
+          "task": "queue",
+          "visitor": "arrival",
+          "method": "append",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/0", "value": "Sora" }],
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "fresh": null,
+          "before": {
+            "guests": ["Sora", "Miso", "Yuzu"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/-", "value": "Kuri" }],
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "target": {
+            "guests": ["Sora", "Miso", "Yuzu", "Kuri"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "delivered": true
+        },
+        {
+          "task": "queue",
+          "visitor": "arrival",
+          "method": "check_seal",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/0", "value": "Sora" }],
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "fresh": null,
+          "before": {
+            "guests": ["Sora", "Miso", "Yuzu"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/-", "value": "Kuri" }],
+            "ifMatch": "\"board-0\"",
+            "status": 412,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "target": {
+            "guests": ["Sora", "Miso", "Yuzu", "Kuri"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "delivered": false
+        },
+        {
+          "task": "queue",
+          "visitor": "arrival",
+          "method": "refresh_append",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/0", "value": "Sora" }],
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "fresh": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "before": {
+            "guests": ["Sora", "Miso", "Yuzu"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/-", "value": "Kuri" }],
+            "ifMatch": "\"board-1\"",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "target": {
+            "guests": ["Sora", "Miso", "Yuzu", "Kuri"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "delivered": true
+        },
+        {
+          "task": "queue",
+          "visitor": "ribbon",
+          "method": "copy_list",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/merge-patch+json",
+            "patch": { "ribbon": "red" },
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" }
+          },
+          "fresh": null,
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/merge-patch+json",
+            "patch": { "guests": ["Miso", "Yuzu", "Kuri"] },
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": {
+              "guests": ["Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "red"
+            }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": {
+              "guests": ["Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "red"
+            }
+          },
+          "target": {
+            "guests": ["Miso", "Yuzu", "Kuri"],
+            "fee": 2,
+            "ribbon": "red"
+          },
+          "delivered": true
+        },
+        {
+          "task": "queue",
+          "visitor": "ribbon",
+          "method": "append",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/merge-patch+json",
+            "patch": { "ribbon": "red" },
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" }
+          },
+          "fresh": null,
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/-", "value": "Kuri" }],
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": {
+              "guests": ["Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "red"
+            }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": {
+              "guests": ["Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "red"
+            }
+          },
+          "target": {
+            "guests": ["Miso", "Yuzu", "Kuri"],
+            "fee": 2,
+            "ribbon": "red"
+          },
+          "delivered": true
+        },
+        {
+          "task": "queue",
+          "visitor": "ribbon",
+          "method": "check_seal",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/merge-patch+json",
+            "patch": { "ribbon": "red" },
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" }
+          },
+          "fresh": null,
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/-", "value": "Kuri" }],
+            "ifMatch": "\"board-0\"",
+            "status": 412,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" }
+          },
+          "target": {
+            "guests": ["Miso", "Yuzu", "Kuri"],
+            "fee": 2,
+            "ribbon": "red"
+          },
+          "delivered": false
+        },
+        {
+          "task": "queue",
+          "visitor": "ribbon",
+          "method": "refresh_append",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/merge-patch+json",
+            "patch": { "ribbon": "red" },
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" }
+          },
+          "fresh": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" }
+          },
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/-", "value": "Kuri" }],
+            "ifMatch": "\"board-1\"",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": {
+              "guests": ["Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "red"
+            }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": {
+              "guests": ["Miso", "Yuzu", "Kuri"],
+              "fee": 2,
+              "ribbon": "red"
+            }
+          },
+          "target": {
+            "guests": ["Miso", "Yuzu", "Kuri"],
+            "fee": 2,
+            "ribbon": "red"
+          },
+          "delivered": true
+        },
+        {
+          "task": "fee",
+          "visitor": "quiet",
+          "method": "erase",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": null,
+          "fresh": null,
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/merge-patch+json",
+            "patch": { "fee": null },
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "ribbon": "white" }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "ribbon": "white" }
+          },
+          "target": {
+            "guests": ["Miso", "Yuzu"],
+            "fee": null,
+            "ribbon": "white"
+          },
+          "delivered": false
+        },
+        {
+          "task": "fee",
+          "visitor": "quiet",
+          "method": "unknown",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": null,
+          "fresh": null,
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "replace", "path": "/fee", "value": null }],
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Miso", "Yuzu"],
+              "fee": null,
+              "ribbon": "white"
+            }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Miso", "Yuzu"],
+              "fee": null,
+              "ribbon": "white"
+            }
+          },
+          "target": {
+            "guests": ["Miso", "Yuzu"],
+            "fee": null,
+            "ribbon": "white"
+          },
+          "delivered": true
+        },
+        {
+          "task": "fee",
+          "visitor": "quiet",
+          "method": "remove",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": null,
+          "fresh": null,
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "remove", "path": "/fee" }],
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "ribbon": "white" }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "ribbon": "white" }
+          },
+          "target": {
+            "guests": ["Miso", "Yuzu"],
+            "fee": null,
+            "ribbon": "white"
+          },
+          "delivered": false
+        },
+        {
+          "task": "fee",
+          "visitor": "arrival",
+          "method": "erase",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/0", "value": "Sora" }],
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "fresh": null,
+          "before": {
+            "guests": ["Sora", "Miso", "Yuzu"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/merge-patch+json",
+            "patch": { "fee": null },
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Sora", "Miso", "Yuzu"], "ribbon": "white" }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Sora", "Miso", "Yuzu"], "ribbon": "white" }
+          },
+          "target": {
+            "guests": ["Sora", "Miso", "Yuzu"],
+            "fee": null,
+            "ribbon": "white"
+          },
+          "delivered": false
+        },
+        {
+          "task": "fee",
+          "visitor": "arrival",
+          "method": "unknown",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/0", "value": "Sora" }],
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "fresh": null,
+          "before": {
+            "guests": ["Sora", "Miso", "Yuzu"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "replace", "path": "/fee", "value": null }],
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": null,
+              "ribbon": "white"
+            }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": null,
+              "ribbon": "white"
+            }
+          },
+          "target": {
+            "guests": ["Sora", "Miso", "Yuzu"],
+            "fee": null,
+            "ribbon": "white"
+          },
+          "delivered": true
+        },
+        {
+          "task": "fee",
+          "visitor": "arrival",
+          "method": "remove",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/0", "value": "Sora" }],
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "fresh": null,
+          "before": {
+            "guests": ["Sora", "Miso", "Yuzu"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "remove", "path": "/fee" }],
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Sora", "Miso", "Yuzu"], "ribbon": "white" }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Sora", "Miso", "Yuzu"], "ribbon": "white" }
+          },
+          "target": {
+            "guests": ["Sora", "Miso", "Yuzu"],
+            "fee": null,
+            "ribbon": "white"
+          },
+          "delivered": false
+        },
+        {
+          "task": "fee",
+          "visitor": "ribbon",
+          "method": "erase",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/merge-patch+json",
+            "patch": { "ribbon": "red" },
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" }
+          },
+          "fresh": null,
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/merge-patch+json",
+            "patch": { "fee": null },
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Miso", "Yuzu"], "ribbon": "red" }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Miso", "Yuzu"], "ribbon": "red" }
+          },
+          "target": {
+            "guests": ["Miso", "Yuzu"],
+            "fee": null,
+            "ribbon": "red"
+          },
+          "delivered": false
+        },
+        {
+          "task": "fee",
+          "visitor": "ribbon",
+          "method": "unknown",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/merge-patch+json",
+            "patch": { "ribbon": "red" },
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" }
+          },
+          "fresh": null,
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "replace", "path": "/fee", "value": null }],
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": {
+              "guests": ["Miso", "Yuzu"],
+              "fee": null,
+              "ribbon": "red"
+            }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": {
+              "guests": ["Miso", "Yuzu"],
+              "fee": null,
+              "ribbon": "red"
+            }
+          },
+          "target": {
+            "guests": ["Miso", "Yuzu"],
+            "fee": null,
+            "ribbon": "red"
+          },
+          "delivered": true
+        },
+        {
+          "task": "fee",
+          "visitor": "ribbon",
+          "method": "remove",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/merge-patch+json",
+            "patch": { "ribbon": "red" },
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" }
+          },
+          "fresh": null,
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "remove", "path": "/fee" }],
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Miso", "Yuzu"], "ribbon": "red" }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Miso", "Yuzu"], "ribbon": "red" }
+          },
+          "target": {
+            "guests": ["Miso", "Yuzu"],
+            "fee": null,
+            "ribbon": "red"
+          },
+          "delivered": false
+        },
+        {
+          "task": "farewell",
+          "visitor": "quiet",
+          "method": "bare_index",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": null,
+          "fresh": null,
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [
+              { "op": "replace", "path": "/ribbon", "value": "gold" },
+              { "op": "remove", "path": "/guests/1" }
+            ],
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" }
+          },
+          "target": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" },
+          "delivered": true
+        },
+        {
+          "task": "farewell",
+          "visitor": "quiet",
+          "method": "guard",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": null,
+          "fresh": null,
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [
+              { "op": "replace", "path": "/ribbon", "value": "gold" },
+              { "op": "test", "path": "/guests/1", "value": "Yuzu" },
+              { "op": "remove", "path": "/guests/1" }
+            ],
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" }
+          },
+          "target": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" },
+          "delivered": true
+        },
+        {
+          "task": "farewell",
+          "visitor": "quiet",
+          "method": "refresh_guard",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": null,
+          "fresh": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [
+              { "op": "replace", "path": "/ribbon", "value": "gold" },
+              { "op": "test", "path": "/guests/1", "value": "Yuzu" },
+              { "op": "remove", "path": "/guests/1" }
+            ],
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" }
+          },
+          "target": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" },
+          "delivered": true
+        },
+        {
+          "task": "farewell",
+          "visitor": "arrival",
+          "method": "bare_index",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/0", "value": "Sora" }],
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "fresh": null,
+          "before": {
+            "guests": ["Sora", "Miso", "Yuzu"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [
+              { "op": "replace", "path": "/ribbon", "value": "gold" },
+              { "op": "remove", "path": "/guests/1" }
+            ],
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Sora", "Yuzu"], "fee": 2, "ribbon": "gold" }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Sora", "Yuzu"], "fee": 2, "ribbon": "gold" }
+          },
+          "target": { "guests": ["Sora", "Miso"], "fee": 2, "ribbon": "gold" },
+          "delivered": false
+        },
+        {
+          "task": "farewell",
+          "visitor": "arrival",
+          "method": "guard",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/0", "value": "Sora" }],
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "fresh": null,
+          "before": {
+            "guests": ["Sora", "Miso", "Yuzu"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [
+              { "op": "replace", "path": "/ribbon", "value": "gold" },
+              { "op": "test", "path": "/guests/1", "value": "Yuzu" },
+              { "op": "remove", "path": "/guests/1" }
+            ],
+            "status": 409,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "target": { "guests": ["Sora", "Miso"], "fee": 2, "ribbon": "gold" },
+          "delivered": false
+        },
+        {
+          "task": "farewell",
+          "visitor": "arrival",
+          "method": "refresh_guard",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [{ "op": "add", "path": "/guests/0", "value": "Sora" }],
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "fresh": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": {
+              "guests": ["Sora", "Miso", "Yuzu"],
+              "fee": 2,
+              "ribbon": "white"
+            }
+          },
+          "before": {
+            "guests": ["Sora", "Miso", "Yuzu"],
+            "fee": 2,
+            "ribbon": "white"
+          },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [
+              { "op": "replace", "path": "/ribbon", "value": "gold" },
+              { "op": "test", "path": "/guests/2", "value": "Yuzu" },
+              { "op": "remove", "path": "/guests/2" }
+            ],
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Sora", "Miso"], "fee": 2, "ribbon": "gold" }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Sora", "Miso"], "fee": 2, "ribbon": "gold" }
+          },
+          "target": { "guests": ["Sora", "Miso"], "fee": 2, "ribbon": "gold" },
+          "delivered": true
+        },
+        {
+          "task": "farewell",
+          "visitor": "ribbon",
+          "method": "bare_index",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/merge-patch+json",
+            "patch": { "ribbon": "red" },
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" }
+          },
+          "fresh": null,
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [
+              { "op": "replace", "path": "/ribbon", "value": "gold" },
+              { "op": "remove", "path": "/guests/1" }
+            ],
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" }
+          },
+          "target": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" },
+          "delivered": true
+        },
+        {
+          "task": "farewell",
+          "visitor": "ribbon",
+          "method": "guard",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/merge-patch+json",
+            "patch": { "ribbon": "red" },
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" }
+          },
+          "fresh": null,
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [
+              { "op": "replace", "path": "/ribbon", "value": "gold" },
+              { "op": "test", "path": "/guests/1", "value": "Yuzu" },
+              { "op": "remove", "path": "/guests/1" }
+            ],
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" }
+          },
+          "target": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" },
+          "delivered": true
+        },
+        {
+          "task": "farewell",
+          "visitor": "ribbon",
+          "method": "refresh_guard",
+          "morning": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-0\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "white" }
+          },
+          "coworker": {
+            "method": "PATCH",
+            "kind": "application/merge-patch+json",
+            "patch": { "ribbon": "red" },
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" }
+          },
+          "fresh": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-1\"",
+            "board": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" }
+          },
+          "before": { "guests": ["Miso", "Yuzu"], "fee": 2, "ribbon": "red" },
+          "attempt": {
+            "method": "PATCH",
+            "kind": "application/json-patch+json",
+            "patch": [
+              { "op": "replace", "path": "/ribbon", "value": "gold" },
+              { "op": "test", "path": "/guests/1", "value": "Yuzu" },
+              { "op": "remove", "path": "/guests/1" }
+            ],
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" }
+          },
+          "final": {
+            "method": "GET",
+            "status": 200,
+            "tag": "\"board-2\"",
+            "board": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" }
+          },
+          "target": { "guests": ["Miso"], "fee": 2, "ribbon": "gold" },
+          "delivered": true
+        }
+      ]
+    </script>
+    <script type="module" src="tsubaki.mjs"></script>
+  </body>
+</html>

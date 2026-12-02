@@ -370,6 +370,8 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Tsubaki Sign House', 'Shared agent memory, conditional edits and Pi text tool calls', 'Willow Quarter', 1,
+      ['Memory', 'Tools'], 'tsubaki.html#house', () => raw('miko-tsubaki-bell-v1') === true);
     add('Ajisai Tanuki Arcade', 'Confidence calibration, coverage, and selective routing under shift', 'Willow Quarter', 1,
       ['Evaluation', 'Harness'], 'ajisai.html#arcade', () => raw('miko-ajisai-mask-v1') === true);
     add('Suzumushi Wind-Chime Library', 'MCP resource discovery, change notifications and recovering fresh context', 'Canal Works', 2,
