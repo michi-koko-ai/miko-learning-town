@@ -1,0 +1,25 @@
+{
+  "example": "Michi wraps the Monday menu for a question about Tuesday. There is room to spare. Open the packet and find out what Koko actually knows.",
+  "stages": [
+    {
+      "label": "Read Suzu’s order",
+      "detail": "The question asks for Tuesday’s bento filling."
+    },
+    {
+      "label": "Wrap Monday",
+      "detail": "Six for the request, eight for the slip and twelve reserved for the reply use 26 game tokens."
+    },
+    {
+      "label": "Read the input",
+      "detail": "The only enclosed menu says Monday was plum. Tuesday’s filling remains unknown to this reader."
+    },
+    {
+      "label": "Repack",
+      "detail": "Michi can see Tuesday’s corn menu on the shelf. Send it and Koko can support the answer."
+    },
+    {
+      "label": "Change the date",
+      "detail": "Nori asks about Wednesday. Neither stored menu covers it, so ask the cook."
+    }
+  ]
+}

@@ -18,13 +18,14 @@
     "level": 0
   },
   "index.html#play/q03": {
-    "problem": "Koko has a 28-token satchel. The goal, current clue, and room for the answer must all fit before she adds decorations.",
-    "mechanism": "Instructions, evidence, history, and output allowance compete for the same context budget. Real token counts depend on the tokenizer.",
-    "example": "Pack the required material into the 28-token satchel and leave room for the reply. The required cards use 26 tokens. Adding the poem would raise the total to 33 and overflow the window.",
+    "problem": "Michi has two dated menus and space for one. The guest needs the filling served on a particular day.",
+    "mechanism": "Keep the request, select evidence for its date, and reserve output space. Open the packet to see exactly what Koko receives before choosing her reply.",
+    "example": "Tuesday’s corn slip and Monday’s plum slip each cost eight game tokens. Only Monday’s slip supports a plum answer to Fig’s Monday question.",
     "name": "A pocketful of tokens",
-    "goal": "Shared context-window budget",
+    "goal": "Build one model input that fits its window and supports the requested answer.",
     "area": "Island quests",
-    "level": 0
+    "level": 0,
+    "transfer": "A returns agent answering a question about a past purchase needs the policy in effect on the purchase date."
   },
   "index.html#play/q04": {
     "problem": "A foggy-day scout gets two authorized lookups. Both return no usable departure time.",

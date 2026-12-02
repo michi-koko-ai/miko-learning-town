@@ -120,8 +120,8 @@
     "district": 0,
     "title": "A pocketful of tokens",
     "concept": "Shared context-window budget",
-    "story": "Koko has a 28-token satchel. The goal, current clue, and room for the answer must all fit before she adds decorations.",
-    "takeaway": "Instructions, evidence, history, and output allowance compete for the same context budget. Real token counts depend on the tokenizer.",
+    "story": "A guest wants to know what was inside a festival bento. Michi must fit the question, a dated menu and room for Koko’s reply into a 28-token satchel.",
+    "takeaway": "A packet can fit and still lack the evidence for this request. Match the date, reserve room for the reply, and ask for help when the packet leaves the answer unknown.",
     "source": {
       "title": "Effective context engineering for AI agents",
       "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
@@ -163,6 +163,21 @@
         "correct": 14,
         "feedback": "The shared window has 28 minus 14, leaving 14 tokens for the reply and any other context.",
         "hint": "Subtract the occupied input from the total window."
+      },
+      {
+        "kind": "satchel",
+        "order": "today",
+        "prompt": "Suzu wants Tuesday’s filling. Send Koko the evidence for her order."
+      },
+      {
+        "kind": "satchel",
+        "order": "yesterday",
+        "prompt": "Fig asks about Monday. Which slip belongs in this guest’s message?"
+      },
+      {
+        "kind": "satchel",
+        "order": "missing",
+        "prompt": "Nori asks about Wednesday. Decide what the available menus allow Koko to say."
       }
     ]
   },

@@ -19,12 +19,12 @@
     "parallel": [1, 2]
   },
   "q03": {
-    "example": "A 30-token message window holds a 5-token goal, a 9-token weather observation, and 12 tokens reserved for the reply. Koko drops a 6-token song, leaving four tokens free and the useful evidence intact.",
+    "example": "Fig asks about Monday’s festival bento. Michi reserves six game tokens for the request, selects the eight-token Monday menu, and reserves twelve for the reply. The packet uses 26 of 28.",
     "stages": [
-      {"label": "Set 30-token window", "detail": "Instructions, evidence, and output must share one limit."},
-      {"label": "Add goal: 5", "detail": "The passenger's task consumes five game tokens."},
-      {"label": "Add weather: 9", "detail": "The current observation raises usage to fourteen."},
-      {"label": "Reserve reply: 12", "detail": "Twenty-six tokens are committed, so the six-token song will not fit."}
+      {"label": "Read the date", "detail": "Fig asks which filling was served on Monday. The newer Tuesday menu describes a different meal."},
+      {"label": "Wrap one menu", "detail": "Monday says plum and Tuesday says corn. Both weigh eight. Packing both would use 34 game tokens."},
+      {"label": "Read the packet", "detail": "Koko receives the question and only the enclosed menu. She can answer plum from the Monday slip."},
+      {"label": "Ask if missing", "detail": "With only Monday and Tuesday slips, a Wednesday filling remains unknown. Ask the cook for the missing record."}
     ]
   },
   "q04": {

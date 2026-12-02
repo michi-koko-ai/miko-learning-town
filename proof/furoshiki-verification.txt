@@ -1,0 +1,21 @@
+Furoshiki Bento Counter · release 121
+
+The game extends the existing beginner token quest with three dated deliveries. It uses the town’s existing illustrated bento stall. The reader is deterministic. The displayed card costs are teaching units.
+
+python3 build.py && python3 proof/quality.py
+PASS 24 district quests, 55 rounds, five mechanics, local assets, source curriculum and embedded data.
+
+node proof/compass-order.mjs
+PASS all four curriculum tiers and stage-project ordering.
+
+node dist/examples/furoshiki.js
+PASS printed all three orders with empty, Monday, Tuesday and overfull two-slip packs. The executable reader receives only the wrapped packet.
+
+node proof/check.cjs
+PASS all 55 rounds through the public UI, the festival capstone and six district stamps. Reload preserved 1,060 XP. Replay added no duplicate rewards. Three.js, the mobile illustrated fallback, dialogue and field-guide navigation passed.
+
+node proof/furoshiki.cjs
+The rules suite enumerates every pack. It also tests unsupported replies, a receipt for the wrong order, duplicate selection and invalid slips.
+The browser suite uses a 1120×820 keyboard browser and a 375×812 touch browser. It enters from the town door, solves both budget moves and all three bento orders, and attempts overflow, a lucky guess, and a responsible answer with an incomplete pack.
+It reloads between guests, reopens the historical order, changes the evidence and asks for an absent record. It checks the 40 XP stamp, the field letter, downloadable program and transfer into the next curriculum lesson.
+The JPGs and H.264 gameplay movie were captured from these controls.

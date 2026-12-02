@@ -3,6 +3,6 @@ PASS Zoom, keyboard navigation, and 3D building hit testing work.
 PASS Wrong answer explains its consequence; mid-quest reload resumes the next move and credits 40 XP.
 PASS Searchable reference shelf and both field notes open; the story-to-quest deep link works.
 PASS Festival simulation reproduces three capacity policies; 3D replay, failed diagnosis, and expert badge verified.
-PASS All 52 lesson rounds are completable through UI controls; 25/25, six stamps and 1,060 XP persist. Replays award no duplicate XP.
+PASS All 55 lesson rounds are completable through UI controls; 25/25, six stamps and 1,060 XP persist. Replays award no duplicate XP.
 PASS 390px touch layout and illustrated fallback support map, district, and quest interactions without WebGL.
 PASS No uncaught browser errors during the playthroughs.

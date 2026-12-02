@@ -1871,6 +1871,24 @@
       "type": "research paper",
       "url": "https://education.asu.edu/sites/g/files/litvpz656/files/lcl/chideleeuwchiulavancher_2.pdf",
       "learn": "Read the study setting, then compare your explanation of who chose the icebox with the two actual traces."
+    },
+    "bento_situated": {
+      "title": "SituatedQA · time and place in question answering",
+      "type": "research paper",
+      "url": "https://aclanthology.org/2021.emnlp-main.586/",
+      "learn": "Explain why a historical request can require an older record."
+    },
+    "bento_unanswerable": {
+      "title": "Know What You Don’t Know · SQuAD 2.0",
+      "type": "research paper",
+      "url": "https://aclanthology.org/P18-2124/",
+      "learn": "Recognize when plausible-looking evidence leaves the requested answer unknown."
+    },
+    "bento_qa_talk": {
+      "title": "SituatedQA · authors’ EMNLP presentation",
+      "type": "research talk",
+      "url": "https://aclanthology.org/2021.emnlp-main.586.mp4",
+      "learn": "Follow how the authors evaluated questions that change their answer with temporal or geographical context."
     }
   },
   "units": [
@@ -1898,7 +1916,7 @@
         },
         {
           "url": "index.html#play/q03",
-          "action": "Budget the finite context window."
+          "action": "Fit the packet, deliver a dated menu, and ask the cook when the answer is missing."
         },
         {
           "url": "index.html#play/q04",
@@ -1955,7 +1973,10 @@
         "ramune_guide",
         "ramune_explain",
         "anthropic_evals",
-        "tau_bench"
+        "tau_bench",
+        "bento_situated",
+        "bento_unanswerable",
+        "bento_qa_talk"
       ],
       "labs": [
         {
@@ -2199,7 +2220,10 @@
         "sqlite_fts5",
         "mmr_course",
         "mmr_paper",
-        "mmr_video"
+        "mmr_video",
+        "bento_situated",
+        "bento_unanswerable",
+        "bento_qa_talk"
       ],
       "reading": {
         "source": "anthropic_context",

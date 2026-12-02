@@ -50,6 +50,10 @@ function pass(note){report.push('PASS '+note);console.log(report.at(-1));}
   for(const quest of data){
    await run.goto(url+'#play/'+quest.id);
    for(const round of quest.rounds){
+    if(round.kind==='satchel'){
+     const [slip,answer]={today:['tue','Corn'],yesterday:['mon','Plum'],missing:['mon','ask']}[round.order];
+     for(const control of [slip,'send',answer])await run.locator('[data-satchel="'+control+'"]').click();
+    }
     if(round.kind==='choice')await run.locator('[data-option="'+round.correct+'"]').click();
     if(round.kind==='order'||round.kind==='pack'){
      const wanted=round.kind==='order'?round.pieces.map((_,i)=>i):round.target;
@@ -73,7 +77,7 @@ function pass(note){report.push('PASS '+note);console.log(report.at(-1));}
   assert.equal(await run.locator('#xp').textContent(),'960 XP');await run.goto(url+'#quests');await run.locator('#status-filter').selectOption('Unfinished');assert.equal(await run.locator('#journal .quest-link').count(),1);
   await run.locator('#level-filter').selectOption('Beginner');assert.equal(await run.locator('#journal .quest-link').count(),0);
   await run.goto(url+'#play/festival');await run.locator('#fresh').selectOption('1');await run.locator('#receipt').selectOption('1');await run.locator('#engines').selectOption('1');await run.locator('#run-festival').click();await run.locator('#inspect-case').click();await run.locator('[data-final="1"]').click();await run.locator('#return-map').click();await run.reload();
-  assert.equal(await run.locator('#progress-count').textContent(),'25 / 25');assert.equal(await run.locator('#xp').textContent(),'1060 XP');pass('All 52 lesson rounds are completable through UI controls; 25/25, six stamps and 1,060 XP persist. Replays award no duplicate XP.');
+  assert.equal(await run.locator('#progress-count').textContent(),'25 / 25');assert.equal(await run.locator('#xp').textContent(),'1060 XP');pass('All 55 lesson rounds are completable through UI controls; 25/25, six stamps and 1,060 XP persist. Replays award no duplicate XP.');
   await full.close();
   const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   await mobile.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(type.includes('webgl'))return null;return original.call(this,type,...args);};});
