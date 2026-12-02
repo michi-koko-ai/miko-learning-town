@@ -560,7 +560,7 @@ function draw(focus = false) {
   if (i === 4 && ["hold", "signed"].includes(game.night))
     next += button("other", "Try the other reply", "quiet");
   if (game.badge && i >= 4)
-    next += '<span class="reward">✦ Sugar-Star Abacus earned</span>';
+    next += '<span class="reward">✦ Sugar-Star Abacus earned</span> <a href="walk.html#at/kagami.html%23bridge">Test a question at Kagami Lantern Parade →</a>';
   if (game.unlocked > 0)
     next +=
       '<label>Revisit a floor <select id="visit">' +
