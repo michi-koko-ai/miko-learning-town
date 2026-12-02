@@ -1,0 +1,21 @@
+{
+  "example": "Koko’s note is two days old. The collector used it twice earlier, giving it strength three. What does a weather draw of 0.40 do?",
+  "stages": [
+    {
+      "label": "Record",
+      "detail": "Order A7 records the guest, awning and date. Recall updates strength and the last-use date."
+    },
+    {
+      "label": "Paper bed",
+      "detail": "At age 2 and strength 3 the published equation gives a keep probability of about 0.513. A 0.40 draw keeps the note."
+    },
+    {
+      "label": "Pinned code",
+      "detail": "With exactly the same inputs, the pinned expression gives about 0.301. The same draw drops the note."
+    },
+    {
+      "label": "Deliver",
+      "detail": "The older note says west. The day-three amendment for A7 says east. Check the order before delivery."
+    }
+  ]
+}

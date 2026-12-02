@@ -1,0 +1,23 @@
+Episode 130 · Asagao Memory Nursery
+
+Aim
+A player can explain what recalling a note changes, check a later order amendment and design an input that distinguishes two memory implementations. The nursery is reachable from the street, the Moonseed Conservatory, and the context/memory and evaluation courses.
+
+Reference comparison
+Pinned upstream file at 3869efcc2c5847e78353b4c53056903f5d1730a6, SHA-256 d9b6d689fbaa4cb14b65f67f36e38cbafb70475e870f4c6a6f9cbc33ae5d55d0.
+The downloadable Python program verifies that digest, isolates the published pure function and compares it with section 2.3 of the paper. Two local executions produced byte-identical JSON. At age two, both beds use strengths one and three. At draw 0.40 only the stronger pot blooms in the paper bed and only the weaker one blooms in the pinned bed.
+The nursery uses fixed common tickets for controlled comparisons. The source loader samples per entry. The game tests retention behavior; it does not benchmark a language model or estimate a human memory curve.
+
+Local verification
+python3 build.py
+python3 proof/quality.py
+node --check dist/asagao.mjs
+node proof/asagao-engine.mjs
+node proof/compass-order.mjs
+ruff check --isolated --no-cache dist/examples/asagao.py
+python3 dist/examples/asagao.py --source <pinned_source> --out <output>
+git diff --check
+
+The engine matched the 21 Python probability rows. All three possible predictions were tested for each of 700 age and weather combinations. Exactly 100 produce opposite single blooms. Three daily flight results and reward gates agreed with the comparison.
+Keyboard at 1160 × 840 and touch at 375 × 812 passed proof/asagao.cjs. Both playthroughs lost a note, recovered it, checked both dated slips, delivered east, compared the beds and flew the moth to market. Incorrect choices, progress after reload, the three awards, downloaded worker bytes, field letter, course return and street stamp passed.
+Reviewed six gameplay screenshots and a 10.40-second H.264 recording. The first-look, school and streets suites passed. A separate sweep opened all 304 local lesson destinations and checked learning guidance and return tickets.

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#34384a" />
+    <title>Asagao Memory Nursery · Miko Town</title>
+    <meta
+      name="description"
+      content="Grow an agent’s memory with Michi and Koko, deliver a morning glory and test the two MemoryBank retention rules."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="asagao.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=130"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="asagao.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#bench">Skip to the flower bench</a>
+    <header>
+      <nav>
+        <a href="walk.html">🐾 Miko Town</a><a href="dream.html">Conservatory</a
+        ><a href="school.html#unit/route-05">Memory course</a
+        ><a href="field-note-130.html">Field letter</a>
+      </nav>
+    </header>
+    <main>
+      <section id="nursery" class="lead">
+        <p class="kicker">Moonseed Conservatory · Morning market</p>
+        <h1>Asagao Memory Nursery</h1>
+        <p>
+          Koko left a pickup note beside her morning glories. Help Michi keep it
+          through the frost, then find out where Koko actually wants her flower.
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+      <section
+        id="bench"
+        class="bench"
+        tabindex="-1"
+        aria-label="Playable nursery"
+      >
+        <div class="awning">
+          <span>✿ Asagao flower bench</span><span id="shift"></span>
+        </div>
+        <div class="spread">
+          <figure>
+            <img
+              src="assets/asagao-nursery.webp"
+              width="1200"
+              height="800"
+              alt="Calico Michi studies a purple morning glory beside two pots. Koko holds the seed envelope under their bamboo trellis."
+            />
+            <figcaption id="label">Order A7 · Koko’s morning glory</figcaption>
+          </figure>
+          <section class="commission">
+            <p id="day" class="kicker"></p>
+            <h2 id="task" tabindex="-1"></h2>
+            <p id="prompt"></p>
+            <div id="actions"></div>
+            <p id="message" role="status"></p>
+          </section>
+        </div>
+        <div id="record"></div>
+      </section>
+      <section id="lab" hidden aria-labelledby="lab-title">
+        <p class="kicker">Nursery keeper’s challenge</p>
+        <h2 id="lab-title">The mirror beds</h2>
+        <p>
+          Grow one bloom in each bed. Make the paper bed keep the stronger note
+          and the pinned-code bed keep the weaker note. Then predict the outcome
+          before ringing the frost bell.
+        </p>
+        <p>
+          Each bed starts with two copies of the pickup note at strengths
+          <b>1</b> and <b>3</b>. Both were last used on the same day. Earlier
+          uses account for the difference. Every experiment starts with four
+          fresh pots.
+        </p>
+        <div class="controls">
+          <label for="age"
+            >Nights since last use
+            <output id="age-read" for="age"></output></label
+          ><input type="range" id="age" min="0" max="6" value="0" />
+          <label for="weather"
+            >Weather ticket
+            <output id="ticket-read" for="weather"></output></label
+          ><input type="range" id="weather" min="0" max="99" value="40" />
+        </div>
+        <p class="hint">
+          Purple shows the keep probability. The dark mark is the common weather
+          draw. A pot blooms if the mark falls within or on the purple bar.
+        </p>
+        <div id="beds" aria-label="Four retention probabilities"></div>
+        <fieldset id="forecast">
+          <legend>Ring the frost bell with your prediction</legend>
+          <button data-move="predict" data-value="same">
+            Both beds keep the same pots
+          </button>
+          <button data-move="predict" data-value="reverse">
+            Paper keeps strong, pinned keeps weak
+          </button>
+          <button data-move="predict" data-value="neither">
+            Another pattern
+          </button>
+        </fieldset>
+        <p id="result" role="status"></p>
+        <div id="prizes"></div>
+        <section id="moth" hidden aria-labelledby="moth-title">
+          <h3 id="moth-title">☽ The frost moth’s three-night flight</h3>
+          <p>
+            The moth carries three fixed tickets. Both beds begin with the same
+            strength-1 note. One keeper checks every night. The other waits for
+            market day. Once a note fades from a bed, its keeper has nothing
+            left to check.
+          </p>
+          <div id="moth-path" aria-label="Moth flight progress">
+            <span class="traveller" aria-hidden="true">🦋</span>
+            <ol>
+              <li>Gate</li>
+              <li>Night 1</li>
+              <li>Night 2</li>
+              <li>Market</li>
+            </ol>
+          </div>
+          <ol id="flight"></ol>
+          <div id="moth-actions"></div>
+          <p id="moth-news" role="status"></p>
+        </section>
+      </section>
+      <details class="reading">
+        <summary>Follow one agent memory from note to answer</summary>
+        <ol class="flow">
+          <li><b>Store</b> Give a pickup note an order ID and a date.</li>
+          <li>
+            <b>Recall</b> A later request brings that note into the agent’s
+            context. Increase its strength and reset its age.
+          </li>
+          <li>
+            <b>Check retention</b> At a scheduled check, compare a draw with the
+            note’s chance of staying.
+          </li>
+          <li>
+            <b>Answer</b> Check the surviving note against Koko’s latest signed
+            order before choosing an awning.
+          </li>
+        </ol>
+      </details>
+      <details class="reading">
+        <summary>Read the two rules and reproduce the frost</summary>
+        <p>
+          The game uses the retention equation in §2.3 and independently
+          evaluates the authors’ pinned Python function. The nursery uses one
+          shared weather ticket to make the rules comparable. In the source
+          loader each dialogue entry gets its own random draw. A timetable with
+          more checks can change whether a note survives the season.
+        </p>
+        <p>
+          <a href="https://arxiv.org/pdf/2305.10250">MemoryBank paper</a> ·
+          <a
+            href="https://github.com/zhongwanjun/MemoryBank-SiliconFriend/blob/3869efcc2c5847e78353b4c53056903f5d1730a6/memory_bank/memory_retrieval/forget_memory.py#L20-L36"
+            >Pinned source</a
+          >
+          ·
+          <a href="https://academy.langchain.com/courses/intro-to-langgraph"
+            >LangGraph course, module 5</a
+          >
+        </p>
+        <p>
+          <a download href="examples/asagao.py"
+            >Download the Python comparison</a
+          >
+          · <a href="asagao-runs.json">Recorded results for seven ages</a>
+        </p>
+      </details>
+      <footer>
+        <a id="unit" href="school.html#unit/route-05">Return to study unit</a
+        ><a href="field-note-130.html">Worked example and lecture</a
+        ><a href="walk.html#at/asagao.html%23nursery"
+          >Walk back to the nursery door</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

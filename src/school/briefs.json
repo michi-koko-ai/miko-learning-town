@@ -2760,5 +2760,15 @@
     "mechanism": "Use a query to read, a signal to deliver a notice and a tracked update to reserve. Inspect acceptance, validator rejection, completion and a retry within one workflow run.",
     "example": "Michi’s update is accepted with the inkpot empty. A query shows Michi holds the lantern and the receipt is blank. Deliver ink, then repeat her original update ID to recover STAR-1/Michi.",
     "transfer": "A support harness can read case status, notify a paused workflow or request a tracked amendment. Use the runtime’s evidence before confirming the change to the customer."
+  },
+  "asagao.html#nursery": {
+    "name": "Asagao Memory Nursery",
+    "area": "Moonseed Conservatory",
+    "level": 1,
+    "goal": "Predict which notes an agent will retain and check whether a retained note is still current.",
+    "problem": "Koko’s pickup note must survive a frost. The guest can change the delivery while the old note is still easy to recall.",
+    "mechanism": "Use a note to reset its age and strengthen it. At the next check, compare its keep probability with a weather draw. Inspect the dated order before delivery.",
+    "example": "Recall the note on day one. On day three its age is 2 and strength is 2. Its paper keep probability is about 0.368, enough for a 0.30 draw. A newer order sends the flower east.",
+    "transfer": "A support agent can retain yesterday’s pickup instructions and still need to read the latest signed order. To audit retention, compare policies at the same age, strength and draw."
   }
 }

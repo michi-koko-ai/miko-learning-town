@@ -430,5 +430,9 @@
   "hoshipost.html": {
     "problem": "A customer asks for a change while an agent is already working. Its caller needs to know whether a message arrived or the change actually completed.",
     "transfer": "Compare the caller’s response with the worker state and durable history before promising a reservation."
+  },
+  "asagao.html": {
+    "problem": "A helper remembers a delivery preference after the guest has changed it.",
+    "transfer": "Use the stored note as a lead, read the current order and test the retention policy with controlled inputs."
   }
 }

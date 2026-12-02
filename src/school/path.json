@@ -2075,6 +2075,24 @@
       "type": "engineering blog",
       "url": "https://temporal.io/blog/temporal-roadmap-summer-2023-recap",
       "learn": "Read the developer motivation for a tracked message with validation."
+    },
+    "asagao_paper": {
+      "title": "MemoryBank · Zhong and colleagues",
+      "type": "research paper",
+      "url": "https://arxiv.org/pdf/2305.10250",
+      "learn": "Use section 2.3 to predict what happens to a note’s keep probability when elapsed time stays fixed and strength increases."
+    },
+    "asagao_pin": {
+      "title": "MemoryBank · Pinned forgetting function",
+      "type": "source code",
+      "url": "https://github.com/zhongwanjun/MemoryBank-SiliconFriend/blob/3869efcc2c5847e78353b4c53056903f5d1730a6/memory_bank/memory_retrieval/forget_memory.py#L20-L36",
+      "learn": "Evaluate the return expression with two strengths. Trace the independent draw in the dialogue loader and the recall-date update."
+    },
+    "asagao_letta": {
+      "title": "Letta · How to build agents that learn and remember",
+      "type": "engineering blog",
+      "url": "https://www.letta.com/blog/agent-memory/",
+      "learn": "Locate external storage, retrieval and editable context in a memory system. Name the step that supplies a stored note to the model."
     }
   },
   "units": [
@@ -2732,7 +2750,10 @@
         "shelf_tinylfu",
         "shelf_caffeine",
         "shelf_aws",
-        "shelf_cmu"
+        "shelf_cmu",
+        "asagao_paper",
+        "asagao_pin",
+        "asagao_letta"
       ],
       "labs": [
         {
@@ -2794,6 +2815,11 @@
         {
           "title": "Serve and cache one tool result at the Two-Clip Tea Rail",
           "url": "cafe.html#shelf",
+          "primary": true
+        },
+        {
+          "title": "Tend two retention rules in the morning-glory nursery",
+          "url": "asagao.html#nursery",
           "primary": true
         }
       ],
@@ -3011,7 +3037,9 @@
         "emaki_nolima",
         "nafuda_bfcl",
         "moonclock_nsdi",
-        "moonclock_k6"
+        "moonclock_k6",
+        "asagao_paper",
+        "asagao_pin"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -3093,6 +3121,10 @@
         {
           "title": "Find the missing wait on the Moonclock Mail Train",
           "url": "midway.html#moonclock"
+        },
+        {
+          "title": "Tend two retention rules in the morning-glory nursery",
+          "url": "asagao.html#nursery"
         }
       ],
       "question": "How can you tell whether a change really helped?",
