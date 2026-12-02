@@ -2,6 +2,8 @@
 
 A paper sign, a crate sorter and a missing delivery all arrive at Michi’s summer soda stand. The first guest supplies the flavor and price. A model can turn those facts into a short sign. For the sorter, you can specify every route before the day begins. The missing delivery is different. Which source Koko should consult next depends on what she learns and which tools she can use. [Enter the Ramune Switchboard](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/ramune.html%23sign).
 
+The first beginner quest now has two ways to practice. At its reward, visit the soda counter or follow the named next lesson to the ferry. After the ferry, the curriculum leads to the bakery, where you can run the loop yourself.
+
 ## A workflow can change direction
 
 Wire blue to the icebox and red to the pantry. Pull the lever. This workflow reads three tickets. R12 sends it left and R27 sends it right. R41 carries a forwarding notice, so the shop’s default rule hands it to the innkeeper. The route table specifies all three branches. Anthropic describes routing as a workflow pattern and distinguishes predefined control flow from a model directing its tool use. Different systems use these names in different ways. This lesson uses that control-flow distinction. [Anthropic on workflows, routing and agents](https://www.anthropic.com/research/building-effective-agents).

@@ -230,6 +230,12 @@ function finish(){
   practice.textContent='Wire a branching workflow and teach Koko at the soda counter →';
   $('.finish .dialog-actions').before(practice);
  }
+ const onward=window.SchoolBrief?.courseStep?.('index.html#play/'+q.id);
+ if(onward){
+  const link=document.createElement('a'), existing=$('.finish [data-quest]');
+  link.id='continue-study';link.className='primary';link.href=onward.href;link.textContent=onward.label;
+  if(existing)existing.replaceWith(link);else $('#return-map').before(link);
+ }
  const linked=['bell','seal','satchel','three-piers','receipt','parade'][q.district];
  const harborLink=document.createElement('a');harborLink.href='harbor.html#sail/'+linked;
  harborLink.className='source';harborLink.textContent='Play a related harness mission in Lantern Harbor';
