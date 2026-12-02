@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#233f42" />
+    <title>Naruko Bell Forge · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="naruko.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script type="module" src="naruko.mjs"></script>
+    <script defer src="school-guides.js?v=164"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a
+        ><a data-study-return href="school.html#unit/route-08">Agent teams</a
+        ><a href="pocket-map.html">Course map</a>
+      </nav>
+    </header>
+    <main id="forge">
+      <p class="kicker">Willow Quarter · Riverside craft fair</p>
+      <h1>Naruko Bell Forge</h1>
+      <p class="lead">
+        <b>Learn who owns an agent run.</b> Michi takes one bell order from a
+        festival guest. She can hand the whole order to Koko or ask Koko to cast
+        the bell and send it back. Who gets the last word?
+      </p>
+      <p class="real-job">
+        <b>At a help desk</b> · Should a refund specialist reply to a customer,
+        or send an estimate back to the support lead? Carry the order to find
+        out who owes the answer.
+      </p>
+      <noscript
+        ><p>
+          <a href="field-note-164.html"
+            >Read the illustrated bell-order lesson</a
+          >. Enable JavaScript to work the kiln.
+        </p></noscript
+      >
+      <div id="game" hidden>
+        <nav class="levels" aria-label="Forge workshops">
+          <button data-floor="0">1 · Cast a bell</button
+          ><button data-floor="1">2 · Restore the stamps</button
+          ><button data-floor="2">3 · Set the turn limits</button>
+        </nav>
+        <div class="workshop">
+          <div class="stage">
+            <div class="scene">
+              <img
+                src="assets/naruko-forge.webp"
+                width="1200"
+                height="800"
+                alt="An open Japanese riverside festival forge. A red counter and baton sit to the left of a lavender kiln. The mint-green packing bench holds nested bamboo boxes and a red seal."
+              /><span id="awards"></span>
+              <div id="medals" aria-hidden="true"></div>
+              <div id="token" aria-hidden="true"></div>
+              <span class="cat michi" aria-label="Michi"></span
+              ><span class="cat koko" aria-label="Koko"></span
+              ><button class="spot counter" data-place="intake">
+                <span>Order counter</span></button
+              ><button class="spot furnace" data-place="kiln">
+                <span>Bell kiln</span></button
+              ><button class="spot packing" data-place="pack">
+                <span>Packing desk</span>
+              </button>
+            </div>
+            <div class="shelf">
+              <span><b>Bell rack</b> <output id="rack"></output></span
+              ><button id="sound" aria-pressed="false">Chimes off</button>
+            </div>
+          </div>
+          <section class="ticket">
+            <p class="kicker" id="rank"></p>
+            <h2 id="mission" tabindex="-1"></h2>
+            <p id="job"></p>
+            <div id="controls"></div>
+            <p id="feedback" role="status" aria-live="polite"></p>
+            <div id="next"></div>
+          </section>
+        </div>
+        <section class="paper">
+          <p class="kicker">Festival order K1</p>
+          <h2 id="diagram-title">Where is the ticket?</h2>
+          <div id="diagram"></div>
+        </section>
+        <details class="paper">
+          <summary>How does this become an agent team?</summary>
+          <p>
+            Give Michi a guest request and Koko a bell-casting tool. A
+            <b>handoff</b> changes the active agent within the current run. When
+            Michi calls Koko <b>as a tool</b>, Koko works in a nested run and
+            gives her result back to Michi. A run carries a history, a turn
+            limit and the checks that apply at its entry and exit.
+          </p>
+          <p>
+            In a support system the first design lets a returns specialist
+            answer the customer directly. In the second, a support lead asks a
+            specialist to calculate a refund and writes the customer’s final
+            reply. Here each model move is scripted. The downloadable Python
+            example executes the real OpenAI Agents SDK offline.
+          </p>
+          <a href="field-note-164.html"
+            >Read the illustrated example and sources →</a
+          >
+        </details>
+        <section class="paper" id="reward" hidden>
+          <p class="kicker">Three festival charms</p>
+          <h2>Suzu’s last three chimes</h2>
+          <p>
+            Both clerks now draw from one purse. Their individual tickets still
+            apply. The forge counts one chime for each model call it admits.
+          </p>
+          <div id="race"></div>
+          <p id="race-feedback" role="status"></p>
+          <h3>Your bellmaker’s ledger</h3>
+          <p>
+            Take both signed orders, two stamp boards and four commissions home.
+            The Python kiln opens a fresh SDK run for each recorded case and
+            checks it against your ledger.
+          </p>
+          <div class="actions">
+            <button id="download">Save my ledger</button
+            ><a href="examples/naruko-sdk.py" download>Save the native kiln</a
+            ><a href="examples/naruko-sdk.json" download
+              >Save 80 SDK traces and 8 purse experiments</a
+            >
+          </div>
+          <p>
+            With Python 3.12 and <code>openai-agents==0.26.1</code>, run
+            <code>python naruko-sdk.py --journal naruko-journal.json</code>.
+          </p>
+        </section>
+      </div>
+      <footer>
+        <a href="field-note-164.html"
+          >Michi’s field letter, SDK references and course →</a
+        ><a href="school.html#unit/route-10">Study reliable tool effects →</a>
+      </footer>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>
