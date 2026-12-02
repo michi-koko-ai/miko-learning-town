@@ -54,17 +54,20 @@
               Turn over the eight fans stamped 95%. Compare the predicted booth
               with the tanuki’s actual booth. A check means they matched.
             </p>
+            <p id="practice-loading" role="status">
+              Michi is laying out the practice fans…
+            </p>
             <div class="fans" id="fans"></div>
             <p class="note" id="picked">
               Each fan is a different practice ticket.
             </p>
             <label
               >How many of the eight forecasts were right?
-              <select id="wins">
+              <select id="wins" disabled>
                 <option value="">Choose a count</option>
               </select></label
             >
-            <button class="primary" id="grade">File my count</button>
+            <button class="primary" id="grade" disabled>File my count</button>
             <p id="lesson-msg" role="status"></p>
           </div>
           <div id="parade" hidden>

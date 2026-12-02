@@ -108,6 +108,9 @@ $("grade").onclick = () => {
   preview();
   $("roll").focus({ preventScroll: true });
 };
+$("practice-loading").hidden = true;
+$("grade").disabled = false;
+$("wins").disabled = false;
 function preview() {
   const adjusted = $("mode").value === "fitted";
   $("policy").textContent =
