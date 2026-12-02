@@ -62,9 +62,19 @@ const base = process.env.TOWN_URL || "http://127.0.0.1:8329/",
           if (film) await page.waitForTimeout(1400);
         }
         async function file(s, name) {
-          const event = page.waitForEvent("download");
-          await act(s);
-          await (await event).saveAs(path.join(dir, name));
+          await q(s).and(q(":not(:disabled)")).waitFor();
+          try {
+            const [download] = await Promise.all([
+              page.waitForEvent("download", { timeout: 45000 }),
+              act(s),
+            ]);
+            await download.saveAs(path.join(dir, name));
+          } catch (cause) {
+            throw new Error(
+              "Could not download " + name + " from " + page.url(),
+              { cause },
+            );
+          }
         }
         page.setDefaultTimeout(16000);
         await page.goto(base);
@@ -82,7 +92,7 @@ const base = process.env.TOWN_URL || "http://127.0.0.1:8329/",
           await act('[data-spot="turn"]');
           await act('[data-spot="issue"]');
         } else {
-          await q('[data-spot="issue"]').press("ArrowRight");
+          await q('[data-spot="issue"]:enabled').press("ArrowRight");
           assert.equal(
             await q('[data-spot="turn"]').getAttribute("aria-pressed"),
             "true",
@@ -211,18 +221,39 @@ const base = process.env.TOWN_URL || "http://127.0.0.1:8329/",
             await see("#p-restart", count + " in ledger");
           }
         await shot("pi", "#pi");
-        for (const name of [
-          "Kitsunebi.tla",
+        await file('a[href="examples/kitsunebi/shrine.mjs"]', "shrine.mjs");
+        await file('a[href="examples/kitsunebi-workshop.zip"]', "workshop.zip");
+        // The workshop is one user download. Verify every member against its individual public link.
+        const members = execFileSync("unzip", ["-Z1", "workshop.zip"], {
+          cwd: dir,
+          encoding: "utf8",
+        })
+          .trim()
+          .split("\n");
+        assert.deepEqual(members, [
           "FoxfireInvite.tla",
-          "verify.py",
-          "verify_invites.py",
-          "pi-coins.mjs",
-          "results.json",
+          "Kitsunebi.tla",
+          "README.md",
           "invite-checks.json",
           "pi-coins.json",
+          "pi-coins.mjs",
+          "results.json",
           "shrine.mjs",
-        ]) {
-          await file('a[href="examples/kitsunebi/' + name + '"]', name);
+          "verify.py",
+          "verify_invites.py",
+        ]);
+        for (const name of members) {
+          const bytes = execFileSync("unzip", ["-p", "workshop.zip", name], {
+            cwd: dir,
+          });
+          const response = await page.request.get(
+            new URL("examples/kitsunebi/" + name, base).href,
+          );
+          assert(response.ok(), name);
+          assert((await response.body()).equals(bytes), name);
+          if (name === "shrine.mjs")
+            assert(fs.readFileSync(path.join(dir, name)).equals(bytes));
+          else fs.writeFileSync(path.join(dir, name), bytes);
         }
         const read = (name) =>
           JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));

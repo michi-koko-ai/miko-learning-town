@@ -177,6 +177,13 @@ with zipfile.ZipFile(DIST / 'examples/omoide-desk.zip', 'w') as archive:
         info = zipfile.ZipInfo(name, date_time=(2026, 12, 1, 0, 0, 0))
         archive.writestr(info, (ROOT / 'examples' / name).read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
 
+with zipfile.ZipFile(DIST / 'examples/kitsunebi-workshop.zip', 'w') as archive:
+    for source in sorted((DIST / 'examples/kitsunebi').iterdir()):
+        if source.is_file() and not source.name.startswith('.'):
+            info = zipfile.ZipInfo(source.name, date_time=(2026, 12, 2, 0, 0, 0))
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, source.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+
 with zipfile.ZipFile(DIST / 'examples/yoru-workers.zip', 'w') as archive:
     for name in ('yoru-quay.mjs', 'yoru-worker.mjs', 'yoru-crew.mjs'):
         info = zipfile.ZipInfo(name, date_time=(2026, 12, 1, 0, 0, 0))
