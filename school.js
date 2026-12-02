@@ -321,6 +321,7 @@
           (i === 0 ? '<p><a href="walk.html?lesson=tickets">Start with three tickets at Koko’s window</a> · <a href="walk.html?lesson=workbench">Build the missing-box helper →</a> · <a href="walk.html?lesson=workbench&amp;lab=parts">Unplug a part and predict the trace</a> · <a href="walk.html?lesson=first-shift">Compare the three picnic jobs</a></p>' : '') +
           '<ol class="stage-syllabus">' + syllabus + '</ol>' +
           '<p><b>Show you can do it</b> ' + esc(task.check) + '</p>' + commission +
+          '<a class="subcta" href="walk.html?lesson=compass&amp;rank=' + i + '">Follow this stage through town →</a> ' +
           '<a href="#tier/' + i + '">Open the ' + esc(t.name.toLowerCase()) + ' units</a> · ' +
           '<a href="' + esc(t.project.url) + '">' + esc(t.project.title) + '</a></div></details>';
       }).join('') + '</section>';

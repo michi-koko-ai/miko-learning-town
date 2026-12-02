@@ -1,0 +1,120 @@
+#study-compass[hidden] {
+  display: none;
+}
+#study-compass {
+  margin: 1rem 0;
+  padding: clamp(0.85rem, 2.4vw, 1.45rem);
+  border: 2px solid #9c8962;
+  border-radius: 16px;
+  background: #fff8e7;
+  color: #344236;
+  scroll-margin-top: 0.6rem;
+}
+.compass-head,
+.compass-actions,
+.compass-tiers {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.compass-head {
+  justify-content: space-between;
+}
+#study-compass p {
+  margin: 0.4rem 0;
+  line-height: 1.45;
+}
+.compass-over,
+.compass-progress {
+  color: #645266;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.compass-earned {
+  color: #216144;
+  font-weight: 800;
+}
+#study-compass h3 {
+  font:
+    700 clamp(1.45rem, 3vw, 2.25rem)/1.15 Georgia,
+    serif;
+  margin: 0.35rem 0 0.55rem;
+}
+#study-compass button,
+.compass-primary {
+  font: inherit;
+  font-weight: 750;
+  background: #fff8e6;
+  color: #483a32;
+  border: 1px solid #917f69;
+  border-radius: 9px;
+  padding: 0.38rem 0.75rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+#study-compass .compass-primary,
+#study-compass [aria-pressed="true"] {
+  background: #35584b;
+  color: white;
+}
+.compass-tiers {
+  margin: 0.45rem 0;
+}
+.compass-columns {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1rem;
+}
+.compass-flow {
+  align-self: start;
+  background: #efece0;
+  border-left: 4px solid #9a825f;
+  border-radius: 5px 12px 12px 5px;
+  padding: 0.6rem 1rem;
+}
+.compass-flow ol {
+  list-style: none;
+  padding: 0;
+  margin: 0.35rem 0;
+}
+.compass-flow li + li::before {
+  content: "↳ ";
+  color: #715d39;
+}
+.compass-actions {
+  margin-top: 0.85rem;
+}
+#study-compass summary {
+  cursor: pointer;
+  font-weight: 750;
+}
+#study-compass :focus-visible {
+  outline: 3px solid #807296;
+  outline-offset: 2px;
+}
+@media (max-width: 650px) {
+  .compass-columns {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .compass-tiers {
+    gap: 0.3rem;
+  }
+  #study-compass button,
+  .compass-primary {
+    min-height: 40px;
+  }
+  .compass-tiers button {
+    font-size: 0.85rem !important;
+    padding: 0.3rem 0.47rem !important;
+  }
+}
+
+.compass-level {
+  font-size: 0.89rem;
+  color: #5a5060;
+}
+#study-compass details + details {
+  margin-top: 0.3rem;
+}
