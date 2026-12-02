@@ -65,9 +65,10 @@ const base = process.env.TOWN_URL || "http://127.0.0.1:8329/",
         await act('a[href="ferry-dojo.html#school"]');
         await see("h1", "Apprentice Dojo");
         assert(
-          await q(".hero img").evaluate(
-            (e) => e.complete && e.naturalWidth > 800,
-          ),
+          await q(".hero img").evaluate(async (e) => {
+            await e.decode();
+            return e.naturalWidth === 1200 && e.naturalHeight === 676;
+          }),
         );
         await shot("arrival", "#school");
         await act("a.cta");
