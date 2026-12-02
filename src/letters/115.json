@@ -1,0 +1,25 @@
+{
+  "example": "Michi’s constant-six patch passes the bun order. The next guest wants three teas worth four bells each.",
+  "stages": [
+    {
+      "label": "Observe",
+      "detail": "read_file returns the current formula. At r1 it adds 3 + 2, so two buns cost five."
+    },
+    {
+      "label": "Propose",
+      "detail": "The player proposes returning 6. The till continues to run its original function until the harness applies the edit."
+    },
+    {
+      "label": "Test",
+      "detail": "The r2 bun test returns 6 as expected. The independent tea test returns 6 when it should return 12."
+    },
+    {
+      "label": "Repair",
+      "detail": "A multiplication patch changes the file to r3. Earlier passing evidence still names r2."
+    },
+    {
+      "label": "Verify",
+      "detail": "Attach the outputs of three r3 tests. Only then can Koko sign the repair receipt."
+    }
+  ]
+}

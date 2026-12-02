@@ -2323,7 +2323,8 @@
         "koi.html#tails",
         "lake.html#reeds",
         "lake.html#bells"
-      ]
+      ],
+      "harnessPractice": true
     },
     {
       "id": "route-05",
@@ -3313,7 +3314,8 @@
         "costume.html#pattern",
         "cinema.html#rewind",
         "cinema.html#twins"
-      ]
+      ],
+      "harnessPractice": true
     },
     {
       "id": "route-13",

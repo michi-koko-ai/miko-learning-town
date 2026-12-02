@@ -1,0 +1,194 @@
+#till-window {
+  max-width: 1050px;
+  margin: auto;
+  color: #3f392f;
+}
+#till-window h1,
+#till-window h2,
+#till-window h3 {
+  font-family: Georgia, serif;
+  line-height: 1.13;
+  color: #4b362c;
+  margin: 0.2rem 0 0.6rem;
+}
+#till-window h1 {
+  font-size: clamp(2rem, 4.2vw, 3.65rem);
+}
+#till-window p {
+  margin: 0.5rem 0;
+  line-height: 1.5;
+}
+.till-head {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.35rem;
+  align-items: center;
+  background: #fff8e6;
+  border: 2px solid #9c845b;
+  padding: clamp(0.9rem, 2.6vw, 1.7rem);
+  border-radius: 18px;
+}
+.till-head img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.till-kicker {
+  color: #775032;
+  font-weight: 800;
+}
+.till-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+  list-style: none;
+  padding: 0.6rem 0.9rem;
+  border-radius: 11px;
+  background: #e9ead9;
+}
+.till-flow li {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.till-flow li:not(:last-child)::after {
+  content: " →";
+  color: #827763;
+}
+.till-flow [aria-current] {
+  color: #563c6d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.till-next {
+  font-weight: 800;
+}
+.till-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+.till-card,
+.till-seal {
+  background: #fffbf2;
+  margin: 0.75rem 0;
+  border: 1px solid #ad977e;
+  border-radius: 14px;
+  padding: 1.05rem;
+}
+.till-seal {
+  border: 3px double #7f6941;
+  background: #fbf2c9;
+}
+.till-actions,
+.till-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+}
+#till-window button {
+  font: inherit;
+  font-weight: 700;
+  background: #f5ebd8;
+  color: #463a35;
+  border: 1px solid #9e886c;
+  border-radius: 9px;
+  padding: 0.44rem 0.72rem;
+  cursor: pointer;
+}
+#till-window button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#till-window button:focus-visible,
+#till-window summary:focus-visible {
+  outline: 3px solid #7564a0;
+  outline-offset: 2px;
+}
+#till-window [aria-pressed="true"],
+#till-window [data-till="apply"]:enabled,
+#till-window [data-till="attach"],
+#till-window [data-till="finish"]:enabled {
+  background: #5b4670;
+  color: #fff;
+}
+#till-code {
+  font-size: 1rem;
+  white-space: pre-wrap;
+  background: #2f3f3a;
+  color: #ffefc6;
+  padding: 0.8rem;
+  border-radius: 9px;
+}
+#till-window table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+}
+#till-window td,
+#till-window th {
+  text-align: left;
+  padding: 0.35rem 0.2rem;
+  border-bottom: 1px solid #d6c7b0;
+}
+#till-window caption {
+  text-align: left;
+  color: #665c48;
+  margin-bottom: 0.35rem;
+}
+#till-window [data-mark="FAIL"] {
+  color: #9b2b25;
+  font-weight: 800;
+}
+#till-window [data-mark="PASS"] {
+  color: #216347;
+  font-weight: 800;
+}
+#till-status {
+  background: #f0eaf3;
+  border-left: 4px solid #775c92;
+  padding: 0.7rem 1rem;
+  min-height: 2.75rem;
+}
+#till-window summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+@media (max-width: 700px) {
+  .till-head,
+  .till-grid {
+    grid-template-columns: 1fr;
+  }
+  .till-head img {
+    max-height: 135px;
+  }
+  .till-grid {
+    gap: 0;
+  }
+  .till-card {
+    padding: 0.85rem;
+  }
+  .till-head {
+    gap: 0.7rem;
+  }
+  #till-window button {
+    min-height: 42px;
+  }
+  .till-flow {
+    margin: 0.55rem 0;
+  }
+}
+
+#till-window [data-till="bench"] {
+  margin: 0.45rem 0;
+  background: #574267;
+  color: #fff;
+}
+#till-file {
+  scroll-margin-top: 0.75rem;
+}
+.till-seal img {
+  float: right;
+}

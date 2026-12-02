@@ -1,0 +1,10 @@
+Michi’s clockwork till · release 115
+Local build and curriculum gate: python3 build.py && python3 proof/quality.py
+PASS 24 foundational quests, 52 rounds, four mechanics, embedded curriculum, local assets and article links.
+
+Local Chromium: proof/till-window.cjs, desktop 1120 × 820 and phone 375 × 812
+PASS From Bakery Lane, opening the component guide and choosing Harness reached the repair bench. The goal, worked example and primary action were visible. The same exercise is linked from the harness engineering and coding verification units.
+PASS Opened a browser working copy of till.js. The typed test tool rejected the string "2" before execution. An unrelated ID failed to claim a waiting result; reloading restored the actual pending request. A new proposal left the file untouched until applied.
+PASS Revision 1 charged five for two buns worth three each. Revision 2 returned a constant six, passed the bun order and failed the tea order. Revision 3 multiplied unit price by count. Older test output stayed associated with its original revision. Three matching passing results gave actual totals 6, 12 and 0, and earned TILL-r3.
+PASS All three first-party harness readings opened within the same simulation. The signed JSON and downloaded Node program reproduced the same tests and totals. The five-step field-letter diagram operated with keyboard and touch.
+PASS Related public-entry, school and Bellflower regression suites run locally. Captured five desktop and five phone screenshots and a 20.96-second 1120 × 820 H.264 walkthrough. Reviewed the opening, a failed regression, the source comparison and reward.
