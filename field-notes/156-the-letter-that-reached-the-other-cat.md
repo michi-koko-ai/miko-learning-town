@@ -1,0 +1,31 @@
+# The letter that reached the other cat
+
+Michi and Koko ask the same register about different lunchboxes. The second lookup finishes first. Both return ordinary strings. A harness that pairs those strings with the calls by arrival position sends Michi to Pier 2, even though her slip says Locker 3. Play the sorting counter and watch what each guest actually receives. [Walk to Tegami Lantern Post](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/tegami.html%23post).
+
+## Send one lookup all the way home
+
+The goal is to find Michi’s lunch today. The model proposes checking slip K17. The harness records its call and invokes the local register. The tool returns Locker 3. That observation gives the next model turn the evidence needed to answer. Yesterday’s East Gate shelf card was readable but stale. A tool-learning paper such as Toolformer asks how a model can learn to insert and use a call. The post office studies the surrounding code that gets the observed result back to the right turn. [Hugging Face course on observations](https://huggingface.co/learn/agents-course/unit1/observations) · [Schick and colleagues’ Toolformer paper](https://arxiv.org/abs/2302.04761).
+
+## Join two replies to their calls
+
+Michi’s K17 lookup carries call_peach and Koko’s M22 lookup carries call_ink. Koko’s Pier 2 reply arrives before Michi’s Locker 3 reply. At the OpenAI Responses counter, each function_call_output has a call_id. Put both replies into that history in their arrival order and retain their original IDs. Each guest now receives the right answer. Swap the IDs and the object shapes look the same while both answers become wrong. The register is the independent answer key in this exercise. [OpenAI function-calling guide](https://developers.openai.com/api/docs/guides/function-calling).
+
+The Anthropic example has an assistant message containing two tool_use blocks. Its next user message holds two tool_result blocks. Each tool_use_id identifies the earlier call. When Hana’s H11 counter is closed, the result includes the error text and is_error is true. The harness can now ask for help on Hana’s case and still finish Michi’s. [Anthropic’s guide to handling tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls).
+
+## When the wrong binding looks right
+
+In My Mailbag choose the two-slips-at-one-locker challenge. Michi’s K17 and Sora’s S14 both return Locker 3. Filing by arrival position still swaps their receipts. Both guests see the expected text, so an evaluation that checks only final answers passes. Open the runtime’s filing log. It records call_ink being filed under call_peach. Switch to the original call ID and run the same mailbag again. The guest answers stay the same and the receipt trail now agrees with the actual calls. That trail is a local runtime record separate from the outgoing provider history.
+
+## Wind a provider seal through a stream
+
+The lantern spool reconstructs a visible sentence in three classroom pieces. A piece may carry a seal. A later piece may omit it. Updating the saved seal only when a new one arrives retains the metadata on the original text block. A separate function-call part carries its own seal. Moving the text seal onto the tool response changes the returned structure even when the register still says Locker 3. Pi’s Google implementation applies its retention helper to streamed text and thinking blocks, and copies a function call’s signature onto that call. The room’s seal values are teaching props. [Pi’s Google streaming code](https://github.com/earendil-works/pi/blob/6f29450e1339b37582796775749de3957936cd8d/packages/ai/src/providers/google.ts) · [Pi’s Google message converter](https://github.com/earendil-works/pi/blob/6f29450e1339b37582796775749de3957936cd8d/packages/ai/src/providers/google-shared.ts).
+
+The single-call Google lane models generateContent packing for the Gemini 2.5 Pro target in Pi 0.79.3. Parallel result matching and signature requirements depend on the API and model. The Interactions API has its own stateful and stateless continuation mechanisms. Use the documentation for the endpoint receiving the next turn. [Google’s part-level signature guide](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking/thought-signatures) · [Google Interactions continuation guide](https://aistudio.google.com/docs/thought-signatures).
+
+## Open three shutters with one harness
+
+The OpenAI shutter uses a stateless example with a previously returned reasoning item. It keeps that item, including its opaque encrypted_content, alongside the function calls and results. OpenAI also documents continuing stored responses using previous_response_id. The two approaches give the harness different responsibilities for carrying history. Our Anthropic fixture uses ordinary tool blocks. Our Gemini fixture retains metadata on individual model parts. The postmark requires a single configuration that keeps the correct guest binding, history structure and returned metadata across the three fixtures. [OpenAI reasoning and continuation guide](https://developers.openai.com/api/docs/guides/reasoning) · [Pi’s Responses message converter](https://github.com/earendil-works/pi/blob/6f29450e1339b37582796775749de3957936cd8d/packages/ai/src/providers/openai-responses-shared.ts).
+
+## Run the real packing code
+
+Choose different guests in My Mailbag. Try both arrival orders, or visit the Gemini shutter and let the text seal arrive on the middle piece. Download your mail receipt, the classroom register and the Pi replay. With Node 22.19 or newer, install `@earendil-works/pi-ai@0.79.3` in that project. Run `node tegami-pi.mjs tegami-mail.json`. The replay assembles the correct history from the fixture through Pi’s actual adapter, then reports what the saved candidate would deliver. It captures the Anthropic history before transport. No provider account is involved. This checks request construction and guest binding. API acceptance and live model behavior require separate evidence. [Pinned Pi release](https://www.npmjs.com/package/@earendil-works/pi-ai/v/0.79.3) · [Download the replay](https://michi-koko-ai.github.io/miko-learning-town/examples/tegami-pi.mjs).

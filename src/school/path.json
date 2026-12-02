@@ -2837,6 +2837,42 @@
       "type": "official implementation",
       "url": "https://github.com/aibasel/pyperplan",
       "learn": "Solve a small PDDL problem with unit-cost breadth-first search."
+    },
+    "tegami_observe": {
+      "title": "Hugging Face · Observations in the agent loop",
+      "type": "online course",
+      "url": "https://huggingface.co/learn/agents-course/unit1/observations",
+      "learn": "Explain which register result can change the next model turn."
+    },
+    "tegami_parallel": {
+      "title": "Anthropic · Handle tool calls",
+      "type": "official guide",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+      "learn": "Pair a result and an error with the correct tool_use blocks."
+    },
+    "tegami_google": {
+      "title": "Google · Thought signatures on model parts",
+      "type": "official guide",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking/thought-signatures",
+      "learn": "Preserve a returned signature on the part that carried it."
+    },
+    "tegami_reason": {
+      "title": "OpenAI · Reasoning and conversation continuity",
+      "type": "official guide",
+      "url": "https://developers.openai.com/api/docs/guides/reasoning",
+      "learn": "Identify what a stateless request carries forward and what a stored-response reference can supply."
+    },
+    "tegami_pi": {
+      "title": "Pi · Google adapter at the 0.79.3 package commit",
+      "type": "implementation",
+      "url": "https://github.com/earendil-works/pi/blob/6f29450e1339b37582796775749de3957936cd8d/packages/ai/src/providers/google-shared.ts",
+      "learn": "Trace one text signature and a separate tool-call signature through a provider adapter."
+    },
+    "tegami_responses": {
+      "title": "Pi · OpenAI Responses adapter at the 0.79.3 package commit",
+      "type": "implementation",
+      "url": "https://github.com/earendil-works/pi/blob/6f29450e1339b37582796775749de3957936cd8d/packages/ai/src/providers/openai-responses-shared.ts",
+      "learn": "Distinguish the item ID from the call ID used on a function result."
     }
   },
   "units": [
@@ -3381,12 +3417,20 @@
         "yamabiko_primm",
         "komorebi_book",
         "komorebi_kth",
-        "komorebi_sdk"
+        "komorebi_sdk",
+        "tegami_observe",
+        "tegami_parallel",
+        "tegami_google",
+        "tegami_reason"
       ],
       "labs": [
         {
           "url": "yamabiko.html#oven",
           "title": "Trace an approval gate at the moon bakery"
+        },
+        {
+          "url": "tegami.html#post",
+          "title": "Return two locker replies and preserve the next model turn"
         },
         {
           "url": "komorebi.html#lodge",
@@ -3488,7 +3532,11 @@
       "pocket": {
         "case": "Can the harness run half of a tool call?",
         "game": "newsroom.html#copy",
-        "check": "Trace the streamed proposal and decide when its arguments are complete enough to dispatch."
+        "check": "Trace the streamed proposal and decide when its arguments are complete enough to dispatch.",
+        "followup": {
+          "url": "tegami.html#post",
+          "title": "Return two locker replies and preserve the next model turn"
+        }
       }
     },
     {
@@ -4818,12 +4866,18 @@
         "sugar_pot",
         "hf_code_agents",
         "suzuri_pi_projection",
-        "suzuri_pi_talk"
+        "suzuri_pi_talk",
+        "tegami_pi",
+        "tegami_responses"
       ],
       "labs": [
         {
           "url": "suzuri.html#loft",
           "title": "Project and export a Pi coding session"
+        },
+        {
+          "url": "tegami.html#post",
+          "title": "Compare your mailbag with Pi’s three provider adapters"
         },
         {
           "url": "forge.html#gate",

@@ -8,6 +8,8 @@
 
 [Trace Koko’s first agent on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Tap Model, Harness, Tool or Runtime, then swap the register slip. Follow the exact lookup, clue, next move and saved case for each outcome. [Watch the opening](proof/first-look.mp4).
 
+[Sort the night mail at Tegami Lantern Post](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/tegami.html%23post). Match reversed locker replies, catch a lost provider seal and test the next turn against Pi’s three adapters. [Field Letter 156](field-notes/156-the-letter-that-reached-the-other-cat.md) · [Watch the sorting room](proof/tegami.mp4).
+
 [Drive the Onigiri Lunch Line](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/onigiri.html%23platform). Load two lunches into a one-box train, catch the rice spirit using an old station fact and replan after a changed pickup. [Field Letter 155](field-notes/155-the-train-that-stayed-at-the-mill.md) · [Watch the lunch train](proof/onigiri.mp4).
 
 [Take a delivery through Komorebi Crossing](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/komorebi.html%23lodge). Predict the next route, wire a behavior tree, and earn a maple bell by catching a changed permit and a repeat fare. [Field Letter 154](field-notes/154-the-bell-after-the-bridge-closed.md) · [Watch the crossing](proof/komorebi.mp4).

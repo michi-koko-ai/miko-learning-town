@@ -1,0 +1,21 @@
+Miko Learning Town · Field Letter 156
+Tegami Lantern Post · Local acceptance, 2026-12-02
+
+The five shifts cover a complete locker lookup, manual matching of reversed replies, retained metadata across streamed text pieces, three provider-specific packing policies, and a custom replay with a runtime filing log. In the shared-locker challenge both final answers can be correct even when the harness swaps the source receipts. The workshop separately grades guest answers and receipt bindings.
+
+Build and adapter checks
+python3 build.py
+PASS All 22 changed publication files retained their hashes after a repeated build.
+python3 proof/quality.py
+PASS 24 original quests, 58 rounds, six districts, six original mechanics, embedded curriculum, local assets and letter links.
+PASS node --check for the game and both downloads, the browser proof and the engine proof. Prettier checked the new HTML, CSS, JavaScript and field letter diagram data.
+PI_AI_ENTRY=/path/to/pi-ai/dist/index.js node proof/tegami-engine.mjs
+PASS 95 distinct histories matched the installed @earendil-works/pi-ai 0.79.3 serializers exactly. The bank includes 80 two-slip histories for OpenAI Responses and Anthropic Messages and 15 one-slip Gemini histories. Tested 760 settings combinations, including reversed bindings, errors, early/late/absent text seals, moved metadata, transcript-only history and two distinct calls returning the same shelf. 220 configurations passed their specific fixture. Source traces are local training fixtures.
+PASS the downloaded replay also resolved its pinned dependency via a normal project node_modules layout with PI_AI_ENTRY unset and matched the reference Anthropic history. The Anthropic comparison captured the SDK request before transport. The Google and OpenAI comparisons exercised the installed Pi message converters. No external inference was invoked.
+
+Browser acceptance
+TOWN_URL=http://127.0.0.1:8329/ PI_AI_ENTRY=/path/to/pi-ai/dist/index.js node proof/tegami.cjs
+PASS 1120 × 820 keyboard and 375 × 812 touch. Started on Bakery Lane, followed the pocket curriculum, walked the post-office windows, queried Koko, rejected a stale card, executed one lookup and returned its observation. Filed both reversed receipts incorrectly and then repaired them. Compared losing a text seal, sending it on the wrong part, and returning both original seals in place.
+PASS replayed all three tanuki routes against one wiring, persisted the earned plum lantern postmark, and restored the selected custom order after reload. Verified the special shared-locker case, exported its swapped bindings, corrected the join and checked both orders again. The browser downloaded the classroom register, Pi reader and three receipts. The reader reproduced the correct fixture histories and independently regraded the candidate packets and local receipt trails. Checked course returns, town street returns, field letter, layout width and first-party request results.
+PASS local regressions for 328 lesson destinations and their case examples and return tickets, plus the school (78 core stops), streets, parcel desk, first look, first turn and Onigiri.
+Six screenshots per viewport and a 1120 × 820 H.264 walkthrough (15.88 s) accompany the game. Visual inspection covered the opening, playable sorting room, both cats, spool and same-locker diagnostic. This release tests client-side packing and replay. Live service acceptance and model replies require a separate integration test.

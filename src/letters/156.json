@@ -1,0 +1,21 @@
+{
+  "example": "Two check_locker calls finish in reverse order. Which cat gets Locker 3 when the next model request is packed?",
+  "stages": [
+    {
+      "label": "Record both calls",
+      "detail": "K17 belongs to call_peach. M22 belongs to call_ink. The function name is the same on both."
+    },
+    {
+      "label": "Receive the late mail",
+      "detail": "Pier 2 arrives under call_ink before Locker 3 arrives under call_peach."
+    },
+    {
+      "label": "Pack the turn",
+      "detail": "Place each result with its original call ID. Carry any returned continuation item in its provider-specific location."
+    },
+    {
+      "label": "Check the guests",
+      "detail": "Michi receives Locker 3 and Koko receives Pier 2. Swapping the IDs gives two plausible strings to the wrong cats."
+    }
+  ]
+}

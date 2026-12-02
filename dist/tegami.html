@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#313b57" />
+    <title>Tegami Lantern Post · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="komorebi.css" />
+    <link rel="stylesheet" href="tegami.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=156"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="tegami.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to the sorting counter</a>
+    <header>
+      <nav aria-label="Town navigation">
+        <a href="walk.html"><img alt="" src="assets/paw.png" /> Miko Town</a
+        ><a data-study-return href="school.html#unit/route-04"
+          >Harness engineering course</a
+        >
+      </nav>
+    </header>
+    <main id="post">
+      <section class="cover">
+        <div>
+          <p class="label">Lantern district · Tool-call history</p>
+          <h1>Tegami Lantern Post</h1>
+          <p>
+            Two cats ask where to pick up lunch. The same register answers
+            twice. Koko’s reply arrives first. How does the agent keep Michi
+            from opening the wrong locker?
+          </p>
+          <p>
+            <strong>You’ll learn</strong> to match a result to its original
+            call, preserve a provider’s returned metadata, and build the next
+            model request from both.
+          </p>
+          <a class="go" href="#desk">Open the sorting counter ↓</a>
+        </div>
+        <img
+          src="assets/tegami-post.webp"
+          width="1050"
+          height="700"
+          alt="Michi and Koko sort sealed letters under the paper lanterns of a Japanese town post office."
+        />
+      </section>
+      <section class="intro">
+        <h2>Follow one locker lookup</h2>
+        <ol class="flow">
+          <li><b>Model</b>Proposes checking lunch slip K17.</li>
+          <li><b>Harness</b>Records the call ID and dispatches the lookup.</li>
+          <li><b>Tool</b>Returns today’s location from the register.</li>
+          <li>
+            <b>Runtime</b>Keeps the call and its reply for the next model turn.
+          </li>
+        </ol>
+        <p>
+          The on-screen chat can show “Locker 3.” The next API request may also
+          need the original call, its ID or an opaque item the provider
+          returned. The game uses scripted model moves and a local register. You
+          can inspect every outgoing example and replay it through Pi’s adapters
+          without an account.
+        </p>
+        <a href="first-turn.html#register"
+          >New to agents? Play one complete turn at the bakery →</a
+        >
+      </section>
+      <section class="station" id="desk" aria-labelledby="title">
+        <div class="top">
+          <p class="label">Michi and Koko’s night shift</p>
+          <b id="badge"></b>
+        </div>
+        <h2 id="title" tabindex="-1">One letter home</h2>
+        <p id="aim"></p>
+        <nav id="chapters" aria-label="Postal shifts"></nav>
+        <div class="postgrid">
+          <div class="counter">
+            <div
+              id="room"
+              class="room"
+              aria-label="Tap a window to walk or use the counter buttons below"
+            >
+              <div id="walk-cat" aria-hidden="true"></div>
+              <button type="button" id="koko-hint" aria-label="Talk to Koko">
+                <span>Koko</span>
+              </button>
+            </div>
+            <p id="hint-text" role="status" hidden></p>
+            <div id="room-nav" aria-label="Sorting room counters"></div>
+            <section id="parlor"></section>
+            <div id="actions"></div>
+          </div>
+          <aside class="ledger">
+            <h3>Koko’s dispatch ledger</h3>
+            <div id="ledger"></div>
+            <p id="reply" role="status"></p>
+            <div id="review"></div>
+          </aside>
+        </div>
+        <div id="finish"></div>
+        <details id="wire" hidden>
+          <summary>Unfold the outgoing API history</summary>
+          <p id="wire-caption"></p>
+          <pre><code id="payload"></code></pre>
+        </details>
+      </section>
+      <section class="notes">
+        <h2>Take a mail run home</h2>
+        <p>
+          In My Mailbag, download a receipt and the two modules below. Install
+          <code>@earendil-works/pi-ai@0.79.3</code> in the same project using
+          Node 22.19 or newer. Run
+          <code>node tegami-pi.mjs tegami-mail.json</code> to compare what your
+          counter packed with the history built by Pi. This replay runs offline.
+        </p>
+        <a download href="examples/tegami.mjs"
+          >Download the classroom register</a
+        >
+        · <a download href="examples/tegami-pi.mjs">Download the Pi replay</a> ·
+        <a href="field-note-156.html">Worked packets and provider references</a>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

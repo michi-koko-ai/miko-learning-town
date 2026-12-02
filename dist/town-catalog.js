@@ -5582,6 +5582,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Evaluation'], 'yoriai.html#council', () => raw('miko-yoriai-council-v1')?.stamps?.includes('unanimous'));
     add('Noren Lunchbox Carousel', 'Design a tool response and stage the right box after a belt turn', 'Noren Lunchbox Carousel', 0,
       ['Foundations', 'Harnesses'], 'noren.html#stall', () => raw('miko-noren-carousel-v1')?.stamps?.includes('twins'));
+    add('Tegami Lantern Post', 'Match tool results to calls and retain provider-specific history through Pi adapters', 'Twin Moon Post Office', 1,
+      ['Harnesses', 'Memory'], 'tegami.html#post', () => raw('miko-tegami-v1')?.badge === true);
     add('Onigiri Lunch Line', 'Plan with action preconditions and effects, audit a relaxed plan and reroute a lunch train', 'Mistbell Bridge', 1,
       ['Harnesses', 'Planning'], 'onigiri.html#platform', () => raw('miko-onigiri-v1')?.badge === true);
     add('Komorebi Crossing', 'Tick a behavior tree, interrupt a running route and inspect its fare receipts', 'Mistbell Bridge', 1,
