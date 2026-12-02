@@ -24,3 +24,8 @@ Reviewed six gameplay screenshots and a 10.40-second H.264 recording. The first-
 
 Hosted timing regression
 The first public phone playthrough briefly read the default memory-unit destination after entering from the evaluation unit. Holding the game module in a local browser reproduced the wrong destination after the learning guide appeared. The shared guide now sets each opted-in return link from its validated course data. The regression test holds the game module, verifies that the task is still empty, and checks that the requested course is already linked. Both the nursery and the lantern office passed this forced timing test and their full desktop and phone playthroughs locally.
+
+Final public acceptance
+GitHub Pages reported built for 44307b77a7aea5c6004fc7513a935e52e44417b0 from source 165393f325021cc1c65586c2bd3a72d19e11cee1. The repo reported PUBLIC. All 24 public files changed since Episode 129 matched the local SHA-256 checks.
+Both hosted slow-module regressions passed before the game module loaded. Fresh desktop and touch playthroughs passed the nursery, Hoshi’s Last Lantern, Bakery Lane and the school route. Public bridge crossings, monster floors, progression and a separate browser sweep of 304 lesson destinations passed on the corrected deployment.
+The downloaded public Python example matched the checked-in script byte for byte (SHA-256 4eba111c0c203c49ffc203a7dfa128495e5e7a2f0a8c54816a17a8930452022d). Its default download path fetched the pinned upstream source and reproduced the complete published JSON, SHA-256 0ac5a93c6e85082202e1b12fba4448b2c58533f9808e7c039a62305d4ce89039.
