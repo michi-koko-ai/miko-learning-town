@@ -5472,6 +5472,8 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Kitsunebi Promise Shrine', 'Tool safety, eventual pickup and runtime fairness', 'Bakery Lane', 0,
+      ['Harnesses', 'Evaluation'], 'kitsunebi.html#shrine', () => raw('miko-kitsunebi-moon-v1') === true);
     add('Kumade Lucky Rake Fair', 'Dispatching helpers and joining their results', 'Bakery Lane', 0,
       ['Harnesses', 'Planning'], 'kumade.html#fair', () => raw('miko-kumade-moon-v1') === true);
     add('Ayatori Thread Theatre', 'Specialist calls, graph edges and swarm handoffs', 'Bakery Lane', 0,

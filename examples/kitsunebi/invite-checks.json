@@ -1,0 +1,56 @@
+[
+  {
+    "gate": "open",
+    "method": "moment",
+    "collected": true,
+    "distinct": 3
+  },
+  {
+    "gate": "open",
+    "method": "scan",
+    "collected": true,
+    "distinct": 4
+  },
+  {
+    "gate": "open",
+    "method": "atomic",
+    "collected": true,
+    "distinct": 3
+  },
+  {
+    "gate": "blink",
+    "method": "moment",
+    "collected": false,
+    "distinct": 5
+  },
+  {
+    "gate": "blink",
+    "method": "scan",
+    "collected": false,
+    "distinct": 8
+  },
+  {
+    "gate": "blink",
+    "method": "atomic",
+    "collected": true,
+    "distinct": 7
+  },
+  {
+    "gate": "closed",
+    "method": "moment",
+    "collected": false,
+    "distinct": 2
+  },
+  {
+    "gate": "closed",
+    "method": "scan",
+    "collected": false,
+    "distinct": 2
+  },
+  {
+    "gate": "closed",
+    "method": "atomic",
+    "collected": false,
+    "distinct": 2
+  }
+]

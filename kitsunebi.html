@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#354369" />
+    <title>Kitsunebi Promise Shrine · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="kitsunebi.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=186"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="kitsunebi.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html#at/kitsunebi.html%23shrine">‹ Bakery Lane</a>
+      <nav>
+        <a href="first-walk.html#route">First agent</a
+        ><a href="pocket-map.html">Study path</a>
+      </nav>
+    </header>
+    <main id="shrine">
+      <section class="hero">
+        <div>
+          <small>Koko’s evening shift</small>
+          <h1>Kitsunebi Promise Shrine</h1>
+          <p>
+            Michi’s agent promises Koko one moon coin. It can make two mistakes.
+            It can issue an extra coin, or it can keep Koko waiting forever.
+          </p>
+          <p>
+            <b
+              >You’ll learn two ideas for building reliable agents. Safety means
+              one ticket must never issue twice. Liveness means Koko must
+              eventually collect.</b
+            >
+          </p>
+          <a href="#play">Play at the shrine ↓</a>
+        </div>
+        <div class="scene">
+          <img
+            src="assets/kitsunebi-shrine.webp"
+            alt="Michi’s coin counter, a foxfire gate and Koko’s moonlit pickup window."
+          />
+          <span class="traveler" id="traveler" aria-hidden="true"></span>
+          <div
+            class="stalls"
+            title="Choose a counter, then activate it to play. Arrow keys move Koko."
+            aria-label="Visit the counters. Use left and right arrows to walk."
+          >
+            <button disabled data-spot="issue">Coin counter</button
+            ><button disabled data-spot="turn">Foxfire gate</button
+            ><button disabled data-spot="pickup">Pickup hut</button>
+          </div>
+        </div>
+      </section>
+      <section id="play">
+        <nav class="chapters" aria-label="Shrine wishes">
+          <button disabled data-chapter="0">1 · Coin counter</button
+          ><button disabled data-chapter="1">2 · Quiet window</button
+          ><button disabled data-chapter="2">3 · Blinking gate</button
+          ><button disabled data-chapter="3">4 · Foxfire keeper</button>
+        </nav>
+        <div id="day">
+          <p id="stage">Beginner · Wish 1 of 3</p>
+          <h2 id="name">One wish, two coins</h2>
+          <p id="task">
+            Michi’s tool can issue twice for the same ticket. Issue a coin at
+            the counter, then try again. Can any future move erase a duplicate?
+          </p>
+          <ol class="track">
+            <li><b>1 · Tool</b><span id="coins">0 issued</span></li>
+            <li><b>2 · Gate</b><span id="gate">Window open</span></li>
+            <li><b>3 · Guest</b><span id="guest">Still waiting</span></li>
+          </ol>
+          <div class="row">
+            <button disabled data-a="issue">Michi issues a coin</button
+            ><button disabled data-a="turn">Fox turns the gate</button
+            ><button disabled data-a="wait">Let a moment pass</button
+            ><button disabled data-a="pickup">Koko collects</button>
+          </div>
+          <p id="story" role="status"></p>
+          <p class="card" id="clue"></p>
+          <div id="judge" class="row" hidden>
+            <button disabled data-j="bad">A promise already broke</button
+            ><button disabled data-j="prefix">She could still collect</button
+            ><button disabled data-j="cycle">
+              A repeating route can starve her
+            </button>
+          </div>
+          <p id="reply" role="status"></p>
+          <div class="row">
+            <button disabled id="retry">Try this shift again</button
+            ><button disabled class="major" hidden id="next">
+              Next shrine wish →
+            </button>
+          </div>
+          <details>
+            <summary>Read this wish’s moves</summary>
+            <ol id="moves"></ol>
+          </details>
+        </div>
+        <p id="stars">Three shrine wishes to earn.</p>
+        <noscript
+          >Worked example. Two issued coins on one ticket already break the
+          promise. Three quiet moments with one coin leave the future open. Koko
+          can still collect on the fourth. Enable JavaScript to walk the
+          shrine.</noscript
+        >
+      </section>
+      <section id="expert" hidden>
+        <small>Expert · The foxfire keeper’s last wish</small>
+        <h2>Give Koko a pickup invitation</h2>
+        <p>
+          The gate flashes open and shuts again. Michi’s runtime promises to run
+          jobs that stay ready. Can you change the tool so Koko can collect even
+          if the clerk misses the flash?
+        </p>
+        <div class="row">
+          <label
+            >Pickup design
+            <select disabled id="method">
+              <option value="moment">Only while the gate is lit</option>
+              <option value="scan">
+                Ask a separate clerk to spot the light
+              </option>
+              <option value="atomic">
+                Save an invitation when the opportunity appears
+              </option>
+            </select></label
+          ><label
+            >Gate
+            <select disabled id="sky">
+              <option value="blink">Keeps blinking</option>
+              <option value="open">Always open</option>
+              <option value="closed">Permanently closed</option>
+            </select></label
+          >
+        </div>
+        <p id="desk-goal" class="card"></p>
+        <fieldset>
+          <legend>Rehearse one pickup before you predict</legend>
+          <p id="desk-state" class="card" role="status"></p>
+          <div class="row">
+            <button disabled data-desk="issue">Issue the ticket</button
+            ><button disabled data-desk="turn">Turn the lamp</button
+            ><button disabled data-desk="scan">Run the separate clerk</button
+            ><button disabled data-desk="pickup">Claim the coin</button
+            ><button disabled data-desk="inspect">Inspect the window</button
+            ><button disabled id="desk-restart">Reset this counter</button>
+          </div>
+          <p id="desk-note" role="status"></p>
+        </fieldset>
+        <p>Predict what must happen in every allowed schedule.</p>
+        <div class="row">
+          <button disabled data-predict="yes">Koko eventually collects</button
+          ><button disabled data-predict="no">Koko can wait forever</button>
+        </div>
+        <p id="diagnosis" role="status"></p>
+        <ol id="claims"></ol>
+        <p id="final-charm" role="status"></p>
+        <div id="duel" hidden>
+          <div class="fox-face">
+            <img
+              src="assets/foe-kitsune.webp"
+              alt="The mirror kitsune guards the last shrine gate."
+            />
+            <div>
+              <small>Bonus boss · Mirror Kitsune</small>
+              <h3 id="guard-title">The twin-call mirror</h3>
+              <p id="guard-goal"></p>
+            </div>
+          </div>
+          <p id="vitals"></p>
+          <div
+            class="row"
+            id="techniques"
+            aria-label="Counter the fox’s move"
+          ></div>
+          <p id="duel-log" role="status"></p>
+          <p id="spent"></p>
+          <button id="camp" disabled>Rest at the lantern and retry</button>
+        </div>
+        <div id="satchel" hidden>
+          <button disabled id="print">Print my moon-paw seal</button>
+          <button disabled id="book">Save my witness book</button>
+          <p id="print-note" role="status"></p>
+        </div>
+        <p>
+          <a href="examples/kitsunebi/FoxfireInvite.tla" download
+            >Read the invitation specification</a
+          >
+          ·
+          <a href="examples/kitsunebi/invite-checks.json" download
+            >Download nine TLC outcomes</a
+          >.
+          <a download href="examples/kitsunebi/verify_invites.py"
+            >Reproduce the invitation checks</a
+          >.
+        </p>
+      </section>
+      <details class="lab" id="lab">
+        <summary>Workshop · Inspect the model checker’s evidence</summary>
+        <p>
+          A model checker explores the states allowed by a specification. Try
+          “one coin per ticket” with a blinking gate. A weak pickup rule
+          promises service when the window stays open. A strong pickup rule also
+          covers a window that opens again and again. In this model the gate
+          keeper keeps turning a blinking gate and the issuer eventually serves
+          a waiting guest.
+        </p>
+        <label
+          >Issue rule
+          <select disabled id="seal">
+            <option value="false">Can issue twice</option>
+            <option value="true">One coin per ticket</option>
+          </select></label
+        >
+        <label
+          >Gate
+          <select disabled id="blinks">
+            <option value="false">Stays open</option>
+            <option value="true">Keeps blinking</option>
+          </select></label
+        >
+        <label
+          >Pickup rule
+          <select disabled id="duty">
+            <option value="none">No service guarantee</option>
+            <option value="weak">Serves continuously open window</option>
+            <option value="strong">Serves repeatedly open window</option>
+          </select></label
+        >
+        <p id="checks" role="status"></p>
+        <label
+          >Replay a finding
+          <select disabled id="which">
+            <option value="safe">At most one coin</option>
+            <option value="live">Eventually collect</option>
+          </select></label
+        >
+        <ol id="trace"></ol>
+        <p id="loop"></p>
+        <button disabled id="step">Read next state</button>
+        <p>
+          Each result came from a separate TLC check of this small, finite
+          model. A repeated route is evidence of an infinite failure only if the
+          scheduler assumptions allow it to repeat forever. A guarantee about
+          this model applies to an implementation only if the implementation
+          honors those assumptions.
+        </p>
+        <p>
+          <a href="examples/kitsunebi/Kitsunebi.tla" download
+            >Read the TLA+ specification</a
+          >
+          ·
+          <a href="examples/kitsunebi/results.json" download
+            >Download the 24 checks</a
+          >.
+          <a download href="examples/kitsunebi/verify.py"
+            >Reproduce the wish checks in Python</a
+          >.
+        </p>
+        <p>
+          To reproduce a check, download its specification and Python runner
+          into one folder. Install
+          <a href="https://github.com/tlaplus/tlaplus/releases">TLC</a> and a
+          compatible Java runtime. Set <code>TLA_JAR</code> to the absolute path
+          of the jar, then run <code>python3 verify.py</code> or
+          <code>python3 verify_invites.py</code>. The archive used Java 11 and
+          TLC revision bc1b506.
+        </p>
+      </details>
+      <details class="lab" id="pi">
+        <summary>Try a real Pi agent at the coin counter</summary>
+        <p>
+          The local scripted model asks twice for the same ticket. Pi runs the
+          tool calls, and SQLite records the coins. A second Pi agent then opens
+          the same ledger and asks once more. Compare what the harness reports
+          with what the tool actually issued.
+        </p>
+        <label
+          >Protection
+          <select disabled id="p-rule">
+            <option value="after">Notice duplicates after issuing</option>
+            <option value="before">Read the ledger before issuing</option>
+            <option value="key">Give the tool’s ticket a unique key</option>
+          </select></label
+        ><label
+          >Calls from one model response
+          <select disabled id="p-mode">
+            <option value="sequential">One at a time</option>
+            <option value="parallel">Prepared as one batch</option>
+          </select></label
+        >
+        <ol class="track">
+          <li><b>1 · Before calls</b><span id="p-before"></span></li>
+          <li><b>2 · After pair</b><span id="p-pair"></span></li>
+          <li><b>3 · After restart</b><span id="p-restart"></span></li>
+        </ol>
+        <p id="p-note"></p>
+        <p>
+          In this example, one committed SQLite row is one issued coin. A
+          separate payment provider would need its own durable operation
+          identity and receipt.
+          <a href="examples/kitsunebi/pi-coins.mjs" download
+            >Download the Pi program</a
+          >
+          ·
+          <a href="examples/kitsunebi/pi-coins.json" download
+            >Six recorded experiments</a
+          >
+          ·
+          <a
+            href="https://github.com/earendil-works/pi/blob/main/packages/agent/src/agent-loop.ts"
+            >Pi’s agent loop</a
+          >.
+        </p>
+        <p>
+          With Node 25 and
+          <code>@earendil-works/pi-coding-agent@0.79.3</code> installed, run
+          <code>node pi-coins.mjs /path/to/pi-coding-agent</code>. The program
+          creates local test ledgers and prints the six traces.
+        </p>
+      </details>
+      <section>
+        <h2>Build the agent behind the wish</h2>
+        <ol class="roles" aria-label="One coin request in four steps">
+          <li>
+            <b>1 · Model proposes</b>Michi suggests issuing a moon coin for
+            ticket K17.
+          </li>
+          <li>
+            <b>2 · Harness dispatches</b>The harness checks the tool call and
+            sends it to the coin counter.
+          </li>
+          <li>
+            <b>3 · Tool records</b>The coin tool writes K17 to its ledger. A
+            unique ticket key lets a retry find the first receipt.
+          </li>
+          <li>
+            <b>4 · Runtime schedules</b>The runtime keeps the invitation ready
+            until pickup runs and Koko collects.
+          </li>
+        </ol>
+        <p>
+          Michi’s model proposes issuing the coin. The harness checks the ticket
+          and calls the issue tool. The runtime chooses when the pickup can run.
+          A payment agent has the same two questions. Can it charge an order
+          twice? Can an accepted order stay pending forever? A finite log
+          showing two charges settles the first question. A pending log alone
+          leaves the second open.
+        </p>
+        <p>
+          AgentSpec describes attaching a rule to an event, checking a condition
+          and enforcing an action. At the shrine, the event is an issue request
+          and the condition is whether the ticket already has a receipt.
+          ContrAgent compiles contracts over finite tool-call traces for runtime
+          checks and offline evaluation. Try examining an unfinished receipt
+          history and then the possible future schedules of the same guest.
+          <a href="https://arxiv.org/abs/2503.18666">AgentSpec paper</a> ·
+          <a href="https://arxiv.org/abs/2609.18128">ContrAgent paper</a>.
+        </p>
+        <p>
+          <a
+            href="https://ecommons.cornell.edu/entities/publication/2ed32f4f-cc5c-413b-ba16-5498641f1939"
+            >Alpern and Schneider’s paper</a
+          >
+          ·
+          <a href="https://lamport.azurewebsites.net/tla/tutorial/session9.html"
+            >Lamport’s liveness tutorial</a
+          >
+          ·
+          <a href="https://lamport.azurewebsites.net/video/videos.html"
+            >Video course, lecture 9</a
+          >
+          ·
+          <a
+            href="https://www.amazon.science/publications/how-amazon-web-services-uses-formal-methods"
+            >AWS engineers’ experience</a
+          >.
+        </p>
+      </section>
+      <section>
+        <h2>Koko’s field letter</h2>
+        <p>
+          Try the rule on a ferry refund. Which log entry settles a duplicate,
+          and which future schedules leave a passenger waiting?
+          <a href="field-note-186.html">Read the illustrated field letter →</a>
+        </p>
+        <p>
+          <a href="examples/kitsunebi/shrine.mjs" download
+            >Download the witness-book replay engine</a
+          >. Replay a saved book with
+          <code>node shrine.mjs kitsunebi-witnesses.json</code>.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="walk.html#at/kitsunebi.html%23shrine">Return to Bakery Lane</a
+      ><a data-study-return href="school.html#unit/route-10"
+        >Study durable agent execution →</a
+      >
+    </footer>
+  </body>
+</html>
