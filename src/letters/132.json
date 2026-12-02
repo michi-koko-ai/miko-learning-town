@@ -1,0 +1,21 @@
+{
+  "example": "Koko’s stamp needs 3 CPU and 1 GB. Four drying spaces remain. Why does his job wait?",
+  "stages": [
+    {
+      "label": "Read the ticket",
+      "detail": "Each stamp requires three wheel slots and one drying space at the same time."
+    },
+    {
+      "label": "Read the wheel",
+      "detail": "Michi holds three CPU and Koko holds six. All nine slots are busy."
+    },
+    {
+      "label": "Read the racks",
+      "detail": "Michi holds twelve GB and Koko holds two. Four of eighteen GB are still available."
+    },
+    {
+      "label": "Decide",
+      "detail": "The spare memory meets only half of the request. Wait for CPU capacity and leave the four racks free."
+    }
+  ]
+}

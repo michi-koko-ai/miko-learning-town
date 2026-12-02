@@ -12,6 +12,8 @@ Begin on [Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Bui
 
 [Trace Koko’s first agent on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Tap Model, Harness, Tool or Runtime, then swap the register slip. Follow the exact lookup, clue, next move and saved case for each outcome. [Watch the opening](proof/first-look.mp4).
 
+[Run the wheel at Mizuwa Paper Mill](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/mizuwa.html%23mill). Share CPU and memory, race four bells against the rain, and reserve space for Kappa’s two workers and write a five-bell scheduling charter. [Mill letter](field-notes/132-four-racks-by-a-silent-wheel.md) · [Gameplay](proof/mizuwa.mp4).
+
 [Ring the bell at Kitsune Mask Exchange](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/kamen.html%23exchange). Give each cat one festival job, break a tie that repeats forever and compare a three-bid deadline with the highest crew score. [Market letter and worked example](field-notes/131-the-cat-who-gave-back-the-fox.md) · [Watch the game](proof/mask-exchange.mp4).
 
 [Operate the three Hoshi ticket windows](https://michi-koko-ai.github.io/miko-learning-town/hoshipost.html?study=route-10#office). Compare a read-only query, an asynchronous signal and a validated update. Replay both guest orders against a real Temporal development server. [Worked example and course](field-notes/129-the-ink-that-came-after-the-promise.md).

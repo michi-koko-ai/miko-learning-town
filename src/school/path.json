@@ -2117,6 +2117,36 @@
       "type": "course lecture",
       "url": "https://www.youtube.com/watch?v=S8v-dR4s29M",
       "learn": "Explain how a coordinator can distribute a decomposed job before deciding how to assign workers."
+    },
+    "mill_drf": {
+      "title": "Ghodsi et al. · Dominant Resource Fairness",
+      "type": "paper and conference talk",
+      "url": "https://www.usenix.org/conference/nsdi11/dominant-resource-fairness-fair-allocation-multiple-resource-types",
+      "learn": "Recreate Table 1 with five starts and explain why four GB remain free."
+    },
+    "mill_course": {
+      "title": "Berkeley CS194-24 · Dominant Resource Fairness and Two-Level Scheduling",
+      "type": "university lecture",
+      "url": "https://people.eecs.berkeley.edu/~kubitron/courses/cs194-24-S14/Lectures/lec18-DRF-TwoLevel.pdf",
+      "learn": "Compare allocation by normalized resource share with a count of running jobs."
+    },
+    "mill_ray_resources": {
+      "title": "Ray · Logical and physical resources",
+      "type": "runtime documentation",
+      "url": "https://docs.ray.io/en/latest/ray-core/scheduling/resources.html",
+      "learn": "Name the declared quantities used for admission and explain how physical usage would be measured."
+    },
+    "mill_ray_groups": {
+      "title": "Ray · Placement groups",
+      "type": "runtime documentation",
+      "url": "https://docs.ray.io/en/latest/ray-core/scheduling/placement-group.html",
+      "learn": "Place each bundle on one node and check whether all can be reserved together under strict spreading."
+    },
+    "mill_ray_scale": {
+      "title": "Anyscale · Scaling Ray for AI workloads to 10k node clusters",
+      "type": "engineering blog",
+      "url": "https://www.anyscale.com/blog/how-we-scaled-ray-from-batch-inference-to-10000-node-training-clusters",
+      "learn": "Trace where group placement and later task dispatch need different coordination at scale."
     }
   },
   "units": [
@@ -3255,7 +3285,8 @@
         "kamen_coop",
         "kamen_course",
         "kamen_talk",
-        "guild_scipy"
+        "guild_scipy",
+        "mill_ray_groups"
       ],
       "labs": [
         {
@@ -3302,6 +3333,10 @@
           "url": "kamen.html#exchange",
           "title": "Staff the festival stalls at Kitsune Mask Exchange",
           "primary": true
+        },
+        {
+          "url": "mizuwa.html#mill",
+          "title": "Find two real benches for a coordinated worker pair"
         }
       ],
       "reading": {
@@ -3633,7 +3668,12 @@
         "moonclock_k6",
         "moonclock_wrk2",
         "moonclock_talk",
-        "moonclock_mlperf"
+        "moonclock_mlperf",
+        "mill_drf",
+        "mill_course",
+        "mill_ray_resources",
+        "mill_ray_groups",
+        "mill_ray_scale"
       ],
       "reading": {
         "source": "pagedattention",
@@ -3664,6 +3704,11 @@
         {
           "title": "Find the missing wait on the Moonclock Mail Train",
           "url": "midway.html#moonclock",
+          "primary": true
+        },
+        {
+          "url": "mizuwa.html#mill",
+          "title": "Run the waterwheel and place Kappa’s worker pair",
           "primary": true
         }
       ],

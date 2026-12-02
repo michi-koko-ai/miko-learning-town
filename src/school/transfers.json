@@ -438,5 +438,9 @@
   "kamen.html": {
     "problem": "Michi and Koko both want the fox stall. Giving it to the first cat strands Koko at a job worth only one point.",
     "transfer": "A harness can match one worker to each independent job using estimated benefits. Observe the completed work to check those estimates."
+  },
+  "mizuwa.html": {
+    "problem": "Four drying racks are open but Koko cannot start another stamp. Across the stream, a two-worker job also waits despite enough total free resources.",
+    "transfer": "A tool-serving runtime can prioritize workers by their resource shares, then check the individual nodes before reserving a distributed job."
   }
 }

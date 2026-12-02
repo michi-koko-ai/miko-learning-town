@@ -2780,5 +2780,15 @@
     "mechanism": "Subtract each stall price from its value. Bid on the best, raise its price by the gap to the runner-up plus a minimum increment, and requeue the previous holder.",
     "example": "Michi bids 1.25 for Fox. Koko raises its price to 8.25 and sends Michi back. Michi then takes Rabbit. The crew earns 17 instead of 10.",
     "transfer": "A harness can match one worker to each independent job using estimated benefits. Observe the completed work to check those estimates."
+  },
+  "mizuwa.html#mill": {
+    "name": "Mizuwa Paper Mill",
+    "area": "Sakura Bento Conveyor",
+    "level": 3,
+    "goal": "Schedule agent jobs across two limited resources and prove when a worker pair can start.",
+    "problem": "Four drying racks are open but Koko cannot start another stamp. Across the stream, a two-worker job also waits despite enough total free resources.",
+    "mechanism": "Compare each cat’s largest fraction of CPU or RAM before each bell. At the twin press, place each whole bundle on a distinct node and commit only when both fit.",
+    "example": "Michi holds 12/18 of RAM and Koko holds 6/9 of CPU. The shares tie. The wheel is full so the next job spends nothing.",
+    "transfer": "A tool-serving runtime can prioritize workers by their resource shares, then check the individual nodes before reserving a distributed job."
   }
 }

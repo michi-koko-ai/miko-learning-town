@@ -1,0 +1,27 @@
+Episode 132 · Mizuwa Paper Mill
+
+Learning goal
+A learner can explain why an assigned agent job still waits, compare two admission rules under a fixed deadline, reserve a pair of workers across separate nodes and design a weighted five-bell schedule that meets a delivery order.
+
+Design and checks
+- Morning shift. Match Ghodsi et al., Table 1. Koko, Michi, Michi, Koko, Michi start in order. The three sheets and two stamps use 9 CPU and 14 GB. Both cats hold two-thirds of their dominant resource. A sixth request is held.
+- Rain shift. Use identical capacity, demand and four bells. The strict alternating rule starts three jobs. The dominant-share rule starts four. A rejected offer consumes zero slots.
+- Twin prints. Under STRICT_SPREAD the (3,3) and (1,1) bundles cannot fit East (4,1) and West (1,4). The probe borrows all free slots while the first request waits. Returning three East racks admits the pair. Either worker may be dispatched first. Releasing the group returns its slots. A mirrored night order checks transfer.
+- Festival charter. Enumerate two voucher options and three weights. Only the RAM voucher and Michi weight 3 start four sheets and one stamp in five bells. Equal priority at bell five goes to Koko. Each replay keeps a receipt and explains shortages.
+- Native reference. Ray 2.49.2 ran two local nodes on loopback. The downloadable program got the group-ready reference before submitting either worker. It waited for the West proof receipt before submitting the East crane worker. The browser uses a local scheduling model. Ray supplies the independent placement experiment. The paper supplies the morning dispatch trace.
+- Engine. Checked each possible seating, rejection without state mutation and resource conservation over all 625 node-capacity combinations with each coordinate between zero and four.
+- Browser. Desktop keyboard and drag, phone touch, wrong turns, quota decisions, rejected seating, individual worker dispatch, both crossed benches, returned resources, weighted replays, persistence, article, download, street stamp and return paths were exercised. Gameplay screenshots and the H.264 film are in this directory.
+
+Executed locally
+python3 build.py
+python3 proof/quality.py
+node proof/compass-order.mjs
+node proof/mizuwa-engine.mjs
+ruff check --isolated --no-cache dist/examples/mizuwa_ray.py
+Python 3.11 / Ray 2.49.2 · dist/examples/mizuwa_ray.py
+node proof/mizuwa.cjs
+node proof/first-look.cjs --live
+node proof/school.cjs --live
+node proof/streets.cjs --live
+node proof/mask-exchange.cjs --live
+Browser inventory · all 306 listed lesson destinations, goals, worked examples and return tickets.
