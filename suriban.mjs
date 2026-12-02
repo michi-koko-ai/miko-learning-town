@@ -632,7 +632,8 @@ function move(cmd) {
       $("next").querySelector("button")
     )?.focus({ preventScroll: true });
 }
-document.querySelector(".poster .start").addEventListener("click", (e) => {
+const startButton = $("start-press") || document.querySelector(".poster .start");
+startButton.addEventListener("click", (e) => {
   e.preventDefault();
   $("press").scrollIntoView({ block: "start" });
   $("mission").focus({ preventScroll: true });
@@ -661,3 +662,5 @@ window.addEventListener("storage", (e) => {
 });
 loadSaved();
 render();
+startButton.textContent = "Lift the first print ↓";
+startButton.disabled = false;
