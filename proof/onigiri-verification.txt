@@ -18,3 +18,10 @@ PASS 1120 × 820 keyboard and 375 × 812 touch. Started in town, opened the pock
 PASS reload of the earned shift and custom workshop order. Exported the PDDL domain, problem and completed trip and replayed every receipt frame in Python using the files served to the browser. Audited an unrealizable relaxed route with equal optimal lengths and a four-step co-located route that also worked in the real train. Verified no page or first-party HTTP errors on either playthrough.
 PASS full local school, streets, first look, first turn, parcel desk and Komorebi suites, plus 327 lesson door destinations, examples, course return tickets and 78 core study stops.
 Five screenshots per viewport and a 1120 × 820 H.264 walkthrough (13.16 s) accompany the game. Checked the map, characters, wrong move and workshop comparison visually. Language-model requests and the guest’s changed slip are authored fixtures. The state updates, search, and plan checking actually execute.
+
+Public acceptance · 2026-12-02
+Source release 5dc43a18208ec8e54b32452a6ae84c87c93eff7a
+GitHub Pages build 97723c4210d41d21100526a2647e9d7445d69378
+Source dist and Pages tree eb4f2a74eabb788e2de6d36840d7a478ee46e062
+PASS All 23 published files changed in this release matched the tested SHA-256 hashes.
+PASS Eight hosted suites: Onigiri, 327 lesson door destinations, parcel desk, school (78 core stops), streets, first look, first turn and Komorebi. Desktop and mobile both passed the five shifts, Koko’s station hints, both custom timetable comparisons and replay of the browser’s trip in the downloaded Pyperplan reader with the downloaded domain and problem. GitHub reports the repository as PUBLIC.
