@@ -257,6 +257,11 @@
     if (focus) pane.querySelector(focus)?.focus({ preventScroll: true });
   }
   function load() {
+    const burrow = new URL('shiori.html', location.href);
+    burrow.search = location.search;
+    burrow.searchParams.set('from', 'stacks');
+    burrow.searchParams.set('room', location.hash.slice(1));
+    document.getElementById('burrow-steps').href = burrow.href;
     const [k, v] = location.hash.slice(1).split('/');
     if (!Object.hasOwn(book, k)) {
       id = '';

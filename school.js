@@ -386,6 +386,7 @@
           '</ol><div class="assessment"><b>Prove you understand</b><p>' +
           esc(u.mastery) +
           '</p>' +
+          (u.registerPractice ? '<a class="subcta" href="' + esc(u.registerPractice) + '">Read a case with Shiori and decide when the agent can answer →</a> ' : '') +
           (u.harnessPractice ? '<a class="subcta" href="#harness-window">Repair the clockwork till with three harness lenses →</a> ' : '') +
           (u.streetPractice ? '<a class="subcta" href="' + esc(u.streetPractice.url) + '">' + esc(u.streetPractice.title) + ' →</a> ' : '') +
           (u.labs || []).map(lab => '<a class="subcta" href="' + esc(lab.studyUrl || lab.url) + '">' + esc(lab.title) + ' →</a>').join(' ') +
@@ -450,7 +451,7 @@
       navTitle('first-agent');
       document.title = 'Michi’s clockwork till · Miko Learning Town';
       root.innerHTML = '<p role="status">Opening the bakery till…</p>';
-      import('./till-window.mjs?v=115').then(({showTill}) => {
+      import('./till-window.mjs?v=125').then(({showTill}) => {
         if (route !== 'harness-window') return;
         closeTill?.();
         closeTill = showTill(root);
