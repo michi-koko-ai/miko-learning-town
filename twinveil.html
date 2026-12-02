@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#302b42" />
+    <title>Firefly Noren Inn · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="twinveil.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=118"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="twinveil.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"
+        ><img src="assets/paw.png" alt="" /> Miko Town</a
+      >
+      <nav>
+        <a href="school.html#unit/route-05">Memory course</a
+        ><a href="field-note-118.html">Innkeeper’s letter</a>
+      </nav>
+    </header>
+    <main>
+      <section class="welcome">
+        <img
+          class="illustration"
+          src="assets/noren-inn.webp"
+          alt="Two matching plum curtains hang in a firefly-lit inn where Michi and Koko carry a paper charm."
+        />
+        <div>
+          <p class="over">Bakery Lane · Lantern lodging</p>
+          <h1>Firefly Noren Inn</h1>
+          <p>
+            <strong>Your problem</strong> Michi waits behind one of two matching
+            curtains. The firefly points the way at the entrance, then
+            disappears.
+          </p>
+          <p>
+            <strong>You’ll learn</strong> what an agent needs to remember when
+            its next observation leaves out a clue. Upstairs, even the fireflies
+            sometimes get it wrong.
+          </p>
+          <a class="button gold" id="check-in" href="#play"
+            >Walk in with Koko ↓</a
+          >
+        </div>
+      </section>
+      <section id="play" tabindex="-1" aria-label="Play the inn">
+        <nav class="floors" aria-label="Inn floors">
+          <button data-floor="0">Paper pocket</button
+          ><button data-floor="1">Moth loft</button
+          ><button data-floor="2">Keeper’s ledger</button>
+        </nav>
+        <section class="chamber">
+          <div class="chamber-head">
+            <p class="over" id="level"></p>
+            <span id="seals"></span>
+          </div>
+          <h2 id="room-title"></h2>
+          <p id="task"></p>
+          <div id="view"></div>
+          <p class="response" id="notice" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+      <section class="flow">
+        <p class="over">From the inn to a real agent</p>
+        <h2>What crosses the curtain?</h2>
+        <ol>
+          <li><b>Observe</b> A lookup returns “Ferry desk.”</li>
+          <li>
+            <b>Remember</b> The harness saves the desk in this order’s state.
+          </li>
+          <li>
+            <b>Resume</b> The runtime supplies the saved desk on the next turn.
+          </li>
+          <li><b>Act</b> The model can propose the right delivery tool.</li>
+        </ol>
+        <p>
+          If a later tool result says only “parcel ready,” both desks look alike
+          again. The saved desk still belongs to this order. A new order starts
+          with an empty pocket. Here you wire a programmed controller so you can
+          see exactly how its stored clue changes the door it opens.
+        </p>
+        <div class="footlinks">
+          <a href="field-note-118.html">Worked example and papers →</a
+          ><a href="examples/noren-memory.mjs" download
+            >Download the simulator</a
+          ><a href="walk.html">Return to the streets</a>
+        </div>
+      </section>
+      <aside data-lesson-guide></aside>
+    </main>
+  </body>
+</html>
