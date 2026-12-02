@@ -16,3 +16,11 @@ PASS Chromium desktop (1120 × 820, keyboard) and phone (375 × 812, touch). Ent
 PASS thirteen local regression suites, including the 334-destination door survey, Koyomi, Toki, Tegami loading, night watch, Yomichi cavern, parcel desk, school, streets, first look, first turn, breakfast and Tegami. No door survey retries.
 PASS Prettier on the HTML, CSS, two JavaScript modules and two test scripts. Node syntax checks and Git whitespace check passed.
 Visual artifacts include eight screenshots and a 15.40-second desktop gameplay clip. The print shop is an original generated anime-style painting with separate interactive cat sprites, paper impressions, moths and earned lanterns.
+
+Public acceptance, 2 December 2026
+Source release aa8cf767cd4a89901d2960eb365598b23476f435
+Pages release 7fc87a5ad758f75cec5d076eeac36401ea3b8299
+GitHub Pages reported built for that commit. All 19 changed public files matched SHA-256 digests of their tested counterparts. The Pages tree was identical to the source dist tree.
+All 15 hosted browser suites passed: Utsushi, Koyomi, Toki, delayed Tegami boot, Yomichi night watch, Yomichi lantern cavern, breakfast order, Tegami, town door survey, parcel desk, school, streets, first look, first turn and Onigiri.
+1120-pixel keyboard and 375-pixel touch playthroughs passed, including source clippings, verified service, saved state, actual downloaded files, successful native replay, rejected tampering, course entry and street return. The school verified 78 core stops and 13 units across four tiers.
+334 public lesson destinations passed. One initial request for washi-vectors.json returned HTTP 503. Its subsequent full visit passed, including the example, study-unit link and return ticket. Every successful visit had zero first-party browser and HTTP errors.
