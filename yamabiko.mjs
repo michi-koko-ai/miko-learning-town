@@ -599,7 +599,7 @@ function draw(focus = false) {
           "go",
         )
       : "") +
-    (g.seals[3] ? '<span class="medal">✦ Copper Moon Bell earned</span>' : "") +
+    (g.seals[3] ? '<span class="medal">✦ Copper Moon Bell earned</span> <a href="walk.html#at/suzuri.html%23loft">Carry the recipe to Suzuri Ink Loft →</a>' : "") +
     (count
       ? select(
           "visit",
