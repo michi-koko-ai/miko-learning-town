@@ -5520,6 +5520,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Serving'], 'kingyo.html#lanterns', () => has(raw('miko-kingyo-pavilion-v1')?.seals, 'storm'));
     add('Mikoshi Ribbon Guild', 'Allocate one job per worker using capability bids', 'Mikoshi Ribbon Guild', 1,
       ['Harnesses', 'Planning'], 'mikoshi.html#hall', () => has(raw('miko-mikoshi-guild-v1')?.seals, 'crew'));
+    add('Kitsune Mask Exchange', 'Use a price and a waiting queue to assign one job per agent', 'Mikoshi Ribbon Guild', 2,
+      ['Harnesses', 'Planning'], 'kamen.html#exchange', () => raw('miko-mask-exchange-v1/moon') === true);
     add('Mikoshi Clock Tower', 'Compare total labor, last arrival and observed completion', 'Mikoshi Ribbon Guild', 3,
       ['Planning', 'Evaluation'], 'mikoshi.html#bells', () => has(raw('miko-mikoshi-guild-v1')?.seals, 'rain'));
     add('Inari Mask Atelier', 'Carry a missing pickup choice between a tool and its guest', 'Inari Mask Atelier', 0,

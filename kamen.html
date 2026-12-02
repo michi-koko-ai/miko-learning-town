@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#392e3d" />
+    <title>Kitsune Mask Exchange · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Teach a team of agents to share festival jobs. Bid with Michi and Koko, break a tanuki’s price loop and earn a moon seal."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="kamen.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=131"></script>
+    <script defer src="school-brief.js?v=130b"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="kamen.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#counter">Skip to bidding</a>
+    <header>
+      <nav>
+        <a href="walk.html#at/kamen.html%23exchange">🐾 Town street</a
+        ><a href="mikoshi.html#hall">Ribbon Guild</a
+        ><a data-study-return id="unit" href="school.html#unit/route-08"
+          >Study route</a
+        >
+      </nav>
+    </header>
+    <main id="exchange">
+      <section class="shop">
+        <div class="sign">
+          <p class="stamp">Festival market · Multi-agent coordination</p>
+          <h1>Kitsune Mask Exchange</h1>
+          <p>
+            Two cats want the fox stall. The rabbit stall needs a keeper, too.
+            Ring the bell and help Michi and Koko work out who should go where.
+          </p>
+          <p>
+            <b>You’ll learn to assign one job per agent.</b> Read what each job
+            is worth, adjust its price when two helpers want it, then check what
+            the whole team earns.
+          </p>
+          <a class="go" href="#counter">Take the bidding fan ↓</a>
+        </div>
+        <img
+          src="assets/mask-exchange.webp"
+          width="1200"
+          height="800"
+          alt="Michi and Koko raise painted fans beside Pip under three glowing festival masks."
+        />
+      </section>
+      <section class="blueprint">
+        <h2>Where does this fit in an agent?</h2>
+        <p>
+          A support agent can look up a parcel and choose its next action from
+          the result. Its <b>model</b> proposes an action. The
+          <b>harness</b> checks the proposal, calls an allowed tool and returns
+          its observation. The <b>runtime</b> runs those steps and keeps track
+          of the case. When several helpers share jobs, their harness also needs
+          an assignment rule.
+        </p>
+        <ol class="flow" aria-label="Assignment flow">
+          <li>Workers estimate value</li>
+          <li>Harness awards jobs</li>
+          <li>Workers use tools</li>
+          <li>Runtime records results</li>
+        </ol>
+        <p>
+          Here the estimates are printed on cards. You operate the award rule.
+          Later, the Ribbon Guild lets you check actual completion times.
+          <a href="walk.html?lesson=first-shift"
+            >New to agents? Play Koko’s first shift.</a
+          >
+        </p>
+      </section>
+      <section id="counter" aria-labelledby="board-title">
+        <div class="heading">
+          <div>
+            <p class="stamp">Michi’s bidding counter</p>
+            <h2 id="board-title">Night market</h2>
+          </div>
+          <label
+            >Festival round<select id="stage">
+              <option value="lantern">1 · Two cats, one fox</option>
+              <option value="echo">2 · Echo Tanuki</option>
+              <option value="moon">3 · Moonseal trial</option>
+              <option value="free">Free play · Change the crew</option>
+            </select></label
+          >
+        </div>
+        <p id="mission"></p>
+        <div id="controls"></div>
+        <div class="hud"><span id="bell"></span><span id="queue"></span></div>
+        <div id="board"></div>
+        <div id="turn"></div>
+        <p id="feedback" role="status" aria-live="polite"></p>
+        <div id="actions"></div>
+        <section id="result"></section>
+        <details>
+          <summary>Open the bid ledger</summary>
+          <ol id="ledger"></ol>
+        </details>
+        <p id="pouch" aria-label="Reward pouch"></p>
+      </section>
+      <div data-lesson-guide></div>
+      <footer>
+        <a href="field-note-131.html">Read the market letter &amp; sources</a
+        ><a href="examples/mask-exchange.mjs" download
+          >Take home the auction engine</a
+        ><a href="mask-exchange-runs.json">Inspect the solver receipts</a>
+      </footer>
+    </main>
+  </body>
+</html>

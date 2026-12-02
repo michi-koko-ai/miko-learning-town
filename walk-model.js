@@ -201,6 +201,7 @@ const WalkTown = (() => {
     'katazome.html#vault': 'Will the archived slip still mean five minutes?',
     'kingyo.html#pond': 'What happens when a tool sends six updates to a two-place pond?',
     'kingyo.html#lanterns': 'Which lantern proves the sink acknowledged the receipt?',
+    'kamen.html#exchange': 'What happens when two agents bid for the same job?',
     'mikoshi.html#hall': 'Can three workers cover all three festival jobs this shift?',
     'mikoshi.html#bells': 'Which award opens the parade gates earliest?',
     'inari.html#counter': 'Who knows where the festival guest wants to collect a fox mask?',

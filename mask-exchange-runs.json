@@ -1,0 +1,2089 @@
+{
+  "solver": "scipy.optimize.linear_sum_assignment",
+  "version": "1.15.3",
+  "binaryMarkets": 512,
+  "cases": {
+    "lantern": [
+      {
+        "order": [
+          0,
+          1
+        ],
+        "epsilonQ": 0,
+        "trace": [
+          [
+            0,
+            0,
+            4,
+            null
+          ],
+          [
+            1,
+            0,
+            32,
+            0
+          ],
+          [
+            0,
+            1,
+            28,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 17,
+        "optimum": 17
+      },
+      {
+        "order": [
+          0,
+          1
+        ],
+        "epsilonQ": 1,
+        "trace": [
+          [
+            0,
+            0,
+            5,
+            null
+          ],
+          [
+            1,
+            0,
+            33,
+            0
+          ],
+          [
+            0,
+            1,
+            30,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 17,
+        "optimum": 17
+      },
+      {
+        "order": [
+          0,
+          1
+        ],
+        "epsilonQ": 4,
+        "trace": [
+          [
+            0,
+            0,
+            8,
+            null
+          ],
+          [
+            1,
+            0,
+            36,
+            0
+          ],
+          [
+            0,
+            1,
+            36,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 17,
+        "optimum": 17
+      },
+      {
+        "order": [
+          0,
+          1
+        ],
+        "epsilonQ": 12,
+        "trace": [
+          [
+            0,
+            0,
+            16,
+            null
+          ],
+          [
+            1,
+            0,
+            44,
+            0
+          ],
+          [
+            0,
+            1,
+            52,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 17,
+        "optimum": 17
+      },
+      {
+        "order": [
+          1,
+          0
+        ],
+        "epsilonQ": 0,
+        "trace": [
+          [
+            1,
+            0,
+            32,
+            null
+          ],
+          [
+            0,
+            1,
+            28,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 17,
+        "optimum": 17
+      },
+      {
+        "order": [
+          1,
+          0
+        ],
+        "epsilonQ": 1,
+        "trace": [
+          [
+            1,
+            0,
+            33,
+            null
+          ],
+          [
+            0,
+            1,
+            30,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 17,
+        "optimum": 17
+      },
+      {
+        "order": [
+          1,
+          0
+        ],
+        "epsilonQ": 4,
+        "trace": [
+          [
+            1,
+            0,
+            36,
+            null
+          ],
+          [
+            0,
+            1,
+            36,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 17,
+        "optimum": 17
+      },
+      {
+        "order": [
+          1,
+          0
+        ],
+        "epsilonQ": 12,
+        "trace": [
+          [
+            1,
+            0,
+            44,
+            null
+          ],
+          [
+            0,
+            1,
+            52,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 17,
+        "optimum": 17
+      }
+    ],
+    "echo": [
+      {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "epsilonQ": 0,
+        "trace": [
+          [
+            0,
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "cycle": [
+          1,
+          4
+        ],
+        "score": null,
+        "optimum": 2
+      },
+      {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "epsilonQ": 1,
+        "trace": [
+          [
+            0,
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            1,
+            2,
+            null
+          ],
+          [
+            2,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            1,
+            4,
+            1
+          ],
+          [
+            1,
+            0,
+            5,
+            2
+          ],
+          [
+            2,
+            1,
+            5,
+            0
+          ],
+          [
+            0,
+            2,
+            2,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "epsilonQ": 4,
+        "trace": [
+          [
+            0,
+            0,
+            4,
+            null
+          ],
+          [
+            1,
+            1,
+            8,
+            null
+          ],
+          [
+            2,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            2,
+            8,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "epsilonQ": 12,
+        "trace": [
+          [
+            0,
+            0,
+            12,
+            null
+          ],
+          [
+            1,
+            1,
+            16,
+            null
+          ],
+          [
+            2,
+            2,
+            20,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          0,
+          2,
+          1
+        ],
+        "epsilonQ": 0,
+        "trace": [
+          [
+            0,
+            0,
+            0,
+            null
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "cycle": [
+          1,
+          4
+        ],
+        "score": null,
+        "optimum": 2
+      },
+      {
+        "order": [
+          0,
+          2,
+          1
+        ],
+        "epsilonQ": 1,
+        "trace": [
+          [
+            0,
+            0,
+            1,
+            null
+          ],
+          [
+            2,
+            1,
+            2,
+            null
+          ],
+          [
+            1,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            1,
+            4,
+            2
+          ],
+          [
+            2,
+            0,
+            5,
+            1
+          ],
+          [
+            1,
+            1,
+            5,
+            0
+          ],
+          [
+            0,
+            2,
+            2,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          0,
+          2,
+          1
+        ],
+        "epsilonQ": 4,
+        "trace": [
+          [
+            0,
+            0,
+            4,
+            null
+          ],
+          [
+            2,
+            1,
+            8,
+            null
+          ],
+          [
+            1,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            2,
+            8,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          0,
+          2,
+          1
+        ],
+        "epsilonQ": 12,
+        "trace": [
+          [
+            0,
+            0,
+            12,
+            null
+          ],
+          [
+            2,
+            1,
+            16,
+            null
+          ],
+          [
+            1,
+            2,
+            20,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "epsilonQ": 0,
+        "trace": [
+          [
+            1,
+            0,
+            0,
+            null
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            2
+          ]
+        ],
+        "cycle": [
+          1,
+          4
+        ],
+        "score": null,
+        "optimum": 2
+      },
+      {
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "epsilonQ": 1,
+        "trace": [
+          [
+            1,
+            0,
+            1,
+            null
+          ],
+          [
+            0,
+            1,
+            2,
+            null
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            2
+          ],
+          [
+            2,
+            1,
+            5,
+            1
+          ],
+          [
+            1,
+            2,
+            2,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "epsilonQ": 4,
+        "trace": [
+          [
+            1,
+            0,
+            4,
+            null
+          ],
+          [
+            0,
+            1,
+            8,
+            null
+          ],
+          [
+            2,
+            0,
+            8,
+            1
+          ],
+          [
+            1,
+            2,
+            8,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "epsilonQ": 12,
+        "trace": [
+          [
+            1,
+            0,
+            12,
+            null
+          ],
+          [
+            0,
+            1,
+            16,
+            null
+          ],
+          [
+            2,
+            2,
+            20,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "epsilonQ": 0,
+        "trace": [
+          [
+            1,
+            0,
+            0,
+            null
+          ],
+          [
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "cycle": [
+          1,
+          4
+        ],
+        "score": null,
+        "optimum": 2
+      },
+      {
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "epsilonQ": 1,
+        "trace": [
+          [
+            1,
+            0,
+            1,
+            null
+          ],
+          [
+            2,
+            1,
+            2,
+            null
+          ],
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            1,
+            4,
+            2
+          ],
+          [
+            2,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            1,
+            5,
+            1
+          ],
+          [
+            1,
+            2,
+            2,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "epsilonQ": 4,
+        "trace": [
+          [
+            1,
+            0,
+            4,
+            null
+          ],
+          [
+            2,
+            1,
+            8,
+            null
+          ],
+          [
+            0,
+            0,
+            8,
+            1
+          ],
+          [
+            1,
+            2,
+            8,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "epsilonQ": 12,
+        "trace": [
+          [
+            1,
+            0,
+            12,
+            null
+          ],
+          [
+            2,
+            1,
+            16,
+            null
+          ],
+          [
+            0,
+            2,
+            20,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "epsilonQ": 0,
+        "trace": [
+          [
+            2,
+            0,
+            0,
+            null
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            1
+          ]
+        ],
+        "cycle": [
+          1,
+          4
+        ],
+        "score": null,
+        "optimum": 2
+      },
+      {
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "epsilonQ": 1,
+        "trace": [
+          [
+            2,
+            0,
+            1,
+            null
+          ],
+          [
+            0,
+            1,
+            2,
+            null
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            1
+          ],
+          [
+            1,
+            1,
+            5,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "epsilonQ": 4,
+        "trace": [
+          [
+            2,
+            0,
+            4,
+            null
+          ],
+          [
+            0,
+            1,
+            8,
+            null
+          ],
+          [
+            1,
+            0,
+            8,
+            2
+          ],
+          [
+            2,
+            2,
+            8,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "epsilonQ": 12,
+        "trace": [
+          [
+            2,
+            0,
+            12,
+            null
+          ],
+          [
+            0,
+            1,
+            16,
+            null
+          ],
+          [
+            1,
+            2,
+            20,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          2,
+          1,
+          0
+        ],
+        "epsilonQ": 0,
+        "trace": [
+          [
+            2,
+            0,
+            0,
+            null
+          ],
+          [
+            1,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ]
+        ],
+        "cycle": [
+          1,
+          4
+        ],
+        "score": null,
+        "optimum": 2
+      },
+      {
+        "order": [
+          2,
+          1,
+          0
+        ],
+        "epsilonQ": 1,
+        "trace": [
+          [
+            2,
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            1,
+            2,
+            null
+          ],
+          [
+            0,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            1,
+            4,
+            1
+          ],
+          [
+            1,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            1,
+            5,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          2,
+          1,
+          0
+        ],
+        "epsilonQ": 4,
+        "trace": [
+          [
+            2,
+            0,
+            4,
+            null
+          ],
+          [
+            1,
+            1,
+            8,
+            null
+          ],
+          [
+            0,
+            0,
+            8,
+            2
+          ],
+          [
+            2,
+            2,
+            8,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      },
+      {
+        "order": [
+          2,
+          1,
+          0
+        ],
+        "epsilonQ": 12,
+        "trace": [
+          [
+            2,
+            0,
+            12,
+            null
+          ],
+          [
+            1,
+            1,
+            16,
+            null
+          ],
+          [
+            0,
+            2,
+            20,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 2,
+        "optimum": 2
+      }
+    ],
+    "moon": [
+      {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "epsilonQ": 0,
+        "trace": [
+          [
+            0,
+            1,
+            4,
+            null
+          ],
+          [
+            1,
+            1,
+            4,
+            0
+          ],
+          [
+            2,
+            2,
+            12,
+            null
+          ],
+          [
+            0,
+            1,
+            8,
+            1
+          ],
+          [
+            1,
+            1,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "epsilonQ": 1,
+        "trace": [
+          [
+            0,
+            1,
+            5,
+            null
+          ],
+          [
+            1,
+            2,
+            2,
+            null
+          ],
+          [
+            2,
+            2,
+            14,
+            1
+          ],
+          [
+            1,
+            1,
+            13,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "epsilonQ": 4,
+        "trace": [
+          [
+            0,
+            1,
+            8,
+            null
+          ],
+          [
+            1,
+            2,
+            8,
+            null
+          ],
+          [
+            2,
+            2,
+            20,
+            1
+          ],
+          [
+            1,
+            1,
+            16,
+            0
+          ],
+          [
+            0,
+            0,
+            12,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "epsilonQ": 12,
+        "trace": [
+          [
+            0,
+            1,
+            16,
+            null
+          ],
+          [
+            1,
+            2,
+            20,
+            null
+          ],
+          [
+            2,
+            0,
+            12,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 15,
+        "optimum": 19
+      },
+      {
+        "order": [
+          0,
+          2,
+          1
+        ],
+        "epsilonQ": 0,
+        "trace": [
+          [
+            0,
+            1,
+            4,
+            null
+          ],
+          [
+            2,
+            2,
+            12,
+            null
+          ],
+          [
+            1,
+            1,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          0,
+          2,
+          1
+        ],
+        "epsilonQ": 1,
+        "trace": [
+          [
+            0,
+            1,
+            5,
+            null
+          ],
+          [
+            2,
+            2,
+            14,
+            null
+          ],
+          [
+            1,
+            1,
+            13,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          0,
+          2,
+          1
+        ],
+        "epsilonQ": 4,
+        "trace": [
+          [
+            0,
+            1,
+            8,
+            null
+          ],
+          [
+            2,
+            2,
+            20,
+            null
+          ],
+          [
+            1,
+            1,
+            16,
+            0
+          ],
+          [
+            0,
+            0,
+            12,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          0,
+          2,
+          1
+        ],
+        "epsilonQ": 12,
+        "trace": [
+          [
+            0,
+            1,
+            16,
+            null
+          ],
+          [
+            2,
+            2,
+            32,
+            null
+          ],
+          [
+            1,
+            0,
+            16,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 18,
+        "optimum": 19
+      },
+      {
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "epsilonQ": 0,
+        "trace": [
+          [
+            1,
+            1,
+            4,
+            null
+          ],
+          [
+            0,
+            1,
+            4,
+            1
+          ],
+          [
+            2,
+            2,
+            12,
+            null
+          ],
+          [
+            1,
+            1,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "epsilonQ": 1,
+        "trace": [
+          [
+            1,
+            1,
+            5,
+            null
+          ],
+          [
+            0,
+            2,
+            2,
+            null
+          ],
+          [
+            2,
+            2,
+            14,
+            0
+          ],
+          [
+            0,
+            1,
+            9,
+            1
+          ],
+          [
+            1,
+            1,
+            13,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "epsilonQ": 4,
+        "trace": [
+          [
+            1,
+            1,
+            8,
+            null
+          ],
+          [
+            0,
+            2,
+            8,
+            null
+          ],
+          [
+            2,
+            2,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          1,
+          0,
+          2
+        ],
+        "epsilonQ": 12,
+        "trace": [
+          [
+            1,
+            1,
+            16,
+            null
+          ],
+          [
+            0,
+            2,
+            16,
+            null
+          ],
+          [
+            2,
+            2,
+            32,
+            0
+          ],
+          [
+            0,
+            0,
+            20,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "epsilonQ": 0,
+        "trace": [
+          [
+            1,
+            1,
+            4,
+            null
+          ],
+          [
+            2,
+            2,
+            12,
+            null
+          ],
+          [
+            0,
+            1,
+            8,
+            1
+          ],
+          [
+            1,
+            1,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "epsilonQ": 1,
+        "trace": [
+          [
+            1,
+            1,
+            5,
+            null
+          ],
+          [
+            2,
+            2,
+            14,
+            null
+          ],
+          [
+            0,
+            1,
+            9,
+            1
+          ],
+          [
+            1,
+            1,
+            13,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "epsilonQ": 4,
+        "trace": [
+          [
+            1,
+            1,
+            8,
+            null
+          ],
+          [
+            2,
+            2,
+            20,
+            null
+          ],
+          [
+            0,
+            0,
+            4,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "epsilonQ": 12,
+        "trace": [
+          [
+            1,
+            1,
+            16,
+            null
+          ],
+          [
+            2,
+            2,
+            32,
+            null
+          ],
+          [
+            0,
+            0,
+            20,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "epsilonQ": 0,
+        "trace": [
+          [
+            2,
+            2,
+            8,
+            null
+          ],
+          [
+            0,
+            1,
+            8,
+            null
+          ],
+          [
+            1,
+            1,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "epsilonQ": 1,
+        "trace": [
+          [
+            2,
+            2,
+            9,
+            null
+          ],
+          [
+            0,
+            1,
+            9,
+            null
+          ],
+          [
+            1,
+            1,
+            13,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "epsilonQ": 4,
+        "trace": [
+          [
+            2,
+            2,
+            12,
+            null
+          ],
+          [
+            0,
+            1,
+            12,
+            null
+          ],
+          [
+            1,
+            0,
+            4,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 18,
+        "optimum": 19
+      },
+      {
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "epsilonQ": 12,
+        "trace": [
+          [
+            2,
+            2,
+            20,
+            null
+          ],
+          [
+            0,
+            1,
+            20,
+            null
+          ],
+          [
+            1,
+            0,
+            20,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 18,
+        "optimum": 19
+      },
+      {
+        "order": [
+          2,
+          1,
+          0
+        ],
+        "epsilonQ": 0,
+        "trace": [
+          [
+            2,
+            2,
+            8,
+            null
+          ],
+          [
+            1,
+            1,
+            12,
+            null
+          ],
+          [
+            0,
+            0,
+            4,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          2,
+          1,
+          0
+        ],
+        "epsilonQ": 1,
+        "trace": [
+          [
+            2,
+            2,
+            9,
+            null
+          ],
+          [
+            1,
+            1,
+            13,
+            null
+          ],
+          [
+            0,
+            0,
+            6,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          2,
+          1,
+          0
+        ],
+        "epsilonQ": 4,
+        "trace": [
+          [
+            2,
+            2,
+            12,
+            null
+          ],
+          [
+            1,
+            1,
+            16,
+            null
+          ],
+          [
+            0,
+            0,
+            12,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      },
+      {
+        "order": [
+          2,
+          1,
+          0
+        ],
+        "epsilonQ": 12,
+        "trace": [
+          [
+            2,
+            2,
+            20,
+            null
+          ],
+          [
+            1,
+            1,
+            24,
+            null
+          ],
+          [
+            0,
+            0,
+            28,
+            null
+          ]
+        ],
+        "cycle": null,
+        "score": 19,
+        "optimum": 19
+      }
+    ]
+  }
+}
