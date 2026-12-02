@@ -265,7 +265,4 @@ document.addEventListener("click", (event) => {
 });
 for (const id of ["age", "weather"])
   $(id).addEventListener("input", () => record(id, Number($(id).value)));
-const study = new URLSearchParams(location.search).get("study");
-if (window.SchoolGuides?.routes[study]?.labs.includes("asagao.html#nursery"))
-  $("unit").href = "school.html#unit/" + study;
 render();
