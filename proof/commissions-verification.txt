@@ -1,0 +1,9 @@
+Michi and Koko’s school request counter — verification
+
+The build, repository quality check and node --check on the school, commission and return-ticket scripts passed. The browser used TOWN_URL at the local test server and Playwright through NODE_PATH. Run node proof/commissions.cjs to capture a playthrough, or add --live to verify an already hosted site without rewriting the evidence.
+
+At 1120 × 820 with the keyboard and 375 × 812 with touch, each playthrough entered from Bakery Lane, reached all three jobs, rejected reads of another ticket and inspected six permitted tool observations. For every ticket the test tried an unsupported decision, checked feedback and then stamped the supported decision. The receipt and its structured fields survived reload. Each job awarded a different charm after two tickets. Replaying a ticket cleared its current observation and preserved its earned charm.
+
+All twelve study links reached a game and returned to the correct commission on desktop. The phone covered one game return per job. A separate test disabled browser storage and kept the active observation in memory while the learner switched jobs. Players take the model’s role. The records, permission checks and decisions run locally. No external model, parcel system or source repository is contacted by the game.
+
+The local first-look, school and streets regressions also passed. They covered the four opening definitions, two initial tool outcomes, all 13 units and 78 core stops, the walkable town and the six-floor dungeon. The field letter includes a five-step selectable diagram. Fourteen screenshots and the 20.84-second H.264 recording show the desktop and phone encounters.

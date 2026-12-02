@@ -74,42 +74,13 @@
       else a.removeAttribute('aria-current');
     });
   }
-  const useCases = {
-    support: [
-      'Customer support',
-      'A duplicate booking is reported. Read the two order records, ask which one the guest meant, then request an authorized correction and verify its receipt.',
-    ],
-    research: [
-      'Research',
-      'A reader asks whether the last ferry changed. Search current notices, compare dates and quote the matching notice. An agent can request more evidence when the notices disagree.',
-    ],
-    coding: [
-      'Coding',
-      'A test fails after a change. Inspect the failing case, propose a repair, run the tests and check the resulting diff before calling the task complete.',
-    ],
-  };
   function first() {
     navTitle('first-agent');
     document.title = 'Build your first AI agent · Miko Town';
     root.innerHTML =
       '<section class="hero"><div><p class="eyebrow">Bakery Lane · Beginner</p><h1>Build your first AI agent</h1><p>A language model can write “your bun is reserved.” Koko needs the bakery to actually hold one. Build the system that can tell the difference.</p><a class="cta" href="#workbench">Go to the bakery workbench ↓</a> <a class="cta" href="walk.html?lesson=breakfast">Play Koko’s breakfast order</a></div></section><section class="intro"><div><h2>What is an agent?</h2><p>An <strong>AI agent</strong> is a system that pursues a goal by choosing actions, observing their results and deciding its next step. A language model can propose those actions. The surrounding software turns proposals into checked operations.</p><p><strong>Why use one?</strong> A travel helper may need to ask about allergies, check a live menu, then adapt when a shop sells out. A fixed reminder can use a schedule. Rewriting a sign can take one model response.</p></div><aside><h3>Your first mission</h3><p>' +
       E.goal +
-      '</p><p><b>By the end</b> you can name the parts, trace a tool call, and prove what happened after an interruption.</p><small>No programming background needed for the game. The downloadable Python version uses the same bakery case.</small></aside></section><section class="panel"><h2>What problems can an agent solve?</h2><div class="choices" aria-label="Real-world examples">' +
-      Object.entries(useCases)
-        .map(
-          ([k, c]) =>
-            '<button data-case="' +
-            k +
-            '" aria-pressed="' +
-            (k === 'support') +
-            '">' +
-            c[0] +
-            '</button>',
-        )
-        .join('') +
-      '</div><p id="case-text" class="feedback" role="status">' +
-      useCases.support[1] +
-      '</p></section><section class="panel"><h2>See the whole system</h2><p>Follow one bakery request. Tool observations return to the model for another decision. The runtime supports the whole loop, including recovery if the worker stops. Select a step to see it happen.</p><div class="flowstrip" aria-label="Agent request flow">' +
+      '</p><p><b>By the end</b> you can name the parts, trace a tool call, and prove what happened after an interruption.</p><small>No programming background needed for the game. The downloadable Python version uses the same bakery case.</small></aside></section><section id="commission" class="panel" aria-label="Playable real-world jobs"></section><section class="panel"><h2>See the whole system</h2><p>Follow one bakery request. Tool observations return to the model for another decision. The runtime supports the whole loop, including recovery if the worker stops. Select a step to see it happen.</p><div class="flowstrip" aria-label="Agent request flow">' +
       steps
         .map(([l], i) => '<button data-flow="' + i + '">' + (i + 1) + ' · ' + l + '</button>')
         .join('<span aria-hidden="true">→</span>') +
@@ -143,6 +114,7 @@
         )
         .join('') +
       '</div><p class="note">These roles can live in the same program. In a larger system the harness can run on workers backed by a queue, durable store and tool services.</p></section><section id="workbench" class="panel bench" aria-label="Playable agent workbench"></section><section class="panel"><h2>Take the agent out of town</h2><p>The bakery game uses a scripted model so you can repeat both branches. The Python example exposes the model as a replaceable function and uses SQLite for the actual stock and receipt. Run it with Python 3.</p><pre>python3 bakery_agent.py --case available\npython3 bakery_agent.py --case empty</pre><a class="subcta" href="examples/bakery_agent.py" download>Download the runnable agent</a> <a href="#path">Open the full study path →</a></section>';
+    SchoolCommissions.play(document.getElementById('commission'), route.split('/')[1]);
     flowText();
     bench();
   }
@@ -488,6 +460,8 @@
       return;
     }
     first();
+    if (route === 'commission' || route.startsWith('commission/'))
+      requestAnimationFrame(() => document.getElementById('commission')?.scrollIntoView());
     if (route === 'workbench')
       requestAnimationFrame(() =>
         document.getElementById('workbench')?.scrollIntoView({ block: 'start' }),
@@ -496,13 +470,6 @@
   root.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.case && useCases[b.dataset.case]) {
-      document.getElementById('case-text').textContent = useCases[b.dataset.case][1];
-      root
-        .querySelectorAll('[data-case]')
-        .forEach((el) => el.setAttribute('aria-pressed', String(el === b)));
-      return;
-    }
     if (b.dataset.flow !== undefined) {
       flow = Number(b.dataset.flow);
       flowText();

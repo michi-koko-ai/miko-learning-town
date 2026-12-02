@@ -1,0 +1,25 @@
+{
+  "example": "Today’s sticker says the parcel left the van. Change the scan and decide what Koko can do next.",
+  "stages": [
+    {
+      "label": "Goal",
+      "detail": "At 15:00 Koko needs a verified place and time to pick up her parcel."
+    },
+    {
+      "label": "Propose",
+      "detail": "The player takes the model’s role and proposes reading the case ticket."
+    },
+    {
+      "label": "Check",
+      "detail": "The harness checks the ticket ID. A request for another customer’s parcel is denied."
+    },
+    {
+      "label": "Observe",
+      "detail": "P17 names Willow Desk and its 18:00 closing time. P18 has no pickup desk."
+    },
+    {
+      "label": "Decide",
+      "detail": "Give directions on P17. Ask the carrier for the missing desk on P18."
+    }
+  ]
+}
