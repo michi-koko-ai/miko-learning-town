@@ -21,3 +21,11 @@ TOWN_URL=http://127.0.0.1:8329/ node proof/kogin.cjs
 PASS 1120 × 820 desktop keyboard and 375 × 812 touch. Open the workshop from the town through the pocket curriculum, repair by hand, inspect signed votes, make and break the cycle, find both stable ribbon outcomes, play all three order IDs and recover from wrong labels. Checked the signed order appears above label choices, the three-way distance tie is visible, the charm and custom fourth crest survive refresh, and the browser-exported record replays exactly using the simulator downloaded through the browser. Checked street return, both study-unit return targets, the field letter and first-party requests.
 PASS local regressions for the 325-door survey, school, streets, parcel desk, first look, first turn and Tenbin. The course suite covers all 78 core study stops.
 Five desktop and five phone screenshots plus the H.264 walkthrough are named kogin-* and kogin.mp4. Visual inspection included the restored quilt, reversed ribbon, distance comparison and signed order above the label press. The scripted model proposal and signed order fixtures run entirely in the browser.
+
+Public acceptance · 2026-12-02
+Source release 1b1e562bf3aa1217495568f8fc10a13167eac8b9
+GitHub Pages build 4df04b105ff34b657d5962ad2353711fe4169d9c
+Source dist and Pages tree 39592507b87ed1d97ef25475d28616558f7aaf1d
+PASS SHA-256 equality for all 21 changed files on the public site.
+PASS eight hosted suites: kogin, doors, parcel-desk, school, streets, first-look, first-turn and tenbin.
+PASS desktop and phone play, all 325 lesson destinations, all 78 core study stops, the current-order check, persisted fourth crest and exported replay in the Node simulator downloaded from the public site. GitHub reports the source repository as PUBLIC.
