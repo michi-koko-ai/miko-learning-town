@@ -305,4 +305,7 @@
   setup();
   save();
   reset();
+  el("intro-msg").textContent = "Choose the evidence you want to compare.";
+  el("words").disabled = false;
+  el("ledger").disabled = false;
 })();

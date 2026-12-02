@@ -7,7 +7,10 @@ The downloadable Python service used in-memory SQLite transactions. Sixteen comb
 
 Local browser evidence
 Played from the homepage through the bakery and street on a 1120-pixel desktop and a 375-pixel touch viewport. Each run verified the downloaded Python source bytes before executing the program and compared all 192 native captures. Players opened both ledgers, corrected a wrong pick, exercised nine grading decisions, distinguished a passing relation from two wrong outcomes, inspected both K17 receipt IDs after a duplicate charge and earned four lanterns. Each then spent three uninformative or insufficient probes, refilled the lantern, proved five different identities, restored the mask wall after a reload, and used the field letter, pocket study card, Nashi transfer and street returns.
-All 26 earlier browser suites passed locally. The door survey reached all 345 lesson destinations, study links, worked examples and return tickets on its first pass. Visual review included phone and desktop arrival, ledger and investigation screens. Eight screenshots and a 9.36-second recorded playthrough accompany this check.
+All 26 earlier browser suites passed locally. The door survey reached all 345 lesson destinations, study links, worked examples and return tickets on its first pass. Visual review included phone and desktop arrival, ledger and investigation screens. Eight screenshots and an 8.88-second recorded playthrough accompany this check.
 
 Quality
 python3 build.py, both school-engine checks (Node and Python), node --check, Ruff lint/format, Prettier and git diff --check passed. The five clerks are deterministic teaching agents. The exercise measures behaviors in a simulated shop.
+
+Slow-loading first visit
+A delayed game script exposed a lost early tap on the ledger button. The initial page now explains that the clerk is opening the records and keeps both controls disabled until the handlers are installed. The desktop and phone delay checks held the game script, inspected the loading screen, released it, and opened both ledgers on the first available activation. The no-JavaScript visitor followed the printed example. Both full playthroughs passed again.
