@@ -1,0 +1,17 @@
+Tsubame Courier Exchange, episode 145
+December 2, 2026
+
+Local acceptance
+
+python3 build.py, python3 proof/quality.py, node --check dist/tsubame.mjs and git diff --check passed. The study path includes 13 units, 78 core stops and 406 distinct source URLs. The town links the exchange from the beginner's completed register turn and from the planning and expert courses.
+
+node proof/tsubame-engine.mjs checked an independent integer-payoff oracle against every available action at 21,357 reachable decision states across 567 configured markets. Each individual reservation value satisfies the expected improvement equation. The static index and full planner match on independent markets. In the shared-ferry counterexample, the static index earns 8.5 and the conditional policy earns 10. All nine two-branch dispatch rules were tested. The six story receipts, rejection of repeat lookups, stable completed booking and equality stopping were checked. Both native example commands reproduced the policy race.
+
+proof/tsubame.cjs played the public-style build with keyboard and drag at 1120×820 and with touch at 375×812. The desktop player completed Koko’s first turn and followed its new courier job to the exact door. The phone player entered from the expert unit. Both reloaded a paid lookup, booked and retained the bakery offer after an empty lookup, changed tools after a toll increase, played both linked ferry crossings, corrected a two-branch dispatch rule from a mean of 3.5 to 10, earned and retained the Swallow Postmark, tested the adjustable market, downloaded the exact native module and operated the interactive four-step field-letter diagram. There were no first-party request failures or JavaScript errors in the passing game runs. Five screenshots per viewport and a 12.56-second H.264 gameplay recording at 1120×820 accompany this release.
+
+Local first-look, first-turn, school and streets browser suites passed. The full local door survey checked all 317 lesson destinations, purposes, worked examples and return links.
+
+Artwork
+The built-in image generation tool created the illustration in dist/assets/tsubame-counter.webp. The WebP is 1080×720. Generation prompt follows.
+
+Landscape Japanese storybook anime game illustration, hand painted gouache, midmorning at a tiny hillside courier exchange in Miko Learning Town. Michi, a fluffy calico cat with an orange scarf, and Koko, an expressive gray tabby with a green scarf, stand at the same wooden counter, both faces completely inside the frame. Koko keeps a plum-wrapped lunchbox and a cream booking ticket safe. Michi reaches for one of three sealed origami courier envelopes, marked only with simple bold pictograms of a swallow, a green leaf and a blue wave. A round sleepy tanuki with a little brass bell peeks around the far window. Behind them a miniature cable tram crosses a pink footbridge among paper lanterns and Japanese roofs. Focus on the cats' paws, envelopes and bell at the counter. Warm cream paper, teal panels, vermilion stamp accents, crisp expressive line, cozy and playful. Clean 3:2 composition for an illustrated game cover. No lettering, numbers, logos or UI.

@@ -2890,5 +2890,15 @@
     "mechanism": "Two attention heads connect the final cue to an earlier cue and its following prop. The harness checks the current show, seal and ticket before recording an effect.",
     "example": "Three unsigned Moon–Curtain pairs outweigh the sealed Moon–Bell pair in the model. The harness holds Curtain.",
     "transfer": "A support agent can infer a local tool nickname from examples. Its harness checks the registered tool and the caller’s permission before running it."
+  },
+  "tsubame.html#exchange": {
+    "name": "Tsubame Courier Exchange",
+    "area": "Tsubame Courier Exchange",
+    "level": 1,
+    "goal": "Choose when to pay for another tool call and when to book the best known offer.",
+    "problem": "Koko can already save five bells on delivery. Another courier might offer more, but opening its quote costs bells.",
+    "mechanism": "Compare the expected improvement with the lookup fee. Keep opened offers in the run record. When couriers share a ferry, update the remaining choices after each reply.",
+    "example": "The bakery guarantees five. Swallow costs two and offers fourteen or zero. Opening and keeping the better offer earns twelve or three net bells, averaging 7.5.",
+    "transfer": "A delivery assistant can compare the cost of quoting another carrier with the likely saving, keep the best confirmed offer and book once."
   }
 }

@@ -1,0 +1,21 @@
+{
+  "example": "Koko already has a delivery offer worth five bells. Should Michi spend two to open Swallow’s quote?",
+  "stages": [
+    {
+      "label": "Keep an offer",
+      "detail": "The bakery guarantees five. An opened offer stays available while Michi searches."
+    },
+    {
+      "label": "Pay to look",
+      "detail": "Swallow charges two and offers either fourteen or zero. Keep the larger of Swallow and the bakery."
+    },
+    {
+      "label": "Price the plan",
+      "detail": "The two equally likely net outcomes are twelve and three. Their mean is 7.5 bells, above the bakery’s five."
+    },
+    {
+      "label": "Change the next call",
+      "detail": "On the shared ferry the Swallow reply also identifies the 16-bell courier. Open Leaf after zero and Wave after one to earn 10 on both crossings."
+    }
+  ]
+}

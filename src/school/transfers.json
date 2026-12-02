@@ -482,5 +482,9 @@
   "kage.html": {
     "problem": "Yesterday Moon rang Bell. Today the director changes the score and a moth adds unsigned copies.",
     "transfer": "A support agent can infer a local tool nickname from examples. Its harness checks the registered tool and the caller’s permission before running it."
+  },
+  "tsubame.html": {
+    "problem": "Koko can already save five bells on delivery. Another courier might offer more, but opening its quote costs bells.",
+    "transfer": "A delivery assistant can compare the cost of quoting another carrier with the likely saving, keep the best confirmed offer and book once."
   }
 }

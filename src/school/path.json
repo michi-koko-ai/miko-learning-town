@@ -2519,6 +2519,36 @@
       "type": "lecture",
       "url": "https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/llmops/",
       "learn": "Compare evaluation metrics and track a deployed model’s behavior."
+    },
+    "tsubame_paper": {
+      "title": "Martin L. Weitzman · Optimal Search for the Best Alternative",
+      "type": "paper",
+      "url": "https://dspace.mit.edu/entities/publication/6eca68ca-2a67-4e4c-b2f3-797103523e50",
+      "learn": "Identify the cost, retained offer, independence assumption and stopping rule."
+    },
+    "tsubame_course": {
+      "title": "Thomas Kesselheim · Algorithms and Uncertainty, Lecture 12",
+      "type": "course notes",
+      "url": "https://www.thomas-kesselheim.de/lecturenotes/aau/lecturenotes12.pdf",
+      "learn": "Calculate a reservation value and work through the single-box example."
+    },
+    "tsubame_talk": {
+      "title": "Shuchi Chawla · Learning to Leverage Costly Information",
+      "type": "lecture",
+      "url": "https://simons.berkeley.edu/events/richard-m-karp-distinguished-lecture-pandoras-box-learning-leverage-costly-information",
+      "learn": "Compare independent search with a market where a reply changes the value of other lookups."
+    },
+    "tsubame_recording": {
+      "title": "Simons Institute · Pandora’s Box lecture recording",
+      "type": "talk",
+      "url": "https://www.youtube.com/watch?v=Rydudsc4jX8",
+      "learn": "Follow the distinction between paying for a prize and paying for information about the other choices."
+    },
+    "tsubame_tool_post": {
+      "title": "Anthropic · Introducing its guide to tool design",
+      "type": "public post",
+      "url": "https://x.com/AnthropicAI/status/1966236220868247701",
+      "learn": "Follow the engineering guide and choose metrics for the courier quote tools."
     }
   },
   "units": [
@@ -3394,7 +3424,12 @@
         "hf_decoding",
         "kaga_tot",
         "kaga_impl",
-        "kaga_lats"
+        "kaga_lats",
+        "tsubame_paper",
+        "tsubame_course",
+        "tsubame_talk",
+        "tsubame_recording",
+        "tsubame_tool_post"
       ],
       "reading": {
         "source": "react",
@@ -3435,6 +3470,10 @@
           "url": "kagaribi.html#steps",
           "title": "Carry candidate plans through Kagaribi Lantern Steps",
           "primary": true
+        },
+        {
+          "title": "Open courier quote envelopes and learn when to book",
+          "url": "tsubame.html#exchange"
         }
       ],
       "electives": [
@@ -4439,7 +4478,11 @@
         "kage_formation",
         "kage_heads",
         "kage_cs25",
-        "kage_talk"
+        "kage_talk",
+        "tsubame_paper",
+        "tsubame_course",
+        "tsubame_talk",
+        "tsubame_recording"
       ],
       "labs": [
         {
@@ -4494,6 +4537,10 @@
         {
           "title": "Train and flatten two attention heads at Kage-e Shadow Theatre",
           "url": "kage.html#stage"
+        },
+        {
+          "title": "Wire both branches of a conditional search policy at Tsubame Exchange",
+          "url": "tsubame.html#exchange"
         }
       ],
       "reading": {

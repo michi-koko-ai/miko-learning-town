@@ -226,6 +226,7 @@ const WalkTown = (() => {
     'yoru.html#quay': 'Can the keeper hear a work order still crossing the river?',
     'suriban.html#shop': 'Was this booking already in the rehearsal book?',
     'potting.html#bench': 'Can Michi sense which plant needs a drink?',
+    'tsubame.html#exchange': 'Which courier quote is worth a bell, and when should Koko book?',
     'kage.html#stage': 'Can Michi learn tonight’s new Moon cue, and should the harness play it?',
     'futaba.html#table': 'Who said Michi likes plum, and whose cup can you serve?',
     'omoide.html#inn': 'Does one rainy breakfast change a guest’s usual tea?',
