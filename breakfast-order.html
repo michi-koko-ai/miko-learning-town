@@ -8,6 +8,7 @@
     <link rel="icon" href="assets/paw.png" />
     <link rel="stylesheet" href="breakfast-order.css" />
     <script type="module" src="breakfast-order.mjs"></script>
+    <script type="module" src="bakery-blueprint.mjs"></script>
     <link rel="stylesheet" href="school-brief.css" />
     <script defer src="school-guides.js?v=157"></script>
     <script defer src="school-brief.js?v=142"></script>
@@ -26,10 +27,10 @@
         <h1>Koko’s breakfast order</h1>
         <p>
           <strong>You’ll learn what an AI agent is</strong> by building one that
-          can find an affordable bun on today’s tray. Yesterday’s menu might be wrong. The model proposes a lookup, the harness runs the tray tool, and the model uses the result to answer Koko. <a href="#parts">See how the parts fit together ↓</a>
+          can find an affordable bun on today’s tray. Yesterday’s menu might be wrong. The model proposes a lookup, the harness runs the tray tool, and the result tells Koko whether she can afford breakfast. <a href="#blueprint">Pack the four parts</a> · <a href="#parts">See the agent diagram ↓</a>
         </p>
       </div>
-      <section class="bench" aria-label="Play the bakery counter">
+      <section class="bench" id="order-counter" aria-label="Play the bakery counter">
         <div class="illustration">
           <img
             src="assets/bakery-agent-school.webp"
@@ -67,8 +68,58 @@
           >
         </div>
       </section>
+      <section class="apron-bench" id="blueprint" aria-labelledby="blueprint-title">
+        <p class="eyebrow">Beginner · Build an agent from its parts</p>
+        <h2 id="blueprint-title">Pack Michi’s apron</h2>
+        <p>
+          Koko has two coins. Yesterday’s plum bun cost one. Today’s price is missing.
+          Equip each part to find out whether she can buy breakfast.
+        </p>
+        <ol class="blueprint-path" aria-label="Build diagram">
+          <li>Goal</li>
+          <li>Model</li>
+          <li>Harness</li>
+          <li>Tool</li>
+          <li>Observation</li>
+          <li>Next turn</li>
+        </ol>
+        <div class="blueprint-play">
+          <label
+            >Today’s tray
+            <select id="bp-tray">
+              <option value="two">Plum bun · 2 coins</option>
+              <option value="three">Plum bun · 3 coins</option>
+              <option value="empty">Plum tray empty</option>
+            </select></label
+          >
+          <h3 id="bp-task" tabindex="-1">Which part proposes looking up a price?</h3>
+          <div id="bp-choices" class="blueprint-choices">
+            <button>Model</button><button>Harness</button><button>Tool</button
+            ><button>Runtime</button>
+          </div>
+          <p id="bp-answer" role="status"></p>
+          <ol id="bp-trace" aria-label="Your agent’s run"></ol>
+          <p id="bp-controls">
+            <button id="bp-shift" hidden>Change shifts and reopen the case</button>
+            <button id="bp-reset" hidden>Pack a new apron</button>
+          </p>
+        </div>
+        <p>
+          In a real inventory assistant, a model proposes a stock lookup, application
+          code checks the request, and a tool reads the store database. The returned
+          stock record tells the model whether to answer or ask another question.
+          <a href="https://huggingface.co/learn/agents-course/unit1/what-are-agents"
+            >Hugging Face’s first agents lesson</a
+          >.
+        </p>
+        <p>
+          <a href="#order-counter">Take Koko’s breakfast order ↑</a> ·
+          <a href="pocket-map.html#beginner">Follow the beginner-to-expert course</a>
+        </p>
+      </section>
       <section class="blueprint" aria-labelledby="parts">
         <p class="eyebrow">Inside the helper</p>
+
         <h2 id="parts">How an agent works</h2>
         <p>
           An AI agent uses a model to choose actions toward a goal. The program
