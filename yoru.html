@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#172d39" />
+    <title>Yoru Bell Quay · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Deliver paper cranes across a moonlit bridge with Michi and Koko. Learn how an agent swarm can tell when all of its delegated work has actually finished."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="yoru.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=138"></script>
+    <script defer src="school-brief.js?v=130b"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="yoru.mjs?v=138"></script>
+  </head>
+  <body>
+    <a class="skip" href="#watch">Skip to the night watch</a>
+    <header>
+      <nav>
+        <a href="walk.html">🐾 Bakery Lane</a
+        ><a data-study-return href="school.html#unit/route-08">Swarm course</a
+        ><a href="field-note-138.html">Field letter</a>
+      </nav>
+    </header>
+    <main id="quay">
+      <section class="welcome">
+        <div>
+          <p class="lantern">Swarm district · Night watch</p>
+          <h1>Yoru Bell Quay</h1>
+          <p>
+            <strong
+              >Michi’s desk is empty. Koko’s mill is quiet. A work order is
+              still crossing the river.</strong
+            >
+            Should the keeper ring the closing bell?
+          </p>
+          <p>
+            <b>You’ll learn</b> when an agent team has finished and how its
+            coordinator can know. Follow one work crane out and its ribbon home
+            before running the whole quay.
+          </p>
+          <button id="start" class="gold" disabled>Opening the quay…</button>
+        </div>
+        <img
+          src="assets/yoru-quay.webp"
+          width="1080"
+          height="720"
+          alt="A golden paper crane crosses a moonlit bridge between Michi’s shrine and Koko’s mill beneath the town bell."
+        />
+      </section>
+      <section class="watch" id="watch">
+        <div class="toprope"></div>
+        <div class="interior">
+          <p id="rank" class="lantern">First watch · One order</p>
+          <h2 tabindex="-1" id="title">Bring one ribbon home</h2>
+          <p id="goal">
+            Open the night shift at the bell. Carry the work crane to Michi,
+            finish the shrine job and bring its ribbon back.
+          </p>
+          <div id="scene"></div>
+          <p id="message" aria-live="polite" role="status"></p>
+          <div id="actions"></div>
+          <noscript
+            >Enable JavaScript to run the quay. The diagram and field letter
+            below explain the crossing.</noscript
+          >
+        </div>
+      </section>
+      <section class="guide">
+        <h2>Follow one order</h2>
+        <ol class="diagram">
+          <li>
+            <b>Send</b>The keeper sends the shrine crane and records one
+            outstanding reply.
+          </li>
+          <li>
+            <b>Adopt</b>Michi receives her first order and remembers who sent
+            it.
+          </li>
+          <li>
+            <b>Delegate</b>If Michi asks Koko to check a bridge, she tracks that
+            reply too.
+          </li>
+          <li>
+            <b>Return</b>When her work and outgoing obligations are clear, Michi
+            returns the shrine ribbon. An idle keeper with no outstanding
+            replies can ring.
+          </li>
+        </ol>
+        <p>
+          An agent coordinator can use this idea when workers spawn follow-up
+          jobs. A stopped conversation, a completed assignment and a system with
+          no work left are three different claims. Check the user’s requested
+          outcome separately.
+        </p>
+        <details>
+          <summary>Paper, course and runnable worker lab</summary>
+          <p>
+            The quay follows the parent-and-acknowledgment form of
+            Dijkstra–Scholten from MIT’s distributed algorithms course. One
+            keeper starts a finite job. Each message arrives once, possibly
+            late. Workers can delegate only while processing an order. A lost
+            ribbon would leave the sender waiting. The rain-wisp drill
+            introduces a retained outbox. Resend the acknowledgment with its
+            original night and job ID. The keeper records each matching key
+            once.
+            <a
+              href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html"
+              >Read the AWS transactional outbox example</a
+            >.
+          </p>
+          <p>
+            <a
+              href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD684.html"
+              >Dijkstra and Scholten’s paper</a
+            >
+            ·
+            <a
+              href="https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/d72e861cb207400c3496d81bdabd3f0e_MIT6_852JF09_lec12.pdf"
+              >MIT lecture on distributed termination</a
+            >
+            ·
+            <a href="https://docs.langchain.com/oss/python/langgraph/pregel"
+              >LangGraph’s superstep runtime</a
+            >
+            ·
+            <a
+              href="https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/tutorial/termination.html"
+              >AutoGen team stopping conditions</a
+            >.
+          </p>
+          <p>
+            <a href="examples/yoru-workers.zip" download
+              >Download the three-worker lab</a
+            >. Unzip the files together and run
+            <code>node yoru-crew.mjs</code> with Node 22 or later. Use
+            <code>--rejoin</code> to watch a worker adopt a new parent or
+            <code>--atlas</code> to enumerate the teaching model’s schedules.
+          </p>
+        </details>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>
