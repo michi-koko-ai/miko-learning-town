@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#29384e" />
+    <title>Sensu Fan Shop · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="sensu.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=177"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="sensu.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html#at/sensu.html%23shop"
+        ><img src="assets/paw.png" alt="" /> Miko Town</a
+      >
+      <nav>
+        <a href="first-walk.html#pier">Ferry school</a
+        ><a data-study-return href="school.html#unit/route-02">Tool lessons</a>
+      </nav>
+    </header>
+    <main>
+      <section id="shop" class="hero">
+        <div>
+          <p class="label">Bakery Lane · Tool results</p>
+          <h1>Sensu Fan Shop</h1>
+          <p>
+            Koko’s fan shows Pear Gate. Why does her ferry agent still ask where
+            to go?
+          </p>
+          <p>
+            <strong>You’ll learn to build a tool reply.</strong> Give Koko a
+            painted ticket and give the model the fact it needs for its next
+            decision. Then run a shift for guests with different requests.
+          </p>
+          <a class="button" href="#counter">Pull Koko’s ticket ↓</a>
+        </div>
+        <img
+          src="assets/sensu-fans.webp"
+          alt="Koko holds an indigo pear fan while Michi inspects a little paper ticket. A folded-paper bat watches."
+        />
+      </section>
+      <section id="counter" class="paper">
+        <p class="label">Beginner · One ferry ticket</p>
+        <h2>Follow the paper</h2>
+        <p>
+          A model proposes an action. A <b>tool</b> looks up the gate. The
+          <b>harness</b> prepares the tool’s answer for each reader. The
+          <b>runtime</b> decides whether to start another model turn.
+        </p>
+        <ol class="flow">
+          <li>
+            <b>① Look up</b
+            ><span>The clerk sketches Amber, then opens today’s seal.</span>
+          </li>
+          <li>
+            <b>② Fold</b
+            ><span
+              >The painted fan and the model slip can carry different
+              facts.</span
+            >
+          </li>
+          <li>
+            <b>③ Answer</b
+            ><span
+              >Michi’s agent can give directions from a confirmed gate on its
+              slip.</span
+            >
+          </li>
+        </ol>
+        <div class="desk">
+          <div>
+            <p class="label" id="guest-label">Koko’s ticket</p>
+            <h3 id="bench-goal">“Please tell me my gate.”</h3>
+            <p id="bench-story">
+              First, watch the unsealed sketch. Then open the register and send
+              the result through the harness.
+            </p>
+            <label
+              >Copy the confirmed gate onto
+              <select id="begin-fold">
+                <option value="fan">Koko’s fan only</option>
+                <option value="slip">Michi’s model slip only</option>
+                <option value="both">Both pieces of paper</option>
+              </select></label
+            >
+            <button id="step" type="button" disabled>Look up the ticket</button>
+            <button id="new-guest" type="button" hidden>Try a new guest</button>
+          </div>
+          <div class="display">
+            <div class="fan-view">
+              <div class="fan-shape" aria-hidden="true">✿</div>
+              <b>Koko’s painted fan</b><output id="fan">Folded</output>
+            </div>
+            <div class="model-slip">
+              <b>Michi’s model input</b
+              ><output id="wire">Waiting for a turn</output>
+            </div>
+          </div>
+        </div>
+        <p class="receipt" role="status" id="bench-result">
+          Worked example · If the fan says Pear Gate and the model reads only
+          “Ticket checked,” the next reply must ask for the gate.
+        </p>
+        <p id="begin-prize" hidden class="award">
+          ✿ Plum-blossom seal · You sent the right gate to both readers.
+        </p>
+      </section>
+      <section class="paper" id="cellar">
+        <p class="label">Three dungeon floors · Tool design and run control</p>
+        <h2>The folded-paper spirits</h2>
+        <p>
+          Make one rule for an entire shift. The fan is the guest’s printed
+          ticket. Each field copied to a model slip costs one line of ink, even
+          if the run ends before the model reads it.
+        </p>
+        <nav class="stairs" aria-label="Paper spirit dungeon floors">
+          <button data-floor="0" type="button" disabled>
+            <i aria-hidden="true"></i><b>Lantern Mouse</b><small>Floor 1</small>
+          </button>
+          <button data-floor="1" type="button" disabled>
+            <i aria-hidden="true"></i><b>Paper Bat</b><small>Floor 2</small>
+          </button>
+          <button data-floor="2" type="button" disabled>
+            <i aria-hidden="true"></i><b>Twin-Tail Spirit</b
+            ><small>Floor 3</small>
+          </button>
+        </nav>
+        <div class="boss-title">
+          <div class="spirit" aria-hidden="true" id="spirit">🐭</div>
+          <div>
+            <span id="floor-count">Floor 1 of 3</span>
+            <h3 id="opponent">Lantern Mouse</h3>
+          </div>
+        </div>
+        <p id="contract">
+          Two travelers ask for directions. One also needs the bell time.
+        </p>
+        <ul id="orders"></ul>
+        <fieldset id="bindings" disabled>
+          <legend>Fold this shift’s tickets</legend>
+          <p>
+            “When asked aloud” paints the fact on every fan and copies it to the
+            model slip only when the guest asks to hear that fact.
+          </p>
+          <div id="folds"></div>
+          <details id="advanced-folds">
+            <summary>Register seal and tool finish signals</summary>
+            <p>
+              Pi can end a batch after its tool calls when every finalized
+              result asks to finish. Choose which guests each tool can finish
+              serving directly.
+            </p>
+            <div id="switches"></div>
+          </details>
+          <button id="run" type="button">Ring the shift bell</button>
+        </fieldset>
+        <div id="verdict" class="receipt" role="status">
+          Ring the bell to print every guest’s fan and inspect their agent
+          replies.
+        </div>
+        <div id="receipts"></div>
+        <p id="pack-shift" hidden>
+          <button id="download-run" type="button">Download my shift</button> ·
+          <a href="examples/sensu-workshop.mjs" download
+            >Get the JavaScript workshop</a
+          ><br />Put both files together and run
+          <code>node sensu-workshop.mjs sensu-shift.json</code> to replay your
+          folds.
+        </p>
+        <button id="descend" hidden>Descend one floor ↓</button>
+        <p class="award" id="spirit-prize" hidden>
+          🪭 Twin-tail festival fan · You served the mixed shift with one rule.
+        </p>
+        <button id="replay" hidden>Play the dungeon again</button>
+      </section>
+      <section class="paper" id="cabinet">
+        <p class="label">Harness workshop · Pi and MCP</p>
+        <h2>Open the real tool drawer</h2>
+        <p>
+          Compare a recorded Pi terminal display with the exact messages its
+          adapters prepared. The shop used a scripted model locally. Changing
+          the adapter lets you inspect how the same ticket is represented in
+          three APIs.
+        </p>
+        <fieldset id="lab" disabled>
+          <legend>Replay a native capture</legend>
+          <div class="lab-grid">
+            <label
+              >Pi adapter<select id="provider">
+                <option value="openai">OpenAI Responses</option>
+                <option value="anthropic">Anthropic Messages</option>
+                <option value="google">Google Generative AI</option>
+              </select></label
+            >
+            <label
+              >Where the gate is written<select id="wiring">
+                <option value="details">Display details</option>
+                <option value="content">Details and final content</option>
+              </select></label
+            >
+            <label
+              >Terminal renderer<select id="renderer">
+                <option value="custom">Custom fan display</option>
+                <option value="fallback">Default display</option>
+              </select></label
+            >
+            <label
+              >Finish signals<select id="flags">
+                <option value="00">Neither tool finishes</option>
+                <option value="10">Gate tool finishes</option>
+                <option value="01">Painter finishes</option>
+                <option value="11">Both tools finish</option>
+              </select></label
+            >
+          </div>
+        </fieldset>
+        <p id="lab-status" class="receipt" role="status">
+          Loading local captures…
+        </p>
+        <div id="lab-trace" hidden>
+          <div class="twocol">
+            <div>
+              <h3>Partial display</h3>
+              <pre id="partial"></pre>
+            </div>
+            <div>
+              <h3>Final display</h3>
+              <pre id="final"></pre>
+            </div>
+          </div>
+          <details>
+            <summary>
+              Inspect the stored tool result and the next provider input
+            </summary>
+            <h4>Pi’s saved tool messages</h4>
+            <pre id="rich"></pre>
+            <h4>Next provider request · message list</h4>
+            <pre id="packet"></pre>
+          </details>
+          <h3>Try the same ticket in an MCP app</h3>
+          <label
+            >Place the gate in
+            <select id="mcp-field">
+              <option value="meta">Widget metadata</option>
+              <option value="text">Text content</option>
+              <option value="structured">Structured content</option>
+            </select></label
+          >
+          <p id="mcp-result" role="status"></p>
+          <details>
+            <summary>Open both envelopes</summary>
+            <h4>Received by the local MCP client</h4>
+            <pre id="client"></pre>
+            <h4>
+              Model-visible fields under the documented ChatGPT host contract
+            </h4>
+            <pre id="host"></pre>
+          </details>
+        </div>
+        <details id="codex-drawer" hidden>
+          <summary>
+            Does a Codex app-server receipt prove what the model saw?
+          </summary>
+          <p>
+            A developer finds a gate in a Codex client event. Which record would
+            settle whether the gate reached the next model turn?
+          </p>
+          <label
+            >Open an evidence drawer
+            <select id="drawer">
+              <option value="schema">Codex client schema</option>
+              <option value="stored">Pi stored messages</option>
+              <option value="wire">Pi provider input</option>
+            </select></label
+          >
+          <pre id="drawer-record"></pre>
+          <p id="drawer-note" role="status"></p>
+          <p>
+            <a href="examples/sensu/codex_contract.py" download
+              >Regenerate the Codex schema extract</a
+            >
+            ·
+            <a href="https://developers.openai.com/codex/app-server/"
+              >Codex app-server documentation</a
+            >
+          </p>
+        </details>
+        <p>
+          <a href="field-note-177.html"
+            >Read the illustrated field letter and sources →</a
+          >
+          · <a href="examples/sensu/native.mjs" download>Pi runner</a> ·
+          <a href="examples/sensu/render.mjs" download>Terminal renderer</a> ·
+          <a href="examples/sensu/fan_mcp.py" download>MCP experiment</a>
+        </p>
+      </section>
+      <section class="paper">
+        <h2>Take the idea to a support desk</h2>
+        <p>
+          A tracking widget can paint a map while the reply agent still lacks
+          the pickup address. Inspect the model’s next input and the widget
+          separately. Test a second parcel that has moved to another depot.
+        </p>
+        <a href="pocket-map.html#beginner">Choose your next course unit</a> ·
+        <a href="walk.html#at/sensu.html%23shop">Step back onto Bakery Lane</a>
+      </section>
+      <noscript
+        ><p>
+          JavaScript powers the counter and dungeon. The worked example, flow
+          and illustrated field letter are available here.
+        </p></noscript
+      >
+    </main>
+  </body>
+</html>

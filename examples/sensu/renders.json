@@ -1,0 +1,54 @@
+[
+  {
+    "wiring": "details",
+    "view": "fallback",
+    "partial": [
+      "read_gate",
+      "{}",
+      "Looking up ticket PREVIEW_UMBER"
+    ],
+    "complete": [
+      "read_gate",
+      "{}",
+      "Ticket checked."
+    ]
+  },
+  {
+    "wiring": "details",
+    "view": "custom",
+    "partial": [
+      "read_gate",
+      "Turning PAPER_SPIN"
+    ],
+    "complete": [
+      "read_gate",
+      "Ticket GATE_PEAR · stamp PAW_WISTERIA"
+    ]
+  },
+  {
+    "wiring": "content",
+    "view": "fallback",
+    "partial": [
+      "read_gate",
+      "{}",
+      "Looking up ticket PREVIEW_UMBER"
+    ],
+    "complete": [
+      "read_gate",
+      "{}",
+      "Today's confirmed gate is GATE_PEAR."
+    ]
+  },
+  {
+    "wiring": "content",
+    "view": "custom",
+    "partial": [
+      "read_gate",
+      "Turning PAPER_SPIN"
+    ],
+    "complete": [
+      "read_gate",
+      "Ticket GATE_PEAR · stamp PAW_WISTERIA"
+    ]
+  }
+]

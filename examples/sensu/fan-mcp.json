@@ -1,0 +1,85 @@
+{
+  "sdk": "2.3.0",
+  "protocol": "2025-11-25",
+  "records": [
+    {
+      "placement": "text",
+      "received": {
+        "_meta": {
+          "pattern": "RIBBON_ART"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Gate GATE_PEAR."
+          }
+        ],
+        "isError": false,
+        "resultType": "complete"
+      },
+      "documentedModelSurface": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Gate GATE_PEAR."
+          }
+        ]
+      }
+    },
+    {
+      "placement": "structured",
+      "received": {
+        "_meta": {
+          "pattern": "RIBBON_ART"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan printed."
+          }
+        ],
+        "structuredContent": {
+          "gate": "GATE_PEAR"
+        },
+        "isError": false,
+        "resultType": "complete"
+      },
+      "documentedModelSurface": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan printed."
+          }
+        ],
+        "structuredContent": {
+          "gate": "GATE_PEAR"
+        }
+      }
+    },
+    {
+      "placement": "meta",
+      "received": {
+        "_meta": {
+          "pattern": "RIBBON_ART",
+          "gate": "GATE_PEAR"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan printed."
+          }
+        ],
+        "isError": false,
+        "resultType": "complete"
+      },
+      "documentedModelSurface": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan printed."
+          }
+        ]
+      }
+    }
+  ]
+}

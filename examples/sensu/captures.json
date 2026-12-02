@@ -1,0 +1,3122 @@
+[
+  {
+    "provider": "openai",
+    "wiring": "details",
+    "flags": [
+      false,
+      false
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": false
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": false
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0|fc_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1|fc_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "system",
+          "content": "Help one festival guest."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "system",
+          "content": "Help one festival guest."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "id": "fc_0",
+          "call_id": "call_0",
+          "name": "read_gate",
+          "arguments": "{}"
+        },
+        {
+          "type": "function_call",
+          "id": "fc_1",
+          "call_id": "call_1",
+          "name": "draw_fan",
+          "arguments": "{}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "call_0",
+          "output": "Ticket checked."
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "call_1",
+          "output": "Fan painted."
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "openai",
+    "wiring": "details",
+    "flags": [
+      false,
+      true
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": false
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": true
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0|fc_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1|fc_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "system",
+          "content": "Help one festival guest."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "system",
+          "content": "Help one festival guest."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "id": "fc_0",
+          "call_id": "call_0",
+          "name": "read_gate",
+          "arguments": "{}"
+        },
+        {
+          "type": "function_call",
+          "id": "fc_1",
+          "call_id": "call_1",
+          "name": "draw_fan",
+          "arguments": "{}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "call_0",
+          "output": "Ticket checked."
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "call_1",
+          "output": "Fan painted."
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "openai",
+    "wiring": "details",
+    "flags": [
+      true,
+      false
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": false
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0|fc_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1|fc_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "system",
+          "content": "Help one festival guest."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "system",
+          "content": "Help one festival guest."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "id": "fc_0",
+          "call_id": "call_0",
+          "name": "read_gate",
+          "arguments": "{}"
+        },
+        {
+          "type": "function_call",
+          "id": "fc_1",
+          "call_id": "call_1",
+          "name": "draw_fan",
+          "arguments": "{}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "call_0",
+          "output": "Ticket checked."
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "call_1",
+          "output": "Fan painted."
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "openai",
+    "wiring": "details",
+    "flags": [
+      true,
+      true
+    ],
+    "asked": 1,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": true
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0|fc_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1|fc_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "system",
+          "content": "Help one festival guest."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "toolResult"
+  },
+  {
+    "provider": "openai",
+    "wiring": "content",
+    "flags": [
+      false,
+      false
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": false
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": false
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0|fc_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1|fc_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "system",
+          "content": "Help one festival guest."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "system",
+          "content": "Help one festival guest."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "id": "fc_0",
+          "call_id": "call_0",
+          "name": "read_gate",
+          "arguments": "{}"
+        },
+        {
+          "type": "function_call",
+          "id": "fc_1",
+          "call_id": "call_1",
+          "name": "draw_fan",
+          "arguments": "{}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "call_0",
+          "output": "Today's confirmed gate is GATE_PEAR."
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "call_1",
+          "output": "Fan painted."
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "openai",
+    "wiring": "content",
+    "flags": [
+      false,
+      true
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": false
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": true
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0|fc_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1|fc_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "system",
+          "content": "Help one festival guest."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "system",
+          "content": "Help one festival guest."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "id": "fc_0",
+          "call_id": "call_0",
+          "name": "read_gate",
+          "arguments": "{}"
+        },
+        {
+          "type": "function_call",
+          "id": "fc_1",
+          "call_id": "call_1",
+          "name": "draw_fan",
+          "arguments": "{}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "call_0",
+          "output": "Today's confirmed gate is GATE_PEAR."
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "call_1",
+          "output": "Fan painted."
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "openai",
+    "wiring": "content",
+    "flags": [
+      true,
+      false
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": false
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0|fc_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1|fc_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "system",
+          "content": "Help one festival guest."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "system",
+          "content": "Help one festival guest."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "type": "function_call",
+          "id": "fc_0",
+          "call_id": "call_0",
+          "name": "read_gate",
+          "arguments": "{}"
+        },
+        {
+          "type": "function_call",
+          "id": "fc_1",
+          "call_id": "call_1",
+          "name": "draw_fan",
+          "arguments": "{}"
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "call_0",
+          "output": "Today's confirmed gate is GATE_PEAR."
+        },
+        {
+          "type": "function_call_output",
+          "call_id": "call_1",
+          "output": "Fan painted."
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "openai",
+    "wiring": "content",
+    "flags": [
+      true,
+      true
+    ],
+    "asked": 1,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": true
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0|fc_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1|fc_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "system",
+          "content": "Help one festival guest."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "toolResult"
+  },
+  {
+    "provider": "anthropic",
+    "wiring": "details",
+    "flags": [
+      false,
+      false
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": false
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": false
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "call_0",
+              "name": "read_gate",
+              "input": {}
+            },
+            {
+              "type": "tool_use",
+              "id": "call_1",
+              "name": "draw_fan",
+              "input": {}
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_0",
+              "content": "Ticket checked.",
+              "is_error": false
+            },
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_1",
+              "content": "Fan painted.",
+              "is_error": false
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "anthropic",
+    "wiring": "details",
+    "flags": [
+      false,
+      true
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": false
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": true
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "call_0",
+              "name": "read_gate",
+              "input": {}
+            },
+            {
+              "type": "tool_use",
+              "id": "call_1",
+              "name": "draw_fan",
+              "input": {}
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_0",
+              "content": "Ticket checked.",
+              "is_error": false
+            },
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_1",
+              "content": "Fan painted.",
+              "is_error": false
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "anthropic",
+    "wiring": "details",
+    "flags": [
+      true,
+      false
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": false
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "call_0",
+              "name": "read_gate",
+              "input": {}
+            },
+            {
+              "type": "tool_use",
+              "id": "call_1",
+              "name": "draw_fan",
+              "input": {}
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_0",
+              "content": "Ticket checked.",
+              "is_error": false
+            },
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_1",
+              "content": "Fan painted.",
+              "is_error": false
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "anthropic",
+    "wiring": "details",
+    "flags": [
+      true,
+      true
+    ],
+    "asked": 1,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": true
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "toolResult"
+  },
+  {
+    "provider": "anthropic",
+    "wiring": "content",
+    "flags": [
+      false,
+      false
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": false
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": false
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "call_0",
+              "name": "read_gate",
+              "input": {}
+            },
+            {
+              "type": "tool_use",
+              "id": "call_1",
+              "name": "draw_fan",
+              "input": {}
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_0",
+              "content": "Today's confirmed gate is GATE_PEAR.",
+              "is_error": false
+            },
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_1",
+              "content": "Fan painted.",
+              "is_error": false
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "anthropic",
+    "wiring": "content",
+    "flags": [
+      false,
+      true
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": false
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": true
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "call_0",
+              "name": "read_gate",
+              "input": {}
+            },
+            {
+              "type": "tool_use",
+              "id": "call_1",
+              "name": "draw_fan",
+              "input": {}
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_0",
+              "content": "Today's confirmed gate is GATE_PEAR.",
+              "is_error": false
+            },
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_1",
+              "content": "Fan painted.",
+              "is_error": false
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "anthropic",
+    "wiring": "content",
+    "flags": [
+      true,
+      false
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": false
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "call_0",
+              "name": "read_gate",
+              "input": {}
+            },
+            {
+              "type": "tool_use",
+              "id": "call_1",
+              "name": "draw_fan",
+              "input": {}
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_0",
+              "content": "Today's confirmed gate is GATE_PEAR.",
+              "is_error": false
+            },
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_1",
+              "content": "Fan painted.",
+              "is_error": false
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "anthropic",
+    "wiring": "content",
+    "flags": [
+      true,
+      true
+    ],
+    "asked": 1,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": true
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "toolResult"
+  },
+  {
+    "provider": "google",
+    "wiring": "details",
+    "flags": [
+      false,
+      false
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": false
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": false
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "role": "model",
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_gate",
+                "args": {}
+              }
+            },
+            {
+              "functionCall": {
+                "name": "draw_fan",
+                "args": {}
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_gate",
+                "response": {
+                  "output": "Ticket checked."
+                }
+              }
+            },
+            {
+              "functionResponse": {
+                "name": "draw_fan",
+                "response": {
+                  "output": "Fan painted."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "google",
+    "wiring": "details",
+    "flags": [
+      false,
+      true
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": false
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": true
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "role": "model",
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_gate",
+                "args": {}
+              }
+            },
+            {
+              "functionCall": {
+                "name": "draw_fan",
+                "args": {}
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_gate",
+                "response": {
+                  "output": "Ticket checked."
+                }
+              }
+            },
+            {
+              "functionResponse": {
+                "name": "draw_fan",
+                "response": {
+                  "output": "Fan painted."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "google",
+    "wiring": "details",
+    "flags": [
+      true,
+      false
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": false
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "role": "model",
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_gate",
+                "args": {}
+              }
+            },
+            {
+              "functionCall": {
+                "name": "draw_fan",
+                "args": {}
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_gate",
+                "response": {
+                  "output": "Ticket checked."
+                }
+              }
+            },
+            {
+              "functionResponse": {
+                "name": "draw_fan",
+                "response": {
+                  "output": "Fan painted."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "google",
+    "wiring": "details",
+    "flags": [
+      true,
+      true
+    ],
+    "asked": 1,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": true
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Ticket checked."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "toolResult"
+  },
+  {
+    "provider": "google",
+    "wiring": "content",
+    "flags": [
+      false,
+      false
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": false
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": false
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "role": "model",
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_gate",
+                "args": {}
+              }
+            },
+            {
+              "functionCall": {
+                "name": "draw_fan",
+                "args": {}
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_gate",
+                "response": {
+                  "output": "Today's confirmed gate is GATE_PEAR."
+                }
+              }
+            },
+            {
+              "functionResponse": {
+                "name": "draw_fan",
+                "response": {
+                  "output": "Fan painted."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "google",
+    "wiring": "content",
+    "flags": [
+      false,
+      true
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": false
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": true
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "role": "model",
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_gate",
+                "args": {}
+              }
+            },
+            {
+              "functionCall": {
+                "name": "draw_fan",
+                "args": {}
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_gate",
+                "response": {
+                  "output": "Today's confirmed gate is GATE_PEAR."
+                }
+              }
+            },
+            {
+              "functionResponse": {
+                "name": "draw_fan",
+                "response": {
+                  "output": "Fan painted."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "google",
+    "wiring": "content",
+    "flags": [
+      true,
+      false
+    ],
+    "asked": 2,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": false
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        },
+        {
+          "role": "model",
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_gate",
+                "args": {}
+              }
+            },
+            {
+              "functionCall": {
+                "name": "draw_fan",
+                "args": {}
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_gate",
+                "response": {
+                  "output": "Today's confirmed gate is GATE_PEAR."
+                }
+              }
+            },
+            {
+              "functionResponse": {
+                "name": "draw_fan",
+                "response": {
+                  "output": "Fan painted."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "assistant"
+  },
+  {
+    "provider": "google",
+    "wiring": "content",
+    "flags": [
+      true,
+      true
+    ],
+    "asked": 1,
+    "updates": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Looking up ticket PREVIEW_UMBER"
+          }
+        ],
+        "details": {
+          "animation": "PAPER_SPIN"
+        }
+      }
+    ],
+    "ends": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "terminate": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "terminate": true
+      }
+    ],
+    "rich": [
+      {
+        "role": "toolResult",
+        "toolCallId": "call_0",
+        "toolName": "read_gate",
+        "content": [
+          {
+            "type": "text",
+            "text": "Today's confirmed gate is GATE_PEAR."
+          }
+        ],
+        "details": {
+          "ticket": "GATE_PEAR",
+          "stamp": "PAW_WISTERIA"
+        },
+        "isError": false
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call_1",
+        "toolName": "draw_fan",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fan painted."
+          }
+        ],
+        "details": {
+          "art": "SILVER_RIBBON"
+        },
+        "isError": false
+      }
+    ],
+    "packets": [
+      [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Where can I collect my fan?"
+            }
+          ]
+        }
+      ]
+    ],
+    "last": "toolResult"
+  }
+]

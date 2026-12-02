@@ -1,0 +1,25 @@
+{
+  "cli": "codex-cli 0.160.0",
+  "threadItem": "McpToolCallThreadItem",
+  "result": {
+    "properties": [
+      "_meta",
+      "content",
+      "structuredContent"
+    ],
+    "required": [
+      "content"
+    ]
+  },
+  "directToolCall": {
+    "properties": [
+      "_meta",
+      "content",
+      "isError",
+      "structuredContent"
+    ],
+    "required": [
+      "content"
+    ]
+  }
+}
