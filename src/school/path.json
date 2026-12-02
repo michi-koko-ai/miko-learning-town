@@ -3641,6 +3641,18 @@
       "type": "talk",
       "url": "https://www.youtube.com/watch?v=sgD-sw0RW78",
       "learn": "Ask what context is available during the idle period and which guest requests can share the preparation."
+    },
+    "crumb_who_when": {
+      "title": "Which Agent Causes Task Failures and When? · Zhang and colleagues",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2505.00212",
+      "learn": "The Who&When dataset labels the responsible agent and decisive error step in multi-agent traces. At the flour-sprite counter, name the component and first incorrect receipt, then test that diagnosis with a replay."
+    },
+    "crumb_yao_talk": {
+      "title": "Language Agents · Shunyu Yao’s dissertation talk",
+      "type": "author talk",
+      "url": "https://www.youtube.com/watch?v=zwfE6J2BIR4",
+      "learn": "Follow the transition from an action to external feedback. In Koko’s run, identify the first turn on which today’s tray can affect the answer."
     }
   },
   "units": [
@@ -3750,7 +3762,8 @@
         "nashi_mit_lecture",
         "dojo_bc",
         "dojo_rail",
-        "strands_opening"
+        "strands_opening",
+        "crumb_yao_talk"
       ],
       "labs": [
         {
@@ -3889,6 +3902,11 @@
           "url": "hoshizora.html#depot",
           "title": "Run a proposed move at the Lantern Railway",
           "primary": false
+        },
+        {
+          "url": "breakfast-order.html#crumb-case",
+          "title": "Catch the flour sprite by tracing a wrong reply back to its first bad receipt",
+          "primary": true
         }
       ],
       "reading": {
@@ -3941,6 +3959,10 @@
           {
             "url": "surimono.html#press",
             "title": "Ring the bell and see whether Koko already has a card"
+          },
+          {
+            "url": "breakfast-order.html#crumb-case",
+            "title": "Repair three agents that give Koko the same wrong answer"
           }
         ]
       }
@@ -5247,7 +5269,9 @@
         "komon_cmu",
         "mizu_ucb",
         "narabikae_order",
-        "narabikae_blank"
+        "narabikae_blank",
+        "react",
+        "crumb_who_when"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -5387,6 +5411,10 @@
         {
           "title": "Evaluate a router on sixteen transfer guests",
           "url": "narabikae.html#station"
+        },
+        {
+          "url": "breakfast-order.html#crumb-case",
+          "title": "Catch the flour sprite by tracing a wrong reply back to its first bad receipt"
         }
       ],
       "question": "How can you tell whether a change really helped?",
@@ -5425,6 +5453,10 @@
           {
             "url": "komon.html#house",
             "title": "Teach and evaluate a dispatch agent in three stamps"
+          },
+          {
+            "url": "breakfast-order.html#crumb-case",
+            "title": "Repair three agents that give Koko the same wrong answer"
           }
         ]
       }
@@ -5548,7 +5580,8 @@
         "strands_graph",
         "kumade_patterns",
         "kumade_course",
-        "kumade_bpmn"
+        "kumade_bpmn",
+        "crumb_who_when"
       ],
       "labs": [
         {

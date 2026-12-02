@@ -68,9 +68,11 @@ const base = process.env.TOWN_URL || "http://127.0.0.1:8329/",
       await tap("#breakfast-start");
       await p.getByRole("link", { name: "When do I need an agent?" }).click();
       for (const [i, answer] of ["model", "workflow", "agent"].entries()) {
+        await see("#job-count", "Order " + (i + 1) + " of 3");
         await tap(
           '[data-fit="' + (answer === "model" ? "agent" : "model") + '"]',
         );
+        await see("#job-result", ["ingredient card", "steps printed", "several next steps"][i]);
         assert.equal(await p.locator("#job-next").isVisible(), false);
         await tap('[data-fit="' + answer + '"]');
         assert.ok((await p.locator("#job-flow li").count()) >= 3);

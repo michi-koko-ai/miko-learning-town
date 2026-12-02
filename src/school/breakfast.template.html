@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#204c43" />
     <title>Koko’s breakfast order · Miko Learning Town</title>
     <link rel="icon" href="assets/paw.png" />
-    <link rel="stylesheet" href="breakfast-order.css?v=194" />
-    <script type="module" src="bakery-jobs.mjs"></script><script type="module" src="breakfast-order.mjs?v=193"></script>
+    <link rel="stylesheet" href="breakfast-order.css?v=195" />
+    <script type="module" src="bakery-jobs.mjs"></script><script type="module" src="breakfast-order.mjs?v=195"></script>
     <link rel="stylesheet" href="school-brief.css" />
-    <script defer src="school-guides.js?v=174"></script>
+    <script defer src="school-guides.js?v=195"></script>
     <script defer src="school-brief.js?v=142"></script>
     <script defer src="course-ticket.js"></script>
   <script defer src="first-walk-passport.js"></script></head>
@@ -25,9 +25,9 @@
         <p class="eyebrow">Bakery Lane · Beginner · Lesson 1</p>
         <h1>Koko’s breakfast order</h1>
         <p>
-          <strong>You’ll learn what an AI agent is</strong> by helping Koko buy breakfast. An agent is a program that uses a model to choose actions toward a goal. Koko has two coins and yesterday’s menu. Play the model’s next move, give the harness a tray-reading tool, and let the runtime keep its receipt. The order ends when Koko has an answer supported by today’s tray.
+          <strong>You’ll learn what an AI agent is</strong> by helping Koko buy breakfast. An agent is a program that uses a model to choose actions toward a goal. Koko has two coins and yesterday’s menu. Choose the model’s next move. The harness checks the lookup, the tool reads the tray, and the runtime keeps the receipt for the answer.
         </p>
-        <p><a href="#order-counter">Take Koko’s first order ↓</a> · <a href="#jobs">When do I need an agent?</a> · <a href="#first-recipe">How the four parts work</a> · <a href="#blueprint">Pack the four parts</a> · <a href="#parts">See the agent diagram</a>
+        <p><a href="#order-counter">Take Koko’s first order ↓</a> · <a href="#jobs">When do I need an agent?</a> · <a href="#first-recipe">How the four parts work</a> · <a href="#blueprint">Pack the four parts</a> · <a href="#parts">See the live agent diagram</a>
         </p>
       </div>
       <section class="bench" id="order-counter" aria-label="Play the bakery counter">
@@ -62,7 +62,25 @@
           </p>
           <div id="choices"></div>
           <p id="feedback" role="status"></p>
-          <p id="satchel-invite" hidden><a href="satchel.html#route-01">Teach Koko why the next order needs a different helper →</a></p>
+          <section id="parts" class="runtime-frame counter-route" aria-labelledby="route-title">
+            <h3 id="route-title">Follow this order <small id="acting-role">Model’s turn</small></h3>
+            <p id="order-goal">Goal · Can Koko buy a plum bun with 2 coins?</p>
+        <ol class="flow">
+          <li data-role="model"><button type="button" class="role-stamp" aria-label="Inspect the model proposal" data-inspect="model" aria-controls="role-reading" disabled>Model</button><span>Propose a lookup</span></li>
+          <li data-role="harness"><button type="button" class="role-stamp" aria-label="Inspect the harness check" data-inspect="harness" aria-controls="role-reading" disabled>Harness</button><span>Check the request</span>
+          </li>
+          <li data-role="tool"><button type="button" class="role-stamp" aria-label="Inspect the tool lookup" data-inspect="tool" aria-controls="role-reading" disabled>Tool</button><span>Read today’s tray</span></li>
+          <li data-role="runtime"><button type="button" class="role-stamp" aria-label="Inspect the runtime handoff" data-inspect="runtime" aria-controls="role-reading" disabled>Runtime</button><span>Keep the case</span></li>
+          <li data-role="reply"><button type="button" class="role-stamp" aria-label="Inspect the model reply" data-inspect="reply" aria-controls="role-reading" disabled>Model again</button><span>Answer or ask</span>
+          </li>
+        </ol>
+            <p id="role-reading" aria-live="polite">The model can propose a price lookup. The harness checks it, the tool reads the tray, and the runtime carries the result into the next turn.</p>
+          </section>
+          <details class="counter-log"><summary>Read this order’s action log</summary><p id="trace" aria-live="polite">Koko has handed Michi yesterday’s menu.</p></details>
+          <div id="after-receipt" hidden>
+            <p><a href="#crumb-case">Catch the flour sprite in three broken orders →</a></p>
+            <p id="satchel-invite"><a href="satchel.html#route-01">Teach Koko why the next order needs a different helper →</a></p>
+          </div>
         <aside hidden class="first-walk-ticket" data-first-stop="tray"><strong>My first walk</strong><p>Earn this stamp by answering one guest from a fresh tray reading.</p><a href="first-walk.html#route">View my first walk</a></aside>
           <noscript
             >Enable JavaScript to play the counter, or use the course map to
@@ -70,6 +88,7 @@
           >
         </div>
       </section>
+__CRUMB_CASE__
       <section class="counter-intro" id="jobs" aria-labelledby="job-heading"><p class="eyebrow">Bakery Lane · Choose the helper</p><h2 id="job-heading">When do I need an agent?</h2><p>Try three bakery jobs. Pick the simplest helper that can do each job and see who chooses the next step.</p>
         <fieldset id="job-game" disabled><legend id="job-count">Order 1 of 3</legend><h3 id="job-problem" tabindex="-1">Koko wants yesterday’s ingredients rewritten for a menu.</h3><div id="job-options" class="blueprint-choices"><button data-fit="model">One model response</button><button data-fit="workflow">Run a fixed workflow</button><button data-fit="agent">Give an agent tools</button></div><p id="job-result" role="status"></p><label id="job-variant" hidden>Change the evidence on Koko’s ticket <select id="job-ticket"></select></label><ol id="job-flow" class="counter-recipe" aria-label="How this job runs"></ol><button id="job-next" hidden>Take the next order</button></fieldset><p><a href="https://huggingface.co/learn/agents-course/en/unit1/what-are-agents">Study agents and tools at Hugging Face</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Read Anthropic on choosing workflows and agents</a></p></section>
       <section class="counter-intro" aria-labelledby="first-recipe">
@@ -152,30 +171,7 @@
 __APRON_SCRIPT__
         })();
       </script>
-      <section class="blueprint" aria-labelledby="parts">
-        <p class="eyebrow">Inside the helper</p>
-
-        <h2 id="parts">How an agent works</h2>
-        <p>
-          An AI agent uses a model to choose actions toward a goal. The program
-          runs an allowed action, returns what happened, and gives the model
-          another turn. Follow your current order through the diagram. Each box fills in as you play.
-        </p>
-        <p id="order-goal"></p>
-        <div class="runtime-frame"><p><b>Runtime</b> · Keeps this order running across turns. In this bakery it also saves the goal and the tool result when the shift changes.</p>
-        <ol class="flow">
-          <li data-role="model"><b>Model</b><span>Propose a lookup</span></li>
-          <li data-role="harness">
-            <b>Harness</b><span>Check the request</span>
-          </li>
-          <li data-role="tool"><b>Tool</b><span>Read today’s tray</span></li>
-          <li data-role="runtime"><b>Runtime</b><span>Keep the case</span></li>
-          <li data-role="reply">
-            <b>Model again</b><span>Answer or ask</span>
-          </li>
-        </ol></div>
-        <p><a href="#prompt">Play this turn at the counter ↑</a></p>
-        <p id="trace" aria-live="polite"></p>
+      <section class="blueprint" aria-label="Build the helper outside the game">
         <details>
           <summary>How would I build this outside the game?</summary>
           <p>What did the model learn from its examples? <a id="orchard-street" href="walk.html#at/nashi.html%23orchard">Follow the model’s two paths at Nashi Pear School</a>.</p>
@@ -223,7 +219,7 @@ __APRON_SCRIPT__
           <a href="first-turn.html?study=route-01#register"
             >Practice a different case →</a
           ><a href="pocket-map.html">See all 13 units and readings →</a
-          ><a href="field-note-157.html">Read Michi’s field letter →</a>
+          ><a href="field-note-157.html">Read Michi’s field letter →</a><a href="#crumb-case">Play the flour sprite’s receipt game →</a>
           <a href="tsuzuri.html#bindery">Run a trained bakery agent · Visit Tsuzuri Scroll Bindery →</a>
           <a href="suzumushi.html#library">What if the fact changes? Read a guest’s new gate at the wind-chime library →</a>
           <a href="koyomi.html#tea">Visit the tea house · Remember a changing order →</a>

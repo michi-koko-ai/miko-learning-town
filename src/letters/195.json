@@ -1,0 +1,21 @@
+{
+  "example": "Michi’s registered price is four coins. Koko’s agent tells her that two coins will cover it. Follow the Rice Bell window’s receipts.",
+  "stages": [
+    {
+      "label": "Live tray",
+      "detail": "The register lists three peach buns at four coins each."
+    },
+    {
+      "label": "Tool reads",
+      "detail": "Today's lookup returns three buns at four coins each. This agrees with the register."
+    },
+    {
+      "label": "Runtime reopens",
+      "detail": "The worker receives yesterday’s one-coin slip. This is the first disagreement."
+    },
+    {
+      "label": "Repair and replay",
+      "detail": "File the returned lookup in the checkpoint. The final reply now asks before spending four coins. Verify the empty and affordable trays too."
+    }
+  ]
+}

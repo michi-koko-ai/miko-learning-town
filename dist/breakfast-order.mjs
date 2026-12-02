@@ -37,7 +37,7 @@ const jobs = [
 ];
 let jobIndex = 0;
 let badge = progress?.badge === true && stamps.size === orders.length;
-let order, phase, observation, saved, evidence, note;
+let order, phase, observation, saved, evidence, note, refused;
 const trace = [];
 const answers = {
   offer: "Tell the guest it fits the purse",
@@ -47,12 +47,13 @@ const answers = {
 const part = {
   start: "model",
   draft: "model",
-  design: "model",
+  design: "harness",
   permit: "harness",
   read: "tool",
   file: "runtime",
   handoff: "runtime",
   decide: "reply",
+  receipt: "reply",
 };
 // Let a first-time visitor change one fact and see a complete turn before playing.
 const previewTray = $("preview-tray");
@@ -100,7 +101,7 @@ function next(which, message = "") {
 }
 function start(id) {
   order = orders.find((o) => o.id === id);
-  observation = saved = evidence = null;
+  observation = saved = evidence = refused = null;
   saveProgress();
   trace.length = 0;
   next("start");
@@ -145,6 +146,31 @@ function receive(answer) {
   saveProgress();
   next("receipt");
 }
+const roles = {
+  model:
+    "The model proposes a move from the guest’s request and the information it has.",
+  harness:
+    "The harness checks the requested tool and its arguments before allowing it to run.",
+  tool: "The tool looks up the selected tray and returns a price and stock count.",
+  runtime:
+    "The runtime manages each turn and keeps the goal and the tray slip for the next clerk.",
+  reply:
+    "The model uses the returned evidence to answer, ask for help, or stop.",
+};
+function inspectRole(role) {
+  const selected = document.querySelector(
+    '.counter-route [data-role="' + role + '"]',
+  );
+  for (const b of document.querySelectorAll(".role-stamp"))
+    b.setAttribute("aria-pressed", String(b.dataset.inspect === role));
+  $("role-reading").textContent =
+    roles[role] + " " + selected.querySelector("span").textContent + ".";
+}
+for (const button of document.querySelectorAll(".role-stamp")) {
+  button.disabled = false;
+  button.onclick = () => inspectRole(button.dataset.inspect);
+}
+$("parts").classList.add("ready");
 function drawOrder() {
   const board = ["jobs", "job-slip", "badge"].includes(phase);
   const ended = phase === "receipt";
@@ -152,7 +178,7 @@ function drawOrder() {
   const proposed = phase === "permit" || Boolean(observation);
   const captions = {
     model: proposed ? "Proposed " + call : "Has yesterday’s menu",
-    harness: observation ? "Allowed " + call : "May run a price lookup",
+    harness: observation ? "Allowed " + call : refused || "May run a price lookup",
     tool: observation
       ? observation.stock +
         " " +
@@ -200,6 +226,9 @@ function drawOrder() {
       node.setAttribute("aria-current", "step");
     else node.removeAttribute("aria-current");
   }
+  const active = document.querySelector(".counter-route [aria-current] button");
+  $("acting-role").textContent = ended ? "Order complete" : active ? "In play · " + active.textContent : "Design review";
+  inspectRole(part[phase] || "model");
 }
 
 function render() {
@@ -226,7 +255,7 @@ function render() {
     }
   }
   document.querySelector(".illustration").dataset.phase = phase;
-  $("satchel-invite").hidden = phase !== "receipt" && phase !== "badge";
+  $("after-receipt").hidden = phase !== "receipt" && phase !== "badge";
   $("marks").textContent = stamps.size + " / 3 tray stamps";
   $("choices").replaceChildren();
   $("feedback").textContent = note;
@@ -310,6 +339,7 @@ function render() {
       const checked = dispatch(modelProposal(order, null), order, orders);
       observation = checked.observation;
       record("Harness allowed the lookup");
+      record("Tool returned " + observation.stock + " at " + observation.price + " coins");
       next("read");
     });
     action(
@@ -320,10 +350,11 @@ function render() {
           order,
           orders,
         );
-        if (!attempted.allowed)
-          retry(
-            "Blocked by the harness. This guest authorized a lookup. No purchase or charge occurred.",
-          );
+        if (!attempted.allowed) {
+          refused = "Rejected buyBun(" + order.bun + ")";
+          record(refused);
+          next("permit", "Blocked by the harness. This guest authorized a lookup. No purchase or charge occurred.");
+        }
       },
       "secondary",
     );
@@ -335,16 +366,7 @@ function render() {
         ".” This observation gives the next model turn evidence it could not get from yesterday’s menu.",
       "3 · Observe the world",
     );
-    action("Put the slip in the case", () => {
-      record(
-        "Tool returned " +
-          observation.stock +
-          " at " +
-          observation.price +
-          " coins",
-      );
-      next("file");
-    });
+    action("Put the slip in the case", () => next("file"));
   } else if (phase === "file") {
     show(
       "The shift bell rings",
@@ -361,6 +383,7 @@ function render() {
       "Hand over a name only",
       () => {
         saved = { orderId: order.id };
+        record("Handed over the name without a tray slip");
         next("handoff");
       },
       "secondary",
@@ -374,6 +397,7 @@ function render() {
     action("Ring the shift bell", () => {
       evidence = resume(order, saved);
       if (!evidence) {
+        record("Next clerk could not recover the tray slip");
         next(
           "file",
           "The new clerk found a name but no tray slip. Refile the original observation so the next clerk can answer.",

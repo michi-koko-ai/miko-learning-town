@@ -5472,6 +5472,8 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('The Flour Sprite’s Three Receipts', 'Trace an observation through a tool, runtime and reply', 'Bakery Lane', 0,
+      ['Foundations', 'Evaluation'], 'breakfast-order.html#crumb-case', () => raw('miko.flourSprite.v1.plum-bell') === 'source' && raw('miko.flourSprite.v1.rice-bell') === 'case' && raw('miko.flourSprite.v1.cream-bell') === 'reply');
     add('Yume Night Station', 'Sleep-time compute, reusable context and stale notes', 'Yume Night Station', 1,
       ['Memory', 'Serving'], 'yume.html#station', () => raw('miko.yume.v1.complete') === true);
     add('Kakehashi Ticket Bridge', 'Tool identity and durable recovery across model providers', 'Kakehashi Ticket Bridge', 1,

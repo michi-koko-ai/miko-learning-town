@@ -1,0 +1,9 @@
+Episode 195 · The flour sprite’s three receipts
+
+Local acceptance · December 2, 2026
+PASS two builds produced identical SHA-256 hashes for all 19 changed distribution files. JavaScript syntax checks and git diff --check passed.
+PASS node proof/crumb-engine.mjs. All 36 combinations of three broken windows, four interventions (including the original setup), and three orders produced the expected tool observations, reopened receipts, policy outputs and grades. Also exercised six changed-budget and empty-tray variants. The game grades against environmental truth and the guest’s budget independently of the scripted model.
+PASS proof/crumb.cjs at widths 1120, 375 and 320. Started in town, inspected roles without changing the active stage, saw the refused purchase in the trace, traced a successful lookup, lost a name-only handoff, recovered the saved receipt after reload and finished an order. Entered the receipt mystery, attempted a wrong and a correct repair at each window, inspected the changed evidence, tested the transfer trays, earned three stamps and reopened them after reload. Verified the unit 1 and unit 7 links. Static worked example, unavailable main counter module and browser-storage failure checked separately.
+PASS affected regression suites: yume, satchel, satchel-entry, school, first-look, pocket-opening, breakfast-order, first-walk and kakehashi-start. Yume's job test now waits for the specific wrong-answer feedback and current order before evaluating visibility. The test passed on the finished build.
+PASS lesson-purpose sweep of 366 destinations. One local island quest needed a retry. Each successful visit checked the lesson goal, problem, mechanism, worked example, study unit, street return and first-party errors.
+Desktop and phone screenshots accompany a 20.76-second H.264 playthrough. The model choices are scripted. The lookup, saved case, resume and one-component replay run locally in the browser.

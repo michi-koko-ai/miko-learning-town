@@ -3365,5 +3365,15 @@
     "problem": "Three guests want arrivals on the same train. What can Michi work out before the first guest walks in?",
     "mechanism": "A background task derives arrival notes from a versioned timetable. Morning requests reuse the notes. When a journey leg changes, only arrivals that depend on it need new sums.",
     "example": "Plum leaves at 08:00. Four minutes to Bakery and six to Mill gives 08:10. A delay after Mill changes the pier arrival but preserves the Mill answer."
+  },
+  "breakfast-order.html#crumb-case": {
+    "name": "The Flour Sprite’s Three Receipts",
+    "area": "Bakery Lane",
+    "level": 0,
+    "problem": "Three bakery windows say a four-coin bun fits Koko’s two-coin purse. Which component first lost the evidence?",
+    "goal": "Trace one wrong answer through a tool, runtime and model, then test a targeted repair.",
+    "mechanism": "Compare the live tray, tool result, reopened slip and final reply. Rerun from the same broken setup after changing exactly one component.",
+    "example": "The tool returns four coins, the reopened slip says one coin, and the answer says yes. Repair the runtime handoff and verify the stocked, empty and expensive trays.",
+    "transfer": "A support agent may read an old policy, lose a current lookup at handoff, or ignore a correct observation. Trace the first divergence before changing its behavior."
   }
 }

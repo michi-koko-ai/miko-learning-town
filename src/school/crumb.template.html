@@ -1,0 +1,85 @@
+<section id="crumb-case" class="crumb-case" aria-labelledby="crumb-title">
+  <p class="eyebrow">Bakery Lane · Receipt mystery</p>
+  <div class="crumb-sign">
+    <span class="flour-sprite" aria-hidden="true"><i></i></span>
+    <h2 id="crumb-title">The flour sprite’s three receipts</h2>
+  </div>
+  <p>
+    <strong>You’ll learn how to find a mistake inside an agent.</strong> At
+    three bakery windows, Koko hears the same wrong answer. Trace where today’s
+    facts first change, repair one part, then test your fix with three guests.
+  </p>
+  <fieldset id="crumb-play" disabled>
+    <legend>Choose a bakery window</legend>
+    <label for="crumb-window">Window</label>
+    <select id="crumb-window">
+      <option value="plum-bell">Plum Bell</option>
+      <option value="rice-bell">Rice Bell</option>
+      <option value="cream-bell">Cream Bell</option>
+    </select>
+    <p class="crumb-order">
+      <b>Koko’s order</b> · Peach bun, 2 coins. Today’s signed tray card lists 3
+      peach buns at 4 coins each.
+    </p>
+    <h3>Follow the receipts</h3>
+    <p>
+      Read left to right. Find the earliest place the order stops matching the
+      signed tray card.
+    </p>
+    <ol id="crumb-trace" class="crumb-trace">
+      <li>
+        <b>Tool reads</b
+        ><span id="crumb-tool">Yesterday · 1 bun at 1 coin</span>
+      </li>
+      <li>
+        <b>Runtime reopens</b
+        ><span id="crumb-file">Yesterday · 1 bun at 1 coin</span>
+      </li>
+      <li>
+        <b>Model replies</b><span id="crumb-reply">It fits the purse.</span>
+      </li>
+    </ol>
+    <h3>Which repair should Michi try?</h3>
+    <div id="crumb-repairs">
+      <button data-repair="source">Read today’s tray</button
+      ><button data-repair="case">File the returned slip</button
+      ><button data-repair="reply">Use the slip to answer</button>
+    </div>
+    <p id="crumb-result" role="status">Pick a repair to rerun the agent.</p>
+    <div id="crumb-checks" hidden>
+      <h3>What happens on other orders?</h3>
+      <ul id="crumb-guests"></ul>
+    </div>
+    <p id="crumb-stamps"></p>
+    <p id="crumb-graduated" hidden>
+      <a href="satchel.html#route-07"
+        >Carry your stamps to Koko’s evaluation practice →</a
+      >
+    </p>
+    <button id="crumb-next" hidden>Visit the next window →</button>
+  </fieldset>
+  <details id="crumb-example" open>
+    <summary>Walk through Plum Bell with Michi</summary>
+    <p>
+      At Plum Bell both receipts use yesterday’s one-coin price. The mistake
+      appears on the tool slip, before the runtime receives it. Read today’s
+      tray and the price becomes four coins. Koko’s two coins fall short.
+    </p>
+  </details>
+  <details>
+    <summary>From this bakery to a real agent</summary>
+    <p>
+      A support assistant can give a wrong answer after a stale document lookup,
+      a bad handoff, or a poor final decision. Record what each component
+      received and returned. Replay the same request with one change and check
+      other requests before keeping the fix.
+    </p>
+    <p>
+      The bakery uses a scripted model. The tool lookup, checkpoint, resume and
+      replay functions execute in your browser.
+      <a href="examples/crumb-receipts.mjs">Read the replay code</a> ·
+      <a href="field-note-195.html">Read the worked example and sources</a>.
+    </p>
+  </details>
+</section>
+<script type="module" src="crumb-receipts.mjs"></script>
