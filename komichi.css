@@ -1,0 +1,438 @@
+:root {
+  color-scheme: light;
+  --ink: #2b3b38;
+  --green: #205748;
+  --red: #a34032;
+  --rim: #d8c8ab;
+  --sheet: #fffcf4;
+  font:
+    17px/1.55 "Atkinson Hyperlegible Next",
+    "Trebuchet MS",
+    sans-serif;
+  color: var(--ink);
+  background: #f5efe1;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 5% 6%, #e0efdf, transparent 35%), #f8f3e7;
+}
+a {
+  color: var(--green);
+  text-underline-offset: 0.18em;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+.go {
+  border: 1px solid #a79777;
+  background: #fffaf0;
+  border-radius: 0.55rem;
+  padding: 0.5rem 0.86rem;
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 700;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.go,
+button[aria-pressed="true"],
+.roomnav button[aria-current="step"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+.go {
+  display: inline-block;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid #ae4e26;
+  outline-offset: 3px;
+}
+header,
+footer,
+main {
+  max-width: 1120px;
+  margin: auto;
+}
+header,
+footer,
+nav {
+  display: flex;
+  gap: 1.1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+header,
+footer {
+  padding: 1.1rem 1.5rem;
+}
+header a,
+footer a {
+  font-weight: 700;
+}
+main {
+  padding: 0 1.15rem 2rem;
+}
+main > section,
+main > details {
+  margin-bottom: 1.25rem;
+  background: var(--sheet);
+  border: 1px solid var(--rim);
+  border-radius: 1.3rem;
+  box-shadow: 0 5px 0 #e2d7bf;
+  padding: clamp(1rem, 2.6vw, 2rem);
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+}
+.hero > div {
+  padding: clamp(1.25rem, 3vw, 2.4rem);
+}
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 235px;
+}
+.eyebrow {
+  font-weight: 800;
+  color: #86502d;
+  letter-spacing: 0.09em;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  margin: 0;
+}
+.hero h1,
+h2,
+h3,
+summary {
+  font-family: "Bricolage Grotesque", Georgia, serif;
+  color: #235343;
+  line-height: 1.13;
+}
+.hero h1 {
+  font-size: clamp(2.35rem, 4vw, 3.65rem);
+  margin: 0.35rem 0;
+}
+h2 {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  margin: 0.4rem 0;
+}
+p {
+  margin: 0.65rem 0 1rem;
+}
+.roomnav,
+.toggle,
+.pad,
+.small {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.roomnav {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px dashed var(--rim);
+  margin-bottom: 1rem;
+}
+.roomhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.roomhead .portrait {
+  width: 84px;
+  height: 78px;
+  border-radius: 0.75rem;
+  background: url(assets/komichi-spirits.webp) left center/300% auto;
+  border: 2px solid #ddbc85;
+}
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  overflow: hidden;
+  border: 4px solid #6c7154;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #d8c49e;
+  container-type: inline-size;
+}
+.tile {
+  aspect-ratio: 1.25;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #7298654d;
+  background:
+    radial-gradient(ellipse at 21% 61%, #7caa6c 1%, transparent 5%),
+    radial-gradient(ellipse at 80% 74%, #83ab75 2%, transparent 6%), #c9dba8;
+}
+.tile:nth-child(2n) {
+  background-color: #bcd49c;
+}
+.tile.water {
+  background: repeating-linear-gradient(
+    167deg,
+    #81cccf 0 10px,
+    #9bd9d6 11px 14px,
+    #77bec7 16px 25px
+  );
+}
+.tile.bridge {
+  background: repeating-linear-gradient(0deg, #866a47 0 2px, #d5b986 3px 9px);
+  border-inline: 4px solid #96774d;
+}
+.coord {
+  position: absolute;
+  left: 2px;
+  top: 1px;
+  font: 700 clamp(8px, 2.75cqw, 13px) / 1.1 monospace;
+  color: #33463f;
+}
+.landmark {
+  position: absolute;
+  bottom: 2%;
+  right: 4%;
+  font-size: clamp(0.8rem, 6cqw, 1.9rem);
+}
+.pawn {
+  position: absolute;
+  left: 16%;
+  bottom: 1%;
+  width: 78%;
+  aspect-ratio: 1;
+  background: url(assets/koko-idle.webp) left center/400% 100% no-repeat;
+  filter: drop-shadow(1px 2px 0 #fff8);
+  z-index: 2;
+}
+.prediction {
+  position: absolute;
+  top: 18%;
+  left: 1%;
+  z-index: 3;
+  background: #fff6cb;
+  color: #633a75;
+  border: 2px dashed #65425e;
+  border-radius: 50%;
+  font-size: clamp(9px, 3.1cqw, 16px);
+  font-weight: 900;
+  line-height: 1.35;
+  padding: 0 3%;
+}
+.legend {
+  font-size: 0.86rem;
+}
+.panel {
+  border-radius: 1rem;
+  background: #ecf2e6;
+  padding: 1rem;
+}
+.panel p:last-child {
+  margin-bottom: 0;
+}
+.panel .small {
+  margin-top: 0.55rem;
+}
+.panel button {
+  padding: 0.42rem 0.64rem;
+}
+.tally,
+#badges {
+  color: #73502b;
+  font-weight: bold;
+}
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0.65rem 0;
+}
+.pad button:first-child {
+  grid-column: 2;
+}
+.pad button:nth-child(2) {
+  grid-column: 1;
+}
+.pad button {
+  padding: 0.42rem 0.18rem;
+  min-height: 44px;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+legend {
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+}
+.flow {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+}
+.flow li {
+  background: #edf0df;
+  border-top: 3px solid #709676;
+  padding: 0.65rem 0.8rem;
+}
+.flow b,
+.flow span {
+  display: block;
+}
+.flow span {
+  font-size: 0.94rem;
+}
+.shelf li {
+  margin: 0.5rem 0;
+}
+label {
+  display: block;
+  margin: 0.6rem 0;
+}
+select,
+input[type="number"] {
+  padding: 0.35rem;
+  max-width: 100%;
+  color: var(--ink);
+}
+summary {
+  cursor: pointer;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+#lab {
+  display: flex;
+  gap: 0.75rem;
+  align-items: end;
+  flex-wrap: wrap;
+}
+#lab label {
+  font-size: 0.86rem;
+}
+#lab select,
+#lab input {
+  display: block;
+}
+#results {
+  overflow-x: auto;
+  margin: 0.65rem 0;
+}
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  text-align: left;
+  border-bottom: 1px solid var(--rim);
+  padding: 0.4rem 0.65rem;
+}
+code {
+  overflow-wrap: anywhere;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 750px) {
+  .hero,
+  .game {
+    grid-template-columns: 1fr;
+  }
+  .hero img {
+    height: auto;
+    min-height: 0;
+    max-height: 235px;
+    aspect-ratio: 2.3;
+    object-position: 50% 55%;
+  }
+  .flow {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero > div {
+    padding: 1.1rem;
+  }
+  .game {
+    gap: 0.25rem;
+  }
+  .roomnav button {
+    font-size: 0.85rem;
+    flex: 1 1 40%;
+  }
+  header {
+    padding: 0.65rem 1rem;
+    font-size: 0.9rem;
+  }
+  main {
+    padding: 0 0.6rem 1rem;
+  }
+  .roomhead .portrait {
+    width: 65px;
+    height: 62px;
+  }
+  .small button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 400px) {
+  .flow {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    padding: 0.7rem;
+  }
+  nav {
+    gap: 0.5rem;
+  }
+  .hero img {
+    max-height: 150px;
+  }
+}
+
+/* The paper courier wears a lilac ink outline. Koko keeps her warm coat. */
+.prediction {
+  top: 18%;
+  left: 2%;
+  width: 40%;
+  aspect-ratio: 1;
+  font-size: 0;
+  background: #fffae8 url(assets/koko-idle.webp) 0 50% / 400% 100% no-repeat;
+  filter: sepia(0.65) hue-rotate(240deg);
+  transform: rotate(-8deg);
+}
+.tile.grass::before {
+  content: "✿";
+  position: absolute;
+  right: 12%;
+  bottom: 13%;
+  color: #987098;
+  line-height: 1;
+  font-size: clamp(10px, 3.6cqw, 21px);
+  text-shadow:
+    -6px 1px #fff8dd,
+    2px -4px #e1b6c1;
+}
+
+.roomhead .moon {
+  background-position: right center;
+}

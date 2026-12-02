@@ -556,3 +556,7 @@
   .school-arrival.lane-opening .welcome-copy > .lane-practice { font-size:.8rem; margin:.2rem 0; line-height:1.25; }
   .lane-opening .welcome-copy .lane-practice #turn-start,.lane-opening .welcome-copy .lane-practice #bench-start { font-size:inherit; }
 }
+
+@media (max-width:760px) {
+  .heading:has(+ .lane-opening) { margin-block: .12rem; }
+}

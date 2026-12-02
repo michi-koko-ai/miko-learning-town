@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#245545" />
+    <title>Komichi Bridge Couriers · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="komichi.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=181"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="komichi.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html#at/komichi.html%23crossing">‹ Bakery Lane</a>
+      <nav>
+        <a href="first-walk.html#route">My first agent</a
+        ><a href="pocket-map.html">Course map</a>
+      </nav>
+    </header>
+    <main id="crossing">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Bakery Lane · Beginner crossing</p>
+          <h1>Komichi Bridge Couriers</h1>
+          <p>
+            Koko has warm wafers for the tea house. Michi drew a bridge on the
+            map this morning. Is it still there?
+          </p>
+          <p>
+            <strong>You’ll learn</strong> how an agent checks a prediction by
+            taking an action, reads what happened, and changes its next move.
+          </p>
+          <a class="go" href="#play">Carry the first box ↓</a>
+        </div>
+        <img
+          src="assets/komichi-bridges.webp"
+          alt="Michi studies a folded map beside Koko’s basket of wafers. A wooden footbridge leads to the tea house."
+        />
+      </section>
+      <section id="play">
+        <div class="roomnav" aria-label="Choose a crossing">
+          <button data-room="0">First step</button
+          ><button disabled data-room="1">Paper Sparrow</button
+          ><button disabled data-room="2">Bridge Kappa</button
+          ><button disabled data-room="3">Moon Cartographer</button>
+        </div>
+        <div id="walking">
+          <div class="roomhead">
+            <div>
+              <p class="eyebrow" id="rank">Practice with Michi</p>
+              <h2 id="room-title">One step to tea</h2>
+            </div>
+            <div aria-hidden="true" id="spirit" class="portrait"></div>
+          </div>
+          <p id="purpose">
+            Your goal is to deliver the wafers. Drawing East predicts an
+            arrival. Walking East gives the tool a chance to confirm it.
+          </p>
+          <div class="game">
+            <div>
+              <div
+                class="board"
+                id="board"
+                tabindex="0"
+                role="group"
+                aria-label="Courier map. Arrow keys move the selected cat. North is up."
+              ></div>
+              <p class="legend">
+                🐾 Koko carries the box · ◇ Paper cat predicts · 🫖 Tea house ·
+                🥮 Bakery
+              </p>
+            </div>
+            <div class="panel">
+              <p class="eyebrow">Michi’s directions</p>
+              <p id="hint" aria-live="polite">
+                Choose Draw, then East. Koko starts one tile west of the tea
+                house.
+              </p>
+              <fieldset disabled id="controls">
+                <legend>Move a cat</legend>
+                <div class="toggle">
+                  <button id="paper" aria-pressed="true">◇ Draw</button
+                  ><button id="real" aria-pressed="false">🐾 Walk</button>
+                </div>
+                <div class="pad">
+                  <button data-dir="0">↑ North</button
+                  ><button data-dir="3">← West</button
+                  ><button data-dir="2">↓ South</button
+                  ><button data-dir="1">East →</button>
+                </div>
+                <div class="small">
+                  <button id="fold">Refold map</button
+                  ><button hidden id="bell">Ring bridge bell</button>
+                </div>
+              </fieldset>
+              <p class="tally" id="positions"></p>
+              <p id="last" role="status"></p>
+              <button hidden id="next" class="go"></button
+              ><button id="reset" disabled>Replay this crossing</button>
+            </div>
+          </div>
+        </div>
+        <section hidden id="dispatcher">
+          <div class="roomhead">
+            <div>
+              <p class="eyebrow">Floor 3 · Moon Cartographer</p>
+              <h2>Teach the night courier</h2>
+            </div>
+            <div
+              class="portrait moon"
+              role="img"
+              aria-label="A white moon cat unrolls a star chart."
+            ></div>
+          </div>
+          <p>
+            The tea house gives each guest a move budget. An old map predicts
+            thirteen steps around the river. An unverified shortcut might take
+            seven. Choose a rule and watch the courier spend real moves.
+          </p>
+          <label
+            ><input type="checkbox" id="probe" /> Try the possible east bridge
+            if the saved route misses the deadline.</label
+          ><label
+            ><input type="checkbox" id="repair" /> Replan from the observed tile
+            when a receipt contradicts the route.</label
+          ><button class="go" id="dispatch">Send seven couriers</button>
+          <p role="status" id="service"></p>
+          <div hidden id="review">
+            <label
+              >Guest
+              <select id="guest"></select></label
+            ><label
+              >Tool receipt
+              <select id="receipt"></select
+            ></label>
+            <div class="game">
+              <div
+                class="board"
+                id="log-map"
+                aria-label="Selected receipt on the courier map"
+              ></div>
+              <div class="panel">
+                <p id="audit"></p>
+                <button id="claim">Show this receipt to the spirit</button>
+                <p id="claim-result" role="status"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <p id="badges" aria-live="polite"></p>
+        <noscript
+          ><p>
+            Follow this worked crossing on paper. Koko stands at F1. Draw East
+            to G1 and the box stays at F1. Walk East and the tea house signs for
+            it. A run ends when the real tool returns that receipt. Enable
+            JavaScript to move the two cats.
+          </p></noscript
+        >
+      </section>
+      <section id="roles">
+        <p class="eyebrow">Build the courier · One complete agent turn</p>
+        <h2>Who actually moved the box?</h2>
+        <p>
+          An agent pursues a goal by choosing actions and observing their
+          results. In a language-model agent the model can propose a tool call.
+          Here you make the proposal yourself. A separate map model predicts
+          where a move will land.
+        </p>
+        <ol class="flow">
+          <li>
+            <b>1 · Model proposes</b
+            ><span id="r-model"
+              >“Walk East from F1.” It chooses a possible next action.</span
+            >
+          </li>
+          <li>
+            <b>2 · Harness checks</b
+            ><span id="r-harness"
+              >The surrounding code checks the direction and dispatches the
+              chosen tool.</span
+            >
+          </li>
+          <li>
+            <b>3 · Tool acts</b
+            ><span id="r-tool"
+              >Walking moves Koko and returns G1 plus a delivery receipt.</span
+            >
+          </li>
+          <li>
+            <b>4 · Runtime remembers</b
+            ><span id="r-runtime"
+              >Store this run’s result. Stop on a signed delivery. Otherwise
+              take another turn.</span
+            >
+          </li>
+        </ol>
+        <p>
+          <strong>Try it outside town.</strong> A support agent can predict that
+          a parcel reached a locker. A carrier lookup can return “still on the
+          truck.” Save that observation and give the customer the updated
+          location.
+        </p>
+      </section>
+      <details id="workshop">
+        <summary>
+          Expert workshop · Can a courier learn from yesterday’s walks?
+        </summary>
+        <p>
+          Dyna-Q learns from real moves, saves their outcomes, then rehearses
+          those outcomes to update scores for possible moves. A score estimates
+          future reward. A closed bridge can leave yesterday’s model wrong.
+        </p>
+        <h3>Pass one reward back along a path</h3>
+        <p>
+          Koko starts at E1. Each click takes one step in a worked example. We
+          update 30% toward the target and discount the next tile’s score by
+          0.95.
+        </p>
+        <button id="backup">Walk E1 → F1</button>
+        <p role="status" id="math">
+          All scores and the real delivery count start at zero.
+        </p>
+        <h3>Try five learners on the same town</h3>
+        <p>
+          Each learner gets 1,600 real moves. The bridge schedule splits at move
+          800. Compare deliveries in the final 800 moves with how soon a learner
+          physically tries the new bridge. Defaults let a learner rehearse
+          untried moves as staying put. The exploration bonus adds a reason to
+          revisit a move during rehearsal.
+        </p>
+        <form id="lab">
+          <label
+            >Town schedule<select id="change">
+              <option value="shortcut">East bridge opens</option>
+              <option value="closure">East bridge closes</option>
+              <option value="steady">West bridge stays open</option>
+            </select></label
+          ><label
+            >Random seed<input
+              type="number"
+              id="seed"
+              min="1"
+              max="999"
+              value="1"
+              required /></label
+          ><label
+            >Rehearsals per move<select id="backups">
+              <option>0</option>
+              <option>5</option>
+              <option selected>12</option>
+              <option>24</option>
+            </select></label
+          ><label
+            >Bonus scale<select id="bonus">
+              <option>0</option>
+              <option>0.001</option>
+              <option selected>0.003</option>
+              <option>0.006</option>
+            </select></label
+          ><button class="go">Run the experiment</button>
+        </form>
+        <p id="lab-note" role="status"></p>
+        <div id="results"></div>
+        <button hidden id="download">Save this shift as JSON</button>
+        <p>
+          Replay a saved shift with
+          <a href="examples/komichi.mjs" download>the JavaScript program</a> or
+          <a href="examples/komichi_courier.py" download
+            >the independent Python program</a
+          >. Run <code>python3 komichi_courier.py komichi-shift.json</code> or
+          <code>node komichi.mjs komichi-shift.json</code>.
+        </p>
+      </details>
+      <section class="shelf">
+        <h2>Michi’s reading bench</h2>
+        <p>
+          Start with the agent cycle. Follow the engineering example, then open
+          the research workshop when you can explain why a planned delivery has
+          no stamp.
+        </p>
+        <ul>
+          <li>
+            <a
+              href="https://huggingface.co/learn/agents-course/en/unit1/what-are-agents"
+              >Hugging Face · What is an agent?</a
+            >
+            Pair this with the four-part courier turn.
+          </li>
+          <li>
+            <a
+              href="https://www.anthropic.com/research/building-effective-agents"
+              >Anthropic · Building effective agents</a
+            >
+            Compare a fixed route with choosing the next tool from a receipt.
+          </li>
+          <li>
+            <a
+              href="https://huggingface.co/learn/deep-rl-course/en/unit2/q-learning"
+              >Hugging Face · Introducing Q-learning</a
+            >
+            Work through the score for one move.
+          </li>
+          <li>
+            <a href="https://davidstarsilver.wordpress.com/teaching/"
+              >David Silver · Lecture 8, Integrating Learning and Planning</a
+            >
+            ·
+            <a href="https://www.youtube.com/watch?v=ItMutbeOHtc"
+              >Watch the lecture</a
+            >
+          </li>
+          <li>
+            <a href="https://doi.org/10.1016/B978-1-55860-141-3.50030-4"
+              >Richard Sutton · Original Dyna paper</a
+            >
+            Trace how one real observation can support many planning updates.
+          </li>
+        </ul>
+        <a href="field-note-181.html"
+          >Read the experiment and the 32-seed results →</a
+        >
+      </section>
+    </main>
+    <footer>
+      <a href="walk.html#at/komichi.html%23crossing">Return to the street</a
+      ><a href="school.html#unit/route-06">Continue the planning course →</a>
+    </footer>
+  </body>
+</html>

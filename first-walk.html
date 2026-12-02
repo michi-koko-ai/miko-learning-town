@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#284d48" />
     <title>Koko’s first walk · Miko Learning Town</title>
     <link rel="icon" href="assets/paw.png" />
-    <link rel="stylesheet" href="first-walk.css" />
+    <link rel="stylesheet" href="first-walk.css?v=181" />
     <link rel="stylesheet" href="school-brief.css" />
     <script defer src="school-guides.js?v=175"></script>
     <script defer src="school-brief.js?v=142"></script>
@@ -307,7 +307,101 @@
         </details>
       </section>
       <section class="paper study">
+        <h2 id="study-order">What will I learn in this town?</h2>
+        <p>
+          Follow one job as it grows. Start by delivering breakfast to one guest. By
+          Lantern Heights, you can decide how to operate a whole delivery service. Each
+          district has a check you can try on a fresh order.
+        </p>
+        <ol class="study-districts" aria-label="Four districts, in learning order">
+          <li>
+            <img loading="lazy" src="assets/bakery-agent-school.webp" alt="" />
+            <div>
+              <small>Beginner · Bakery Lane</small>
+              <h3>Get one answer right</h3>
+              <p>
+                Koko has two coins and an old menu. Give her a goal, a model, a tray
+                tool, a harness to call it, and a runtime to keep the result.
+              </p>
+              <p>
+                <b>Pass when</b> you can point to the price on the tray that supports
+                your answer.
+              </p>
+              <a href="breakfast-order.html?study=route-01#counter"
+                >Play the breakfast counter →</a
+              ><a
+                href="https://huggingface.co/learn/agents-course/en/unit1/what-are-agents"
+                >Read the first agent lesson</a
+              >
+            </div>
+          </li>
+          <li>
+            <img loading="lazy" src="assets/komichi-bridges.webp" alt="" />
+            <div>
+              <small>Intermediate · Willow Quarter</small>
+              <h3>Keep an order through a handoff</h3>
+              <p>
+                Michi’s shift ends. The next courier needs the guest, the last receipt,
+                and a fresh route if the bridge has closed.
+              </p>
+              <p>
+                <b>Pass when</b> you can resume the correct order and explain which
+                observation changed your plan.
+              </p>
+              <a href="monaka.html?study=route-04#kitchen">Recover a guest’s tray →</a
+              ><a href="komichi.html?study=route-06#crossing">Deliver the wafers →</a
+              ><a href="https://academy.langchain.com/courses/intro-to-langgraph"
+                >Study state and memory</a
+              >
+            </div>
+          </li>
+          <li>
+            <img loading="lazy" src="assets/tanuki-bell-relay.webp" alt="" />
+            <div>
+              <small>Advanced · Canal Works</small>
+              <h3>Coordinate the couriers</h3>
+              <p>
+                Two workers reach the same basket. Assign one owner, share the
+                destination, and collect a receipt from each route.
+              </p>
+              <p>
+                <b>Pass when</b> every guest receives one order and you can identify the
+                courier responsible.
+              </p>
+              <a href="relay.html?study=route-08#race">Play the Swarm Orchard Relay →</a
+              ><a href="https://www.anthropic.com/research/multi-agent-research-system"
+                >Read Anthropic’s engineering report</a
+              >
+            </div>
+          </li>
+          <li>
+            <img loading="lazy" src="assets/trace-observatory.webp" alt="" />
+            <div>
+              <small>Expert · Lantern Heights</small>
+              <h3>Operate the service</h3>
+              <p>
+                The ferry queue grows. Trace one late order, find where it waited, then
+                compare two fixes under the same budget.
+              </p>
+              <p>
+                <b>Pass when</b> you can show what improved and what it cost. Trace the
+                same loop in a coding harness.
+              </p>
+              <a href="school.html#unit/route-11">Study serving and observability →</a
+              ><a href="harbor.html#benches">Compare Pi, Claude Code and Codex →</a
+              ><a href="https://openai.com/index/unrolling-the-codex-agent-loop/"
+                >Read the Codex agent loop</a
+              >
+            </div>
+          </li>
+        </ol>
+        <p>
+          <a href="pocket-map.html"
+            >Open the 13-unit course map with practice stops and mastery checks →</a
+          >
+        </p>
         <h2>Where to go from here</h2>
+        <p><a href="komichi.html#crossing">Walk the wafer across Komichi Bridge →</a> Draw a route, carry the real box, and identify the tool receipt that proves arrival.</p>
         <p>
           <a href="monaka.html#kitchen">Make a monaka wafer with Koko →</a> Two
           trays say Waiting. Read a guest’s earlier actions to discover which
