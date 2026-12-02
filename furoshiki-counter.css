@@ -1,0 +1,18 @@
+.furoshiki { margin: 1rem 0; background: #233a3b; padding: .9rem; border: 1px solid #719485; border-radius: 1rem; color: #fff4da }
+.furoshiki h4 { margin: .75rem 0 .3rem; font-size: 1.12rem }
+.furoshiki p { margin: .45rem 0; line-height: 1.45 }
+.bento-window { min-height: 7rem; display: flex; align-items: flex-end; border-radius: .65rem; background: #3e5749 url(assets/sakura-bento.webp) center 45% / cover }
+.bento-window > div { display: grid; padding: .5rem .8rem; background: #243b35f2; border-radius: 0 .65rem 0 .65rem }
+.bento-window span { font-size: .85rem; color: #f9e5ae }
+.bento-route { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: 0; margin: .75rem 0; list-style: none; font-size: .82rem }
+.bento-route li + li::before { content: '→ '; color: #a6cebd }
+.bento-route [aria-current] { font-weight: bold; color: #ffe096; text-decoration: underline }
+.bento-slips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 }
+.furoshiki button { font: inherit; color: #fff4d6; background: #37524a; padding: .55rem .75rem; border: 1px solid #b1c2a3; border-radius: .5rem; cursor: pointer }
+.furoshiki button[aria-pressed=true] { color: #251f12; background: #f9d78d; box-shadow: inset 0 -3px #ba9057 }
+.furoshiki button:focus-visible { outline: 3px solid #ffdb9c; outline-offset: 2px }
+.furoshiki meter { width: 100%; height: 1.1rem }
+.bento-packet { color: #3e312a; background: #fff2d7; border-left: 4px solid #d1a763; padding: .45rem .8rem; border-radius: .4rem }
+.bento-meter, .bento-note { font-weight: 650 }
+.furoshiki .bento-over { color: #ffc2a8 }
+.bento-note:empty { display: none }
