@@ -3130,5 +3130,15 @@
     "mechanism": "Ride four star deliveries, splice native same-step reset captures, then vary the film shelf and race three couriers.",
     "example": "One uncapped ride supplies six stars for the second hop. The first hop at a camera cutoff has target 0 + 0.8 × 6 = 4.8. At a real one-beat order deadline its target is zero.",
     "transfer": "A warehouse simulator needs the last observed cart position and the reason a run ended to train a delivery policy from partial recordings."
+  },
+  "suzumushi.html#library": {
+    "name": "Suzumushi Wind-Chime Library",
+    "area": "Canal Works",
+    "level": 2,
+    "goal": "Choose the resource an agent should read after a change and recover current context across a listening gap.",
+    "problem": "Koko’s morning slip says East Gate. Her wind chime rings. Where is the plum guest waiting now?",
+    "mechanism": "Tune the guest and catalog bells, predict the delivered signals, reopen the tower cord and walk each invitation to a gate supported by a fresh read.",
+    "example": "The plum update names the plum URI. A separate read returns West Bridge. Listing the shelf discovers a new ink invitation. During a closed-stream gap, even changed notices can arrive without a chime.",
+    "transfer": "A support assistant reading a changing pickup schedule can watch relevant resources, refresh their contents and recover the schedule after a connection break."
   }
 }

@@ -370,6 +370,8 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Suzumushi Wind-Chime Library', 'MCP resource discovery, change notifications and recovering fresh context', 'Canal Works', 2,
+      ['Tools', 'Memory'], 'suzumushi.html#library', () => (raw('miko-suzumushi-post-v1')?.records?.length || 0) >= 2);
     add('Madoromi Star Slide', 'Terminal states, time limits, vector resets and learned agent policies', 'Lantern Heights', 3,
       ['Planning', 'Evaluation'], 'madoromi.html#slide', () => raw('miko-madoromi-v1')?.shows?.length === 3);
     add('Chidori Tide Bridges', 'Derived agent memory, grounded routes and repairing recursive facts', 'Willow Quarter', 1,

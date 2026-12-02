@@ -1,0 +1,21 @@
+{
+  "example": "Koko’s morning plum slip says East Gate. Follow the change from the clerk to the courier.",
+  "stages": [
+    {
+      "label": "Server · move the guest",
+      "detail": "The clerk edits the plum notice. Its URI stays town://notices/plum."
+    },
+    {
+      "label": "Listener · ring the plum bell",
+      "detail": "The active stream receives a resource-updated event naming that URI. The message carries no gate name."
+    },
+    {
+      "label": "Harness · fetch the notice",
+      "detail": "A resources/read call returns West Bridge. A catalog listing would only reveal which notices exist."
+    },
+    {
+      "label": "Agent · deliver the invitation",
+      "detail": "Koko takes the plum invitation to West Bridge using the returned slip. After a listening gap, she can still obtain the current gate with a new read."
+    }
+  ]
+}

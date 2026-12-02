@@ -2,6 +2,8 @@
 
 Start at [Koko’s Breakfast Counter](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter). Build one agent to answer from fresh stock. Change the guest and tray, then pick a model, workflow or agent for three other jobs. Each unit in the [course map](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) names the problem, skill, game and graduation check. [Research and course sequence](field-notes/157-two-coins-at-the-bakery.md).
 
+[Visit Suzumushi Wind-Chime Library](https://michi-koko-ai.github.io/miko-learning-town/suzumushi.html#library). Tune a resource listener, recover after the bell cord goes down and use fresh evidence to deliver each invitation. [Worked example and runnable MCP workshop](field-notes/169-the-bell-that-knew-no-address.md).
+
 [Ride Madoromi Star Slide](https://michi-koko-ai.github.io/miko-learning-town/madoromi.html#slide). Film a cloud delivery, recover the last observation and race two agents trained on the same interrupted rides. [Worked example, Gymnasium workshop and course lecture](field-notes/168-the-frame-after-the-clock-sheep-blinked.md).
 
 [Carry Koko’s parcel across Chidori Tide Bridges](https://michi-koko-ai.github.io/miko-learning-town/chidori.html#bridges). Walk the high-tide detour, expose two lanterns that keep each other lit, and repair the agent’s delivery map. [Field letter, worked example and courses](field-notes/167-two-lanterns-cut-off-from-town.md).

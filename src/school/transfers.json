@@ -578,5 +578,9 @@
   "madoromi.html": {
     "problem": "Koko’s film stops on the middle cloud. Is the delivery over, and what should the training harness save?",
     "transfer": "A warehouse simulator needs the last observed cart position and the reason a run ended to train a delivery policy from partial recordings."
+  },
+  "suzumushi.html": {
+    "problem": "Koko’s morning slip says East Gate. Her wind chime rings. Where is the plum guest waiting now?",
+    "transfer": "A support assistant reading a changing pickup schedule can watch relevant resources, refresh their contents and recover the schedule after a connection break."
   }
 }

@@ -1,0 +1,18 @@
+Suzumushi Wind-Chime Library · Episode 169 · 2 December 2026
+
+Koko’s delivery question introduces the difference between a resource URI and its changing contents. The posted table, acknowledged watch, received signals, fresh reads and actual delivery actions appear separately in the lesson. The older hands-on workshop negotiates MCP 2025-11-25. The 48-case game archive uses the Python SDK in-memory modern dispatcher with protocol 2026-07-28.
+
+SDK and engine
+Python 3.12 · mcp 2.3.0 · python dist/examples/suzumushi.py --archive fresh.json
+PASS 48 combinations of three authored shifts, four guest filters, catalog bell on/off and open versus intentionally closed stream during the edits. The final clock is an actual updated resource observed on the listening stream. A new listen sees the later clock and no replay of changes made during the gap. Fresh list and read calls bypass the SDK response cache. The workshop checks the acknowledged filters, ordered signals, old contents and evening contents against the authored server edits.
+python dist/examples/suzumushi-legacy.py
+PASS one 2025 session subscribed to plum, received its update URI, read West Bridge, unsubscribed and read a later Lamp Row edit. The pinned SDK issues expected deprecation notices when invoking the 2025 methods.
+node proof/suzumushi-engine.mjs
+PASS all 48 native captures, 7,200 completed discovery, read and delivery histories, 192 altered journals, save validation and floor unlocks. Browser checks additionally replayed actual downloaded learner journals in fresh native processes. Both native archive recaptures were byte-identical to the checked-in reference.
+
+Local checks
+python3 build.py · python3 proof/quality.py · python3 proof/school-python.py · node proof/school-engine.cjs
+PASS course integrity, downloaded school agent and local assets. Ruff check and format, Prettier for the new web files and tests, and git diff --check passed.
+node proof/suzumushi.cjs
+PASS 1120×820 keyboard and 375×812 touch. Entered from Bakery Lane and the first counter, then through the actual library street door. Recovered from a deliberately failed reference-book request. Matched the plum/catalog stream and the quiet reconnected stream, recovered a half-delivered shift and the unhooked cord after reload, refused a morning slip and a wrong gate, delivered every invitation, earned the tower charm and built two more racks. The four journal records passed a fresh MCP replay. Removed reads, false predictions and edited receipts failed native verification. The older workshop and study links were exercised. A missing street return on the first pass was repaired in the game header and verified through the normal ticket flow.
+All 20 existing local regression suites passed, including 341 lesson destinations with their examples, unit links and street returns. The final local door survey passed all destinations on its first pass. Twelve screenshots and a 34.92-second demo are included. Twenty-four site files change in this release.

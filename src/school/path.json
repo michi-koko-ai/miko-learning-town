@@ -3155,6 +3155,30 @@
       "type": "course lecture",
       "url": "https://www.youtube.com/watch?v=PnHCvfgC_ZA",
       "learn": "Compute a one-step target from the reward and an estimate of the next state’s value."
+    },
+    "suzu_resources": {
+      "title": "Resources · Model Context Protocol, July 2026",
+      "type": "protocol specification",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/resources",
+      "learn": "Separate discovery, a resource change and reading the current contents."
+    },
+    "suzu_reopen": {
+      "title": "Subscriptions · MCP Python SDK",
+      "type": "SDK documentation",
+      "url": "https://py.sdk.modelcontextprotocol.io/v2/api/mcp/client/subscriptions/",
+      "learn": "Inspect an acknowledged filter and refetch the facts used by a newly opened listener."
+    },
+    "suzu_course": {
+      "title": "Understanding MCP Capabilities · Hugging Face",
+      "type": "course",
+      "url": "https://huggingface.co/learn/mcp-course/unit1/capabilities",
+      "learn": "Explain how a host chooses data to pass into the model’s context."
+    },
+    "suzu_talk": {
+      "title": "Building with MCP and the Claude API · Anthropic",
+      "type": "engineering talk",
+      "url": "https://www.youtube.com/watch?v=aZLr962R6Ag",
+      "learn": "Relate the client, server and agent harness to a data source."
     }
   },
   "units": [
@@ -3980,7 +4004,9 @@
         "chidori_bf",
         "chidori_class",
         "chidori_sql",
-        "chidori_video"
+        "chidori_video",
+        "suzu_resources",
+        "suzu_reopen"
       ],
       "labs": [
         {
@@ -4084,6 +4110,11 @@
           "url": "chidori.html#bridges",
           "title": "Walk, close and relight the bridges at Chidori Tide Bridges",
           "primary": true
+        },
+        {
+          "url": "suzumushi.html#library",
+          "title": "Tune a listening harness and deliver fresh evidence at Suzumushi Library",
+          "primary": false
         }
       ],
       "reading": {
@@ -4866,7 +4897,11 @@
         "jsonrpc_spec",
         "pipe_rpc",
         "pipe_blog",
-        "pipe_stdio"
+        "pipe_stdio",
+        "suzu_resources",
+        "suzu_reopen",
+        "suzu_course",
+        "suzu_talk"
       ],
       "reading": {
         "source": "mcp",
@@ -4892,6 +4927,11 @@
         {
           "url": "pipepost.html#switchyard",
           "title": "Route two concurrent replies and a notification"
+        },
+        {
+          "url": "suzumushi.html#library",
+          "title": "Tune a listening harness and deliver fresh evidence at Suzumushi Library",
+          "primary": true
         }
       ],
       "question": "How do tools and independent agents agree on messages?",
@@ -4904,7 +4944,13 @@
         "case": "How does a host discover what a tool server offers?",
         "game": "signal.html#catalogs",
         "check": "Distinguish a callable tool from a resource or a prompt in the catalog.",
-        "learn": "to connect a tool server and distinguish its calls from messages between agents."
+        "learn": "to connect a tool server and distinguish its calls from messages between agents.",
+        "followups": [
+          {
+            "url": "suzumushi.html#library",
+            "title": "Hear a resource change, recover a missing chime and find the guest’s new gate"
+          }
+        ]
       }
     },
     {
