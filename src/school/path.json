@@ -2093,6 +2093,30 @@
       "type": "engineering blog",
       "url": "https://www.letta.com/blog/agent-memory/",
       "learn": "Locate external storage, retrieval and editable context in a memory system. Name the step that supplies a stored note to the model."
+    },
+    "kamen_auction": {
+      "title": "Bertsekas · The Auction Algorithm for Assignment and Other Network Flow Problems",
+      "type": "research tutorial",
+      "url": "https://web.mit.edu/dimitrib/www/Auction_Interfaces_Published.pdf",
+      "learn": "Trace a displacement, explain the positive raise and check the integer-score guarantee."
+    },
+    "kamen_coop": {
+      "title": "Bertsekas · New Auction Algorithms for the Assignment Problem and Extensions",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2310.03159",
+      "learn": "Compare competitive price increases with cooperative bidding during a price war."
+    },
+    "kamen_course": {
+      "title": "CMU 11-768 · AI Agents",
+      "type": "university course",
+      "url": "https://www.cmu-agents.com/",
+      "learn": "Use the introductory lecture for the agent loop and lecture 5 to connect a single task to a team."
+    },
+    "kamen_talk": {
+      "title": "Daniel Fried · Planning, Task Decomposition, and Multi-Agent Coordination",
+      "type": "course lecture",
+      "url": "https://www.youtube.com/watch?v=S8v-dR4s29M",
+      "learn": "Explain how a coordinator can distribute a decomposed job before deciding how to assign workers."
     }
   },
   "units": [
@@ -2185,7 +2209,8 @@
         "mist_turns",
         "mist_output",
         "tea_openai_fn",
-        "shiori_observe"
+        "shiori_observe",
+        "kamen_course"
       ],
       "labs": [
         {
@@ -3039,7 +3064,8 @@
         "moonclock_nsdi",
         "moonclock_k6",
         "asagao_paper",
-        "asagao_pin"
+        "asagao_pin",
+        "kamen_auction"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -3125,6 +3151,10 @@
         {
           "title": "Tend two retention rules in the morning-glory nursery",
           "url": "asagao.html#nursery"
+        },
+        {
+          "url": "kamen.html#exchange",
+          "title": "Check a three-bid deadline against the best assignment"
         }
       ],
       "question": "How can you tell whether a change really helped?",
@@ -3220,7 +3250,12 @@
         "tau_talk",
         "cart_coma",
         "cart_talk",
-        "cart_grad"
+        "cart_grad",
+        "kamen_auction",
+        "kamen_coop",
+        "kamen_course",
+        "kamen_talk",
+        "guild_scipy"
       ],
       "labs": [
         {
@@ -3262,6 +3297,11 @@
         {
           "title": "Rewind one cat at the Twin-Bell Cart Pull",
           "url": "orchard.html#carts"
+        },
+        {
+          "url": "kamen.html#exchange",
+          "title": "Staff the festival stalls at Kitsune Mask Exchange",
+          "primary": true
         }
       ],
       "reading": {

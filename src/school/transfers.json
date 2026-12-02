@@ -434,5 +434,9 @@
   "asagao.html": {
     "problem": "A helper remembers a delivery preference after the guest has changed it.",
     "transfer": "Use the stored note as a lead, read the current order and test the retention policy with controlled inputs."
+  },
+  "kamen.html": {
+    "problem": "Michi and Koko both want the fox stall. Giving it to the first cat strands Koko at a job worth only one point.",
+    "transfer": "A harness can match one worker to each independent job using estimated benefits. Observe the completed work to check those estimates."
   }
 }

@@ -2770,5 +2770,15 @@
     "mechanism": "Use a note to reset its age and strengthen it. At the next check, compare its keep probability with a weather draw. Inspect the dated order before delivery.",
     "example": "Recall the note on day one. On day three its age is 2 and strength is 2. Its paper keep probability is about 0.368, enough for a 0.30 draw. A newer order sends the flower east.",
     "transfer": "A support agent can retain yesterday’s pickup instructions and still need to read the latest signed order. To audit retention, compare policies at the same age, strength and draw."
+  },
+  "kamen.html#exchange": {
+    "name": "Kitsune Mask Exchange",
+    "area": "Mikoshi Ribbon Guild",
+    "level": 2,
+    "goal": "Give each agent one job and explain why an outbid worker chooses again.",
+    "problem": "Michi and Koko both want the fox stall. Giving it to the first cat strands Koko at a job worth only one point.",
+    "mechanism": "Subtract each stall price from its value. Bid on the best, raise its price by the gap to the runner-up plus a minimum increment, and requeue the previous holder.",
+    "example": "Michi bids 1.25 for Fox. Koko raises its price to 8.25 and sends Michi back. Michi then takes Rabbit. The crew earns 17 instead of 10.",
+    "transfer": "A harness can match one worker to each independent job using estimated benefits. Observe the completed work to check those estimates."
   }
 }

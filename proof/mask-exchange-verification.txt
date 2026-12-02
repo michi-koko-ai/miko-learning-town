@@ -1,0 +1,24 @@
+Episode 131 · Bakery Lane and Kitsune Mask Exchange
+
+Bakery Lane traces one register lookup through the model, harness, tool and runtime. The selected slip changes the observed result, next decision and saved state. All twelve combinations were exercised on a 1120-pixel desktop and a 375-pixel touch viewport. The street, entry button, four role definitions and first worked outcome fit on both initial viewports. The slip controls also work before JavaScript starts.
+
+Market plan and checks
+1. Fit a small serial one-job-per-worker auction beside the existing Ribbon Guild. The street and the multi-agent and evaluation units all lead to the same game. Study returns preserve the entry unit.
+2. Make displacement and a repeated state visible. Wrong bids leave the board alone. A zero raise repeats the full Echo board after turns 1 and 4. A quarter-point raise completes in 7 bids.
+3. Compare two objectives with the same board. The three-point minimum yields 15 crew points in 3 bids. The quarter-point minimum yields 19 points in 5 bids. The game checks the deadline and score tickets, awards a seal and records the seal on the street passport. Free play accepts six initial orders.
+4. Compare the browser engine with an independent Python implementation. All 56 native fixture traces matched, including prices, displacement, score and repeated state. SciPy 1.15.3 supplied the exact assignment optimum. All 512 binary three-worker matrices reached the optimum at a quarter-point minimum raise. These observations concern fixed-benefit toy markets.
+5. Play the game end-to-end using desktop keyboard and phone touch. Both routes, the ledger, legal and illegal bids, positive and zero raises, score receipts, all rewards, reload, free play, file download, article and course return passed. Review the first-look and mask-exchange screenshots and H.264 films in this folder.
+
+Executed locally
+python3 build.py
+python3 proof/quality.py
+node proof/compass-order.mjs
+node proof/mask-exchange-engine.mjs
+ruff check --isolated --no-cache dist/examples/mask_exchange.py
+python3.11 dist/examples/mask_exchange.py (output matches dist/mask-exchange-runs.json)
+node proof/first-look.cjs
+node proof/mask-exchange.cjs
+node proof/school.cjs --live
+node proof/streets.cjs --live
+SCIPY_PYTHON=python3.11 node proof/mikoshi.cjs --live (both entries, six shifts, rewards and native solver)
+A browser inventory opened all 305 lesson destinations, checked their purpose, example and return ticket, and reported zero first-party errors on their successful visits.

@@ -1,0 +1,21 @@
+{
+  "example": "Michi and Koko both value Fox at 9. Rabbit is worth 8 to Michi and 1 to Koko. Who will take it?",
+  "stages": [
+    {
+      "label": "Open",
+      "detail": "Both prices start at zero. Michi wants Fox just one point more than Rabbit."
+    },
+    {
+      "label": "Raise",
+      "detail": "Michi adds the one-point gap and a 0.25 minimum. Fox now costs 1.25."
+    },
+    {
+      "label": "Outbid",
+      "detail": "Koko’s two net options are 7.75 and 1. She adds 7 to the price. Michi rejoins the line."
+    },
+    {
+      "label": "Reseat",
+      "detail": "Fox would net Michi 0.75. Rabbit still nets 8. The two keepers earn 17 points together."
+    }
+  ]
+}

@@ -102,6 +102,22 @@ const capture = !process.argv.includes("--live");
           () => document.documentElement.scrollWidth <= innerWidth + 1,
         ),
       );
+      const roleButton = name => page.getByRole("button", { name: "Trace the " + name + " on this slip" });
+      const selected = page.locator("#arrival-inspector");
+      for (const name of ["model", "harness", "tool", "runtime"]) {
+        const btn = roleButton(name);
+        if (phone) await btn.tap();
+        else { await btn.focus(); await page.keyboard.press("Enter"); }
+        for (const [slip, clue] of [["ferry", "ferry"], ["blank", name === "runtime" ? "missing lead" : "No keeper"], ["signed", name === "runtime" ? "closed" : "Koko signed"]]) {
+          await page.locator('label[for="slip-' + slip + '"]').click();
+          assert.ok((await selected.innerText()).toLowerCase().includes(clue.toLowerCase()));
+          assert.ok((await page.locator("#arrival-flow").innerText()).includes("→"));
+        }
+        if (name === "harness") { await selected.scrollIntoViewIfNeeded(); await shot("harness"); }
+      }
+      await page.locator("#arrival-close").click();
+      assert.equal(await selected.isVisible(), false);
+      assert.equal(await roleButton("runtime").evaluate(btn => btn === document.activeElement), true);
       const parcel = page.locator("#agent-transfer");
       await parcel.locator(":scope > summary").click();
       const stops = parcel.locator(".parcel-stop");
