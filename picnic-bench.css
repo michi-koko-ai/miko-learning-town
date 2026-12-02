@@ -516,3 +516,16 @@
 #arrival-inspector h3 { margin: 0; font-size: 1rem; }
 #arrival-inspector #arrival-flow { margin-top: .35rem; font-weight: 700; }
 #arrival-close { margin-top: .45rem; cursor: pointer; }
+
+.welcome-copy #turn-start { background:#285641; color:#fffced; border-radius:7px; padding:.55rem .8rem; text-decoration:none; font-weight:800 }
+.welcome-copy #bench-start { color:#24513d; background:transparent; border:0; box-shadow:none; padding:.4rem .2rem; text-decoration:underline; text-underline-offset:.18em }
+
+@media (max-width:760px) {
+  .school-arrival.lane-opening:has(.picnic-banner) { gap:.27rem }
+  .school-arrival.lane-opening .welcome-copy > p { line-height:1.22 }
+  .lane-opening .street-frame { aspect-ratio:2.08 }
+}
+@media (min-width:350px) and (max-width:760px) {
+  .lane-opening .welcome-copy .school-links { flex-direction:row; flex-wrap:nowrap; gap:.55rem }
+  .lane-opening .welcome-copy #turn-start,.lane-opening .welcome-copy #bench-start { font-size:.89rem; white-space:nowrap }
+}

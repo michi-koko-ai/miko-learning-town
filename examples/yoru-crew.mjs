@@ -116,7 +116,9 @@ if (
   process.argv[1]
 ) {
   const { pathToFileURL } = await import("node:url");
-  if (import.meta.url === pathToFileURL(process.argv[1]).href)
+  const { realpath } = await import("node:fs/promises");
+  const entry = await realpath(process.argv[1]).catch(() => null);
+  if (entry && import.meta.url === pathToFileURL(entry).href)
     console.log(
       JSON.stringify(
         process.argv.includes("--atlas")
