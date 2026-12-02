@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#263544" />
+    <title>Utsushi Print Shop · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="utsushi.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script type="module" src="utsushi.mjs"></script>
+    <script defer src="school-guides.js?v=162"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html"><img alt="" src="assets/paw.png" /> Miko Town</a
+        ><a data-study-return href="school.html#unit/route-03"
+          >Retrieval course</a
+        >
+      </nav>
+    </header>
+    <main id="pressroom">
+      <p class="kicker">Lantern station · A three-floor paper dungeon</p>
+      <h1>Utsushi Print Shop</h1>
+      <p class="lead">
+        <strong
+          >Learn how a research agent checks who actually saw something.</strong
+        >
+        Koko’s festival train leaves at dusk. Three notices say East. Did three
+        cats see the train, or did someone print the same story twice?
+      </p>
+      <noscript
+        ><p>
+          Follow the three notices in the
+          <a href="field-note-162.html">illustrated station lesson</a>. Enable
+          JavaScript to work the press.
+        </p></noscript
+      >
+      <div id="game" hidden>
+        <nav class="floors" aria-label="Dungeon floors">
+          <button data-floor="0">1 · Paper trail</button
+          ><button data-floor="1">2 · Platform bell</button
+          ><button data-floor="2">3 · Ink den</button>
+        </nav>
+        <div class="play">
+          <div class="scene">
+            <img
+              src="assets/utsushi-printshop.webp"
+              width="1200"
+              height="800"
+              alt="In a lantern-lit woodblock workshop, a clerk’s window sits left of a blue print press and a noticeboard. Sumi, a small ink spirit with paper tails, watches from the rafters."
+            /><span id="lanterns">0 / 3 lanterns</span>
+            <div id="lamps" aria-hidden="true"></div>
+            <div id="paper-moths" aria-hidden="true"></div>
+            <div id="rack" aria-hidden="true"></div>
+            <span id="spark" aria-hidden="true">✦</span
+            ><span class="cat michi" aria-label="Michi"></span
+            ><span class="cat koko" aria-label="Koko"></span
+            ><button class="spot window" data-place="window">
+              <span>Window</span></button
+            ><button class="spot press" data-place="press">
+              <span>Press</span></button
+            ><button class="spot board" data-place="board">
+              <span>Board</span>
+            </button>
+          </div>
+          <section class="counter" aria-labelledby="mission">
+            <p class="kicker" id="rank"></p>
+            <h2 tabindex="-1" id="mission"></h2>
+            <p id="clue"></p>
+            <div id="task"></div>
+            <p id="feedback" role="status" aria-live="polite"></p>
+            <div id="next"></div>
+          </section>
+        </div>
+        <section id="folio" aria-labelledby="folio-heading">
+          <div>
+            <p class="kicker">Koko’s field notebook</p>
+            <h2 id="folio-heading">Follow the paper</h2>
+          </div>
+          <div id="diagram"></div>
+        </section>
+        <details id="build">
+          <summary>Inside this research agent</summary>
+          <p>
+            Give the agent one job: find the Lantern Local’s platform for
+            Saturday dusk. A model can propose looking at the noticeboard. The
+            search tool brings back sheets. The harness follows each platform
+            claim back to a witness and checks the dispatcher’s seal and service
+            before accepting a platform. The runtime saves the evidence so
+            another clerk can repeat the check.
+          </p>
+          <ol class="flow">
+            <li>Ask about one train</li>
+            <li>Fetch notices</li>
+            <li>Trace each claim</li>
+            <li>Check the desk</li>
+            <li>Answer with a receipt</li>
+          </ol>
+          <p>
+            In a product-support agent two blog posts might quote the same
+            release note. Follow their links, then open the vendor’s entry for
+            the customer’s version. Here the model’s proposed answer is
+            scripted. The graph traversal and digital signature checks run in
+            your browser.
+          </p>
+          <a href="examples/utsushi.mjs" download
+            >Download the runnable harness</a
+          >
+        </details>
+        <section id="souvenir" hidden>
+          <p class="kicker">Three lanterns lit</p>
+          <h2>Your paper-tail pass</h2>
+          <p>
+            You followed the same claim across editions, settled a disagreement
+            using the matching dispatch, and rebuilt four paper trails. Take the
+            ticket home or change two printing plates and run your own
+            experiment.
+          </p>
+          <h3>The editor’s real clippings</h3>
+          <p>
+            Try your press rules on two publications from Anthropic’s research
+            team.
+          </p>
+          <div id="cuttings"></div>
+          <p id="cut-feedback" role="status"></p>
+          <button id="download">Save my evidence ticket</button>
+          <a href="examples/utsushi.mjs" download>Save the harness</a>
+          <p>
+            With Node 22 or newer, save both files in one folder and run
+            <code>node utsushi.mjs utsushi-ticket.json</code>.
+          </p>
+        </section>
+      </div>
+      <footer>
+        <a href="field-note-162.html"
+          >Michi’s illustrated letter, paper and course →</a
+        ><a href="school.html#unit/route-08"
+          >Follow a team of research agents →</a
+        >
+      </footer>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>
