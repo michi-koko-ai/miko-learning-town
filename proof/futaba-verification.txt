@@ -7,3 +7,8 @@ proof/futaba.cjs passed at 1120×820 and 375×812. Players entered from the stre
 proof/parcel-desk.cjs tested the full route from earning four beginner job stamps to the correct street door and the opening tea-table puzzle. The first-look, curriculum, original Omoide inn and streets suites passed. The complete door survey opened 315 lesson destinations, checked each problem, worked example and return link.
 The twelve desktop and phone screenshots and 15.24-second 1120×820 H.264 video record this release. The arrival, boss, both seat portraits on the phone and the video rendering were inspected.
 Downloadable lab uses Node SQLite and no hosted model. The integrated classroom data are seven fictional source slips. The two-cast trial uses 11 questions in two name assignments.
+
+Public acceptance
+Published app source f53bd292dede2f24ceb34c68d3bf87db69897a97. GitHub Pages reported 59df940f44798c9fe2b97075f3c24377574eb72e built. The 19 new or changed public paths matched the local bytes by SHA-256. Regenerating dist from the release source produced no changes.
+The public desktop and phone game, original tea inn, beginner-to-memory handoff, first-visit lesson, course and streets suites all passed. All 315 public destinations passed their purpose, worked-example and route checks. An unrelated dream-loom asset returned a transient HTTP 503 and the door passed on retry.
+The public download executed in an empty directory with Node SQLite. Its house and tangled policies scored 22/22 and 4/22. Breakfast declined P5, accepted Michi’s P4 once and Koko’s P3 once, and returned exactly two separate receipts.
