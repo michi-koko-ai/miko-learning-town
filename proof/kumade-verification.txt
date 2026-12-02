@@ -10,3 +10,10 @@ Local checks
 - At 320 pixels, the worked example stayed readable while the module was held. Controls became playable when it arrived. An invalid save did not award charms, the recording outage displayed instructions, and a player earned the first prize with storage disabled. JavaScript-disabled reading includes the worked order and diagram.
 - The revised arrival passed a fresh desktop and phone walk. Both cats, role definitions, the example and the first action fit before scrolling. The initial mobile overflow found while editing the introduction was corrected. Four hosted arrival checks then exposed missing scenario clues. Restored the stale-price story and updated the role diagram with the proposed lookup, checked tray name and saved price. All four affected suites and the desktop and phone first-screen check passed locally with this revision.
 - Visual evidence: kumade-*.jpg, kumade.mp4, and the refreshed first-look captures. No hosted model credentials are needed.
+
+Hosted checks
+PASS GitHub Pages build ac903450e5ed8022795a98107221a08692323a14
+PASS 24 published file hashes match tested content.
+PASS 52 live browser suites, including the four arrival routes corrected after the first hosted run.
+PASS 357 lesson destinations, study-unit links, examples and return tickets; each passed with zero first-party HTTP or browser errors in its successful visit.
+Verified release source 715d1820e889d90e4a32df9fd210566b5180ac93.
