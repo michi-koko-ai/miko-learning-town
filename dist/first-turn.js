@@ -112,6 +112,19 @@
   function readRegister(day, id) {
     return id === ticket ? cases[day].place : null;
   }
+  // One fixed request crosses a shift boundary. Each switch affects the actual handoff.
+  function previewHandoff() {
+    const connected = byId("wire-tool").checked, save = byId("wire-save").checked;
+    const observation = connected ? readRegister("ferry", ticket) : null;
+    const handoff = save ? { ticket, observation } : null;
+    const lookup = connected ? "harness runs register → ferry clue" : "harness reports tool unavailable";
+    const next = handoff?.observation ? "Koko opens K17 and follows the ferry clue." :
+      handoff ? "Koko opens K17 with no clue and asks the clerk." :
+      "Koko opens a fresh shift with no saved ticket. She must recover the case.";
+    byId("wire-trace").textContent = "Model proposes K17 lookup → " + lookup + " → shift change. " + next;
+  }
+  for (const id of ["wire-tool", "wire-save"]) byId(id).addEventListener("change", previewHandoff);
+  previewHandoff();
   let state = restore();
   const labels = [
     [

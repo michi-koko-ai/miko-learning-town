@@ -2723,6 +2723,24 @@
       "type": "research paper",
       "url": "https://openreview.net/forum?id=wIonk5yTDq",
       "learn": "Test whether a later update changes an answer and when the stored evidence is insufficient."
+    },
+    "tenbin_stale": {
+      "title": "How Useful Is Old Information?",
+      "type": "research paper",
+      "url": "https://www.eecs.harvard.edu/~michaelm/NEWWORK/postscripts/oldinfo-jver-submit.pdf",
+      "learn": "Examine how stale feedback and random choices affect routing in the models studied."
+    },
+    "tenbin_envoy": {
+      "title": "Envoy · weighted least request",
+      "type": "implementation reference",
+      "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers",
+      "learn": "Trace equal-weight hosts, two random candidates by default, and the fewest-active-requests criterion."
+    },
+    "tenbin_talk": {
+      "title": "Balanced Allocations in Batches · SPAA talk slides",
+      "type": "conference talk slides",
+      "url": "https://www.cl.cam.ac.uk/~dl516/slides/spaa23_slides.pdf",
+      "learn": "Compare sequential placement with multiple allocations made against an older snapshot."
     }
   },
   "units": [
@@ -2929,6 +2947,11 @@
       "postmark": {
         "url": "journey.html#passport/register",
         "title": "Decide when the lunchbox search can stop"
+      },
+      "pocket": {
+        "case": "Who has Koko’s lunchbox today?",
+        "game": "first-turn.html#register",
+        "check": "Change the slip. Explain why Michi follows the ferry lead, asks the clerk or closes the case."
       }
     },
     {
@@ -3056,7 +3079,12 @@
         "jelly.html#rings",
         "jelly.html#inspect",
         "bazaar.html#counter"
-      ]
+      ],
+      "pocket": {
+        "case": "Can the agent search two docks with one tool?",
+        "game": "nafuda.html#booth",
+        "check": "Send a valid request and an invalid one. Identify which call the harness can execute."
+      }
     },
     {
       "id": "route-03",
@@ -3145,7 +3173,12 @@
         "vector.html#cells",
         "vector.html#bridge",
         "vector.html#tray"
-      ]
+      ],
+      "pocket": {
+        "case": "Which ferry notice should you trust?",
+        "game": "washi.html#archive",
+        "check": "Ground the departure in the right notice and show the evidence."
+      }
     },
     {
       "id": "route-04",
@@ -3348,7 +3381,12 @@
         "lake.html#bells"
       ],
       "harnessPractice": true,
-      "registerPractice": "shiori.html?from=harness"
+      "registerPractice": "shiori.html?from=harness",
+      "pocket": {
+        "case": "Can the harness run half of a tool call?",
+        "game": "newsroom.html#copy",
+        "check": "Trace the streamed proposal and decide when its arguments are complete enough to dispatch."
+      }
     },
     {
       "id": "route-05",
@@ -3565,6 +3603,11 @@
       "postmark": {
         "url": "journey.html#passport/pocket",
         "title": "Choose which orders can read Koko’s pier preference"
+      },
+      "pocket": {
+        "case": "Can a summary tell you what is in the jar now?",
+        "game": "suzuri.html#loft",
+        "check": "Recover a recipe from a branch, then check the current kitchen file."
       }
     },
     {
@@ -3717,6 +3760,11 @@
       "streetPractice": {
         "title": "Carry a bun through town and revise the delivery plan",
         "url": "walk.html?lesson=bun-run"
+      },
+      "pocket": {
+        "case": "What if the bridge closes halfway through a delivery?",
+        "game": "mistbridge.html#gate",
+        "check": "Choose a different action after a new observation and explain what changed."
       }
     },
     {
@@ -3951,7 +3999,12 @@
         "lantern.html#bridge",
         "lantern.html#duel",
         "vector.html#atlas"
-      ]
+      ],
+      "pocket": {
+        "case": "Did your fix work on an unfamiliar ticket?",
+        "game": "suriban.html#shop",
+        "check": "Separate the practice bookings from the exam before grading the repair."
+      }
     },
     {
       "id": "route-08",
@@ -4119,7 +4172,12 @@
         "harbor.html#sail/bridge",
         "harbor.html#sail/parade",
         "playhouse.html#post"
-      ]
+      ],
+      "pocket": {
+        "case": "Will three scouts finish the orchard job sooner?",
+        "game": "trio.html#stage",
+        "check": "Give each worker a task, join the replies and measure the run."
+      }
     },
     {
       "id": "route-09",
@@ -4209,7 +4267,12 @@
         "bazaar.html#pages",
         "bazaar.html#rail",
         "lake.html#twins"
-      ]
+      ],
+      "pocket": {
+        "case": "How does a host discover what a tool server offers?",
+        "game": "signal.html#catalogs",
+        "check": "Distinguish a callable tool from a resource or a prompt in the catalog."
+      }
     },
     {
       "id": "route-10",
@@ -4387,6 +4450,11 @@
       "postmark": {
         "url": "journey.html#passport/receipt",
         "title": "Recover an old lantern order or accept a new one"
+      },
+      "pocket": {
+        "case": "Did the courier act before its reply went missing?",
+        "game": "yamabiko.html#oven",
+        "check": "Recover the order and show one receipt for one intended delivery."
       }
     },
     {
@@ -4462,7 +4530,10 @@
         "kasuri_blog",
         "kasuri_talk",
         "kasuri_vllm",
-        "lane_llmops"
+        "lane_llmops",
+        "tenbin_stale",
+        "tenbin_envoy",
+        "tenbin_talk"
       ],
       "reading": {
         "source": "pagedattention",
@@ -4470,6 +4541,10 @@
       },
       "question": "Which queue, cache or model call is slowing the service down?",
       "labs": [
+        {
+          "url": "tenbin.html#kitchens",
+          "title": "Route two festival couriers at Tenbin Bell Kitchens"
+        },
         {
           "title": "Fire a cache cut and verify the scores at Ember Bun Kiln",
           "url": "ember.html#kiln"
@@ -4543,7 +4618,12 @@
         "bento.html#rail",
         "bento.html#rounds",
         "bento.html#rush"
-      ]
+      ],
+      "pocket": {
+        "case": "Why is one model kitchen idle while another has a line?",
+        "game": "tenbin.html#kitchens",
+        "check": "Replay the same burst with two rules. Report the last finish and total waiting."
+      }
     },
     {
       "id": "route-12",
@@ -4654,6 +4734,11 @@
       "postmark": {
         "url": "journey.html#passport/ink",
         "title": "Grade two releases using the booking ledger"
+      },
+      "pocket": {
+        "case": "Can two coding agents merge changes that break the app?",
+        "game": "onsen.html#join",
+        "check": "Test the combined revision and identify the behavior the merge changed."
       }
     },
     {
@@ -4825,7 +4910,12 @@
         "flight.html#hangar",
         "kite.html#ribbons",
         "kite.html#workshop"
-      ]
+      ],
+      "pocket": {
+        "case": "When does searching for a better agent actually help?",
+        "game": "kite.html#bench",
+        "check": "Freeze a metric and a held-out set before comparing candidate programs."
+      }
     }
   ]
 }

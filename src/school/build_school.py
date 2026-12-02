@@ -1,6 +1,7 @@
 """Build the first-agent classroom and the shared game-door teaching cards."""
 from pathlib import Path
 import json
+from html import escape
 from hashlib import sha256
 import shutil
 import textwrap
@@ -31,6 +32,34 @@ def build_school(script_tags, trail):
     briefs = json.loads((SRC / "briefs.json").read_text())
     transfers = json.loads((SRC / "transfers.json").read_text())
     path = json.loads((SRC / "path.json").read_text())
+    tiers = []
+    for i, tier in enumerate(path["tiers"]):
+        cards_html = []
+        for unit in path["units"]:
+            if unit["tier"] != i:
+                continue
+            pocket = unit["pocket"]
+            game = pocket["game"]
+            page, anchor = game.split("#", 1)
+            reading = path["sources"][unit["reading"]["source"]]
+            title = escape(unit["title"])
+            url = escape(unit["id"])
+            cards_html.append(
+                f'<li><span class="label">Unit {url[-2:]} · {title}</span><h3>{escape(pocket["case"])}</h3>'
+                f'<p><a href="{escape(page)}?study={url}#{escape(anchor)}">Play {escape(briefs[game]["name"])}</a></p>'
+                f'<p><b>Can you do it?</b> {escape(pocket["check"])}</p>'
+                f'<details><summary>Study and practice</summary><p>{escape(unit["reading"]["question"])}</p>'
+                f'<a href="{escape(reading["url"])}">{escape(reading["title"])}</a> · '
+                f'<a href="school.html#unit/{url}">Full unit</a></details></li>')
+        name = escape(tier["name"])
+        project = tier["project"]
+        course = path["sources"][tier["lessonPlan"]["course"]]
+        tiers.append(f'<section class="tier" id="{name.lower()}"><p class="label">{name}</p>'
+                     f'<h2>{escape(tier["apprenticeship"]["title"])}</h2><p>{escape(tier["lessonPlan"]["prior"])}</p>'
+                     f'<ol class="units">{"".join(cards_html)}</ol><p><b>Graduation project</b> · '
+                     f'<a href="{escape(project["url"])}">{escape(project["title"])}</a></p>'
+                     f'<p class="course">Companion course · <a href="{escape(course["url"])}">{escape(course["title"])}</a></p></section>')
+    (DIST / "pocket-map.html").write_text((SRC / "pocket.template.html").read_text().replace("__POCKET_UNITS__", "".join(tiers)))
     cards = json.loads((SRC / "postcards.json").read_text())
     native = json.loads((ROOT / "src/moonvault/native.json").read_text())["candidates"]
     for card in cards:

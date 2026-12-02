@@ -510,5 +510,9 @@
   "suzuri.html": {
     "problem": "A coding agent’s old recipe receipt still says matcha even though Koko replaced the jar. A later summary on a sibling can also enter the wrong prompt if the harness reads the whole file.",
     "transfer": "A coding assistant can preserve a file-read receipt in a compressed session and rerun the tool before editing a file that a teammate may have changed."
+  },
+  "tenbin.html": {
+    "problem": "Two kitchens both look empty on an old report. Four agent turns arrive before the next report.",
+    "transfer": "An inference frontend can compare sampled endpoints and account for in-flight dispatches while fresh queue reports travel back."
   }
 }

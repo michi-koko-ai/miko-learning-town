@@ -2960,5 +2960,15 @@
     "mechanism": "Follow parent IDs, apply the newest compaction on that path, retain a complete tool call and result, then read the current file revision.",
     "example": "Two summary stamps and four original cards fit six ink wells. On the evening leaf, D4 precedes C4, D2 and D3 even though E1 was appended last.",
     "transfer": "A coding assistant can preserve a file-read receipt in a compressed session and rerun the tool before editing a file that a teammate may have changed."
+  },
+  "tenbin.html#kitchens": {
+    "name": "Tenbin Bell Kitchens",
+    "area": "Cloudberry Balloon Port",
+    "level": 3,
+    "goal": "Route a burst between model replicas and measure how queue information changes waiting time.",
+    "problem": "Two kitchens both look empty on an old report. Four agent turns arrive before the next report.",
+    "mechanism": "Sample a pair, compare a snapshot with dispatch records, then inspect the service time behind each count.",
+    "example": "Four one-bell turns sent to Mint finish at bell four. Alternating Mint and Apricot finishes the same burst at bell two.",
+    "transfer": "An inference frontend can compare sampled endpoints and account for in-flight dispatches while fresh queue reports travel back."
   }
 }

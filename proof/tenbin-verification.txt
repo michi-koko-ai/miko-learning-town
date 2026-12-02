@@ -1,0 +1,22 @@
+Miko Learning Town · Field Letter 152
+Local acceptance · 2026-12-02
+
+Learning goal
+A first-time visitor can trace a model proposal, a checked tool call, the resulting fact and a saved case. Switching off the tool and switching off persistence produce different outcomes at handoff. Each of the 13 units has a case, playable room, completion check and study reference. The expert serving elective separates stale snapshots, private dispatch counters, shared counters and queued work.
+
+Verified from the repository
+python3 build.py
+python3 proof/quality.py
+PASS 24 original quests, 58 rounds, six districts, six original mechanics, embedded curriculum, local assets and article links.
+node --check dist/first-turn.js
+node --check dist/tenbin.mjs
+node proof/tenbin-engine.mjs
+PASS six independently calculated queue traces, two clerks, mixed service times, seeded pairs, invalid inputs and recomputed receipts.
+node dist/examples/tenbin.mjs --compare
+PASS four rules on three recorded workloads. Solo last finishes 4/2/2/2. Two-courier last finishes 5/3/2/2. Morning-spirit last finishes 10/9/8/7.
+
+Browser acceptance
+TOWN_URL=http://127.0.0.1:8329/ node proof/tenbin.cjs
+PASS 1120 × 820 keyboard and 375 × 812 touch. Open the site at the town gate, test all four tool/save combinations, open the pocket curriculum, visit every unit's selected game and confirm its return unit on desktop, send festival orders, play and rewind service, clear both couriers, recover from a failed boss, clear both seatings, reload the reward and return to the exact street door. The workshop exported the actual selections. The simulator downloaded through the browser recomputed each receipt from the export in Node.
+PASS existing first-look, first-turn, parcel-desk, streets, school and Suzuri suites and the 324-door lesson survey. All 78 core stops and the first-time street at both widths were exercised.
+Film: tenbin.mp4, H.264, 1120 × 820. Desktop and phone stills cover the wiring, curriculum, kitchens, dispatch and boss receipt. Browser automation verifies behavior. Learner comprehension requires observation with learners.

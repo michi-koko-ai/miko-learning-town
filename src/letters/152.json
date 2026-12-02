@@ -1,0 +1,21 @@
+{
+  "example": "Michi and Koko take four same-model requests while the last bell still says both kitchens are idle.",
+  "stages": [
+    {
+      "label": "The harness sends a turn",
+      "detail": "Each errand needs a model reply. Four unit requests arrive in one burst."
+    },
+    {
+      "label": "The router compares two kitchens",
+      "detail": "Each ticket shows Mint first and Apricot second. The last report says zero and zero."
+    },
+    {
+      "label": "Account for dispatches",
+      "detail": "With no updates the four ties go to Mint. Recording local choices sends two to each cook."
+    },
+    {
+      "label": "Measure the result",
+      "detail": "The last finish moves from bell four to bell two. Try the same idea with two couriers, then change the service times."
+    }
+  ]
+}

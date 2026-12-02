@@ -6,12 +6,12 @@
     <meta name="theme-color" content="#284e49" />
     <title>Koko’s first agent turn · Bakery Lane</title>
     <link rel="icon" href="assets/paw.png" />
-    <link rel="stylesheet" href="first-turn.css" />
+    <link rel="stylesheet" href="first-turn.css?v=152" />
     <link rel="stylesheet" href="school-brief.css" />
     <script defer src="school-guides.js?v=138b"></script>
     <script defer src="school-brief.js?v=130b"></script>
     <script defer src="course-ticket.js?v=139"></script>
-    <script defer src="first-turn.js?v=145"></script>
+    <script defer src="first-turn.js?v=152"></script>
   </head>
   <body>
     <header>
@@ -35,6 +35,13 @@
             <strong>You’ll learn</strong> how a model proposes a lookup, a
             harness runs it, and a runtime keeps the clue for the next decision.
           </p>
+          <p><b>An agent</b> uses a model to choose its next move from what happens. The clerk’s reply can send Michi to the ferry, back to the baker, or home with the box.</p>
+          <details class="cutaway" id="cutaway"><summary>Look inside the agent before you play</summary>
+          <ol><li><b>Model</b> A language model predicts text or a tool request. Here it proposes reading ticket K17.</li><li><b>Harness</b> This surrounding code checks the ticket belongs to Koko, calls the register, and returns its reply to the model.</li><li><b>Tool</b> The register is a function that reads today’s record. It can supply a fact missing from the model’s input.</li><li><b>Runtime</b> The running program carries the case through each turn. In this lesson it can save a clue across a shift change.</li></ol>
+          <p><b>Try a shift change.</b> Koko owns K17. The register currently says “ferry keeper.” Which parts must be working when Michi hands off the case?</p>
+          <fieldset><legend>Wire Michi’s helper</legend><label><input type="checkbox" id="wire-tool" checked> Connect the register tool</label><label><input type="checkbox" id="wire-save" checked> Save the case in the runtime</label></fieldset>
+          <output id="wire-trace" aria-live="polite"></output>
+          <p><a href="pocket-map.html">See how this agent grows across 13 units →</a></p></details>
           <a class="launch" href="#counter">Take the register seat ↓</a>
         </div>
         <img
