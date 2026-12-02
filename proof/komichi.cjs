@@ -82,6 +82,7 @@ const base = process.env.TOWN_URL || "http://127.0.0.1:8329/",
         await q(".hero img").evaluate((img) => img.decode());
         await shot("arrival", "#crossing");
         await act('a[href="#play"]');
+        await q("#board .tile").first().waitFor();
         assert.equal(await q("#board .tile").count(), 35);
         await dirMove(1);
         await see("#positions", "Koko F1 · Paper G1 · Real deliveries 0");

@@ -15,3 +15,8 @@ The engine reproduced the card receipts, tool outcomes and terminal turn status 
 The tested Pi source commit was 6f29450e1339b37582796775749de3957936cd8d. Codex CLI 0.160.0 generated an interrupt schema requiring threadId and turnId. The published Claude Agent SDK 0.3.334 type declaration contained abortController and Query.interrupt. Pi executed against a scripted local model. The Codex and Claude panels compare interfaces.
 
 The static build, school engines, new native engine suite, Ruff, Prettier and Git diff checks passed. The first local 44-suite regression sweep passed 43 suites. Its lesson-door sweep exposed missing album markup in the new room. After correction all 354 doors passed in the rerun. The two new browser suites bring the checked set to 46.
+
+Public release
+GitHub Pages built 6ce6f7fef48092833595ebbf570e51bd6a408ddb from the distribution in source commit 9b39efd1e5aec35642455fdf7129ab477c1e862e. All 25 changed public files matched the tested SHA-256 hashes. The repository is public and its default branch is main.
+
+The first hosted sweep passed 44 of 46 suites, including both new print-house journeys and all 354 lesson destinations. The Komichi test counted tiles before its module had populated the board. Its proof script now waits for the first tile and passed again on localhost and the public site at both device sizes. Nashi timed out waiting at its street door and passed its standalone public rerun at both sizes. All 46 suites therefore have a successful hosted run for the same site revision.
