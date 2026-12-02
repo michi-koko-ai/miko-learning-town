@@ -456,3 +456,43 @@ pre {
 .stage-syllabus {padding-left:1.5rem;margin:.7rem 0}
 .stage-syllabus li {padding:.25rem 0}
 .stage-syllabus small {display:block;color:#425345}
+
+/* A ticket, its evidence and the route out of the school counter. */
+#commission { scroll-margin-top: .8rem; }
+.desk-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(100px, 28%); gap: 1.2rem; align-items: center; }
+.desk-intro img { width: 100%; aspect-ratio: 2.5; object-fit: cover; border-radius: 11px; }
+.desk-tabs { margin: .7rem 0; }
+.desk-paper { background: #fff9e9; border: 1px solid #ceb58c; border-left: 5px solid #ab6444; border-radius: 8px; padding: clamp(.85rem, 2vw, 1.35rem); }
+.desk-paper h3 { margin: .3rem 0; }
+.desk-paper h3:focus-visible { outline: 2px solid #9b5774; outline-offset: 3px; }
+.desk-paper p { margin: .45rem 0; }
+.desk-paper small { color: #63523d; }
+.desk-flow { list-style: none; padding: 0; margin: .85rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .45rem; }
+.desk-flow li { color: #475c4a; font-weight: 800; }
+.desk-flow li:not(:first-child)::before { content: '→ '; color: #786034; }
+.desk-flow li[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .23em; }
+.desk-slip { padding: .65rem .8rem; border: 1px dashed #b18b51; background: #fffefa; }
+.desk-actions { margin-top: .75rem; }
+.desk-win { display: flex; align-items: center; column-gap: .45rem; flex-wrap: wrap; color: #225844; }
+.desk-win img { width: 28px; height: 28px; }
+.desk-feedback { font-weight: 750; color: #774426; }
+.desk-runtime { display: block; padding-top: .55rem; }
+.desk-path { margin-top: .8rem; }
+.desk-path summary { font-weight: 850; cursor: pointer; }
+.desk-path ol { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; padding: 0; }
+.desk-path li { padding: .5rem .6rem; border-top: 3px solid #a7b898; }
+.desk-path li b, .desk-path li a { display: block; }
+.desk-path li a { margin-top: .25rem; }
+@media(max-width:640px) {
+  .desk-intro { display: block; }
+  .desk-intro img { aspect-ratio: 3.4; margin-top: .35rem; }
+  .desk-path ol { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .desk-tabs { gap: .35rem; }
+  .desk-tabs button { padding: .45rem .55rem; }
+}
+.desk-charm { display:inline-flex; align-items:center; gap:.4rem; padding:.3rem .7rem; border:1px solid #9a813d; border-radius:2rem; background:#ffedb1; color:#5a4517; font-weight:850; }
+.desk-charm img { width:1.4rem; height:1.4rem; }
+.desk-intro img[src$="moon-postmaster.webp"] { object-fit: contain; }
+.desk-wire { margin-top:.55rem; }
+.desk-wire summary { cursor:pointer; font-weight:800; }
+.desk-wire pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#f8f0d9; color:#284738; padding:.7rem; border:1px solid #dbca9d; border-radius:.5rem; }
