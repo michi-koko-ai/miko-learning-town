@@ -1,0 +1,16 @@
+Episode 170 · Ajisai Tanuki Arcade and Michi’s bakery apron · 2 December 2026
+
+The first breakfast order now links directly to a playable component diagram. A learner equips the model, harness, tool and runtime, hands a saved order to the next shift, and answers from the actual browser tray. Three stock and price settings yield three different outcomes. The arcade is a new physical door in Willow Quarter, an evaluation lab in Unit 7 and a supplementary lab in Unit 6. Its worked letter includes papers, a course and a conference talk. The model proposals and three festival shifts are authored teaching examples.
+
+Native and browser checks
+python3 build.py, python3 proof/quality.py, python3 proof/school-python.py, node proof/school-engine.cjs
+PASS course integrity, assets, agent observations, write limits, state recovery and finished outcomes.
+AJISAI_PYTHON=<Python 3.12 with scikit-learn 1.9.1> node proof/ajisai-engine.mjs
+PASS all three embedded decks against a fresh Python experiment, 32 policy/shift/threshold combinations, and 1,134 equal- or unequal-size practice configurations against scikit-learn. The checks compare 136,080 individual decisions under five operating thresholds.
+Ruff lint and formatting for the Python workshop, Prettier checks for both new games’ scripts and the new arcade HTML and CSS, and git diff --check passed.
+
+Local desktop and phone
+node proof/ajisai.cjs
+PASS keyboard at 1120×820 and touch at 375×812. Used the normal street and breakfast links, made an incorrect component choice, ran all three trays, reloaded the checkpoint, entered the arcade through its street door, flipped eight practice fans, corrected a wrong count, recovered a partly dispatched parade and inspected individual tickets. In four 24-ticket runs per browser the test checked visible destinations, manual workload, error rates and the zero-automatic case. The studio accepted a 58% cutoff for the pooled 7/12 middle puppet and referred it at 60%. Downloaded Python source matched the checked-in file, replayed the learner’s downloaded journal and rejected an altered destination. Study-unit, pocket-curriculum, field-letter and street return paths passed. Eight screenshots and a 28.92-second desktop demo are included.
+
+The full local 342-door survey passed. Twenty-one of the 22 existing regression suites passed in the second combined run. The remaining tide-bridge suite found a duplicate destination on a newly added apron link. The apron now returns directly to the bakery counter, and the original diagram link keeps its destination. The complete tide-bridge suite then passed on desktop and phone. Earlier checks also led to restoring the direct diagram entrance and keeping both the street and the four roles visible on first play. Hosted acceptance follows the release.

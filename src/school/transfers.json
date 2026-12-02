@@ -582,5 +582,9 @@
   "suzumushi.html": {
     "problem": "Koko’s morning slip says East Gate. Her wind chime rings. Where is the plum guest waiting now?",
     "transfer": "A support assistant reading a changing pickup schedule can watch relevant resources, refresh their contents and recover the schedule after a connection break."
+  },
+  "ajisai.html": {
+    "problem": "Michi’s paper fan says 95%. How often does Koko actually reach the correct booth when it rains?",
+    "transfer": "A support agent routes requests to specialists. Measure mistakes among automatic handoffs and the workload referred to people on separately labeled tickets."
   }
 }

@@ -1,0 +1,387 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7f2e9;
+  color: #2e334c;
+  font:
+    1rem/1.45 "Avenir Next",
+    system-ui,
+    sans-serif;
+}
+header,
+main {
+  max-width: 66rem;
+  margin: auto;
+  padding: 1rem;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #cfc9bb;
+}
+a {
+  color: #2f5870;
+  font-weight: 700;
+}
+h1,
+h2,
+h3 {
+  margin: 0.2rem 0 0.55rem;
+  font-family: Georgia, serif;
+  line-height: 1.12;
+}
+h1 {
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+}
+h2 {
+  font-size: 1.7rem;
+}
+p {
+  margin: 0.35rem 0;
+}
+.label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #685082;
+  font-weight: 800;
+}
+.stage {
+  border: 2px solid #494462;
+  border-radius: 1rem;
+  overflow: hidden;
+  margin: 1rem 0;
+  background: #2e3148;
+}
+.stage img {
+  display: block;
+  width: 100%;
+  height: clamp(13rem, 37vw, 26rem);
+  object-fit: cover;
+  object-position: center 58%;
+}
+.caption {
+  padding: 0.55rem 0.9rem;
+  color: #fff5db;
+}
+.caption p {
+  margin: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(15rem, 1fr);
+  gap: 0.85rem;
+}
+.panel {
+  border: 1px solid #c9c2b6;
+  background: #fffaf1;
+  border-radius: 1rem;
+  padding: 1rem;
+  margin-bottom: 0.8rem;
+}
+.fans,
+.controls,
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.65rem 0;
+}
+.fan {
+  background: #e9e1f3;
+  border-radius: 60% 60% 0.4rem 0.4rem;
+  border: 2px solid #8e78a9;
+  min-height: 3.4rem;
+  min-width: 3.35rem;
+}
+.fan.open {
+  background: #dceada;
+  border-color: #597d61;
+}
+.fan.miss {
+  background: #f4ddd4;
+  border-color: #ac654d;
+}
+button,
+select {
+  font: inherit;
+  color: #303548;
+  background: #fbf3db;
+  border: 1px solid #847b63;
+  border-radius: 0.5rem;
+  padding: 0.53rem 0.7rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #7a4c9a;
+  outline-offset: 1px;
+}
+.primary {
+  background: #53416e;
+  color: white;
+  border-color: #53416e;
+}
+label {
+  display: inline-grid;
+  gap: 0.25rem;
+  font-weight: 650;
+}
+button:disabled {
+  opacity: 0.55;
+}
+#lesson-msg,
+#result {
+  font-weight: 650;
+  color: #634829;
+}
+#parade[hidden],
+#receipt[hidden],
+#referee[hidden],
+#review[hidden],
+#reopen[hidden] {
+  display: none;
+}
+.strip {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.2rem;
+  list-style: none;
+  margin: 0.75rem 0;
+  padding: 0;
+}
+.strip li {
+  border-radius: 0.35rem;
+  min-height: 1.8rem;
+  background: #efebe0;
+  text-align: center;
+  padding: 0.2rem;
+}
+.strip li.auto {
+  background: #ddd8f4;
+}
+.strip li.wrong {
+  background: #f6cbbd;
+}
+.strip li.clerk {
+  background: #d8e6e1;
+}
+.note {
+  border-left: 4px solid #9980af;
+  padding: 0.45rem 0.7rem;
+  background: #f2eaf6;
+}
+#line {
+  min-height: 2.7em;
+}
+.books a {
+  display: inline-block;
+  margin: 0.28rem 0.7rem 0.28rem 0;
+}
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .stage img {
+    height: auto;
+  }
+  .fan {
+    min-width: 3.15rem;
+  }
+  .panel {
+    padding: 0.85rem;
+  }
+  main,
+  header {
+    padding: 0.7rem;
+  }
+  .strip {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+#reliability {
+  border-top: 1px dashed #bdb3c6;
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+}
+#reliability[hidden] {
+  display: none;
+}
+.band {
+  display: grid;
+  grid-template-columns: 2.8rem minmax(4rem, 1fr) auto;
+  gap: 0.45rem;
+  align-items: center;
+  margin: 0.38rem 0;
+  font-size: 0.92rem;
+}
+.lamps {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+}
+.lamps i {
+  height: 0.85rem;
+  border: 1px solid #948c9a;
+  border-radius: 45%;
+  background: #efe9e6;
+}
+.lamps i.lit {
+  background: #ca9335;
+  border-color: #8e662a;
+}
+.strip button {
+  min-height: 1.75rem;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-weight: 750;
+}
+#ticket-trace code {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+header {
+  gap: 0.7rem;
+}
+#badge {
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+.workshop {
+  margin: 1rem 0;
+  border-top: 5px solid #735d92;
+}
+.workshop code {
+  overflow-wrap: anywhere;
+}
+.workshop [hidden] {
+  display: none;
+}
+#benches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: 0.65rem;
+  margin: 1rem 0;
+}
+.rack {
+  padding: 0.75rem;
+  background: #f5eaf5;
+  border: 1px solid #b49ab8;
+  border-radius: 0.8rem;
+}
+.rack label,
+.rack span {
+  display: block;
+}
+.rack input {
+  width: 100%;
+  accent-color: #73447c;
+}
+.rack .lanterns {
+  font-size: 1.1rem;
+  color: #61476e;
+  letter-spacing: 0.06rem;
+}
+.rack b {
+  color: #513259;
+}
+
+#puppet-stage {
+  margin: 1rem 0;
+  background: #f3e8cb;
+  border: 1px solid #a7948f;
+  border-radius: 12px;
+  overflow: hidden;
+}
+#puppet-stage[hidden] {
+  display: none;
+}
+.puppet-lane {
+  position: relative;
+  height: 7.2rem;
+  background: linear-gradient(
+    0deg,
+    #c7bc9d 0 13%,
+    #bfd4b4 14% 26%,
+    #e5eccc 27% 74%,
+    #fbefd0 100%
+  );
+  border-bottom: 1px solid #b5aa8a;
+}
+#puppet-stage[data-weather="rain"] .puppet-lane {
+  background:
+    repeating-linear-gradient(
+      107deg,
+      transparent 0 18px,
+      #ffffff52 19px 20px,
+      transparent 21px 33px
+    ),
+    linear-gradient(
+      0deg,
+      #b6a9a4 0 13%,
+      #a5b8bc 14% 26%,
+      #c1ccdb 27% 74%,
+      #d8ddec 100%
+    );
+}
+.gate {
+  position: absolute;
+  top: 0.6rem;
+  padding: 0.3rem 0.45rem;
+  border-radius: 5px 5px 0 0;
+  color: white;
+  font-weight: 750;
+  font-size: 0.9rem;
+  box-shadow: 0 0.18rem 0 #7f776a;
+}
+.gate.wave {
+  left: 5%;
+  background: #315c73;
+}
+.gate.plum {
+  right: 5%;
+  background: #83495d;
+}
+.puppet {
+  position: absolute;
+  left: calc(50% - 1rem);
+  font-size: 1.5rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 1px #253d3c55);
+  transition: left 0.48s ease-out;
+}
+.cat-puppet {
+  top: 3.1rem;
+}
+.guest-puppet {
+  top: 4.8rem;
+}
+.puppet[data-booth="Wave"] {
+  left: 12%;
+}
+.puppet[data-booth="Plum"] {
+  left: calc(88% - 1.5rem);
+}
+#puppet-caption {
+  padding: 0.5rem 0.65rem;
+  font-size: 0.9rem;
+  color: #423948;
+}
+@media (prefers-reduced-motion: reduce) {
+  .puppet {
+    transition: none;
+  }
+}

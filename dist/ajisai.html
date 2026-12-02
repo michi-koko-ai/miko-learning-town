@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ajisai Tanuki Arcade · Miko Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="ajisai.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=170"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Town navigation">
+        <a href="walk.html">Miko Town</a> ·
+        <a data-study-return href="school.html#unit/route-07"
+          >Evaluation course</a
+        >
+      </nav>
+      <span id="badge">Tanuki paper-fan booth</span>
+    </header>
+    <main id="arcade">
+      <p class="label">Willow Quarter · Intermediate · Model confidence</p>
+      <h1>Ajisai Tanuki Arcade</h1>
+      <p>
+        <strong
+          >Learn when a harness should act on a model’s prediction and when to
+          ask a clerk.</strong
+        >
+        Michi predicts which booth each paper tanuki will visit. The number on a
+        fan is the model’s confidence. Check how often it actually sends Koko to
+        the right booth.
+      </p>
+      <div class="stage">
+        <img
+          src="assets/ajisai-tanuki-arcade.webp"
+          alt="Michi and Koko turn a festival ticket drum beside a rainy tanuki puppet theater."
+        />
+        <div class="caption">
+          <p id="banner">
+            Michi’s practice shift · Inspect eight predictions before opening
+            the gates.
+          </p>
+        </div>
+      </div>
+      <div class="grid">
+        <section class="panel" id="booth">
+          <div id="review">
+            <p class="label">Floor 1 · Practice fans</p>
+            <h2>Does 95% mean every guest?</h2>
+            <p>
+              Turn over the eight fans stamped 95%. Compare the predicted booth
+              with the tanuki’s actual booth. A check means they matched.
+            </p>
+            <div class="fans" id="fans"></div>
+            <p class="note" id="picked">
+              Each fan is a different practice ticket.
+            </p>
+            <label
+              >How many of the eight forecasts were right?
+              <select id="wins">
+                <option value="">Choose a count</option>
+              </select></label
+            >
+            <button class="primary" id="grade">File my count</button>
+            <p id="lesson-msg" role="status"></p>
+          </div>
+          <div id="parade" hidden>
+            <p class="label">Floor 2 · Dispatch a parade</p>
+            <h2>Who gets an automatic escort?</h2>
+            <p>
+              Choose the weather, a score and the minimum for automatic routing.
+              A lower score sends the ticket to a clerk. The clerk reads its
+              destination. Route three tickets yourself to start the automatic
+              parade.
+            </p>
+            <div class="controls">
+              <label
+                >Test shift
+                <select id="venue">
+                  <option value="clear">Clear afternoon</option>
+                  <option value="rain">Rainy evening</option>
+                </select></label
+              ><label
+                >Score
+                <select id="mode">
+                  <option value="raw">Model stamp</option>
+                  <option value="fitted">Practice-adjusted</option>
+                </select></label
+              ><label
+                >Minimum
+                <select id="cut"></select
+              ></label>
+            </div>
+            <p class="note" id="policy"></p>
+            <button class="primary" id="roll">Open the parade</button>
+            <div id="referee" hidden>
+              <h3 id="guest"></h3>
+              <p id="line"></p>
+              <div class="choices">
+                <button id="auto">Follow the model</button
+                ><button id="manual">Ask the clerk</button
+                ><button id="rest" disabled>Run the remaining tickets</button>
+              </div>
+              <p id="clue" role="status"></p>
+            </div>
+            <figure
+              id="puppet-stage"
+              hidden
+              aria-label="Koko and the guest at the two booths"
+            >
+              <div class="puppet-lane" aria-hidden="true">
+                <span class="gate wave">波 · Wave</span
+                ><span class="gate plum">梅 · Plum</span
+                ><span class="puppet cat-puppet" id="escort-token">🐈</span
+                ><span class="puppet guest-puppet" id="guest-token">🦝</span>
+              </div>
+              <figcaption id="puppet-caption">
+                Koko and the paper tanuki are waiting between the booths.
+              </figcaption>
+            </figure>
+            <ol id="trail" class="strip" aria-label="Parade outcomes"></ol>
+            <p class="note" id="ticket-trace" hidden aria-live="polite"></p>
+            <div id="receipt" hidden>
+              <h3>Festival receipt</h3>
+              <p id="result"></p>
+              <p id="rates"></p>
+              <button id="again">Try a different shift</button>
+            </div>
+          </div>
+        </section>
+        <aside class="panel">
+          <p class="label">Michi’s teaching board</p>
+          <h2>From a score to a decision</h2>
+          <ol>
+            <li>The model predicts a booth and gives it a score.</li>
+            <li>
+              The practice counter pairs the score with observed outcomes.
+            </li>
+            <li>The harness compares the chosen score with your minimum.</li>
+            <li>Count wrong automatic routes and tickets the clerk handled.</li>
+          </ol>
+          <p id="mapping">
+            Practice and test tickets come from separate shifts.
+          </p>
+          <p id="counts"></p>
+          <section id="reliability" hidden>
+            <h3>Eight lanterns per score</h3>
+            <label
+              >Inspect a finished shift
+              <select id="chart-deck">
+                <option value="practice">Practice</option>
+              </select></label
+            >
+            <p>
+              Each lit lantern is one correct booth among eight tickets carrying
+              the same stamp.
+            </p>
+            <div id="bands"></div>
+          </section>
+        </aside>
+      </div>
+      <section
+        class="panel workshop"
+        id="workshop"
+        hidden
+        aria-labelledby="studio-title"
+      >
+        <p class="label">Floor 3 · The paper-mask studio</p>
+        <h2 id="studio-title">Mend the tanuki’s crooked score ladder</h2>
+        <p>
+          <b>The puzzle</b> · Higher stamps did worse in rehearsal. Can you fit
+          a score that stays level or rises as stamps get higher? Change the
+          practice evidence, then predict where the 80% puppet goes.
+        </p>
+        <label
+          >Rehearsal
+          <select id="rehearsal">
+            <option value="crooked">The crooked ladder</option>
+            <option value="short">Four guests in the middle</option>
+            <option value="original">Morning rehearsal</option>
+          </select></label
+        >
+        <div id="benches"></div>
+        <div class="controls">
+          <label
+            >Automatic escort at or above
+            <select id="studio-cut">
+              <option value="0.5">50%</option>
+              <option value="0.58">58%</option>
+              <option value="0.6">60%</option>
+              <option selected value="0.75">75%</option>
+              <option value="0.9">90%</option>
+            </select></label
+          ><label
+            >Test parade
+            <select id="studio-venue">
+              <option value="rain">Rainy evening</option>
+              <option value="clear">Clear afternoon</option>
+            </select></label
+          >
+        </div>
+        <p id="riddle">
+          Read the practice counts. When a group’s success rate falls below its
+          left neighbor, combine their correct and total tickets. Repeat until
+          the rates stop falling.
+        </p>
+        <p><b>Where should the harness send the middle puppet?</b></p>
+        <div class="choices">
+          <button id="predict-auto">Model’s booth</button
+          ><button id="predict-clerk">Clerk’s booth</button>
+        </div>
+        <p role="status" id="feedback"></p>
+        <div id="studio-receipt" hidden>
+          <h3>Paper-mask receipt</h3>
+          <ol id="pools"></ol>
+          <p id="studio-run"></p>
+          <button id="journal">Download my rehearsal</button>
+          <p>
+            Replay your file with
+            <code>python ajisai.py --journal ajisai-rehearsal.json</code>. The
+            Python workshop fits your practice counts and routes the same shift.
+          </p>
+        </div>
+      </section>
+      <section class="panel books">
+        <h2>Take the game back to an agent</h2>
+        <p>
+          A support agent could send easy cases to the predicted specialist and
+          hand uncertain cases to a person. Track both the mistakes among
+          automated tickets and the work sent to that person. Here the clerk
+          always reads the correct booth. The game replays three authored sets
+          of tickets and a scikit-learn isotonic fit. The score is confidence in
+          the proposed booth being correct. Each test shift uses 24 tickets.
+        </p>
+        <a href="examples/ajisai.py" download>Download the Python experiment</a
+        ><a href="https://proceedings.mlr.press/v70/guo17a.html"
+          >Calibration paper</a
+        ><a href="https://proceedings.mlr.press/v97/geifman19a.html"
+          >Selective prediction paper</a
+        ><a
+          href="https://developers.google.com/machine-learning/crash-course/classification/thresholding"
+          >Google’s thresholds lesson</a
+        >
+        <a href="https://aclanthology.org/2020.acl-main.503/"
+          >When a question-answering agent should ask for help</a
+        >
+        <a href="https://slideslive.com/38929409"
+          >Watch the ACL research presentation</a
+        >
+        <a href="field-note-170.html">Read Michi’s arcade field letter</a>
+        <a href="breakfast-order.html#counter"
+          >New to agents? Play the first bakery order</a
+        >
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+    <script id="archive" type="application/json">
+      {
+        "decks": {
+          "practice": [
+            {
+              "id": "practice-0-0",
+              "score": 0.6,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "practice-0-1",
+              "score": 0.6,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "practice-0-2",
+              "score": 0.6,
+              "proposed": "Wave",
+              "actual": "Plum"
+            },
+            {
+              "id": "practice-0-3",
+              "score": 0.6,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "practice-0-4",
+              "score": 0.6,
+              "proposed": "Wave",
+              "actual": "Plum"
+            },
+            {
+              "id": "practice-0-5",
+              "score": 0.6,
+              "proposed": "Plum",
+              "actual": "Wave"
+            },
+            {
+              "id": "practice-0-6",
+              "score": 0.6,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "practice-0-7",
+              "score": 0.6,
+              "proposed": "Plum",
+              "actual": "Wave"
+            },
+            {
+              "id": "practice-1-0",
+              "score": 0.8,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "practice-1-1",
+              "score": 0.8,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "practice-1-2",
+              "score": 0.8,
+              "proposed": "Plum",
+              "actual": "Wave"
+            },
+            {
+              "id": "practice-1-3",
+              "score": 0.8,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "practice-1-4",
+              "score": 0.8,
+              "proposed": "Plum",
+              "actual": "Wave"
+            },
+            {
+              "id": "practice-1-5",
+              "score": 0.8,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "practice-1-6",
+              "score": 0.8,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "practice-1-7",
+              "score": 0.8,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "practice-2-0",
+              "score": 0.95,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "practice-2-1",
+              "score": 0.95,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "practice-2-2",
+              "score": 0.95,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "practice-2-3",
+              "score": 0.95,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "practice-2-4",
+              "score": 0.95,
+              "proposed": "Wave",
+              "actual": "Plum"
+            },
+            {
+              "id": "practice-2-5",
+              "score": 0.95,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "practice-2-6",
+              "score": 0.95,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "practice-2-7",
+              "score": 0.95,
+              "proposed": "Plum",
+              "actual": "Plum"
+            }
+          ],
+          "clear": [
+            {
+              "id": "clear-0-0",
+              "score": 0.6,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "clear-0-1",
+              "score": 0.6,
+              "proposed": "Plum",
+              "actual": "Wave"
+            },
+            {
+              "id": "clear-0-2",
+              "score": 0.6,
+              "proposed": "Wave",
+              "actual": "Plum"
+            },
+            {
+              "id": "clear-0-3",
+              "score": 0.6,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "clear-0-4",
+              "score": 0.6,
+              "proposed": "Wave",
+              "actual": "Plum"
+            },
+            {
+              "id": "clear-0-5",
+              "score": 0.6,
+              "proposed": "Plum",
+              "actual": "Wave"
+            },
+            {
+              "id": "clear-0-6",
+              "score": 0.6,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "clear-0-7",
+              "score": 0.6,
+              "proposed": "Plum",
+              "actual": "Wave"
+            },
+            {
+              "id": "clear-1-0",
+              "score": 0.8,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "clear-1-1",
+              "score": 0.8,
+              "proposed": "Wave",
+              "actual": "Plum"
+            },
+            {
+              "id": "clear-1-2",
+              "score": 0.8,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "clear-1-3",
+              "score": 0.8,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "clear-1-4",
+              "score": 0.8,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "clear-1-5",
+              "score": 0.8,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "clear-1-6",
+              "score": 0.8,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "clear-1-7",
+              "score": 0.8,
+              "proposed": "Wave",
+              "actual": "Plum"
+            },
+            {
+              "id": "clear-2-0",
+              "score": 0.95,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "clear-2-1",
+              "score": 0.95,
+              "proposed": "Plum",
+              "actual": "Wave"
+            },
+            {
+              "id": "clear-2-2",
+              "score": 0.95,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "clear-2-3",
+              "score": 0.95,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "clear-2-4",
+              "score": 0.95,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "clear-2-5",
+              "score": 0.95,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "clear-2-6",
+              "score": 0.95,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "clear-2-7",
+              "score": 0.95,
+              "proposed": "Plum",
+              "actual": "Plum"
+            }
+          ],
+          "rain": [
+            {
+              "id": "rain-0-0",
+              "score": 0.6,
+              "proposed": "Wave",
+              "actual": "Plum"
+            },
+            {
+              "id": "rain-0-1",
+              "score": 0.6,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "rain-0-2",
+              "score": 0.6,
+              "proposed": "Wave",
+              "actual": "Plum"
+            },
+            {
+              "id": "rain-0-3",
+              "score": 0.6,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "rain-0-4",
+              "score": 0.6,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "rain-0-5",
+              "score": 0.6,
+              "proposed": "Plum",
+              "actual": "Wave"
+            },
+            {
+              "id": "rain-0-6",
+              "score": 0.6,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "rain-0-7",
+              "score": 0.6,
+              "proposed": "Plum",
+              "actual": "Wave"
+            },
+            {
+              "id": "rain-1-0",
+              "score": 0.8,
+              "proposed": "Plum",
+              "actual": "Wave"
+            },
+            {
+              "id": "rain-1-1",
+              "score": 0.8,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "rain-1-2",
+              "score": 0.8,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "rain-1-3",
+              "score": 0.8,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "rain-1-4",
+              "score": 0.8,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "rain-1-5",
+              "score": 0.8,
+              "proposed": "Wave",
+              "actual": "Plum"
+            },
+            {
+              "id": "rain-1-6",
+              "score": 0.8,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "rain-1-7",
+              "score": 0.8,
+              "proposed": "Wave",
+              "actual": "Plum"
+            },
+            {
+              "id": "rain-2-0",
+              "score": 0.95,
+              "proposed": "Wave",
+              "actual": "Plum"
+            },
+            {
+              "id": "rain-2-1",
+              "score": 0.95,
+              "proposed": "Plum",
+              "actual": "Plum"
+            },
+            {
+              "id": "rain-2-2",
+              "score": 0.95,
+              "proposed": "Wave",
+              "actual": "Plum"
+            },
+            {
+              "id": "rain-2-3",
+              "score": 0.95,
+              "proposed": "Plum",
+              "actual": "Wave"
+            },
+            {
+              "id": "rain-2-4",
+              "score": 0.95,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "rain-2-5",
+              "score": 0.95,
+              "proposed": "Plum",
+              "actual": "Wave"
+            },
+            {
+              "id": "rain-2-6",
+              "score": 0.95,
+              "proposed": "Wave",
+              "actual": "Wave"
+            },
+            {
+              "id": "rain-2-7",
+              "score": 0.95,
+              "proposed": "Plum",
+              "actual": "Wave"
+            }
+          ]
+        },
+        "mapped": {
+          "0.6": 0.5,
+          "0.8": 0.75,
+          "0.95": 0.875
+        },
+        "practiceBinMeans": [0.6, 0.7999999999999999, 0.9500000000000001],
+        "results": {
+          "clear": {
+            "raw": {
+              "brier": 0.19666666666666666,
+              "cuts": {
+                "0.5": {
+                  "automatic": 24,
+                  "wrong": 8,
+                  "clerk": 0,
+                  "coverage": "1",
+                  "risk": "1/3"
+                },
+                "0.6": {
+                  "automatic": 24,
+                  "wrong": 8,
+                  "clerk": 0,
+                  "coverage": "1",
+                  "risk": "1/3"
+                },
+                "0.75": {
+                  "automatic": 16,
+                  "wrong": 3,
+                  "clerk": 8,
+                  "coverage": "2/3",
+                  "risk": "3/16"
+                },
+                "0.8": {
+                  "automatic": 16,
+                  "wrong": 3,
+                  "clerk": 8,
+                  "coverage": "2/3",
+                  "risk": "3/16"
+                },
+                "0.875": {
+                  "automatic": 8,
+                  "wrong": 1,
+                  "clerk": 16,
+                  "coverage": "1/3",
+                  "risk": "1/8"
+                },
+                "0.9": {
+                  "automatic": 8,
+                  "wrong": 1,
+                  "clerk": 16,
+                  "coverage": "1/3",
+                  "risk": "1/8"
+                },
+                "0.95": {
+                  "automatic": 8,
+                  "wrong": 1,
+                  "clerk": 16,
+                  "coverage": "1/3",
+                  "risk": "1/8"
+                },
+                "1.0": {
+                  "automatic": 0,
+                  "wrong": 0,
+                  "clerk": 24,
+                  "coverage": "0",
+                  "risk": null
+                }
+              }
+            },
+            "fitted": {
+              "brier": 0.18229166666666666,
+              "cuts": {
+                "0.5": {
+                  "automatic": 24,
+                  "wrong": 8,
+                  "clerk": 0,
+                  "coverage": "1",
+                  "risk": "1/3"
+                },
+                "0.6": {
+                  "automatic": 16,
+                  "wrong": 3,
+                  "clerk": 8,
+                  "coverage": "2/3",
+                  "risk": "3/16"
+                },
+                "0.75": {
+                  "automatic": 16,
+                  "wrong": 3,
+                  "clerk": 8,
+                  "coverage": "2/3",
+                  "risk": "3/16"
+                },
+                "0.8": {
+                  "automatic": 8,
+                  "wrong": 1,
+                  "clerk": 16,
+                  "coverage": "1/3",
+                  "risk": "1/8"
+                },
+                "0.875": {
+                  "automatic": 8,
+                  "wrong": 1,
+                  "clerk": 16,
+                  "coverage": "1/3",
+                  "risk": "1/8"
+                },
+                "0.9": {
+                  "automatic": 0,
+                  "wrong": 0,
+                  "clerk": 24,
+                  "coverage": "0",
+                  "risk": null
+                },
+                "0.95": {
+                  "automatic": 0,
+                  "wrong": 0,
+                  "clerk": 24,
+                  "coverage": "0",
+                  "risk": null
+                },
+                "1.0": {
+                  "automatic": 0,
+                  "wrong": 0,
+                  "clerk": 24,
+                  "coverage": "0",
+                  "risk": null
+                }
+              }
+            }
+          },
+          "rain": {
+            "raw": {
+              "brier": 0.3633333333333333,
+              "cuts": {
+                "0.5": {
+                  "automatic": 24,
+                  "wrong": 12,
+                  "clerk": 0,
+                  "coverage": "1",
+                  "risk": "1/2"
+                },
+                "0.6": {
+                  "automatic": 24,
+                  "wrong": 12,
+                  "clerk": 0,
+                  "coverage": "1",
+                  "risk": "1/2"
+                },
+                "0.75": {
+                  "automatic": 16,
+                  "wrong": 8,
+                  "clerk": 8,
+                  "coverage": "2/3",
+                  "risk": "1/2"
+                },
+                "0.8": {
+                  "automatic": 16,
+                  "wrong": 8,
+                  "clerk": 8,
+                  "coverage": "2/3",
+                  "risk": "1/2"
+                },
+                "0.875": {
+                  "automatic": 8,
+                  "wrong": 5,
+                  "clerk": 16,
+                  "coverage": "1/3",
+                  "risk": "5/8"
+                },
+                "0.9": {
+                  "automatic": 8,
+                  "wrong": 5,
+                  "clerk": 16,
+                  "coverage": "1/3",
+                  "risk": "5/8"
+                },
+                "0.95": {
+                  "automatic": 8,
+                  "wrong": 5,
+                  "clerk": 16,
+                  "coverage": "1/3",
+                  "risk": "5/8"
+                },
+                "1.0": {
+                  "automatic": 0,
+                  "wrong": 0,
+                  "clerk": 24,
+                  "coverage": "0",
+                  "risk": null
+                }
+              }
+            },
+            "fitted": {
+              "brier": 0.328125,
+              "cuts": {
+                "0.5": {
+                  "automatic": 24,
+                  "wrong": 12,
+                  "clerk": 0,
+                  "coverage": "1",
+                  "risk": "1/2"
+                },
+                "0.6": {
+                  "automatic": 16,
+                  "wrong": 8,
+                  "clerk": 8,
+                  "coverage": "2/3",
+                  "risk": "1/2"
+                },
+                "0.75": {
+                  "automatic": 16,
+                  "wrong": 8,
+                  "clerk": 8,
+                  "coverage": "2/3",
+                  "risk": "1/2"
+                },
+                "0.8": {
+                  "automatic": 8,
+                  "wrong": 5,
+                  "clerk": 16,
+                  "coverage": "1/3",
+                  "risk": "5/8"
+                },
+                "0.875": {
+                  "automatic": 8,
+                  "wrong": 5,
+                  "clerk": 16,
+                  "coverage": "1/3",
+                  "risk": "5/8"
+                },
+                "0.9": {
+                  "automatic": 0,
+                  "wrong": 0,
+                  "clerk": 24,
+                  "coverage": "0",
+                  "risk": null
+                },
+                "0.95": {
+                  "automatic": 0,
+                  "wrong": 0,
+                  "clerk": 24,
+                  "coverage": "0",
+                  "risk": null
+                },
+                "1.0": {
+                  "automatic": 0,
+                  "wrong": 0,
+                  "clerk": 24,
+                  "coverage": "0",
+                  "risk": null
+                }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <script type="module" src="ajisai.mjs"></script>
+  </body>
+</html>

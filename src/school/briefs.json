@@ -3140,5 +3140,15 @@
     "mechanism": "Tune the guest and catalog bells, predict the delivered signals, reopen the tower cord and walk each invitation to a gate supported by a fresh read.",
     "example": "The plum update names the plum URI. A separate read returns West Bridge. Listing the shelf discovers a new ink invitation. During a closed-stream gap, even changed notices can arrive without a chime.",
     "transfer": "A support assistant reading a changing pickup schedule can watch relevant resources, refresh their contents and recover the schedule after a connection break."
+  },
+  "ajisai.html#arcade": {
+    "name": "Ajisai Tanuki Arcade",
+    "area": "Willow Quarter",
+    "level": 1,
+    "goal": "Build and test a rule for when an agent should follow a model prediction or ask a clerk.",
+    "problem": "Michi’s paper fan says 95%. How often does Koko actually reach the correct booth when it rains?",
+    "mechanism": "Flip practice fans, run the same routing rule in two test parades, and fit a new score by pooling the counts on your rehearsal racks.",
+    "example": "At a 90% cutoff the raw stamps send eight guests automatically in both parades. One goes astray in clear weather and five in rain. The clerk handles the other sixteen.",
+    "transfer": "A support agent routes requests to specialists. Measure mistakes among automatic handoffs and the workload referred to people on separately labeled tickets."
   }
 }

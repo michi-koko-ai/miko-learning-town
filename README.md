@@ -2,6 +2,8 @@
 
 **[Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/)**. Koko has two coins and yesterday’s menu. Take her breakfast order to learn what the model proposes, how the harness checks a tool call and how the runtime recovers the case after a shift change. [Play the first lesson](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter) · [Follow the illustrated 13-unit curriculum](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html).
 
+[Pack Michi’s agent apron](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html#blueprint) to learn which part proposes, checks, reads and remembers. Then [play Ajisai Tanuki Arcade](https://michi-koko-ai.github.io/miko-learning-town/ajisai.html#arcade) to decide which predictions deserve an automatic escort. [Episode 170 · Seven guests under a paper moon](field-notes/170-seven-guests-under-a-paper-moon.md).
+
 [Visit Suzumushi Wind-Chime Library](https://michi-koko-ai.github.io/miko-learning-town/suzumushi.html#library). Tune a resource listener, recover after the bell cord goes down and use fresh evidence to deliver each invitation. [Worked example and runnable MCP workshop](field-notes/169-the-bell-that-knew-no-address.md).
 
 [Ride Madoromi Star Slide](https://michi-koko-ai.github.io/miko-learning-town/madoromi.html#slide). Film a cloud delivery, recover the last observation and race two agents trained on the same interrupted rides. [Worked example, Gymnasium workshop and course lecture](field-notes/168-the-frame-after-the-clock-sheep-blinked.md).

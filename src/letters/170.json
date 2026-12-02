@@ -1,0 +1,21 @@
+{
+  "example": "Koko’s rainy ticket says Wave with a 95% stamp. Follow it from rehearsal to the booth.",
+  "stages": [
+    {
+      "label": "Model · propose",
+      "detail": "Michi stamps Wave, 95%. The score describes the proposed route being correct."
+    },
+    {
+      "label": "Practice · measure",
+      "detail": "Seven of the eight practice tickets with this stamp matched. The fitted score at 95% is 7/8."
+    },
+    {
+      "label": "Harness · choose",
+      "detail": "The raw stamp meets a 90% cutoff. The practice-adjusted score of 87.5% falls below it and sends this ticket to the clerk."
+    },
+    {
+      "label": "Observation · check",
+      "detail": "The rainy guest appears at Plum. The raw automatic escort goes astray. The clerk reads Plum on the guest’s ticket."
+    }
+  ]
+}

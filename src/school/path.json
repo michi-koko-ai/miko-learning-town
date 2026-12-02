@@ -3179,6 +3179,36 @@
       "type": "engineering talk",
       "url": "https://www.youtube.com/watch?v=aZLr962R6Ag",
       "learn": "Relate the client, server and agent harness to a data source."
+    },
+    "ajisai_google": {
+      "title": "Classification thresholds · Google ML Crash Course",
+      "type": "course",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding",
+      "learn": "Move a cutoff, predict how many tickets go to a person, and check how many automatic decisions are wrong."
+    },
+    "ajisai_guo": {
+      "title": "On Calibration of Modern Neural Networks · Guo et al.",
+      "type": "research paper",
+      "url": "https://proceedings.mlr.press/v70/guo17a.html",
+      "learn": "Compare confidence in a prediction with the fraction of correct predictions in a group."
+    },
+    "ajisai_isotonic": {
+      "title": "Isotonic regression · scikit-learn",
+      "type": "library documentation",
+      "url": "https://scikit-learn.org/stable/modules/isotonic.html",
+      "learn": "Fit nondecreasing estimates to practice outcomes and weight each rack by its guest count."
+    },
+    "ajisai_shift": {
+      "title": "Selective Question Answering under Domain Shift · Kamath et al.",
+      "type": "research paper",
+      "url": "https://aclanthology.org/2020.acl-main.503/",
+      "learn": "Test whether an abstention policy travels to an unfamiliar group of questions."
+    },
+    "ajisai_talk": {
+      "title": "Selective Question Answering under Domain Shift · ACL presentation",
+      "type": "conference talk",
+      "url": "https://slideslive.com/38929409",
+      "learn": "Relate the coverage of an answering system to the examples on which it chooses to answer."
     }
   },
   "units": [
@@ -4265,7 +4295,9 @@
         "madoromi_pardo",
         "madoromi_flags",
         "madoromi_reset",
-        "madoromi_td"
+        "madoromi_td",
+        "ajisai_google",
+        "ajisai_shift"
       ],
       "reading": {
         "source": "react",
@@ -4336,6 +4368,11 @@
         {
           "url": "madoromi.html#slide",
           "title": "Ride and train the clock sheep’s couriers at Madoromi Star Slide",
+          "primary": false
+        },
+        {
+          "url": "ajisai.html#arcade",
+          "title": "Route Koko’s parade and test a confidence rule in the rain",
           "primary": false
         }
       ],
@@ -4465,7 +4502,12 @@
         "suriban_course",
         "suriban_groups",
         "futa_group",
-        "futa_assist"
+        "futa_assist",
+        "ajisai_google",
+        "ajisai_guo",
+        "ajisai_isotonic",
+        "ajisai_shift",
+        "ajisai_talk"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -4576,6 +4618,11 @@
         {
           "title": "Test a memory reader with two swapped casts at Futaba Tea Table",
           "url": "futaba.html#table"
+        },
+        {
+          "url": "ajisai.html#arcade",
+          "title": "Route Koko’s parade and test a confidence rule in the rain",
+          "primary": true
         }
       ],
       "question": "How can you tell whether a change really helped?",
@@ -4601,7 +4648,13 @@
         "case": "Did your fix work on an unfamiliar ticket?",
         "game": "suriban.html#shop",
         "check": "Separate the practice bookings from the exam before grading the repair.",
-        "learn": "to test a change on held-out cases and inspect the trace of a failure."
+        "learn": "to test a change on held-out cases and inspect the trace of a failure.",
+        "followups": [
+          {
+            "url": "ajisai.html#arcade",
+            "title": "Play two test parades and fit your own score ladder"
+          }
+        ]
       }
     },
     {
