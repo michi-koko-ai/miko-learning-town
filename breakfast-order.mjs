@@ -107,6 +107,9 @@ function receive(answer) {
   }
   record(answers[correct] + ".");
   stamps.add(order.id);
+  window.dispatchEvent(
+    new CustomEvent("first-walk-receipt", { detail: "tray" }),
+  );
   saved = null;
   saveProgress();
   next("receipt");

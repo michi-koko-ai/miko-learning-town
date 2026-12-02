@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#284d48" />
+    <title>Koko’s first walk · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="first-walk.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=174"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script defer src="first-walk-passport.js"></script>
+    <script type="module" src="first-walk-ferry.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html"
+        ><img alt="" src="assets/paw.png" /> Miko Learning Town</a
+      >
+      <nav>
+        <a href="pocket-map.html">Course map</a
+        ><a data-study-return href="school.html#unit/route-02">Tool lessons</a>
+      </nav>
+    </header>
+    <main>
+      <section id="route" class="paper">
+        <div class="route-copy">
+          <p class="label">Bakery Lane · Beginner</p>
+          <h1>Koko’s first walk</h1>
+          <p>
+            Koko has two coins and yesterday’s menu. Can she afford a bun today?
+            An AI agent is a program that uses a model to choose a next action,
+            observes what happens, and uses the result to work toward a goal.
+            Build one with Michi, then try it on a new problem at the harbor.
+          </p>
+          <div class="progress">
+            <span id="route-count">Three town stamps</span
+            ><a
+              id="route-next"
+              class="go"
+              href="breakfast-order.html?study=route-01&amp;walk=first#counter"
+              >Start · Bakery tray →</a
+            >
+          </div>
+        </div>
+        <details id="bag">
+          <summary>How do I build an agent? Unpack Michi’s bakery bag</summary>
+          <p>
+            Write the goal and stopping rule first. Koko wants an affordable
+            bun. Finish when a fresh tray reading supports an answer, or ask the
+            baker for help if the tray cannot be read.
+          </p>
+          <ol class="flow" aria-label="One bakery turn, in order">
+            <li>
+              <b>1 · Model proposes</b>A language model learns patterns from
+              data and generates text or a proposed action. Given Koko’s goal,
+              it proposes reading the plum tray.
+            </li>
+            <li>
+              <b>2 · Harness checks</b>The harness is the code around the model.
+              It lists the tools, checks that “plum” is an allowed tray, and
+              dispatches the call.
+            </li>
+            <li>
+              <b>3 · Tool observes</b>A tool is a callable function. The tray
+              lookup returns “two plum buns, two coins each.” The next decision
+              can use this observation.
+            </li>
+            <li>
+              <b>4 · Runtime continues</b>The runtime executes the loop and
+              keeps the order and tray result. The model can now answer “yes.”
+              The runtime ends the order after the checked reply.
+            </li>
+          </ol>
+          <p>
+            The same loop can find a missing parcel. Look up its tracking ID,
+            read the carrier’s latest scan, then decide whether to send pickup
+            directions or ask the depot. Try that job at the
+            <a href="walk.html?lesson=parcel-desk">parcel desk</a>.
+          </p>
+          <p>
+            <a
+              href="https://huggingface.co/learn/agents-course/en/unit1/what-are-agents"
+              >Hugging Face’s first agent lesson</a
+            >
+            ·
+            <a
+              href="https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/augmented-language-models/"
+              >Full Stack Deep Learning’s lecture on adding tools to a model</a
+            >
+          </p>
+        </details>
+        <ol class="route-cards" aria-label="First walk stops">
+          <li data-route-card="tray">
+            <a href="breakfast-order.html?study=route-01&amp;walk=first#counter"
+              ><img
+                src="assets/bakery-agent-school.webp"
+                alt="Michi and Koko at the bun counter."
+              /><span>1 · Bakery tray</span></a
+            ><small data-postmark>Open</small>
+            <h2>How does an agent act?</h2>
+            <p>
+              Koko has two coins and an old menu. Guide one order from a model
+              proposal to a reply backed by today’s tray.
+            </p>
+          </li>
+          <li data-route-card="tree">
+            <a href="nashi.html?study=route-01&amp;walk=first#orchard"
+              ><img
+                src="assets/nashi-pear-school.webp"
+                alt="A stone path forks in the pear orchard."
+              /><span>2 · Pear orchard</span></a
+            ><small data-postmark>Open</small>
+            <h2>What did the model learn?</h2>
+            <p>
+              Walk both trees with the same old blue slip. Find which cat trusts
+              the ribbon and which checks the date.
+            </p>
+          </li>
+          <li data-route-card="receipt">
+            <a href="awase.html?study=route-07&amp;walk=first#counter"
+              ><img
+                src="assets/costume-workshop.webp"
+                alt="Two cats at their festival workshop."
+              /><span>3 · Mask counter</span></a
+            ><small data-postmark>Open</small>
+            <h2>Did the action work?</h2>
+            <p>
+              Two clerks say “reserved.” Open their ledgers and collect from the
+              shop that actually saved Koko’s mask.
+            </p>
+          </li>
+        </ol>
+        <a class="ferry-link" href="#pier">Walk to Hotaru Ferry School ↓</a>
+      </section>
+      <section id="pier" class="paper">
+        <div class="pier-intro">
+          <div>
+            <p class="label">
+              Harbor · Tool calls that depend on earlier results
+            </p>
+            <h2>Hotaru Ferry School</h2>
+            <p>
+              <strong>Help a guest decide whether to board.</strong> A printed
+              ticket can name an old pier. The directory knows where a ferry is.
+              The pier board knows whether it is boarding and what it costs.
+              Learn to put the first tool’s result into the second tool’s call.
+            </p>
+          </div>
+          <img
+            src="assets/harness-harbor.webp"
+            alt="Michi and Koko compare a map by the lanterns in the harbor."
+          />
+        </div>
+        <details class="lesson-example">
+          <summary>Walk one example with Michi</summary>
+          <ol class="flow">
+            <li><b>Goal</b>Can Miso ride Plum for two coins?</li>
+            <li><b>Model proposal</b>Locate the Plum ferry.</li>
+            <li>
+              <b>Harness + tool</b>Use the East Pier returned by the directory
+              to read East’s board.
+            </li>
+            <li>
+              <b>Runtime</b>Keep the board with the ticket. Open and two coins
+              means Miso can ride.
+            </li>
+          </ol>
+          <p>
+            For a support agent, replace the ferry directory with an order
+            lookup. Use the shipment ID it returns to query the carrier. The
+            printed pier in this game plays the part of a stale cached ID.
+          </p>
+        </details>
+        <div id="ferry-game">
+          <div class="ferry-heading">
+            <h3>Take a ticket</h3>
+            <span id="ferry-marks" class="count">Four passenger seals</span>
+          </div>
+          <div
+            id="case-list"
+            class="cases"
+            aria-label="Choose a passenger"
+          ></div>
+          <p id="ticket" class="ticket">Michi is tying up the boats…</p>
+          <div class="pier-map" aria-hidden="true">
+            <div class="dock d-east">East Pier</div>
+            <div class="dock d-directory">Directory</div>
+            <div class="dock d-west">West Pier</div>
+            <span id="map-cat"></span>
+          </div>
+          <p>
+            <b>You play the model.</b> Choose a proposal. The harness checks it,
+            the tools read the harbor, and the runtime keeps the observations
+            between turns.
+          </p>
+          <fieldset id="ferry-actions" disabled>
+            <legend>Propose your next move</legend>
+            <button data-move="locate">Look up this ferry</button
+            ><button data-move="East">Read East board</button
+            ><button data-move="West">Read West board</button
+            ><button data-move="ride">Tell guest to board</button
+            ><button data-move="save">Keep the coins</button
+            ><button data-move="closed">Wait ashore · closed</button
+            ><button data-move="clerk">Ask the port clerk</button>
+          </fieldset>
+          <p id="ferry-message" role="status"></p>
+          <div class="evidence">
+            <div><b>Directory receipt</b><span id="route-slip">—</span></div>
+            <div><b>Board receipt</b><span id="board-slip">—</span></div>
+            <div>
+              <b>Runtime</b><span id="turn-count">Turns used · 0 / 6</span>
+            </div>
+          </div>
+          <ol id="log" aria-label="Ticket history"></ol>
+          <details id="turn-inspector" hidden>
+            <summary>Trace one turn through the agent</summary>
+            <label
+              >Choose a turn
+              <select id="inspect-turn"></select
+            ></label>
+            <ol class="flow" aria-label="The selected agent turn">
+              <li><b>Model proposal</b><span id="inspect-model"></span></li>
+              <li><b>Harness check</b><span id="inspect-harness"></span></li>
+              <li><b>Tool observation</b><span id="inspect-tool"></span></li>
+              <li><b>Runtime state</b><span id="inspect-runtime"></span></li>
+            </ol>
+          </details>
+          <button id="reset-ticket" disabled>Try this ticket again</button>
+          <noscript
+            ><p>
+              <a href="field-note-174.html"
+                >Read Koko’s ferry example and diagram.</a
+              >
+            </p></noscript
+          >
+        </div>
+        <details class="comparison">
+          <summary>Race a fixed workflow against an agent</summary>
+          <p>
+            The fixed workflow checks the directory but always supplies the
+            printed pier to its board call. The scripted agent supplies the pier
+            it just observed and looks again if the board names another ferry.
+            Both use the same harness, tools and turn limit.
+          </p>
+          <button id="race" disabled>Run both on this ticket</button>
+          <div id="race-traces"></div>
+        </details>
+      </section>
+      <section id="workshop" class="paper">
+        <p class="label">Build challenge · Ferry clerk’s workbench</p>
+        <h2>Wire your own ferry agent</h2>
+        <p id="engineer-seal" class="engineer-seal" hidden>
+          ✿ Harbor engineer seal · all four passengers served
+        </p>
+        <p>
+          Choose how the model fills the second tool’s argument, what the
+          runtime does with a mismatched board, and how the agent answers. Send
+          the same policy to all four passengers. Find one setting that changes
+          the outcome of only one ticket.
+        </p>
+        <form id="wiring">
+          <fieldset disabled id="wiring-controls">
+            <legend>Three decisions in your program</legend>
+            <label
+              >Board argument
+              <select name="pier">
+                <option value="printed">Printed pier</option>
+                <option value="directory">Latest directory receipt</option>
+              </select></label
+            >
+            <label
+              >Wrong ferry on the board
+              <select name="mismatch">
+                <option value="clerk">Give ticket to clerk</option>
+                <option value="refresh">Ask directory again</option>
+              </select></label
+            >
+            <label
+              >Final reply
+              <select name="answer">
+                <option value="fare">Compare fare with purse</option>
+                <option value="boarding">Check boarding, then fare</option>
+              </select></label
+            >
+            <button type="submit">Launch my four ferries</button>
+          </fieldset>
+        </form>
+        <p id="launch-msg" role="status">
+          The clerk is preparing the workbench…
+        </p>
+        <div id="fleet"></div>
+        <button id="postcard" disabled>Download my run postcard</button>
+        <details>
+          <summary>Replay my actual program</summary>
+          <p>
+            Download the
+            <a href="examples/first-walk-ferry.mjs" download
+              >ferry agent module</a
+            >
+            and your run postcard into the same folder. Node.js can run the four
+            orders again and verify every recorded turn.
+          </p>
+          <code>node first-walk-ferry.mjs hotaru-postcard.json</code>
+        </details>
+      </section>
+      <section class="paper study">
+        <h2>Where to go from here</h2>
+        <p>
+          Build a read-only café helper, give it memory across shifts, then try
+          coordinating several helpers. Each district in the curriculum ends in
+          a project.
+          <a href="pocket-map.html#beginner">Follow the 13-unit course →</a>
+        </p>
+        <p>
+          <a href="examples/first-walk-ferry.mjs" download
+            >Download the ferry agent</a
+          >
+          · <a href="field-note-174.html">Read the ferry field letter</a> ·
+          <a
+            href="https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure"
+            >Hugging Face’s agent loop lesson</a
+          >
+          ·
+          <a
+            href="https://machinelearning.apple.com/research/toolsandbox-stateful-conversational-llm-benchmark"
+            >ToolSandbox paper and code</a
+          >
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -146,6 +146,9 @@
     }
     lesson = true;
     save();
+    window.dispatchEvent(
+      new CustomEvent("first-walk-receipt", { detail: "receipt" }),
+    );
     el("intro-msg").textContent =
       "Koko found her receipt. Take the four lantern tests below.";
   };
