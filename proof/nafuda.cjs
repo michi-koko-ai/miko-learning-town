@@ -281,6 +281,16 @@ async function visit(browser, phone) {
       .getByRole("link", { name: "Back to my street", exact: true })
       .click();
     await see("#door-place", "Stamp earned");
+    await go("school.html#unit/route-02");
+    await shot("study", '#unit-route-02 .assessment a[href*="nafuda"]');
+    await hit('#unit-route-02 .assessment a[href*="nafuda"]');
+    await see("#station-title", "Wharfkeeper stamp earned");
+    assert.equal(new URL(p.url()).searchParams.get("study"), "route-02");
+    await hit("#work .next");
+    await p.waitForURL(u => u.hash === "#theater/1");
+    assert.equal(new URL(p.url()).searchParams.get("study"), "route-02");
+    assert.equal(new URL(p.url()).searchParams.has("street"), false);
+    await shot("theater", ".learn-goal");
     await go("field-note-123.html");
     await see("h1", "When two piers share a name");
     assert.equal(await p.locator('a[href*="patil25a"]').count(), 1);

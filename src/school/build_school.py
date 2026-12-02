@@ -86,9 +86,8 @@ def build_school(script_tags, trail):
             lab = activity["url"]
             if lab not in briefs:
                 raise ValueError(f"Unknown capstone lab {lab}")
-            primary = placements.setdefault(lab, unit["id"])
-            if primary != unit["id"]:
-                activity["studyUrl"] = lab.replace("#", "?study=" + unit["id"] + "#", 1)
+            placements.setdefault(lab, unit["id"])
+            activity["studyUrl"] = lab.replace("#", "?study=" + unit["id"] + "#", 1)
         if unit["reading"]["source"] not in unit["sources"] or not unit["reading"]["question"]:
             raise ValueError(f"Missing first reading or practice question for {unit['id']}")
         for source in unit["sources"]:
@@ -125,8 +124,10 @@ def build_school(script_tags, trail):
     (DIST / "compass-roadbook.json").write_text(compass + "\n")
     walk = DIST / "walk.html"
     walk.write_text(walk.read_text().replace("__COMPASS_REV__", sha256(compass.encode()).hexdigest()[:12]))
-    (DIST / "school-path.js").write_text("window.StudyPath = " + pack(path) + ";\n")
+    syllabus = "window.StudyPath = " + pack(path) + ";\n"
+    (DIST / "school-path.js").write_text(syllabus)
     template = (SRC / "school.template.html").read_text()
+    template = template.replace("__SCHOOL_PATH_REV__", sha256(syllabus.encode()).hexdigest()[:12])
     (DIST / "school.html").write_text(template.replace("__CATALOG_SCRIPTS__", script_tags).replace("__TRAIL_DATA__", pack(trail)))
     for example in ("bakery_agent.py", "fold_chat_ribbon.py", "clocktower_runtime.py", "lantern_trio.py", "score_ink_runes.py", "forget_me_not.py"):
         shutil.copyfile(ROOT / "examples" / example, DIST / "examples" / example)

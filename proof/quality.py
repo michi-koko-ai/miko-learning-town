@@ -38,6 +38,8 @@ class Dependencies(HTMLParser):
             if k not in ('href','src') or not v or v.startswith(('https://','#','data:')):continue
             assert (dist/urlsplit(v).path).is_file(),v
 catalog_hash = sha256((dist / 'town-catalog.js').read_bytes()).hexdigest()[:12]
+syllabus_hash = sha256((dist / 'school-path.js').read_bytes()).hexdigest()[:12]
+assert f'school-path.js?v={syllabus_hash}' in (dist / 'school.html').read_text()
 for f in dist.glob('*.html'):
     markup = f.read_text()
     Dependencies().feed(markup)

@@ -10,12 +10,19 @@ function pass(s){console.log('PASS '+s);messages.push('PASS '+s);}
  const c=await b.newContext({viewport:{width:1340,height:940},reducedMotion:'reduce'}),p=await c.newPage();
  const errors=[];function monitor(page){page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)errors.push(r.status()+' '+r.url());});}monitor(p);p.setDefaultTimeout(7500);
  const url=hash=>new URL('midway.html'+hash,base).href;
- const at=(id,n)=>p.goto(url('#'+id+'/'+n));
+ const briefs=require('../src/school/briefs.json');
+ const at=async(id,n)=>{
+   const hash='#'+id+'/'+n, lesson=briefs['midway.html'+hash];
+   await p.goto(url(hash));
+   await has('.learn-goal strong',lesson.goal);
+   for(const field of ['problem','mechanism','transfer'])await has('.lesson-purpose',lesson[field]);
+ };
  const has=async(sel,text)=>p.locator(sel).filter({hasText:text}).first().waitFor();
  const act=(a,v='')=>p.locator('[data-action="'+a+'"][data-value="'+v+'"]').first().click();
  const said=t=>has('#message',t),won=()=>has('.ticket-won','Ticket earned');
  const snap=async name=>{if(live)return;await p.evaluate(()=>{window.scrollTo(0,0);return document.fonts.ready;});await p.screenshot({path:path.join(__dirname,name+'.png')});};
- await p.goto(base);await p.locator('.midway-gate').click();await has('h1','Moonlight Midway');await snap('midway');
+ await p.goto(new URL('walk.html#at/midway.html%23pond%2F1',base).href);
+ await p.locator('#door-enter').click();await p.locator('.head-link[href="#midway"]').click();await has('h1','Moonlight Midway');await snap('midway');
  assert.equal(await p.locator('.booth-card').count(),4);
  await p.locator('.pin-pond').click();await act('inspect','A');await act('keep');await act('submit');await said('owner and date');await act('drop','A');await act('lens','meaning');await act('inspect','B');await act('keep');await act('submit');await won();
  await at('pond',2);await act('inspect','A');await act('keep');await act('lens','meaning');await act('inspect','C');await act('keep');await act('submit');await won();

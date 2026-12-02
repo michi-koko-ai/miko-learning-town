@@ -373,112 +373,124 @@
     "transfer": "A shopping assistant needs both an inventory result and a price result before promising a quote."
   },
   "midway.html#pond/1": {
-    "problem": "Find Fig’s current ribbon color. Catch the observation that supports it.",
-    "mechanism": "First, retrieve candidate notes by exact word or by a shared concept tag. Then, catch the current note and show it with its date.",
+    "problem": "Fig asks for her new ribbon. A search for the word “ribbon” turns up yesterday’s blue one.",
+    "mechanism": "Use both search lenses, then read who supplied each note and when. Today’s update calls the gold ribbon a sash.",
     "example": "Yesterday Fig chose blue. Today Fig called the new sash gold. The word lens finds “ribbon”, while the meaning lens can also find “sash”. The toy meaning lens uses hand-tagged concepts.",
     "name": "The ribbon changed",
-    "goal": "Agent memory · Find Fig’s current ribbon color. Catch the observation that supports it.",
+    "goal": "Retrieve a changed preference even when the wording changes",
     "area": "Moonlight Midway",
-    "level": 0
+    "level": 0,
+    "transfer": "A traveler changed their meeting place from “reception” to “front desk.” Retrieve the update and check its author and date before directing them."
   },
   "midway.html#pond/2": {
-    "problem": "Catch evidence from both rehearsal nights. Use it to make one narrowly supported memory.",
-    "mechanism": "First, episode A records Monday. Episode B records Thursday. Then, distill a statement scoped to the two observations.",
+    "problem": "Pip asks what tune he has picked more than once. One remembered performance cannot answer that question.",
+    "mechanism": "Keep the two dated episodes that support the claim. Describe the observed choices and leave room for his next choice to change.",
     "example": "On Monday and Thursday, Pip chose the lullaby. Two source notes support “Pip chose it twice”. They give no basis for “Pip always wants it”.",
     "name": "Two nights, one tune",
-    "goal": "Agent memory · Catch evidence from both rehearsal nights. Use it to make one narrowly supported memory.",
+    "goal": "Use separate memories to support a claim about a pattern",
     "area": "Moonlight Midway",
-    "level": 1
+    "level": 1,
+    "transfer": "If a guest picked a window seat on two trips, a helper can mention both trips and ask whether they want one today."
   },
   "midway.html#pond/3": {
-    "problem": "Find where Nori hid the silver key tonight, or record that the pond has insufficient evidence.",
-    "mechanism": "First, look for exact mentions and related events. Then, return an empty jar and ask Nori for a current observation.",
+    "problem": "Nori asks where they stayed tonight. The nearest matching notes describe the wrong night or the wrong cat.",
+    "mechanism": "Inspect both search views and compare the guest and time with the question. Tell Nori which detail you still need.",
     "example": "Yesterday Nori used the shed. Tonight a different cat used the dock. Neither note answers tonight’s question about Nori.",
     "name": "An empty jar",
-    "goal": "Agent memory · Find where Nori hid the silver key tonight, or record that the pond has insufficient evidence.",
+    "goal": "Recognize when retrieved memories leave a question unresolved",
     "area": "Moonlight Midway",
-    "level": 2
+    "level": 2,
+    "transfer": "A support agent sees a delivery update for yesterday and one for another order. Ask for the current order’s evidence before reporting its location."
   },
   "midway.html#theater/1": {
-    "problem": "Set two sockets so ring_bell receives east and the integer 2. Then pull the crank.",
-    "mechanism": "First, the guest asks for two rings at the East tower. Then, the local tool rings the bell and adds its result to the trace.",
+    "problem": "A guest wants two rings at East Tower. The puppet can receive the wrong type of count or a perfectly valid address for the wrong bell.",
+    "mechanism": "Fit a numeric count into the call, then check the requested tower. Pull the crank and inspect which bell actually rang.",
     "example": "A model proposes ring_bell with the string “2”. This local harness checks the socket types. Once the numeric gear is installed, the East bell rings twice and returns a receipt.",
     "name": "Tune the bell puppet",
-    "goal": "Agent harnesses · Set two sockets so ring_bell receives east and the integer 2. Then pull the crank.",
+    "goal": "Check a tool call’s types and the user’s intended target",
     "area": "Moonlight Midway",
-    "level": 0
+    "level": 0,
+    "transfer": "A customer asks for two seats on the eastbound train. Check that the quantity is an integer and that the selected train matches their request before booking."
   },
   "midway.html#theater/2": {
-    "problem": "Connect two out-of-order results to their original tool calls.",
-    "mechanism": "First, each read receives its own correlation ID. Then, openAI function_call_output uses call_id.",
+    "problem": "The Moon and Sun lookups finish in reverse order. Attaching slips by arrival order swaps the two passengers’ answers.",
+    "mechanism": "Match the ID on each returned slip to its outstanding call. The puppet can then answer both requests from the right observations.",
     "example": "Calls M7 (Moon) and S4 (Sun) finish in reverse order. The Sun slip carries S4 and the Moon slip carries M7. Match their IDs before the puppet speaks.",
     "name": "Crossed puppet strings",
-    "goal": "Agent harnesses · Connect two out-of-order results to their original tool calls.",
+    "goal": "Return each tool result to the call that requested it",
     "area": "Moonlight Midway",
-    "level": 1
+    "level": 1,
+    "transfer": "Two order lookups run together. Keep their call IDs with the responses so a faster lookup cannot give one customer the other order’s status."
   },
   "midway.html#theater/3": {
-    "problem": "Recover an interrupted ticket sale with exactly one printed ticket.",
-    "mechanism": "First, the ledger stores K17 and ticket 1 together. Then, retrying K17 returns ticket 1.",
+    "problem": "The ticket printer sold a seat and went quiet. Koko cannot tell from the missing acknowledgement whether a second print would sell another seat.",
+    "mechanism": "Retry with the original sale key. The ledger returns the receipt for ticket 1, even though the retry has a new call ID.",
     "example": "The printer committed sale K17 and lost its acknowledgement. The next model turn has a new call ID. Reuse the business key K17 to recover the same ticket.",
     "name": "One ticket, two tries",
-    "goal": "Agent harnesses · Recover an interrupted ticket sale with exactly one printed ticket.",
+    "goal": "Recover a committed action after its acknowledgement is lost",
     "area": "Moonlight Midway",
-    "level": 2
+    "level": 2,
+    "transfer": "When a checkout times out, reuse its purchase key and inspect the stored receipt before issuing another charge."
   },
   "midway.html#bells/1": {
-    "problem": "Catch every help call in rehearsal with at most one false alarm. Then audit the locked bell.",
-    "mechanism": "First, keep ground truth independent of the agent’s score. Then, recall is hits divided by all real help calls.",
+    "problem": "A quiet kitten needs help. A high cutoff may keep the bell silent while the keeper believes every kitten is safe.",
+    "mechanism": "Ring against labeled rehearsal cases. Count caught help calls out of all genuine help calls, then count how many rings were useful.",
     "example": "The rehearsal has three real help calls. At cutoff 20 their scores 90, 70 and 30 all ring. A routine case at 55 also rings. Recall is 3/3 and precision is 3/4.",
     "name": "Hear the quiet calls",
-    "goal": "Agent evaluations · Catch every help call in rehearsal with at most one false alarm. Then audit the locked bell.",
+    "goal": "Measure how many genuine requests for help an alert catches",
     "area": "Moonlight Midway",
-    "level": 1
+    "level": 1,
+    "transfer": "For a support escalation rule, measure missed urgent cases alongside the staff time spent on routine calls."
   },
   "midway.html#bells/2": {
-    "problem": "Ring for at least two real rehearsal calls with zero false alarms. Audit the rule on the sealed reel.",
-    "mechanism": "First, use known labels to count what the bell would do. Then, a fresh labeled reel can reveal mistakes even after rehearsal passes.",
+    "problem": "The keeper wants to let sleeping kittens rest. Raising the cutoff quiets some false alarms and can also silence a real call.",
+    "mechanism": "Compare precision and recall on rehearsal. Freeze the cutoff before opening the fresh reel and count again.",
     "example": "At cutoff 80 the 90 and 85 calls both ring. A routine case at 65 stays silent. Precision is 2/2, while one lower-scoring help call is missed.",
     "name": "Let the kittens sleep",
-    "goal": "Agent evaluations · Ring for at least two real rehearsal calls with zero false alarms. Audit the rule on the sealed reel.",
+    "goal": "Measure false alarms and missed calls on fresh cases",
     "area": "Moonlight Midway",
-    "level": 2
+    "level": 2,
+    "transfer": "For an after-hours pager, check how many pages were actionable and how many real incidents never paged anyone."
   },
   "midway.html#bells/3": {
-    "problem": "Calibrate a bell on rehearsal cases. Decide whether its sealed opening-night results warrant release.",
-    "mechanism": "First, find a cutoff that meets both the recall and false-alarm gate. Then, apply the original acceptance rule to the measured result.",
+    "problem": "The rehearsal passed. Tonight’s crowd has a quiet help call that the familiar cutoff can miss.",
+    "mechanism": "Set the acceptance limits, freeze the cutoff and open the sealed cases. Use the fresh counts to decide whether the bell may serve this crowd.",
     "example": "A bell can catch every help call in rehearsal and still miss a quiet call in a new crowd. Lock its cutoff, measure the sealed cases, and hold the release if the stated gate fails.",
     "name": "Opening-night drift",
-    "goal": "Agent evaluations · Calibrate a bell on rehearsal cases. Decide whether its sealed opening-night results warrant release.",
+    "goal": "Make a release decision from a held-out evaluation",
     "area": "Moonlight Midway",
-    "level": 3
+    "level": 3,
+    "transfer": "A customer-support deployment must catch urgent tickets and stay within a false-alarm budget. Score a held-out sample against both conditions before rollout."
   },
   "midway.html#rail/1": {
-    "problem": "Finish all three request tickets by whistle 4 using two seats.",
-    "mechanism": "First, each rider represents one ready-to-decode request. Then, a finished request leaves immediately.",
+    "problem": "Pip gets off after one token while Moss needs several more. Leaving Pip’s seat empty makes Fern wait.",
+    "mechanism": "At each whistle, advance the seated requests one token. Release completed seats and admit waiting riders at the next scheduling step.",
     "example": "Moss needs four tokens, Pip one, and Fern two. Seat Moss and Pip first. After whistle one, Fern can take Pip’s seat while Moss keeps decoding.",
     "name": "The empty seat",
-    "goal": "Inference infrastructure · Finish all three request tickets by whistle 4 using two seats.",
+    "goal": "Refill a decode batch when a short request finishes",
     "area": "Moonlight Midway",
-    "level": 1
+    "level": 1,
+    "transfer": "A text-generation server can admit a waiting short reply while a longer answer continues decoding."
   },
   "midway.html#rail/2": {
-    "problem": "Give the express rider its first token by whistle 3 and finish everyone by whistle 5.",
-    "mechanism": "First, a request is available only at or after its arrival tick. Then, one rider can keep a seat while the second admits a late arrival.",
+    "problem": "Wren joins the queue while an earlier group is decoding. Waiting for the whole group to finish can make Wren miss the first-token target.",
+    "mechanism": "Track the arrival tick and the next free seat. Board Wren in time for its first decode step while Moss keeps its place.",
     "example": "Moss rides for five ticks, Pip rides for two. Wren arrives at beat two. Refill the newly vacant seat before whistle three to meet Wren’s first-token goal.",
     "name": "A late arrival",
-    "goal": "Inference infrastructure · Give the express rider its first token by whistle 3 and finish everyone by whistle 5.",
+    "goal": "Schedule a new arrival to meet a first-token deadline",
     "area": "Moonlight Midway",
-    "level": 2
+    "level": 2,
+    "transfer": "For a live chat service, measure the time from arrival until the first output token. An average throughput figure can hide a long wait."
   },
   "midway.html#rail/3": {
-    "problem": "Fit live riders into four reserved blocks and finish all three by whistle 4.",
-    "mechanism": "First, in this toy model each ticket reserves a fixed number of blocks for its entire ride. Then, a completion releases the reservation.",
+    "problem": "There is a seat for Pip beside Moss, but their cache reservations together exceed the railcar’s block allowance.",
+    "mechanism": "Check seats and free blocks before boarding each rider. Completed riders release their reservations so the next group can fit.",
     "example": "Moss reserves three blocks and Pip reserves two. They cannot board together. Wren needs one block. Finish the two short riders together before giving Moss three blocks.",
     "name": "The cache toll",
-    "goal": "Inference infrastructure · Fit live riders into four reserved blocks and finish all three by whistle 4.",
+    "goal": "Admit a batch that fits its cache-memory budget",
     "area": "Moonlight Midway",
-    "level": 3
+    "level": 3,
+    "transfer": "An inference service must make room for attention-key and value data while it runs requests together. The railcar models this with fixed block reservations."
   },
   "dream.html#loom/1": {
     "problem": "Weave a useful seed count before Koko asks. Deliver a verified count in one morning beat.",

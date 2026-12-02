@@ -27,4 +27,14 @@ node proof/tram.cjs --live
 PASS every trail URL has one station. All 107 game pages return to their station, including modal island quests. Verified switch, relay, frozen policy and phone route.
 
 Inventory: 299 door briefs; 301 distinct course-library URLs. Three deterministic local passenger fixtures. No live model is called in the pier exercise.
-Film: proof/nafuda.mp4, 1120 × 820 H.264, 27.96 s. Desktop and phone screenshot series: proof/nafuda-*.jpg.
+Film: proof/nafuda.mp4, 1120 × 820 H.264, 33.24 s. Desktop and phone screenshot series: proof/nafuda-*.jpg.
+
+Initial public release at Pages commit 2f896648dcbd0bb87a49d22e04137dca76f66beb
+PASS 21 changed public files match the local build byte for byte.
+PASS public fresh opening, both ferry playthroughs, curriculum and tram.
+PASS all 299 public lesson doors, explanations, worked examples, study links and street tickets.
+
+Follow-up local verification
+PASS all 127 optional practice links carry the selected unit in the school browser check.
+PASS fresh unit-two entrance into the completed studio and onward to the theater on desktop and phone. Screenshots and film show the study route.
+PASS all twelve Moonlight Midway acts with specific learning goals, problems, mechanisms and real-world examples, from the street entry to all twelve persisted stamps.

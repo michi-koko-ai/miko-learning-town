@@ -108,6 +108,15 @@ const course = require('../src/school/path.json'),
       u.stops.map((s) => new URL(s.url.replace('#', '?study=' + u.id + '#'), base).href),
     );
     assert.deepEqual(targets, expected);
+    for (const unit of course.units) {
+      const buttons = await p.locator('#unit-' + unit.id + ' .assessment a').evaluateAll(links =>
+        Object.fromEntries(links.map(a => [a.textContent.trim(), a.href])));
+      for (const lab of unit.labs || []) {
+        const dest = new URL(lab.url, base);
+        dest.searchParams.set('study', unit.id);
+        assert.equal(buttons[lab.title + ' →'], dest.href, unit.id + ' ' + lab.title);
+      }
+    }
     await p.locator('#unit-route-01 > summary').click();
     await snap(p, 'path', '#unit-route-01');
     const firstUnit = p.locator('#unit-route-01');
@@ -137,7 +146,7 @@ const course = require('../src/school/path.json'),
     await p.getByRole('link', {name:'Continue your study path'}).click();
     await p.locator('#unit-route-01[open]').waitFor();
     pass(
-      'Verified four tiers, thirteen first readings and practice questions, all 78 curriculum game placements, additional readings, the full source shelf, modal lesson explanations, and a return link to the learner’s active unit.',
+      'Verified four tiers, thirteen first readings and practice questions, all 78 core stops and the unit on each optional lab link, additional readings, the full source shelf, modal lesson explanations, and a return link to the learner’s active unit.',
     );
     const phone = await browser.newContext({
         viewport: { width: 390, height: 830 },
