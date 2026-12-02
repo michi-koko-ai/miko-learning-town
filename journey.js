@@ -13,7 +13,7 @@
   const ranks = TownTrail.ranks;
   const entries = TownTrail.collect(JSON.parse($('trail-quests').textContent));
   function render() {
-    const passport = location.hash === '#passport';
+    const passport = location.hash === '#passport' || location.hash.startsWith('#passport/');
     const courseMode = location.hash === '#courses' || location.hash.startsWith('#course-');
     $('courses-view').hidden = !courseMode;
     $('course-nav').setAttribute('aria-current', courseMode ? 'page' : 'false');
@@ -116,7 +116,14 @@
   $('query').addEventListener('input', render);
   $('rank').addEventListener('change', render);
   $('todo').addEventListener('change', render);
-  window.addEventListener('hashchange', render);
+  window.addEventListener('hashchange', (event) => {
+    render();
+    if (location.hash.startsWith('#passport') && new URL(event.oldURL).hash.startsWith('#passport')) {
+      const title = $('mail-desk').querySelector('h2');
+      title.tabIndex = -1;
+      title.focus();
+    }
+  });
   window.addEventListener('pageshow', render);
   window.addEventListener('storage', render);
   render();
