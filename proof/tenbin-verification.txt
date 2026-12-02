@@ -20,3 +20,12 @@ TOWN_URL=http://127.0.0.1:8329/ node proof/tenbin.cjs
 PASS 1120 × 820 keyboard and 375 × 812 touch. Open the site at the town gate, test all four tool/save combinations, open the pocket curriculum, visit every unit's selected game and confirm its return unit on desktop, send festival orders, play and rewind service, clear both couriers, recover from a failed boss, clear both seatings, reload the reward and return to the exact street door. The workshop exported the actual selections. The simulator downloaded through the browser recomputed each receipt from the export in Node.
 PASS existing first-look, first-turn, parcel-desk, streets, school and Suzuri suites and the 324-door lesson survey. All 78 core stops and the first-time street at both widths were exercised.
 Film: tenbin.mp4, H.264, 1120 × 820. Desktop and phone stills cover the wiring, curriculum, kitchens, dispatch and boss receipt. Browser automation verifies behavior. Learner comprehension requires observation with learners.
+
+Public acceptance · 2026-12-02
+Public source release 3ced90190446cffafbe5307bde3b8132e145734a
+GitHub Pages build ec3f0ed1d49f147c958de71edfa106a6cbb6380c
+Published Pages tree and source dist tree da713be947858988ad1a18befb658d9f895a3ed5
+PASS the published SHA-256 hashes of all 24 changed site files matched the tested release.
+PASS eight hosted browser suites: tenbin, doors, parcel-desk, school, streets, first-look, first-turn, suzuri.
+PASS the new curriculum and both boss variants on desktop and touch, the browser-exported festival replayed by the public Node download, 13 pocket-map game links, 78 core stops and all 324 lesson destinations. The Inari counter image returned one transient HTTP 503 during the door survey and passed on retry.
+PASS GitHub reports the source repository as PUBLIC.
