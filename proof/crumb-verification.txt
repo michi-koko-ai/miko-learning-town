@@ -7,3 +7,8 @@ PASS proof/crumb.cjs at widths 1120, 375 and 320. Started in town, inspected rol
 PASS affected regression suites: yume, satchel, satchel-entry, school, first-look, pocket-opening, breakfast-order, first-walk and kakehashi-start. Yume's job test now waits for the specific wrong-answer feedback and current order before evaluating visibility. The test passed on the finished build.
 PASS lesson-purpose sweep of 366 destinations. One local island quest needed a retry. Each successful visit checked the lesson goal, problem, mechanism, worked example, study unit, street return and first-party errors.
 Desktop and phone screenshots accompany a 20.76-second H.264 playthrough. The model choices are scripted. The lookup, saved case, resume and one-component replay run locally in the browser.
+
+Public acceptance · December 2, 2026
+Source 18889ad47e02eac31a12a14232a1d9a1df59ea31. GitHub Pages built 8998e61e0af4728ec5919eb2c4a0857f9e285c2b.
+PASS all 19 changed published site files matched the SHA-256 hashes of the tested build.
+PASS eleven hosted suites: crumb, yume, satchel, satchel-entry, school, first-look, pocket-opening, breakfast-order, first-walk, kakehashi-start and lesson-purpose. The new game passed at widths 1120, 375 and 320. The final suite verified all 366 lesson destinations, worked examples, curriculum links and street returns.
