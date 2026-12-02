@@ -559,7 +559,7 @@ function labView() {
     n.base.toLocaleString("en-US") +
     " weights. A rank-8 adapter for that single matrix trains " +
     n.adapter.toLocaleString("en-US") +
-    ' factor weights.</p><a href="examples/kasuri.mjs" download>Take the JavaScript lab home</a></div>'
+    ' factor weights.</p><a href="examples/kasuri.mjs" download>Take the JavaScript lab home</a><p>What if the model proposes several routes? <a href="kagaribi.html#steps">Carry two plans up Kagaribi Lantern Steps</a>.</p></div>'
   );
 }
 const views = {
