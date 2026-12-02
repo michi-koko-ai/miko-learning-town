@@ -222,6 +222,7 @@ const WalkTown = (() => {
     'cranegate.html#loft': 'What if the world changes before the agent acts?',
     'kagaribi.html#steps': 'Does the brightest route end at Koko’s parcel?',
     'kasuri.html#loom': 'How can two shuttles teach a model to request a lookup?',
+    'konpeito.html#shop': 'Will the same executable recipe fill every guest’s tray on a second order?',
     'terakoya.html#house': 'Who proposes a move, checks the ticket, reads the rack or saves the clue?',
     'first-turn.html#register': 'Which part can actually read today’s lunchbox slip?',
     'yoru.html#quay': 'Can the keeper hear a work order still crossing the river?',

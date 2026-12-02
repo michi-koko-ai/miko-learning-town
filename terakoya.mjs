@@ -409,7 +409,7 @@ function render(focus = false) {
       );
       advance.innerHTML =
         cmd("again", "Try the other rack", "ready") +
-        ' <a href="school.html#first-agent">Build a bakery agent →</a>';
+        ' <a href="school.html#first-agent">Build a bakery agent →</a> · <a href="walk.html#at/konpeito.html%23shop">Take the Sugar-Star Abacus challenge →</a>';
       if (currentCard())
         advance.insertAdjacentHTML(
           "beforeend",
