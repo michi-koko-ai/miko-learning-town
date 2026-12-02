@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#174b48" />
+    <title>Tsubame Courier Exchange · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="tsubame.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=145"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="tsubame.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to the envelopes</a>
+    <header>
+      <nav>
+        <a class="brand" href="walk.html"
+          ><img src="assets/paw.png" alt="" />Miko Town</a
+        ><a data-study-return href="school.html#unit/route-06"
+          >Planning course</a
+        ><a href="first-turn.html#register">First agent turn</a>
+      </nav>
+    </header>
+    <main id="exchange">
+      <section class="cover">
+        <div>
+          <p class="eyebrow">Bakery delivery · Courier counter</p>
+          <h1>Tsubame Courier Exchange</h1>
+          <p class="problem">
+            Koko can deliver her lunchbox with the bakery now. Is a better
+            courier worth another call?
+          </p>
+          <p>
+            <b>You’ll learn</b> when an agent should use a tool, keep the best
+            reply it already has, and stop searching.
+          </p>
+          <a class="primary" href="#desk">Take the counter ↓</a>
+        </div>
+        <img
+          src="assets/tsubame-counter.webp"
+          width="1080"
+          height="720"
+          alt="Michi reaches for a sealed courier envelope. Koko holds her lunchbox while a tanuki tollkeeper watches."
+        />
+      </section>
+      <section id="desk" aria-labelledby="shift">
+        <div class="awning"></div>
+        <div class="pad">
+          <p id="chapter" class="eyebrow"></p>
+          <h2 id="shift" tabindex="-1">The bakery offer</h2>
+          <p id="brief"></p>
+          <div id="settings"></div>
+          <div id="board"></div>
+          <p id="note" role="status"></p>
+          <div id="after"></div>
+          <noscript
+            >Michi has a guaranteed 5. If Swallow offers 14, keep 14. If it
+            offers 0, keep 5. Across two equally likely days that averages 9.5
+            before the 2-bell call fee.
+            <a href="field-note-145.html"
+              >Read the complete example.</a
+            ></noscript
+          >
+        </div>
+      </section>
+      <section class="guide">
+        <h2>Where the agent fits</h2>
+        <ol class="flow">
+          <li><b>Goal</b> Save delivery bells for Koko’s bakery.</li>
+          <li>
+            <b>Policy</b> Choose a courier lookup or book the best available
+            offer.
+          </li>
+          <li>
+            <b>Harness and tool</b> Check the window is still sealed. Pay its
+            fee and read its quote.
+          </li>
+          <li>
+            <b>Runtime</b> Keep the offers and paid fees. Booking ends the run
+            with one receipt.
+          </li>
+        </ol>
+        <p>
+          The couriers and their offers are fictional. The browser runs the
+          search and booking policies directly. In a language-model agent, a
+          model could propose the same calls and the harness could enforce the
+          booking rule.
+        </p>
+        <p>
+          <a href="field-note-145.html"
+            >Read the field letter, papers and lecture →</a
+          >
+          ·
+          <a download href="examples/tsubame.mjs">Download the search lab</a> ·
+          <a href="mistbridge.html#gate">Buy clues at Mistbell Bridge →</a>
+        </p>
+        <p>
+          Run <code>node tsubame.mjs</code> for independent windows or
+          <code>node tsubame.mjs --linked</code> for a shared ferry.
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

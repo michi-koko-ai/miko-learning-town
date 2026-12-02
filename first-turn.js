@@ -206,6 +206,7 @@
         return b;
       }),
     );
+    byId("courier-job").hidden = s !== 6;
     byId("answer").textContent = "";
     [...byId("turn-flow").children].forEach((el, i) => {
       el.classList.toggle("done", i < s);
