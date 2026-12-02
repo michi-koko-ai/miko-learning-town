@@ -590,5 +590,9 @@
   "tsubaki.html": {
     "problem": "Michi read a two-guest list. Koko added Sora. Which stamp can add Kuri and keep all three waiting guests?",
     "transfer": "Two support assistants can share a case file. Use the edit operation that preserves other fields, check the identity or version you depend on, and reread after a conflict."
+  },
+  "nashi.html": {
+    "problem": "Koko has two coins and an old one-coin price slip. Can Michi learn when to check the scale?",
+    "transfer": "An inventory agent can learn a shop-specific color shortcut. Probe a different combination of source and age, then require evidence before a quote."
   }
 }

@@ -445,3 +445,12 @@ summary {
 
 #bp-gate { min-width: 0; margin: 0; }
 #bp-gate:disabled button, #bp-gate:disabled select { opacity: .55; cursor: wait; }
+
+.counter-intro {margin:1rem 0; padding:.8rem 1rem; background:#fff7df; color:#314736; border:1px solid #bec4a2; border-radius:.8rem}
+.counter-intro h2 {font-size:1.15rem; margin:0 0 .5rem}
+.counter-recipe {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; padding:0; list-style:none; margin:.3rem 0}
+.counter-recipe li {border-left:3px solid #b18d48; padding-left:.55rem}
+.counter-recipe b,.counter-recipe span {display:block}
+.counter-recipe span {font-size:.92rem}
+.counter-intro summary {cursor:pointer; font-weight:700; margin-top:.5rem}
+@media(max-width:620px){.counter-recipe{grid-template-columns:1fr 1fr}}

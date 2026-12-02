@@ -1,0 +1,13 @@
+Episode 172 · Nashi Pear School · 2 December 2026
+
+A fresh player starts on Bakery Lane with Koko’s budget and old price. The first breakfast room now displays a four-part agent diagram before the first move. Its example shows what to do with a three-coin price and transfers the pattern to a missing parcel. The beginner Unit 1 study card and the bakery both lead to Nashi Pear School. The town catalog records a grounded quote and the orchard remembers an earned bell.
+
+Native model and runtime checks
+Python 3.12 with scikit-learn 1.9.1 trained a decision stump for each of eight teaching sets and two random seeds. Both initial models classified all eight training tickets correctly. Their four age/color probes scored two and four correct action proposals. Either cross-color example selected date with both seeds. The downloadable workshop produced 384 complete orders. On both browser sizes the script downloaded and verified the Python source bytes, reran it, compared every captured fit, and matched all 384 traces, amounts, evidence flags, budget decisions and outcomes with the browser implementation. The scale and the customers are simulated.
+
+Local browser acceptance
+The game test used keyboard activation on a 1120-pixel desktop and touch on a 375-pixel phone. Both traversed the first bakery, study disclosures and physical street door. Players labeled the two tutorial baskets, rejected the wrong branches, switched between both fitted trees, restored a partially completed tutorial and played six configurable counter orders. Both earned the stale, grounded and clerk stamps. The moth parade tested an unchecked bad quote, a freshness rule that still exhausted the budget on red, and a new training ticket that let three guests make grounded purchases or keep their coins. The tests checked the earned bell after reload, replay without losing the stamps, the illustrated field letter, the Unit 1 return and the street door.
+All 25 earlier local browser suites passed. The door survey visited all 344 lessons and verified visible goals, problems, worked examples, unit links and street returns. The town entry remained usable before JavaScript loaded and its role list and first outcome fit the mobile viewport. Local image review covered the bakery recipe, both trained paths, the trial counter, the ribbon moth and its earned bell. Twelve desktop/phone screenshots and a 16.60-second demo accompany this check.
+
+Quality
+python3 build.py, node proof/school-engine.cjs, python3 proof/school-python.py, node --check, Ruff lint/format, Prettier and git diff --check passed. The remaining experimental limitation is the authored pair of binary features and synthetic prices. The results do not measure an LLM’s accuracy on real shopping.

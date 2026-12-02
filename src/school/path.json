@@ -3239,6 +3239,30 @@
       "type": "API documentation",
       "url": "https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/batchUpdate",
       "learn": "Distinguish requiring the latest read revision from applying edits against intervening changes."
+    },
+    "nashi_google": {
+      "title": "Growing decision trees · Google Machine Learning",
+      "type": "course",
+      "url": "https://developers.google.com/machine-learning/decision-forests/growing",
+      "learn": "Trace a split, then change one training basket."
+    },
+    "nashi_shortcut": {
+      "title": "Shortcut Learning in Deep Neural Networks · Geirhos et al.",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2004.07780",
+      "learn": "Test a familiar predictor on an unusual combination of ribbon and date."
+    },
+    "nashi_sklearn": {
+      "title": "DecisionTreeClassifier · scikit-learn",
+      "type": "reference implementation",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html",
+      "learn": "Investigate how tied splits and the random seed can affect the fitted tree."
+    },
+    "nashi_mit_lecture": {
+      "title": "Identification trees and disorder · Patrick Winston, MIT 6.034",
+      "type": "university video lecture",
+      "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-11-learning-identification-trees-disorder/",
+      "learn": "Trace which yes/no questions separate the teaching examples."
     }
   },
   "units": [
@@ -3341,7 +3365,11 @@
         "hf_course_qa",
         "chalk_stepwise",
         "chalk_cmu",
-        "bindery_hf"
+        "bindery_hf",
+        "nashi_google",
+        "nashi_shortcut",
+        "nashi_sklearn",
+        "nashi_mit_lecture"
       ],
       "labs": [
         {
@@ -3438,6 +3466,11 @@
           "url": "tsuzuri.html#bindery",
           "title": "Run two trained bakery models at Tsuzuri Scroll Bindery",
           "primary": true
+        },
+        {
+          "url": "nashi.html#orchard",
+          "title": "Train two action models and connect a checked tool at Nashi Pear School",
+          "primary": true
         }
       ],
       "reading": {
@@ -3465,7 +3498,13 @@
         "followup": {
           "url": "tsuzuri.html#bindery",
           "title": "Run a real tiny model on Koko’s bun order"
-        }
+        },
+        "followups": [
+          {
+            "url": "nashi.html#orchard",
+            "title": "Follow two trees to see what a model learned"
+          }
+        ]
       }
     },
     {

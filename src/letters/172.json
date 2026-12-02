@@ -1,0 +1,21 @@
+{
+  "example": "Follow an old blue price slip from Koko’s purse through a model, a harness, a scale and a second turn.",
+  "stages": [
+    {
+      "label": "Goal and evidence",
+      "detail": "Koko has two coins. A blue slip from yesterday says one coin. Today’s price is unknown."
+    },
+    {
+      "label": "Model proposal",
+      "detail": "Michi’s tree learned a color split from eight examples. On blue it proposes quoting one coin."
+    },
+    {
+      "label": "Harness and tool",
+      "detail": "The freshness rule intercepts the stale quote. The scale returns today’s three-coin price."
+    },
+    {
+      "label": "Runtime and reply",
+      "detail": "The runtime supplies that result on turn two. Michi quotes three coins. Koko can save her two coins."
+    }
+  ]
+}

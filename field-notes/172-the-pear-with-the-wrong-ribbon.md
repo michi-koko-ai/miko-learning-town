@@ -1,0 +1,23 @@
+# The pear with the wrong ribbon
+
+Koko brings two coins and a one-coin slip to Michi’s orchard. The slip is blue. It is also from yesterday. Which detail should matter when Michi decides whether to quote the price? Label two baskets, follow each apprentice down a tree and use the counter to see what Koko hears. [Play Nashi Pear School](https://michi-koko-ai.github.io/miko-learning-town/nashi.html#orchard).
+
+## Build the helper before teaching it
+
+Give the agent a goal. Koko needs to know whether she can buy a pear. Give the model the slip and a choice of moves. Connect a scale tool that returns the current price. Write a harness that checks each proposed move. Let the runtime save the scale result and spend a second turn deciding what to tell Koko. An agent becomes useful when new evidence can change its next action. A fixed price printed on a current menu can already answer a simpler question. [Hugging Face Unit 1](https://huggingface.co/learn/agents-course/en/unit1/what-are-agents) · [Anthropic on workflows and agents](https://www.anthropic.com/research/building-effective-agents) · [Berkeley’s introductory agents lecture](https://www.youtube.com/watch?v=r1qZpYAmqmg).
+
+## Walk two rules that fit every example
+
+The eight teaching tickets contain four fresh blue slips labeled “quote” and four old red slips labeled “read.” A one-question tree can separate the labels perfectly by asking about color. A second tree can do just as well by asking about age. In this version of scikit-learn, the first training seed selects color and the second selects age. You can inspect the actual fitted question and repeat the experiment in Python. [Google’s course on growing trees](https://developers.google.com/machine-learning/decision-forests/growing) · [Scikit-learn estimator and tie behavior](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html) · [MIT’s illustrated lecture on identification trees](https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-11-learning-identification-trees-disorder/).
+
+Follow the blue ribbon to the quote branch. The color model repeats yesterday’s one-coin price. Follow the date on the same slip. The date model asks the scale and learns that the pear costs three coins. Adding a ninth familiar old red slip leaves the two rules tied. Adding an old blue slip labeled “read” makes the date split better. On the four possible age-and-color combinations, the original color rule gets two moves right and the date rule gets four. These four probes cover our invented orchard. Production performance needs independently sampled cases. [Research on shortcut learning](https://arxiv.org/abs/2004.07780) · [Try Google’s hands-on decision-tree exercise](https://developers.google.com/machine-learning/decision-forests/practice).
+
+## Change the harness, keep the same model
+
+Keep Michi’s original color model. Require today’s slip. The agent still proposes quoting one coin. The harness sees the old date and calls the scale. The runtime saves three coins, and the next model turn quotes that price. Now use a red ribbon. Even after a scale read, the color stays red. The tree asks to read again. At the two-turn limit Koko takes the order at the desk. Check which change fixed the model’s prediction, which protected a quote and which stopped repeated work. [Run the orchard experiment](https://michi-koko-ai.github.io/miko-learning-town/examples/nashi-pear-school.py) · [Compare the components of a production Codex harness](https://developers.openai.com/blog/codex-as-a-platform).
+
+## Beat the ribbon moth
+
+The moth ties old and fresh tickets with unexpected colors. Equip Michi with one training ticket and choose a harness. For each of three guests, run the turns, inspect the receipt, then decide whether to buy, keep the purse or call the clerk. A referral protects the guest when evidence is missing. To earn the orchard bell, adjust the agent until every guest gets a price supported by a fresh reading. You keep the bell when you return to town.
+
+For an inventory assistant, replace the ribbon with the shop’s document template. Old stock reports and one template may often appear together. Try a fresh report on that template and an old report on another. Check both the proposed lookup and the evidence behind the final stock claim. The orchard uses two real fitted decision trees per teaching set and a simulated price register. Its 384 replayable orders let you inspect each outcome. [Follow the beginner-to-expert study map](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html).

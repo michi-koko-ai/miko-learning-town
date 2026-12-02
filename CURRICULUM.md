@@ -269,3 +269,5 @@ These optional challenges take the same town into model development and producti
 ## Keep a travel journal
 
 Write down one prediction, one observation, and one decision you would change. On your next visit, give Koko a fresh passenger, timetable or traffic pattern. A town badge means you completed a quest. Explaining why your answer still works after the conditions change is how you can tell what you learned.
+
+At [Nashi Pear School](https://michi-koko-ai.github.io/miko-learning-town/nashi.html#orchard), beginner Unit 1 connects training examples to an agent action. Label baskets, trace two fitted trees, and decide when a harness should request fresh evidence. [Worked example and primary readings](field-notes/172-the-pear-with-the-wrong-ribbon.md).
