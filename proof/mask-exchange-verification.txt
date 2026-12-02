@@ -22,3 +22,10 @@ node proof/school.cjs --live
 node proof/streets.cjs --live
 SCIPY_PYTHON=python3.11 node proof/mikoshi.cjs --live (both entries, six shifts, rewards and native solver)
 A browser inventory opened all 305 lesson destinations, checked their purpose, example and return ticket, and reported zero first-party errors on their successful visits.
+
+Public verification · December 1, 2026 (Pacific)
+Source c13c481ff61f81dcda7b433be6ceac254b79fe03
+Pages 6baf400199c5dd997fdfa1b30972a39c4e75dd56
+GitHub reported a successful Pages build for this revision and public repository visibility. The SHA-256 hashes of all 23 changed public site files matched the tested build.
+The public root and market passed on both viewports. All 12 role/slip examples, the three market rewards, six free-play orders in native fixtures, alternate course return, saved state, and gameplay download were checked. The school, streets and neighboring Ribbon Guild suites passed on the public site. The external browser inventory verified all 305 lesson guides, examples and return tickets.
+The public Python download was byte-identical to the tested source (SHA-256 400946862b68eaf56ab11125a1bb84d405aa5410b3680a856f28f7a3bc596827). Running the download locally against SciPy 1.15.3 reproduced the hosted JSON (483e896511c3c781054e47430bba40753483f46719131b3dba1cffbda06e5acd).
