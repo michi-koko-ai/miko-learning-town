@@ -19,3 +19,9 @@ node proof/compass-order.mjs && node proof/school.cjs --live && node proof/furos
 Four curriculum tiers, 78 core placements, the first-agent introduction, the working bento counter, and its link into the tower quest.
 
 Art provenance and the full generation prompt are in mistbell-art.txt. The screenshots and H.264 movie are actual browser captures.
+
+Initial hosted acceptance
+GitHub Pages built 47539bd2ba31f66c176ca09cc9adc6c3e669c6ec from source 3e630c5da80dd26037454d610bc168fc49c12795. SHA-256 matched for all fourteen changed site files. The public tower passed both device profiles, two source routes, two cap settings and both receipt exports. All 58 public quest rounds passed, including the festival, mobile fallback and replay credit checks.
+
+Harbor curriculum reward
+The tower walkthrough now completes the next harbor mission and follows its unit-end review. A failed harbor launch offers revision. The first successful study-route launch leads to the first unit review, the mid-unit baton mission leads to the next curriculum game with its return ticket, and the single-pier mission closes the multi-agent unit. A free-play launch still opens the next harbor mission.

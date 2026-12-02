@@ -141,5 +141,5 @@ def build_school(script_tags, trail):
         if 'src="school-brief.js' not in body:
             if marker not in body:
                 raise ValueError(f"Missing game bootstrap in {page}")
-            scripts = insert.replace('school-brief.js"', 'school-brief.js?v=119b"') if page == "index.html" else insert
+            scripts = insert.replace('school-brief.js"', 'school-brief.js?v=119b"') if page in {"index.html", "harbor.html"} else insert
             target.write_text(body.replace(marker, scripts + marker, 1))

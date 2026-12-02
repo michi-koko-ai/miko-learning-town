@@ -82,7 +82,13 @@ console.log('PASS all reachable actions on five paths, two valid source routes, 
       const letter=await p.locator('a[href="field-note-122.html"]').getAttribute('href');
       await hit('#continue-study');await p.waitForURL(url=>url.pathname.endsWith('/harbor.html')&&url.hash==='#sail/bell');
       assert.equal(new URL(p.url()).searchParams.get('study'),'route-01');
-      await p.locator('.learn-goal').waitFor();await go(letter);await see('h1','When the bell may ring');
+      await p.locator('.learn-goal').waitFor();
+      await hit('[data-tool=announce]');await hit('#launch');await see('#run-outcome','snag');
+      assert.equal(await p.locator('#harbor-next-study').count(),0);await hit('#reset');
+      for(const tool of ['read','file','announce'])await hit('[data-tool="'+tool+'"]');
+      await hit('#launch');await see('#harbor-next-study','Review this unit');await take('unit-review','#run-outcome');
+      await hit('#harbor-next-study');await p.waitForURL(url=>url.pathname.endsWith('/school.html')&&url.hash==='#unit/route-01');
+      await go(letter);await see('h1','When the bell may ring');
       const prog=await p.locator('a[href="examples/mistbell.js"]').getAttribute('href');
       assert.match(await (await p.request.get(new URL(prog,base).href)).text(),/function nextTurn/);
       await go('index.html#play/q04');await see('.round-head','Move 1 of 5');assert.equal(await p.locator('#xp').textContent(),'40 XP');
@@ -91,5 +97,25 @@ console.log('PASS all reachable actions on five paths, two valid source routes, 
       if(film)execFileSync('ffmpeg',['-loglevel','error','-y','-i',await video.path(),'-vf','setpts=1.5*PTS','-an','-c:v','libx264','-crf','25','-pix_fmt','yuv420p','-movflags','+faststart',path.join(__dirname,'mistbell.mp4')]);
       console.log('PASS '+viewport.width+'px · real town entry, all floors, wrong bell/envelope, both protocol views, restored open receipt, both cloud limits, exported traces, one reward and onward harbor lesson.');
     }
+    const ctx=await browser.newContext({reducedMotion:'reduce'}),p=await ctx.newPage();
+    const missions=require('../dist/harbor-missions'),{plans}=require('./harbor-engine.cjs');
+    for(const [mission,study,target] of [['baton','route-08','#play/q14'],['one-pier','route-08','#unit/route-08'],['bell',null,null]]){
+      const page='harbor.html'+(study?'?study='+study+'&street='+encodeURIComponent('harbor.html#sail/'+mission):'')+'#sail/'+mission;
+      await p.goto(new URL(page,base).href);
+      if(mission==='one-pier'){
+        await p.locator('[data-mode=solo]').click();
+        for(const j of missions.find(m=>m.id===mission).jobs)await p.locator('[data-job="'+j.id+'"]').click();
+      }else for(const tool of plans[mission])await p.locator('[data-tool="'+tool+'"]').click();
+      await p.locator('#launch').click();await p.locator('#run-outcome .win').waitFor();
+      if(study){
+        const link=p.locator('#harbor-next-study');await link.click();await p.waitForURL(url=>url.hash===target);
+        if(mission==='baton')assert.equal(new URL(p.url()).searchParams.get('street'),'index.html#play/q14');
+      }else{
+        assert.equal(await p.locator('#harbor-next-study').count(),0);
+        await p.locator('#run-outcome [data-mission]').click();await p.waitForURL(url=>url.hash==='#sail/satchel');
+      }
+    }
+    await ctx.close();
+    console.log('PASS both unit-end reviews, the mid-unit harbor link, failed-run guard and free-play harbor progression.');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

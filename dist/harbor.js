@@ -151,6 +151,12 @@
     const next=missions[missions.indexOf(current)+1];
     const comparison=displayedPrior?'<p class="previous">Previous '+esc(displayedPrior.mode)+' run · '+displayedPrior.ticks+' ticks · '+displayedPrior.spent+' shells · '+(displayedPrior.ok?'passed':'missed')+'</p>':'';
     $('#run-outcome').innerHTML='<div class="outcome '+(run.ok?'win':'')+'"><h4>'+(run.ok?'✦ '+esc(current.badge)+' stamp':'The cats found a snag')+'</h4><p>'+esc(run.message)+'</p>'+comparison+'<div class="review-actions"><button class="secondary" id="revise">Edit this route</button>'+(run.ok&&next?'<button class="primary" data-mission="'+next.id+'">Next mission</button>':'')+'</div></div>';
+    const study=run.ok && window.SchoolBrief?.courseStep?.('harbor.html#sail/'+current.id);
+    if(study){
+      const actions=$('#run-outcome .review-actions'),link=document.createElement('a');
+      link.id='harbor-next-study';link.className='primary';link.href=study.href;link.textContent=study.label;
+      actions.querySelector('[data-mission]')?.remove();actions.prepend(link);
+    }
     $('#revise').onclick=()=>{$('#workbench').scrollIntoView({block:'center'});$('#launch').focus({preventScroll:true});};
   }
   function referenceFlow(entry){
