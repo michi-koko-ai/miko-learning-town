@@ -2598,5 +2598,23 @@
     "problem": "Driving toward the guest can point straight at a wall. Filtering for open roads can still send a bus around in circles.",
     "mechanism": "Race three drivers from one square, trace their decisions and test a fixed turn budget on all 300 starting orders.",
     "example": "The full-map planner delivers 292 orders within 17 turns and all 300 within 18. One missed 17-turn ticket gives you a concrete route to replay."
+  },
+  "emaki.html#bench": {
+    "name": "Emaki Scroll Bindery",
+    "area": "Emaki Scroll Bindery",
+    "level": 1,
+    "goal": "Trace which source text enters an agent’s working context",
+    "problem": "Koko’s correct order is in the archive. The reader still sends her to the pickup place on Michi’s fan order.",
+    "mechanism": "Slide the lantern slip along the scroll, vary the token window and inspect the original panel beside its input copy. Check the revision before dispatch.",
+    "example": "At panel 5 the 64-token window omits the lantern note, and the reader selects Copper Tower. At 128 tokens it selects Willow Bridge from Koko’s slip."
+  },
+  "emaki.html#examiner": {
+    "name": "Emaki Scroll Examiner",
+    "area": "Emaki Scroll Bindery",
+    "level": 3,
+    "goal": "Compare context-packing policies under controlled document positions",
+    "problem": "A four-note packet can keep every source at the edges of a scroll and lose every source in the middle.",
+    "mechanism": "Keep the same question and ten documents. Move the designated source, compare equal document budgets, and measure whether the packet retains it.",
+    "example": "At four pockets, lexical search retains the source for 1,539 of 2,655 questions at each position. Pinning both ends and searching the remaining pockets retains 1,148 at the middle and all at both ends."
   }
 }

@@ -402,5 +402,9 @@
   "nekomata.html": {
     "problem": "A currently available action may serve the wrong guest, and a locally attractive move may stall.",
     "transfer": "Pair a capability check with the user’s goal. For example, an appointment tool may accept Tuesday even though the customer asked for Thursday. Verify the resulting booking and evaluate the planner across different starting conditions."
+  },
+  "emaki.html": {
+    "problem": "A support agent may have the latest pickup instruction in storage and still answer from an old or unrelated message.",
+    "transfer": "Inspect the actual model input, record which document supplied the answer, and check its revision against the current order. Test source coverage separately from whether the reader answers correctly."
   }
 }

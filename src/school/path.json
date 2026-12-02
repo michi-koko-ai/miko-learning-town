@@ -1739,6 +1739,42 @@
       "type": "author post",
       "url": "https://x.com/hausman_k/status/1511152160695730181",
       "learn": "Pair the author’s project introduction with the paper’s explanation of grounding."
+    },
+    "emaki_lost": {
+      "title": "Liu et al. · Lost in the Middle",
+      "type": "research paper",
+      "url": "https://aclanthology.org/2024.tacl-1.9/",
+      "learn": "Hold document content fixed, vary the location of the relevant passage, and distinguish packing coverage from measured model accuracy."
+    },
+    "emaki_data": {
+      "title": "Nelson Liu et al. · Paired document-position experiments",
+      "type": "research data",
+      "url": "https://github.com/nelson-liu/lost-in-the-middle/tree/29b8a6d042ce29abccee3db1a73171a107d7e6af",
+      "learn": "Reproduce the three ten-document conditions used by the binder. Verify the content set before comparing positions."
+    },
+    "emaki_nolima": {
+      "title": "Modarressi et al. · NoLiMa",
+      "type": "research paper",
+      "url": "https://proceedings.mlr.press/v267/modarressi25a.html",
+      "learn": "Design an additional test in which the request and the supporting sentence use different words."
+    },
+    "emaki_qa": {
+      "title": "Hugging Face LLM Course · Question answering",
+      "type": "course",
+      "url": "https://huggingface.co/learn/llm-course/chapter7/7",
+      "learn": "Map an answer’s token indices back to the source characters and identify what happens when text is truncated."
+    },
+    "emaki_video": {
+      "title": "Hugging Face course video · Preparing question-answering inputs",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=qgaM0weJHpA",
+      "learn": "Trace a question-context pair through tokenization and check where an extracted span starts and ends."
+    },
+    "emaki_model": {
+      "title": "DistilBERT QA · Pinned quantized reader",
+      "type": "model artifact",
+      "url": "https://huggingface.co/Xenova/distilbert-base-cased-distilled-squad/tree/bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+      "learn": "Run the same CPU reader on a clipped, complete and revoked festival slip."
     }
   },
   "units": [
@@ -2308,7 +2344,10 @@
         "google_intensive_guide",
         "bloom_paper",
         "bloom_course",
-        "bloom_redis"
+        "bloom_redis",
+        "emaki_qa",
+        "emaki_video",
+        "emaki_model"
       ],
       "labs": [
         {
@@ -2358,6 +2397,10 @@
         {
           "url": "hotarubi.html#gate",
           "title": "Light the canal gate and verify a borrowed glow"
+        },
+        {
+          "url": "emaki.html#bench",
+          "title": "Bind one model input and inspect its source spans"
         }
       ],
       "reading": {
@@ -2548,7 +2591,10 @@
         "mmr_paper",
         "depot_mask_paper",
         "depot_environment",
-        "depot_hf"
+        "depot_hf",
+        "emaki_lost",
+        "emaki_data",
+        "emaki_nolima"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -2622,6 +2668,10 @@
         {
           "url": "nekomata.html#inspector",
           "title": "Audit action masks, goal checks and planning across 300 orders"
+        },
+        {
+          "url": "emaki.html#examiner",
+          "title": "Compare four-pocket binders on matched document positions"
         }
       ],
       "question": "How can you tell whether a change really helped?",

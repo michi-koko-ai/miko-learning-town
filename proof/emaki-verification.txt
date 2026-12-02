@@ -1,0 +1,10 @@
+Emaki Scroll Bindery — local release verification
+
+Passed: python3 build.py, python3 proof/quality.py, ruff check dist/examples/emaki_bindery.py, the standalone pinned Python lab, and node proof/emaki.cjs.
+Passed: node proof/first-look.cjs --live, node proof/school.cjs --live, node proof/streets.cjs --live, node proof/tram.cjs --live at the local test server.
+
+Two browser playthroughs (1120 × 820 and 375 × 812) followed the town entrance, identified Koko's slip, inspected a partial panel and an omitted panel, widened the input, tested three revision bundles, compared pocket policies at two source positions, fulfilled two archive commissions, reloaded saved work and downloaded a 960 × 640 seal. Each downloaded Python lab reproduced the model answers and all 27 cohort counts with the pinned artifacts cached. An independent expert-door run tested a failed request, retry and the award lock. The release includes fourteen screenshots and a 21.48-second 1120 × 820 H.264 game recording.
+
+The ten-slip fixture measured 30 CPU reader calls and three revision bundles. With Koko at panel five the 64-token input returned Copper Tower from Michi's order. The 128-token input returned Willow Bridge from Koko's order. When the current and revoked slips were both visible, the reader returned Copper Tower from the revoked one. Source validation selected the current slip and recovered Willow Bridge. The separate retrieval lab checked 2,655 matched questions across three ordered layouts. Its metric is whether the source was packed. At four pockets, BM25 packed the source on 1,539 questions in each layout.
+
+Regression checks covered all four first-visit definitions, both beginner tool outcomes, a saved reservation, 13 study units, 78 core stops, 290 map entries, 102 tram destinations, six dungeon floors, 29 journeys and 111 field letters.

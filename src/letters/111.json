@@ -1,0 +1,25 @@
+{
+  "example": "Koko’s lantern slip is on panel five. Move the input cutoff while the order and question stay fixed.",
+  "stages": [
+    {
+      "label": "Archive",
+      "detail": "Ten current festival slips are available. Koko’s moon lantern note says Willow Bridge."
+    },
+    {
+      "label": "Pack",
+      "detail": "At 64 tokens the harness keeps the question and the start of the scroll. None of the fifth panel enters the reader."
+    },
+    {
+      "label": "Read",
+      "detail": "The extractive reader selects Copper Tower from Michi’s fan note. Its selected span belongs to a different guest."
+    },
+    {
+      "label": "Repair",
+      "detail": "At 128 tokens Koko’s address enters the input. The same reader returns Willow Bridge from the correct panel."
+    },
+    {
+      "label": "Dispatch",
+      "detail": "Check the guest, item and source revision. If the signed slip is unavailable, ask the keeper before sending Koko."
+    }
+  ]
+}
