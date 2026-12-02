@@ -223,6 +223,13 @@ function credit(id){if(!done(id))saved.done.push(id);delete saved.steps[id];save
 function finish(){
  const q=active,stamp=byDistrict(q.district).every(item=>done(item.id)),next=getNext();
  showDialog('Quest complete','<div class="finish"><div class="reward-icon">'+glyph('star')+'</div><div class="tiny">'+(q.id==='festival'?'Festival badge · 100 XP':'Quest badge · 40 XP')+'</div><h2 id="dialog-title">'+escape(q.title)+'</h2><p>'+escape(q.takeaway)+'</p>'+(stamp?'<p class="hint">District stamp earned · '+districts[q.district].name+'</p>':'')+'<a class="source" href="'+escape(q.source.url)+'" target="_blank" rel="noopener">'+escape(q.source.title)+' ↗</a><div class="dialog-actions">'+(saved.done.length<25?'<button class="primary" data-quest="'+next.id+'">Play next quest</button>':'')+'<button class="secondary" id="return-map">Return to map</button></div></div>');
+ if(q.id==='q02'){
+  const practice=document.createElement('a');
+  practice.className='source';practice.id='ramune-practice';
+  practice.href='ramune.html?study=route-01&street=ramune.html%23sign#sign';
+  practice.textContent='Wire a branching workflow and teach Koko at the soda counter →';
+  $('.finish .dialog-actions').before(practice);
+ }
  const linked=['bell','seal','satchel','three-piers','receipt','parade'][q.district];
  const harborLink=document.createElement('a');harborLink.href='harbor.html#sail/'+linked;
  harborLink.className='source';harborLink.textContent='Play a related harness mission in Lantern Harbor';
