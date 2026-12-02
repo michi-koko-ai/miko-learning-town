@@ -1,0 +1,21 @@
+{
+  "example": "Plum’s shop handbook gets four fresh bookings right at familiar counters. What if the clerk transfers to Ume and Fuji?",
+  "stages": [
+    {
+      "label": "Collect demonstrations",
+      "detail": "Plum and Kiri each show how to find a seat and how to reserve one. Every demonstration records a booking number, shop, request and seal."
+    },
+    {
+      "label": "Set aside a group",
+      "detail": "Hold back whole shops to ask about transfer. A second impression of a rehearsal ticket carries the same booking number and belongs with its original."
+    },
+    {
+      "label": "Run the clerks",
+      "detail": "At Ume a reservation uses the fish seal. The shop handbook defers because it never saw Ume. The sign reader can read the live Reserve a seat control."
+    },
+    {
+      "label": "Inspect the outcome",
+      "detail": "Read the order ledger to count a requested reservation. In the four new-shop cases the handbook finishes zero and the sign reader finishes four."
+    }
+  ]
+}

@@ -454,5 +454,9 @@
   "potting.html": {
     "problem": "Two pots keep their soil hidden. Pouring the same amount in both can soak a healthy seedling, and a frozen sensor can report success over dry soil.",
     "transfer": "A delivery agent can read a carrier record, request a change and verify whether the actual reservation meets the customer’s goal."
+  },
+  "suriban.html": {
+    "problem": "A clerk gets four copied bookings right. Koko needs to know whether it can handle fresh customers at a familiar shop or transfer to two new shops.",
+    "transfer": "Group an agent’s support tickets by underlying case for a fresh-case evaluation, or by merchant when the release will serve merchants absent in training."
   }
 }

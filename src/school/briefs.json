@@ -2820,5 +2820,15 @@
     "mechanism": "Keep the two soil states separate from sensor reports. Use a reading to choose a permitted action, then measure the state that the action produced.",
     "example": "A dry Plum pot needs one pour. An already damp Moon pot needs none. If the Plum clip sticks on damp, use the independent hand probe to catch the missed watering.",
     "transfer": "A delivery agent can read a carrier record, request a change and verify whether the actual reservation meets the customer’s goal."
+  },
+  "suriban.html#shop": {
+    "name": "Suriban Print Shop",
+    "area": "Starlit Ticket Theatre",
+    "level": 1,
+    "goal": "Choose the unit to hold out and find train–test overlap in a working agent evaluation.",
+    "problem": "A clerk gets four copied bookings right. Koko needs to know whether it can handle fresh customers at a familiar shop or transfer to two new shops.",
+    "mechanism": "Trace each print to its booking and shop. Fit the clerks on demonstrations, give them held-out tickets and score their actions against independent booking ledgers.",
+    "example": "The shop handbook earns 4/4 on new orders at Plum and Kiri, then 0/4 at Ume and Fuji. The second test asks whether the clerk can handle a counter absent from its demonstrations.",
+    "transfer": "Group an agent’s support tickets by underlying case for a fresh-case evaluation, or by merchant when the release will serve merchants absent in training."
   }
 }

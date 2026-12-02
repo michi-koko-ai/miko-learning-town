@@ -2273,6 +2273,42 @@
       "type": "learning research",
       "url": "https://doi.org/10.1023/B:TRUC.0000021815.74806.f6",
       "learn": "Trace Michi’s complete sample first. Then finish a new pair of pots and explain which missing step supplied evidence to stop."
+    },
+    "suriban_mindweb": {
+      "title": "Deng et al. · Mind2Web",
+      "type": "research project",
+      "url": "https://osu-nlp-group.github.io/Mind2Web/",
+      "learn": "Compare holding out another task on a familiar website with holding out the entire website. Choose an exam for a new ticket shop."
+    },
+    "suriban_splits": {
+      "title": "Mind2Web authors · Dataset splits",
+      "type": "research implementation",
+      "url": "https://github.com/OSU-NLP-Group/Mind2Web",
+      "learn": "Read the definitions of cross-task, cross-website and cross-domain evaluation. Which split matches a clerk entering another business domain?"
+    },
+    "suriban_lee": {
+      "title": "Lee et al. · Deduplicating Training Data Makes Language Models Better",
+      "type": "research paper",
+      "url": "https://aclanthology.org/2022.acl-long.577/",
+      "learn": "Identify how train–test overlap affects interpretation of an evaluation. Match two differently printed slips to the same underlying booking."
+    },
+    "suriban_talk": {
+      "title": "ACL 2022 · Deduplicating Training Data Makes Language Models Better",
+      "type": "conference presentation",
+      "url": "https://underline.io/lecture/49714-deduplicating-training-data-makes-language-models-better",
+      "learn": "Compare textual near-duplicates in the recorded paper presentation with two receipts produced by the same operation at the festival."
+    },
+    "suriban_course": {
+      "title": "Inria · Model evaluation using cross-validation",
+      "type": "course lesson",
+      "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_cross_validation.html",
+      "learn": "Follow which model gets fitted in each fold. Predict how many tickets train and test each clerk when 32 prints rotate through four equal folds."
+    },
+    "suriban_groups": {
+      "title": "scikit-learn · Cross-validation for grouped data",
+      "type": "technical guide",
+      "url": "https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data",
+      "learn": "Keep each booking or each shop together when assigning a fold. Identify which future customers each split represents."
     }
   },
   "units": [
@@ -3269,7 +3305,13 @@
         "suzune_tutorial",
         "suzune_berkeley",
         "suzune_digits",
-        "omoide_coala"
+        "omoide_coala",
+        "suriban_mindweb",
+        "suriban_splits",
+        "suriban_lee",
+        "suriban_talk",
+        "suriban_course",
+        "suriban_groups"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -3371,6 +3413,11 @@
         {
           "url": "potting.html#bench",
           "title": "Catch a green soil clip that hides a dry plant"
+        },
+        {
+          "url": "suriban.html#shop",
+          "title": "Outsort the carbon-copy tanuki at Suriban Print Shop",
+          "primary": true
         }
       ],
       "question": "How can you tell whether a change really helped?",
@@ -4016,6 +4063,10 @@
         {
           "url": "katazome.html#vault",
           "title": "Run a mixed-version rollout and verify the actual time unit"
+        },
+        {
+          "url": "suriban.html#shop",
+          "title": "Test a clerk on genuinely unseen counters"
         }
       ],
       "reading": {

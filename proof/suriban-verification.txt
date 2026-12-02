@@ -1,0 +1,16 @@
+Episode 137 · Suriban Print Shop
+
+Learning objective
+Tell whether an agent evaluation measures recall of the original booking, fresh bookings at a known counter or transfer to a new shop. Fit an exam to its intended deployment population. Follow each action into an independent ledger.
+
+Experiment
+The ticket file fits a booking-to-seal map. The handbook fits a shop-and-request-to-seal map. The sign reader selects a live control by its action label. Each is an executable policy in the downloaded ES module. The game uses original simulated festival transactions. External references include the authors’ Mind2Web split definitions, the ACL deduplication paper and conference presentation, Inria’s cross-validation lesson and scikit-learn’s grouped evaluation guide.
+
+Local verification
+- python3 build.py, python3 proof/quality.py, Node syntax checks and git diff --check passed. The study path lists 366 distinct source URLs across 13 units and 78 core stops.
+- node proof/suriban-engine.mjs checked all 144 clerk ledgers across 12 races, including reversed control order and concealed action labels. It checked every subset of six bundles against both deployment contracts (128 selections). It verified the default Node receipt and the --folds report, 12 equal-sized train/test splits, their grouping boundaries and all 32 unique held print IDs per scheme.
+- The clerk scores in ticket-file / handbook / sign-reader order were 4/4, 4/4, 4/4 on copies, then 0/4, 4/4, 4/4 on fresh orders at familiar shops, and 0/4, 0/4, 4/4 at unseen shops with readable signs. Covering those labels made the sign reader defer on all four unseen-shop tickets.
+- Each fold fits on 24 prints and scores eight. Across the four folds, splitting prints yielded 32/32 for every clerk. Grouping by order yielded 0/32, 32/32, 32/32. Grouping by shop yielded 0/32, 0/32, 32/32. Sixteen distinct bookings produced those 32 prints.
+- proof/suriban.cjs tested desktop keyboard and drag input, phone taps, sorting safeguards, a wrong prediction, all nine scores, the requested and incorrect seals on a fresh ledger, audit corrections, two release contracts, concealed labels, grouped folds, resume, replay, persistent stamp, downloadable code, field-letter diagram and study-link routing.
+- Local town tests covered the starter component lesson, complete course, three bridges, six dungeon floors and the preceding greenhouse episode. A separate browser traversal checked 310 lesson entrances for the learning brief, worked example, active-unit return and street ticket.
+- Eight desktop and eight phone screenshots cover the opening, tickets, prediction, race, manual counter, audit, covered signs and grouped folds. The reviewed H.264 walkthrough is 22.12 seconds at 1120 × 860.

@@ -1,0 +1,485 @@
+@font-face {
+  font-family: Nunito;
+  src: url(assets/nunito.ttf);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: #eee5d4;
+  color: #332e40;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font:
+    1.04rem/1.5 Nunito,
+    system-ui,
+    sans-serif;
+}
+header {
+  background: #302f4a;
+  color: #fffae7;
+}
+nav {
+  max-width: 1110px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  padding: 0.75rem 1.25rem;
+}
+nav a {
+  color: inherit;
+  font-weight: 850;
+  text-decoration: none;
+}
+main {
+  max-width: 1110px;
+  margin: auto;
+  padding: 1.2rem 1.1rem 4rem;
+}
+a {
+  color: #55406a;
+}
+.skip {
+  position: absolute;
+  left: -200vw;
+}
+.skip:focus {
+  left: 1rem;
+  top: 0.4rem;
+  z-index: 8;
+  background: white;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  line-height: 1.05;
+  color: #353148;
+}
+h1 {
+  font-size: clamp(3rem, 6.8vw, 5.8rem);
+  letter-spacing: -0.055em;
+  margin: 0.3rem 0 1rem;
+}
+h2 {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  margin: 0.1rem 0 0.6rem;
+}
+h3 {
+  margin: 0.3rem 0;
+  font-size: 1.3rem;
+}
+p {
+  margin: 0.45rem 0 0.9rem;
+}
+.district {
+  color: #884633;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+.poster,
+.bench,
+.guide {
+  background: #fff8e7;
+  border: 1px solid #c5b69d;
+  box-shadow: 0 4px 0 #6a51451b;
+  overflow: hidden;
+  border-radius: 19px;
+  margin-bottom: 1.2rem;
+}
+.poster {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+.poster img {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  object-fit: cover;
+}
+.poster > div,
+.counter,
+.guide {
+  padding: clamp(1.1rem, 3vw, 2.5rem);
+}
+.start,
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.52rem 0.9rem;
+  border-radius: 9px;
+  font:
+    850 1rem/1.3 Nunito,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.start,
+#next button:first-child {
+  background: #36364f;
+  color: #fff8e7;
+  border: 2px solid #353247;
+}
+button {
+  color: #393447;
+  background: #fff9e9;
+  border: 1px solid #b6a386;
+}
+button:hover {
+  background: #efe6cf;
+}
+button[aria-pressed="true"] {
+  background: #e5dcef;
+  box-shadow: inset 0 0 0 2px #736087;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #bf532b;
+  outline-offset: 3px;
+}
+.rail {
+  background: #3c3753;
+  height: 15px;
+  display: flex;
+  justify-content: space-around;
+}
+.rail i {
+  display: block;
+  width: 14%;
+  transform: skewX(-25deg);
+  background: #c16b48;
+}
+.pressbed {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  padding: 1rem;
+  background: repeating-linear-gradient(0deg, #e4d6bb 0 3px, #e8dbc6 3px 7px);
+  border-radius: 12px;
+}
+.ledger,
+.pending,
+.result,
+.inspect,
+.bundle {
+  border: 1px solid #baad91;
+  border-radius: 10px;
+  background: #fcf6df;
+  padding: 0.8rem 1rem;
+}
+.ledger {
+  border-left: 5px solid #b69042;
+}
+.ledger ul {
+  margin: 0.3rem 0;
+  padding-left: 1.15rem;
+}
+.pending {
+  position: relative;
+  border: 2px dashed #887298;
+  background: #f6f0f8;
+  cursor: grab;
+}
+.pending[draggable="true"]:active {
+  cursor: grabbing;
+}
+.seal {
+  display: inline-block;
+  font-size: 1.4rem;
+  color: #78507f;
+}
+.counter small {
+  display: block;
+  font-weight: 750;
+  color: #695345;
+}
+.trayrow,
+.racers,
+.bundles,
+.receipts,
+.flow {
+  display: grid;
+  gap: 0.55rem;
+  list-style: none;
+  padding: 0;
+}
+.trayrow,
+.racers {
+  grid-template-columns: repeat(3, 1fr);
+}
+.trayrow button {
+  border-bottom: 5px solid #95754f;
+}
+.controls,
+#next {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.7rem 0;
+}
+.controls button,
+.trayrow button,
+#next button,
+.bundle {
+  touch-action: manipulation;
+}
+.racers article {
+  border: 1px solid #bcb09e;
+  border-radius: 11px;
+  background: #f0e9dc;
+  padding: 0.9rem;
+}
+.racers strong {
+  font:
+    700 2rem/1.1 Georgia,
+    serif;
+  display: block;
+}
+.racers article[data-win="true"] {
+  background: #dfebcb;
+  border-color: #a8bc8e;
+}
+.inspect,
+.result {
+  margin: 0.7rem 0;
+}
+.inspect ul {
+  margin: 0.4rem 0;
+}
+.race-strip {
+  height: 7px;
+  border-radius: 8px;
+  background: #d8cfbd;
+  margin-top: 0.5rem;
+  overflow: hidden;
+}
+.race-strip i {
+  display: block;
+  height: 100%;
+  background: #807098;
+  animation: ink 0.6s ease-out;
+  transform-origin: left;
+}
+@keyframes ink {
+  from {
+    transform: scaleX(0);
+  }
+}
+.bundles,
+.receipts {
+  grid-template-columns: repeat(2, 1fr);
+}
+.bundle {
+  display: block;
+  text-align: left;
+}
+.bundle span {
+  display: block;
+  font-size: 0.83rem;
+  color: #695345;
+}
+.contract {
+  background: #ece4f0;
+  border-left: 4px solid #8e6591;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+}
+#feedback:not(:empty) {
+  padding: 0.6rem 0.85rem;
+  border-left: 4px solid #b86a43;
+  background: #f8e9cf;
+}
+.flow {
+  grid-template-columns: repeat(4, 1fr);
+  counter-reset: turn;
+}
+.flow li {
+  counter-increment: turn;
+  background: #f3e9d6;
+  border-radius: 8px;
+  padding: 0.7rem;
+}
+.flow li:before {
+  content: counter(turn) " →";
+  display: block;
+  color: #995638;
+  font-weight: 900;
+}
+.flow b {
+  display: block;
+}
+.guide details,
+.counter details {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #c1b599;
+  border-radius: 9px;
+}
+.guide summary,
+.counter summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+.reward {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #e1ecd6;
+  border-radius: 12px;
+  padding: 1rem;
+}
+.reward .seal {
+  font-size: 2.6rem;
+}
+.stamp {
+  animation: stamp 0.3s ease-out;
+}
+@keyframes stamp {
+  from {
+    transform: rotate(-3deg) scale(1.025);
+  }
+}
+@media (max-width: 685px) {
+  main {
+    padding: 0.65rem 0.6rem 3rem;
+  }
+  .poster {
+    grid-template-columns: 1fr;
+  }
+  .poster img {
+    min-height: 0;
+    max-height: 165px;
+    object-position: center 43%;
+  }
+  .poster h1 br {
+    display: none;
+  }
+  .poster h1 br:after {
+    content: " ";
+  }
+  .poster h1 {
+    font-size: 2.65rem;
+  }
+  .pressbed {
+    grid-template-columns: 1fr;
+    padding: 0.6rem;
+  }
+  .trayrow {
+    grid-template-columns: 1fr;
+  }
+  .racers article {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+  .racers strong {
+    font-size: 1.5rem;
+  }
+  .flow,
+  .bundles {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bundle {
+    padding: 0.6rem;
+  }
+  .counter,
+  .guide {
+    padding: 1rem;
+  }
+  .controls button {
+    flex: 1 0 38%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.folds {
+  margin-top: 1.1rem;
+  border-top: 1px dashed #9e846b;
+  padding-top: 1rem;
+}
+.folds details {
+  margin: 0.3rem 0;
+}
+.folds h3 {
+  font-size: 1.6rem;
+}
+.folds details p {
+  margin-bottom: 0;
+}
+
+.contract {
+  min-height: 73px;
+  position: relative;
+  padding-left: 90px;
+  display: grid;
+  align-content: center;
+}
+.contract:before {
+  content: "";
+  background-image: url(assets/suriban-shop.webp);
+  background-size: 460%;
+  background-position: 95% 82%;
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  width: 65px;
+  height: 60px;
+  border-radius: 9px;
+  border: 2px solid #876953;
+}
+.pending:after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  right: 6%;
+  width: 78%;
+  height: 4px;
+  border-bottom: 1px solid #b5a2b4;
+  border-left: 1px solid #b5a2b4;
+  background: #f0e4f0;
+}
+.racers article {
+  border-top: 4px solid #947961;
+}
+.racers article:nth-child(2) {
+  border-top-color: #be744f;
+}
+.racers article:nth-child(3) {
+  border-top-color: #688473;
+}
+
+.prediction {
+  margin: 0.85rem 0;
+  padding: 0.6rem 0.9rem;
+  background: #f4ebdc;
+  border: 1px solid #c5ab8e;
+  border-radius: 10px;
+}
+.prediction legend {
+  font-weight: 850;
+  padding: 0 0.3rem;
+}
+.prediction p {
+  margin-bottom: 0;
+}
+.forecast {
+  background: #eae5d4;
+  border-radius: 8px;
+  padding: 0.6rem 0.85rem;
+}
+.contract small {
+  color: #7a463b;
+}
