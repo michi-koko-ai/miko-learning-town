@@ -1,0 +1,27 @@
+# The beat that changed overnight
+
+Michi struck the deep drum. Koko answered on the rim. Then a cicada flew back carrying Michi’s first ticket. The courier made three deliveries. The musicians played two beats. At Hibiki Taiko Loft you can hear both sequences and give the bandleader the score it should remember. [Play the taiko workshop](https://michi-koko-ai.github.io/miko-learning-town/hibiki.html#loft).
+
+## Apprentice · Give every strike an identity
+
+Hit DON to create ticket 1 and KA to create ticket 2. Tap the cicada. It delivers ticket 1 again without making a sound. The message strip reads 1, 2, 1. The guest ordered a replay of the performance, so tap DON, KA for the encore. Now start the second set and physically strike DON a second time. That new note gets ticket 3. The guest should hear DON, KA, DON.
+
+A shop assistant can see two deliveries of the same reservation update as it follows an order. Carry a stable event ID from the tool into the thread’s working state. Two reservations for the same item can still have different IDs. Here each rehearsal has one thread. A cross-thread store would serve a different need, such as remembering a guest’s favorite drum between visits. [LangGraph persistence guide](https://docs.langchain.com/oss/python/langgraph/persistence) · [LangChain Academy Python course](https://academy.langchain.com/courses/intro-to-langgraph).
+
+## Journeyman · Keep the tape. Move the divider.
+
+Cut the delivery strip into **[1] [2, 1]**. The first score keeper removes duplicate IDs within each bundle it receives. Reading the two bundles in turn produces **1, 2, 1**. Join the strips into **[1, 2, 1]** and the same keeper produces **1, 2**. Moving a paper divider changed the music.
+
+A reducer combines remembered state with new writes. If the runtime may replay several earlier batches together, the reducer must give the same result under that regrouping. Try a second keeper that appends every delivery. Its two readings agree, but both include the extra DON. The third keeper remembers previously seen IDs across bundles. On **1, 2, 1, 3** it produces **1, 2, 3**, keeping the genuinely new DON in performance order. These experiments distinguish grouping the same sequence differently from delivering one event twice. [DeltaChannel’s reducer contract](https://reference.langchain.com/python/langgraph/channels/delta/DeltaChannel) · [Guy Blelloch’s paper on associative prefix operations](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/scandal/public/papers/CMU-CS-90-190.html).
+
+## Master · Close the loft and reopen its memory
+
+Choose the cicada tape, the bundle-only keeper and a snapshot cadence of 100. Perform the shift. The stage ledger has three entries. The bandleader’s scripted policy checks whether the ordered IDs equal the requested encore and calls the ticket-check tool. Close the loft. A fresh Python process can reopen the SQLite checkpoint and reconstruct the final score from the saved writes. In this run it sees **1, 2** and calls the encore tool. The recovered result happens to meet the guest’s order here, but the two readings disagree.
+
+Try cadence 1. The same faulty keeper stores a full score at every update. The last snapshot contains **1, 2, 1**, so both readers now ask to check the tickets. Frequent snapshots can conceal the regrouping error while preserving a duplicate. In the open loft, choose the seen-ID keeper and replay the parade tape at cadence 2. Inspect step 3, which contains a full score, then step 4, which reconstructs that score with ticket 3. Both readers now play the requested three-beat encore.
+
+The checkpoint inspector shows the full value stored at the selected step, the hit IDs replayed after the nearest snapshot and the resulting state. An empty full-score slot can still have a reconstructible value. These are observations from LangGraph 1.2.24 and SQLite saver 3.1.3. DeltaChannel is a beta API. For the runtime’s storage motivation and implementation choices, read the engineering account alongside the API contract. [LangChain engineering post on delta channels](https://www.langchain.com/blog/delta-channels-evolving-agent-runtime) · [DeltaChannel reference](https://reference.langchain.com/python/langgraph/channels/delta/DeltaChannel).
+
+## Take the encore home
+
+Create a short score in the recording studio. Save its message stream and its performed score as separate WAV files. Try a transport retry, then a genuine new strike of the same pitch. Change the memory rule for your own recording, listen to its live and recovered versions, and save either version as a WAV. Your exported journal also asks the native program to perform and reopen your original score in SQLite. The browser uses the same drum synthesis for playback and export. The downloadable Python program runs 27 native graph sessions with all three scores, all three rules and three snapshot cadences. It closes the writer connections, starts a second interpreter, opens the saved SQLite files and runs the bandleader’s two tool choices on the live and recovered score. You can check your journal against this experiment without a model API key. [Python workshop](https://michi-koko-ai.github.io/miko-learning-town/examples/hibiki.py) · [Captured native sessions](https://michi-koko-ai.github.io/miko-learning-town/examples/hibiki-native.json) · [Study the memory unit](https://michi-koko-ai.github.io/miko-learning-town/school.html#unit/route-05).

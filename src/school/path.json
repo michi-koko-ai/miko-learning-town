@@ -3083,6 +3083,24 @@
       "type": "official documentation",
       "url": "https://reference.langchain.com/python/langgraph/graph/state/StateGraph/add_edge",
       "learn": "Compare the multi-source edge with two independent release edges."
+    },
+    "hibiki_delta": {
+      "title": "DeltaChannel · LangGraph",
+      "type": "official documentation",
+      "url": "https://reference.langchain.com/python/langgraph/channels/delta/DeltaChannel",
+      "learn": "Read the batching contract and trace one score back to its snapshot."
+    },
+    "hibiki_runtime": {
+      "title": "Delta Channels · Sydney Runkle",
+      "type": "engineering blog",
+      "url": "https://www.langchain.com/blog/delta-channels-evolving-agent-runtime",
+      "learn": "Explain why repeated full snapshots can cost more storage for an accumulating field."
+    },
+    "hibiki_prefix": {
+      "title": "Prefix Sums and Their Applications · Guy Blelloch",
+      "type": "research paper",
+      "url": "https://www.cs.cmu.edu/afs/cs.cmu.edu/project/scandal/public/papers/CMU-CS-90-190.html",
+      "learn": "Use an associative fold to explain when changing the divider can preserve a result."
     }
   },
   "units": [
@@ -3900,7 +3918,10 @@
         "koyomi_facts",
         "koyomi_xtdb",
         "koyomi_talk",
-        "koyomi_course"
+        "koyomi_course",
+        "hibiki_delta",
+        "hibiki_runtime",
+        "hibiki_prefix"
       ],
       "labs": [
         {
@@ -3994,6 +4015,11 @@
           "url": "koyomi.html#tea",
           "title": "Pour a cup from the dated mail at Koyomi Tea House",
           "primary": true
+        },
+        {
+          "url": "hibiki.html#loft",
+          "title": "Play the drum ledger and reopen a checkpoint at Hibiki Taiko Loft",
+          "primary": true
         }
       ],
       "reading": {
@@ -4028,7 +4054,13 @@
           "url": "kogin.html#shop",
           "title": "Try another kind of memory · reconstruct a damaged quilt crest"
         },
-        "learn": "to choose what to keep in this run, what to save for later, and what to retrieve."
+        "learn": "to choose what to keep in this run, what to save for later, and what to retrieve.",
+        "followups": [
+          {
+            "url": "hibiki.html#loft",
+            "title": "Play two drums and listen to the agent’s memory after a restart"
+          }
+        ]
       }
     },
     {
@@ -4878,7 +4910,10 @@
         "night_blog",
         "oai_tool_guards",
         "mizuhiki_sound",
-        "mizuhiki_edges"
+        "mizuhiki_edges",
+        "hibiki_delta",
+        "hibiki_runtime",
+        "hibiki_prefix"
       ],
       "labs": [
         {
@@ -4963,6 +4998,11 @@
         {
           "url": "mizuhiki.html#house",
           "title": "Join the right guests’ worker results at Mizuhiki Knot House",
+          "primary": false
+        },
+        {
+          "url": "hibiki.html#loft",
+          "title": "Play the drum ledger and reopen a checkpoint at Hibiki Taiko Loft",
           "primary": false
         }
       ],

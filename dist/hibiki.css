@@ -1,0 +1,173 @@
+:root {
+  --green: #3d476f;
+  --ink: #2e3342;
+  --paper: #fff9ef;
+  --coral: #8a3548;
+  background: #f6eddb;
+}
+header {
+  background: #34354f;
+}
+h1,
+h2,
+h3 {
+  color: #473753;
+}
+.cicada {
+  left: 43%;
+  width: 17%;
+  height: 22%;
+  bottom: 43%;
+}
+.drum-left {
+  left: 10%;
+  width: 30%;
+  height: 38%;
+  bottom: 37%;
+  border-radius: 48%;
+}
+.drum-right {
+  left: 67%;
+  width: 25%;
+  height: 32%;
+  bottom: 37%;
+  border-radius: 48%;
+}
+.spot span {
+  font-size: clamp(0.65rem, 1.3vw, 0.88rem);
+}
+.drum-left.lit,
+.drum-right.lit {
+  box-shadow: inset 0 0 1.5rem #fff3a7;
+  outline: 3px solid #ffda7a;
+}
+.michi {
+  left: 14%;
+}
+.koko {
+  left: 69%;
+}
+.cat.beat {
+  animation: taiko-hop 0.25s ease-out;
+}
+.shelf {
+  gap: 0.5rem;
+  background: #eae4e7;
+}
+.tapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 0.6rem;
+}
+.strip {
+  padding: 0.7rem;
+  border: 1px solid #c8afa4;
+  border-radius: 0.7rem;
+  background: #faf0e8;
+}
+.strip b {
+  display: block;
+}
+.notes,
+.dividers,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+.note {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.8rem;
+  padding: 0.18rem 0.5rem;
+  border: 1px solid #c6867e;
+  border-radius: 1.3rem;
+  color: #682e31;
+  background: #fde6d7;
+  font-weight: 750;
+}
+.note.ka {
+  background: #e4eafc;
+  border-color: #8b9fc3;
+  color: #293b63;
+}
+.dividers {
+  margin: 0.75rem 0;
+}
+.dividers button {
+  font-size: 0.85rem;
+}
+.chunk {
+  background: #ede4eb;
+  padding: 0.4rem 0.55rem;
+  border-radius: 0.5rem;
+  margin: 0.2rem 0.15rem;
+  display: inline-flex;
+  gap: 0.2rem;
+  flex-wrap: wrap;
+}
+.tape-line {
+  margin: 0.65rem 0;
+}
+.readout {
+  border-left: 3px solid #8e5360;
+  padding-left: 0.65rem;
+}
+.picks select {
+  min-width: 6.9rem;
+}
+.picks {
+  align-items: end;
+}
+#pulse {
+  position: absolute;
+  top: 24%;
+  left: 43%;
+  padding: 0.22rem 0.45rem;
+  color: #fffbe6;
+  background: #5d344e;
+  font-weight: 800;
+  line-height: 1.1;
+  border-radius: 1rem;
+  pointer-events: none;
+}
+#pulse:empty {
+  display: none;
+}
+#pulse.bump {
+  animation: taiko-hop 0.25s ease-out;
+}
+.studio-btn {
+  margin: 0.15rem;
+}
+.levels button:disabled {
+  opacity: 0.54;
+}
+#studio-status {
+  font-weight: 700;
+  color: #53405f;
+}
+@keyframes taiko-hop {
+  50% {
+    transform: translateY(-10%) scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cat.beat,
+  #pulse.bump {
+    animation: none;
+  }
+}
+@media (max-width: 580px) {
+  .tapes {
+    grid-template-columns: 1fr;
+  }
+  .picks select {
+    min-width: 6rem;
+  }
+  .cicada {
+    width: 23%;
+    left: 40%;
+  }
+}

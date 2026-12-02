@@ -1,0 +1,21 @@
+{
+  "example": "Give the bandleader two distinct beat IDs and a retry. Check how the saved thread changes the next tool.",
+  "stages": [
+    {
+      "label": "Beat tool · DON, KA",
+      "detail": "Michi and Koko produce ticket IDs 1 and 2."
+    },
+    {
+      "label": "Courier · retry #1",
+      "detail": "The same ticket reaches the recorder again without a third physical strike."
+    },
+    {
+      "label": "Harness · save and reopen",
+      "detail": "The bundle-only reducer sees separate writes on stage but folds a larger batch when it reconstructs this checkpoint."
+    },
+    {
+      "label": "Agent · choose a tool",
+      "detail": "The three-entry live score triggers a ticket check. The two-entry reconstructed score triggers the encore."
+    }
+  ]
+}

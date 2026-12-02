@@ -3100,5 +3100,15 @@
     "mechanism": "Match guest IDs, move work tickets through the loom, repair a stranded or early release and predict the guest receipts in four real runtime configurations.",
     "example": "Issuing both jobs with separate release edges can send a tag-only receipt and then a complete receipt. Requiring both results sends one complete parcel.",
     "transfer": "A support coordinator must match eligibility and address results to the same request and check the actual customer-facing receipt."
+  },
+  "hibiki.html#loft": {
+    "name": "Hibiki Taiko Loft",
+    "area": "Willow Quarter",
+    "level": 1,
+    "goal": "Build a thread-memory rule that preserves performed events across retries and checkpoint replay.",
+    "problem": "Michi plays DON, Koko plays KA, and the cicada resends the first ticket. What should the agent play after restarting?",
+    "mechanism": "Play two drums, group ticket strips, then close and reopen SQLite-backed shifts and compare the reconstructed score and next tool.",
+    "example": "With tickets 1, 2, 1 and a bundle-only rule, the live score has three entries. On a delta-only replay the recovered score has two. A rule that remembers seen IDs produces two in both readings.",
+    "transfer": "A support agent should count a retried reservation event once and retain a second, genuinely new reservation with the same item."
   }
 }

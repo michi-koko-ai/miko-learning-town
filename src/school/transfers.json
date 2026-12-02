@@ -566,5 +566,9 @@
   "mizuhiki.html": {
     "problem": "Michi ties Ume’s cord and Koko writes Sora’s tag. Which guest can take a parcel home?",
     "transfer": "A support coordinator must match eligibility and address results to the same request and check the actual customer-facing receipt."
+  },
+  "hibiki.html": {
+    "problem": "Michi plays DON, Koko plays KA, and the cicada resends the first ticket. What should the agent play after restarting?",
+    "transfer": "A support agent should count a retried reservation event once and retain a second, genuinely new reservation with the same item."
   }
 }

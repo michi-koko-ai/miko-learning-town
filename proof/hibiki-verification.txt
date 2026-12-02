@@ -1,0 +1,18 @@
+Hibiki Taiko Loft · Episode 166 · 2 December 2026
+
+Michi and Koko play two drums. A courier may resend the ticket for a physical strike. An agent maintains the festival score and chooses to play the encore or check its tickets. The bandleader uses a scripted policy. The Python edition runs real LangGraph channels, SQLite persistence and two tool nodes.
+
+Native experiment
+Python 3.12, LangGraph 1.2.24, langgraph-checkpoint-sqlite 3.1.3. Wrote 27 stage threads, closed the database, opened it from a separate interpreter and read 117 historical checkpoints. Repeating the capture produced a byte-identical archive.
+A bundle-only reducer received IDs 1, 2, 1 in separate live steps. With cadence 100 it produced three entries on stage and two after restart, sending the next tool to check tickets on stage and play the encore in the morning. With cadence 1 the full snapshot preserved all three. Keeping IDs across bundles retained the distinct strike #3 on the parade.
+node proof/hibiki-engine.mjs
+PASS all 27 sessions and 117 frames, 242 original command tapes and 3,110 partitions, four kinds of PCM download, per-sample WAV correspondence and five altered-journal rejections.
+
+Local acceptance
+python3 build.py · python3 proof/quality.py · python3 proof/school-python.py · node proof/school-engine.cjs
+PASS generated pages, curriculum, local assets, the existing browser agent, the native bakery agent and recovery. Ruff lint and formatting, Prettier and git diff --check passed.
+HIBIKI_PYTHON=<Python with the pinned libraries> NODE_PATH=<Playwright modules> node proof/hibiki.cjs
+PASS 1120×820 keyboard and 375×812 touch. Opened Koko’s first agent lesson from Bakery Lane, entered the loft through its town door, played and corrected encores, reloaded the performance, cut and listened to tapes, recovered after a failed ledger request and tested four commissioned shifts. A free shift and a new student recording used different drum pitches. The big drums captured KA, DON, retry #1 and a new KA. Downloaded the four-beat live WAV and three-beat restored WAV, journal, reference archive and Python workshop. The downloaded program replayed the original student tune and rejected an edited checkpoint. Checked both curriculum units, the pocket map, previous workshop, field letter and street return. Eight screenshots in proof/.
+PASS seventeen local regression suites, including 338 town destinations, study units and return tickets without door-survey retries. The school exercised 13 units, four tiers and 78 core stops.
+NODE_PATH=<Playwright modules> node proof/hibiki-film.cjs
+PASS 178 timestamped frames from one browser performance with the live output of its Web Audio instruments. The film includes two performances, all three tape rules and a surprise after restarting the first night shift. ffprobe reported H.264 video 20.200 seconds and AAC audio 20.218 seconds. Decoded mean audio level −22.1 dB, peak −3.3 dB.
