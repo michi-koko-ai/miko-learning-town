@@ -1,0 +1,13 @@
+Episode 173 · Awase Mask Counter · 2 December 2026
+
+The Unit 7 room asks what evidence proves that a booking agent met a guest’s goal. The first shift starts with a missing receipt. Four presses teach minimum functionality, invariance, directional expectations and idempotency on retry. The learner grades replies, receipt counts or the complete guest outcome. The last floor spends three flames on rehearsals and lets the learner identify a clerk only after the receipts rule out the other candidates. The first bakery, Nashi Pear School, the physical street, the pocket curriculum and the full course connect to the lesson.
+
+Native evidence
+The downloadable Python service used in-memory SQLite transactions. Sixteen combinations of four programmed faults, four presses and three selectable budgets produced 192 captured runs. The purse press fixes its before/after budgets at one and two coins. Each capture contains individual turns, saved receipt rows, stock, charges, the reply and three grades. The exact-outcome check includes the logical ticket ID and price. The named mystery candidates comprise the healthy clerk and the four single-fault clerks. Unique identification applies to that finite panel.
+
+Local browser evidence
+Played from the homepage through the bakery and street on a 1120-pixel desktop and a 375-pixel touch viewport. Each run verified the downloaded Python source bytes before executing the program and compared all 192 native captures. Players opened both ledgers, corrected a wrong pick, exercised nine grading decisions, distinguished a passing relation from two wrong outcomes, inspected both K17 receipt IDs after a duplicate charge and earned four lanterns. Each then spent three uninformative or insufficient probes, refilled the lantern, proved five different identities, restored the mask wall after a reload, and used the field letter, pocket study card, Nashi transfer and street returns.
+All 26 earlier browser suites passed locally. The door survey reached all 345 lesson destinations, study links, worked examples and return tickets on its first pass. Visual review included phone and desktop arrival, ledger and investigation screens. Eight screenshots and a 9.36-second recorded playthrough accompany this check.
+
+Quality
+python3 build.py, both school-engine checks (Node and Python), node --check, Ruff lint/format, Prettier and git diff --check passed. The five clerks are deterministic teaching agents. The exercise measures behaviors in a simulated shop.

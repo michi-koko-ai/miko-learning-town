@@ -3263,6 +3263,24 @@
       "type": "university video lecture",
       "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-11-learning-identification-trees-disorder/",
       "learn": "Trace which yes/no questions separate the teaching examples."
+    },
+    "awase_checklist": {
+      "title": "Beyond Accuracy · CheckList",
+      "type": "research paper",
+      "url": "https://aclanthology.org/2020.acl-main.442/",
+      "learn": "Select a minimum functionality, invariance or directional test."
+    },
+    "awase_talk": {
+      "title": "CheckList · ACL 2020 presentation",
+      "type": "conference talk",
+      "url": "https://slideslive.com/38929272",
+      "learn": "Relate a test family to the capability it probes."
+    },
+    "awase_contrast": {
+      "title": "Evaluating Models’ Local Decision Boundaries via Contrast Sets",
+      "type": "research paper",
+      "url": "https://aclanthology.org/2020.findings-emnlp.117/",
+      "learn": "Vary one detail near the purchase threshold and predict the expected label."
     }
   },
   "units": [
@@ -3471,6 +3489,11 @@
           "url": "nashi.html#orchard",
           "title": "Train two action models and connect a checked tool at Nashi Pear School",
           "primary": true
+        },
+        {
+          "url": "awase.html#counter",
+          "title": "Design paired booking tests and identify the masked clerks at Awase Mask Counter",
+          "primary": false
         }
       ],
       "reading": {
@@ -4590,7 +4613,10 @@
         "ajisai_guo",
         "ajisai_isotonic",
         "ajisai_shift",
-        "ajisai_talk"
+        "ajisai_talk",
+        "awase_checklist",
+        "awase_talk",
+        "awase_contrast"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -4706,6 +4732,11 @@
           "url": "ajisai.html#arcade",
           "title": "Route Koko’s parade and test a confidence rule in the rain",
           "primary": true
+        },
+        {
+          "url": "awase.html#counter",
+          "title": "Design paired booking tests and identify the masked clerks at Awase Mask Counter",
+          "primary": true
         }
       ],
       "question": "How can you tell whether a change really helped?",
@@ -4736,6 +4767,10 @@
           {
             "url": "ajisai.html#arcade",
             "title": "Play two test parades and fit your own score ladder"
+          },
+          {
+            "url": "awase.html#counter",
+            "title": "Change one ticket and test what the booking agent actually did"
           }
         ]
       }
@@ -5280,6 +5315,11 @@
         {
           "url": "tsubaki.html#house",
           "title": "Preserve another agent’s name tile and build Pi tool calls at Tsubaki Sign House",
+          "primary": false
+        },
+        {
+          "url": "awase.html#counter",
+          "title": "Design paired booking tests and identify the masked clerks at Awase Mask Counter",
           "primary": false
         }
       ],

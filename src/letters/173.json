@@ -1,0 +1,21 @@
+{
+  "example": "Send the same two-coin order to two clerks twice. Both say reserved. Inspect what happened to the guest’s purse.",
+  "stages": [
+    {
+      "label": "Goal and initial state",
+      "detail": "Koko wants one mask. Two masks are on the shelf. Ticket K17 identifies one purchase."
+    },
+    {
+      "label": "First action",
+      "detail": "Each clerk inserts receipt one, takes two coins and leaves one mask on the shelf."
+    },
+    {
+      "label": "Lost reply",
+      "detail": "The same ticket arrives again. Michi returns the first receipt. The echo clerk inserts a second one."
+    },
+    {
+      "label": "Check the guest outcome",
+      "detail": "Both final replies say reserved. Michi charged two coins and left one mask. The echo clerk charged four coins and emptied the shelf."
+    }
+  ]
+}

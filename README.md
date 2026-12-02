@@ -2,6 +2,8 @@
 
 **[Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/)**. Koko has two coins and yesterday’s menu. Take her breakfast order to learn what the model proposes, how the harness checks a tool call and how the runtime recovers the case after a shift change. [Play the first lesson](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter) · [Follow the illustrated 13-unit curriculum](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html).
 
+[Meet the five masked clerks at Awase Mask Counter](https://michi-koko-ai.github.io/miko-learning-town/awase.html#counter). Two clerks can say “reserved” while only one saves Koko a mask. Write a paired test, inspect the ledger, and earn the five masks. [Episode 173 · Two promises and one receipt](field-notes/173-two-promises-and-one-receipt.md).
+
 [Walk two trained models at Nashi Pear School](https://michi-koko-ai.github.io/miko-learning-town/nashi.html#orchard). Label Koko’s price slips, follow the two cats’ decision trees, and see when the harness should ask the scale. [Episode 172 · The pear with the wrong ribbon](field-notes/172-the-pear-with-the-wrong-ribbon.md).
 
 [Enter Tsubaki Sign House](https://michi-koko-ai.github.io/miko-learning-town/tsubaki.html#house). Keep Koko’s new guest on the board, rescue Yuzu from a stale name tile and carve a sign with real Pi tool calls. [Episode 171 · The name between two stamps](field-notes/171-the-name-between-two-stamps.md).

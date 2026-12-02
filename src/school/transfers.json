@@ -594,5 +594,9 @@
   "nashi.html": {
     "problem": "Koko has two coins and an old one-coin price slip. Can Michi learn when to check the scale?",
     "transfer": "An inventory agent can learn a shop-specific color shortcut. Probe a different combination of source and age, then require evidence before a quote."
+  },
+  "awase.html": {
+    "problem": "Both festival clerks promised Koko a mask. Which booth saved a two-coin reservation?",
+    "transfer": "For a calendar or support assistant, check the resulting booking and cost after a retry. Two identical messages can accompany different effects."
   }
 }

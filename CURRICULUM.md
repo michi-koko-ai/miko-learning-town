@@ -271,3 +271,5 @@ These optional challenges take the same town into model development and producti
 Write down one prediction, one observation, and one decision you would change. On your next visit, give Koko a fresh passenger, timetable or traffic pattern. A town badge means you completed a quest. Explaining why your answer still works after the conditions change is how you can tell what you learned.
 
 At [Nashi Pear School](https://michi-koko-ai.github.io/miko-learning-town/nashi.html#orchard), beginner Unit 1 connects training examples to an agent action. Label baskets, trace two fitted trees, and decide when a harness should request fresh evidence. [Worked example and primary readings](field-notes/172-the-pear-with-the-wrong-ribbon.md).
+
+At [Awase Mask Counter](https://michi-koko-ai.github.io/miko-learning-town/awase.html#counter), Unit 7 asks learners to test a booking agent with a minimum case, an irrelevant color change, a purchase threshold and a repeated logical order. [Worked evaluation and readings](field-notes/173-two-promises-and-one-receipt.md).

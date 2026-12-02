@@ -370,6 +370,8 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Awase Mask Counter', 'Behavioral tests for agent promises, actions and recorded outcomes', 'Willow Quarter', 1,
+      ['Evaluation', 'Harnesses'], 'awase.html#counter', () => raw('awase-mask-v1')?.solved?.length === 5);
     add('Nashi Pear School', 'How training examples shape a model and how a harness checks its proposal', 'Bakery Lane', 0,
       ['Foundations', 'Evaluation'], 'nashi.html#orchard', () => has(raw('nashi-school-v1')?.marks, 'grounded'));
     add('Tsubaki Sign House', 'Shared agent memory, conditional edits and Pi text tool calls', 'Willow Quarter', 1,

@@ -3170,5 +3170,15 @@
     "mechanism": "Label baskets, guide each cat down its learned tree, plant a teaching example and run a two-turn agent.",
     "example": "An old blue slip leads the color model to quote one coin. The date model reads three coins from the scale. Koko cannot afford that pear.",
     "transfer": "An inventory agent can learn a shop-specific color shortcut. Probe a different combination of source and age, then require evidence before a quote."
+  },
+  "awase.html#counter": {
+    "name": "Awase Mask Counter",
+    "area": "Willow Quarter",
+    "level": 1,
+    "goal": "Design a behavioral test that distinguishes a plausible agent reply from a correct booking.",
+    "problem": "Both festival clerks promised Koko a mask. Which booth saved a two-coin reservation?",
+    "mechanism": "Read two SQLite shop ledgers, change one ticket at a time, predict three kinds of grade and identify five masked clerks using receipts.",
+    "example": "The echo clerk says reserved after both submissions of ticket K17. A replay takes two masks and four coins. The reliable clerk returns the first receipt and charges two coins once.",
+    "transfer": "For a calendar or support assistant, check the resulting booking and cost after a retry. Two identical messages can accompany different effects."
   }
 }
