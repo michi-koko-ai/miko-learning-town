@@ -1494,7 +1494,7 @@ const TramBook = {
       x: 79,
       y: 24,
       angle: -43,
-      pages: ['harbor', 'maker', 'costume', 'orchard', 'signal', 'cinema', 'jelly', 'radio', 'puppet', 'newsroom', 'bazaar', 'onsen', 'koi', 'lake', 'origami', 'clocktower', 'hanami', 'trio', 'ryokan', 'parcels', 'starlit', 'relay', 'tengu', 'tanabata', 'yatai', 'aizome', 'hozuki', 'kagura', 'ribbon', 'cascade', 'cranegate', 'noren', 'yoriai', 'hojicha', 'suirin', 'shigure', 'karakuri', 'inari', 'mikoshi', 'kingyo', 'katazome', 'pipepost'],
+      pages: ['harbor', 'maker', 'costume', 'orchard', 'signal', 'cinema', 'jelly', 'radio', 'puppet', 'newsroom', 'bazaar', 'onsen', 'koi', 'lake', 'origami', 'clocktower', 'hanami', 'trio', 'ryokan', 'parcels', 'starlit', 'relay', 'tengu', 'tanabata', 'yatai', 'aizome', 'hozuki', 'kagura', 'ribbon', 'cascade', 'cranegate', 'noren', 'yoriai', 'hojicha', 'suirin', 'shigure', 'karakuri', 'inari', 'mikoshi', 'kingyo', 'katazome', 'pipepost', 'nafuda'],
     },
     fair: {
       name: 'Lantern Fair',
@@ -5471,6 +5471,8 @@ const TownTrail = (() => {
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
     add('Michi’s Request Counter', 'Choose an action from a parcel scan, ferry notice or test receipt', 'First Agent School', 0,
       ['Foundations', 'Harnesses'], 'school.html#commission/support', () => raw('miko-school-commission-v1/support')?.stamps?.filter(Boolean).length === 2);
+    add('Nafuda Pier Studio', 'Identify two matching docks and build a grounded timetable lookup', 'Nafuda Pier Studio', 0,
+      ['Foundations', 'Harnesses'], 'nafuda.html#booth', () => raw('miko-nafuda-v1/stamp') === true);
     add('Ramune Switchboard', 'Choose a model reply, branching workflow or scout agent and explain who owns the next action', 'Ramune Switchboard', 0,
       ['Foundations', 'Harnesses'], 'ramune.html#sign', () => raw('miko-ramune-school-v1')?.stamp === true);
     add('Firefly Noren Inn', 'Carry a clue past two identical curtains', 'Firefly Noren Inn', 0,

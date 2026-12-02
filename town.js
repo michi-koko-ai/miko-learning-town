@@ -236,6 +236,17 @@ function finish(){
   practice.textContent='Wire a branching workflow and teach Koko at the soda counter →';
   $('.finish .dialog-actions').before(practice);
  }
+ if(q.id==='q05'){
+  const link=document.createElement('a');
+  const target=new URL('nafuda.html#booth',location.href);
+  const entry=new URLSearchParams(location.search);
+  if(entry.get('study')==='route-02')target.searchParams.set('study','route-02');
+  for(const key of ['course','tram','commission'])if(entry.get(key))target.searchParams.set(key,entry.get(key));
+  if(entry.has('street'))target.searchParams.set('street','nafuda.html#booth');
+  link.href=target.href;link.id='nafuda-practice';link.className='source';
+  link.textContent='Try it at Nafuda Pier Studio · Build a lookup for two matching docks →';
+  $('.finish .dialog-actions').before(link);
+ }
  const onward=window.SchoolBrief?.courseStep?.('index.html#play/'+q.id);
  if(q.id==='q03'||q.id==='q04'){
   const letter=document.createElement('a');letter.className='source';
