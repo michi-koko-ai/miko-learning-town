@@ -532,7 +532,7 @@ function draw(focus = false) {
       )
     : "";
   if (g.badge && i >= 4)
-    next += '<span class="trophy">✦ Bronze Mirror Charm earned</span>';
+    next += '<span class="trophy">✦ Bronze Mirror Charm earned</span> <a href="walk.html#at/yamabiko.html%23oven">Follow Koko to the moon bakery →</a>';
   if (g.unlocked)
     next +=
       '<label>Revisit <select id="visit">' +

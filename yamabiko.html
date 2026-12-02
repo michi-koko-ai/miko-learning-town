@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#29263a" />
+    <title>Yamabiko Moon Bakery · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="yamabiko.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=150"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="yamabiko.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#shift">Skip to the shift</a>
+    <header>
+      <nav aria-label="Bakery navigation">
+        <a class="brand" href="walk.html"
+          ><img src="assets/paw.png" alt="" />Miko Town</a
+        ><a data-study-return href="school.html#unit/route-04"
+          >Harness engineer course</a
+        ><a href="walk.html?lesson=workbench">Build a first agent</a>
+      </nav>
+      <script>
+        if (new URLSearchParams(location.search).get("study") === "route-10") {
+          const a = document.querySelector("[data-study-return]");
+          a.href = "school.html#unit/route-10";
+          a.textContent = "Durable execution course";
+        }
+      </script>
+    </header>
+    <main id="oven">
+      <section class="hero">
+        <img
+          src="assets/yamabiko-oven.webp"
+          alt="A blue echo spirit and two rabbit buns glow in the copper oven as Michi holds a peel and Koko raises the order slip."
+          width="1080"
+          height="720"
+        />
+        <div class="hero-copy">
+          <p class="over">Bakery Lane · Night shift</p>
+          <h1>Yamabiko Moon Bakery</h1>
+          <p class="lead">
+            One order. Two rabbit buns. Which line did the echo spirit play
+            twice?
+          </p>
+          <p>
+            <strong>You’ll learn</strong> how an agent waits for a person, how
+            its runtime starts work again, and how a tool can recognize a
+            repeated order.
+          </p>
+          <a class="primary" href="#shift">Take the oven watch ↓</a>
+        </div>
+      </section>
+      <section class="overview" aria-label="How the parts work together">
+        <h2>Who does what in this order?</h2>
+        <ol>
+          <li><b>Model</b>Proposes sending Koko a bun.</li>
+          <li><b>Harness</b>Requires Koko’s answer first.</li>
+          <li><b>Runtime</b>Keeps the reply and restarts the recipe.</li>
+          <li><b>Tools</b>The oven bakes. The courier sends.</li>
+        </ol>
+        <p>
+          If Koko says no, the bun should stay unbaked and the courier should
+          stay home. You’ll check both receipts.
+        </p>
+      </section>
+      <section id="shift" aria-labelledby="title">
+        <div class="shift-head">
+          <p class="over" id="act">Shift 1 · Trace</p>
+          <span id="score"></span>
+        </div>
+        <h2 id="title" tabindex="-1">Catch the oven echo</h2>
+        <p id="task">Make a prediction, then step through one order.</p>
+        <div id="station"></div>
+        <div id="message" role="status" aria-live="polite"></div>
+        <div id="journey"></div>
+      </section>
+      <section class="notes">
+        <h2>Take the recipe home</h2>
+        <p>
+          Read the
+          <a href="field-note-150.html">worked trace and source notes</a>,
+          explore
+          <a
+            href="https://docs.langchain.com/oss/javascript/langgraph/interrupts"
+            >LangGraph’s interrupt semantics</a
+          >, or
+          <a download href="examples/yamabiko.mjs"
+            >download the runnable bakery</a
+          >. The game runs a small local interpreter with two simulated tools.
+        </p>
+        <p>
+          Try one unapproved order with <code>node yamabiko.mjs --swap</code>.
+          Compare the same two replies with <code>--pin</code>.
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>
