@@ -2616,5 +2616,32 @@
     "problem": "A four-note packet can keep every source at the edges of a scroll and lose every source in the middle.",
     "mechanism": "Keep the same question and ten documents. Move the designated source, compare equal document budgets, and measure whether the packet retains it.",
     "example": "At four pockets, lexical search retains the source for 1,539 of 2,655 questions at each position. Pinning both ends and searching the remaining pockets retains 1,148 at the middle and all at both ends."
+  },
+  "daruma.html#dojo": {
+    "name": "Daruma Stamp Dojo",
+    "area": "Daruma Stamp Dojo",
+    "level": 0,
+    "goal": "Distinguish updating model weights from checking the proposed action",
+    "problem": "Koko’s postal reader learns two new house numbers and misroutes a parcel it recognized yesterday.",
+    "mechanism": "Train two shifts on real handwriting. Compare both predictions for the same parcel, then check the sender’s signed house before dispatching it.",
+    "example": "Training on houses 2 and 3 changes one house-1 stamp’s proposal from 1 to 2. The harness holds the parcel when its tag still says 1."
+  },
+  "daruma.html#exam": {
+    "name": "Daruma Night Examiner",
+    "area": "Daruma Stamp Dojo",
+    "level": 3,
+    "goal": "Audit continual learning with a replay budget and a separate test set",
+    "problem": "A reader may retain the new routes while losing an entire old house, even when its overall score looks respectable.",
+    "mechanism": "Choose up to four training examples on the practice floor, then freeze that choice once and check each house on 720 stamps from different writers.",
+    "example": "Rehearsing only house-0 specimens leaves house 1 with zero correct night deliveries. A mixed satchel can support both old routes. Inspect every denominator before shipping."
+  },
+  "school.html#commission/support": {
+    "name": "Michi’s Request Counter",
+    "area": "First Agent School",
+    "level": 0,
+    "goal": "Choose the next action from a checked tool observation",
+    "problem": "A customer wants pickup instructions. Yesterday’s sticker says only that the parcel was on a van.",
+    "mechanism": "Read the permitted ticket and decide whether the observation supplies a pickup desk. Try the same loop at the ferry research and coding counters.",
+    "example": "P17 names Willow Desk and its closing time. P18 records a transfer without a desk, so Michi asks the carrier before sending Koko."
   }
 }

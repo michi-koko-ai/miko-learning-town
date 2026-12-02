@@ -1,0 +1,25 @@
+{
+  "example": "The same house-1 parcel goes through a morning reader and its afternoon update. The signed tag stays fixed.",
+  "stages": [
+    {
+      "label": "Train",
+      "detail": "A four-class reader learns the 192 morning stamps for houses 0 and 1."
+    },
+    {
+      "label": "Update",
+      "detail": "The afternoon shift changes the same weights using examples of 2 and 3. The original house-1 parcel now goes to house 2."
+    },
+    {
+      "label": "Check",
+      "detail": "The harness compares the signed house with the proposed destination and holds the mismatched parcel."
+    },
+    {
+      "label": "Rehearse",
+      "detail": "The next trial starts from the same morning reader. A small buffer supplies earlier examples during afternoon updates."
+    },
+    {
+      "label": "Freeze",
+      "detail": "Choose on practice mail, seal the satchel, and count old and new deliveries separately on 720 independent test-file stamps."
+    }
+  ]
+}

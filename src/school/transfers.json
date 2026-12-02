@@ -406,5 +406,9 @@
   "emaki.html": {
     "problem": "A support agent may have the latest pickup instruction in storage and still answer from an old or unrelated message.",
     "transfer": "Inspect the actual model input, record which document supplied the answer, and check its revision against the current order. Test source coverage separately from whether the reader answers correctly."
+  },
+  "daruma.html": {
+    "problem": "Updating a classifier in a running agent can damage previously reliable predictions.",
+    "transfer": "Retain representative training examples, inspect old and new cohorts separately, and evaluate a frozen candidate on independent data before deployment."
   }
 }

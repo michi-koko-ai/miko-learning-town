@@ -1775,6 +1775,30 @@
       "type": "model artifact",
       "url": "https://huggingface.co/Xenova/distilbert-base-cased-distilled-squad/tree/bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
       "learn": "Run the same CPU reader on a clipped, complete and revoked festival slip."
+    },
+    "daruma_uci": {
+      "title": "Alpaydin and Kaynak · Optical Recognition of Handwritten Digits",
+      "type": "research data",
+      "url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+      "learn": "Follow an original 8 × 8 stamp through a four-class reader. Keep UCI’s separate test writers out of training."
+    },
+    "daruma_tiny": {
+      "title": "Chaudhry et al. · On Tiny Episodic Memories in Continual Learning",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/1902.10486",
+      "learn": "Compare a sequential learner with one that reuses a small buffer of earlier labeled examples."
+    },
+    "daruma_course": {
+      "title": "ContinualAI course · Main continual learning strategies",
+      "type": "course",
+      "url": "https://course.continualai.org/lectures/strategies",
+      "learn": "Use the replay module to explain which examples stay in memory and when the training loop reads them."
+    },
+    "daruma_talk": {
+      "title": "ContinualAI lecture 5 · Main continual learning strategies",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=gsS9RPWiSvY",
+      "learn": "Sketch the replay buffer beside the learner and locate the step that changes the weights."
     }
   },
   "units": [
@@ -1848,7 +1872,8 @@
         "minamo_hf",
         "minamo_silver",
         "karakuri_track",
-        "karakuri_fading"
+        "karakuri_fading",
+        "daruma_uci"
       ],
       "labs": [
         {
@@ -1902,6 +1927,14 @@
         {
           "url": "karakuri.html#bench",
           "title": "Diagnose a clockwork courier at Karakuri Repair Shop"
+        },
+        {
+          "url": "school.html#commission/support",
+          "title": "Take a real-world commission at Michi’s request counter"
+        },
+        {
+          "url": "daruma.html#dojo",
+          "title": "Catch a model’s wrong delivery at the Daruma Stamp Dojo"
         }
       ],
       "reading": {
@@ -3311,7 +3344,11 @@
         "minamo_ng",
         "minamo_grzes",
         "guild_matching",
-        "guild_scipy"
+        "guild_scipy",
+        "daruma_tiny",
+        "daruma_course",
+        "daruma_talk",
+        "daruma_uci"
       ],
       "labs": [
         {
@@ -3337,6 +3374,10 @@
         {
           "url": "mikoshi.html#bells",
           "title": "Optimize the same crew for two different objectives"
+        },
+        {
+          "url": "daruma.html#exam",
+          "title": "Freeze and audit a continual learner’s rehearsal satchel"
         }
       ],
       "reading": {
