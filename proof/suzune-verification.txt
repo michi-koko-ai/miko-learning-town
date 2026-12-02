@@ -17,3 +17,9 @@ Local verification
 - proof/suzune.cjs passed at 1120 and 375 pixels. Verified town and study entry, touch/keyboard play, hanging bells by drag, wrong decisions, all rewards, reload and cross-tab progress, three targets, ten hidden tickets, a failed reader fetch and retry, all twelve browser/Python score comparisons, and both downloaded scripts.
 - proof/first-look.cjs, proof/school.cjs and proof/streets.cjs passed. All 307 local game doors were separately opened to check the example, the study unit and the return ticket. The curriculum has thirteen units, 78 core stops and 348 distinct source URLs.
 - Eighteen screenshots and the 29.8-second H.264 gameplay recording are in this directory.
+
+Public release and acceptance
+- Public GitHub release f2adfd500b79299a2857c5337977cdd5aa4234c8. GitHub Pages built c040b6521c651e5f29192d7d3a3740fcad64eb90 with no reported error.
+- The local dist and Pages trees match at 41b5391d213d391736ef1567c41a2dbca88b5320. All 22 changed public files matched their tested SHA-256 hashes.
+- Hosted Suzune, first-look, school and streets suites passed. The 307-door traversal verified every lesson’s learning goal, worked example, unit and return link. The hosted Python download fetched the original UCI archive and regenerated the browser model byte for byte.
+- Public street https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/suzune.html%23counter and direct game https://michi-koko-ai.github.io/miko-learning-town/suzune.html#counter
