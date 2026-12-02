@@ -3401,6 +3401,24 @@
       "type": "course",
       "url": "https://huggingface.co/learn/deep-rl-course/en/unit2/q-learning",
       "learn": "Explain why one physical reward can change the scores for two consecutive moves."
+    },
+    "surimono_mcp": {
+      "title": "MCP · Cancellation",
+      "type": "protocol specification",
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/cancellation",
+      "learn": "Trace one request ID when a cancellation notification and response cross."
+    },
+    "surimono_mit": {
+      "title": "MIT 6.5840 · Key/value server",
+      "type": "university lab",
+      "url": "https://pdos.csail.mit.edu/6.824/labs/lab-kvsrv1.html",
+      "learn": "Decide what a missing reply can tell a guest about a completed write."
+    },
+    "surimono_wing": {
+      "title": "Herlihy and Wing · Linearizability",
+      "type": "paper",
+      "url": "https://www.cs.cmu.edu/~wing/publications/HerlihyWing90.pdf",
+      "learn": "Mark invocation, effect and response on a print operation."
     }
   },
   "units": [
@@ -3634,6 +3652,10 @@
         {
           "url": "komichi.html#crossing",
           "title": "Carry the first wafer and explain who moved the box"
+        },
+        {
+          "url": "surimono.html#press",
+          "title": "Ring the bell and see whether Koko already has a card"
         }
       ],
       "reading": {
@@ -3674,6 +3696,10 @@
           {
             "url": "komichi.html#crossing",
             "title": "Carry the first wafer and explain who moved the box"
+          },
+          {
+            "url": "surimono.html#press",
+            "title": "Ring the bell and see whether Koko already has a card"
           }
         ]
       }
@@ -4163,6 +4189,10 @@
           "url": "monaka.html#kitchen",
           "title": "Restore a guest’s tray and repair its runtime model",
           "primary": true
+        },
+        {
+          "url": "surimono.html#press",
+          "title": "Pass a stop signal through an agent harness at the print house"
         }
       ],
       "reading": {
@@ -4202,6 +4232,10 @@
           {
             "url": "monaka.html#kitchen",
             "title": "Finish a wafer from its saved guest history"
+          },
+          {
+            "url": "surimono.html#press",
+            "title": "Pass a stop signal through an agent harness at the print house"
           }
         ]
       }
@@ -5489,7 +5523,10 @@
         "hibiki_prefix",
         "tsuba_patch",
         "tsuba_mit",
-        "tsuba_docs"
+        "tsuba_docs",
+        "surimono_mcp",
+        "surimono_mit",
+        "surimono_wing"
       ],
       "labs": [
         {
@@ -5590,6 +5627,10 @@
           "url": "awase.html#counter",
           "title": "Design paired booking tests and identify the masked clerks at Awase Mask Counter",
           "primary": false
+        },
+        {
+          "url": "surimono.html#press",
+          "title": "Reconcile interrupted print jobs against the physical ledger"
         }
       ],
       "reading": {
@@ -5621,7 +5662,13 @@
         "followup": {
           "url": "night-watch.html#shift",
           "title": "Take the signal box night shift"
-        }
+        },
+        "followups": [
+          {
+            "url": "surimono.html#press",
+            "title": "Reconcile interrupted print jobs against the physical ledger"
+          }
+        ]
       }
     },
     {
@@ -5910,6 +5957,10 @@
           "url": "tsubaki.html#house",
           "title": "Preserve another agent’s name tile and build Pi tool calls at Tsubaki Sign House",
           "primary": false
+        },
+        {
+          "url": "surimono.html#press",
+          "title": "Compare the Pi, Claude and Codex stop controls"
         }
       ],
       "reading": {
@@ -5933,7 +5984,13 @@
         "case": "Can two coding agents merge changes that break the app?",
         "game": "onsen.html#join",
         "check": "Test the combined revision and identify the behavior the merge changed.",
-        "learn": "to compare coding harnesses and verify the exact code each one produced."
+        "learn": "to compare coding harnesses and verify the exact code each one produced.",
+        "followups": [
+          {
+            "url": "surimono.html#press",
+            "title": "Compare the Pi, Claude and Codex stop controls"
+          }
+        ]
       }
     },
     {

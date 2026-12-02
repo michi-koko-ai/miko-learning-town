@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#343e55" />
+    <title>Surimono Print House · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="surimono.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=182"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="surimono.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html#at/surimono.html%23press">‹ Bakery Lane</a>
+      <nav>
+        <a href="first-walk.html#route">My first agent</a
+        ><a href="pocket-map.html">Course map</a>
+      </nav>
+    </header>
+    <main id="press">
+      <section class="hero">
+        <div>
+          <p class="label">Bakery Lane · Beginner workshop</p>
+          <h1>Surimono Print House</h1>
+          <p>
+            Koko changes her mind about a plum greeting just as Michi lowers the
+            press. Did the ink land before the bell?
+          </p>
+          <p>
+            <b>You’ll learn</b> how to stop an agent’s running tool and check
+            whether it already changed the world. One card in the tray settles a
+            question the stop message leaves open.
+          </p>
+          <a class="primary" href="#worktable">Try the press ↓</a>
+        </div>
+        <img
+          src="assets/surimono-house.webp"
+          alt="Michi prints a plum greeting beside Koko and the workshop bell. A canal runs past the open window."
+        />
+      </section>
+      <section id="worktable">
+        <div class="rooms" aria-label="Print-house floors">
+          <button data-room="0" aria-current="step">First card</button
+          ><button data-room="1" disabled>Plum Sparrow</button
+          ><button data-room="2" disabled>Ink Turtle</button
+          ><button data-room="3" disabled>Moon Fox</button>
+        </div>
+        <article id="hands">
+          <div
+            id="guardian"
+            class="sample"
+            role="img"
+            aria-label="Plum Sparrow’s woodblock portrait"
+          ></div>
+          <p class="label" id="floor">Michi’s first shift</p>
+          <h2 id="title">One print, one stop bell</h2>
+          <p id="purpose">
+            Make a plum card. Ring the bell after the ink lands, then see why a
+            tool error can accompany a finished print.
+          </p>
+          <div class="playgrid">
+            <div>
+              <div
+                class="machine"
+                id="machine"
+                data-phase="before"
+                role="img"
+                aria-label="Blank paper on the wooden press"
+              >
+                <div class="backwall"></div>
+                <div class="post left"></div>
+                <div class="post right"></div>
+                <div class="plate"></div>
+                <div class="sheet" id="paper"><span></span></div>
+                <div class="base"></div>
+                <div class="sign" id="bench-order">Koko · P17</div>
+              </div>
+              <div class="instrument">
+                <div>
+                  <small>Agent turn</small><strong id="turn">Running</strong>
+                </div>
+                <div>
+                  <small>Tool reply</small><strong id="tool">Waiting</strong>
+                </div>
+                <div>
+                  <small>Stop bell</small><strong id="signal">Quiet</strong>
+                </div>
+              </div>
+            </div>
+            <div class="controls">
+              <p class="label">Koko’s instructions</p>
+              <p id="hint">
+                Advance the press once so the ink lands. Then ring the stop
+                bell.
+              </p>
+              <fieldset disabled id="keys">
+                <legend>Print controls</legend>
+                <label id="pick-wrap" hidden
+                  >Order to operate
+                  <select id="pick">
+                    <option value="0">Koko · P17 · Plum sparrow</option>
+                    <option value="1">Koko · P18 · Moon fox</option>
+                  </select></label
+                >
+                <div class="buttons">
+                  <button class="primary" id="step">Lower the press</button
+                  ><button id="bell">Ring stop bell</button
+                  ><button id="read">Inspect this tray</button>
+                </div>
+              </fieldset>
+              <p id="news" role="status"></p>
+              <button hidden id="repair">
+                Fit the stop check and try a fresh card</button
+              ><button hidden id="next" class="primary"></button
+              ><button disabled id="restart">Reset this practice run</button>
+            </div>
+          </div>
+          <div class="exhibit">
+            <div>
+              <p class="label">Physical print rack</p>
+              <div id="rack" aria-live="polite">No cards on the rack.</div>
+            </div>
+            <div>
+              <p class="label">Receipt you inspected</p>
+              <p id="receipt">The drawer is closed.</p>
+            </div>
+          </div>
+          <details>
+            <summary>Read this run step by step</summary>
+            <ol id="journal"></ol>
+          </details>
+        </article>
+        <article hidden id="night">
+          <p class="label">Floor 3 · Moon Fox</p>
+          <h2>Run the night desk</h2>
+          <p>
+            Two of Koko’s orders share a guest name. An empty drawer can mean
+            the press is still running. Build a rule that tells each guest what
+            the clerk can actually verify.
+          </p>
+          <fieldset id="policy">
+            <legend>Wire the clerk’s rule</legend>
+            <label
+              ><input id="checkTray" type="checkbox" /> Read the press ledger
+              before reporting the outcome.</label
+            ><label
+              ><input id="matchOrder" type="checkbox" /> Match the receipt to
+              this order’s ID.</label
+            ><label
+              ><input id="waitIdle" type="checkbox" /> Keep an empty order
+              pending while its tool can still act.</label
+            >
+          </fieldset>
+          <button class="primary" id="deploy">Serve seven night orders</button>
+          <p id="score" role="status"></p>
+          <div hidden id="report">
+            <label
+              >Inspect a case
+              <select id="case"></select
+            ></label>
+            <div class="caseprint">
+              <div class="sample moon"></div>
+              <div>
+                <h3 id="case-title"></h3>
+                <p id="case-desc"></p>
+                <p id="decision"></p>
+              </div>
+            </div>
+            <label
+              >Which receipt belongs to the other order in “Two cards for Koko”?
+              <select id="exhibit">
+                <option value="">Choose evidence</option>
+                <option>INK-P17</option>
+                <option>INK-P18</option>
+                <option>No receipt</option>
+              </select></label
+            ><button id="claim">Show Moon Fox the receipt</button>
+            <p id="claim-msg" role="status"></p>
+          </div>
+        </article>
+        <p id="rewards" aria-live="polite">Three spirit gifts to earn.</p>
+        <ul class="album" aria-label="Spirit print collection">
+          <li id="gift-1">
+            <span class="sample plum"></span><b>Paper feather</b
+            ><small>Stop the right order</small>
+          </li>
+          <li id="gift-2">
+            <span class="sample turtle"></span><b>Jade inkstone</b
+            ><small>Repair the ink check</small>
+          </li>
+          <li id="gift-3">
+            <span class="sample moon"></span><b>Flower pin</b
+            ><small>Reconcile the night shift</small>
+          </li>
+        </ul>
+        <button hidden id="postcard">
+          Download my spirit print collection
+        </button>
+        <p id="postcard-news" role="status"></p>
+        <noscript
+          ><p>
+            Worked example. Press P17 and one card lands in the tray. Now ring
+            the bell. A tool checking the signal before it replies can return an
+            error. Inspect the tray and read INK-P17. There is still one printed
+            card. JavaScript enables the controls.
+          </p></noscript
+        >
+      </section>
+      <section>
+        <p class="label">Build one agent turn</p>
+        <h2>What did the bell stop?</h2>
+        <p>
+          An agent uses a model to propose an action toward a goal. The harness
+          checks the call and starts the tool. Its runtime follows that
+          particular turn through completion or interruption. Here the model
+          proposal is scripted and you control the timing of the local tool.
+        </p>
+        <ol class="flow">
+          <li>
+            <b>1 · Model</b>“Print Koko’s plum greeting.” Propose
+            <code>press(P17)</code>.
+          </li>
+          <li>
+            <b>2 · Harness</b>Check P17, then pass its tool a stop signal.
+          </li>
+          <li>
+            <b>3 · Tool</b>Check the signal, apply ink, then send a reply. The
+            bell can ring between those steps.
+          </li>
+          <li>
+            <b>4 · Runtime</b>Save the turn result. Look up P17 in the press
+            ledger to answer whether it printed.
+          </li>
+        </ol>
+        <p>
+          <b>Outside town</b> a ticket agent can lose its reply after reserving
+          a seat. Look up the original reservation ID before answering the
+          traveler. Any new purchase needs its own instruction.
+        </p>
+      </section>
+      <details id="lab">
+        <summary>Harness workshop · Replay a real Pi tool call</summary>
+        <p>
+          Compare 12 recorded runs of Pi agent-core 0.79.3 with a scripted model
+          and a local print tool. The program passes a real AbortSignal. Change
+          a check to see when the tool reaches its ink step and what the model
+          receives afterward.
+        </p>
+        <div class="lab-choices">
+          <label
+            >Bell timing
+            <select id="timing">
+              <option value="after-print">After the ink lands</option>
+              <option value="before-print">Before the ink lands</option>
+              <option value="none">Let the turn finish</option>
+            </select></label
+          ><label
+            ><input id="before" type="checkbox" checked /> Check before applying
+            ink</label
+          ><label
+            ><input id="after" type="checkbox" checked /> Check before returning
+            the receipt</label
+          >
+        </div>
+        <p id="native-note" role="status">Loading the recorded runs…</p>
+        <ol id="tape"></ol>
+        <p>
+          <a href="examples/surimono-pi.json" download
+            >Download the 12 original records</a
+          >
+          ·
+          <a href="examples/surimono-pi.mjs" download
+            >Run the native Pi experiment</a
+          >
+        </p>
+        <details>
+          <summary>Run all 12 cases on your computer</summary>
+          <p>
+            With Node 22 or newer, put the downloaded experiment in an empty
+            project directory. Install its pinned libraries, then run the
+            program there.
+          </p>
+          <pre><code>npm install @earendil-works/pi-agent-core@0.79.3 @earendil-works/pi-ai@0.79.3
+node surimono-pi.mjs</code></pre>
+          <p>
+            The program prints one JSON record per run and uses a local scripted
+            model.
+          </p>
+        </details>
+        <h3>Compare the stop controls</h3>
+        <dl>
+          <dt>Pi</dt>
+          <dd>
+            The session can abort its agent and await idle. Its tool receives a
+            signal, so the print function decides where it checks.
+            <a
+              href="https://github.com/earendil-works/pi/tree/6f29450e1339b37582796775749de3957936cd8d/packages/agent"
+              >Read the tested source revision</a
+            >.
+          </dd>
+          <dt>Codex app-server</dt>
+          <dd>
+            Send <code>turn/interrupt</code> for the exact thread and turn. A
+            later turn-completed event can carry interrupted status. The app
+            still needs a domain receipt to answer whether a card printed.
+            <a href="https://developers.openai.com/codex/app-server"
+              >Read the protocol</a
+            >.
+          </dd>
+          <dt>Claude Agent SDK</dt>
+          <dd>
+            In version 0.3.334 the TypeScript SDK exposes an abort controller
+            and a query interrupt method. A caller can stop ongoing work. A
+            separate application record can show whether an external tool
+            already acted.
+            <a href="https://code.claude.com/docs/en/agent-sdk/typescript"
+              >Read the SDK reference</a
+            >
+            ·
+            <a
+              href="https://cdn.jsdelivr.net/npm/@anthropic-ai/claude-agent-sdk@0.3.334/sdk.d.ts"
+              >Inspect the versioned declarations</a
+            >.
+          </dd>
+        </dl>
+      </details>
+      <section>
+        <h2>Michi’s reading table</h2>
+        <ul>
+          <li>
+            <a
+              href="https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/cancellation"
+              >MCP cancellation messages</a
+            >
+            · Follow the request ID when a stop and a reply pass each other.
+          </li>
+          <li>
+            <a href="https://grpc.io/docs/guides/cancellation/"
+              >gRPC cancellation</a
+            >
+            · Find where a long-running handler checks for a stop.
+          </li>
+          <li>
+            <a href="https://pdos.csail.mit.edu/6.824/notes/l-rpc.txt"
+              >MIT’s RPC lecture</a
+            >
+            and
+            <a href="https://pdos.csail.mit.edu/6.824/labs/lab-kvsrv1.html"
+              >key/value service lab</a
+            >
+            · Trace a write whose reply goes missing.
+          </li>
+          <li>
+            <a
+              href="https://www.cs.cmu.edu/~wing/publications/HerlihyWing90.pdf"
+              >Herlihy and Wing’s linearizability paper</a
+            >
+            · Place an operation’s logical effect between its invocation and
+            response.
+          </li>
+        </ul>
+        <p><a href="field-note-182.html">Read Koko’s field letter →</a></p>
+        <button id="save" disabled>Download my night shift</button>
+        <p>
+          After serving a night shift, download its rules and receipts. Run
+          <code>node surimono.mjs surimono-shift.json</code> with the
+          <a href="examples/surimono.mjs" download>event replay program</a>.
+          Then try
+          <code>python3 surimono_press.py surimono-shift.json</code> with the
+          <a href="examples/surimono_press.py" download>SQLite print desk</a> to
+          check the seven service decisions independently.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="walk.html#at/surimono.html%23press">Return to the street</a
+      ><a href="school.html#unit/route-10">Study reliable tool effects →</a>
+    </footer>
+  </body>
+</html>

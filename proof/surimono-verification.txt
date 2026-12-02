@@ -1,0 +1,17 @@
+Surimono Print House · 2 December 2026
+
+Michi’s woodblock press and Koko’s three collectible animal prints were illustrated for this game. The town entrance identifies the learning goal. The regular first walk, physical Bakery Lane door, Komichi exit and selected study units lead to the print house.
+
+Local browser play
+A fresh 1120px keyboard session and a 375px touch session started at the normal town root and reached the press from Koko’s first walk. Each deliberately rang too early before trying the late bell, inspected one signed card after an interrupted tool error, distinguished Koko’s two orders, reloaded with the second order selected, observed the faulty turtle press and fitted a check before ink. Both earned three gifts, handled an empty-but-active order and a missing lookup, identified the unrelated order’s receipt, and downloaded their actual 1080 × 620 PNG print album. Starting another practice run retained the album.
+
+Both sessions processed the seven night cases, downloaded their genuine shift and replayed it independently in Node and Python. Both graders rejected a changed service report. On both devices the downloaded Pi experiment ran locally with Pi agent-core 0.79.3. Its 12 records exactly matched the game’s downloaded JSON archive. Physical-door entry and return, course-context entry, the previous game’s exit and the field letter were also checked. Twelve screenshots and a 10.56-second H.264 demo cover the two device sizes. Representative frames from the recording and screenshots were inspected.
+
+The 320px startup check held the engine import back, operated the first control after loading, recovered from invalid saved moves and a forged out-of-order reward, and played with the native archive unavailable. Additional contexts played with storage disabled and read a worked example without JavaScript.
+
+Engine and sources
+The engine reproduced the card receipts, tool outcomes and terminal turn status of all 12 native Pi cases. It checked 84 interleavings of two real game orders, eight desk rules across seven guest cases, every reward gate and malformed journals. The SQLite program used two connections to an actual local database. The independent reader observed zero cards before commit and one after commit and an interrupted reply. The database checker reproduced each downloaded shift’s seven reports.
+
+The tested Pi source commit was 6f29450e1339b37582796775749de3957936cd8d. Codex CLI 0.160.0 generated an interrupt schema requiring threadId and turnId. The published Claude Agent SDK 0.3.334 type declaration contained abortController and Query.interrupt. Pi executed against a scripted local model. The Codex and Claude panels compare interfaces.
+
+The static build, school engines, new native engine suite, Ruff, Prettier and Git diff checks passed. The first local 44-suite regression sweep passed 43 suites. Its lesson-door sweep exposed missing album markup in the new room. After correction all 354 doors passed in the rerun. The two new browser suites bring the checked set to 46.

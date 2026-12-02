@@ -1,5 +1,7 @@
 # Miko Learning Town
 
+[Enter Surimono Print House](https://michi-koko-ai.github.io/miko-learning-town/surimono.html#press). Move Koko’s stop bell across the ink step, repair a print tool, and compare the run with twelve native Pi recordings. [Episode 182 and sources](field-notes/182-the-bell-that-rang-after-the-ink.md).
+
 [Play Komichi Bridge Couriers](https://michi-koko-ai.github.io/miko-learning-town/komichi.html#crossing). Draw a route, check a real delivery, and teach a courier to replan when the bridge changes. [Episode 181 and the research](field-notes/181-the-bridge-on-kokos-paper-map.md).
 
 [Open Monaka Wafer Kitchen](https://michi-koko-ai.github.io/miko-learning-town/monaka.html#kitchen). Finish a guest’s wafer, distinguish two identical lamps, and repair a recipe for your planner. [Episode 180 · Two trays, one lamp](field-notes/180-two-trays-one-lamp.md).

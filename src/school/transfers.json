@@ -630,5 +630,9 @@
   "komichi.html": {
     "problem": "A parcel helper predicted locker delivery, but the courier reports it is on the truck.",
     "transfer": "Record the live carrier observation, update the answer, and stop when a delivery receipt confirms arrival."
+  },
+  "surimono.html": {
+    "problem": "A seat reservation agent lost its reply after a customer asked to stop.",
+    "transfer": "Look up the original order and the tool’s final state. Report the confirmed reservation, an empty final order, a pending action or an unknown result."
   }
 }

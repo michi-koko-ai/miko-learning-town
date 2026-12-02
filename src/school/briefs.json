@@ -3257,5 +3257,14 @@
     "goal": "Tell a route prediction from a delivery, and change a plan when an observation disagrees.",
     "mechanism": "A world model predicts the next tile. The walking tool returns the real tile. The runtime saves that observation for the next decision.",
     "example": "Draw East from F1 and the paper cat reaches G1. Walk East and the tea house signs for the box."
+  },
+  "surimono.html#press": {
+    "name": "Surimono Print House",
+    "area": "Bakery Lane",
+    "level": 0,
+    "problem": "Koko asks the print agent to stop. The turn says interrupted. Was her plum card already printed?",
+    "goal": "Identify the moment a tool acts and verify the outcome after a stop request.",
+    "mechanism": "The harness passes a stop signal. The tool can check before printing or before replying. The runtime can inspect the receipt for the original order.",
+    "example": "Ring the bell after pressing P17. The tool returns an error and the physical tray still contains INK-P17."
   }
 }

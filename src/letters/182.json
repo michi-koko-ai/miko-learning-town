@@ -1,0 +1,21 @@
+{
+  "example": "Koko sees an interrupted tool reply for P17. A freshly printed plum card is already on the drying rack.",
+  "stages": [
+    {
+      "label": "Model proposes",
+      "detail": "Print Koko’s plum greeting using order P17."
+    },
+    {
+      "label": "Harness dispatches",
+      "detail": "Validate P17 and pass the request’s stop signal to its print tool."
+    },
+    {
+      "label": "Tool applies ink",
+      "detail": "The press commits INK-P17. A bell that rings before the tool replies can still yield a tool error."
+    },
+    {
+      "label": "Runtime reconciles",
+      "detail": "Record the interrupted turn. Read the ledger for P17 to tell Koko that one card printed."
+    }
+  ]
+}
