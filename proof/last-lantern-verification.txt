@@ -20,3 +20,8 @@ All 303 lesson destinations rendered their expected learning guidance and return
 Browser capture
 Keyboard 1160 × 840 and touch 375 × 812 for the festival. Each guest won a different race. Both charms, saved progress, failure and retry, native evidence, a field-letter diagram, download equality, course returns and the entrance from the grove passed.
 Keyboard 1120 × 820 and touch 375 × 812 for the bakery. Both cats walked between visible houses before scrolling. The register demonstration and the first builder remained reachable. Inspected screenshots and frames from the H.264 recordings, last-lantern.mp4 (12.64 s) and first-look.mp4 (12.16 s).
+
+Public acceptance
+GitHub Pages reported built for da94c2263211137dcd29ac79aa1b02b8d55bd106, deployed from source 6f942cc614c576b74fd79228a40cd02a7fa67bd7. The repository reported PUBLIC. All 24 changed dist files matched the local SHA-256 checks on the public site.
+The public first-look, last-lantern, hoshi, school and streets suites passed. They exercised a fresh bakery arrival, all four parcel shifts, an experienced learner’s direct return, two playable lantern races, the mirror pin, progress after reload, the neighboring grove, three bridge crossings, six monster floors and the thirteen-unit curriculum. A separate browser sweep visited 303 hosted lesson doors and verified the return tickets and learning guidance.
+The downloaded last_lantern.py matched the checked-in script byte for byte (SHA-256 a77d8890714a6bf6a6660d679e530c2a235815b0f709aa078f4d338dbaf46192). Running that downloaded copy on an ephemeral Temporal server reproduced the three published histories exactly (JSON SHA-256 11264e46bd7b9fd888458c354d6c3ac74b94c18285c94a72fc4f93363623999b).
