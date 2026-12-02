@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#62312c" />
+    <title>Ayatori Thread Theatre · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="ayatori.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=184"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="ayatori.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html#at/ayatori.html%23theatre">‹ Bakery Lane</a>
+      <nav>
+        <a href="first-walk.html#route">First agent</a
+        ><a href="pocket-map.html">Course map</a>
+      </nav>
+    </header>
+    <main id="theatre">
+      <section class="poster">
+        <div>
+          <p class="kicker">Michi and Koko’s puppet house</p>
+          <h1>Ayatori Thread Theatre</h1>
+          <p>
+            A guest holds a lantern ticket. Michi can read the register. Koko’s
+            bellkeeper can ring for pickup. How does the bellkeeper get both the
+            turn and the right ticket?
+          </p>
+          <p>
+            <b>You’ll learn</b> to build a team three ways. Call a helper,
+            connect two steps in a graph, then pass control to a peer in a
+            swarm. Watch who gets to answer the guest.
+          </p>
+          <a class="brass" href="#play">Raise the curtain ↓</a>
+        </div>
+        <img
+          src="assets/ayatori-stage.webp"
+          alt="Michi holds a plum pickup slip beside Koko, a brass bell and a tanuki marionette on their cherry-blossom puppet stage."
+        />
+      </section>
+      <section id="play">
+        <nav id="acts" aria-label="Theatre acts">
+          <button data-act="0" aria-current="step" disabled>
+            1 · Sparrow’s call</button
+          ><button data-act="1" disabled>2 · Tanuki’s graph</button
+          ><button data-act="2" disabled>3 · Kitsune’s swarm</button
+          ><button data-act="3" disabled>4 · Moon performance</button>
+        </nav>
+        <div id="rehearsal">
+          <p id="grade" class="kicker">First act · Beginner</p>
+          <h2 id="title">Who gets the answer back?</h2>
+          <p id="lesson">
+            When an agent calls a specialist as a tool, the specialist returns a
+            result to the caller. Give Michi the bellkeeper’s receipt so she can
+            answer the guest.
+          </p>
+          <div class="stageboard">
+            <div id="boards" aria-label="Live puppet stage">
+              <div class="ropes" aria-hidden="true"></div>
+              <button class="actor" id="michi" disabled>
+                <span class="face director" aria-hidden="true"></span
+                ><b>Michi</b><span id="michi-task">Read register</span></button
+              ><span class="string" aria-hidden="true">⌁</span
+              ><button class="actor" id="keeper" disabled>
+                <span class="face bell" aria-hidden="true"></span
+                ><b>Koko’s bellkeeper</b
+                ><span id="keeper-task">Call a specialist</span>
+              </button>
+            </div>
+            <div class="desk">
+              <b id="guest">Koko’s ticket · A17</b>
+              <dl>
+                <div>
+                  <dt>Michi’s slip</dt>
+                  <dd id="local">Unread</dd>
+                </div>
+                <div>
+                  <dt>Bellkeeper’s pocket</dt>
+                  <dd id="pocket">Empty</dd>
+                </div>
+                <div>
+                  <dt>Pickup ledger</dt>
+                  <dd id="ledger">Empty</dd>
+                </div>
+              </dl>
+              <p id="counts">One actor visit · No bell calls</p>
+            </div>
+          </div>
+          <ol class="route" id="path" aria-label="Control flow">
+            <li>Michi asks</li>
+            <li>Bellkeeper checks</li>
+            <li>Michi replies</li>
+          </ol>
+          <p id="goal"></p>
+          <p class="direction" id="cue" aria-live="polite">
+            Start by looking up A17 with Michi.
+          </p>
+          <fieldset disabled id="controls">
+            <legend id="owner">Michi holds the string</legend>
+            <div id="wiring" hidden>
+              <label for="edge">Connect Michi’s output to</label>
+              <select id="edge">
+                <option value="wire-bell">Bellkeeper</option>
+                <option value="wire-curtain">Curtain</option>
+              </select>
+            </div>
+            <label id="pocket-label" for="envelope">What should travel?</label>
+            <select id="envelope">
+              <option value="send-blank">Empty pocket</option>
+              <option value="send-slip">Slip from this lookup</option>
+              <option value="send-other">Other guest’s slip</option>
+            </select>
+            <div class="moves">
+              <button id="lookup">Look up guest</button
+              ><button id="send">Call bellkeeper</button
+              ><button id="ring">Ring pickup bell</button
+              ><button id="back">Pass back to Michi</button
+              ><button id="finish">Finish my turn</button>
+            </div>
+          </fieldset>
+          <p class="live" id="last" role="status">The register is ready.</p>
+          <details>
+            <summary>Read this performance’s transcript</summary>
+            <ol id="log"></ol>
+          </details>
+          <fieldset id="verdict" hidden>
+            <legend>What happened to this pickup?</legend>
+            <p>
+              A run status describes the actors. Check the guest’s receipt too.
+            </p>
+            <div class="moves">
+              <button data-answer="ready">Lantern ready</button
+              ><button data-answer="empty">Finished with no pickup</button
+              ><button data-answer="capped">Stopped at visit limit</button>
+            </div>
+          </fieldset>
+          <p id="feedback" role="status"></p>
+          <div class="row">
+            <label
+              >Next ticket
+              <select id="order">
+                <option value="plum">Koko · A17</option>
+                <option value="mint">Sora · A71</option>
+              </select></label
+            ><button id="restart" disabled>New rehearsal</button
+            ><button class="brass" id="next" hidden>Next act →</button>
+          </div>
+        </div>
+        <div id="festival" hidden>
+          <p class="kicker">Expert · Moon performance</p>
+          <h2>Write the company’s touring rules</h2>
+          <p>
+            The bellkeeper can open on the wrong stage, get a stranger’s slip,
+            or be asked to ring for a lantern already waiting. Set the routing
+            rules and run six guest cases. Open a failed case to see where the
+            next turn went.
+          </p>
+          <fieldset id="rules">
+            <legend>The company’s instructions</legend>
+            <label
+              >When Michi sends a guest
+              <select id="pack">
+                <option value="greeting">Send only a greeting</option>
+                <option value="receipt">Send the register slip</option>
+              </select></label
+            ><label
+              >When the bellkeeper lacks matching evidence
+              <select id="mismatch">
+                <option value="close">Close the performance</option>
+                <option value="return">Return to Michi for a lookup</option>
+              </select></label
+            ><label
+              >When a guest returns
+              <select id="existing">
+                <option value="repeat">Start the pickup again</option>
+                <option value="inspect">Read the pickup ledger first</option>
+              </select></label
+            >
+          </fieldset>
+          <button class="brass" id="tour">Run six performances</button>
+          <p id="score" role="status"></p>
+          <div id="cases"></div>
+          <button id="bill" hidden>Download my playbill and traces</button>
+        </div>
+        <p id="prizes" aria-live="polite">Three puppet tickets to earn.</p>
+        <div class="album" id="album">
+          <span>Sparrow’s string</span><span>Tanuki’s mask</span
+          ><span>Kitsune’s spool</span>
+        </div>
+        <button hidden id="print">Print my illustrated theatre ticket</button>
+        <p id="print-note" role="status"></p>
+        <noscript
+          ><p>
+            Worked performance. Michi reads A17 and gets PLUM-A17. She calls the
+            bellkeeper with that slip. The bellkeeper rings once and returns the
+            receipt. Michi answers the guest. If Michi passes only a greeting,
+            the bellkeeper has no pickup evidence. Enable JavaScript to direct
+            the puppets.
+          </p></noscript
+        >
+      </section>
+      <section id="workings">
+        <h2>Build one lantern agent</h2>
+        <ol class="parts">
+          <li>
+            <b>1 · Give it a goal</b>Find whether Koko’s lantern is ready. Stop
+            with a receipt, a request for help or a visit limit.
+          </li>
+          <li>
+            <b>2 · Ask the model</b>Given A17 and the available tools, propose
+            reading the register. The browser lets you make the decision.
+          </li>
+          <li>
+            <b>3 · Run the harness</b>Michi has a register tool. The bellkeeper
+            has the ring tool. Pass a checked slip between the roles and inspect
+            the tool result.
+          </li>
+          <li>
+            <b>4 · Let the runtime continue</b>Record the pickup and the actor
+            holding the turn. In a nested call, the bellkeeper’s result returns
+            to Michi.
+          </li>
+        </ol>
+        <p>
+          <b>Outside town</b> a support assistant can ask a shipping specialist
+          to locate a parcel and then compose the customer reply. A fixed
+          dispatch graph suits a known sequence. A peer handoff suits a case
+          where the destination depends on the latest clue.
+        </p>
+      </section>
+      <details id="native">
+        <summary>Backstage workshop · Run the real Strands harness</summary>
+        <p>
+          Two Python agents use a scripted local model and real tool dispatch.
+          Select a performance and step through its recorded model requests. The
+          guest’s receipt sits in a separate ledger.
+        </p>
+        <label
+          >Rehearsal
+          <select id="recording" disabled>
+            <option value="call">Specialist call</option>
+            <option value="graph">Directed graph</option>
+            <option value="empty">Swarm with empty pocket</option>
+            <option value="carry">Swarm carrying the slip</option>
+            <option value="bounce">Swarm passing back and forth</option>
+          </select></label
+        ><button id="advance" disabled>Next model request</button
+        ><button id="rewind" disabled>Rewind recording</button>
+        <p id="native-row" role="status">Loading the local recording…</p>
+        <ol id="native-log"></ol>
+        <p id="native-result"></p>
+        <p>
+          <a href="examples/ayatori-strands.json" download
+            >Download five recorded runs</a
+          >
+          ·
+          <a href="examples/ayatori_strands.py" download
+            >Download the Strands program</a
+          >
+          ·
+          <a href="examples/ayatori.mjs" download>Download the game engine</a>.
+        </p>
+        <pre>
+python -m pip install strands-agents==1.68.0
+python ayatori_strands.py
+node ayatori.mjs ayatori-playbill.json</pre
+        >
+      </details>
+      <section>
+        <h2>Read the director’s notebook</h2>
+        <p>
+          Trace the same ticket through the three Strands course lessons. Draw a
+          return arrow wherever a caller gets its specialist’s answer back.
+          <a
+            href="https://strandsagents.com/docs/learning/multi-agent-patterns-agents-as-tools/"
+            >Agents as tools</a
+          >
+          ·
+          <a
+            href="https://strandsagents.com/docs/learning/multi-agent-patterns-graph-workflows/"
+            >Graph workflows</a
+          >
+          ·
+          <a
+            href="https://strandsagents.com/docs/learning/multi-agent-patterns-agent-swarms/"
+            >Agent swarms</a
+          >.
+        </p>
+        <p>
+          Connect those patterns to programmable conversations and the agent
+          loop. <a href="https://arxiv.org/abs/2308.08155">AutoGen paper</a> ·
+          <a href="https://www.youtube.com/watch?v=ZpXWGjISMs8"
+            >AWS Developers’ video lesson</a
+          >
+          · <a href="field-note-184.html">Koko’s illustrated field letter</a>.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="walk.html#at/ayatori.html%23theatre">Back to Bakery Lane</a
+      ><a data-study-return href="school.html#unit/route-08"
+        >Study multi-agent teams →</a
+      >
+    </footer>
+  </body>
+</html>

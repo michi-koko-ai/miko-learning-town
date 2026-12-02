@@ -1,0 +1,157 @@
+[
+  {
+    "mode": "call",
+    "history": [],
+    "status": "end_turn",
+    "trail": [
+      [
+        "Michi",
+        "find_lantern"
+      ],
+      [
+        "Michi",
+        "ask_keeper"
+      ],
+      [
+        "Bellkeeper",
+        "ring_bell"
+      ],
+      [
+        "Bellkeeper",
+        "Pickup ready for PLUM-A17"
+      ],
+      [
+        "Michi",
+        "Michi reports: Pickup ready for PLUM-A17\n"
+      ]
+    ],
+    "receipts": [
+      "PLUM-A17"
+    ]
+  },
+  {
+    "mode": "graph",
+    "history": [
+      "Michi",
+      "Bellkeeper"
+    ],
+    "status": "completed",
+    "trail": [
+      [
+        "Michi",
+        "find_lantern"
+      ],
+      [
+        "Michi",
+        "Pickup slip PLUM-A17"
+      ],
+      [
+        "Bellkeeper",
+        "ring_bell"
+      ],
+      [
+        "Bellkeeper",
+        "Pickup ready for PLUM-A17"
+      ]
+    ],
+    "receipts": [
+      "PLUM-A17"
+    ]
+  },
+  {
+    "mode": "empty",
+    "history": [
+      "Michi",
+      "Bellkeeper"
+    ],
+    "status": "completed",
+    "trail": [
+      [
+        "Michi",
+        "find_lantern"
+      ],
+      [
+        "Michi",
+        "handoff_to_agent"
+      ],
+      [
+        "Michi",
+        "Finished my turn."
+      ],
+      [
+        "Bellkeeper",
+        "Please bring the original pickup slip."
+      ]
+    ],
+    "receipts": []
+  },
+  {
+    "mode": "carry",
+    "history": [
+      "Michi",
+      "Bellkeeper"
+    ],
+    "status": "completed",
+    "trail": [
+      [
+        "Michi",
+        "find_lantern"
+      ],
+      [
+        "Michi",
+        "handoff_to_agent"
+      ],
+      [
+        "Michi",
+        "Finished my turn."
+      ],
+      [
+        "Bellkeeper",
+        "ring_bell"
+      ],
+      [
+        "Bellkeeper",
+        "Pickup ready for PLUM-A17"
+      ]
+    ],
+    "receipts": [
+      "PLUM-A17"
+    ]
+  },
+  {
+    "mode": "bounce",
+    "history": [
+      "Michi",
+      "Bellkeeper",
+      "Michi"
+    ],
+    "status": "failed",
+    "trail": [
+      [
+        "Michi",
+        "handoff_to_agent"
+      ],
+      [
+        "Michi",
+        "Finished my turn."
+      ],
+      [
+        "Bellkeeper",
+        "handoff_to_agent"
+      ],
+      [
+        "Bellkeeper",
+        "Finished my turn."
+      ],
+      [
+        "Michi",
+        "handoff_to_agent"
+      ],
+      [
+        "Michi",
+        "Finished my turn."
+      ]
+    ],
+    "receipts": []
+  }
+]

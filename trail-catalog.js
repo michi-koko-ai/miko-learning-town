@@ -370,6 +370,8 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Ayatori Thread Theatre', 'Specialist calls, graph edges and swarm handoffs', 'Bakery Lane', 0,
+      ['Harnesses', 'Planning'], 'ayatori.html#theatre', () => raw('miko-ayatori-moon-v1') === true);
     add('Bunko Canal Bookboats', 'Read-your-writes, monotonic reads and causal dependencies', 'Bakery Lane', 0,
       ['Memory', 'Harnesses'], 'bunko.html#canal', () => raw('miko-bunko-heron-v1') === true);
     add('Surimono Print House', 'Agent runtime cancellation and tool effects', 'Bakery Lane', 0,
