@@ -367,6 +367,10 @@ const TownTrail = (() => {
       ['Harnesses', 'Foundations'], 'ryokan.html#inn', () => raw('miko-rulebook-ryokan-v1/stamp/inn') === true);
     add('Moonbell Parcel Switchyard', 'Read tool observations in two real agent runners', 'Moonbell Parcel Switchyard', 0,
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
+    add('Emaki Scroll Bindery', 'Inspect the model input and verify a source revision', 'Emaki Scroll Bindery', 1,
+      ['Memory', 'Harnesses'], 'emaki.html#bench', () => has(raw('miko-emaki-v1')?.seals, 2));
+    add('Emaki Scroll Examiner', 'Measure source coverage across matched context positions', 'Emaki Scroll Bindery', 3,
+      ['Evaluation', 'Memory'], 'emaki.html#examiner', () => has(raw('miko-emaki-v1')?.seals, 4));
     add('Nekomata Catbus Depot', 'Read action masks and check the ticketed goal', 'Nekomata Catbus Depot', 0,
       ['Foundations', 'Harnesses'], 'nekomata.html#platform', () => has(raw('miko-nekomata-v1')?.seals, 2));
     add('Nekomata Night Inspector', 'Evaluate a planner on every starting order', 'Nekomata Catbus Depot', 3,
