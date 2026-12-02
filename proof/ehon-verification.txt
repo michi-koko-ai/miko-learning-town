@@ -17,3 +17,7 @@ node proof/lesson-purpose.cjs
 ruff check dist/examples/ehon/measure.py
 
 The downloadable README covers the CPU replay and public model download.
+
+Public acceptance
+
+GitHub Pages built 138cfb4ede2732626ed45204808fb9d0a0197fad from source a8cb6f19456a91ba6ca3d1954674f6073a9fb2bd. All 31 new or changed hosted files matched the tested SHA-256 digests. All 62 public browser suites passed, including 362 curriculum destinations. The public new-visitor test started at the site root, varied the breakfast price, visited the printed schedules and earned all five seals on desktop and phone.
