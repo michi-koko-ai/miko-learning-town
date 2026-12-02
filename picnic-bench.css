@@ -429,3 +429,67 @@
 #job-design .job-flow { font-size: inherit; margin: .3rem 0; font-weight: 720; }
 
 .first-build{margin:.35rem 0 .6rem;color:#234a3b}.first-build summary{cursor:pointer;font-weight:750;text-decoration:underline;text-underline-offset:.16em}.first-build ol{padding-left:1.35rem;margin:.5rem 0}.first-build li+li{margin-top:.25rem}.first-build a{color:#24513d;font-weight:700}
+
+/* Keep the real street in reach while a new player explores Koko’s first clue. */
+.school-arrival.lane-opening:has(.picnic-banner) {
+  display: grid;
+  grid-template-columns: minmax(19rem, 0.87fr) minmax(0, 1.35fr);
+  grid-template-areas: "intro street" "clue street" "build street" "parts parts";
+  gap: .45rem 1.2rem;
+  align-items: start;
+}
+.lane-opening .welcome-copy { grid-area: intro; min-width: 0; }
+.lane-opening .welcome-copy > p { max-width: none; }
+.school-arrival.lane-opening .picnic-banner {
+  float: right;
+  width: 3.75rem;
+  height: 3.75rem;
+  margin: 0 0 .35rem .55rem;
+  background-position: 55% 50%;
+}
+.lane-opening .street-frame {
+  grid-area: street;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 1.7;
+  container-type: inline-size;
+  align-self: center;
+}
+.lane-opening .cat { width: clamp(39px, 11cqw, 100px); }
+.lane-opening .cat.buddy { width: clamp(36px, 10cqw, 90px); }
+.lane-opening .arrival-trace { grid-area: clue; margin: .3rem 0 0; }
+.lane-opening .first-build { grid-area: build; margin: 0; }
+.lane-opening > .welcome-flow { grid-area: parts; }
+.lane-opening .school-resume { grid-area: resume; }
+.school-arrival.lane-opening.visiting {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "resume" "street";
+  padding: .6rem;
+}
+.lane-opening.visiting .street-frame { aspect-ratio: 2.22; }
+.lane-opening.visiting > .arrival-trace,
+.lane-opening.visiting > .first-build,
+.lane-opening.visiting ~ .lane-extras { display: none; }
+.lane-extras {
+  margin: 1rem 0;
+  padding: .7rem 1rem;
+  background: #fff9e8;
+  border: 1px solid #ccb78d;
+  border-radius: .85rem;
+}
+.lane-extras .bakery-jobs { margin: 0; }
+.lane-extras #find-components { display: inline-block; }
+@media (max-width: 760px) {
+  .school-arrival.lane-opening:has(.picnic-banner) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "street" "clue" "build" "parts";
+    gap: .45rem;
+    padding: .6rem;
+  }
+  .school-arrival.lane-opening.visiting { grid-template-areas: "resume" "street"; }
+  .school-arrival.lane-opening .welcome-copy > p { font-size: .94rem; margin: .2rem 0; }
+  .lane-opening .street-frame { aspect-ratio: 1.95; }
+  .lane-opening.visiting .street-frame { aspect-ratio: 1.55; }
+  .school-arrival.lane-opening .school-links { display: flex; align-items: center; gap: .55rem; margin-top: .35rem; }
+  .lane-opening .arrival-trace { margin: .1rem 0 0; }
+}
