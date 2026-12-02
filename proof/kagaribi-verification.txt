@@ -8,3 +8,9 @@ proof/kagaribi.cjs passed at 1120 and 375 pixels. Both players walked to the cor
 proof/kasuri.cjs passed on desktop and phone, including the route from the graduated loom studio to the lantern district and back to the saved brooch.
 proof/first-look.cjs, proof/school.cjs and proof/streets.cjs passed. The full door survey opened all 314 destinations and checked the purpose, example, study-unit links and return ticket.
 Sixteen desktop and phone screenshots and a 23.72-second 1120×820 H.264 demo accompany these tests. The opening street, lantern map, stopping certificate and phone courier trace were visually inspected.
+
+Public acceptance
+GitHub source 867f7b8ba4a2f8d4412f98d07486f09e5fab1494
+GitHub Pages 7ac390c0c4b3e7540b24f3bcbf207fe429cecde0 reported built. SHA-256 measurements of all 20 added or changed published paths matched the release tree.
+The public Kagaribi and Kasuri playthroughs passed on desktop and phone. Bakery Lane opening, course and streets suites passed. All 314 public lesson destinations passed their purpose/route checks. One unrelated print-shop visit returned HTTP 503 on the first try and passed on retry.
+Downloaded the live native module into an empty directory and ran its four modes. The narrow courier asked after two inspections and made no delivery. The guided courier delivered after one inspection. The wide courier delivered after three inspections. Both deliveries had exactly one receipt.
