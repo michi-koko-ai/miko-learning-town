@@ -2810,5 +2810,15 @@
     "mechanism": "File current context by visit, past events by guest and time, standing facts by guest, and house behavior in a versioned recipe. Retrieve the source that answers the question.",
     "example": "The rainy diary returns plum for K08. The guest book returns barley until Koko signs a new usual. Checking out clears K17 from active working memory.",
     "transfer": "A support agent can recall a prior refund, update a billing preference, and test a reusable refund policy while keeping each record’s scope and provenance."
+  },
+  "potting.html#bench": {
+    "name": "Koko’s Potting Bench",
+    "area": "Bell Bakery",
+    "level": 0,
+    "goal": "Define an agent’s task environment, sense the world, act on it and check the actual outcome.",
+    "problem": "Two pots keep their soil hidden. Pouring the same amount in both can soak a healthy seedling, and a frozen sensor can report success over dry soil.",
+    "mechanism": "Keep the two soil states separate from sensor reports. Use a reading to choose a permitted action, then measure the state that the action produced.",
+    "example": "A dry Plum pot needs one pour. An already damp Moon pot needs none. If the Plum clip sticks on damp, use the independent hand probe to catch the missed watering.",
+    "transfer": "A delivery agent can read a carrier record, request a change and verify whether the actual reservation meets the customer’s goal."
   }
 }

@@ -2249,6 +2249,30 @@
       "type": "SDK guide",
       "url": "https://openai.github.io/openai-agents-python/sessions/",
       "learn": "Follow the history of one session across runs. Decide what additional write rule could turn a guest’s new statement into a reusable profile fact."
+    },
+    "potting_cs188": {
+      "title": "UC Berkeley CS 188 · Agents",
+      "type": "course textbook",
+      "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/agents.html",
+      "learn": "Draw what an agent can sense, what it can change and how its environment will be scored. Apply the same drawing to a parcel pickup."
+    },
+    "potting_aima": {
+      "title": "Russell and Norvig · Intelligent Agents",
+      "type": "textbook chapter",
+      "url": "https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf",
+      "learn": "Specify the performance measure, environment, actuators and sensors for the two-pot nursery. Decide which parts of the soil state Michi can directly observe."
+    },
+    "potting_gym": {
+      "title": "Farama Foundation · Create a custom Gymnasium environment",
+      "type": "implementation tutorial",
+      "url": "https://gymnasium.farama.org/introduction/create_custom_env/",
+      "learn": "Separate an agent’s observations and allowed actions from the state updated by its environment. Decide what the independent evaluator needs to read."
+    },
+    "potting_fading": {
+      "title": "Renkl et al. · How fading worked solution steps works",
+      "type": "learning research",
+      "url": "https://doi.org/10.1023/B:TRUC.0000021815.74806.f6",
+      "learn": "Trace Michi’s complete sample first. Then finish a new pair of pots and explain which missing step supplied evidence to stop."
     }
   },
   "units": [
@@ -2343,9 +2367,18 @@
         "tea_openai_fn",
         "shiori_observe",
         "kamen_course",
-        "postmark_butler"
+        "postmark_butler",
+        "potting_cs188",
+        "potting_aima",
+        "potting_gym",
+        "potting_fading"
       ],
       "labs": [
+        {
+          "url": "potting.html#bench",
+          "title": "Give the nursery agent a world at Koko’s Potting Bench",
+          "primary": true
+        },
         {
           "url": "ramune.html#sign",
           "title": "Teach back the three designs at the Ramune Switchboard"
@@ -3334,6 +3367,10 @@
         {
           "url": "omoide.html#inn",
           "title": "Test a shared house procedure on practice and surprise breakfasts"
+        },
+        {
+          "url": "potting.html#bench",
+          "title": "Catch a green soil clip that hides a dry plant"
         }
       ],
       "question": "How can you tell whether a change really helped?",

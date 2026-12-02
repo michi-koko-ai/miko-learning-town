@@ -1,0 +1,12 @@
+Episode 136 · Koko’s Potting Bench
+
+Learning objective
+Define the goal, environment, sensors and actions for one agent. Compare what a sensor reports with what actually happens to the thing the agent is supposed to help. The playable model uses dry, damp and soaked states. The rule-based policies query the same environment the player operates by hand.
+
+Local verification
+- Build and static quality checks passed. The source index contains 360 distinct URLs. The first unit links to the CS 188 course, Russell and Norvig’s agents chapter, a Gymnasium tutorial and research on withdrawing worked steps. Each new reading has a question tied to the game.
+- node proof/potting-engine.mjs compared 768 state and observation transitions with an independent transition table. It verified all four policies on four starting pairs under both sensor conditions, stale-reading invalidation and the complete downloaded program’s eight CLI receipts.
+- With working clips, watering both or leaving both alone produced one healthy morning out of four each. Sensing and tending only a dry pot produced four healthy mornings with four pours. With the Plum clip fixed at damp, the clip policy returned four green reports, two genuinely healthy mornings and two pours. The independent hand probe restored four healthy mornings with four pours.
+- proof/potting.cjs completed the worked example, both-pot shift, overwatering and recovery, stale reading, independent inspection, four-morning experiment and fault encounter on desktop and touch. It checked a fresh player’s Bakery Lane introduction as well as the street and syllabus entrances, saved state, persistent charm, downloadable module and the four-node field-letter diagram.
+- Six desktop and six phone captures show the opening, worked turn, two-pot interaction, four starts, stuck clip trace and charm. The desktop walkthrough is a 23.64-second H.264 recording at 1120 × 860.
+- The local first-visit, school, streets and Omoide tests passed. A separate traversal visited all 309 doors and checked their learning briefs, worked examples, destination unit and street return. The school checks covered 13 units and 78 core stops. The streets checks covered three bridges and six dungeon floors.

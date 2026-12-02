@@ -1,0 +1,21 @@
+{
+  "example": "The Plum clip reads damp while its soil is dry. Can the agent finish the real task?",
+  "stages": [
+    {
+      "label": "Set the goal",
+      "detail": "Count actual damp pots. The two green clip reports are observations that could be mistaken."
+    },
+    {
+      "label": "Observe",
+      "detail": "Compare the stuck clip with an independent hand reading. The probe reports that Plum is dry."
+    },
+    {
+      "label": "Act",
+      "detail": "Michi selects the watering can. A permitted pour raises Plum from dry to damp in the garden environment."
+    },
+    {
+      "label": "Check and stop",
+      "detail": "Read the pot again and inspect the actual soil. End the shift when both pots are damp."
+    }
+  ]
+}

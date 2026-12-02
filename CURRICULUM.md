@@ -12,6 +12,8 @@ Begin on [Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Bui
 
 [Trace Koko’s first agent on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Tap Model, Harness, Tool or Runtime, then swap the register slip. Follow the exact lookup, clue, next move and saved case for each outcome. [Watch the opening](proof/first-look.mp4).
 
+[Tend the seedlings at Koko’s Potting Bench](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/potting.html%23bench). Learn what makes a task an agent can solve. Read a soil clip, water just the dry pots, then catch a frost sprite that makes every report look green. [Field letter and course readings](field-notes/136-the-pot-that-stayed-dry.md) · [Gameplay](proof/potting.mp4).
+
 [Walk to Omoide Tea Inn](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/omoide.html%23inn). Recall a rainy breakfast, update Koko’s usual tea and test a house procedure on six guests using live SQLite. [Course and worked example](field-notes/135-the-cup-koko-had-once.md).
 
 [Walk to Suzune Bell Counter](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/suzune.html%23counter). Mark plausible shelves, ask for a claim tag and calibrate the bell cord on nine past tickets. Compare coverage with the number of guests who need help. [Research and worked example](field-notes/134-the-bell-between-two-shelves.md).
