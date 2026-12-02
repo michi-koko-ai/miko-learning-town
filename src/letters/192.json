@@ -1,0 +1,21 @@
+{
+  "example": "Koko’s request crosses two model desks. Hana’s tool reply arrives first.",
+  "stages": [
+    {
+      "label": "Model requests",
+      "detail": "Koko and Hana each get a gate lookup with a distinct call ID."
+    },
+    {
+      "label": "Tool returns",
+      "detail": "Hana gets Gate 2. The later reply carries Koko’s ID and Gate 4."
+    },
+    {
+      "label": "Harness adapts",
+      "detail": "Pi rewrites calls and their matching results into the new provider’s schema."
+    },
+    {
+      "label": "Runtime recovers",
+      "detail": "If an issue-pass receipt is missing, reopen order P17 in the ferry’s register."
+    }
+  ]
+}

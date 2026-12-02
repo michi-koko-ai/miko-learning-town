@@ -670,5 +670,9 @@
   "irodori.html": {
     "problem": "An invoice assistant confidently reads the wrong vendor’s document. Which stage lost the revised invoice?",
     "transfer": "Check whether the current invoice entered the shortlist, whether the reader opened it and whether the amount came from the right line. Increasing the final reader’s budget can help only on pages it receives."
+  },
+  "kakehashi.html": {
+    "problem": "A customer changes support desks after a refund tool was called, and its reply is missing.",
+    "transfer": "Match tool replies by ID. Check the payment ledger or use the same supported idempotency key before issuing a refund again."
   }
 }

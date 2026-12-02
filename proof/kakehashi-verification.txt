@@ -1,0 +1,18 @@
+Kakehashi Ticket Bridge · local verification
+
+The town opens on Bakery Lane. Koko’s two-coin problem and the first playable order precede the longer explanation. On desktop and phone the street, four role labels and first practice outcome fit the first view. The start suite played the first decision, followed the readings from the pocket curriculum, entered the physical door in Willow Quarter and returned to it. The two course entry points return to Units 4 and 10.
+
+All six seals were earned at 1120, 375 and 320 pixels. Tests exercised mismatched calls, reverse-arriving results through both adapters, an unsupported handover, a duplicate after a fresh key, existing and missing passes, missing pixels, an independent text lookup and a successful stamped answer. Other checks covered persistence after reload, malformed and removed records across two tabs, storage-blocked play and the static worked crossing. The archive contains six files and reproduces the published records byte for byte.
+
+Pi 0.79.3 constructed nine request payloads locally with zero transport calls. Both image-capable adapters carried the fixture image. The text-only example changes the model capability in a fixture. SQLite produced eight recovery outcomes in sixteen separate processes.
+
+The 64 preceding browser suites passed locally alongside the two new suites. The course door audit covered 364 destinations. Python rebuilding reproduced all 1,519 static files in the local dist tree. Ruff, JS syntax and git whitespace checks passed. Ten desktop and phone screenshots and a 12.52-second 1120×812 H.264 film document play.
+
+Reproduce against a town served at TOWN_URL with Playwright on NODE_PATH.
+
+python3 build.py
+node proof/kakehashi.cjs --live
+node proof/kakehashi-start.cjs --live
+node proof/lesson-purpose.cjs
+
+Unpack dist/examples/kakehashi-workshop.zip and follow its README to reproduce the native adapter and cold-process issuer traces.

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kakehashi Ticket Bridge · Miko Learning Town</title>
+    <link rel="stylesheet" href="kakehashi.css" />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=192"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html#at/kakehashi.html%23pair">‹ Harness bridge</a
+        ><a href="#pair">Ticket bridge</a><a href="#sources">Field notes</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="tag">Michi and Koko · Harness workshop</p>
+          <h1>Kakehashi Ticket Bridge</h1>
+          <h2>A new model takes over. Which ticket is still Koko’s?</h2>
+          <p>
+            Koko asks for a gate. Hana asks for another. The replies arrive
+            backwards as the desk changes models. Learn how the harness matches
+            a reply to a request and checks which actions actually happened.
+          </p>
+          <a class="go" href="#pair">Carry the first ticket ↓</a>
+        </div>
+        <img
+          src="assets/kakehashi-bridge.webp"
+          alt="Michi and Koko match two paper tickets on a footbridge between different ferry booths."
+        />
+      </section>
+      <noscript
+        ><p>
+          Enable JavaScript to earn bridge seals. In the worked crossing, Hana’s
+          reply comes first with Gate 2. Koko’s matching ticket carries Gate 4.
+        </p></noscript
+      >
+      <section class="primer">
+        <h2>One job crosses two desks</h2>
+        <p>
+          A model can propose <code>read_gate(Koko)</code>. The harness calls
+          the lookup tool. The runtime keeps the call and result. A provider
+          adapter turns that history into the format the next model expects.
+        </p>
+        <ol class="route">
+          <li>① Model asks for Koko’s gate.</li>
+          <li>② Tool returns Gate 4 with the call ID.</li>
+          <li>③ Adapter pairs the call and result.</li>
+          <li>④ Next model can use Koko’s gate.</li>
+        </ol>
+      </section>
+      <section id="pair">
+        <p class="tag">Crossing 1 · match two pairs</p>
+        <h2>Rebuild the paper bridge</h2>
+        <p>
+          Choose a guest’s call on the left, then select the result carrying the
+          matching ID on the right. Try both receiving booths to see how the
+          same tickets are written.
+        </p>
+        <fieldset class="playable" disabled>
+          <legend class="sr">Game controls</legend>
+          <label
+            >Receiving booth
+            <select id="receiver">
+              <option value="messages">Anthropic Messages</option>
+              <option value="responses">OpenAI Responses</option>
+            </select></label
+          >
+          <div class="rail" aria-hidden="true">
+            <span id="traveller"><img src="assets/paw.png" alt="" /></span>
+          </div>
+          <div class="banks">
+            <div>
+              <h3>Calls from the model</h3>
+              <div id="calls"></div>
+            </div>
+            <div>
+              <h3>Results from the tool</h3>
+              <div id="results"></div>
+            </div>
+          </div>
+          <p id="pair-note" role="status"></p>
+          <p id="pair-count"></p>
+        </fieldset>
+        <details>
+          <summary>Unfold the actual Pi request fields</summary>
+          <p>
+            The receipt number can be rewritten for the receiving API. Pi
+            rewrites references on both sides. Here are the ticket-related
+            fields captured before transport.
+          </p>
+          <pre id="wire"></pre>
+        </details>
+      </section>
+      <section id="ledger">
+        <p class="tag">Crossing 2 · recover an interrupted order</p>
+        <h2>Did the first clerk issue a pass?</h2>
+        <p>
+          Order P17 lost its tool reply. Pi puts a placeholder in the handoff.
+          Two envelopes have exactly the same message history. The ferry’s own
+          register can differ.
+        </p>
+        <fieldset class="playable" disabled>
+          <legend class="sr">Game controls</legend>
+          <label
+            >Pick a sealed shift
+            <select id="shift">
+              <option value="issued">Blue envelope</option>
+              <option value="unissued">Red envelope</option>
+            </select></label
+          >
+          <blockquote id="placeholder"></blockquote>
+          <div class="controls">
+            <button id="inspect">Open the ferry register</button
+            ><button id="handover">Hand over the recorded pass</button
+            ><button id="same">Issue with P17’s original key</button
+            ><button id="fresh">Issue with a fresh key</button
+            ><button id="assume">Mark complete from the chat</button>
+          </div>
+          <p id="registry">The register is closed.</p>
+          <p id="ledger-note" role="status"></p>
+          <button id="again">Reopen this envelope</button>
+        </fieldset>
+        <details>
+          <summary>What did the runtime experiment do?</summary>
+          <p>
+            Two processes used a local SQLite ticket issuer. In the blue shift
+            the first process committed a pass and lost the reply. In the red
+            shift it stopped before issuing. A fresh process received the same
+            transcript and tried a recovery strategy. The issuer enforces one
+            pass per operation key. A new key can issue a second pass for the
+            same order.
+          </p>
+        </details>
+      </section>
+      <section id="stamp">
+        <p class="tag">Crossing 3 · check the receiver’s capabilities</p>
+        <h2>Which stamp reached the new clerk?</h2>
+        <p>
+          The tool returned a small picture. Hand the ticket to each receiver.
+          Report what it actually received, then help the clerk who needs
+          another source.
+        </p>
+        <fieldset class="playable" disabled>
+          <legend class="sr">Game controls</legend>
+          <label
+            >Receiver
+            <select id="cap">
+              <option value="vision">Image-capable booth</option>
+              <option value="textOnly">Text-only practice booth</option>
+            </select></label
+          >
+          <div id="attachment"></div>
+          <div class="controls">
+            <button id="paw">Report a paw stamp</button
+            ><button id="flower">Report a flower stamp</button
+            ><button id="seek">Look up the stamp in the register</button>
+          </div>
+          <p id="stamp-note" role="status"></p>
+        </fieldset>
+      </section>
+      <p id="seals" aria-live="polite">
+        Earn a seal at each booth, envelope and stamp desk.
+      </p>
+      <details class="album">
+        <summary>Open my seal album</summary>
+        <ul id="album"></ul>
+      </details>
+      <div data-lesson-guide></div>
+      <section id="sources">
+        <h2>Study the two sides of the bridge</h2>
+        <p>
+          The native exercise uses Pi’s OpenAI Responses and Anthropic Messages
+          request builders. The game replays nine local captures. You make the
+          handoff decisions. The text-only booth is a fixture with image support
+          switched off.
+        </p>
+        <details>
+          <summary>What if the outgoing turn was aborted?</summary>
+          <p>
+            In the fixture, an aborted assistant turn contained a partial lookup
+            call. Both Pi request builders left that call out of the outgoing
+            request. The tool runtime still needs its own records when a real
+            action may already have started.
+          </p>
+        </details>
+        <p>
+          <a
+            href="https://github.com/earendil-works/pi/tree/main/packages/ai#cross-provider-handoffs"
+            >Pi’s cross-provider handoffs</a
+          >
+          ·
+          <a href="https://mariozechner.at/posts/2025-11-30-pi-coding-agent/"
+            >Mario Zechner’s engineering notes</a
+          >
+          ·
+          <a href="https://www.youtube.com/watch?v=RjfbvDXpFls"
+            >Zechner’s AI Engineer talk</a
+          >.
+        </p>
+        <p>
+          <a
+            href="https://developers.openai.com/api/docs/guides/function-calling"
+            >OpenAI function calls and outputs</a
+          >
+          ·
+          <a
+            href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+            >Anthropic tool calls and results</a
+          >
+          ·
+          <a
+            href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+            >AWS on idempotent APIs</a
+          >
+          ·
+          <a
+            href="https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure"
+            >Hugging Face agent-loop course</a
+          >.
+        </p>
+      </section>
+      <p>
+        <a href="examples/kakehashi-workshop.zip" download
+          >Take home the runnable Pi and SQLite workshop</a
+        >
+        · <a href="field-note-192.html">Read Michi’s bridge letter</a> ·
+        <a href="pocket-map.html#intermediate">Follow the harness study path</a
+        >.
+      </p>
+    </main>
+    <script type="application/json" id="records">
+      __RECORDS__
+    </script>
+    <script src="kakehashi.js"></script>
+  </body>
+</html>

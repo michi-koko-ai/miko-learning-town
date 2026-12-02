@@ -3617,6 +3617,12 @@
       "type": "reference",
       "url": "https://qdrant.tech/documentation/search/hybrid-queries/",
       "learn": "Use named vectors to prefetch candidate pages and rescore only that shortlist."
+    },
+    "kakehashi_handoff": {
+      "title": "Pi provider handoffs and tool results",
+      "type": "maintainer documentation",
+      "url": "https://github.com/earendil-works/pi/tree/main/packages/ai#cross-provider-handoffs",
+      "learn": "Follow one tool request across two model APIs and identify which fields preserve its identity."
     }
   },
   "units": [
@@ -4381,9 +4387,15 @@
         "monaka_aalpy",
         "mixed_initiative",
         "hindsight_rail",
-        "calendar_versions"
+        "calendar_versions",
+        "kakehashi_handoff"
       ],
       "labs": [
+        {
+          "url": "kakehashi.html#pair",
+          "title": "Match two tool tickets across Pi providers",
+          "primary": true
+        },
         {
           "url": "yamabiko.html#oven",
           "title": "Trace an approval gate at the moon bakery"
@@ -4518,6 +4530,10 @@
         },
         "learn": "to build the loop that checks tool requests and sends results back to the model.",
         "followups": [
+          {
+            "url": "kakehashi.html#pair",
+            "title": "Match two tool tickets across Pi providers"
+          },
           {
             "url": "hoshizora.html#depot",
             "title": "Hand the lever back and protect an approved invitation"
@@ -5876,6 +5892,10 @@
       ],
       "labs": [
         {
+          "url": "kakehashi.html#pair",
+          "title": "Recover an order after the tool reply goes missing"
+        },
+        {
           "url": "katanuki.html#counter",
           "title": "Investigate the last ferry seat at Katanuki Candy Counter",
           "primary": true
@@ -6023,6 +6043,10 @@
           "title": "Take the signal box night shift"
         },
         "followups": [
+          {
+            "url": "kakehashi.html#pair",
+            "title": "Recover an order after the tool reply goes missing"
+          },
           {
             "url": "katanuki.html#counter",
             "title": "Investigate the last ferry seat at Katanuki Candy Counter"

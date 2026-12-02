@@ -211,7 +211,13 @@ press_room = (press / 'room.template.html').read_text().replace('__NIGHT__', (pr
 press_data = json.loads((DIST / 'examples/irodori/study.json').read_text())
 (DIST / 'irodori.html').write_text(press_room.replace('__STUDY__', json.dumps(press_data, ensure_ascii=False).replace('<', r'\u003c')))
 
-for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon', 'irodori'):
+bridge = DIST / 'examples/kakehashi'
+bridge_records = {name: json.loads((bridge / (name + '.json')).read_text()) for name in ('capture', 'ledger')}
+bridge_records['register'] = {'ticket': 'P17', 'mark': 'paw'}
+bridge_room = (ROOT / 'src/kakehashi/room.template.html').read_text()
+(DIST / 'kakehashi.html').write_text(bridge_room.replace('__RECORDS__', json.dumps(bridge_records, ensure_ascii=False).replace('<', r'\u003c')))
+
+for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon', 'irodori', 'kakehashi'):
     with zipfile.ZipFile(DIST / 'examples' / (workshop + '-workshop.zip'), 'w') as archive:
         workshop_root = DIST / 'examples' / workshop
         for source in sorted(workshop_root.rglob('*')):

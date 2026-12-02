@@ -1,0 +1,358 @@
+{
+  "version": "0.79.3",
+  "models": [
+    "gpt-5-mini",
+    "claude-sonnet-4-5"
+  ],
+  "sourceIds": {
+    "plum": "call_plum|fc_plum",
+    "crane": "call_crane|fc_crane",
+    "issue": "call_issue|fc_issue"
+  },
+  "runs": {
+    "paired": {
+      "responses": {
+        "calls": [
+          {
+            "id": "call_plum",
+            "name": "read_gate",
+            "args": {
+              "guest": "Koko"
+            }
+          },
+          {
+            "id": "call_crane",
+            "name": "read_gate",
+            "args": {
+              "guest": "Hana"
+            }
+          }
+        ],
+        "results": [
+          {
+            "id": "call_crane",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gate 2"
+              }
+            ]
+          },
+          {
+            "id": "call_plum",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gate 4"
+              }
+            ]
+          }
+        ],
+        "wire": [
+          {
+            "type": "function_call",
+            "call_id": "call_plum",
+            "name": "read_gate",
+            "arguments": "{\"guest\":\"Koko\"}"
+          },
+          {
+            "type": "function_call",
+            "call_id": "call_crane",
+            "name": "read_gate",
+            "arguments": "{\"guest\":\"Hana\"}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call_crane",
+            "output": "Gate 2"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call_plum",
+            "output": "Gate 4"
+          }
+        ]
+      },
+      "messages": {
+        "calls": [
+          {
+            "id": "call_plum_fc_plum",
+            "name": "read_gate",
+            "args": {
+              "guest": "Koko"
+            }
+          },
+          {
+            "id": "call_crane_fc_crane",
+            "name": "read_gate",
+            "args": {
+              "guest": "Hana"
+            }
+          }
+        ],
+        "results": [
+          {
+            "id": "call_crane_fc_crane",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gate 2"
+              }
+            ],
+            "error": false
+          },
+          {
+            "id": "call_plum_fc_plum",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gate 4"
+              }
+            ],
+            "error": false
+          }
+        ],
+        "wire": [
+          {
+            "role": "assistant",
+            "type": "tool_use",
+            "id": "call_plum_fc_plum",
+            "name": "read_gate",
+            "input": {
+              "guest": "Koko"
+            }
+          },
+          {
+            "role": "assistant",
+            "type": "tool_use",
+            "id": "call_crane_fc_crane",
+            "name": "read_gate",
+            "input": {
+              "guest": "Hana"
+            }
+          },
+          {
+            "role": "user",
+            "type": "tool_result",
+            "tool_use_id": "call_crane_fc_crane",
+            "is_error": false,
+            "content": "Gate 2"
+          },
+          {
+            "role": "user",
+            "type": "tool_result",
+            "tool_use_id": "call_plum_fc_plum",
+            "is_error": false,
+            "content": "Gate 4"
+          }
+        ]
+      }
+    },
+    "missing": {
+      "responses": {
+        "calls": [
+          {
+            "id": "call_issue",
+            "name": "issue_pass",
+            "args": {
+              "order": "P17"
+            }
+          }
+        ],
+        "results": [
+          {
+            "id": "call_issue",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "No result provided"
+              }
+            ]
+          }
+        ],
+        "wire": [
+          {
+            "type": "function_call",
+            "call_id": "call_issue",
+            "name": "issue_pass",
+            "arguments": "{\"order\":\"P17\"}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call_issue",
+            "output": "No result provided"
+          }
+        ]
+      },
+      "messages": {
+        "calls": [
+          {
+            "id": "call_issue_fc_issue",
+            "name": "issue_pass",
+            "args": {
+              "order": "P17"
+            }
+          }
+        ],
+        "results": [
+          {
+            "id": "call_issue_fc_issue",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "No result provided"
+              }
+            ],
+            "error": true
+          }
+        ],
+        "wire": [
+          {
+            "role": "assistant",
+            "type": "tool_use",
+            "id": "call_issue_fc_issue",
+            "name": "issue_pass",
+            "input": {
+              "order": "P17"
+            }
+          },
+          {
+            "role": "user",
+            "type": "tool_result",
+            "tool_use_id": "call_issue_fc_issue",
+            "is_error": true,
+            "content": "No result provided"
+          }
+        ]
+      }
+    },
+    "picture": {
+      "responses": {
+        "calls": [
+          {
+            "id": "call_plum",
+            "name": "read_stamp",
+            "args": {}
+          }
+        ],
+        "results": [
+          {
+            "id": "call_plum",
+            "blocks": [
+              {
+                "type": "image"
+              }
+            ]
+          }
+        ],
+        "wire": [
+          {
+            "type": "function_call",
+            "call_id": "call_plum",
+            "name": "read_stamp",
+            "arguments": "{}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call_plum",
+            "output": [
+              "input_image"
+            ]
+          }
+        ]
+      },
+      "messages": {
+        "calls": [
+          {
+            "id": "call_plum_fc_plum",
+            "name": "read_stamp",
+            "args": {}
+          }
+        ],
+        "results": [
+          {
+            "id": "call_plum_fc_plum",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "(see attached image)"
+              },
+              {
+                "type": "image"
+              }
+            ],
+            "error": false
+          }
+        ],
+        "wire": [
+          {
+            "role": "assistant",
+            "type": "tool_use",
+            "id": "call_plum_fc_plum",
+            "name": "read_stamp",
+            "input": {}
+          },
+          {
+            "role": "user",
+            "type": "tool_result",
+            "tool_use_id": "call_plum_fc_plum",
+            "is_error": false,
+            "content": [
+              "(see attached image)",
+              "image"
+            ]
+          }
+        ]
+      },
+      "textOnly": {
+        "calls": [
+          {
+            "id": "call_plum_fc_plum",
+            "name": "read_stamp",
+            "args": {}
+          }
+        ],
+        "results": [
+          {
+            "id": "call_plum_fc_plum",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "(tool image omitted: model does not support images)"
+              }
+            ],
+            "error": false
+          }
+        ],
+        "wire": [
+          {
+            "role": "assistant",
+            "type": "tool_use",
+            "id": "call_plum_fc_plum",
+            "name": "read_stamp",
+            "input": {}
+          },
+          {
+            "role": "user",
+            "type": "tool_result",
+            "tool_use_id": "call_plum_fc_plum",
+            "is_error": false,
+            "content": "(tool image omitted: model does not support images)"
+          }
+        ]
+      }
+    },
+    "aborted": {
+      "responses": {
+        "calls": [],
+        "results": [],
+        "wire": []
+      },
+      "messages": {
+        "calls": [],
+        "results": [],
+        "wire": []
+      }
+    }
+  }
+}

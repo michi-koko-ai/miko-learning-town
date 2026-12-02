@@ -3347,5 +3347,14 @@
     "goal": "Build a shortlist, rank the pages on it and show which setting changes a guest’s answer.",
     "mechanism": "Compressed search cards order the shelf. The second pass uses the full page vectors only for the pages on the cart. The harness checks the named row before it answers.",
     "example": "The pocket plate puts Bloom fourth. Three pages leave the answer on the shelf. With four, the second pass selects Bloom and Fox’s departure reads 19:10."
+  },
+  "kakehashi.html#pair": {
+    "name": "Kakehashi Ticket Bridge",
+    "area": "Kakehashi Ticket Bridge",
+    "level": 1,
+    "problem": "Two replies arrive backwards as Koko’s job moves to another model. Which gate is hers?",
+    "goal": "Match tool results to their calls, then recover a missing receipt from the ticket issuer.",
+    "mechanism": "The harness adapts both sides of each call to the receiving API. The runtime can check the original issuer or reuse a stable operation key after a lost reply.",
+    "example": "Hana’s result arrives first with Gate 2. Koko’s matching ticket says Gate 4. Both Pi adapters preserve those pairs."
   }
 }
