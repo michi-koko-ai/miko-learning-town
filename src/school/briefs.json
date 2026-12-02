@@ -2661,5 +2661,23 @@
     "problem": "Two controllers can earn eight bells with different numbers of high-level selections, and one skill can take four or six steps.",
     "mechanism": "Run eight matched corridors per controller. Count decisions and primitive moves separately, then back up each reward over its actual duration.",
     "example": "On the wet four-stone route a single Weather Reader selection takes six steps. With step reward −1, discount 0.8 and continuation value 16, its return at launch is 0.505024."
+  },
+  "twinveil.html#pocket": {
+    "name": "Firefly Noren Inn",
+    "area": "Firefly Noren Inn",
+    "level": 0,
+    "goal": "Explain why a controller needs one earlier observation",
+    "problem": "Michi waits behind one of two matching curtains. A lantern at the entrance is the only reliable sign.",
+    "mechanism": "Wire a pocket rule, carry Koko across three mats and predict which curtain she will open from the memory she kept.",
+    "example": "A right flash vanishes on the quiet mats. An empty pocket opens left at every fork. A saved right slip sends Koko to Michi."
+  },
+  "twinveil.html#ledger": {
+    "name": "Firefly Guest Ledger",
+    "area": "Firefly Noren Inn",
+    "level": 3,
+    "goal": "Combine a prior with noisy observations and evaluate outcomes by hidden room",
+    "problem": "Three lights can disagree, and festival guests visit the two rooms at different rates.",
+    "mechanism": "Choose an observation rule and forecast the door for the same three flashes. Enumerate the weighted outcomes under both booking registers.",
+    "example": "With seven left bookings per right one, right → left → right yields 7 to 3 odds for left. Under equal bookings those same flashes favor right."
   }
 }

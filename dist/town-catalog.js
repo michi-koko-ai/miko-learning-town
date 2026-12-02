@@ -1503,7 +1503,7 @@ const TramBook = {
       x: 83,
       y: 82,
       angle: 43,
-      pages: ['geta', 'midway', 'trials', 'ticket', 'observatory', 'reward', 'flight', 'lantern', 'dome', 'kite', 'forge', 'ink', 'moonvault', 'mochi', 'yukimi', 'mistbridge', 'guild', 'minamo', 'nekomata'],
+      pages: ['twinveil', 'geta', 'midway', 'trials', 'ticket', 'observatory', 'reward', 'flight', 'lantern', 'dome', 'kite', 'forge', 'ink', 'moonvault', 'mochi', 'yukimi', 'mistbridge', 'guild', 'minamo', 'nekomata'],
     },
     plaza: {
       name: 'Pawprint Plaza',
@@ -5471,6 +5471,10 @@ const TownTrail = (() => {
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
     add('Michi’s Request Counter', 'Choose an action from a parcel scan, ferry notice or test receipt', 'First Agent School', 0,
       ['Foundations', 'Harnesses'], 'school.html#commission/support', () => raw('miko-school-commission-v1/support')?.stamps?.filter(Boolean).length === 2);
+    add('Firefly Noren Inn', 'Carry a clue past two identical curtains', 'Firefly Noren Inn', 0,
+      ['Foundations', 'Memory'], 'twinveil.html#pocket', () => has(raw('miko-twinveil-v1')?.seals, 0));
+    add('Firefly Guest Ledger', 'Update a belief and test a memory policy against every guest roll', 'Firefly Noren Inn', 3,
+      ['Memory', 'Evaluation'], 'twinveil.html#ledger', () => has(raw('miko-twinveil-v1')?.seals, 2));
     add('Wind-up Geta Dungeon', 'Start a reusable skill, read the fork and return control', 'Wind-up Geta Dungeon', 0,
       ['Foundations', 'Planning'], 'geta.html#gate', () => has(raw('miko-geta-v1')?.seals, 0));
     add('Moonbell Duration Ledger', 'Measure skills with variable durations on paired corridors', 'Wind-up Geta Dungeon', 3,

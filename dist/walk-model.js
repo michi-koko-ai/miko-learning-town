@@ -176,6 +176,8 @@ const WalkTown = (() => {
     'origami.html#pier': 'Chat templates and reply boundaries',
     'dojo.html#mat': 'Learning a model’s action policy from demonstrations',
     'school.html#commission/support': 'What can I tell Koko from this tool receipt?',
+    'twinveil.html#pocket': 'What must Koko remember when both doors look alike?',
+    'twinveil.html#ledger': 'How much should the guest register change the next move?',
     'geta.html#gate': 'When can an agent hand several steps to one skill?',
     'geta.html#ledger': 'How long did one skill really run?',
     'daruma.html#dojo': 'What happens to an old route after the reader learns a new one?',

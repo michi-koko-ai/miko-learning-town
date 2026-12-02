@@ -414,5 +414,9 @@
   "geta.html": {
     "problem": "A reusable agent skill can run for several tool calls before the supervisor gets another decision.",
     "transfer": "State what permits the skill to start, what evidence guides every internal action and what returns control. Record primitive costs and duration across the whole skill."
+  },
+  "twinveil.html": {
+    "problem": "A later tool result can omit an earlier fact, and some observations are noisy.",
+    "transfer": "Keep the information a later decision requires in per-order state. When clues are unreliable, identify the prior, their reliability and whether they share a source before combining them."
   }
 }

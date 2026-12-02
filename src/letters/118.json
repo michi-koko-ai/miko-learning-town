@@ -1,0 +1,25 @@
+{
+  "example": "Two identical curtains, three fireflies, and two different bookings. Watch the same observations change meaning with the guest register.",
+  "stages": [
+    {
+      "label": "Start with bookings",
+      "detail": "Seven guests use the left room for every one on the right. Left-to-right odds begin at 7 to 1."
+    },
+    {
+      "label": "See a right flash",
+      "detail": "A flash is three times as likely to point toward the occupied room. Odds become 7 to 3."
+    },
+    {
+      "label": "See a left flash",
+      "detail": "Independent evidence in the opposite direction restores 7 to 1."
+    },
+    {
+      "label": "See a final right flash",
+      "detail": "The posterior odds are 7 to 3. A controller maximizing the chance of finding this guest opens left."
+    },
+    {
+      "label": "Check both groups",
+      "detail": "Across all festival rolls this rule finds 441 of 448 left-room guests and 27 of 64 right-room guests. One plausible forecast can still miss."
+    }
+  ]
+}

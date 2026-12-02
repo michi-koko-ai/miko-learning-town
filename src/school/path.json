@@ -1835,6 +1835,30 @@
       "type": "video",
       "url": "https://www.youtube.com/watch?v=qxvk9DBboI0",
       "learn": "Identify a subtask with several physical actions. Describe what the parent controller needs to observe when that subtask returns."
+    },
+    "noren_bakker": {
+      "title": "Bram Bakker · Reinforcement Learning with Long Short-Term Memory",
+      "type": "research paper",
+      "url": "https://papers.neurips.cc/paper_files/paper/2001/file/a38b16173474ba8b1a95bcbc30d3b8a5-Paper.pdf",
+      "learn": "Read the T-maze experiment. Identify which observation a memoryless controller loses before the junction."
+    },
+    "noren_pomdp": {
+      "title": "Kaelbling, Littman and Cassandra · Planning and acting in partially observable stochastic domains",
+      "type": "research paper",
+      "url": "https://cs.brown.edu/courses/csci2951-k/papers/kaelbling98.pdf",
+      "learn": "Use the belief state to distinguish the hidden room from the observed flash."
+    },
+    "noren_berkeley": {
+      "title": "Berkeley CS 188 · POMDP review",
+      "type": "course lesson",
+      "url": "https://inst.eecs.berkeley.edu/~cs188/archive/sp25/assets/lectures/cs188-sp25-lec28.pdf#page=117",
+      "learn": "Trace the observation and belief arrows. Change only the starting booking distribution."
+    },
+    "noren_stanford": {
+      "title": "Stanford CS229 · Lecture 20 on partial observability",
+      "type": "video",
+      "url": "https://see.stanford.edu/Course/CS229/51",
+      "learn": "Start at 4:13 and name a condition that is hidden from the agent at the fork."
     }
   },
   "units": [
@@ -1913,7 +1937,9 @@
         "inner_monologue",
         "inner_monologue_video",
         "geta_options",
-        "geta_berkeley"
+        "geta_berkeley",
+        "noren_bakker",
+        "noren_stanford"
       ],
       "labs": [
         {
@@ -1979,6 +2005,10 @@
         {
           "url": "geta.html#gate",
           "title": "Wind a multi-step skill and outwit the rain sprite"
+        },
+        {
+          "url": "twinveil.html#pocket",
+          "title": "Carry a clue through the matching curtains at Firefly Noren Inn"
         }
       ],
       "reading": {
@@ -2429,7 +2459,9 @@
         "bloom_redis",
         "emaki_qa",
         "emaki_video",
-        "emaki_model"
+        "emaki_model",
+        "noren_bakker",
+        "noren_stanford"
       ],
       "labs": [
         {
@@ -2483,6 +2515,10 @@
         {
           "url": "emaki.html#bench",
           "title": "Bind one model input and inspect its source spans"
+        },
+        {
+          "url": "twinveil.html#pocket",
+          "title": "Carry a clue through the matching curtains at Firefly Noren Inn"
         }
       ],
       "reading": {
@@ -2564,7 +2600,10 @@
         "inner_monologue_video",
         "geta_options",
         "geta_berkeley",
-        "geta_robot"
+        "geta_robot",
+        "noren_pomdp",
+        "noren_berkeley",
+        "noren_stanford"
       ],
       "reading": {
         "source": "react",
@@ -2591,6 +2630,10 @@
         {
           "url": "geta.html#gate",
           "title": "Wind a multi-step skill and outwit the rain sprite"
+        },
+        {
+          "url": "twinveil.html#ledger",
+          "title": "Audit noisy fireflies against the guest register"
         }
       ],
       "electives": [
@@ -3414,7 +3457,10 @@
         "daruma_uci",
         "geta_options",
         "geta_berkeley",
-        "geta_critic"
+        "geta_critic",
+        "noren_pomdp",
+        "noren_berkeley",
+        "noren_stanford"
       ],
       "labs": [
         {
@@ -3448,6 +3494,10 @@
         {
           "url": "geta.html#ledger",
           "title": "Audit eight variable-duration dungeon crossings"
+        },
+        {
+          "url": "twinveil.html#ledger",
+          "title": "Audit noisy fireflies against the guest register"
         }
       ],
       "reading": {
