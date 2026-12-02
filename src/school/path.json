@@ -2873,6 +2873,42 @@
       "type": "implementation",
       "url": "https://github.com/earendil-works/pi/blob/6f29450e1339b37582796775749de3957936cd8d/packages/ai/src/providers/openai-responses-shared.ts",
       "learn": "Distinguish the item ID from the call ID used on a function result."
+    },
+    "yomichi_def": {
+      "title": "Multi-Agent Pathfinding · Definitions, Variants, and Benchmarks",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/1906.08291",
+      "learn": "Specify tile and swap conflicts, wait actions, goal occupancy and the cost objective before comparing two routes."
+    },
+    "yomichi_cbs": {
+      "title": "Conflict-based search for optimal multi-agent pathfinding",
+      "type": "research paper",
+      "url": "https://doi.org/10.1016/j.artint.2014.11.006",
+      "learn": "Follow a high-level constraint split and identify which individual path each child recomputes."
+    },
+    "yomichi_coop": {
+      "title": "Cooperative Pathfinding · David Silver",
+      "type": "research paper",
+      "url": "https://ocs.aaai.org/Papers/AIIDE/2005/AIIDE05-020.pdf",
+      "learn": "Use a reservation table to explain why pinning the shortest first path can strand a follower."
+    },
+    "yomichi_course": {
+      "title": "Multi-Agent Path Finding · Hönig, Li and Koenig",
+      "type": "course project",
+      "url": "https://idm-lab.org/project-p/project-content.html",
+      "learn": "Compare space-time search, prioritized planning and conflict-based search on the same crossing."
+    },
+    "yomichi_solver": {
+      "title": "w9-pathfinding · Conflict-based search",
+      "type": "official documentation",
+      "url": "https://w9-pathfinding.readthedocs.io/stable/mapf/CBS.html",
+      "learn": "Recheck the custom board with edge collisions enabled, an explicit time horizon and the shutter as a reservation."
+    },
+    "yomichi_timing": {
+      "title": "WinkTPG · Executing multi-agent paths under timing uncertainty",
+      "type": "research talk",
+      "url": "https://www.ri.cmu.edu/event/winktpg-an-execution-framework-for-multi-agent-path-finding-using-temporal-reasoning/",
+      "learn": "After timing the cavern, name an observation a real executor needs if one agent arrives late."
     }
   },
   "units": [
@@ -3874,7 +3910,9 @@
         "onigiri_text",
         "onigiri_edin",
         "onigiri_strips",
-        "onigiri_llmp"
+        "onigiri_llmp",
+        "yomichi_def",
+        "yomichi_cbs"
       ],
       "reading": {
         "source": "react",
@@ -3882,6 +3920,11 @@
       },
       "question": "When should a helper change its plan or ask for help?",
       "labs": [
+        {
+          "url": "yomichi.html#cavern",
+          "title": "Replan a crossing after the bay closes",
+          "primary": false
+        },
         {
           "url": "mistbridge.html#gate",
           "title": "Draw a two-clue delivery policy at Mistbell Bridge"
@@ -4291,9 +4334,20 @@
         "flume_video",
         "flume_ray",
         "flume_claude",
-        "tea_openai_fn"
+        "tea_openai_fn",
+        "yomichi_def",
+        "yomichi_cbs",
+        "yomichi_coop",
+        "yomichi_course",
+        "yomichi_solver",
+        "yomichi_timing"
       ],
       "labs": [
+        {
+          "url": "yomichi.html#cavern",
+          "title": "Guide two cats through Yomichi Lantern Cavern",
+          "primary": true
+        },
         {
           "url": "trio.html#stage",
           "title": "Conduct three parallel workers at Orchard Lantern Trio"
@@ -4369,7 +4423,11 @@
         "case": "Will three scouts finish the orchard job sooner?",
         "game": "trio.html#stage",
         "check": "Give each worker a task, join the replies and measure the run.",
-        "learn": "to split independent work among agents and check the combined result."
+        "learn": "to split independent work among agents and check the combined result.",
+        "followup": {
+          "url": "yomichi.html#cavern",
+          "title": "Play the three-floor dungeon · coordinate two cats on one bridge"
+        }
       }
     },
     {

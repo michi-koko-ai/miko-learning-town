@@ -1,0 +1,21 @@
+{
+  "example": "Michi and Koko need to swap exits on a one-lane bridge. Walk through a four-bell joint schedule.",
+  "stages": [
+    {
+      "label": "Bell 1 · Michi enters",
+      "detail": "Michi moves A to B. Koko waits at C. Two cats heading to B would collide."
+    },
+    {
+      "label": "Bell 2 · Step aside",
+      "detail": "Michi enters the bay D. Koko follows from C into the vacated B."
+    },
+    {
+      "label": "Bell 3 · Koko arrives",
+      "detail": "Koko leaves B for A. Michi returns from D to B."
+    },
+    {
+      "label": "Bell 4 · Both home",
+      "detail": "Michi moves B to C. Koko stays at A. Their arrival sum is three plus four, or seven."
+    }
+  ]
+}

@@ -3020,5 +3020,15 @@
     "mechanism": "Attach a tray reader, give the harness a read-only request, save the observation at shift change and use it to answer the guest.",
     "example": "Two plum buns at two coins each fit Koko’s purse. Three peach buns at four coins each require asking before raising the budget.",
     "transfer": "A shop assistant can read current stock, check a customer’s limit and answer from the actual inventory record."
+  },
+  "yomichi.html#cavern": {
+    "name": "Yomichi Lantern Cavern",
+    "area": "Canal Works",
+    "level": 2,
+    "goal": "Coordinate two agents on a shared bridge and explain how conflict-based search repairs their individual routes.",
+    "problem": "Michi and Koko each find a short crossing, but the two plans want the same plank on the same bell.",
+    "mechanism": "Pick both moves before ringing the bell. Try reserving one route first, then branch on the first tile conflict or head-on swap.",
+    "example": "Michi goes A–B–D–B–C while Koko goes C–C–B–A and stays home. They arrive in four and three bells for a total of seven.",
+    "transfer": "Delivery robots share narrow aisles. Agent workers can similarly reserve a test machine across overlapping run schedules."
   }
 }

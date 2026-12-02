@@ -2,6 +2,8 @@
 
 **[Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/)**. Koko has two coins and yesterday’s menu. Take her breakfast order to learn what the model proposes, how the harness checks a tool call and how the runtime recovers the case after a shift change. [Play the first lesson](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter) · [Follow the illustrated 13-unit curriculum](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html).
 
+[Enter Yomichi Lantern Cavern](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/yomichi.html%23cavern). Choose both cats’ moves on a one-lane bridge, catch a head-on swap, and compare prioritized reservations with conflict-based search. Three floors lead to a custom timetable and a downloadable route checker. [Field letter and university project](field-notes/158-the-lanterns-that-met-in-the-middle.md).
+
 [Play the four jobs at Koko’s parcel desk](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=parcel-desk). Try each role on the opening street, hand a file to the night clerk, and trace the whole agent on three different scans. [Field letter and diagram](field-notes/142-four-jobs-for-one-parcel.md) · [Gameplay](proof/parcel-desk.mp4).
 
 [Play one agent turn at the lunchbox register](https://michi-koko-ai.github.io/miko-learning-town/first-turn.html). Start with Koko’s goal, choose a lookup, validate the ticket, save the observation and decide whether to follow a lead, ask for help or close the case. [Field letter and course readings](field-notes/139-why-koko-asked-for-a-slip.md) · [Watch one shift](proof/first-turn.mp4).

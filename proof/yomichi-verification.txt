@@ -1,0 +1,26 @@
+Yomichi Lantern Cavern · 2026-12-02
+
+The goal is to coordinate two agents on a one-lane bridge. The three floors teach one-tile conflicts, opposite-edge swaps, prioritized reservations, conflict-based search and a timed bay closure. Unit 8 is the primary placement and Unit 6 links the planning practice.
+
+Local checks
+python3 build.py
+PASS all 21 changed public files had identical SHA-256 hashes on a repeated build.
+python3 proof/quality.py
+PASS 24 original quests, 58 rounds, six districts, six mechanics, embedded curriculum, local assets and letter targets.
+python3 proof/school-python.py and node proof/school-engine.cjs
+PASS stock scenarios, tool boundaries, runtime replay and Python process recovery.
+PASS Prettier, Node syntax and Ruff checks on the new implementation and proofs.
+YOMICHI_PYTHON=/path/to/venv/bin/python node proof/yomichi-engine.mjs
+PASS three floors and 20 workshop settings. The browser planner matched both independent joint-state enumeration and w9-pathfinding 0.1.3 on feasibility and optimal arrival sum. Eighteen of the 23 settings had a route within their deadline. The three floor optima are 4, 7 and 9 arrival bells with first joint finishes at bells 2, 4 and 5. Tests cover unchanged sibling paths, directed-edge and vertex conflicts, priority order and the bell-two shutter. Both downloadable checkers rejected a swapped move and accepted a slower legal route. The Python checker priced that route at 9 against the optimum of 7.
+The verifier uses a four-neighbor grid with edge_collision enabled, unit-cost waits and a reserved bay when specified. Node reads the user’s actual route. The Python verifier also invokes the independent solver.
+
+Browser acceptance
+TOWN_URL=http://127.0.0.1:8329/ YOMICHI_PYTHON=/path/to/venv/bin/python node proof/yomichi.cjs
+PASS 1120 × 820 keyboard and 375 × 812 touch. Both entered from a fresh town visit and the curriculum, picked both illustrated cat sprites, completed three floors, compared priority orders, caught a tile conflict and an edge swap, rewound a bell, compared two real search branches, and read the optimal candidate. Both hit the closed bay, restored a saved shift and earned the three rewards. The workshop rejected a four-bell prediction and replayed the feasible five-bell solution in a time–space diagram.
+PASS both players downloaded the JavaScript and Python tools, a manually played mirror crossing, a no-route experiment and a solved custom experiment. Node and the independent Python solver replayed the receipts. Course links, field letter and return to the same street worked with no first-party HTTP or page errors on the completed new flows.
+PASS existing suites for 330 lesson entrances, 78 core study stops, streets, parcel desk, first look, first turn, the breakfast counter and Tegami.
+Ten screenshots and an H.264 desktop walkthrough accompany this report. The movement rule permits following a vacated tile and rejects head-on swaps. The bay closure and perfectly synchronized bells are classroom assumptions.
+
+Artwork
+Built-in image generation produced the original background at dist/assets/yomichi-cavern.webp. Existing town sprites supply the two selectable cats. The art prompt was:
+A wide 3:2 hand-painted Japanese anime adventure background for Yomichi Lantern Cavern, a cozy small dungeon in a magical cat town. In a cool indigo limestone grotto, a one-cat-wide golden wooden footbridge stretches from left to right across luminous jade water, and a small waiting alcove with a solitary paper lantern branches off the midpoint towards the rear. Straight-on high three-quarter view, footbridge running horizontally around the middle-lower half of the frame. Amber and plum lanterns mark the two exits, a single round shy lavender cave spirit with two little ears peers down from the far upper right ledge. Delicate ink edges, jewel-toned painted shadows, luminous reflected details, warmly lit cream stone, a few fireflies. Clear silhouette, scene fills frame, suitable for putting interactive character sprites and destination labels over it. No lettering, no words, no diagram lines, no interface, no large foreground characters.
