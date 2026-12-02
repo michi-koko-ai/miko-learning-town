@@ -1,0 +1,10 @@
+Kagaribi Lantern Steps • episode 141
+
+Local acceptance
+python3 build.py and python3 proof/quality.py passed. git diff --check passed.
+node proof/kagaribi-engine.mjs passed the independent integer oracle for all 14 leaves, 28 width/hint combinations and every kept or cut row, 226 reachable frontier states and 40 valid upper-bound certificates. Tests also cover editable gate probabilities, the variable-length counterexample, matched and forged tags, and replay of an earlier dispatch.
+The native module runs without dependencies and offers a scoring summary plus narrow, guided and wide courier rehearsals.
+proof/kagaribi.cjs passed at 1120 and 375 pixels. Both players walked to the correct door, lit the map, made mistakes, recovered and earned a Night Compass. Checks include no-match and delivered rehearsals, browser storage after reload, one receipt under retry, the equivalent native download and the field letter diagram.
+proof/kasuri.cjs passed on desktop and phone, including the route from the graduated loom studio to the lantern district and back to the saved brooch.
+proof/first-look.cjs, proof/school.cjs and proof/streets.cjs passed. The full door survey opened all 314 destinations and checked the purpose, example, study-unit links and return ticket.
+Sixteen desktop and phone screenshots and a 23.72-second 1120×820 H.264 demo accompany these tests. The opening street, lantern map, stopping certificate and phone courier trace were visually inspected.

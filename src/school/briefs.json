@@ -2860,5 +2860,15 @@
     "mechanism": "Train two small factor matrices on action examples, add their correction to the base scores and use the harness to read a current register. Pin each serving request to its adapter.",
     "example": "The base gives [3, 0] to reply and lookup. After 16 passes the adapter gives about [1.356, 1.644], so the agent proposes a lookup. The register supplies the keeper for this day.",
     "transfer": "A support model can learn to propose a tracking lookup for missing parcels while the tool supplies live shipping facts. A serving system can route each shop to its own adapter on a shared base."
+  },
+  "kagaribi.html#steps": {
+    "name": "Kagaribi Lantern Steps",
+    "area": "Kagaribi Lantern Steps",
+    "level": 1,
+    "goal": "Track which candidate plans survive a beam and verify the selected result before dispatch.",
+    "problem": "The model’s favorite route leads to a locker bearing a crane seal, but Koko also needs ticket K17.",
+    "mechanism": "Multiply conditional scores along each route, compare children across parents and keep a bounded frontier. Inspect terminal tags before writing a delivery receipt.",
+    "example": "Two lanterns keep the ferry locker at 21.06% but its tag says K71. Four lanterns also keep the attic chest at 14.553%, where both K17 and the crane seal match.",
+    "transfer": "A planning agent can keep alternative itineraries, use observations to prioritize them and authorize a booking only after the selected itinerary satisfies the user’s request."
   }
 }

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#252839" />
+    <title>Kagaribi Lantern Steps · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="kagaribi.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=141"></script>
+    <script defer src="school-brief.js?v=130b"></script>
+    <script defer src="course-ticket.js?v=139"></script>
+    <script type="module" src="kagaribi.mjs?v=141"></script>
+  </head>
+  <body>
+    <a class="skip" href="#landing">Skip to the lanterns</a>
+    <header>
+      <nav aria-label="Town navigation">
+        <a href="walk.html">🐾 Town streets</a
+        ><a href="school.html#unit/route-06" data-study-return
+          >Planning course</a
+        ><a href="field-note-141.html">Field letter</a>
+      </nav>
+    </header>
+    <main id="steps">
+      <section class="scene">
+        <img
+          src="assets/kagaribi-steps.webp"
+          width="1080"
+          height="720"
+          alt="Michi and Koko at lantern-lit stairs overlooking the flower market, ferry pier and tiled rooftops."
+        />
+        <div>
+          <p class="eyebrow">Willow Quarter · Lantern dungeon</p>
+          <h1>Kagaribi Lantern Steps</h1>
+          <p>
+            Koko is collecting parcel K17. Its seal is a crane. The village
+            model favors the ferry trail, but the ferry serves many guests.
+          </p>
+          <p>
+            <b>You’ll learn</b> how an agent keeps several possible plans, what
+            it loses when it drops a trail, and how to verify a parcel before
+            sending it.
+          </p>
+          <button id="start" class="gold" disabled>Lighting the gate…</button>
+        </div>
+      </section>
+      <section id="landing" aria-labelledby="title">
+        <div class="sill"></div>
+        <div class="inside">
+          <p class="eyebrow" id="stage">First climb · One lantern</p>
+          <h2 id="title" tabindex="-1">Follow the brightest trail</h2>
+          <p id="goal">
+            Choose a route at each landing. One lantern can keep only one
+            unfinished plan.
+          </p>
+          <div
+            id="trail-map"
+            class="trail-map"
+            aria-label="Three district trails"
+          >
+            <svg
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path data-road="market" d="M 48,89 Q 40,70 16,43" />
+              <path data-road="pier" d="M 48,89 Q 55,65 52,33" />
+              <path data-road="roof" d="M 48,89 Q 66,70 84,23" /></svg
+            ><button class="pin market" type="button" data-cmd="map/market">
+              Market</button
+            ><button class="pin pier" type="button" data-cmd="map/pier">
+              Pier</button
+            ><button class="pin roof" type="button" data-cmd="map/roof">
+              Rooftops</button
+            ><i id="michi-marker" class="cat-marker" aria-hidden="true"></i
+            ><i id="koko-marker" class="cat-marker koko" aria-hidden="true"></i>
+          </div>
+          <div id="board"></div>
+          <p id="notice" role="status" aria-live="polite"></p>
+          <div id="actions"></div>
+          <noscript
+            >Enable JavaScript to light the trails. The worked example below
+            shows how the route scores change.</noscript
+          >
+        </div>
+      </section>
+      <section class="book">
+        <h2>Read one trail</h2>
+        <ol class="flow">
+          <li><b>Propose</b>The model gives the pier 30% at the gate.</li>
+          <li>
+            <b>Extend</b>The boat landing gets 78% given the pier. Its route
+            weighs 0.30 × 0.78 = 23.4%.
+          </li>
+          <li>
+            <b>Keep or prune</b>Pool children from every lit parent. A beam of
+            two keeps the two highest whole-route scores.
+          </li>
+          <li>
+            <b>Verify</b>The ferry locker has a crane seal, but its ticket reads
+            K71. The harness holds Koko’s delivery.
+          </li>
+        </ol>
+        <details>
+          <summary>Connect the lanterns to a real agent</summary>
+          <p>
+            The game searches a hand-authored tree of three-step plans with
+            normalized branch weights. Each lit route stands for an unfinished
+            plan. A real model can propose text tokens or larger actions.
+            Ranking plans may also use feedback from observations or a learned
+            evaluator.
+          </p>
+          <p>
+            Here each route has the same length and its score is the product of
+            its edge probabilities. The search adds their logarithms. Checking a
+            package reads a fixed teaching register. A successful dispatch
+            writes one local receipt.
+          </p>
+          <p>
+            <a href="examples/kagaribi.mjs" download
+              >Download the runnable search lab</a
+            >. Run <code>node kagaribi.mjs</code> in Node 22 or later to compare
+            the search widths and the stopping proof. Use
+            <code>node kagaribi.mjs --courier guided</code> to run a courier
+            that proposes routes, calls the tag tool and writes a verified
+            rehearsal receipt.
+          </p>
+        </details>
+        <p>
+          <a href="https://huggingface.co/blog/how-to-generate"
+            >Hugging Face decoding walkthrough</a
+          >
+          · <a href="https://arxiv.org/abs/2305.10601">Tree of Thoughts</a> ·
+          <a href="field-note-141.html">Diagrams, course, talk and papers</a>
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

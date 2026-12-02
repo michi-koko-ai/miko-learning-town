@@ -2,6 +2,8 @@
 
 Start with [one complete agent turn](https://michi-koko-ai.github.io/miko-learning-town/first-turn.html#register). Koko needs today’s lunchbox. Take the register seat, decide what counts as success, inspect the allowed lookup and save the observation. Earn the three stamps by following a named keeper, asking about a blank slip and recognizing a signed return. Continue into the [beginner builder](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=workbench).
 
+[Practice agent planning at Kagaribi Lantern Steps](https://michi-koko-ai.github.io/miko-learning-town/kagaribi.html#steps). Track a greedy route, keep two plans, search with an observation, and verify a parcel before sending it. The final watch asks when a winning route can be certified under a particular scoring rule. [Worked examples and references](field-notes/141-the-lantern-that-missed-the-crane.md).
+
 [Train and serve adapters at Kasuri Loom House](https://michi-koko-ai.github.io/miko-learning-town/kasuri.html#loom). Follow the first register turn into an expert lab on low-rank adaptation. Compare a frozen layer to its trained correction, prove that one shuttle cannot weave a diagonal update, then serve three tagged requests within six pages. [Letter 140 and primary sources](field-notes/140-two-shuttles-for-a-crane.md).
 
 

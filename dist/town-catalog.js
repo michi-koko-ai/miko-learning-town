@@ -5468,6 +5468,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Evaluation'], 'ink.html#book', () => raw('miko-ink-dungeon-v1/stamp/book') === true);
     add('Forget-Me-Not Paper Shrine', 'Scoped forgetting, summary provenance and delayed memory writes', 'Forget-Me-Not Paper Shrine', 2,
       ['Memory', 'Harnesses'], 'shrine.html#shrine', () => raw('miko-shrine-v1/stamp/shrine') === true);
+    add('Kagaribi Lantern Steps', 'Beam search, guided planning and verified dispatch', 'Kagaribi Lantern Steps', 1,
+      ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
     add('Koko’s Lunchbox Register', 'Goal, model proposal, allowed tool, saved evidence and next decision', 'Bakery Lane', 0,

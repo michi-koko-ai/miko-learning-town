@@ -470,5 +470,9 @@
   "kasuri.html": {
     "problem": "Koko needs today’s parcel keeper, but a model that answers from yesterday’s label keeps sending her to the wrong counter.",
     "transfer": "A support model can learn to propose a tracking lookup for missing parcels while the tool supplies live shipping facts. A serving system can route each shop to its own adapter on a shared base."
+  },
+  "kagaribi.html": {
+    "problem": "The model’s favorite route leads to a locker bearing a crane seal, but Koko also needs ticket K17.",
+    "transfer": "A planning agent can keep alternative itineraries, use observations to prioritize them and authorize a booking only after the selected itinerary satisfies the user’s request."
   }
 }

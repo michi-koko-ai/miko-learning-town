@@ -6,6 +6,8 @@
 
 [Trace Koko’s first agent on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Tap Model, Harness, Tool or Runtime, then swap the register slip. Follow the exact lookup, clue, next move and saved case for each outcome. [Watch the opening](proof/first-look.mp4).
 
+[Climb Kagaribi Lantern Steps](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/kagaribi.html%23steps). Place lanterns on candidate plans, use a courier clue, and check both the ticket and crane seal before delivery. [Field letter](field-notes/141-the-lantern-that-missed-the-crane.md) · [Gameplay](proof/kagaribi.mp4).
+
 [Visit Kasuri Loom House](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/kasuri.html%23loom). Train a real rank-one adapter, weave a two-shuttle correction and outwit the spool moth on a six-page serving rack. [Field letter](field-notes/140-two-shuttles-for-a-crane.md) · [Gameplay](proof/kasuri.mp4).
 
 [Take the night watch at Yoru Bell Quay](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/yoru.html%23quay). Send paper cranes, return their ribbons and decide when a swarm has finished. Outwit a rain wisp that duplicates Koko’s receipt, then run the reliable crossing with three isolated workers. [Field letter, diagram and sources](field-notes/138-the-crane-after-closing.md) · [Gameplay](proof/yoru.mp4).

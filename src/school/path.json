@@ -2411,6 +2411,42 @@
       "type": "author post",
       "url": "https://huggingface.co/posts/smangrul/850816632583824",
       "learn": "Follow the author’s implementation notes and linked code-copilot thread after inspecting the loom’s cross terms."
+    },
+    "kaga_stanford": {
+      "title": "Stanford CS224N · Neural machine translation and beam search",
+      "type": "course",
+      "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1204/slides/cs224n-2020-lecture08-nmt.pdf",
+      "learn": "Carry a prefix score forward and see which children survive across all parents."
+    },
+    "kaga_talk": {
+      "title": "Stanford CS224N · Translation, Seq2Seq and attention lecture",
+      "type": "course talk",
+      "url": "https://www.youtube.com/watch?v=XXtpJxZBa2c",
+      "learn": "Connect sequence generation in the lecture to the lantern district’s three-step route."
+    },
+    "kaga_best": {
+      "title": "Meister, Vieira and Cotterell · Best-First Beam Search",
+      "type": "research paper",
+      "url": "https://aclanthology.org/2020.tacl-1.51/",
+      "learn": "Identify when a prefix score bounds its completions and when the scoring rule breaks that argument."
+    },
+    "kaga_tot": {
+      "title": "Yao et al. · Tree of Thoughts",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2305.10601",
+      "learn": "Identify the search unit, proposal mechanism and evaluator for a reasoning task."
+    },
+    "kaga_impl": {
+      "title": "Princeton NLP · Official Tree of Thoughts implementation",
+      "type": "source code",
+      "url": "https://github.com/princeton-nlp/tree-of-thought-llm",
+      "learn": "Compare the search code, evaluation prompts and saved trajectories. Follow the authors’ linked thread for their overview."
+    },
+    "kaga_lats": {
+      "title": "Zhou et al. · Language Agent Tree Search",
+      "type": "research paper",
+      "url": "https://proceedings.mlr.press/v235/zhou24r.html",
+      "learn": "Compare environmental feedback and tree search with a purely model-weighted route."
     }
   },
   "units": [
@@ -3266,7 +3302,13 @@
         "suzune_tutorial",
         "suzune_berkeley",
         "suzune_talk",
-        "suzune_digits"
+        "suzune_digits",
+        "kaga_stanford",
+        "kaga_talk",
+        "hf_decoding",
+        "kaga_tot",
+        "kaga_impl",
+        "kaga_lats"
       ],
       "reading": {
         "source": "react",
@@ -3301,6 +3343,11 @@
         {
           "url": "suzune.html#counter",
           "title": "Hang bells over plausible agent actions at Suzune Bell Counter",
+          "primary": true
+        },
+        {
+          "url": "kagaribi.html#steps",
+          "title": "Carry candidate plans through Kagaribi Lantern Steps",
           "primary": true
         }
       ],
@@ -4289,7 +4336,11 @@
         "kasuri_course",
         "kasuri_code",
         "kasuri_peft",
-        "kasuri_post"
+        "kasuri_post",
+        "kaga_best",
+        "kaga_tot",
+        "kaga_impl",
+        "kaga_lats"
       ],
       "labs": [
         {
@@ -4336,6 +4387,10 @@
           "url": "kasuri.html#loom",
           "title": "Train a rank-one action adapter at Kasuri Loom House",
           "primary": true
+        },
+        {
+          "url": "kagaribi.html#steps",
+          "title": "Certify the highest-scoring route at the moon mirror"
         }
       ],
       "reading": {

@@ -204,6 +204,10 @@ async function play(browser, phone) {
     fs.readFileSync(await dl.path()),
     fs.readFileSync(path.join(__dirname, "../dist/examples/kasuri.mjs")),
   );
+  await hit(p.locator('#game a[href="kagaribi.html#steps"]'));
+  await see("#title", "brightest trail");
+  await p.goBack();
+  await see(".charm", "Crane brooch");
   await cmd("again");
   await see("#stage", "First shift");
   await go("journey.html");

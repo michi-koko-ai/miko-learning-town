@@ -1,0 +1,21 @@
+{
+  "example": "The ferry locker has the highest model score. Does that entitle the harness to send the parcel to Koko?",
+  "stages": [
+    {
+      "label": "Propose",
+      "detail": "The gate proposes market at 55%, pier at 30% and rooftops at 15%. A beam of two initially keeps market and pier."
+    },
+    {
+      "label": "Extend and prune",
+      "detail": "Pool the next choices from both parents. The red awning scores 24.75% and the boat landing scores 23.4%. The pier route eventually reaches the ferry locker at 21.06%."
+    },
+    {
+      "label": "Inspect",
+      "detail": "The ferry tag says K71 and crane. It fails Koko’s ticket check. Widening the search, or reserving a slot for a rooftop clue, can retain the attic chest."
+    },
+    {
+      "label": "Deliver",
+      "detail": "The attic chest has both ticket K17 and the crane seal. The dispatcher writes one receipt. Repeating the same local dispatch returns that receipt."
+    }
+  ]
+}
