@@ -454,6 +454,8 @@ const TownTrail = (() => {
       ['Memory', 'Harnesses'], 'hoshi.html#grove', () => raw('miko-hoshi-grove-v1')?.charms?.includes('night1'));
     add('Paper Crane Clocktower', 'Conditional tool writes and decisions over shared state', 'Paper Crane Clocktower', 1,
       ['Harnesses', 'Planning'], 'cranegate.html#loft', () => raw('miko-paper-crane-clock-v1')?.earned?.includes('seat'));
+    add('Suzune Bell Counter', 'Calibrate a prediction set and decide when an agent asks for help', 'Maneki Umbrella Stand', 1,
+      ['Planning', 'Evaluation'], 'suzune.html#counter', () => has(raw('miko-suzune-v1')?.seals, 'night'));
     add('Maneki Umbrella Stand', 'Ask a guest for the missing fact that changes the action', 'Maneki Umbrella Stand', 0,
       ['Foundations', 'Planning'], 'umbrella.html#stand', () => raw('miko-maneki-umbrella-v1')?.stamps?.includes('UM-12'));
     add('Tanuki Bell Relay', 'Race a spare tool read against a shared ferry deadline and a worker budget', 'Tanuki Bell Relay', 2,
