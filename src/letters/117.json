@@ -1,0 +1,25 @@
+{
+  "example": "Koko uses the beginner compass to choose an appropriate helper and then trace one complete agent loop.",
+  "stages": [
+    {
+      "label": "Read the problem",
+      "detail": "A closing routine follows three known steps. A lost-kitten search needs a fresh clue after each action."
+    },
+    {
+      "label": "Visit the door",
+      "detail": "The first beginner house asks the learner to choose a fixed workflow for the routine and put the scout’s loop in order."
+    },
+    {
+      "label": "Earn a stamp",
+      "detail": "Finishing both rounds records the existing Script or scout? stamp. Opening the compass alone leaves the record unchanged."
+    },
+    {
+      "label": "Follow the next clue",
+      "detail": "Back on the street, the compass points to the next unfinished core stop in the published syllabus."
+    },
+    {
+      "label": "Build the project",
+      "detail": "After the beginner core stops, Wisteria Café asks the learner to build and check a working helper."
+    }
+  ]
+}

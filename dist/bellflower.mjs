@@ -440,5 +440,6 @@ export function bunRun(travel) {
     position,
     interact,
     open,
+    pause,
   };
 }

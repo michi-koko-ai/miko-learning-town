@@ -1,6 +1,7 @@
 """Build the first-agent classroom and the shared game-door teaching cards."""
 from pathlib import Path
 import json
+from hashlib import sha256
 import shutil
 import textwrap
 
@@ -108,6 +109,22 @@ def build_school(script_tags, trail):
     if unmapped:
         raise ValueError(f"Town doors missing a curriculum unit: {sorted(unmapped)}")
     (DIST / "school-guides.js").write_text("window.SchoolGuides = " + pack(dict(lessons=briefs, pages=pages, units=placements, routes=routes)) + ";\n")
+    # The street guide uses the same ordered stops, readings and capstones as school.
+    roadbook = []
+    for level, tier in enumerate(path["tiers"]):
+        units = []
+        for unit in (u for u in path["units"] if u["tier"] == level):
+            reading = unit["reading"]
+            source = path["sources"][reading["source"]]
+            units.append(dict(id=unit["id"], title=unit["title"], question=unit["question"],
+                              stops=unit["stops"], reading=dict(title=source["title"], url=source["url"],
+                                                               question=reading["question"])))
+        roadbook.append(dict(name=tier["name"], units=units, project=tier["project"],
+                             check=tier["apprenticeship"]["check"]))
+    compass = pack(roadbook)
+    (DIST / "compass-roadbook.json").write_text(compass + "\n")
+    walk = DIST / "walk.html"
+    walk.write_text(walk.read_text().replace("__COMPASS_REV__", sha256(compass.encode()).hexdigest()[:12]))
     (DIST / "school-path.js").write_text("window.StudyPath = " + pack(path) + ";\n")
     template = (SRC / "school.template.html").read_text()
     (DIST / "school.html").write_text(template.replace("__CATALOG_SCRIPTS__", script_tags).replace("__TRAIL_DATA__", pack(trail)))

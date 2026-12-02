@@ -1,0 +1,8 @@
+Michi’s study compass · release 117
+python3 build.py && python3 proof/quality.py
+PASS embedded curriculum, game data, local assets and field letter links.
+node proof/compass-order.mjs
+PASS all 78 canonical core stops in order, directly compared with src/school/path.json. Exercised 18 beginner, 24 intermediate, 18 advanced and 18 expert transitions, each stage project, all four completed stages and partially complete stages with an already-earned project.
+proof/study-compass.cjs, desktop 1120 × 820 and touch 375 × 812
+PASS local town button led to Script or scout? and a worked example. A wrong answer kept the stamp count at zero. Completing both existing rounds in the real game advanced the existing town passport to one and recommended The missing ferry bell. Returning preserved the old physical door until the learner chose to walk on. Reload, four stage selectors, the school roadmap link, matching unit and course reading, study-unit query and field-letter diagram worked. A recoverable fetch failure retried successfully. Changing from an active bun delivery to the compass paused the quest and kept the saved bun order.
+PASS local regression playthroughs for first look, school, streets, Clockwork Till, Bellflower Bun Run and Wind-up Geta Dungeon. The public town continues to have 295 mapped lesson entrances. Visual review covered five desktop and five phone screenshots and a 19.40-second H.264 recording at 1120 × 820.

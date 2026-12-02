@@ -47,7 +47,7 @@
     if (event && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
     event?.preventDefault();
     try {
-      errandLoad ||= import('./bellflower.mjs?v=114');
+      errandLoad ||= import('./bellflower.mjs?v=117');
       const module = await errandLoad;
       errand ||= module.bunRun({
         home: () => jump('playhouse.html#bakery', 'The baker has an order for Koko.'),
@@ -117,6 +117,7 @@
     window.SchoolBrief?.arrival(room(),e);
     const a = $('door-enter');
     a.href = W.entryLink(e.url);
+    compass?.arrive(e.url);
     $('bun-bakery-start').hidden = e.url !== 'playhouse.html#bakery' || !!errand?.active;
     const crossing = $('guild-crossing');
     const commission = bridge && guild[room().grade];
@@ -420,14 +421,41 @@
     remember();
     frame.focus({ preventScroll: true });
   };
-  $('road-guide').onclick = () => {
-    const order = town.scenes.flatMap((s) => s.entries),
-      next =
-        order.find((e) => e.level === room().grade && !e.done()) ||
-        order.find((e) => !e.done()) ||
-        order[0];
-    jump(next.url, 'This is your next unstamped lesson. Enter when you’re ready.');
-  };
+  let compass, compassLoad;
+  async function openCompass(follow = true, rank) {
+    const panel = $('study-compass');
+    try {
+      compassLoad ||= Promise.all([
+        import('./study-compass.mjs?v=117'),
+        fetch(panel.dataset.roadbook).then(response => {
+          if (!response.ok) throw Error('The curriculum could not load.');
+          return response.json();
+        })
+      ]);
+      const [module, roadbook] = await compassLoad;
+      compass ||= module.studyCompass(panel, roadbook, {
+        entries: new Map(all.map(entry => [entry.url, entry])),
+        place: () => chosen().url,
+        grade: () => room().grade,
+        jump,
+        link: W.entryLink,
+        trigger: $('road-guide')
+      });
+      if (follow) {
+        if (errand?.active) errand.pause();
+        compass.follow(rank);
+      } else compass.restore();
+    } catch {
+      compassLoad = undefined;
+      if (follow) {
+        panel.hidden = false;
+        $('road-guide').setAttribute('aria-expanded', 'true');
+        panel.textContent = 'The study path could not load. Use Find next lesson to retry.';
+        panel.scrollIntoView({block: 'center'});
+      }
+    }
+  }
+  $('road-guide').onclick = () => openCompass();
   function populate() {
     const query = $('street-search').value.trim().toLowerCase();
     $('rank-tabs').innerHTML = ['all', ...W.ranks]
@@ -592,6 +620,15 @@
   });
   new ResizeObserver(align).observe(frame);
   arriveFromUrl();
+  const studyQuery = new URL(location.href).searchParams;
+  if (studyQuery.get('lesson') === 'compass') {
+    const rank = studyQuery.get('rank');
+    openCompass(true, /^[0-3]$/.test(rank || '') ? Number(rank) : undefined);
+  } else if (studyQuery.get('lesson') !== 'bun-run') {
+    try {
+      if (sessionStorage.getItem('miko-study-compass-v1')) openCompass(false);
+    } catch {}
+  }
   $('bun-launch').addEventListener('click', openBunRun);
   $('bun-bakery-start').addEventListener('click', openBunRun);
   if (new URL(location.href).searchParams.get('lesson') === 'bun-run') openBunRun();
