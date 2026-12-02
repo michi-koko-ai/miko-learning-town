@@ -1,0 +1,157 @@
+#lamp {
+  position: absolute;
+  right: 0.65rem;
+  top: 0.6rem;
+  border-radius: 2rem;
+  background: #274f45;
+  color: #fff8dd;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 750;
+  border: 2px solid #cfe9b6;
+}
+#lamp[data-alert="true"] {
+  background: #7b3544;
+  border-color: #ffcbad;
+}
+#shift .scene .cat {
+  pointer-events: none;
+  transition:
+    left 0.4s,
+    top 0.4s;
+}
+#shift fieldset {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.3rem 0 0.6rem;
+}
+#shift label {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  line-height: 1.3;
+  padding: 0.3rem 0;
+}
+#shift input {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+#shift select {
+  max-width: 100%;
+  min-width: 0;
+}
+#race label {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) minmax(8.5rem, 1.8fr);
+}
+#notice {
+  line-height: 1.45;
+  font-weight: 650;
+  color: #54425a;
+  margin: 0.6rem 0;
+}
+#shift .scene .travel::before {
+  content: "✧";
+  position: absolute;
+  left: 0;
+  top: 0.3rem;
+  color: white;
+  background: #514467;
+  border-radius: 50%;
+  padding: 0 0.3rem;
+}
+.wire {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0.4rem 0;
+}
+.wire span {
+  flex: 1;
+  border-radius: 0.6rem;
+  padding: 0.45rem;
+  background: #e7eee1;
+  font-size: 0.9rem;
+}
+.wire.off span {
+  background: #f3e9df;
+}
+.wire.off b {
+  color: #704154;
+}
+.wire b {
+  white-space: nowrap;
+  color: #396c5b;
+}
+#log {
+  max-height: 13.5rem;
+  overflow: auto;
+}
+#log ol {
+  padding-left: 0;
+  list-style: none;
+}
+#log li {
+  padding: 0.3rem 0;
+  border-bottom: 1px solid #dfd3bf;
+}
+#bars {
+  display: grid;
+  gap: 0.6rem;
+}
+.bar {
+  height: 1rem;
+  border-radius: 0.4rem;
+  background: #438172;
+}
+.bar.group {
+  background: #8a6080;
+}
+#shift .play {
+  align-items: start;
+}
+#shift [hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #shift .scene .cat {
+    transition: none;
+  }
+}
+
+.station {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.5rem;
+  border: 1px solid #ffe6a9;
+  color: #fff6de;
+  background: #382f40ed;
+  font-weight: 750;
+  font-size: clamp(0.6rem, 1.2vw, 0.86rem);
+  white-space: nowrap;
+}
+.station.amber {
+  left: 14%;
+  top: 71%;
+}
+.station.bridge {
+  left: 52%;
+  top: 71%;
+  background: #286051;
+}
+.station.bridge[data-held="true"] {
+  background: #79455b;
+}
+.station.plum {
+  left: 86%;
+  top: 71%;
+}
+.station.bay {
+  left: 59%;
+  top: 38%;
+}
+#floors [data-won="true"]::after {
+  content: " ✓";
+}

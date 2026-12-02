@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#25354d" />
+    <title>Yomichi Signal Box · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="yomichi.css" />
+    <link rel="stylesheet" href="night-watch.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script type="module" src="night-watch.mjs"></script>
+    <script defer src="school-guides.js?v=159"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a
+        ><a href="yomichi.html#cavern">Lantern Cavern</a
+        ><a data-study-return href="school.html#unit/route-10"
+          >Runtime course</a
+        >
+      </nav>
+    </header>
+    <main id="shift">
+      <div class="title">
+        <p class="kicker">Canal Works · Night shift</p>
+        <h1>Yomichi Signal Box</h1>
+        <p>
+          <b>You’ll learn when an agent runtime can start the next job.</b>
+          Michi’s cart is late. If Koko follows the timetable, both cats need
+          the bridge at once. Help the lantern spirit wire a signal that waits
+          for the bridge to clear.
+        </p>
+      </div>
+      <nav id="floors" aria-label="Signal box floors">
+        <button data-level="0">1 · Read the signal</button
+        ><button data-level="1">2 · Wire the bridge</button
+        ><button data-level="2">3 · Race the clocks</button>
+      </nav>
+      <section class="play">
+        <div>
+          <div
+            class="scene"
+            aria-label="Lantern bridge and the cats’ last confirmed locations"
+          >
+            <img
+              src="assets/yomichi-cavern.webp"
+              width="1320"
+              height="880"
+              alt="Amber and plum gates face each other across a bridge with a small passing bay."
+            /><span id="bell-readout"></span><span id="lamp"></span
+            ><span class="station amber">A · Amber</span
+            ><span id="bridge-light" class="station bridge"></span
+            ><span class="station plum">C · Plum</span
+            ><span class="station bay">D · Bay</span>
+            <div class="cat token-m" aria-label="Michi"></div>
+            <div class="cat token-k" aria-label="Koko"></div>
+            <span id="seals"></span>
+          </div>
+          <p class="legend">
+            A · Amber gate　 B · Bridge　 C · Plum gate　 D · Cart bay
+          </p>
+        </div>
+        <div class="controls">
+          <p class="kicker" id="rank"></p>
+          <h2 tabindex="-1" id="mission"></h2>
+          <p id="instructions"></p>
+          <div id="switchboard" hidden>
+            <fieldset>
+              <legend>Connect the finished signals</legend>
+              <label
+                ><input type="checkbox" id="bay" /> Michi reaches the bay → Koko
+                may enter</label
+              ><label
+                ><input type="checkbox" id="gate" /> Koko reaches amber → Michi
+                may return</label
+              ><label
+                ><input type="checkbox" id="barrier" /> Koko finishes reading →
+                Michi may leave the bridge</label
+              >
+            </fieldset>
+            <button class="primary" id="test">Try my wiring</button>
+          </div>
+          <div id="race" hidden>
+            <fieldset>
+              <legend>Choose the length of each job</legend>
+              <label
+                >Read the manifest
+                <select id="scan"></select></label
+              ><label
+                >Move the cart
+                <select id="cart"></select></label
+              ><label
+                >Predict the finish
+                <select id="prediction">
+                  <option value="">Choose a prediction</option>
+                  <option value="faster">
+                    The individual signals finish earlier
+                  </option>
+                  <option value="tie">Both systems finish together</option>
+                  <option value="barrier">
+                    The group bell finishes earlier
+                  </option>
+                </select></label
+              >
+            </fieldset>
+            <button id="compare" class="primary">Race the two shifts</button>
+          </div>
+          <button id="step" class="primary">Ring to the next event</button>
+          <div id="choose" hidden>
+            <p><b>Which signal should open Koko’s gate?</b></p>
+            <div class="actions">
+              <button data-slip="scan">Manifest read</button
+              ><button data-slip="start">Cart started</button
+              ><button data-slip="finish">Cart reached bay</button>
+            </div>
+          </div>
+          <p id="notice" role="status"></p>
+          <button id="next" hidden></button
+          ><button id="reset" class="text-button">Restart this floor</button>
+        </div>
+      </section>
+      <section class="card" id="finish-chart" hidden>
+        <h2>Two shifts, one bridge</h2>
+        <p id="comparison"></p>
+        <div id="bars"></div>
+      </section>
+      <section class="under">
+        <div class="card">
+          <p class="kicker">Signal diagram</p>
+          <h2>Who is waiting for whom?</h2>
+          <div id="wires"></div>
+          <p>
+            Each arrow starts at a <b>finished</b> action. A moving cat holds
+            its old tile and reserves its destination until it arrives.
+          </p>
+        </div>
+        <div class="card">
+          <p class="kicker">Dispatcher’s log</p>
+          <h2>What did the runtime observe?</h2>
+          <div id="log"></div>
+          <button id="save">Save my dispatch log</button>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Build the same rule for two coding agents</h2>
+        <p>
+          Michi’s job uses the team’s only test machine. Koko can read a ticket
+          while the tests run. Before Koko starts her own tests, the runner must
+          receive Michi’s release of that machine. An early “job accepted”
+          message cannot establish that release.
+        </p>
+        <p>
+          <b>Build the loop</b> · Declare prerequisites → dispatch ready work →
+          observe completion → publish the result → check for newly ready work.
+          A model can propose the jobs. The runtime keeps track of which jobs
+          actually finished.
+        </p>
+        <p>
+          <a href="field-note-159.html"
+            >Read the worked example, paper, talk and course exercise</a
+          >
+          ·
+          <a href="examples/night-watch-check.py" download
+            >Download the Python replay checker</a
+          >
+          ·
+          <a href="examples/night-watch.mjs" download
+            >Download the JavaScript dispatcher</a
+          >
+        </p>
+        <p>
+          Run
+          <code>python3 night-watch-check.py night-watch-log.json</code> with
+          Python 3.9 or later to check your saved shift.
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+      <noscript
+        >Enable JavaScript to ring the dispatcher’s bell. The field letter
+        explains the entire shift.</noscript
+      >
+    </main>
+  </body>
+</html>
