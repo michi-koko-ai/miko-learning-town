@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#34354f" />
+    <title>Hibiki Taiko Loft · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="naruko.css" />
+    <link rel="stylesheet" href="hibiki.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script type="module" src="hibiki.mjs"></script>
+    <script defer src="school-guides.js?v=166"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a
+        ><a data-study-return href="school.html#unit/route-05">Agent memory</a
+        ><a href="pocket-map.html">Pocket curriculum</a>
+      </nav>
+    </header>
+    <main id="loft">
+      <p class="kicker">Willow Quarter · Lantern bandstand</p>
+      <h1>Hibiki Taiko Loft</h1>
+      <p class="lead">
+        <strong>Learn how an agent reconstructs its working memory.</strong>
+        Michi plays DON and Koko plays KA. A cicada delivers Michi’s first
+        ticket twice. Which beats should the band remember tomorrow?
+      </p>
+      <p class="real-job">
+        <b>In an order assistant</b> · A shop may send the same reservation
+        update twice. The assistant needs to remember one reservation when it
+        restarts. The remembered IDs determine whether the agent confirms the
+        order or asks the shop to check it.
+      </p>
+      <p>
+        <a href="breakfast-order.html?study=route-01#counter"
+          >New to agents? Meet the model, harness, tools and runtime at Koko’s
+          breakfast counter →</a
+        >
+      </p>
+      <noscript
+        ><a href="field-note-166.html">Read the illustrated drum lesson.</a>
+        Enable JavaScript to play the instruments.</noscript
+      >
+      <div id="game" hidden>
+        <nav class="levels" aria-label="Taiko workshops">
+          <button data-floor="0">1 · Play the drums</button
+          ><button data-floor="1">2 · Splice the tape</button
+          ><button data-floor="2">3 · Reopen the loft</button>
+        </nav>
+        <div class="workshop">
+          <div class="stage">
+            <div class="scene">
+              <img
+                src="assets/hibiki-taiko-loft.webp"
+                width="1200"
+                height="800"
+                alt="Two taiko drums on a Japanese festival stage. A friendly teal cicada sits on the paper recorder between the deep red drum and blue rim drum."
+              /><span id="awards"></span
+              ><span id="pulse" aria-hidden="true"></span
+              ><span class="cat michi" aria-label="Michi"></span
+              ><span class="cat koko" aria-label="Koko"></span
+              ><button class="spot drum-left" data-pad="don">
+                <span>DON · D</span></button
+              ><button class="spot drum-right" data-pad="ka">
+                <span>KA · K</span></button
+              ><button class="spot cicada" data-pad="echo">
+                <span>Echo ticket</span>
+              </button>
+            </div>
+            <div class="shelf">
+              <output id="instrument" aria-live="off">Bandstand ready</output
+              ><button id="sound" aria-pressed="true">Sound on</button>
+            </div>
+          </div>
+          <section class="ticket">
+            <p class="kicker" id="rank"></p>
+            <h2 id="mission" tabindex="-1"></h2>
+            <p id="job"></p>
+            <div id="controls"></div>
+            <p id="feedback" role="status"></p>
+            <div id="next" class="actions"></div>
+          </section>
+        </div>
+        <section class="paper">
+          <p class="kicker" id="kind"></p>
+          <h2 id="drawing"></h2>
+          <div id="diagram"></div>
+        </section>
+        <details class="paper">
+          <summary>Where is the agent in this band?</summary>
+          <p>
+            The drum tool produces a ticket ID and sound for each real strike.
+            The harness saves updates on the festival thread. Its memory rule
+            combines the old score with incoming tickets. The bandleader
+            compares the remembered IDs with the requested score, then chooses a
+            tool to play the encore or check the tickets.
+          </p>
+          <p>
+            The bandleader follows a scripted policy. The downloadable Python
+            workshop executes the graph and its SQLite checkpointer. A separate
+            process opens the saved score. Here the checkpoint belongs to one
+            thread.
+          </p>
+          <a href="field-note-166.html"
+            >See the worked replay, diagram and original sources →</a
+          >
+        </details>
+        <section class="paper" id="reward" hidden>
+          <p class="kicker">Three festival crests</p>
+          <h2>Record your own encore</h2>
+          <p>
+            Compose up to sixteen deliveries. Resend the first ticket, or hit
+            the same drum again. Compare the message stream with your performed
+            score and save either as a WAV.
+          </p>
+          <div id="studio"></div>
+          <p id="studio-status" role="status"></p>
+          <div class="actions">
+            <button id="journal">Save my festival journal</button
+            ><a href="examples/hibiki.py" download
+              >Save the native Python loft</a
+            ><a href="examples/hibiki-native.json" download
+              >Save the 27 checkpoint sessions</a
+            >
+          </div>
+          <p>
+            With Python 3.12, <code>langgraph==1.2.24</code> and
+            <code>langgraph-checkpoint-sqlite==3.1.3</code>, run
+            <code>python hibiki.py --journal hibiki-journal.json</code>.
+          </p>
+        </section>
+      </div>
+      <footer>
+        <a href="field-note-166.html">Michi’s illustrated field letter →</a
+        ><a href="mizuhiki.html#house">Visit Mizuhiki Knot House →</a>
+      </footer>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>
