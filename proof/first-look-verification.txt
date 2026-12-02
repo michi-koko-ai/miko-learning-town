@@ -1,5 +1,19 @@
-Bakery Lane first screen · local verification
+Bakery Lane first screen
 
-Passed python3 build.py, python3 proof/quality.py, node --check proof/first-look.cjs, node proof/first-look.cjs, node proof/ticket-turns.cjs --live, node proof/picnic-parts.cjs --live and node proof/school.cjs --live.
+On a fresh visit the player sees Koko’s missing-lunchbox problem, the learning goal, the four agent components, the agent builder, the clue choices and the walkable street. The source links under “How do I build one?” lead to the Hugging Face Agents Course and Poole and Mackworth’s chapter on agents and environments.
 
-A new browser enters Bakery Lane from the site root. On a 1120×820 desktop and 375×812 phone the problem, goal, four role definitions, two tool-result choices, worked next turn and primary first-game button fit before scrolling. The street itself is visible. Keyboard arrows and touch change the result and the demonstrated next action. The example also works with JavaScript disabled on walk.html. The ticket window and the full agent workbench both launch successfully. Both established beginner suites still pass. Reviewed the phone arrival and H.264 gameplay frames. Six screenshots and an 8.32-second video accompany the proof.
+In the initial audit, the real street began at y=881 on a 1280 × 820 desktop and y=1143 on a 375 × 812 phone. The updated 375 × 812 setup placed it at y=430. In a separate first-visit test at 1120 × 820 and 375 × 812, the entire street, the four roles, the first outcome and the builder button fit before scrolling. With the keyboard on desktop and tap input on mobile, both cats walked to the second house and back, the selected house changed, and the scroll offset stayed zero. Changing the register slip changed the demonstrated next turn. The example also worked with JavaScript disabled on walk.html.
+
+Local commands passed
+python3 build.py
+python3 proof/quality.py
+node --check dist/walk.js
+node proof/first-look.cjs
+node proof/school.cjs --live
+node proof/fieldboard.cjs --live
+node proof/bellflower.cjs --live
+node proof/streets.cjs --live
+node proof/recipe-shelf.cjs --live
+git diff --check
+
+The streets suite covered 301 mapped doors, all three district bridges, six monster floors, saved rewards and touch travel. The café suite played all three new shifts. Reviewed six first-look screenshots and the 8.96-second H.264 gameplay film at 1120 × 820.

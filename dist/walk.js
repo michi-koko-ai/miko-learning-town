@@ -98,7 +98,7 @@
       el.classList.toggle('moving', walking);
     };
     place($('michi'), pos.x, pos.y, face);
-    place($('koko'), cap(pos.x - 6 * face, 4, 96), cap(pos.y - 1, 47, 93), face);
+    place($('koko'), cap(pos.x - 10 * face, 6, 94), cap(pos.y - 1, 47, 93), face);
     frame.dataset.x = pos.x.toFixed(1);
     frame.dataset.y = pos.y.toFixed(1);
     if (errand?.active) errand.position(nearbyErrandDoor());

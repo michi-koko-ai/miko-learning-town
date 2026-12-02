@@ -51,6 +51,24 @@ const capture = !process.argv.includes("--live");
         launch.y + launch.height <= size.height,
         "first play button is in the viewport",
       );
+      const frame = page.locator("#street-frame");
+      const street = await frame.boundingBox();
+      assert.ok(street.y >= 0 && street.y + street.height <= size.height, "the entire live street fits on arrival");
+      const cats = await Promise.all(["#michi", "#koko"].map(id => page.locator(id).boundingBox()));
+      assert.ok(Math.abs(cats[0].x - cats[1].x) > cats[1].width * 0.65, "both cat sprites are distinguishable");
+      const travel = async (slot) => {
+        const sign = page.locator('#door-signs [data-slot="' + slot + '"]');
+        if (phone) await sign.tap();
+        else { await sign.focus(); await page.keyboard.press("Enter"); }
+        await page.waitForFunction(i => document.querySelector('#door-signs [data-slot="' + i + '"]').getAttribute("aria-pressed") === "true", slot);
+      };
+      const startX = Number(await frame.getAttribute("data-x"));
+      await travel(1);
+      assert.ok(Number(await frame.getAttribute("data-x")) > startX + 15);
+      if (film) await page.waitForTimeout(550);
+      await travel(0);
+      assert.equal(Number(await frame.getAttribute("data-x")), startX);
+      assert.equal(await page.evaluate(() => scrollY), 0);
       const check = async (blank) => {
         assert.equal(await page.locator("#ferry-result").isVisible(), !blank);
         assert.equal(await page.locator("#blank-result").isVisible(), blank);
@@ -118,7 +136,7 @@ const capture = !process.argv.includes("--live");
       console.log(
         "PASS",
         size.width,
-        "Bakery Lane, four visible role definitions and playable worked example above the fold, both outcomes, ticket game and full builder.",
+        "Two distinct cats walked between visible houses, four role definitions and playable worked example above the fold, both outcomes, ticket game and full builder.",
       );
     }
     const offline = await browser.newContext({ javaScriptEnabled: false });
