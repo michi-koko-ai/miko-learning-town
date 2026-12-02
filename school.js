@@ -110,7 +110,7 @@
         .map(
           ([n, d, e]) =>
             '<article><h3>' + n + '</h3><p>' + d + '</p><small>' + e + '</small>' +
-            (n === 'Model' ? '<p><a href="teahouse.html#counter">Train a tiny model in the teahouse →</a> · <a href="dojo.html#mat">Teach a model to choose actions at Rain Bell Dojo →</a> · <a href="karuta.html#mat">Play action cards with a trained Transformer →</a></p>' : '') + '</article>',
+            (n === 'Model' ? '<p><a href="teahouse.html#counter">Train a tiny model in the teahouse →</a> · <a href="dojo.html#mat">Teach a model to choose actions at Rain Bell Dojo →</a> · <a href="karuta.html#mat">Play action cards with a trained Transformer →</a></p>' : n === 'Harness' ? '<p><a href="#harness-window">Repair a coding agent’s bakery till and compare three harnesses →</a></p>' : '') + '</article>',
         )
         .join('') +
       '</div><p class="note">These roles can live in the same program. In a larger system the harness can run on workers backed by a queue, durable store and tool services.</p></section><section id="workbench" class="panel bench" aria-label="Playable agent workbench"></section><section class="panel"><h2>Take the agent out of town</h2><p>The bakery game uses a scripted model so you can repeat both branches. The Python example exposes the model as a replaceable function and uses SQLite for the actual stock and receipt. Run it with Python 3.</p><pre>python3 bakery_agent.py --case available\npython3 bakery_agent.py --case empty</pre><a class="subcta" href="examples/bakery_agent.py" download>Download the runnable agent</a> <a href="#path">Open the full study path →</a></section>';
@@ -385,6 +385,7 @@
           '</ol><div class="assessment"><b>Prove you understand</b><p>' +
           esc(u.mastery) +
           '</p>' +
+          (u.harnessPractice ? '<a class="subcta" href="#harness-window">Repair the clockwork till with three harness lenses →</a> ' : '') +
           (u.streetPractice ? '<a class="subcta" href="' + esc(u.streetPractice.url) + '">' + esc(u.streetPractice.title) + ' →</a> ' : '') +
           (u.labs || []).map(lab => '<a class="subcta" href="' + esc(lab.studyUrl || lab.url) + '">' + esc(lab.title) + ' →</a>').join(' ') +
           '</div>' + (u.electives?.length ?
@@ -439,8 +440,24 @@
         )
         .join('');
   }
+  let closeTill;
   function render() {
+    closeTill?.();
+    closeTill = undefined;
     route = location.hash.slice(1) || 'first-agent';
+    if (route === 'harness-window') {
+      navTitle('first-agent');
+      document.title = 'Michi’s clockwork till · Miko Learning Town';
+      root.innerHTML = '<p role="status">Opening the bakery till…</p>';
+      import('./till-window.mjs?v=115').then(({showTill}) => {
+        if (route !== 'harness-window') return;
+        closeTill?.();
+        closeTill = showTill(root);
+      }).catch(() => {
+        if (route === 'harness-window') root.innerHTML = '<p>The till could not load. <a href="school.html?retry=till#harness-window">Try the repair bench again</a></p>';
+      });
+      return;
+    }
     if (route === 'library' || route === 'sources') {
       library();
       return;
