@@ -1,0 +1,30 @@
+Episode 196 · Bakery Lane and Sunadokei Hourglass Dungeon
+
+Scope
+Fresh learners can operate one agent, take out a component, ring the shift bell and follow the resulting trace. The real browser tool and checkpoint are shared with the breakfast counter. The model choices are scripted. Returning graduates can follow a link from the full counter directly back to this experiment.
+
+Four walkable tower floors teach reference-human duration, observed completion, task weighting and changing the target reliability. Four charms and three separate review-desk seals record different achievements. Units 7 and 13 enter the climb and the observatory respectively.
+
+Research and reproduction
+METR analysis revision 52cb829c7a2efb2d659285c4b1768d191d97f8d2
+Input SHA-256 609f904f4b6ae32129388da89d036e00bac511ad94223d2be1e58fc2b45b55cd
+python3 -B dist/examples/sunadokei/aggregate.py <cached-runs.jsonl> <output.json>
+PASS output equals dist/examples/sunadokei/records.json.
+python proof/sunadokei-data.py <cached-runs.jsonl> (NumPy and SciPy)
+PASS independent SQL grouping and BFGS fit for both configurations across 162 shared task settings.
+GPT-4o (Inspect) coefficients 1.85970713, -0.61264752
+Claude 3.7 Sonnet (Inspect) coefficients 3.33661768, -0.53314955
+The equal-task fits and derived horizons belong to this classroom exercise. Deployment on other tasks requires representative evidence.
+
+Local build and play
+python3 -B build.py
+PASS repeated build reproduced all 29 changed site files. ZIP integrity passed and its four entries matched the workshop directory byte for byte.
+node proof/sunadokei-engine.mjs
+PASS every reachable tile pair, five seals, missing and wrong evidence, all four curve inversions and the three requested two-agent policies.
+ruff check dist/examples/sunadokei/aggregate.py proof/sunadokei-data.py
+PASS. JavaScript syntax checks and git diff --check also passed.
+node proof/sunadokei.cjs
+Local Playwright scope includes fresh and returning bakery builds, physical town entry, collisions, clues, wrong and correct gates, awards after reload, the evidence desk, curriculum navigation, archive download, a static worked example and blocked storage. Viewports are 1120, 375 and 320 pixels wide. The capture exercises normal motion on desktop and reduced motion on phones.
+PASS local regression suites crumb, yume, satchel, satchel-entry, school, first-look, pocket-opening, breakfast-order, first-walk, kakehashi-start and lesson-purpose.
+PASS 368 lesson destinations, study-unit links, examples and return tickets on the local server.
+Visual evidence is in proof/sunadokei-*.jpg and proof/sunadokei.mp4. The local review included the mobile bakery trace and curve, dungeon opening and floor, the walking sprite and the recorded playthrough.

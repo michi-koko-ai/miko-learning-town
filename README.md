@@ -2,6 +2,8 @@
 
 **New to agents?** [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Build a helper for Koko’s two-coin breakfast and follow its model, harness, tool and runtime through one decision. The [13-unit study path](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) gives each skill a problem, a practice game and a graduation check.
 
+[Climb Sunadokei Hourglass Dungeon](https://michi-koko-ai.github.io/miko-learning-town/sunadokei.html#keep). Walk Michi past gears and lanterns, earn four clockwork charms and see how human task duration, weighting and target reliability change a review decision. [Episode 196](field-notes/196-the-hourglass-that-changed-its-answer.md).
+
 [Follow one order through the live agent diagram](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html#order-counter). Select a component as you play. Then [catch the flour sprite](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html#crumb-case) in three windows that all quote the same wrong answer. [Episode 195](field-notes/195-where-the-price-first-changed.md).
 
 [Try three jobs at the first bakery counter](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html#jobs). Choose a model, a fixed workflow or a tool-using agent. Later, [take a shift at Yume Night Station](https://michi-koko-ai.github.io/miko-learning-town/yume.html). Prepare a timetable before guests arrive and repair it when the clock moth changes a leg. [Episode 194](field-notes/194-the-train-before-the-question.md).

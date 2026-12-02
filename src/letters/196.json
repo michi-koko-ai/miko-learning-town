@@ -1,0 +1,21 @@
+{
+  "example": "Michi must choose the longest qualifying route from three choices lasting 8, 30 and 90 human-minutes.",
+  "stages": [
+    {
+      "label": "Observe outcomes",
+      "detail": "Score successful and unsuccessful attempts at different human task durations."
+    },
+    {
+      "label": "Fit the relationship",
+      "detail": "Give each matched task a vote and estimate success against log human-minutes."
+    },
+    {
+      "label": "Apply the first seal",
+      "detail": "At 50%, the classroom Sonnet crossing is about 76.5 minutes. Choose the 30-minute route."
+    },
+    {
+      "label": "Raise reliability",
+      "detail": "At 80%, the same curve crosses near 12.6 minutes. Choose the 8-minute route."
+    }
+  ]
+}

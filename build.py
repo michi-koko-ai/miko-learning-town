@@ -222,7 +222,11 @@ station_data = {name: json.loads((station / (name + '.json')).read_text()) for n
 station_room = (ROOT / 'src/yume/room.template.html').read_text()
 (DIST / 'yume.html').write_text(station_room.replace('__STATION__', json.dumps(station_data, ensure_ascii=False).replace('<', r'\u003c')))
 
-for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon', 'irodori', 'kakehashi', 'yume'):
+keep_records = json.loads((DIST / 'examples/sunadokei/records.json').read_text())
+keep_room = (ROOT / 'src/sunadokei/room.template.html').read_text()
+(DIST / 'sunadokei.html').write_text(keep_room.replace('__KEEP__', json.dumps(keep_records, ensure_ascii=False).replace('<', r'\u003c')))
+
+for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon', 'irodori', 'kakehashi', 'yume', 'sunadokei'):
     with zipfile.ZipFile(DIST / 'examples' / (workshop + '-workshop.zip'), 'w') as archive:
         workshop_root = DIST / 'examples' / workshop
         for source in sorted(workshop_root.rglob('*')):

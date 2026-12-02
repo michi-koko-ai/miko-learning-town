@@ -25,7 +25,7 @@
         <p class="eyebrow">Bakery Lane · Beginner · Lesson 1</p>
         <h1>Koko’s breakfast order</h1>
         <p>
-          <strong>You’ll learn what an AI agent is</strong> by helping Koko buy breakfast. An agent is a program that uses a model to choose actions toward a goal. Koko has two coins and yesterday’s menu. Choose the model’s next move. The harness checks the lookup, the tool reads the tray, and the runtime keeps the receipt for the answer.
+          <strong>You’ll learn to build an agent that checks a fact before it answers.</strong> Koko has two coins and yesterday’s menu. Can she afford a plum bun today? An agent uses a model to choose its next move from what it learns. You’ll connect a tray reader, decide what the helper may do and save the receipt for the next clerk.
         </p>
         <p><a href="#order-counter">Take Koko’s first order ↓</a> · <a href="#jobs">When do I need an agent?</a> · <a href="#first-recipe">How the four parts work</a> · <a href="#blueprint">Pack the four parts</a> · <a href="#parts">See the live agent diagram</a>
         </p>
@@ -93,6 +93,7 @@ __CRUMB_CASE__
         <fieldset id="job-game" disabled><legend id="job-count">Order 1 of 3</legend><h3 id="job-problem" tabindex="-1">Koko wants yesterday’s ingredients rewritten for a menu.</h3><div id="job-options" class="blueprint-choices"><button data-fit="model">One model response</button><button data-fit="workflow">Run a fixed workflow</button><button data-fit="agent">Give an agent tools</button></div><p id="job-result" role="status"></p><label id="job-variant" hidden>Change the evidence on Koko’s ticket <select id="job-ticket"></select></label><ol id="job-flow" class="counter-recipe" aria-label="How this job runs"></ol><button id="job-next" hidden>Take the next order</button></fieldset><p><a href="https://huggingface.co/learn/agents-course/en/unit1/what-are-agents">Study agents and tools at Hugging Face</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Read Anthropic on choosing workflows and agents</a></p></section>
       <section class="counter-intro" aria-labelledby="first-recipe">
         <h2 id="first-recipe">How will my agent find out?</h2>
+        <p><a href="walk.html#first-agent-parts">Take one part out of Michi’s agent and see where breakfast stops →</a></p>
         <ol class="counter-recipe" aria-label="One agent turn, in order">
           <li><b>Model</b><span>A language model generates a suggestion. Here it asks to read Koko’s plum tray.</span></li>
           <li><b>Harness</b><span>After checking the suggestion, the harness runs the tray tool. The harness is the code around the model.</span></li>

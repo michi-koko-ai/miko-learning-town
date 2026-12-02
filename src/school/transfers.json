@@ -678,5 +678,9 @@
   "yume.html": {
     "problem": "A support agent wants fast answers from a manual that sometimes changes.",
     "transfer": "Prepare answers for likely questions during idle time, track the source each answer used, and compare total work with response-time work across fresh and changed cases."
+  },
+  "sunadokei.html": {
+    "problem": "A team must decide which tasks to route to an agent and which need human review.",
+    "transfer": "Measure the human baseline and outcomes on representative tasks. Choose a reliability threshold, examine weighting, then validate the review policy on your own deployment cases."
   }
 }

@@ -3653,6 +3653,30 @@
       "type": "author talk",
       "url": "https://www.youtube.com/watch?v=zwfE6J2BIR4",
       "learn": "Follow the transition from an action to external feedback. In Koko’s run, identify the first turn on which today’s tray can affect the answer."
+    },
+    "sun_metr_paper": {
+      "title": "Measuring AI Ability to Complete Long Tasks · Kwa and colleagues",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2503.14499",
+      "learn": "Read how human completion time and a chosen success probability define a horizon."
+    },
+    "sun_metr_chart": {
+      "title": "METR · Task-completion time horizons",
+      "type": "research explainer",
+      "url": "https://metr.org/time-horizons/",
+      "learn": "Compare the 50% and 80% views, then explain why an agent’s wall time is a separate measurement."
+    },
+    "sun_metr_data": {
+      "title": "METR · Time Horizon 1.1 analysis and run data",
+      "type": "research code and data",
+      "url": "https://github.com/METR/eval-analysis-public/tree/52cb829c7a2efb2d659285c4b1768d191d97f8d2",
+      "learn": "Inspect human_minutes, binary outcome, scaffold and task weighting. Reproduce the dungeon’s matched classroom slice."
+    },
+    "sun_metr_talk": {
+      "title": "How METR measures long tasks · Joel Becker",
+      "type": "researcher talk",
+      "url": "https://www.youtube.com/watch?v=k1t2xyWMUdY",
+      "learn": "Listen for how deployment tasks and reliability needs affect whether lab results transfer."
     }
   },
   "units": [
@@ -5271,7 +5295,11 @@
         "narabikae_order",
         "narabikae_blank",
         "react",
-        "crumb_who_when"
+        "crumb_who_when",
+        "sun_metr_paper",
+        "sun_metr_chart",
+        "sun_metr_data",
+        "sun_metr_talk"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -5415,6 +5443,11 @@
         {
           "url": "breakfast-order.html#crumb-case",
           "title": "Catch the flour sprite by tracing a wrong reply back to its first bad receipt"
+        },
+        {
+          "url": "sunadokei.html#keep",
+          "title": "Climb four reliability floors at Sunadokei Hourglass Dungeon",
+          "primary": true
         }
       ],
       "question": "How can you tell whether a change really helped?",
@@ -5457,6 +5490,10 @@
           {
             "url": "breakfast-order.html#crumb-case",
             "title": "Repair three agents that give Koko the same wrong answer"
+          },
+          {
+            "url": "sunadokei.html#keep",
+            "title": "Climb four reliability floors at Sunadokei Hourglass Dungeon"
           }
         ]
       }
@@ -6579,7 +6616,11 @@
         "komichi_q",
         "yume_paper",
         "yume_letta",
-        "yume_talk"
+        "yume_talk",
+        "sun_metr_paper",
+        "sun_metr_chart",
+        "sun_metr_data",
+        "sun_metr_talk"
       ],
       "labs": [
         {
@@ -6691,6 +6732,11 @@
         {
           "url": "yume.html#station",
           "title": "Prepare a timetable before the first guest arrives at Yume Night Station"
+        },
+        {
+          "url": "sunadokei.html#observatory",
+          "title": "Pin two task-horizon readings at Moonclock Curve Observatory",
+          "primary": true
         }
       ],
       "reading": {
@@ -6731,6 +6777,10 @@
           {
             "url": "yume.html#station",
             "title": "Test when a prepared timetable saves work"
+          },
+          {
+            "url": "sunadokei.html#observatory",
+            "title": "Pin two task-horizon readings at Moonclock Curve Observatory"
           }
         ]
       }

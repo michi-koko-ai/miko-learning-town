@@ -1,0 +1,76 @@
+{
+  "revision": "52cb829c7a2efb2d659285c4b1768d191d97f8d2",
+  "sha256": "609f904f4b6ae32129388da89d036e00bac511ad94223d2be1e58fc2b45b55cd",
+  "matched": 162,
+  "bounds": [
+    15,
+    60,
+    240
+  ],
+  "models": {
+    "GPT-4o (Inspect)": {
+      "bins": [
+        {
+          "tasks": 106,
+          "successes": 479,
+          "runs": 556,
+          "equalTaskSuccess": 0.8207547169811321
+        },
+        {
+          "tasks": 29,
+          "successes": 29,
+          "runs": 116,
+          "equalTaskSuccess": 0.25
+        },
+        {
+          "tasks": 12,
+          "successes": 6,
+          "runs": 48,
+          "equalTaskSuccess": 0.125
+        },
+        {
+          "tasks": 15,
+          "successes": 1,
+          "runs": 60,
+          "equalTaskSuccess": 0.016666666666666666
+        }
+      ],
+      "curve": {
+        "intercept": 1.8597071132393137,
+        "slope": -0.61264750811311
+      }
+    },
+    "Claude 3.7 Sonnet (Inspect)": {
+      "bins": [
+        {
+          "tasks": 106,
+          "successes": 527,
+          "runs": 556,
+          "equalTaskSuccess": 0.9355345911949685
+        },
+        {
+          "tasks": 29,
+          "successes": 88,
+          "runs": 115,
+          "equalTaskSuccess": 0.7672413793103449
+        },
+        {
+          "tasks": 12,
+          "successes": 21,
+          "runs": 47,
+          "equalTaskSuccess": 0.4375
+        },
+        {
+          "tasks": 15,
+          "successes": 6,
+          "runs": 58,
+          "equalTaskSuccess": 0.1
+        }
+      ],
+      "curve": {
+        "intercept": 3.336617636907756,
+        "slope": -0.5331495387407156
+      }
+    }
+  }
+}

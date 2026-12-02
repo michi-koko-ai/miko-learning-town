@@ -3375,5 +3375,23 @@
     "mechanism": "Compare the live tray, tool result, reopened slip and final reply. Rerun from the same broken setup after changing exactly one component.",
     "example": "The tool returns four coins, the reopened slip says one coin, and the answer says yes. Repair the runtime handoff and verify the stocked, empty and expensive trays.",
     "transfer": "A support agent may read an old policy, lose a current lookup at handoff, or ignore a correct observation. Trace the first divergence before changing its behavior."
+  },
+  "sunadokei.html#keep": {
+    "name": "Sunadokei Hourglass Dungeon",
+    "area": "Sunadokei Hourglass Dungeon",
+    "level": 1,
+    "goal": "Read agent reliability against human task length and a stated success threshold.",
+    "problem": "Koko has two clocks and an uneven stack of attempts. Which measurements belong on the tower gates?",
+    "mechanism": "Time tasks with a human reference, score completed attempts, choose a weighting rule, and read a reliability crossing from the fitted curve.",
+    "example": "The 15-to-under-60 minute shelf has 88 successful Claude 3.7 Sonnet attempts out of 115. Its observed 76.5% clears the sample’s 75% ribbon."
+  },
+  "sunadokei.html#observatory": {
+    "name": "Moonclock Curve Observatory",
+    "area": "Sunadokei Hourglass Dungeon",
+    "level": 3,
+    "goal": "Compare historical model-and-harness curves at the same human task duration and reliability target.",
+    "problem": "Michi can send a job for review. Which agents clear her requested threshold on the fitted historical curves?",
+    "mechanism": "Fit predicted success against log human-minutes, read both curves at the same duration and compare their probabilities with the guest’s threshold.",
+    "example": "At 32 human-minutes the Claude 3.7 Sonnet classroom curve clears 50% but falls below 80%. The review recommendation changes with the target."
   }
 }
