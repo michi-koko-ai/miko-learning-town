@@ -2957,6 +2957,36 @@
       "type": "official documentation",
       "url": "https://openai.github.io/openai-agents-python/tracing/",
       "learn": "Follow an emitted tool span through a turn to the agent that ran it."
+    },
+    "koyomi_zep": {
+      "title": "Zep · A Temporal Knowledge Graph Architecture for Agent Memory",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2501.13956",
+      "learn": "Compare effective time and recording history in a memory tool."
+    },
+    "koyomi_facts": {
+      "title": "Zep · Timestamped facts",
+      "type": "official documentation",
+      "url": "https://help.getzep.com/v4/facts",
+      "learn": "Separate fact validity from edge creation and invalidation."
+    },
+    "koyomi_xtdb": {
+      "title": "XTDB · Time in XTDB",
+      "type": "worked example",
+      "url": "https://docs.xtdb.com/about/time-in-xtdb.html",
+      "learn": "Query one service day with two different knowledge cutoffs."
+    },
+    "koyomi_talk": {
+      "title": "Zep temporal memory · Knowledge Graph Conference",
+      "type": "research talk",
+      "url": "https://watch.knowledgegraph.tech/videos/zep-a-temporal-knowledge-graph-architecture-for-agent-memory-720p",
+      "learn": "Draw the two temporal dimensions of a late customer update."
+    },
+    "koyomi_course": {
+      "title": "Long-Term Agentic Memory with LangGraph · DeepLearning.AI",
+      "type": "course",
+      "url": "https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph",
+      "learn": "Choose which customer facts to save between runs and how later tools will retrieve them."
     }
   },
   "units": [
@@ -3360,7 +3390,8 @@
         "bento_qa_talk",
         "kagami_tables",
         "kagami_class",
-        "kagami_tapas"
+        "kagami_tapas",
+        "koyomi_xtdb"
       ],
       "reading": {
         "source": "anthropic_context",
@@ -3378,6 +3409,11 @@
         {
           "url": "kanzashi.html#atelier",
           "title": "Pack two different pieces of evidence for one pickup question"
+        },
+        {
+          "url": "koyomi.html#tea",
+          "title": "Pour a cup from the dated mail at Koyomi Tea House",
+          "primary": false
         }
       ],
       "question": "Where did this answer come from, and is the source current?",
@@ -3401,7 +3437,11 @@
         "case": "Which ferry notice should you trust?",
         "game": "washi.html#archive",
         "check": "Ground the departure in the right notice and show the evidence.",
-        "learn": "to find a current source and show which passage supports the answer."
+        "learn": "to find a current source and show which passage supports the answer.",
+        "followup": {
+          "url": "koyomi.html#tea",
+          "title": "Try two-date retrieval at Koyomi Tea House"
+        }
       }
     },
     {
@@ -3740,7 +3780,12 @@
         "suzuri_eval",
         "kogin_original",
         "kogin_lab",
-        "kogin_lecture"
+        "kogin_lecture",
+        "koyomi_zep",
+        "koyomi_facts",
+        "koyomi_xtdb",
+        "koyomi_talk",
+        "koyomi_course"
       ],
       "labs": [
         {
@@ -3829,6 +3874,11 @@
         {
           "title": "Tie two names to one slip at Futaba Tea Table",
           "url": "futaba.html#table"
+        },
+        {
+          "url": "koyomi.html#tea",
+          "title": "Pour a cup from the dated mail at Koyomi Tea House",
+          "primary": true
         }
       ],
       "reading": {

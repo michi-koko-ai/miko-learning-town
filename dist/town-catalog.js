@@ -5472,6 +5472,8 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Koyomi Tea House', 'Effective dates and the time an agent learned a fact', 'Bakery Lane', 0,
+      ['Memory', 'Foundations'], 'koyomi.html#tea', () => [0,1,2].every(i => raw('miko-koyomi-v1')?.charms?.includes(i)));
     add('Toki Postmark Loft', 'Agent tracing, causal order and multi-input spans', 'Canal Works', 2,
       ['Harnesses', 'Serving'], 'toki.html#loft', () => [0,1,2].every(i => raw('miko-toki-v1')?.charms?.includes(i)));
     add('Yomichi Signal Box', 'Runtime dependencies and completion events', 'Canal Works', 2,

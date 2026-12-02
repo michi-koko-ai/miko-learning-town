@@ -1,0 +1,21 @@
+{
+  "example": "Keep Wednesday on the serving calendar. Open Koko’s mailbox on three different days.",
+  "stages": [
+    {
+      "label": "Wednesday · A",
+      "detail": "Only A and B have arrived. B starts Saturday. Serve barley from A."
+    },
+    {
+      "label": "Thursday · C",
+      "detail": "Letter C arrives and covers Wednesday through Friday. Wednesday’s reconstructed cup is now yuzu."
+    },
+    {
+      "label": "Friday · D",
+      "detail": "D corrects Wednesday alone back to barley. An identical flavor now has a different receipt."
+    },
+    {
+      "label": "Thursday’s service · C",
+      "detail": "With Friday’s mail still open, change the service day to Thursday. D has ended. C still supplies yuzu."
+    }
+  ]
+}

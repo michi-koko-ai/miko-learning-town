@@ -546,5 +546,9 @@
   "toki.html": {
     "problem": "Koko appears to open a stock question before Michi sends it. Which facts about their work can the traces prove?",
     "transfer": "A support agent checks price and budget across two services. Use trace context to follow the handoff and the tool observations to explain the answer."
+  },
+  "koyomi.html": {
+    "problem": "Michi sends a tea order before it starts and a correction after a breakfast is over. Which cup could Koko have justified at the time?",
+    "transfer": "A subscription agent can explain an earlier answer using the plan records available when it answered and reconstruct the same date with later corrections."
   }
 }

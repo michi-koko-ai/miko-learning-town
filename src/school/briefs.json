@@ -3050,5 +3050,15 @@
     "mechanism": "Stamp two workers’ events, trace matched message arrows, then repair a propagated parent and two input links in an SDK capture.",
     "example": "Michi sends Q17 at 10:02 and Koko receives Q17 at 09:57. The envelope proves the order. Losing its seal removes that evidence from the partial trace.",
     "transfer": "A support agent checks price and budget across two services. Use trace context to follow the handoff and the tool observations to explain the answer."
+  },
+  "koyomi.html#tea": {
+    "name": "Koyomi Tea House",
+    "area": "Bakery Lane",
+    "level": 0,
+    "goal": "Retrieve a changing fact using both its service date and the day the agent learned it.",
+    "problem": "Michi sends a tea order before it starts and a correction after a breakfast is over. Which cup could Koko have justified at the time?",
+    "mechanism": "Pin an arrived letter, tap a tea jar, rewind the mailbox and test a real SQLite lookup across two calendars.",
+    "example": "For Wednesday, Wednesday’s mail supports barley A. Thursday’s late letter C supports yuzu. Friday’s correction D restores barley for Wednesday alone.",
+    "transfer": "A subscription agent can explain an earlier answer using the plan records available when it answered and reconstruct the same date with later corrections."
   }
 }

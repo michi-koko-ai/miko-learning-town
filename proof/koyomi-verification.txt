@@ -1,0 +1,26 @@
+Koyomi Tea House • Episode 161
+Local acceptance, 2 December 2026
+
+The player opens a Bakery Lane door or the Unit 5 memory course. The first card names the problem and asks the player to pin a letter before pouring. The SQLite WASM tool receives separate service and mailbox dates. Michi's letters come from one sender. A scripted model proposes the call in the Thursday replay.
+
+python3 build.py
+PASS 21 changed public files reproduced byte-for-byte by a second build.
+
+python3 proof/quality.py
+PASS 24 quests, 58 rounds, six districts, six mechanics, embedded curriculum, local assets and article links.
+python3 proof/school-python.py
+PASS two inventory cases, three unsupported replies rejected and one reservation across processes.
+node proof/school-engine.cjs
+PASS component roles, tool access, inventory, recovery, empty tray, transcript and two outcomes.
+
+node proof/koyomi-engine.mjs
+PASS 16 query configurations over 64 date pairs. Only the complete configuration matched every receipt. All 84 individual amendments and a pair of same-flavor amendments agreed across the teaching reference, native SQLite and an independent chronological replay. An omitted cutoff or invalid date made zero tool reads.
+
+node proof/koyomi.cjs --live
+PASS Chromium 1120×820 with keyboard and 375×812 with touch. Entered through town and curriculum, completed seven tickets, rejected the wrong letter, compared three historical answers, repaired query policy, restored the original assistant turn, filed two custom corrections, inspected a calendar cell after reload, returned to the street, and exported the database and ticket file. The Python checker validated both files together. Substituting an older letter with the same tea failed independent replay. Delayed loading of SQLite also passed.
+Local regression checks passed for 333 lesson destinations, Toki, delayed post office loading, the night watch, Yomichi cavern, the parcel desk, school, streets, first look, first turn, breakfast and Tegami.
+PASS Prettier on the lesson, both JS modules, CSS and both JS test files. Ruff lint and formatting passed for the independent Python checker. Git whitespace check passed.
+Eight desktop and phone images and a 17.88-second gameplay clip accompany these checks.
+
+Original tea-house illustration prompt
+Original hand-painted Japanese anime game background, wide 3:2 landscape, looking across a cozy sunlit teahouse on a bustling cat town bakery lane. Three distinct round ceramic tea canisters with lids arranged in a readable horizontal row on the front counter in the lower middle, centered at approximately 24%, 50%, and 76% of image width and 68% height: honey-ochre canister with a barley sprig emblem, warm yellow-green canister with a yuzu fruit emblem, soft plum-colored canister with a plum blossom emblem. A single unlettered paper calendar hangs on the left wall, a brass mail slot with colorful envelopes on the right wall. Behind, open shoji doors reveal green maple leaves, street roofs, a bridge and early summer sunlight. A tiny round, friendly tea-steam spirit with cat ears floats over a cast iron kettle. Clear, balanced foreground with generous space at left and right for cat sprites. Gentle gouache watercolor texture, delicate clean ink lines, luminous ochre greens and coral, storybook anime environment art. No written text, no words, no numbers, no interface, no chart, no large foreground characters. Edge-to-edge scene.

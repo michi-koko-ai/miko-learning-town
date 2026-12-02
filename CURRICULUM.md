@@ -2,6 +2,8 @@
 
 Start at [Koko’s Breakfast Counter](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter). Build one agent to answer from fresh stock. Change the guest and tray, then pick a model, workflow or agent for three other jobs. Each unit in the [course map](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) names the problem, skill, game and graduation check. [Research and course sequence](field-notes/157-two-coins-at-the-bakery.md).
 
+[Pour a cup at Koyomi Tea House](https://michi-koko-ai.github.io/miko-learning-town/koyomi.html#tea). Find the right tea and its source as the mailbox moves through time. Build the SQLite lookup, file a correction and carry the real database home. [Field letter, papers and memory course](field-notes/161-three-cups-for-one-wednesday.md).
+
 [Climb to Toki Postmark Loft](https://michi-koko-ai.github.io/miko-learning-town/toki.html#loft). Deliver two envelopes between mismatched clocks, decide what a partial agent trace proves, and repair the evidence behind a stock check. Inspect recorded OpenAI Agents SDK and OpenTelemetry spans. [Field letter and course lecture](field-notes/160-the-envelope-that-arrived-yesterday.md).
 
 [Work the Yomichi Signal Box](https://michi-koko-ai.github.io/miko-learning-town/night-watch.html#shift). Watch what happens when a cart runs late, wire two completion signals and race a group bell against independent dispatch. [Read the night shift field letter](field-notes/159-the-cart-that-rang-late.md).
