@@ -152,8 +152,11 @@ const jobs = [
         );
         assert.equal(new Set(links).size, 4);
         if (id === "research") await shot("route", ".desk-path");
-        for (const href of phone ? [links[2]] : links) {
-          await page.goto(href);
+        for (const index of phone ? [2] : [0, 1, 2, 3]) {
+          await page.locator(".desk-path li a").nth(index).click();
+          await page.waitForURL(links[index]);
+          await page.locator(".lesson-purpose .learn-goal").waitFor();
+          await page.waitForLoadState("networkidle");
           await page
             .getByRole("link", { name: "Back to my commission", exact: true })
             .click();
