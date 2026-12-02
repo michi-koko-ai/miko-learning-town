@@ -12,3 +12,9 @@ Local checks
 - proof/passport.cjs passed all 24 daily cases on two local dates around daylight-saving time. Draft answers, correction grades, the downloadable passport and phone play passed.
 - The expert bench ran all eight combinations of reply loss and retry policy. With loss for both guests and fresh keys the two stored counts were 2 and 2. Equality passed and one-per-order failed. With original keys both guests received one lantern. The browser download matched the local executable byte for byte. The agent decisions and ledgers in this game are deterministic simulations.
 - Eight gameplay screenshots and a 37-second H.264 walkthrough are in this directory. All browser runs reported zero first-party page or HTTP errors.
+
+Public acceptance
+- Public source release 113ca2e4637d97ca8495341dda55fea825ac7db4. GitHub Pages built 87fd27562b663317c424819ac251ce1245134c90 with no reported build error.
+- The tested dist tree and Pages tree both equal 0996ba9f5b2a16d4a2a8d4f8ff6ee3d0d4fd806f. All 13 changed hosted files matched the local SHA-256 bytes.
+- Hosted twin-postmarks, passport, first-look, school and streets browser suites passed. The hosted 306-door traversal passed, including examples, study-unit links and return tickets.
+- Public entry https://michi-koko-ai.github.io/miko-learning-town/ and paired practice https://michi-koko-ai.github.io/miko-learning-town/journey.html#passport/register
