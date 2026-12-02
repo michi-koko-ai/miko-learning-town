@@ -4,6 +4,8 @@
 
 ## Your first walk with Michi and Koko
 
+[Open Koko’s stamp walk](https://michi-koko-ai.github.io/miko-learning-town/first-walk.html#route). Carry one receipt back from each shop, then use both harbor tools to earn four passenger seals. [Episode 174 · The ferry that moved between calls](field-notes/174-the-ferry-that-moved-between-calls.md).
+
 | Stop | What problem are you solving? | What can you show afterward? |
 | --- | --- | --- |
 | [Koko’s breakfast counter](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter) | Koko has two coins and an old menu. Can she afford breakfast today? | Point to the model’s proposal, the harness check, the tray tool’s result and the next runtime turn. Change the tray and explain Koko’s new answer. |

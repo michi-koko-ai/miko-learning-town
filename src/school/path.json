@@ -3281,6 +3281,12 @@
       "type": "research paper",
       "url": "https://aclanthology.org/2020.findings-emnlp.117/",
       "learn": "Vary one detail near the purchase threshold and predict the expected label."
+    },
+    "hotaru_toolsandbox": {
+      "title": "ToolSandbox · Stateful conversational tool evaluation",
+      "type": "research paper",
+      "url": "https://machinelearning.apple.com/research/toolsandbox-stateful-conversational-llm-benchmark",
+      "learn": "Identify a second call whose valid argument depends on the state returned by an earlier one."
     }
   },
   "units": [
@@ -3494,6 +3500,11 @@
           "url": "awase.html#counter",
           "title": "Design paired booking tests and identify the masked clerks at Awase Mask Counter",
           "primary": false
+        },
+        {
+          "url": "first-walk.html#pier",
+          "title": "Connect two tool calls at Hotaru Ferry School",
+          "primary": false
         }
       ],
       "reading": {
@@ -3597,7 +3608,8 @@
         "nafuda_multiturn",
         "sugar_pal",
         "sugar_examples",
-        "sugar_talk"
+        "sugar_talk",
+        "hotaru_toolsandbox"
       ],
       "reading": {
         "source": "anthropic_tools",
@@ -3647,6 +3659,11 @@
         {
           "title": "Serve and cache one tool result at the Two-Clip Tea Rail",
           "url": "cafe.html#shelf"
+        },
+        {
+          "url": "first-walk.html#pier",
+          "title": "Connect two tool calls at Hotaru Ferry School",
+          "primary": true
         }
       ],
       "question": "How can a proposed tool call become one authorized action?",
@@ -3660,7 +3677,13 @@
         "case": "Can the agent search two docks with one tool?",
         "game": "nafuda.html#booth",
         "check": "Send a valid request and an invalid one. Identify which call the harness can execute.",
-        "learn": "to turn a proposed tool call into an allowed lookup, then use its result."
+        "learn": "to turn a proposed tool call into an allowed lookup, then use its result.",
+        "followups": [
+          {
+            "url": "first-walk.html#pier",
+            "title": "Follow a ferry ID through two dependent tool calls"
+          }
+        ]
       }
     },
     {
@@ -4479,6 +4502,11 @@
         {
           "url": "ajisai.html#arcade",
           "title": "Route Koko’s parade and test a confidence rule in the rain",
+          "primary": false
+        },
+        {
+          "url": "first-walk.html#pier",
+          "title": "Connect two tool calls at Hotaru Ferry School",
           "primary": false
         }
       ],

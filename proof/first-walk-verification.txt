@@ -1,0 +1,12 @@
+Koko’s first walk and Hotaru Ferry School · 2 December 2026
+
+Entry and study
+From the main street a first-time player can open the stamp walk, unpack a worked bakery order, and trace the model proposal, harness check, tool observation and runtime decision. Three shops award progress from actual activities. Old shop receipts also count. At the harbor the player must carry a directory result into a board lookup and check the ferry identity. The four tickets, pier boards and policies are a local simulation.
+
+Local play
+Passed one 1120px keyboard playthrough and one 375px touch playthrough from the home URL. Each earned all three shop stamps, all four manual passenger seals and the harbor engineer seal. The tests included an empty shop visit, disallowed or incorrect moves, turn limits, a stale directory result, inspection of an earlier turn, reload and recovery, both preset policies and all eight learner wirings. The browser downloaded the learner’s actual JSON and executable JavaScript. Running them together reproduced the traces, and changing a saved observation failed verification.
+A separate 320px and fallback run checked valid previous receipts, malformed saves, blocked local storage, delayed module readiness, the first available move, and the worked diagram and field letter with JavaScript disabled. Eighteen screenshots and a 19-second recorded playthrough cover desktop and mobile layouts.
+All 28 preceding browser suites passed locally, including the 346-destination door survey. The survey checks lesson purpose, worked example, assigned unit and return path for every destination.
+
+Deterministic and quality checks
+The model checker walked 255353 reachable proposal transitions, 3829 grounded endings and 215049 bounded handoffs. All 32 workbench runs matched their independently expected outcomes. The general Node and Python school checks passed. The site rebuilt with python3 build.py. Syntax checks, Prettier and git diff --check passed.

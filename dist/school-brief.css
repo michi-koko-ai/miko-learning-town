@@ -291,3 +291,6 @@ dialog .lesson-purpose {
   .door-card:has(.door-example[open]) {display:grid;grid-template-columns:minmax(0,1fr)}
   .door-card:has(.door-example[open]) a.primary {justify-self:start;max-width:none;margin-left:0}
 }
+
+.first-walk-ticket:not([hidden]){display:block;clear:both;margin:.7rem 0;padding:.65rem .85rem;border:1px dashed #94875f;border-radius:.6rem;background:#fff4d5;color:#354536}
+.first-walk-ticket p{margin:.2rem 0}.first-walk-ticket a{color:#245946;font-weight:750}.first-walk-ticket[data-earned=true]{background:#e1edcc;border-style:solid}

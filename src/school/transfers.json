@@ -598,5 +598,9 @@
   "awase.html": {
     "problem": "Both festival clerks promised Koko a mask. Which booth saved a two-coin reservation?",
     "transfer": "For a calendar or support assistant, check the resulting booking and cost after a retry. Two identical messages can accompany different effects."
+  },
+  "first-walk.html": {
+    "problem": "Koko’s ticket names East Pier. Her ferry may now board at West. Which board can tell her whether two coins are enough?",
+    "transfer": "A support agent can look up a customer order, carry the returned shipment ID to a carrier tool and check the returned parcel identity before answering."
   }
 }

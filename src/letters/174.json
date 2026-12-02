@@ -1,0 +1,21 @@
+{
+  "example": "Michi’s Bell ferry moves after its directory has returned East. Follow the ticket until the matching board answers.",
+  "stages": [
+    {
+      "label": "Model and directory",
+      "detail": "Michi proposes locating Bell. The directory returns East and the runtime keeps the slip."
+    },
+    {
+      "label": "Harness and pier board",
+      "detail": "The harness accepts an East board read because it matches the slip. The pier now names Cargo."
+    },
+    {
+      "label": "Runtime recovery",
+      "detail": "Clear the aged slip. A second directory lookup finds Bell at West. The West board confirms it is open for one coin."
+    },
+    {
+      "label": "Reply and stop",
+      "detail": "Michi has two coins and can board. The matching board supports the reply. The runtime stops."
+    }
+  ]
+}

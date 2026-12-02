@@ -3180,5 +3180,15 @@
     "mechanism": "Read two SQLite shop ledgers, change one ticket at a time, predict three kinds of grade and identify five masked clerks using receipts.",
     "example": "The echo clerk says reserved after both submissions of ticket K17. A replay takes two masks and four coins. The reliable clerk returns the first receipt and charges two coins once.",
     "transfer": "For a calendar or support assistant, check the resulting booking and cost after a retry. Two identical messages can accompany different effects."
+  },
+  "first-walk.html#pier": {
+    "name": "Hotaru Ferry School",
+    "area": "Bakery Lane",
+    "level": 0,
+    "goal": "Use the first tool’s observation as an argument to a second tool, then answer from the right ferry board.",
+    "problem": "Koko’s ticket names East Pier. Her ferry may now board at West. Which board can tell her whether two coins are enough?",
+    "mechanism": "Propose directory and pier reads, keep the returned facts across turns, and choose a reply. Race a fixed workflow against a policy that follows its observations.",
+    "example": "Koko’s Pear ferry moved to West. The directory returns West. The West board says three coins. With two coins Koko should keep her purse.",
+    "transfer": "A support agent can look up a customer order, carry the returned shipment ID to a carrier tool and check the returned parcel identity before answering."
   }
 }
