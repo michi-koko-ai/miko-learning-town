@@ -16,6 +16,10 @@ def pack(value):
 
 
 def build_school(script_tags, trail):
+    # Attach the first apron handlers during HTML parsing, even on a slow module request.
+    breakfast = (SRC / "breakfast.template.html").read_text()
+    apron = (DIST / "bakery-blueprint.mjs").read_text()
+    (DIST / "breakfast-order.html").write_text(breakfast.replace("__APRON_SCRIPT__", apron))
     # The builder view quotes the public, runnable file. A moved snippet must
     # still resolve unambiguously before a release can present its line number.
     code = (ROOT / "examples" / "bakery_agent.py").read_text().splitlines()

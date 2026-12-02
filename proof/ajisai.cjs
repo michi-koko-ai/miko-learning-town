@@ -66,11 +66,35 @@ async function run(browser, phone) {
     await go("");
     await see("#street-name", "Bakery Lane");
     await see("#learn-title", "What is an AI agent");
-    await hit("#breakfast-start");
+    let heldCounter;
+    const holdCounter = new Promise((resolve) => {
+      heldCounter = resolve;
+    });
+    let heldRequest = false;
+    await p.route("**/breakfast-order.mjs", async (route) => {
+      heldRequest = true;
+      await holdCounter;
+      await route.continue().catch(() => {});
+    });
+    await p.route("**/bakery-blueprint.mjs", (route) => route.abort("failed"));
+    // The starting script of the separate breakfast counter is deliberately held.
+    // Enter via the real bakery link without waiting for that pending request.
+    if (phone) {
+      const start = await q("#breakfast-start").boundingBox();
+      await p.touchscreen.tap(
+        start.x + start.width / 2,
+        start.y + start.height / 2,
+      );
+    } else {
+      await q("#breakfast-start").focus();
+      await p.keyboard.press("Enter");
+    }
+    await see("#blueprint-title", "Pack Michi");
     await hit('a[href="#blueprint"]');
     await see("#blueprint-title", "Pack Michi");
     const role = (r) =>
       click(q("#bp-choices").getByRole("button", { name: r, exact: true }));
+    let firstTray = true;
     for (const [tray, answer] of [
       ["three", "only two"],
       ["two", "can afford"],
@@ -79,6 +103,13 @@ async function run(browser, phone) {
       await q("#bp-tray").selectOption(tray);
       await role("Tool");
       await see("#bp-answer", "Try another");
+      if (firstTray) {
+        await p.waitForFunction(() => document.readyState !== "loading");
+        assert.equal(heldRequest, true);
+        heldCounter();
+        await p.unroute("**/breakfast-order.mjs");
+        firstTray = false;
+      }
       for (const part of ["Model", "Harness", "Tool", "Runtime"])
         await role(part);
       await p.reload();
@@ -89,6 +120,7 @@ async function run(browser, phone) {
       if (tray === "three") await shot("blueprint", "#bp-trace");
       await hit("#bp-reset");
     }
+    await p.unroute("**/bakery-blueprint.mjs");
     await go("walk.html#at/ajisai.html%23arcade");
     await see("#door-enter", "Enter");
     await hit("#door-enter");
