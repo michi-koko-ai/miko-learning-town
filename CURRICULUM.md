@@ -2,6 +2,8 @@
 
 Start at [Koko’s Breakfast Counter](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter). Build one agent to answer from fresh stock. Change the guest and tray, then pick a model, workflow or agent for three other jobs. Each unit in the [course map](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) names the problem, skill, game and graduation check. [Research and course sequence](field-notes/157-two-coins-at-the-bakery.md).
 
+[Work the Yomichi Signal Box](https://michi-koko-ai.github.io/miko-learning-town/night-watch.html#shift). Watch what happens when a cart runs late, wire two completion signals and race a group bell against independent dispatch. [Read the night shift field letter](field-notes/159-the-cart-that-rang-late.md).
+
 [Enter Yomichi Lantern Cavern](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/yomichi.html%23cavern). Choose both cats’ moves on a one-lane bridge, catch a head-on swap, and compare prioritized reservations with conflict-based search. Three floors lead to a custom timetable and a downloadable route checker. [Field letter and university project](field-notes/158-the-lanterns-that-met-in-the-middle.md).
 
 On your first visit, [take the four parcel-desk jobs](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=parcel-desk). Read a scan as the model, check the ticket as the harness, query a current record as the tool and reopen a file as the runtime. Each job links to a matching beginner lab. [Episode 142](field-notes/142-four-jobs-for-one-parcel.md).

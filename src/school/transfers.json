@@ -538,5 +538,9 @@
   "yomichi.html": {
     "problem": "Michi and Koko each find a short crossing, but the two plans want the same plank on the same bell.",
     "transfer": "Delivery robots share narrow aisles. Agent workers can similarly reserve a test machine across overlapping run schedules."
+  },
+  "night-watch.html": {
+    "problem": "Koko is ready to cross at bell four, but Michi’s delayed cart still occupies the bridge.",
+    "transfer": "Two coding agents can read separate tickets in parallel. Their integration jobs need a release signal when they share one test machine."
   }
 }

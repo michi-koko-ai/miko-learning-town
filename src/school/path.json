@@ -2909,6 +2909,30 @@
       "type": "research talk",
       "url": "https://www.ri.cmu.edu/event/winktpg-an-execution-framework-for-multi-agent-path-finding-using-temporal-reasoning/",
       "learn": "After timing the cavern, name an observation a real executor needs if one agent arrives late."
+    },
+    "night_adg": {
+      "title": "Persistent and Robust Execution of MAPF Schedules in Warehouses",
+      "type": "research paper",
+      "url": "https://whoenig.github.io/publications/2019_RA-L_Hoenig.pdf",
+      "learn": "Draw an edge from a finished move to the other robot’s first use of the freed tile."
+    },
+    "night_graphlib": {
+      "title": "Python · graphlib.TopologicalSorter",
+      "type": "official documentation",
+      "url": "https://docs.python.org/3/library/graphlib.html",
+      "learn": "Use get_ready and done to replay the dispatcher’s completion events."
+    },
+    "night_pregel": {
+      "title": "LangGraph · Pregel runtime",
+      "type": "official documentation",
+      "url": "https://docs.langchain.com/oss/python/langgraph/pregel",
+      "learn": "Mark where a parallel step ends and its channel updates become visible."
+    },
+    "night_blog": {
+      "title": "Building LangGraph · Nuno Campos",
+      "type": "engineering blog",
+      "url": "https://www.langchain.com/blog/building-langgraph",
+      "learn": "Relate concurrent execution and durability to the agent runtime’s job."
     }
   },
   "units": [
@@ -4340,7 +4364,9 @@
         "yomichi_coop",
         "yomichi_course",
         "yomichi_solver",
-        "yomichi_timing"
+        "yomichi_timing",
+        "night_adg",
+        "night_graphlib"
       ],
       "labs": [
         {
@@ -4405,6 +4431,11 @@
         {
           "title": "Dispatch two cooks, join the replies and replan a sold-out topping",
           "url": "nagashi.html#flume"
+        },
+        {
+          "url": "night-watch.html#shift",
+          "title": "Run the delayed cart at Yomichi Signal Box",
+          "primary": false
         }
       ],
       "reading": {
@@ -4609,7 +4640,11 @@
         "last_blog",
         "yoru_outbox",
         "yamabiko_announce",
-        "yamabiko_flux"
+        "yamabiko_flux",
+        "night_adg",
+        "night_graphlib",
+        "night_pregel",
+        "night_blog"
       ],
       "labs": [
         {
@@ -4680,6 +4715,11 @@
         {
           "url": "yoru.html#quay",
           "title": "Prove when the night crew can close its run"
+        },
+        {
+          "url": "night-watch.html#shift",
+          "title": "Run the delayed cart at Yomichi Signal Box",
+          "primary": true
         }
       ],
       "reading": {
@@ -4707,7 +4747,11 @@
         "case": "Did the courier act before its reply went missing?",
         "game": "yamabiko.html#oven",
         "check": "Recover the order and show one receipt for one intended delivery.",
-        "learn": "to resume an interrupted task and reconcile a lost reply before retrying a write."
+        "learn": "to resume an interrupted task and reconcile a lost reply before retrying a write.",
+        "followup": {
+          "url": "night-watch.html#shift",
+          "title": "Take the signal box night shift"
+        }
       }
     },
     {

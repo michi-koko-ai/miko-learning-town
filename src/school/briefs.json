@@ -3030,5 +3030,15 @@
     "mechanism": "Pick both moves before ringing the bell. Try reserving one route first, then branch on the first tile conflict or head-on swap.",
     "example": "Michi goes A–B–D–B–C while Koko goes C–C–B–A and stays home. They arrive in four and three bells for a total of seven.",
     "transfer": "Delivery robots share narrow aisles. Agent workers can similarly reserve a test machine across overlapping run schedules."
+  },
+  "night-watch.html#shift": {
+    "name": "Yomichi Signal Box",
+    "area": "Canal Works",
+    "level": 2,
+    "goal": "Use completion events to dispatch agents that share one resource.",
+    "problem": "Koko is ready to cross at bell four, but Michi’s delayed cart still occupies the bridge.",
+    "mechanism": "Observe finishing times, wire a release between the cats, then compare individual signals with a group bell.",
+    "example": "The manifest finishes at four and the cart reaches the bay at seven. Koko can enter at seven. With only the necessary wires, the shift finishes at eleven.",
+    "transfer": "Two coding agents can read separate tickets in parallel. Their integration jobs need a release signal when they share one test machine."
   }
 }

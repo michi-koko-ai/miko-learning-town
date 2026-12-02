@@ -1,0 +1,17 @@
+Yomichi Signal Box · 2026-12-02
+
+Lesson and placement
+The player runs a two-cat dispatch desk, observes a late completion, chooses the correct release, wires two dependent crossings, and predicts when an unrelated job makes a group barrier more expensive. Unit 10 is the primary course placement. Unit 8, the cavern, and the walkable Canal Works door also lead here. The first street still begins with Koko’s breakfast order.
+
+Local acceptance
+python3 build.py · A second build preserved the SHA-256 of each of the 20 changed public files.
+python3 proof/quality.py · 24 core quests, 58 rounds, six districts, six mechanics, embedded curriculum, local assets and article links passed.
+python3 proof/school-python.py and node proof/school-engine.cjs · Allowed tools, inventory, saved state, retries and transcript checks passed.
+node proof/night-watch-engine.mjs · Independent Python graphlib and JavaScript dispatchers agreed on all 512 duration and wiring combinations and a partial shift. A forged completion was rejected. The default individual-signal shift ends at 11 and the group-bell shift at 14.
+ruff check and ruff format --check on the Python example passed. Prettier on the new game and verification scripts passed. git diff --check passed.
+node proof/night-watch.cjs · Two fresh Chromium profiles at 1120×820 and 375×812 played from Bakery Lane. The visits exercised the curriculum link, both wrong receipts, a held gate without a conflicting dispatch, both cross-cat wires, an unnecessary group barrier, wrong and right predictions, the tied finish, three charms, reload and a street return followed by re-entry. Each downloaded an actual log, Python checker and JavaScript dispatcher and ran them. No first-party HTTP or browser errors were observed.
+An early mobile check found that an extended introduction pushed the first worked example below the fold. The final first-look check passed on both screen sizes with the concise opening and a no-JavaScript worked example.
+The school check additionally verified all four tiers, thirteen first readings and 78 core stops. The local 331-door survey passed every entry, unit, worked example and return ticket. Existing breakfast, parcel-desk, first-turn, street, Tegami and cavern browser scenarios passed.
+The eight JPEGs show both screen sizes. The 23-second desktop recording follows a live playthrough. The scene uses the existing cavern painting and the town’s Michi and Koko sprites.
+
+Reproduce from the repository root with python3 -m http.server 8329 --directory dist and Playwright available to Node. Use TOWN_URL to select another deployment. Run node proof/night-watch.cjs --live to skip local media capture.

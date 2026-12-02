@@ -370,6 +370,8 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Yomichi Signal Box', 'Runtime dependencies and completion events', 'Canal Works', 2,
+      ['Harnesses', 'Planning'], 'night-watch.html#shift', () => [0,1,2].every(i => raw('miko-night-watch-v1')?.cleared?.includes(i)));
     add('Yomichi Lantern Cavern', 'Cooperative pathfinding and conflict-based search', 'Canal Works', 2,
       ['Planning', 'Harnesses'], 'yomichi.html#cavern', () => [0,1,2].every(i => raw('miko-yomichi-v1')?.cleared?.includes(i)));
     add('Koko’s Breakfast Counter', 'Build a first agent from a model, harness, tool and runtime', 'Bakery Lane', 0,

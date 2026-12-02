@@ -1,0 +1,21 @@
+{
+  "example": "Koko is ready at bell four. The cart has only started its trip off the bridge. Follow the two receipts.",
+  "stages": [
+    {
+      "label": "Bell 0 · Split the work",
+      "detail": "Michi carries a lantern toward B. Koko reads a manifest at C."
+    },
+    {
+      "label": "Bell 1 · Cart starts",
+      "detail": "Michi wheels the cart from B toward the bay. The bridge stays occupied."
+    },
+    {
+      "label": "Bell 4 · Manifest ready",
+      "detail": "Koko finishes reading. The gate holds because Michi has yet to reach the bay."
+    },
+    {
+      "label": "Bell 7 · Bridge released",
+      "detail": "Michi reaches D. Koko can enter B. She later frees B for Michi’s return."
+    }
+  ]
+}
