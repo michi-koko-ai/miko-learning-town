@@ -654,5 +654,9 @@
   "katanuki.html": {
     "problem": "Two ferry-booking agents send seat confirmations for the last seat. A clerk later reads zero seats left.",
     "transfer": "Use each booking interval and reply to reconstruct a valid order, or show why a later seat release cannot justify the two confirmations."
+  },
+  "teruteru.html": {
+    "problem": "A delivery assistant must tell Hana when her parcel actually reaches her current locker.",
+    "transfer": "Match a locker-confirmed scan to the right parcel and latest address, then record one receipt for her request. Try the same rule after cancellation and a new request."
   }
 }

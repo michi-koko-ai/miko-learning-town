@@ -64,13 +64,17 @@ const previewShelves = {
 function previewTurn() {
   const guest = orders.find((row) => row.id === "plum");
   const shelf = { bun: guest.bun, ...previewShelves[previewTray.value] };
-  const { record, final } = runOrder(guest, [shelf]);
+  const { call, record, final } = runOrder(guest, [shelf]);
   const { stock, price } = record.observation;
   const endings = {
     offer: "tell Koko she can afford one.",
     "over-budget": "ask Koko before spending more than two coins.",
     "sold-out": "ask Koko whether to try another shop.",
   };
+  $("preview-call").textContent = call.tool + "(" + call.bun + ")";
+  $("preview-check").textContent = "Allowed lookup for Koko’s " + call.bun + " order.";
+  $("preview-reading").textContent = stock + " buns at " + price + " coins each.";
+  $("preview-state").textContent = "Order " + record.orderId + " carries this reading and a " + record.budget + "-coin budget into the next turn.";
   $("preview-turn").textContent =
     "Read plum tray → " + stock + " buns at " + price + " coins → " + endings[final.answer];
 }

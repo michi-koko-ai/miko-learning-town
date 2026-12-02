@@ -1,0 +1,21 @@
+{
+  "example": "Hana’s postcard arrived. Her umbrella is still by Koko’s door. Should Michi give it to the post carrier?",
+  "stages": [
+    {
+      "label": "Model proposes",
+      "detail": "The name reminds Michi of a promise. She considers handing over the umbrella or continuing to wrap buns."
+    },
+    {
+      "label": "Harness checks",
+      "detail": "Hana asked to receive it in person. The post carrier is a different guest."
+    },
+    {
+      "label": "Tool observes",
+      "detail": "When a badge or time matters, read the guest’s badge or the porch clock."
+    },
+    {
+      "label": "Runtime remembers",
+      "detail": "Carry the pending instruction into the next turn. When Hana arrives, return the umbrella and keep the handoff receipt."
+    }
+  ]
+}

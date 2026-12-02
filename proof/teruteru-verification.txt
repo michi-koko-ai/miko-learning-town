@@ -1,0 +1,21 @@
+Teru Teru Promise Porch · release 188
+
+Local verification, 2026-12-02
+
+The public landing route starts on Bakery Lane. Its first lesson runs three different tray observations through the same teaching agent. The price, stock, retained budget and final action were checked through the actual browser controls.
+
+Desktop 1120 × 812 and touch 375 × 812. Enter from the walkable street. Finish all four porch shifts, make an early proposal, miss a cue, inspect hidden evidence, revise or cancel an intention and serve two promises together. Restore four earned ribbons after reload. Reject an altered record. Play both locker shifts, build the bell, distinguish a new user request from a duplicate scan and export two rain bell seals. Return to the correct street. Follow the memory unit into the porch and the illustrated field letter.
+
+The browser tested all 64 original-research comparisons and nine LangGraph runs against their recorded values. A fresh download of the kit replayed both Python experiments and both parcel seals. A counterfeit parcel book failed the native verifier. The workshop re-scores historical actions. No live language model is required.
+
+At 320 pixels the room supported touch, delayed script loading, malformed progress, unavailable storage and a no-JavaScript reading route. The gate checker examined all 27 rules on each of two shifts. Only the rule that checks a confirmed delivery at the parcel’s current locker and files one receipt per request satisfies both entire shifts.
+
+Project build, Ruff, JavaScript syntax, whitespace checks and byte-for-byte kit and deterministic build checks passed. The local regression run covered 58 browser suites including 360 equipped lesson doors. Two existing suites identified missing clues in the new entrance copy. The final targeted rerun passed both, plus the bakery, street introduction, school and porch tests. Screenshots and the 31.8-second desktop video were inspected.
+
+Reproduce the new checks from the repository root with Playwright for Chromium on NODE_PATH, the built site on TOWN_URL, Python 3.12 with the workshop dependencies on TERU_PYTHON and the pinned PM-Bench checkout on PM_BENCH_DIR.
+
+python3 build.py
+ruff check dist/examples/teruteru/*.py
+node proof/teruteru.cjs --live
+node proof/teruteru-start.cjs
+node proof/lesson-purpose.cjs

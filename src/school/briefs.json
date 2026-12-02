@@ -3311,5 +3311,14 @@
     "goal": "Order overlapping tool calls and explain when the recorded replies cannot all be true.",
     "mechanism": "A valid order follows the tray rule and keeps any call that ended before another began in front of it.",
     "example": "Koko takes the last candy while Michi is counting. A count of zero fits if Koko’s claim takes effect first."
+  },
+  "teruteru.html#porch": {
+    "name": "Teru Teru Promise Porch",
+    "area": "Bakery Lane",
+    "level": 0,
+    "problem": "Hana left her umbrella. Can Michi remember to return it to her while serving other guests?",
+    "goal": "Keep a future promise, recognize its cue and act once when it comes due.",
+    "mechanism": "The runtime keeps the latest instruction. The harness checks the guest or clock before recording a handoff.",
+    "example": "A postcard mentions Hana while another guest orders sesame. Wrap the bun now. Return the umbrella when Hana comes in."
   }
 }

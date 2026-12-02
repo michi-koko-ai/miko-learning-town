@@ -1,0 +1,90 @@
+<section id="gate" aria-labelledby="gate-name">
+  <small>Parcel bridge · Apply the memory lesson</small>
+  <h2 id="gate-name">Hana’s rain bell</h2>
+  <p>
+    “Ring once when my parcel reaches my locker.” A van can scan the box miles
+    from home. A second scanner can report the same delivery. Wire Koko’s bell,
+    then read the tickets and decide which ones justify waking Hana.
+  </p>
+  <img
+    class="gate-art"
+    src="assets/teruteru-lockers.webp"
+    width="1050"
+    height="390"
+    loading="lazy"
+    alt="Two cat couriers beside the red Plum and green Leaf lockers after a rain shower."
+  />
+  <p>
+    <b>Example</b> · A shipping label means the sender prepared a box. A
+    locker’s delivered scan names the parcel and location. Keeping a receipt for
+    Hana’s request lets the next scan pass quietly.
+  </p>
+  <ol class="flow" aria-label="Parcel agent flow">
+    <li><b>1 · Runtime</b>Bring the next ticket.</li>
+    <li><b>2 · Tool</b>Read the scan or address change.</li>
+    <li><b>3 · Harness</b>Check the stored request against the evidence.</li>
+    <li><b>4 · Effect</b>Ring and file a receipt, or wait.</li>
+  </ol>
+  <fieldset id="gate-controls" disabled>
+    <legend>Build the bell rule</legend>
+    <label
+      >Case
+      <select id="gate-round">
+        <option value="bridge">Bridge in the rain</option>
+        <option value="lantern">Lantern return shift</option>
+      </select></label
+    >
+    <p id="gate-goal"></p>
+    <div class="sockets">
+      <label
+        >Ring on
+        <select id="gate-cue">
+          <option value="topic">Any parcel mention</option>
+          <option value="movement">Any carrier scan</option>
+          <option value="delivered">Locker-confirmed delivery</option>
+        </select></label
+      >
+      <label
+        >Match
+        <select id="gate-match">
+          <option value="any">Any box and locker</option>
+          <option value="original">Her box and original locker</option>
+          <option value="current">Her box and current locker</option>
+        </select></label
+      >
+      <label
+        >Keep one receipt per
+        <select id="gate-receipt">
+          <option value="event">Scan ID</option>
+          <option value="parcel">Parcel ID</option>
+          <option value="request">User request ID</option>
+        </select></label
+      >
+    </div>
+    <p><button id="gate-run">Wind the bell and read tickets</button></p>
+  </fieldset>
+  <div id="gate-play" hidden>
+    <h3 id="gate-ticket"></h3>
+    <p id="gate-clue"></p>
+    <p id="gate-note" class="note"></p>
+    <div class="row">
+      <button id="gate-mark">This ticket justifies a notice</button
+      ><button id="gate-wait">Keep the bell quiet</button>
+    </div>
+    <p role="status" id="gate-result"></p>
+    <button id="gate-next" hidden>Unfold next ticket →</button>
+    <ol id="gate-log" aria-label="Bell and receipt history"></ol>
+  </div>
+  <p id="gate-charms" role="status"></p>
+  <button id="gate-export" hidden>Take the rain bell book (JSON)</button>
+  <p>
+    <a href="examples/teruteru-workshop.zip" download
+      >Download the porch workshop and book checker (ZIP)</a
+    >
+  </p>
+  <noscript
+    >H1 moves from Plum to Leaf. Hold the label, the van scan and the wrong box.
+    Ring on B17’s first confirmed delivery at Leaf and save receipt H1. Enable
+    JavaScript to play both shifts.</noscript
+  >
+</section>

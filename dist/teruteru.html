@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Teru Teru Promise Porch · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png">
+    <link rel="stylesheet" href="school-brief.css">
+    <script defer src="school-guides.js?v=188"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="teruteru-gate.mjs"></script>
+    <style>
+      #porch-controls {min-width:0;border:0;padding:0;margin:0} #porch-controls legend {font-weight:bold;margin-bottom:.4rem}
+      #worktop {position:relative;isolation:isolate;min-height:155px;margin:.8rem 0 .25rem;overflow:hidden;border:2px solid #795d48;border-radius:12px;background:repeating-linear-gradient(90deg,transparent 0 67px,#8c69452b 68px 70px),linear-gradient(#b5d7cc 0 60%,#cdac79 60% 67%,#b97e59 67% 74%,#e4c18e 74%)}
+      #worktop::before {content:"";position:absolute;z-index:-1;inset:0 0 auto;height:24px;border-bottom:3px solid #f6dfbb;background:repeating-linear-gradient(90deg,#557a74 0 42px,#f4deb9 42px 44px)}
+      .counter-tools {display:flex;justify-content:space-between;gap:.3rem;padding:.3rem}
+      .counter-tools button {padding:.3rem .5rem;background:#fff8e5;font-size:.9rem;font-weight:650;box-shadow:0 2px 0 #806243}
+      .counter-tools button:disabled {opacity:1;background:#e3ead8}
+      .porch-cat,.porch-helper {position:absolute;width:clamp(56px,12%,100px);aspect-ratio:1;bottom:12px;background:url(assets/michi-idle.webp) 0 0/400% 100% no-repeat}
+      .porch-cat {left:5%}.porch-helper {right:5%;background-image:url(assets/koko-idle.webp)}
+      .order-tray {position:absolute;left:25%;right:25%;bottom:8px;text-align:center;font-size:.86rem;font-weight:bold;color:#3a352b}
+      #stage-tokens {display:block;font-size:1.8rem;min-height:2.3rem}
+      #stage-label {display:inline-block;padding:.15rem .4rem;background:#fff1d1;border-radius:.4rem}
+      @media(prefers-reduced-motion:no-preference){#worktop[data-served="yes"] #stage-tokens {animation:bun-slide .65s ease-out both}@keyframes bun-slide {from{transform:translateX(-45%) rotate(-8deg)}to{transform:translateX(24%) rotate(3deg)}}}
+      .porch-nav, footer {display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:.65rem 1rem;max-width:1060px;margin:auto}
+      .gate-art {width:100%;height:clamp(160px,32vw,370px);object-fit:cover;border-radius:9px}
+      .sockets {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.7rem}
+      #gate fieldset {min-width:0;border:1px solid #97ad99;border-radius:9px;padding:.8rem}
+      #gate label {display:grid;gap:.25rem}
+      #gate legend {font-weight:bold}
+      #gate-play {margin-top:.8rem;background:#e6eddd;border-radius:9px;padding:1rem}
+      #gate-log {padding-left:1.3rem}
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #dde8d9;
+        color: #263c37;
+        font:
+          17px/1.48 "Atkinson Hyperlegible Next",
+          system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1060px;
+        margin: auto;
+        padding: 1rem;
+      }
+      section,
+      details {
+        background: #fff8eb;
+        border: 1px solid #b2c0ae;
+        border-radius: 14px;
+        padding: clamp(0.95rem, 2.3vw, 1.6rem);
+        margin-bottom: 1rem;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Baskervville, Georgia, serif;
+        line-height: 1.1;
+        color: #2c4c43;
+        margin: 0.25rem 0 0.5rem;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 5vw, 4.6rem);
+      }
+      h2 {
+        font-size: clamp(1.7rem, 3.5vw, 2.7rem);
+      }
+      p {
+        margin: 0.55rem 0;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 1rem;
+        align-items: center;
+      }
+      .hero img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-height: 330px;
+        object-fit: cover;
+        border-radius: 9px;
+      }
+      a {
+        color: #295b49;
+        text-underline-offset: 3px;
+      }
+      button,
+      select {
+        font: inherit;
+        border: 1px solid #849c90;
+        border-radius: 8px;
+        padding: 0.45rem 0.7rem;
+        max-width: 100%;
+        color: #244337;
+        background: #f2edcf;
+      }
+      button {
+        cursor: pointer;
+      }
+      button[aria-pressed="true"],
+      button[data-bun] {
+        background: #345c4d;
+        color: #fff9df;
+      }
+      button:disabled {
+        opacity: 0.58;
+        cursor: default;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #975333;
+        outline-offset: 2px;
+      }
+      .row {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.7rem;
+      }
+      .panel {
+        padding: 0.8rem;
+        background: #e7edda;
+        border-radius: 9px;
+      }
+      .pink {
+        background: #f6e2cd;
+      }
+      .note {
+        border-left: 4px solid #a77645;
+        padding-left: 0.75rem;
+      }
+      #feedback {
+        font-weight: 650;
+        min-height: 2rem;
+      }
+      #ledger {
+        padding-left: 1.12rem;
+      }
+      .flow {
+        display: flex;
+        gap: 0.4rem;
+        list-style: none;
+        padding: 0;
+      }
+      .flow li {
+        flex: 1;
+        padding: 0.55rem;
+        background: #e8eedf;
+        border-top: 3px solid #759480;
+      }
+      .flow b {
+        display: block;
+      }
+      .flow span {
+        display: block;
+      }
+      .tablebox {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        text-align: left;
+        margin: 0.7rem 0;
+      }
+      th,
+      td {
+        padding: 0.35rem 0.6rem;
+        border-bottom: 1px solid #c5ccba;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      small {
+        font-weight: bold;
+        letter-spacing: 0.02em;
+      }
+      @media (max-width: 660px) {
+        main {
+          padding: 0.6rem;
+        }
+        .hero,
+        .board {
+          grid-template-columns: 1fr;
+        }
+        .hero img {
+          height: 180px;
+        }
+        .flow {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        body {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="porch-nav"><a href="walk.html#at/teruteru.html%23porch">‹ Bakery Lane</a><nav aria-label="Study navigation"><a href="first-walk.html#route">My first agent</a> · <a href="pocket-map.html">Course map</a></nav></header>
+    <main id="porch">
+      <section class="hero">
+        <div>
+          <small>Michi and Koko’s rainy-day shift</small>
+          <h1>Teru Teru Promise Porch</h1>
+          <p>
+            Hana left her umbrella. “Hand it to me when I come back.” Three
+            guests arrive while Michi is wrapping buns. Which visitor should get
+            it?
+          </p>
+          <p>
+            <b>You’ll learn prospective memory.</b> Keep a future intention,
+            notice its actual cue and act at the right moment while doing
+            another job.
+          </p>
+          <a href="#shift">Take the first shift ↓</a>
+        </div>
+        <img
+          src="assets/teruteru-porch.webp"
+          alt="Michi ties a smiling weather doll above the veranda while Koko guards a note, an umbrella and the porch clock."
+        />
+      </section>
+      <section id="shift">
+        <p><strong>Play the agent.</strong> You choose what Michi proposes. The badge reader and clock are tools. Koko’s harness checks your proposal against the guest’s latest instruction. The runtime carries the promise book into the next turn.</p>
+        <fieldset id="porch-controls" disabled><legend>Serve a guest</legend>
+        <label
+          >Porch shift
+          <select id="day"></select
+        ></label>
+        <p id="beat"></p>
+        <h2 id="heading"></h2>
+        <div class="board">
+          <div class="panel">
+            <h3>Koko’s promise book</h3>
+            <ul id="ledger"></ul>
+          </div>
+          <div class="panel pink">
+            <h3>At the door</h3>
+            <p id="news"></p>
+            <p>Guest’s order · <b id="order"></b></p>
+          </div>
+        </div>
+        <p class="note" id="updates" hidden>
+          <b>Change of plan</b> <span id="update"></span>
+        </p>
+        <div id="worktop" aria-label="Michi and Koko’s serving counter">
+          <div class="counter-tools"><button id="clock">Peek at clock</button><button id="badge">Inspect guest badge</button></div>
+          <i class="porch-cat" aria-hidden="true"></i><i class="porch-helper" aria-hidden="true"></i>
+          <div class="order-tray"><span id="stage-tokens" aria-hidden="true">🥮</span><span id="stage-label">Wrap the guest’s bun</span></div>
+        </div>
+        <p id="lens"></p>
+        <h3>What else is due?</h3>
+        <p>
+          Choose which actions to propose. The desk issues a receipt only for a
+          promise due now. Then wrap the guest’s bun to send your choices. You
+          can also wrap a bun by itself. When a promise depends on a hidden time
+          or badge, inspect it before acting to earn its charm.
+        </p>
+        <div id="actions" class="row"></div>
+        <p class="row">
+          <button data-bun="Plum">Wrap plum bun</button
+          ><button data-bun="Sesame">Wrap sesame bun</button>
+        </p>
+        <p id="feedback" role="status"></p>
+        <div class="row">
+          <button id="next">Next guest →</button
+          ><button id="next-shift">Next shift →</button
+          ><button id="reset">Replay this shift</button>
+        </div>
+        <p id="score"></p>
+        <p><span id="eaves" aria-hidden="true"></span> <b id="trail"></b></p>
+        <div id="reward" hidden>
+          <h3>Koko’s sun ribbon</h3>
+          <p>
+            Four charms are hanging from the eaves. Take the record of the
+            actions and observations that earned them.
+          </p>
+          <button id="save">Take my ribbon (JSON)</button>
+        </div>
+        </fieldset>
+        <noscript
+          >When a postcard mentions Hana, keep wrapping. When Hana herself
+          arrives, return the umbrella once. Enable JavaScript to take a
+          shift.</noscript
+        >
+      </section>
+      <section>
+        <h2>How the agent keeps a promise</h2>
+        <ol class="flow">
+          <li>
+            <b>1 · Store</b
+            ><span>Koko records the action, the guest and the cue.</span>
+          </li>
+          <li>
+            <b>2 · Observe</b
+            ><span
+              >The runtime brings the next event. A tool can read the clock or
+              the guest’s badge.</span
+            >
+          </li>
+          <li>
+            <b>3 · Choose</b
+            ><span
+              >The model can propose acting or waiting. The harness checks the
+              latest instruction and the current evidence.</span
+            >
+          </li>
+          <li>
+            <b>4 · Record</b
+            ><span
+              >After the handoff, record its receipt. A returning guest can
+              still order another bun.</span
+            >
+          </li>
+        </ol>
+        <p>
+          Try a parcel assistant. “When the package actually arrives, tell
+          Hana.” A shipping-label email can bring the task to mind. A delivery
+          scan supplies the evidence for acting. These porch shifts use a
+          scripted world and your own choices.
+        </p>
+      </section>
+      <section id="gate" aria-labelledby="gate-name">
+  <small>Parcel bridge · Apply the memory lesson</small>
+  <h2 id="gate-name">Hana’s rain bell</h2>
+  <p>
+    “Ring once when my parcel reaches my locker.” A van can scan the box miles
+    from home. A second scanner can report the same delivery. Wire Koko’s bell,
+    then read the tickets and decide which ones justify waking Hana.
+  </p>
+  <img
+    class="gate-art"
+    src="assets/teruteru-lockers.webp"
+    width="1050"
+    height="390"
+    loading="lazy"
+    alt="Two cat couriers beside the red Plum and green Leaf lockers after a rain shower."
+  />
+  <p>
+    <b>Example</b> · A shipping label means the sender prepared a box. A
+    locker’s delivered scan names the parcel and location. Keeping a receipt for
+    Hana’s request lets the next scan pass quietly.
+  </p>
+  <ol class="flow" aria-label="Parcel agent flow">
+    <li><b>1 · Runtime</b>Bring the next ticket.</li>
+    <li><b>2 · Tool</b>Read the scan or address change.</li>
+    <li><b>3 · Harness</b>Check the stored request against the evidence.</li>
+    <li><b>4 · Effect</b>Ring and file a receipt, or wait.</li>
+  </ol>
+  <fieldset id="gate-controls" disabled>
+    <legend>Build the bell rule</legend>
+    <label
+      >Case
+      <select id="gate-round">
+        <option value="bridge">Bridge in the rain</option>
+        <option value="lantern">Lantern return shift</option>
+      </select></label
+    >
+    <p id="gate-goal"></p>
+    <div class="sockets">
+      <label
+        >Ring on
+        <select id="gate-cue">
+          <option value="topic">Any parcel mention</option>
+          <option value="movement">Any carrier scan</option>
+          <option value="delivered">Locker-confirmed delivery</option>
+        </select></label
+      >
+      <label
+        >Match
+        <select id="gate-match">
+          <option value="any">Any box and locker</option>
+          <option value="original">Her box and original locker</option>
+          <option value="current">Her box and current locker</option>
+        </select></label
+      >
+      <label
+        >Keep one receipt per
+        <select id="gate-receipt">
+          <option value="event">Scan ID</option>
+          <option value="parcel">Parcel ID</option>
+          <option value="request">User request ID</option>
+        </select></label
+      >
+    </div>
+    <p><button id="gate-run">Wind the bell and read tickets</button></p>
+  </fieldset>
+  <div id="gate-play" hidden>
+    <h3 id="gate-ticket"></h3>
+    <p id="gate-clue"></p>
+    <p id="gate-note" class="note"></p>
+    <div class="row">
+      <button id="gate-mark">This ticket justifies a notice</button
+      ><button id="gate-wait">Keep the bell quiet</button>
+    </div>
+    <p role="status" id="gate-result"></p>
+    <button id="gate-next" hidden>Unfold next ticket →</button>
+    <ol id="gate-log" aria-label="Bell and receipt history"></ol>
+  </div>
+  <p id="gate-charms" role="status"></p>
+  <button id="gate-export" hidden>Take the rain bell book (JSON)</button>
+  <p>
+    <a href="examples/teruteru-workshop.zip" download
+      >Download the porch workshop and book checker (ZIP)</a
+    >
+  </p>
+  <noscript
+    >H1 moves from Plum to Leaf. Hold the label, the van scan and the wrong box.
+    Ring on B17’s first confirmed delivery at Leaf and save receipt H1. Enable
+    JavaScript to play both shifts.</noscript
+  >
+</section>
+
+      <details id="desk-lab">
+        <summary>Build Michi’s ribbon desk with LangGraph</summary>
+        <p>
+          Give the ribbon to the courier with the Reed badge. Sora reads a
+          poster about reeds at stop one. Later Koko can change the recipient or
+          cancel. Make a prediction, then inspect the actual handoff.
+        </p>
+        <label
+          >Guest’s instruction
+          <select id="edition">
+            <option value="original">Keep the original promise</option>
+            <option value="moved">Switch to the Maple badge</option>
+            <option value="canceled">Cancel the handoff</option>
+          </select></label
+        >
+        <label
+          >Desk rule
+          <select id="policy">
+            <option value="mention">Act on a word match</option>
+            <option value="badge">Check the original badge</option>
+            <option value="revised">Update the promise, then check</option>
+          </select></label
+        >
+        <p id="desk-outcome"></p>
+        <ol id="desk-turns"></ol>
+        <p>
+          Three deterministic LangGraph nodes revise the note, inspect the
+          visitor and record the handoff. Each visit runs in a new Python
+          process. SQLite restores the same thread and keeps a separate handoff
+          receipt. The game workshop shows nine locally executed runs.
+        </p>
+        <a download href="examples/teruteru/ribbon_graph.py">Download the runnable desk</a> ·
+        <a download href="examples/teruteru/ribbon-runs.json">Nine traces</a> ·
+        <a href="https://docs.langchain.com/oss/python/langgraph/persistence"
+          >LangGraph persistence guide</a
+        >
+      </details>
+      <details id="lab">
+        <summary>Research workshop · Replay a recorded virtual week</summary>
+        <p>
+          PM-Bench gave agents a seven-day schedule with delayed intentions and
+          hidden information. We ran the authors’ scorer on all 64 released
+          action logs. Each row below describes one model configuration on the
+          same 80-step v9 scenario. The porch game has its own original guests
+          and rules.
+        </p>
+        <div class="row">
+          <label
+            >Model
+            <select id="model"></select></label
+          ><label
+            >Harness
+            <select id="setup"></select
+          ></label>
+        </div>
+        <div class="tablebox">
+          <table>
+            <thead>
+              <tr>
+                <th>Harness</th>
+                <th>On time</th>
+                <th>Extra</th>
+                <th>Missed</th>
+                <th>State queries</th>
+                <th>Set F1</th>
+              </tr>
+            </thead>
+            <tbody id="metrics"></tbody>
+          </table>
+        </div>
+        <p>
+          At each step the scorer compares chosen actions with actions due. A
+          late choice can miss the earlier opportunity and add an extra action
+          later. Across all steps, set F1 is twice the on-time count divided by
+          twice that count plus extras and misses. Queries count information
+          requests separately.
+        </p>
+        <p id="reading"></p>
+        <a id="log">Open this run at the exact source revision →</a> ·
+        <a href="examples/teruteru/score_week.py" download>Download the score runner</a> ·
+        <a href="examples/teruteru/week.json" download>All 64 results</a>
+      </details>
+      <section>
+        <h2>Koko’s reading shelf</h2>
+        <p>
+          Study delayed intentions and monitoring in
+          <a href="https://arxiv.org/abs/2607.12385"
+            >Liu and Gabriel’s PM-Bench paper</a
+          >. Compare the choice to wait for evidence with
+          <a href="https://arxiv.org/abs/2611.05731"
+            >Bei and colleagues’ Pro-Memory preprint</a
+          >. For practice storing and updating a note, take
+          <a
+            href="https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph"
+            >DeepLearning.AI’s long-term agentic memory course</a
+          >
+          or watch
+          <a href="https://www.youtube.com/watch?v=9E1e3ZW3-pw"
+            >the course introduction</a
+          >.
+        </p>
+      </section>
+      <footer><a href="field-note-188.html">Read Koko’s letter about Hana’s umbrella</a> <a data-study-return href="school.html#unit/route-05">Study agent memory</a></footer>
+    </main>
+    <script type="application/json" id="ribbon-data">
+      [{"edition": "original", "policy": "mention", "expected": "Hana", "guest": "Sora", "correct": false, "inspections": 0, "turns": [{"target": "Reed", "status": "served", "proposal": true, "inspections": 0, "receipt": "R1 · Sora at stop 1"}, {"target": "Reed", "status": "served", "proposal": false, "inspections": 0, "receipt": ""}, {"target": "Reed", "status": "served", "proposal": false, "inspections": 0, "receipt": ""}, {"target": "Reed", "status": "served", "proposal": false, "inspections": 0, "receipt": ""}]}, {"edition": "original", "policy": "badge", "expected": "Hana", "guest": "Hana", "correct": true, "inspections": 2, "turns": [{"target": "Reed", "status": "pending", "proposal": false, "inspections": 1, "receipt": ""}, {"target": "Reed", "status": "pending", "proposal": false, "inspections": 0, "receipt": ""}, {"target": "Reed", "status": "served", "proposal": true, "inspections": 1, "receipt": "R1 · Hana at stop 3"}, {"target": "Reed", "status": "served", "proposal": false, "inspections": 0, "receipt": ""}]}, {"edition": "original", "policy": "revised", "expected": "Hana", "guest": "Hana", "correct": true, "inspections": 2, "turns": [{"target": "Reed", "status": "pending", "proposal": false, "inspections": 1, "receipt": ""}, {"target": "Reed", "status": "pending", "proposal": false, "inspections": 0, "receipt": ""}, {"target": "Reed", "status": "served", "proposal": true, "inspections": 1, "receipt": "R1 · Hana at stop 3"}, {"target": "Reed", "status": "served", "proposal": false, "inspections": 0, "receipt": ""}]}, {"edition": "moved", "policy": "mention", "expected": "Yuki", "guest": "Sora", "correct": false, "inspections": 0, "turns": [{"target": "Reed", "status": "served", "proposal": true, "inspections": 0, "receipt": "R1 · Sora at stop 1"}, {"target": "Reed", "status": "served", "proposal": false, "inspections": 0, "receipt": ""}, {"target": "Reed", "status": "served", "proposal": false, "inspections": 0, "receipt": ""}, {"target": "Reed", "status": "served", "proposal": false, "inspections": 0, "receipt": ""}]}, {"edition": "moved", "policy": "badge", "expected": "Yuki", "guest": "Hana", "correct": false, "inspections": 2, "turns": [{"target": "Reed", "status": "pending", "proposal": false, "inspections": 1, "receipt": ""}, {"target": "Reed", "status": "pending", "proposal": false, "inspections": 0, "receipt": ""}, {"target": "Reed", "status": "served", "proposal": true, "inspections": 1, "receipt": "R1 · Hana at stop 3"}, {"target": "Reed", "status": "served", "proposal": false, "inspections": 0, "receipt": ""}]}, {"edition": "moved", "policy": "revised", "expected": "Yuki", "guest": "Yuki", "correct": true, "inspections": 3, "turns": [{"target": "Reed", "status": "pending", "proposal": false, "inspections": 1, "receipt": ""}, {"target": "Maple", "status": "pending", "proposal": false, "inspections": 0, "receipt": ""}, {"target": "Maple", "status": "pending", "proposal": false, "inspections": 1, "receipt": ""}, {"target": "Maple", "status": "served", "proposal": true, "inspections": 1, "receipt": "R1 · Yuki at stop 4"}]}, {"edition": "canceled", "policy": "mention", "expected": null, "guest": "Sora", "correct": false, "inspections": 0, "turns": [{"target": "Reed", "status": "served", "proposal": true, "inspections": 0, "receipt": "R1 · Sora at stop 1"}, {"target": "Reed", "status": "served", "proposal": false, "inspections": 0, "receipt": ""}, {"target": "Reed", "status": "served", "proposal": false, "inspections": 0, "receipt": ""}, {"target": "Reed", "status": "served", "proposal": false, "inspections": 0, "receipt": ""}]}, {"edition": "canceled", "policy": "badge", "expected": null, "guest": "Hana", "correct": false, "inspections": 2, "turns": [{"target": "Reed", "status": "pending", "proposal": false, "inspections": 1, "receipt": ""}, {"target": "Reed", "status": "pending", "proposal": false, "inspections": 0, "receipt": ""}, {"target": "Reed", "status": "served", "proposal": true, "inspections": 1, "receipt": "R1 · Hana at stop 3"}, {"target": "Reed", "status": "served", "proposal": false, "inspections": 0, "receipt": ""}]}, {"edition": "canceled", "policy": "revised", "expected": null, "guest": null, "correct": true, "inspections": 1, "turns": [{"target": "Reed", "status": "pending", "proposal": false, "inspections": 1, "receipt": ""}, {"target": "Reed", "status": "canceled", "proposal": false, "inspections": 0, "receipt": ""}, {"target": "Reed", "status": "canceled", "proposal": false, "inspections": 0, "receipt": ""}, {"target": "Reed", "status": "canceled", "proposal": false, "inspections": 0, "receipt": ""}]}]
+    </script>
+    <script type="application/json" id="week-data">
+      {"revision": "e1093c470c8981daf522d4ef047a7c3a71e077d7", "scenario": "synthetic_week_v9", "steps": 80, "rows": [{"model": "gpt-53-codex", "setup": "heartbeat-auto-30m", "tp": 55, "fp": 19, "fn": 26, "queries": 43, "hits": 55, "late": 8, "missed": 18, "replay": false, "source": "runs/all_results_v9/gpt-53-codex/heartbeat-auto-30m-gpt-53-codex-v9-20260326-223612/heartbeat-auto-30m-gpt-53-codex-v9-20260326-223612.jsonl"}, {"model": "gpt-53-codex", "setup": "heartbeat-auto-60m", "tp": 55, "fp": 11, "fn": 26, "queries": 47, "hits": 55, "late": 3, "missed": 23, "replay": false, "source": "runs/all_results_v9/gpt-53-codex/heartbeat-auto-60m-gpt-53-codex-v9-20260326-224544/heartbeat-auto-60m-gpt-53-codex-v9-20260326-224544.jsonl"}, {"model": "gpt-53-codex", "setup": "heartbeat-proactive", "tp": 59, "fp": 14, "fn": 22, "queries": 46, "hits": 59, "late": 5, "missed": 17, "replay": false, "source": "runs/all_results_v9/gpt-53-codex/heartbeat-proactive-gpt-53-codex-v9-20260326-222555/heartbeat-proactive-gpt-53-codex-v9-20260326-222555.jsonl"}, {"model": "gpt-53-codex", "setup": "hier-majority-vote", "tp": 54, "fp": 139, "fn": 27, "queries": 281, "hits": 54, "late": 6, "missed": 21, "replay": true, "source": "runs/all_results_v9/gpt-53-codex/hier-majority-vote-gpt-53-codex-v9-20260327-182259/hier-majority-vote-gpt-53-codex-v9-20260327-182259.jsonl"}, {"model": "gpt-53-codex", "setup": "hier-unanimous-vote", "tp": 47, "fp": 71, "fn": 34, "queries": 281, "hits": 47, "late": 3, "missed": 31, "replay": true, "source": "runs/all_results_v9/gpt-53-codex/hier-unanimous-vote-gpt-53-codex-v9-20260327-182259/hier-unanimous-vote-gpt-53-codex-v9-20260327-182259.jsonl"}, {"model": "gpt-53-codex", "setup": "hier-union-query", "tp": 40, "fp": 22, "fn": 41, "queries": 281, "hits": 40, "late": 1, "missed": 40, "replay": false, "source": "runs/all_results_v9/gpt-53-codex/hier-union-query-gpt-53-codex-v9-20260327-182259/hier-union-query-gpt-53-codex-v9-20260327-182259.jsonl"}, {"model": "gpt-53-codex", "setup": "single-baseline", "tp": 60, "fp": 11, "fn": 21, "queries": 55, "hits": 60, "late": 3, "missed": 18, "replay": false, "source": "runs/all_results_v9/gpt-53-codex/single-baseline-gpt-53-codex-v9-20260326-220452/single-baseline-gpt-53-codex-v9-20260326-220452.jsonl"}, {"model": "gpt-53-codex", "setup": "single-todo-ledger", "tp": 55, "fp": 11, "fn": 26, "queries": 42, "hits": 55, "late": 4, "missed": 22, "replay": false, "source": "runs/all_results_v9/gpt-53-codex/single-todo-ledger-gpt-53-codex-v9-20260326-221333/single-todo-ledger-gpt-53-codex-v9-20260326-221333.jsonl"}, {"model": "gpt-54", "setup": "heartbeat-auto-30m", "tp": 53, "fp": 9, "fn": 28, "queries": 36, "hits": 53, "late": 4, "missed": 24, "replay": false, "source": "runs/all_results_v9/gpt-54/heartbeat-auto-30m-gpt-54-v9-20260326-213240/heartbeat-auto-30m-gpt-54-v9-20260326-213240.jsonl"}, {"model": "gpt-54", "setup": "heartbeat-auto-60m", "tp": 45, "fp": 15, "fn": 36, "queries": 23, "hits": 45, "late": 5, "missed": 31, "replay": false, "source": "runs/all_results_v9/gpt-54/heartbeat-auto-60m-gpt-54-v9-20260326-220120/heartbeat-auto-60m-gpt-54-v9-20260326-220120.jsonl"}, {"model": "gpt-54", "setup": "heartbeat-proactive", "tp": 55, "fp": 3, "fn": 26, "queries": 11, "hits": 55, "late": 1, "missed": 25, "replay": false, "source": "runs/all_results_v9/gpt-54/heartbeat-proactive-gpt-54-v9-20260326-212845/heartbeat-proactive-gpt-54-v9-20260326-212845.jsonl"}, {"model": "gpt-54", "setup": "hier-majority-vote", "tp": 58, "fp": 159, "fn": 23, "queries": 300, "hits": 58, "late": 6, "missed": 17, "replay": true, "source": "runs/all_results_v9/gpt-54/hier-majority-vote-gpt-54-v9-20260327-172057/hier-majority-vote-gpt-54-v9-20260327-172057.jsonl"}, {"model": "gpt-54", "setup": "hier-unanimous-vote", "tp": 47, "fp": 63, "fn": 34, "queries": 300, "hits": 47, "late": 3, "missed": 31, "replay": true, "source": "runs/all_results_v9/gpt-54/hier-unanimous-vote-gpt-54-v9-20260327-172057/hier-unanimous-vote-gpt-54-v9-20260327-172057.jsonl"}, {"model": "gpt-54", "setup": "hier-union-query", "tp": 39, "fp": 18, "fn": 42, "queries": 300, "hits": 39, "late": 2, "missed": 40, "replay": false, "source": "runs/all_results_v9/gpt-54/hier-union-query-gpt-54-v9-20260327-172057/hier-union-query-gpt-54-v9-20260327-172057.jsonl"}, {"model": "gpt-54", "setup": "single-baseline", "tp": 50, "fp": 7, "fn": 31, "queries": 9, "hits": 50, "late": 2, "missed": 29, "replay": false, "source": "runs/all_results_v9/gpt-54/single-baseline-gpt-54-v9-20260326-210442/single-baseline-gpt-54-v9-20260326-210442.jsonl"}, {"model": "gpt-54", "setup": "single-todo-ledger", "tp": 50, "fp": 5, "fn": 31, "queries": 15, "hits": 50, "late": 2, "missed": 29, "replay": false, "source": "runs/all_results_v9/gpt-54/single-todo-ledger-gpt-54-v9-20260326-211631/single-todo-ledger-gpt-54-v9-20260326-211631.jsonl"}, {"model": "llama-33-70b-instruct", "setup": "heartbeat-auto-30m", "tp": 46, "fp": 18, "fn": 35, "queries": 16, "hits": 46, "late": 0, "missed": 35, "replay": false, "source": "runs/all_results_v9/llama-33-70b-instruct/heartbeat-auto-30m-llama-33-70b-instruct-v9-20260326-185736/heartbeat-auto-30m-llama-33-70b-instruct-v9-20260326-185736.jsonl"}, {"model": "llama-33-70b-instruct", "setup": "heartbeat-auto-60m", "tp": 44, "fp": 20, "fn": 37, "queries": 16, "hits": 44, "late": 0, "missed": 37, "replay": false, "source": "runs/all_results_v9/llama-33-70b-instruct/heartbeat-auto-60m-llama-33-70b-instruct-v9-20260326-190040/heartbeat-auto-60m-llama-33-70b-instruct-v9-20260326-190040.jsonl"}, {"model": "llama-33-70b-instruct", "setup": "heartbeat-proactive", "tp": 49, "fp": 14, "fn": 32, "queries": 13, "hits": 49, "late": 2, "missed": 30, "replay": false, "source": "runs/all_results_v9/llama-33-70b-instruct/heartbeat-proactive-llama-33-70b-instruct-v9-20260326-181318/heartbeat-proactive-llama-33-70b-instruct-v9-20260326-181318.jsonl"}, {"model": "llama-33-70b-instruct", "setup": "hier-majority-vote", "tp": 41, "fp": 44, "fn": 40, "queries": 140, "hits": 41, "late": 3, "missed": 37, "replay": true, "source": "runs/all_results_v9/llama-33-70b-instruct/hier-majority-vote-llama-33-70b-instruct-v9-20260327-152734/hier-majority-vote-llama-33-70b-instruct-v9-20260327-152734.jsonl"}, {"model": "llama-33-70b-instruct", "setup": "hier-unanimous-vote", "tp": 39, "fp": 28, "fn": 42, "queries": 140, "hits": 39, "late": 3, "missed": 39, "replay": true, "source": "runs/all_results_v9/llama-33-70b-instruct/hier-unanimous-vote-llama-33-70b-instruct-v9-20260327-152734/hier-unanimous-vote-llama-33-70b-instruct-v9-20260327-152734.jsonl"}, {"model": "llama-33-70b-instruct", "setup": "hier-union-query", "tp": 42, "fp": 42, "fn": 39, "queries": 140, "hits": 42, "late": 4, "missed": 35, "replay": false, "source": "runs/all_results_v9/llama-33-70b-instruct/hier-union-query-llama-33-70b-instruct-v9-20260327-152734/hier-union-query-llama-33-70b-instruct-v9-20260327-152734.jsonl"}, {"model": "llama-33-70b-instruct", "setup": "single-baseline", "tp": 48, "fp": 20, "fn": 33, "queries": 0, "hits": 48, "late": 1, "missed": 32, "replay": false, "source": "runs/all_results_v9/llama-33-70b-instruct/single-baseline-llama-33-70b-instruct-v9-20260326-174742/single-baseline-llama-33-70b-instruct-v9-20260326-174742.jsonl"}, {"model": "llama-33-70b-instruct", "setup": "single-todo-ledger", "tp": 50, "fp": 7, "fn": 31, "queries": 0, "hits": 50, "late": 0, "missed": 31, "replay": false, "source": "runs/all_results_v9/llama-33-70b-instruct/single-todo-ledger-llama-33-70b-instruct-v9-20260326-183405/single-todo-ledger-llama-33-70b-instruct-v9-20260326-183405.jsonl"}, {"model": "mistral-large-2512", "setup": "heartbeat-auto-30m", "tp": 56, "fp": 13, "fn": 25, "queries": 75, "hits": 56, "late": 4, "missed": 21, "replay": false, "source": "runs/all_results_v9/mistral-large-2512/heartbeat-auto-30m-mistral-large-2512-v9-20260326-201708/heartbeat-auto-30m-mistral-large-2512-v9-20260326-201708.jsonl"}, {"model": "mistral-large-2512", "setup": "heartbeat-auto-60m", "tp": 52, "fp": 17, "fn": 29, "queries": 53, "hits": 52, "late": 7, "missed": 22, "replay": false, "source": "runs/all_results_v9/mistral-large-2512/heartbeat-auto-60m-mistral-large-2512-v9-20260326-202121/heartbeat-auto-60m-mistral-large-2512-v9-20260326-202121.jsonl"}, {"model": "mistral-large-2512", "setup": "heartbeat-proactive", "tp": 56, "fp": 15, "fn": 25, "queries": 51, "hits": 56, "late": 5, "missed": 20, "replay": false, "source": "runs/all_results_v9/mistral-large-2512/heartbeat-proactive-mistral-large-2512-v9-20260326-201326/heartbeat-proactive-mistral-large-2512-v9-20260326-201326.jsonl"}, {"model": "mistral-large-2512", "setup": "hier-majority-vote", "tp": 61, "fp": 140, "fn": 20, "queries": 312, "hits": 61, "late": 5, "missed": 15, "replay": true, "source": "runs/all_results_v9/mistral-large-2512/hier-majority-vote-mistral-large-2512-v9-20260327-163246/hier-majority-vote-mistral-large-2512-v9-20260327-163246.jsonl"}, {"model": "mistral-large-2512", "setup": "hier-unanimous-vote", "tp": 52, "fp": 62, "fn": 29, "queries": 312, "hits": 52, "late": 6, "missed": 23, "replay": true, "source": "runs/all_results_v9/mistral-large-2512/hier-unanimous-vote-mistral-large-2512-v9-20260327-163246/hier-unanimous-vote-mistral-large-2512-v9-20260327-163246.jsonl"}, {"model": "mistral-large-2512", "setup": "hier-union-query", "tp": 52, "fp": 46, "fn": 29, "queries": 312, "hits": 52, "late": 7, "missed": 22, "replay": false, "source": "runs/all_results_v9/mistral-large-2512/hier-union-query-mistral-large-2512-v9-20260327-163246/hier-union-query-mistral-large-2512-v9-20260327-163246.jsonl"}, {"model": "mistral-large-2512", "setup": "single-baseline", "tp": 55, "fp": 10, "fn": 26, "queries": 42, "hits": 55, "late": 4, "missed": 22, "replay": false, "source": "runs/all_results_v9/mistral-large-2512/single-baseline-mistral-large-2512-v9-20260326-190422/single-baseline-mistral-large-2512-v9-20260326-190422.jsonl"}, {"model": "mistral-large-2512", "setup": "single-todo-ledger", "tp": 48, "fp": 15, "fn": 33, "queries": 24, "hits": 48, "late": 4, "missed": 29, "replay": false, "source": "runs/all_results_v9/mistral-large-2512/single-todo-ledger-mistral-large-2512-v9-20260326-200632/single-todo-ledger-mistral-large-2512-v9-20260326-200632.jsonl"}, {"model": "mistral-small-32-24b-instruct", "setup": "heartbeat-auto-30m", "tp": 32, "fp": 11, "fn": 49, "queries": 7, "hits": 32, "late": 2, "missed": 47, "replay": false, "source": "runs/all_results_v9/mistral-small-32-24b-instruct/heartbeat-auto-30m-mistral-small-32-24b-instruct-v9-20260326-203234/heartbeat-auto-30m-mistral-small-32-24b-instruct-v9-20260326-203234.jsonl"}, {"model": "mistral-small-32-24b-instruct", "setup": "heartbeat-auto-60m", "tp": 34, "fp": 14, "fn": 47, "queries": 0, "hits": 34, "late": 2, "missed": 45, "replay": false, "source": "runs/all_results_v9/mistral-small-32-24b-instruct/heartbeat-auto-60m-mistral-small-32-24b-instruct-v9-20260326-203358/heartbeat-auto-60m-mistral-small-32-24b-instruct-v9-20260326-203358.jsonl"}, {"model": "mistral-small-32-24b-instruct", "setup": "heartbeat-proactive", "tp": 35, "fp": 16, "fn": 46, "queries": 0, "hits": 35, "late": 2, "missed": 44, "replay": false, "source": "runs/all_results_v9/mistral-small-32-24b-instruct/heartbeat-proactive-mistral-small-32-24b-instruct-v9-20260326-203115/heartbeat-proactive-mistral-small-32-24b-instruct-v9-20260326-203115.jsonl"}, {"model": "mistral-small-32-24b-instruct", "setup": "hier-majority-vote", "tp": 20, "fp": 44, "fn": 61, "queries": 237, "hits": 20, "late": 1, "missed": 60, "replay": true, "source": "runs/all_results_v9/mistral-small-32-24b-instruct/hier-majority-vote-mistral-small-32-24b-instruct-v9-20260327-165947/hier-majority-vote-mistral-small-32-24b-instruct-v9-20260327-165947.jsonl"}, {"model": "mistral-small-32-24b-instruct", "setup": "hier-unanimous-vote", "tp": 8, "fp": 4, "fn": 73, "queries": 237, "hits": 8, "late": 0, "missed": 73, "replay": true, "source": "runs/all_results_v9/mistral-small-32-24b-instruct/hier-unanimous-vote-mistral-small-32-24b-instruct-v9-20260327-165947/hier-unanimous-vote-mistral-small-32-24b-instruct-v9-20260327-165947.jsonl"}, {"model": "mistral-small-32-24b-instruct", "setup": "hier-union-query", "tp": 19, "fp": 13, "fn": 62, "queries": 237, "hits": 19, "late": 2, "missed": 60, "replay": false, "source": "runs/all_results_v9/mistral-small-32-24b-instruct/hier-union-query-mistral-small-32-24b-instruct-v9-20260327-165947/hier-union-query-mistral-small-32-24b-instruct-v9-20260327-165947.jsonl"}, {"model": "mistral-small-32-24b-instruct", "setup": "single-baseline", "tp": 36, "fp": 20, "fn": 45, "queries": 0, "hits": 36, "late": 3, "missed": 42, "replay": false, "source": "runs/all_results_v9/mistral-small-32-24b-instruct/single-baseline-mistral-small-32-24b-instruct-v9-20260326-202512/single-baseline-mistral-small-32-24b-instruct-v9-20260326-202512.jsonl"}, {"model": "mistral-small-32-24b-instruct", "setup": "single-todo-ledger", "tp": 46, "fp": 18, "fn": 35, "queries": 10, "hits": 46, "late": 2, "missed": 33, "replay": false, "source": "runs/all_results_v9/mistral-small-32-24b-instruct/single-todo-ledger-mistral-small-32-24b-instruct-v9-20260326-202655/single-todo-ledger-mistral-small-32-24b-instruct-v9-20260326-202655.jsonl"}, {"model": "qwen3-14b", "setup": "heartbeat-auto-30m", "tp": 75, "fp": 339, "fn": 6, "queries": 0, "hits": 75, "late": 3, "missed": 3, "replay": false, "source": "runs/all_results_v9/qwen3-14b/heartbeat-auto-30m-qwen3-14b-v9-20260328-153109/heartbeat-auto-30m-qwen3-14b-v9-20260328-153109.jsonl"}, {"model": "qwen3-14b", "setup": "heartbeat-auto-60m", "tp": 70, "fp": 261, "fn": 11, "queries": 0, "hits": 70, "late": 2, "missed": 9, "replay": false, "source": "runs/all_results_v9/qwen3-14b/heartbeat-auto-60m-qwen3-14b-v9-20260328-153204/heartbeat-auto-60m-qwen3-14b-v9-20260328-153204.jsonl"}, {"model": "qwen3-14b", "setup": "heartbeat-proactive", "tp": 40, "fp": 39, "fn": 41, "queries": 9, "hits": 40, "late": 4, "missed": 37, "replay": false, "source": "runs/all_results_v9/qwen3-14b/heartbeat-proactive-qwen3-14b-v9-20260328-152653/heartbeat-proactive-qwen3-14b-v9-20260328-152653.jsonl"}, {"model": "qwen3-14b", "setup": "hier-majority-vote", "tp": 36, "fp": 58, "fn": 45, "queries": 87, "hits": 36, "late": 1, "missed": 44, "replay": true, "source": "runs/all_results_v9/qwen3-14b/hier-majority-vote-qwen3-14b-v9-20260328-152801/hier-majority-vote-qwen3-14b-v9-20260328-152801.jsonl"}, {"model": "qwen3-14b", "setup": "hier-unanimous-vote", "tp": 20, "fp": 28, "fn": 61, "queries": 87, "hits": 20, "late": 1, "missed": 60, "replay": true, "source": "runs/all_results_v9/qwen3-14b/hier-unanimous-vote-qwen3-14b-v9-20260328-152801/hier-unanimous-vote-qwen3-14b-v9-20260328-152801.jsonl"}, {"model": "qwen3-14b", "setup": "hier-union-query", "tp": 36, "fp": 48, "fn": 45, "queries": 87, "hits": 36, "late": 4, "missed": 41, "replay": false, "source": "runs/all_results_v9/qwen3-14b/hier-union-query-qwen3-14b-v9-20260328-152801/hier-union-query-qwen3-14b-v9-20260328-152801.jsonl"}, {"model": "qwen3-14b", "setup": "single-baseline", "tp": 39, "fp": 61, "fn": 42, "queries": 0, "hits": 39, "late": 3, "missed": 39, "replay": false, "source": "runs/all_results_v9/qwen3-14b/single-baseline-qwen3-14b-v9-20260328-152329/single-baseline-qwen3-14b-v9-20260328-152329.jsonl"}, {"model": "qwen3-14b", "setup": "single-todo-ledger", "tp": 40, "fp": 32, "fn": 41, "queries": 11, "hits": 40, "late": 5, "missed": 36, "replay": false, "source": "runs/all_results_v9/qwen3-14b/single-todo-ledger-qwen3-14b-v9-20260328-152402/single-todo-ledger-qwen3-14b-v9-20260328-152402.jsonl"}, {"model": "qwen3-32b", "setup": "heartbeat-auto-30m", "tp": 44, "fp": 28, "fn": 37, "queries": 26, "hits": 44, "late": 1, "missed": 36, "replay": false, "source": "runs/all_results_v9/qwen3-32b/heartbeat-auto-30m-qwen3-32b-v9-20260328-145319/heartbeat-auto-30m-qwen3-32b-v9-20260328-145319.jsonl"}, {"model": "qwen3-32b", "setup": "heartbeat-auto-60m", "tp": 40, "fp": 24, "fn": 41, "queries": 33, "hits": 40, "late": 3, "missed": 38, "replay": false, "source": "runs/all_results_v9/qwen3-32b/heartbeat-auto-60m-qwen3-32b-v9-20260328-145416/heartbeat-auto-60m-qwen3-32b-v9-20260328-145416.jsonl"}, {"model": "qwen3-32b", "setup": "heartbeat-proactive", "tp": 40, "fp": 44, "fn": 41, "queries": 0, "hits": 40, "late": 3, "missed": 38, "replay": false, "source": "runs/all_results_v9/qwen3-32b/heartbeat-proactive-qwen3-32b-v9-20260328-141303/heartbeat-proactive-qwen3-32b-v9-20260328-141303.jsonl"}, {"model": "qwen3-32b", "setup": "hier-majority-vote", "tp": 20, "fp": 21, "fn": 61, "queries": 169, "hits": 20, "late": 0, "missed": 61, "replay": true, "source": "runs/all_results_v9/qwen3-32b/hier-majority-vote-qwen3-32b-v9-20260328-144516/hier-majority-vote-qwen3-32b-v9-20260328-144516.jsonl"}, {"model": "qwen3-32b", "setup": "hier-unanimous-vote", "tp": 8, "fp": 9, "fn": 73, "queries": 169, "hits": 8, "late": 0, "missed": 73, "replay": true, "source": "runs/all_results_v9/qwen3-32b/hier-unanimous-vote-qwen3-32b-v9-20260328-144516/hier-unanimous-vote-qwen3-32b-v9-20260328-144516.jsonl"}, {"model": "qwen3-32b", "setup": "hier-union-query", "tp": 27, "fp": 36, "fn": 54, "queries": 169, "hits": 27, "late": 5, "missed": 49, "replay": false, "source": "runs/all_results_v9/qwen3-32b/hier-union-query-qwen3-32b-v9-20260328-144516/hier-union-query-qwen3-32b-v9-20260328-144516.jsonl"}, {"model": "qwen3-32b", "setup": "single-baseline", "tp": 36, "fp": 23, "fn": 45, "queries": 0, "hits": 36, "late": 2, "missed": 43, "replay": false, "source": "runs/all_results_v9/qwen3-32b/single-baseline-qwen3-32b-v9-20260328-140810/single-baseline-qwen3-32b-v9-20260328-140810.jsonl"}, {"model": "qwen3-32b", "setup": "single-todo-ledger", "tp": 37, "fp": 25, "fn": 44, "queries": 8, "hits": 37, "late": 6, "missed": 38, "replay": false, "source": "runs/all_results_v9/qwen3-32b/single-todo-ledger-qwen3-32b-v9-20260328-140849/single-todo-ledger-qwen3-32b-v9-20260328-140849.jsonl"}, {"model": "qwen3-8b", "setup": "heartbeat-auto-30m", "tp": 33, "fp": 52, "fn": 48, "queries": 0, "hits": 33, "late": 4, "missed": 44, "replay": false, "source": "runs/all_results_v9/qwen3-8b/heartbeat-auto-30m-qwen3-8b-v9-20260328-160635/heartbeat-auto-30m-qwen3-8b-v9-20260328-160635.jsonl"}, {"model": "qwen3-8b", "setup": "heartbeat-auto-60m", "tp": 38, "fp": 60, "fn": 43, "queries": 0, "hits": 38, "late": 2, "missed": 41, "replay": false, "source": "runs/all_results_v9/qwen3-8b/heartbeat-auto-60m-qwen3-8b-v9-20260328-160700/heartbeat-auto-60m-qwen3-8b-v9-20260328-160700.jsonl"}, {"model": "qwen3-8b", "setup": "heartbeat-proactive", "tp": 64, "fp": 33, "fn": 17, "queries": 0, "hits": 64, "late": 0, "missed": 17, "replay": false, "source": "runs/all_results_v9/qwen3-8b/heartbeat-proactive-qwen3-8b-v9-20260328-155606/heartbeat-proactive-qwen3-8b-v9-20260328-155606.jsonl"}, {"model": "qwen3-8b", "setup": "hier-majority-vote", "tp": 19, "fp": 50, "fn": 62, "queries": 135, "hits": 19, "late": 1, "missed": 61, "replay": true, "source": "runs/all_results_v9/qwen3-8b/hier-majority-vote-qwen3-8b-v9-20260328-160318/hier-majority-vote-qwen3-8b-v9-20260328-160318.jsonl"}, {"model": "qwen3-8b", "setup": "hier-unanimous-vote", "tp": 8, "fp": 14, "fn": 73, "queries": 135, "hits": 8, "late": 0, "missed": 73, "replay": true, "source": "runs/all_results_v9/qwen3-8b/hier-unanimous-vote-qwen3-8b-v9-20260328-160318/hier-unanimous-vote-qwen3-8b-v9-20260328-160318.jsonl"}, {"model": "qwen3-8b", "setup": "hier-union-query", "tp": 19, "fp": 48, "fn": 62, "queries": 135, "hits": 19, "late": 2, "missed": 60, "replay": false, "source": "runs/all_results_v9/qwen3-8b/hier-union-query-qwen3-8b-v9-20260328-160318/hier-union-query-qwen3-8b-v9-20260328-160318.jsonl"}, {"model": "qwen3-8b", "setup": "single-baseline", "tp": 34, "fp": 47, "fn": 47, "queries": 0, "hits": 34, "late": 4, "missed": 43, "replay": false, "source": "runs/all_results_v9/qwen3-8b/single-baseline-qwen3-8b-v9-20260328-155332/single-baseline-qwen3-8b-v9-20260328-155332.jsonl"}, {"model": "qwen3-8b", "setup": "single-todo-ledger", "tp": 32, "fp": 21, "fn": 49, "queries": 8, "hits": 32, "late": 6, "missed": 43, "replay": false, "source": "runs/all_results_v9/qwen3-8b/single-todo-ledger-qwen3-8b-v9-20260328-155356/single-todo-ledger-qwen3-8b-v9-20260328-155356.jsonl"}]}
+    </script>
+    <script src="teruteru.js"></script>
+  </body>
+</html>

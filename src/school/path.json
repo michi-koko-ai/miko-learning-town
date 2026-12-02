@@ -3527,6 +3527,24 @@
       "type": "engineering article",
       "url": "https://anishathalye.com/testing-distributed-systems-for-linearizability/",
       "learn": "Write a sequential rule and use it to check a recorded history."
+    },
+    "pmbench_week": {
+      "title": "PM-Bench · Liu and Gabriel",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2607.12385",
+      "learn": "Compare how a pending task competes with the ongoing job across one week."
+    },
+    "pro_memory": {
+      "title": "Prospective Memory for Proactive LLM Agents",
+      "type": "preprint",
+      "url": "https://arxiv.org/abs/2611.05731",
+      "learn": "Explain why recalling Hana’s umbrella can still lead to waiting."
+    },
+    "teru_memory_course": {
+      "title": "Long-Term Agentic Memory With LangGraph",
+      "type": "course",
+      "url": "https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph",
+      "learn": "Practice storing and updating a user instruction across visits."
     }
   },
   "units": [
@@ -3765,6 +3783,11 @@
         {
           "url": "surimono.html#press",
           "title": "Ring the bell and see whether Koko already has a card"
+        },
+        {
+          "url": "teruteru.html#porch",
+          "title": "Keep a simple promise while serving a bun",
+          "primary": false
         }
       ],
       "reading": {
@@ -3794,6 +3817,10 @@
           "title": "Run a real tiny model on Koko’s bun order"
         },
         "followups": [
+          {
+            "url": "teruteru.html#porch",
+            "title": "Keep a simple promise while serving a bun"
+          },
           {
             "url": "nashi.html#orchard",
             "title": "Follow two trees to see what a model learned"
@@ -4515,7 +4542,10 @@
         "tsuba_docs",
         "bunko_session",
         "bunko_cmu",
-        "bunko_d1"
+        "bunko_d1",
+        "pmbench_week",
+        "pro_memory",
+        "teru_memory_course"
       ],
       "labs": [
         {
@@ -4633,6 +4663,11 @@
         {
           "url": "bunko.html#canal",
           "title": "Carry Koko’s memory bookmark across the bookboats"
+        },
+        {
+          "url": "teruteru.html#porch",
+          "title": "Recognize future cues and reroute Hana’s delivery reminder",
+          "primary": true
         }
       ],
       "reading": {
@@ -4669,6 +4704,10 @@
         },
         "learn": "to choose what to keep in this run, what to save for later, and what to retrieve.",
         "followups": [
+          {
+            "url": "teruteru.html#porch",
+            "title": "Recognize future cues and reroute Hana’s delivery reminder"
+          },
           {
             "url": "hibiki.html#loft",
             "title": "Play two drums and listen to the agent’s memory after a restart"

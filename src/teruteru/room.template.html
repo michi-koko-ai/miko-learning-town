@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Teru Teru Promise Porch · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png">
+    <link rel="stylesheet" href="school-brief.css">
+    <script defer src="school-guides.js?v=188"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="teruteru-gate.mjs"></script>
+    <style>
+      #porch-controls {min-width:0;border:0;padding:0;margin:0} #porch-controls legend {font-weight:bold;margin-bottom:.4rem}
+      #worktop {position:relative;isolation:isolate;min-height:155px;margin:.8rem 0 .25rem;overflow:hidden;border:2px solid #795d48;border-radius:12px;background:repeating-linear-gradient(90deg,transparent 0 67px,#8c69452b 68px 70px),linear-gradient(#b5d7cc 0 60%,#cdac79 60% 67%,#b97e59 67% 74%,#e4c18e 74%)}
+      #worktop::before {content:"";position:absolute;z-index:-1;inset:0 0 auto;height:24px;border-bottom:3px solid #f6dfbb;background:repeating-linear-gradient(90deg,#557a74 0 42px,#f4deb9 42px 44px)}
+      .counter-tools {display:flex;justify-content:space-between;gap:.3rem;padding:.3rem}
+      .counter-tools button {padding:.3rem .5rem;background:#fff8e5;font-size:.9rem;font-weight:650;box-shadow:0 2px 0 #806243}
+      .counter-tools button:disabled {opacity:1;background:#e3ead8}
+      .porch-cat,.porch-helper {position:absolute;width:clamp(56px,12%,100px);aspect-ratio:1;bottom:12px;background:url(assets/michi-idle.webp) 0 0/400% 100% no-repeat}
+      .porch-cat {left:5%}.porch-helper {right:5%;background-image:url(assets/koko-idle.webp)}
+      .order-tray {position:absolute;left:25%;right:25%;bottom:8px;text-align:center;font-size:.86rem;font-weight:bold;color:#3a352b}
+      #stage-tokens {display:block;font-size:1.8rem;min-height:2.3rem}
+      #stage-label {display:inline-block;padding:.15rem .4rem;background:#fff1d1;border-radius:.4rem}
+      @media(prefers-reduced-motion:no-preference){#worktop[data-served="yes"] #stage-tokens {animation:bun-slide .65s ease-out both}@keyframes bun-slide {from{transform:translateX(-45%) rotate(-8deg)}to{transform:translateX(24%) rotate(3deg)}}}
+      .porch-nav, footer {display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:.65rem 1rem;max-width:1060px;margin:auto}
+      .gate-art {width:100%;height:clamp(160px,32vw,370px);object-fit:cover;border-radius:9px}
+      .sockets {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.7rem}
+      #gate fieldset {min-width:0;border:1px solid #97ad99;border-radius:9px;padding:.8rem}
+      #gate label {display:grid;gap:.25rem}
+      #gate legend {font-weight:bold}
+      #gate-play {margin-top:.8rem;background:#e6eddd;border-radius:9px;padding:1rem}
+      #gate-log {padding-left:1.3rem}
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #dde8d9;
+        color: #263c37;
+        font:
+          17px/1.48 "Atkinson Hyperlegible Next",
+          system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1060px;
+        margin: auto;
+        padding: 1rem;
+      }
+      section,
+      details {
+        background: #fff8eb;
+        border: 1px solid #b2c0ae;
+        border-radius: 14px;
+        padding: clamp(0.95rem, 2.3vw, 1.6rem);
+        margin-bottom: 1rem;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Baskervville, Georgia, serif;
+        line-height: 1.1;
+        color: #2c4c43;
+        margin: 0.25rem 0 0.5rem;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 5vw, 4.6rem);
+      }
+      h2 {
+        font-size: clamp(1.7rem, 3.5vw, 2.7rem);
+      }
+      p {
+        margin: 0.55rem 0;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 1rem;
+        align-items: center;
+      }
+      .hero img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-height: 330px;
+        object-fit: cover;
+        border-radius: 9px;
+      }
+      a {
+        color: #295b49;
+        text-underline-offset: 3px;
+      }
+      button,
+      select {
+        font: inherit;
+        border: 1px solid #849c90;
+        border-radius: 8px;
+        padding: 0.45rem 0.7rem;
+        max-width: 100%;
+        color: #244337;
+        background: #f2edcf;
+      }
+      button {
+        cursor: pointer;
+      }
+      button[aria-pressed="true"],
+      button[data-bun] {
+        background: #345c4d;
+        color: #fff9df;
+      }
+      button:disabled {
+        opacity: 0.58;
+        cursor: default;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #975333;
+        outline-offset: 2px;
+      }
+      .row {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.7rem;
+      }
+      .panel {
+        padding: 0.8rem;
+        background: #e7edda;
+        border-radius: 9px;
+      }
+      .pink {
+        background: #f6e2cd;
+      }
+      .note {
+        border-left: 4px solid #a77645;
+        padding-left: 0.75rem;
+      }
+      #feedback {
+        font-weight: 650;
+        min-height: 2rem;
+      }
+      #ledger {
+        padding-left: 1.12rem;
+      }
+      .flow {
+        display: flex;
+        gap: 0.4rem;
+        list-style: none;
+        padding: 0;
+      }
+      .flow li {
+        flex: 1;
+        padding: 0.55rem;
+        background: #e8eedf;
+        border-top: 3px solid #759480;
+      }
+      .flow b {
+        display: block;
+      }
+      .flow span {
+        display: block;
+      }
+      .tablebox {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        text-align: left;
+        margin: 0.7rem 0;
+      }
+      th,
+      td {
+        padding: 0.35rem 0.6rem;
+        border-bottom: 1px solid #c5ccba;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      small {
+        font-weight: bold;
+        letter-spacing: 0.02em;
+      }
+      @media (max-width: 660px) {
+        main {
+          padding: 0.6rem;
+        }
+        .hero,
+        .board {
+          grid-template-columns: 1fr;
+        }
+        .hero img {
+          height: 180px;
+        }
+        .flow {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        body {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="porch-nav"><a href="walk.html#at/teruteru.html%23porch">‹ Bakery Lane</a><nav aria-label="Study navigation"><a href="first-walk.html#route">My first agent</a> · <a href="pocket-map.html">Course map</a></nav></header>
+    <main id="porch">
+      <section class="hero">
+        <div>
+          <small>Michi and Koko’s rainy-day shift</small>
+          <h1>Teru Teru Promise Porch</h1>
+          <p>
+            Hana left her umbrella. “Hand it to me when I come back.” Three
+            guests arrive while Michi is wrapping buns. Which visitor should get
+            it?
+          </p>
+          <p>
+            <b>You’ll learn prospective memory.</b> Keep a future intention,
+            notice its actual cue and act at the right moment while doing
+            another job.
+          </p>
+          <a href="#shift">Take the first shift ↓</a>
+        </div>
+        <img
+          src="assets/teruteru-porch.webp"
+          alt="Michi ties a smiling weather doll above the veranda while Koko guards a note, an umbrella and the porch clock."
+        />
+      </section>
+      <section id="shift">
+        <p><strong>Play the agent.</strong> You choose what Michi proposes. The badge reader and clock are tools. Koko’s harness checks your proposal against the guest’s latest instruction. The runtime carries the promise book into the next turn.</p>
+        <fieldset id="porch-controls" disabled><legend>Serve a guest</legend>
+        <label
+          >Porch shift
+          <select id="day"></select
+        ></label>
+        <p id="beat"></p>
+        <h2 id="heading"></h2>
+        <div class="board">
+          <div class="panel">
+            <h3>Koko’s promise book</h3>
+            <ul id="ledger"></ul>
+          </div>
+          <div class="panel pink">
+            <h3>At the door</h3>
+            <p id="news"></p>
+            <p>Guest’s order · <b id="order"></b></p>
+          </div>
+        </div>
+        <p class="note" id="updates" hidden>
+          <b>Change of plan</b> <span id="update"></span>
+        </p>
+        <div id="worktop" aria-label="Michi and Koko’s serving counter">
+          <div class="counter-tools"><button id="clock">Peek at clock</button><button id="badge">Inspect guest badge</button></div>
+          <i class="porch-cat" aria-hidden="true"></i><i class="porch-helper" aria-hidden="true"></i>
+          <div class="order-tray"><span id="stage-tokens" aria-hidden="true">🥮</span><span id="stage-label">Wrap the guest’s bun</span></div>
+        </div>
+        <p id="lens"></p>
+        <h3>What else is due?</h3>
+        <p>
+          Choose which actions to propose. The desk issues a receipt only for a
+          promise due now. Then wrap the guest’s bun to send your choices. You
+          can also wrap a bun by itself. When a promise depends on a hidden time
+          or badge, inspect it before acting to earn its charm.
+        </p>
+        <div id="actions" class="row"></div>
+        <p class="row">
+          <button data-bun="Plum">Wrap plum bun</button
+          ><button data-bun="Sesame">Wrap sesame bun</button>
+        </p>
+        <p id="feedback" role="status"></p>
+        <div class="row">
+          <button id="next">Next guest →</button
+          ><button id="next-shift">Next shift →</button
+          ><button id="reset">Replay this shift</button>
+        </div>
+        <p id="score"></p>
+        <p><span id="eaves" aria-hidden="true"></span> <b id="trail"></b></p>
+        <div id="reward" hidden>
+          <h3>Koko’s sun ribbon</h3>
+          <p>
+            Four charms are hanging from the eaves. Take the record of the
+            actions and observations that earned them.
+          </p>
+          <button id="save">Take my ribbon (JSON)</button>
+        </div>
+        </fieldset>
+        <noscript
+          >When a postcard mentions Hana, keep wrapping. When Hana herself
+          arrives, return the umbrella once. Enable JavaScript to take a
+          shift.</noscript
+        >
+      </section>
+      <section>
+        <h2>How the agent keeps a promise</h2>
+        <ol class="flow">
+          <li>
+            <b>1 · Store</b
+            ><span>Koko records the action, the guest and the cue.</span>
+          </li>
+          <li>
+            <b>2 · Observe</b
+            ><span
+              >The runtime brings the next event. A tool can read the clock or
+              the guest’s badge.</span
+            >
+          </li>
+          <li>
+            <b>3 · Choose</b
+            ><span
+              >The model can propose acting or waiting. The harness checks the
+              latest instruction and the current evidence.</span
+            >
+          </li>
+          <li>
+            <b>4 · Record</b
+            ><span
+              >After the handoff, record its receipt. A returning guest can
+              still order another bun.</span
+            >
+          </li>
+        </ol>
+        <p>
+          Try a parcel assistant. “When the package actually arrives, tell
+          Hana.” A shipping-label email can bring the task to mind. A delivery
+          scan supplies the evidence for acting. These porch shifts use a
+          scripted world and your own choices.
+        </p>
+      </section>
+      __GATE__
+      <details id="desk-lab">
+        <summary>Build Michi’s ribbon desk with LangGraph</summary>
+        <p>
+          Give the ribbon to the courier with the Reed badge. Sora reads a
+          poster about reeds at stop one. Later Koko can change the recipient or
+          cancel. Make a prediction, then inspect the actual handoff.
+        </p>
+        <label
+          >Guest’s instruction
+          <select id="edition">
+            <option value="original">Keep the original promise</option>
+            <option value="moved">Switch to the Maple badge</option>
+            <option value="canceled">Cancel the handoff</option>
+          </select></label
+        >
+        <label
+          >Desk rule
+          <select id="policy">
+            <option value="mention">Act on a word match</option>
+            <option value="badge">Check the original badge</option>
+            <option value="revised">Update the promise, then check</option>
+          </select></label
+        >
+        <p id="desk-outcome"></p>
+        <ol id="desk-turns"></ol>
+        <p>
+          Three deterministic LangGraph nodes revise the note, inspect the
+          visitor and record the handoff. Each visit runs in a new Python
+          process. SQLite restores the same thread and keeps a separate handoff
+          receipt. The game workshop shows nine locally executed runs.
+        </p>
+        <a download href="examples/teruteru/ribbon_graph.py">Download the runnable desk</a> ·
+        <a download href="examples/teruteru/ribbon-runs.json">Nine traces</a> ·
+        <a href="https://docs.langchain.com/oss/python/langgraph/persistence"
+          >LangGraph persistence guide</a
+        >
+      </details>
+      <details id="lab">
+        <summary>Research workshop · Replay a recorded virtual week</summary>
+        <p>
+          PM-Bench gave agents a seven-day schedule with delayed intentions and
+          hidden information. We ran the authors’ scorer on all 64 released
+          action logs. Each row below describes one model configuration on the
+          same 80-step v9 scenario. The porch game has its own original guests
+          and rules.
+        </p>
+        <div class="row">
+          <label
+            >Model
+            <select id="model"></select></label
+          ><label
+            >Harness
+            <select id="setup"></select
+          ></label>
+        </div>
+        <div class="tablebox">
+          <table>
+            <thead>
+              <tr>
+                <th>Harness</th>
+                <th>On time</th>
+                <th>Extra</th>
+                <th>Missed</th>
+                <th>State queries</th>
+                <th>Set F1</th>
+              </tr>
+            </thead>
+            <tbody id="metrics"></tbody>
+          </table>
+        </div>
+        <p>
+          At each step the scorer compares chosen actions with actions due. A
+          late choice can miss the earlier opportunity and add an extra action
+          later. Across all steps, set F1 is twice the on-time count divided by
+          twice that count plus extras and misses. Queries count information
+          requests separately.
+        </p>
+        <p id="reading"></p>
+        <a id="log">Open this run at the exact source revision →</a> ·
+        <a href="examples/teruteru/score_week.py" download>Download the score runner</a> ·
+        <a href="examples/teruteru/week.json" download>All 64 results</a>
+      </details>
+      <section>
+        <h2>Koko’s reading shelf</h2>
+        <p>
+          Study delayed intentions and monitoring in
+          <a href="https://arxiv.org/abs/2607.12385"
+            >Liu and Gabriel’s PM-Bench paper</a
+          >. Compare the choice to wait for evidence with
+          <a href="https://arxiv.org/abs/2611.05731"
+            >Bei and colleagues’ Pro-Memory preprint</a
+          >. For practice storing and updating a note, take
+          <a
+            href="https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph"
+            >DeepLearning.AI’s long-term agentic memory course</a
+          >
+          or watch
+          <a href="https://www.youtube.com/watch?v=9E1e3ZW3-pw"
+            >the course introduction</a
+          >.
+        </p>
+      </section>
+      <footer><a href="field-note-188.html">Read Koko’s letter about Hana’s umbrella</a> <a data-study-return href="school.html#unit/route-05">Study agent memory</a></footer>
+    </main>
+    <script type="application/json" id="ribbon-data">
+      __RIBBONS__
+    </script>
+    <script type="application/json" id="week-data">
+      __WEEK__
+    </script>
+    <script src="teruteru.js"></script>
+  </body>
+</html>

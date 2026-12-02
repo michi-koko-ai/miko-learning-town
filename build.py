@@ -185,7 +185,14 @@ candy_room = (candy_source / 'room.template.html').read_text()
 (DIST / 'katanuki.html').write_text(candy_room.replace('__FERRY_ROOM__', (candy_source / 'ferry.html').read_text())
                                     .replace('__CANDY_DATA__', json.dumps(candy_data, ensure_ascii=False).replace('<', r'\u003c')))
 
-for workshop in ('kitsunebi', 'katanuki'):
+porch_source = ROOT / 'src/teruteru'
+porch_room = (porch_source / 'room.template.html').read_text().replace('__GATE__', (porch_source / 'gate.html').read_text())
+for marker, name in [('__WEEK__', 'week.json'), ('__RIBBONS__', 'ribbon-runs.json')]:
+    data = json.loads((DIST / 'examples/teruteru' / name).read_text())
+    porch_room = porch_room.replace(marker, json.dumps(data, ensure_ascii=False).replace('<', r'\u003c'))
+(DIST / 'teruteru.html').write_text(porch_room)
+
+for workshop in ('kitsunebi', 'katanuki', 'teruteru'):
     with zipfile.ZipFile(DIST / 'examples' / (workshop + '-workshop.zip'), 'w') as archive:
         for source in sorted((DIST / 'examples' / workshop).iterdir()):
             if source.is_file() and not source.name.startswith('.'):
