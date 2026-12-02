@@ -1,3 +1,8 @@
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, symlinkSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import {
   skills,
@@ -111,3 +116,28 @@ for (const location of ["East rack", "Bridge rack"]) {
 console.log(
   "PASS 808 evidence updates against a cohort calculation, 256 correct/hinted first-round combinations, fresh-case selection through all twelve catches, and both resumable umbrella rescues.",
 );
+
+const scratch = mkdtempSync(join(tmpdir(), "chalk-module-"));
+try {
+  const alias = join(scratch, "download.mjs");
+  symlinkSync(
+    fileURLToPath(new URL("../dist/examples/terakoya.mjs", import.meta.url)),
+    alias,
+  );
+  for (const [args, next, receipt] of [
+    [[], "ink-jar", "U4 · East rack"],
+    [["--all-correct", "--bridge"], "firefly-path", "U4 · Bridge rack"],
+    [["--hint"], "ink-jar", "U4 · East rack"],
+  ]) {
+    const data = JSON.parse(
+      execFileSync(process.execPath, [alias, ...args], { encoding: "utf8" }),
+    );
+    assert.equal(data.nextCase, next);
+    assert.equal(data.receipt, receipt);
+    assert.equal(data.reads, 1);
+    if (args.includes("--hint")) assert.equal(data.estimates.harness, 0.25);
+  }
+} finally {
+  rmSync(scratch, { recursive: true, force: true });
+}
+console.log("PASS three CLI modes through a symlinked download.");

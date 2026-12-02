@@ -70,6 +70,10 @@ async function play(browser, phone) {
       await press(p.locator("#door-enter"));
     }
     await wait("h1", "Chalk House");
+    await wait(
+      "[data-study-return]",
+      phone ? "Memory course" : "Beginner course",
+    );
     assert.equal(
       await p.locator("[data-study-return]").getAttribute("href"),
       "school.html#unit/" + (phone ? "route-05" : "route-01"),

@@ -319,7 +319,11 @@ if (
   process.argv[1]
 ) {
   const { pathToFileURL } = await import("node:url");
-  if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const { existsSync, realpathSync } = await import("node:fs");
+  if (
+    existsSync(process.argv[1]) &&
+    import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href
+  ) {
     const args = process.argv.slice(2);
     let book = [];
     for (const skill of skills) {
