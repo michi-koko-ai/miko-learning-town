@@ -1,0 +1,368 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 0.7rem;
+}
+body {
+  margin: 0;
+  background: #efe7d6;
+  color: #263b41;
+  font:
+    1.02rem/1.53 system-ui,
+    sans-serif;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  background: #273e51;
+  color: #fff4d7;
+  padding: 0.8rem max(1rem, calc((100vw - 67rem) / 2));
+}
+header img {
+  width: 24px;
+  vertical-align: middle;
+}
+header nav {
+  display: flex;
+  gap: 1rem;
+}
+header a {
+  color: inherit;
+  font-weight: 700;
+}
+main {
+  max-width: 69rem;
+  padding: 1rem;
+  margin: auto;
+}
+.paper,
+.hero {
+  border-radius: 1.05rem;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.paper {
+  background: #fffaf0;
+  border: 1px solid #c6b79e;
+  padding: clamp(1rem, 3vw, 2.1rem);
+}
+.hero {
+  background: linear-gradient(120deg, #283e52, #385c69);
+  color: #fff6dd;
+  display: grid;
+  grid-template-columns: 0.85fr 1.4fr;
+  align-items: center;
+  padding: clamp(0.95rem, 2vw, 1.6rem);
+  gap: 1rem;
+}
+.hero img {
+  width: 100%;
+  max-height: 26rem;
+  object-fit: contain;
+  border-radius: 0.65rem;
+}
+.hero > div {
+  padding: clamp(0.2rem, 1.5vw, 1rem);
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  line-height: 1.07;
+  margin: 0.35em 0;
+}
+h1 {
+  font-size: clamp(2.85rem, 5.5vw, 4.75rem);
+  letter-spacing: -0.05em;
+}
+h2 {
+  font-size: clamp(2.15rem, 4.4vw, 3.3rem);
+}
+h3 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+p {
+  margin: 0.58em 0;
+}
+.label {
+  text-transform: uppercase;
+  font-weight: 770;
+  font-size: 0.83rem;
+  letter-spacing: 0.07em;
+}
+a {
+  color: #225e65;
+  text-underline-offset: 0.18em;
+}
+.primary,
+button {
+  display: inline-block;
+  cursor: pointer;
+  border: 1px solid #204752;
+  background: #245b66;
+  color: #fff7e4;
+  padding: 0.55rem 0.84rem;
+  border-radius: 0.48rem;
+  font: inherit;
+  font-weight: 720;
+}
+.primary {
+  color: #283f4c;
+  background: #f0cc80;
+  margin-top: 0.5rem;
+}
+button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+.buttons,
+.settings {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.65rem 0;
+}
+.buttons button:not(:first-child),
+#rewind {
+  background: #f4ebd8;
+  color: #2a4a54;
+}
+.settings label {
+  flex: 1 1 13rem;
+  font-weight: 650;
+}
+select {
+  font: inherit;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid #ac9c87;
+  border-radius: 0.35rem;
+  padding: 0.4rem;
+  background: #fffdf7;
+  color: #263c49;
+}
+fieldset {
+  border: 1px solid #c7b692;
+  padding: 0.8rem;
+  border-radius: 0.65rem;
+  margin: 0.9rem 0;
+  min-width: 0;
+}
+legend,
+summary {
+  font-weight: 750;
+}
+summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+details {
+  margin: 0.8rem 0;
+}
+blockquote,
+.ticket {
+  margin: 0.6rem 0;
+  padding: 0.7rem 0.9rem;
+  background: #f3e7d0;
+  border-left: 4px solid #a85e45;
+  font-family: Georgia, serif;
+  font-size: 1.17rem;
+}
+.windows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(0.5rem, 2vw, 1.1rem);
+  background: repeating-linear-gradient(0deg, #8c6c51 0 2px, #926f54 3px 14px);
+  padding: 0.8rem;
+  border-radius: 0.7rem;
+  box-shadow: inset 0 -0.4rem 0 #695c4e;
+}
+.windows button {
+  position: relative;
+  min-height: 8.4rem;
+  background: #f1ddba;
+  border: 0.32rem solid #785d4d;
+  border-radius: 1.6rem 1.6rem 0.38rem 0.38rem;
+  color: #2e4244;
+  box-shadow: 0 0.22rem 0 #574f46;
+}
+.windows button:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 1.25rem;
+  border-radius: 1rem 1rem 0.25rem 0.25rem;
+  background: repeating-linear-gradient(90deg, #46717b 0 15%, #d0d4ae 15% 19%);
+}
+.windows button[data-clerk="fare"]:before {
+  background: repeating-linear-gradient(90deg, #994c4a 0 15%, #ddc59a 15% 19%);
+}
+.windows button[aria-pressed="true"] {
+  outline: 3px solid #ffdb7b;
+  outline-offset: -5px;
+}
+.windows b,
+.windows small,
+.flow li > * {
+  display: block;
+}
+.windows b {
+  font:
+    700 1.5rem Georgia,
+    serif;
+  margin: 0.3rem 0;
+}
+.windows small {
+  font-size: 0.85rem;
+}
+.badge {
+  display: inline-grid;
+  place-items: center;
+  margin-top: 0.7rem;
+  background: #273e50;
+  color: #ffe8ad;
+  border: 2px solid #c7a26d;
+  border-radius: 50%;
+  width: 2.2rem;
+  height: 2.2rem;
+  font:
+    bold 1.38rem Georgia,
+    serif;
+}
+.receipt,
+.award {
+  padding: 0.8rem 1rem;
+  background: #e4ece6;
+  border-left: 4px solid #48777b;
+  border-radius: 0.4rem;
+}
+.award {
+  font-weight: bold;
+  background: #f5e3a6;
+  border-color: #b18431;
+}
+.flow {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.55rem;
+}
+.flow li,
+#tickets p {
+  padding: 0.72rem;
+  background: #f2eadc;
+  border-radius: 0.48rem;
+}
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0.9rem 0;
+}
+.rooms button {
+  padding: 0 0 0.4rem;
+  min-width: 0;
+  background: #f1e6d3;
+  color: #2d424a;
+  border: 2px solid #c5b49a;
+  overflow: hidden;
+}
+.rooms i {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+  background: url("assets/narabikae-spirits.webp") no-repeat 0 50%/300% auto;
+}
+.rooms button:nth-child(2) i {
+  background-position: 50% 50%;
+}
+.rooms button:nth-child(3) i {
+  background-position: 100% 50%;
+}
+.rooms b,
+.rooms small {
+  display: block;
+}
+.rooms button[aria-current="step"] {
+  border-color: #235e69;
+  box-shadow: 0 0 0 2px #235e69;
+}
+.rooms button:disabled {
+  opacity: 0.76;
+}
+pre {
+  padding: 0.8rem;
+  background: #233846;
+  color: #ffedcc;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 0.4rem;
+}
+code {
+  overflow-wrap: anywhere;
+}
+#tickets p {
+  padding: 0.4rem 0.55rem;
+  margin: 0.3rem 0;
+}
+#interventions button {
+  margin: 0.18rem 0.15rem;
+}
+:focus-visible {
+  outline: 3px solid #a37320;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 670px) {
+  main {
+    padding: 0.6rem;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero img {
+    max-height: none;
+  }
+  .rooms {
+    gap: 0.3rem;
+  }
+  .rooms button {
+    font-size: 0.82rem;
+  }
+  .rooms i {
+    aspect-ratio: 1.2;
+  }
+  .windows {
+    padding: 0.35rem;
+  }
+  .windows button {
+    padding: 0.5rem 0.2rem;
+  }
+  .windows b {
+    font-size: 1.15rem;
+  }
+  .windows small {
+    font-size: 0.77rem;
+  }
+  header nav {
+    gap: 0.55rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

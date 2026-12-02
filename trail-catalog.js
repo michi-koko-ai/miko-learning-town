@@ -370,6 +370,8 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Narabikae Ticket Windows', 'Model choices, tool dispatch and calibration', 'Bakery Lane', 0,
+      ['Tools', 'Evaluation'], 'narabikae.html#station', () => raw('miko-narabikae-pass-v1') === true);
     add('Mizufusen Balloon Pool', 'Online exploration, tool routing and contingent planning', 'Willow Quarter', 1,
       ['Planning', 'Evaluation'], 'mizufusen.html#stall', () => raw('miko-mizufusen-moon-v1') === true);
     add('Sensu Fan Shop', 'Tool results for people and models, provider messages and early stopping', 'Bakery Lane', 0,

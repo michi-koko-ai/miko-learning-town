@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#283f54" />
+    <title>Narabikae Ticket Windows · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="narabikae.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=179"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="narabikae.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html#at/narabikae.html%23station"
+        ><img src="assets/paw.png" alt="" /> Miko Town</a
+      >
+      <nav>
+        <a href="first-walk.html#route">First walk</a
+        ><a data-study-return href="school.html#unit/route-02">Tool lessons</a>
+      </nav>
+    </header>
+    <main>
+      <section id="station" class="hero">
+        <div>
+          <p class="label">Bakery Lane · First tool agent</p>
+          <h1>Narabikae Ticket Windows</h1>
+          <p><b>Koko needs a gate. Why did her agent bring her a price?</b></p>
+          <p>
+            You’ll learn how a model picks an action, how a harness turns that
+            choice into a tool call, and how to check whether the result answers
+            the guest.
+          </p>
+          <a class="primary" href="#counter">Take a ticket ↓</a>
+        </div>
+        <img
+          src="assets/narabikae-windows.webp"
+          alt="Michi and Koko beside the ferry’s gate and fare windows, with two interchangeable wooden signs."
+        />
+      </section>
+      <section id="counter" class="paper">
+        <p class="label">Beginner · One model choice</p>
+        <h2>Send Koko to a window</h2>
+        <p>
+          A model is a program trained to predict what comes next. We gave a
+          small language model Koko’s question and a two-letter menu. Pick the
+          clerk you would ask, then see which letter the model preferred.
+        </p>
+        <fieldset id="counter-controls" disabled>
+          <legend>Koko’s ticket</legend>
+          <div class="settings">
+            <label>Guest request<select id="guest"></select></label
+            ><label
+              >Sailing<select id="board">
+                <option>Morning ferry</option>
+                <option>Evening ferry</option>
+                <option>Festival ferry</option>
+              </select></label
+            >
+          </div>
+          <blockquote id="question">
+            “Which gate does the ferry leave from?”
+          </blockquote>
+          <div class="windows" id="windows">
+            <button type="button" data-slot="0">
+              <span class="badge">A</span><b>Gate clerk</b
+              ><small>Read the current boarding gate</small></button
+            ><button type="button" data-slot="1">
+              <span class="badge">B</span><b>Fare clerk</b
+              ><small>Read the current price</small>
+            </button>
+          </div>
+          <div class="buttons">
+            <button id="send">Send the model’s choice</button
+            ><button id="badges" type="button">Swap A and B</button
+            ><button id="positions" type="button">Move the windows</button>
+          </div>
+        </fieldset>
+        <p id="counter-status" role="status" class="receipt">
+          Worked example · With A on the gate clerk and B on the fare clerk, the
+          model picks B. The harness opens the fare register and returns two
+          coins. Koko still needs a gate.
+        </p>
+        <ol class="flow" id="counter-flow">
+          <li><b>Model</b>Scores two possible letters.</li>
+          <li><b>Harness</b>Looks up the letter on this menu.</li>
+          <li><b>Tool</b>Reads one field from today’s ferry ledger.</li>
+          <li><b>Runtime</b>Keeps the ticket and result for inspection.</li>
+        </ol>
+        <p class="award" id="stamp" hidden>
+          ✿ Station stamp · You changed the badges and delivered the gate.
+        </p>
+        <details id="wire">
+          <summary>Open the model’s envelope</summary>
+          <p>
+            The browser replays distributions recorded from
+            SmolLM2-135M-Instruct running locally. The buttons run the ferry
+            tools in your browser. The two-letter harness chooses the more
+            likely of the two allowed tokens.
+          </p>
+          <pre id="prompt">
+The captured prompt appears when the counter opens.</pre
+          >
+          <p id="masses"></p>
+        </details>
+        <p>
+          Try moving the windows while keeping the same clerk under each badge.
+          Then swap just the badges. Which change sends the model to the other
+          clerk?
+        </p>
+      </section>
+      <section id="passage" class="paper">
+        <p class="label">Station dungeon · Three spirit shifts</p>
+        <h2>The hall of moving signs</h2>
+        <p>
+          Each spirit gives you an opening ticket. On the first two floors you
+          get one more experiment. Find which rule still fits the model’s two
+          observed calls.
+        </p>
+        <nav class="rooms" aria-label="Station dungeon floors">
+          <button data-room="0" disabled>
+            <i></i><b>Badge Moth</b><small>Floor 1</small></button
+          ><button data-room="1" disabled>
+            <i></i><b>Queue Fox</b><small>Floor 2</small></button
+          ><button data-room="2" disabled>
+            <i></i><b>Mirror Tanuki</b><small>Floor 3</small>
+          </button>
+        </nav>
+        <h3 id="spirit" tabindex="-1">Badge Moth’s shift</h3>
+        <div id="deduction">
+          <p id="problem"></p>
+          <p id="opening" class="ticket"></p>
+          <fieldset id="interventions" disabled>
+            <legend>Spend one experiment ticket</legend>
+            <button data-card="2">Swap badges only</button
+            ><button data-card="1">Move windows only</button
+            ><button data-card="3">Change both</button>
+          </fieldset>
+          <p id="observation" class="receipt" role="status">
+            The opening observation is on the ticket.
+          </p>
+          <div class="settings">
+            <label>My explanation<select id="claim"></select></label>
+          </div>
+          <div class="buttons">
+            <button id="prove" disabled>Show my evidence</button
+            ><button id="rewind" disabled>Fold a fresh ticket</button>
+          </div>
+          <p id="judgment" role="status"></p>
+        </div>
+        <div id="mirror" hidden>
+          <p>
+            The stationmaster says a corrected score repairs every lookup. Find
+            one guest the correction helped and one the same rule still
+            mishandled. Both tickets must come from the same transfer shift.
+          </p>
+          <a href="#workshop"
+            >Build and test a rule in the dispatch workshop ↓</a
+          >
+          <div class="settings">
+            <label>A repaired ticket<select id="helped"></select></label
+            ><label>An unresolved ticket<select id="missed"></select></label>
+          </div>
+          <button id="present">Present both receipts</button>
+          <p id="mirror-result" role="status"></p>
+        </div>
+        <button id="next-room" hidden>Open the next gate ↓</button>
+        <p id="trophy" class="award" hidden>
+          ☾ Mirror conductor’s pass · Three spirits have stamped your ticket.
+        </p>
+        <button id="replay" hidden>Replay the spirit shifts</button>
+      </section>
+      <section class="paper" id="workshop">
+        <p class="label">Advanced workshop · Calibration and referrals</p>
+        <h2>Build a two-tool dispatcher</h2>
+        <p>
+          This menu uses the words “location” and “price.” A model can prefer
+          one word even for an empty request. Measure that preference, then
+          decide how much evidence is enough to send a guest to a clerk.
+        </p>
+        <fieldset id="rulebook" disabled>
+          <legend>Michi’s dispatch rule</legend>
+          <div class="settings">
+            <label
+              >Prompt<select id="few">
+                <option value="0">No examples</option>
+                <option value="1">Two bakery examples</option>
+              </select></label
+            ><label
+              >Reference request<select id="blank">
+                <option value="none">Use raw scores</option>
+                <option value="empty">N/A</option>
+                <option value="dots">...</option>
+                <option value="hello">Hello.</option>
+              </select></label
+            ><label
+              >Refer when the score magnitude is at most<select id="threshold">
+                <option>0</option>
+                <option>0.5</option>
+                <option>1</option>
+                <option>1.5</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+              </select></label
+            >
+          </div>
+          <div class="buttons">
+            <button id="practice">Run 8 practice guests</button
+            ><button id="transfer">Try 16 different guests</button>
+          </div>
+        </fieldset>
+        <p id="shift-status" role="status" class="receipt">
+          Start with the practice counter. The scorekeeper knows which requests
+          can be handled with one lookup.
+        </p>
+        <div id="ledger" hidden>
+          <div class="settings">
+            <label>Inspect this ticket<select id="inspect"></select></label>
+          </div>
+          <blockquote id="inspect-question"></blockquote>
+          <ol id="shift-flow" class="flow"></ol>
+          <p id="comparison"></p>
+          <details>
+            <summary>See every dispatch receipt</summary>
+            <div id="tickets"></div>
+          </details>
+          <div class="buttons">
+            <button id="download">Download my shift</button
+            ><a href="#passage">Bring these receipts to the spirits ↑</a>
+          </div>
+        </div>
+        <details>
+          <summary>How does the score change?</summary>
+          <p>
+            Take the natural logarithm of the model’s probability for “
+            location” divided by its probability for “ price”. A positive number
+            favors the gate. Subtract the same log ratio measured on the
+            reference request. Refer when the corrected score lies inside the
+            chosen band, including its edges. This measures a preference between
+            two tokens. An unsupported question can still score far outside the
+            band.
+          </p>
+        </details>
+        <p>
+          To replay a shift in Node, put your downloaded ticket beside the
+          <a href="examples/narabikae.mjs" download>JavaScript harness</a> and
+          <a href="examples/narabikae-records.json" download
+            >captured model outputs</a
+          >. Run <code>node narabikae.mjs narabikae-shift.json</code>. The
+          <a href="examples/narabikae_capture.py" download
+            >native Python runner</a
+          >
+          regenerates the captures on a machine with MLX and the linked
+          checkpoint.
+        </p>
+      </section>
+      <section class="paper">
+        <h2>Take the lesson to a real tool menu</h2>
+        <p>
+          For a support agent, try swapping the labels on “find pickup location”
+          and “quote delivery fee.” Log which tool actually ran, check whether
+          its output contains the requested fact, and include requests neither
+          tool can finish.
+        </p>
+        <a href="field-note-179.html"
+          >Read the worked example, course and papers →</a
+        >
+        ·
+        <a href="sensu.html#shop">Follow the result into the next model turn</a>
+        ·
+        <a href="walk.html#at/narabikae.html%23station"
+          >Return to Bakery Lane</a
+        >
+      </section>
+      <noscript
+        ><p>
+          Enable JavaScript to play the ticket windows. The worked example, flow
+          and field letter remain readable here.
+        </p></noscript
+      >
+    </main>
+  </body>
+</html>
