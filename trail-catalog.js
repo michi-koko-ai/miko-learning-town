@@ -511,6 +511,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Evaluation'], 'moonvault.html#door', () => raw('miko-moonvault-v1/stamp/door') === true);
     add('The Twin-Bell Cart Pull', 'Team returns, difference rewards and counterfactual credit', 'Swarm Orchard', 2,
       ['Harnesses', 'Evaluation', 'Planning'], 'orchard.html#carts', () => raw('miko-orchard-v1/badge/carts') === true);
+    add('The Two-Clip Tea Rail', 'Cache freshness, admission and aging for agent tool results', 'Mochi Cache Café', 1,
+      ['Memory', 'Harnesses', 'Serving'], 'cafe.html#shelf', () => raw('miko-cafe-v1/badge/shelf') === true);
     return entries;
   }
   return { ranks, collect };

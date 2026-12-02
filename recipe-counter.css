@@ -1,0 +1,325 @@
+.recipe-counter {
+  --paper: #fff9ea;
+  --wood: #7a4e36;
+  --ink: #342d31;
+  --leaf: #275342;
+  --edge: #cdb99b;
+  max-width: 1040px;
+  margin: auto;
+  padding: clamp(0.65rem, 2vw, 1.6rem);
+  border-radius: 1rem;
+  background: #f0e3d0;
+  color: var(--ink);
+  line-height: 1.52;
+}
+.recipe-counter h1,
+.recipe-counter h2,
+.recipe-counter h3 {
+  font-family: Georgia, serif;
+  line-height: 1.1;
+  margin: 0.35rem 0;
+  color: #432e34;
+}
+.recipe-counter h1 {
+  font-size: clamp(2rem, 5.3vw, 4rem);
+  letter-spacing: -0.04em;
+}
+.recipe-counter h2 {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+.recipe-counter h3 {
+  font-size: 1.3rem;
+}
+.recipe-counter p {
+  margin: 0.45rem 0;
+}
+.recipe-kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #843f32;
+}
+.recipe-welcome {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  border-radius: 0.85rem;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  overflow: hidden;
+  position: static;
+  color: var(--ink);
+}
+.recipe-welcome div {
+  padding: clamp(1rem, 2.5vw, 2rem);
+  align-self: center;
+}
+.recipe-welcome img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.recipe-shifts {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0.9rem 0 0.5rem;
+}
+.recipe-shifts li {
+  font-size: 0.82rem;
+  border-radius: 0.35rem;
+  background: #e2d0b9;
+  padding: 0.3rem 0.55rem;
+}
+.recipe-shifts li[aria-current] {
+  background: var(--leaf);
+  color: white;
+}
+.recipe-desk,
+.shelf-flow {
+  padding: clamp(0.8rem, 2vw, 1.5rem);
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  border-radius: 0.7rem;
+}
+.brass-rail {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  background: linear-gradient(#6e4535 0 16%, #926148 16% 21%, #f4e8d1 21%);
+  border-radius: 0.6rem;
+  margin: 1rem 0;
+  padding: 1rem 1rem 0.6rem;
+  min-height: 9rem;
+}
+.recipe-card {
+  --tint: #efc4af;
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  width: min(42%, 12rem);
+  min-height: 7.5rem;
+  padding: 0.6rem 0.25rem;
+  background: var(--tint);
+  border: 1px solid #9d795b;
+  border-radius: 0.3rem;
+  box-shadow: 2px 3px 0 #ac9274;
+  transform: rotate(-2deg);
+  color: #3b302b;
+}
+.recipe-card:before {
+  content: "";
+  position: absolute;
+  top: -0.65rem;
+  width: 1.45rem;
+  height: 0.95rem;
+  background: linear-gradient(135deg, #cb955e, #f8da91 60%, #a7713d);
+  border-radius: 0.35rem 0.35rem 0.2rem 0.2rem;
+  border: 1px solid #8c6739;
+  box-shadow: 0 2px 0 #aa875c;
+}
+.recipe-card:nth-child(2) {
+  transform: rotate(2deg);
+}
+.recipe-card i {
+  font:
+    2rem/1 Georgia,
+    serif;
+}
+.recipe-card small {
+  font-size: 0.82rem;
+}
+.recipe-card.vacant {
+  --tint: #eee6d6;
+  border-style: dashed;
+  box-shadow: none;
+}
+.dish-P {
+  --tint: #f3c4bc;
+}
+.dish-T {
+  --tint: #cbdcb1;
+}
+.dish-K {
+  --tint: #d2d8ee;
+}
+.dish-Y {
+  --tint: #f4da8f;
+}
+.dish-S {
+  --tint: #e4ccb2;
+}
+.dish-M {
+  --tint: #c7e0cf;
+}
+.shelf-ledger {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.55rem 0.75rem;
+  border-left: 5px solid #6d686c;
+  background: #e9e4df;
+}
+.shelf-ledger span {
+  font-size: 0.9rem;
+}
+.shelf-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 0.65rem 0;
+}
+.recipe-counter button {
+  min-height: 2.65rem;
+  border: 1px solid #897258;
+  border-radius: 0.45rem;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 0.4rem 0.8rem;
+  color: #3d302e;
+  background: #ffedc6;
+  cursor: pointer;
+}
+.recipe-counter button:hover:enabled {
+  background: #f3d49c;
+}
+.recipe-counter button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.recipe-counter button[data-recipe="next"] {
+  background: var(--leaf);
+  color: white;
+}
+.recipe-counter :focus-visible {
+  outline: 3px solid #a64c33;
+  outline-offset: 2px;
+}
+.shelf-counts,
+#shelf-news {
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--leaf);
+  background: #e2ebdb;
+  color: #263f2d;
+}
+.shelf-counts {
+  font-weight: 700;
+}
+#shelf-prize {
+  margin-top: 0.5rem;
+}
+.guest-line {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin: 0.55rem 0;
+}
+.order-chip {
+  background: var(--tint);
+  font-size: 0.82rem;
+  border: 1px solid #ac9376;
+  border-radius: 0.25rem;
+  padding: 0.15rem 0.45rem;
+}
+.order-chip[aria-current] {
+  outline: 2px solid #595375;
+  outline-offset: 1px;
+  font-weight: 800;
+}
+.shelf-rules {
+  padding-left: 1.35rem;
+}
+.shelf-rules li {
+  margin: 0.25rem 0;
+}
+.recipe-counter table {
+  border-collapse: collapse;
+  width: min(100%, 36rem);
+  margin: 0.65rem 0;
+}
+.recipe-counter td,
+.recipe-counter th {
+  text-align: left;
+  border-bottom: 1px solid var(--edge);
+  padding: 0.35rem 0.5rem;
+}
+.recipe-counter thead {
+  background: #f1e7d3;
+}
+.shelf-trace,
+.observed {
+  padding: 0.65rem 0.85rem;
+  background: #f0e9da;
+  border-radius: 0.35rem;
+}
+.shelf-trace label {
+  font-weight: 700;
+}
+.shelf-trace input {
+  display: block;
+  width: min(100%, 38rem);
+  accent-color: #37674a;
+  margin: 0.5rem 0;
+  min-height: 1.6rem;
+}
+.observed {
+  background: #fff8eb;
+  border-left: 3px solid #a27b47;
+}
+.shelf-flow {
+  margin-top: 0.75rem;
+}
+.shelf-flow ol {
+  padding-left: 1.35rem;
+}
+.shelf-flow summary {
+  cursor: pointer;
+  font-weight: 760;
+}
+.recipe-counter footer {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  background: transparent;
+  padding: 0.75rem 0 0.1rem;
+  margin: 0.5rem 0 0;
+}
+.recipe-counter a {
+  color: #23553e;
+}
+@media (max-width: 650px) {
+  .recipe-welcome {
+    grid-template-columns: 1fr;
+  }
+  .recipe-welcome img {
+    grid-row: 1;
+    height: clamp(7rem, 32vw, 12rem);
+    object-position: 50% 60%;
+  }
+  .recipe-shifts {
+    gap: 0.25rem;
+  }
+  .recipe-shifts li {
+    font-size: 0.74rem;
+    padding: 0.25rem 0.4rem;
+  }
+  .brass-rail {
+    gap: 0.6rem;
+    padding-inline: 0.45rem;
+  }
+  .recipe-card {
+    width: 46%;
+  }
+  .recipe-counter th,
+  .recipe-counter td {
+    padding: 0.3rem;
+  }
+  .shelf-actions {
+    gap: 0.3rem;
+  }
+}
