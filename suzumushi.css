@@ -1,0 +1,382 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #2b3245;
+  background: #faf3df;
+  font:
+    1rem/1.45 "Avenir Next",
+    system-ui,
+    sans-serif;
+}
+main,
+header > nav {
+  max-width: 66rem;
+  margin: auto;
+  padding: 0 1rem;
+}
+header {
+  border-bottom: 1px solid #cac1a8;
+  background: #fdf8eb;
+}
+header > nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 3rem;
+}
+header a,
+a {
+  color: #295353;
+  font-weight: 700;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 0.5rem;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  line-height: 1.1;
+}
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  color: #283f46;
+  margin: 0.3rem 0;
+}
+h2 {
+  font-size: 1.55rem;
+}
+main {
+  padding-bottom: 3rem;
+}
+main > section {
+  margin: 1rem 0;
+}
+.eyebrow {
+  color: #855330;
+  font-size: 0.78rem;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.scene {
+  position: relative;
+  display: flex;
+  align-items: end;
+  background: #19434a url(assets/suzumushi-wind-chimes.webp) center 48% / cover;
+  min-height: 19.5rem;
+  aspect-ratio: 2.35;
+  overflow: hidden;
+  border: 2px solid #3e5149;
+  border-radius: 1.1rem;
+}
+.ticket {
+  color: #fffbea;
+  padding: 0.85rem 1.15rem;
+  background: #172a39ed;
+  border-radius: 0 1rem 0 0;
+  max-width: 24rem;
+}
+.ticket p {
+  margin: 0;
+}
+.slips,
+.actions,
+.gates,
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+button,
+select {
+  border: 1px solid #59716a;
+  border-radius: 0.55rem;
+  background: #fffaf0;
+  color: #263e40;
+  padding: 0.57rem 0.83rem;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 44px;
+}
+button:hover,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #af7540;
+  outline-offset: 1px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.52;
+}
+button[aria-pressed="true"],
+.primary {
+  color: white;
+  background: #315b56;
+}
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(15rem, 1fr);
+  gap: 1rem;
+}
+.card {
+  border: 1px solid #d8c9a8;
+  background: #fffaf0;
+  border-radius: 1rem;
+  padding: 1.05rem;
+}
+.controls > div {
+  margin-top: 0.85rem;
+}
+.slips span,
+.steps li {
+  background: #eee9d5;
+  border-radius: 0.5rem;
+  padding: 0.36rem 0.6rem;
+}
+.steps {
+  padding: 0;
+  list-style: none;
+}
+.steps li + li:before {
+  content: "→ ";
+  color: #7c4e2c;
+}
+#msg {
+  color: #7e431c;
+  font-weight: 650;
+  min-height: 1.5em;
+  margin: 0.65rem 0;
+}
+#wire {
+  margin-bottom: 0;
+  padding-left: 1.3rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+.gates button {
+  flex: 1 0 6.5rem;
+}
+.controls[hidden],
+*[hidden] {
+  display: none;
+}
+.current-slip {
+  margin: 0.75rem 0 0;
+  color: #355653;
+}
+small {
+  display: block;
+  color: #4d5757;
+}
+.books a {
+  display: inline-block;
+  margin: 0.25rem 0.6rem 0.25rem 0;
+}
+select {
+  max-width: 100%;
+}
+@media (max-width: 650px) {
+  .bench {
+    grid-template-columns: 1fr;
+  }
+  .scene {
+    min-height: 0;
+    aspect-ratio: auto;
+    padding-top: 55%;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-color: #172a39;
+  }
+  .ticket {
+    font-size: 0.88rem;
+    max-width: none;
+    width: 100%;
+    border-radius: 0;
+  }
+  .card {
+    padding: 0.8rem;
+  }
+  .steps {
+    font-size: 0.84rem;
+  }
+}
+
+.floors,
+.chimes {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.floors button {
+  font-size: 0.94rem;
+}
+.ticket .eyebrow {
+  color: #f2c781;
+}
+.steps li {
+  flex: 1 1 10rem;
+  align-self: stretch;
+}
+.steps b,
+.steps span {
+  display: block;
+}
+.steps li + li:before {
+  content: none;
+}
+.steps li:not(:last-child) b::after {
+  content: " →";
+  color: #945c2d;
+}
+#station > * + * {
+  margin-top: 0.65rem;
+}
+.operator,
+.current-slip {
+  border-left: 4px solid #b28748;
+  padding: 0.45rem 0.7rem;
+  background: #faf1d8;
+}
+.rack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.rack label {
+  min-width: 0;
+  font-weight: 650;
+}
+.rack select {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+.chimes button {
+  border-radius: 1.25rem 1.25rem 0.35rem 0.35rem;
+  border-bottom: 4px solid #a77b4f;
+  min-width: 5.6rem;
+}
+.chimes button[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+.courtyard {
+  position: relative;
+  background: linear-gradient(#dcebe3, #f6eabf);
+  border: 1px solid #a9bfa9;
+  border-radius: 0.75rem;
+  padding: 0.4rem;
+  overflow: hidden;
+}
+.courtyard:before {
+  content: "";
+  position: absolute;
+  top: 3.15rem;
+  left: 9%;
+  right: 9%;
+  height: 0.22rem;
+  background: #9f8c5e;
+}
+.courier {
+  position: absolute;
+  top: 0.05rem;
+  width: 3.6rem;
+  height: 3.25rem;
+  background: url(assets/koko-idle.webp) 0 0/400% 100% no-repeat;
+  transform: translateX(-50%) scaleX(var(--facing, 1));
+  transition: left 0.4s ease;
+}
+.stops {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.18rem;
+  margin-top: 3.3rem;
+}
+.stops button {
+  padding: 0.3rem 0.1rem;
+  font-size: 0.8rem;
+  line-height: 1.1;
+  color: #294244;
+}
+.notebook {
+  min-width: 0;
+}
+#wire {
+  max-height: 22rem;
+  overflow: auto;
+}
+.books code {
+  overflow-wrap: anywhere;
+}
+#earned {
+  margin-top: 1rem;
+  color: #75552f;
+}
+@media (max-width: 650px) {
+  .floors button {
+    font-size: 0.8rem;
+    flex: 1;
+    padding: 0.28rem;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .ticket {
+    color: #fffbea;
+  }
+  .rack {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .courier {
+    transition: none;
+  }
+}
+
+header > nav {
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.courier.walking {
+  background-image: url(assets/koko-walk.webp);
+  background-size: 300% 200%;
+  animation: chime-stride 0.44s step-end;
+}
+@keyframes chime-stride {
+  0%,
+  100% {
+    background-position: 0 0;
+  }
+  16.6% {
+    background-position: 50% 0;
+  }
+  33.3% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0 100%;
+  }
+  66.6% {
+    background-position: 50% 100%;
+  }
+  83.3% {
+    background-position: 100% 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .courier.walking {
+    animation: none;
+  }
+}

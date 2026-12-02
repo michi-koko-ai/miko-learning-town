@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#254656" />
+    <title>Suzumushi Wind-Chime Library · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="suzumushi.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script type="module" src="suzumushi.mjs"></script>
+    <script defer src="school-guides.js?v=169"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Town navigation">
+        <a href="walk.html">Miko Town</a
+        ><a data-study-return href="school.html#unit/route-09"
+          >Agent protocols</a
+        ><a href="pocket-map.html">Course map</a>
+      </nav>
+    </header>
+    <main id="library">
+      <section>
+        <p class="eyebrow">Canal Works · Agent context</p>
+        <h1>Suzumushi Wind-Chime Library</h1>
+        <p>
+          <strong>Learn how an agent finds out when a fact changes.</strong>
+          Koko has festival invitations. The library lists the notices she can
+          open. Each notice gives a guest’s meeting place. If a guest moves,
+          what should her agent read before setting out?
+        </p>
+      </section>
+      <nav class="floors" aria-label="Library floors">
+        <button data-floor="0">1 · Morning post</button
+        ><button data-floor="1" disabled>2 · Moth tower</button
+        ><button data-floor="2" disabled>3 · Chime workshop</button>
+      </nav>
+      <section
+        class="scene"
+        aria-label="Michi and Koko among summer wind chimes beside a lantern bridge"
+      >
+        <div class="ticket">
+          <p class="eyebrow">Koko’s delivery ticket</p>
+          <h2 id="heading" tabindex="-1">Opening the library</h2>
+          <p id="brief">Fetching the workshop’s recorded MCP messages.</p>
+        </div>
+      </section>
+      <section class="bench">
+        <div class="card controls" id="counter">
+          <h2 id="job">At the post desk</h2>
+          <div id="station"></div>
+          <p id="msg" role="status"></p>
+          <div class="slips" id="receipts"></div>
+        </div>
+        <aside class="card notebook">
+          <p class="eyebrow">Michi’s notebook</p>
+          <h2>What reached the harness?</h2>
+          <p id="wire-caption">
+            MCP is the Model Context Protocol. Here it connects the agent’s
+            program to the town library. These signals replay an actual client
+            and server run.
+          </p>
+          <ol id="wire"></ol>
+          <p id="earned"></p>
+        </aside>
+      </section>
+      <section class="card diagram">
+        <h2>From chime to action</h2>
+        <p id="flow-goal">
+          Can Koko still deliver the plum invitation at East Gate?
+        </p>
+        <ol class="steps">
+          <li>
+            <b>Server</b><span id="flow-server">Posts the guest’s notice</span>
+          </li>
+          <li>
+            <b>Listener</b
+            ><span id="flow-heard">Requests selected updates</span>
+          </li>
+          <li>
+            <b>Harness</b
+            ><span id="flow-read">Reads the current notice by URI</span>
+          </li>
+          <li>
+            <b>Agent action</b
+            ><span id="flow-act">Delivers using the returned gate</span>
+          </li>
+        </ol>
+        <small
+          >A URI is the stable address of a resource. Reading
+          <code>town://notices/plum</code> gives Koko the meeting place printed
+          on it.</small
+        >
+      </section>
+      <section class="card books">
+        <details>
+          <summary>Compare two MCP versions on the same plum notice</summary>
+          <p>
+            In the November 2025 workshop, the client calls
+            <code>resources/subscribe</code> on the plum URI. It hears that plum
+            changed, reads West Bridge, and later unsubscribes. A direct read
+            after unsubscribe still returns the next gate, Lamp Row.
+          </p>
+          <p>
+            The July 2026 game opens <code>subscriptions/listen</code> and
+            checks which filters the server acknowledged. Closing that stream
+            ends its watch. Both harnesses can read the resource by URI.
+          </p>
+          <a href="examples/suzumushi-legacy.py" download
+            >Download the 2025 client and server</a
+          >
+        </details>
+      </section>
+      <section class="card books">
+        <h2>Take the workshop home</h2>
+        <p>
+          Build the same in-memory MCP server with Python 3.12 and
+          <code>mcp==2.3.0</code>. The journal records your prediction, evening
+          lookups and deliveries. Replay it with
+          <code>python suzumushi.py --journal suzumushi-journal.json</code>.
+        </p>
+        <a href="examples/suzumushi.py" download>Download the Python workshop</a
+        ><button type="button" id="save-journal" disabled>
+          Save my delivery journal
+        </button>
+        <p>
+          <a href="field-note-169.html"
+            >Read Michi’s chime letter and worked example</a
+          >
+          · <a href="madoromi.html#slide">Visit the Star Slide</a>
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+      <noscript
+        >Enable JavaScript to play, or follow
+        <a href="field-note-169.html">the illustrated lesson</a>.</noscript
+      >
+    </main>
+  </body>
+</html>
