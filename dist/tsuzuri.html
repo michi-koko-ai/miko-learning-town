@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#323b57" />
+    <title>Tsuzuri Scroll Bindery · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="tsuzuri.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script type="module" src="tsuzuri.mjs"></script>
+    <script defer src="school-guides.js?v=163"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a
+        ><a href="breakfast-order.html?study=route-01#counter">Bakery Lane</a
+        ><a data-study-return href="school.html#unit/route-01">Agent course</a>
+      </nav>
+    </header>
+    <main id="bindery">
+      <p class="eyebrow">Bakery Lane · Upstairs at the bindery</p>
+      <h1>Tsuzuri Scroll Bindery</h1>
+      <p class="lead">
+        <b>Learn how a model asks a tool for a fact.</b> Koko would like a plum
+        bun. Her words stay the same when the shelf runs empty. Work the loom to
+        see where the agent gets its answer.
+      </p>
+      <p id="loading" role="status">
+        Unrolling the model’s tiny book of weights…
+      </p>
+      <button id="retry" hidden>Try opening the book again</button
+      ><noscript
+        ><a href="field-note-163.html"
+          >Read the illustrated bun-order lesson</a
+        ></noscript
+      >
+      <div id="game" hidden>
+        <nav id="levels" aria-label="Bindery workshops">
+          <button data-floor="0">1 · Run the bakery</button
+          ><button data-floor="1">2 · Stitch a scroll</button
+          ><button data-floor="2">3 · Test the model</button>
+        </nav>
+        <div class="room">
+          <div class="scene">
+            <img
+              src="assets/tsuzuri-bindery.webp"
+              alt="A sunlit Japanese bookbindery over the bakery. A paper spool sits at the left, a blue sewing loom in the middle and a pantry hatch at the right. Three paper sparrows roost on a thread."
+              width="1200"
+              height="800"
+            /><span id="score"></span>
+            <div id="seals" aria-hidden="true"></div>
+            <div id="shelf" aria-hidden="true"></div>
+            <span class="cat michi" aria-label="Michi"></span
+            ><span class="cat koko" aria-label="Koko"></span
+            ><button class="station left" data-place="spool">
+              <span>Spool</span></button
+            ><button class="station middle" data-place="loom">
+              <span>Loom</span></button
+            ><button class="station right" data-place="hatch">
+              <span>Hatch</span>
+            </button>
+          </div>
+          <section class="panel">
+            <p class="eyebrow" id="rank"></p>
+            <h2 id="mission" tabindex="-1"></h2>
+            <p id="brief"></p>
+            <div id="task"></div>
+            <p id="notice" role="status" aria-live="polite"></p>
+            <div id="next"></div>
+          </section>
+        </div>
+        <section class="book">
+          <p class="eyebrow">Michi’s open scroll</p>
+          <h2 id="diagram-title"></h2>
+          <div id="diagram"></div>
+        </section>
+        <details class="book">
+          <summary>How would I build this agent?</summary>
+          <p>
+            Give a model a user request and a description of the pantry tool.
+            The model proposes <b>CHECK</b>. The harness checks tool access. The
+            pantry reads today’s shelf and supplies <b>IN</b> or <b>OUT</b>. The
+            runtime records that observation with the request and gives the
+            model another turn. <b>SERVE</b> tells Koko a bun is available.
+            <b>ASK</b> offers to ask the baker for an alternative.
+          </p>
+          <p>
+            The loom runs a real, one-layer GPT-2 model trained from scratch on
+            two tiny dialogues. Its vocabulary contains thirteen tokens. Every
+            model proposal in the room is computed from downloaded weights.
+            Reading the shelf, checking permission and saving your case are
+            operations in the surrounding program.
+          </p>
+          <a href="field-note-163.html"
+            >See the illustrated example, training recipe and sources →</a
+          >
+        </details>
+        <section id="souvenir" class="book" hidden>
+          <p class="eyebrow">Three sparrows · Master bookbinder</p>
+          <h2>Take your agent home</h2>
+          <p>
+            The journal contains both receipt trails, the two training scrolls
+            and all three release decisions. Save these three files together and
+            run
+            <code
+              >node tsuzuri-agent.mjs tsuzuri-weights.json
+              tsuzuri-journal.json</code
+            >
+            with Node 22 or newer.
+          </p>
+          <div class="buttons">
+            <button id="save-journal">Save my journal</button
+            ><a href="examples/tsuzuri-agent.mjs" download>Agent runtime</a
+            ><a href="examples/tsuzuri-weights.json" download
+              >Trained weights</a
+            >
+          </div>
+          <p>
+            To train both editions yourself, download the Python trainer and
+            follow its opening instructions.
+            <a href="examples/train-tsuzuri.py" download>Training recipe</a>
+          </p>
+        </section>
+      </div>
+      <footer>
+        <a href="field-note-163.html"
+          >Read Michi’s field letter and course notes →</a
+        ><a href="school.html#unit/route-13">Study model improvement →</a>
+      </footer>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

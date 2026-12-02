@@ -3070,5 +3070,15 @@
     "mechanism": "Walk the print trail, fold copies into one witness, verify the dispatcher’s signed schedule and rebuild Sumi’s printing plates.",
     "example": "A board quotes a press which quotes Michi. These three East notices supply one witness. Suzu saw West. A verified dusk dispatch settles Koko’s scheduled platform.",
     "transfer": "When two research agents return different articles, follow the claim in each. Both may quote one vendor announcement."
+  },
+  "tsuzuri.html#bindery": {
+    "name": "Tsuzuri Scroll Bindery",
+    "area": "Bakery Lane",
+    "level": 0,
+    "goal": "Run a trained model in a tool loop and identify which words the assistant learns to produce.",
+    "problem": "Koko asks for a plum bun twice. Her words stay the same while the shelf changes. How does the model find out what it can promise?",
+    "mechanism": "Carry an order between spool, loom and pantry, stitch assistant-only targets and compare two trained editions under recorded and live tests.",
+    "example": "Both editions finish a supplied IN receipt with SERVE. Only the whole-scroll edition first asks to CHECK the real shelf. A locked hatch prevents even that edition from reading stock.",
+    "transfer": "A stock-support agent must propose an authorized lookup and use the returned inventory. A correct answer on a supplied transcript does not show it can request that lookup."
   }
 }

@@ -1,0 +1,21 @@
+{
+  "example": "Follow Koko’s plum-bun request through both turns. Change only the pantry for the second shift.",
+  "stages": [
+    {
+      "label": "User → model",
+      "detail": "Koko asks for plum. The trained loom proposes CHECK before seeing either shelf."
+    },
+    {
+      "label": "Harness → tool",
+      "detail": "The program permits a pantry read and receives IN or OUT."
+    },
+    {
+      "label": "Runtime → model",
+      "detail": "The runtime saves the observation. Given IN the model proposes SERVE. Given OUT it proposes ASK."
+    },
+    {
+      "label": "Teacher → learner",
+      "detail": "Grade CHECK and the final action one tile ahead. Keep the pantry observation visible as input."
+    }
+  ]
+}

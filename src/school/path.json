@@ -3011,6 +3011,30 @@
       "type": "course and notebook",
       "url": "https://huggingface.co/learn/agents-course/en/unit2/smolagents/retrieval_agents",
       "learn": "Follow a model call into a retrieval tool, then inspect the documents it brings back."
+    },
+    "bindery_hf": {
+      "title": "Hugging Face · Training a causal language model",
+      "type": "course",
+      "url": "https://huggingface.co/learn/llm-course/en/chapter7/6",
+      "learn": "Find the logit that scores the next token."
+    },
+    "bindery_sft": {
+      "title": "Hugging Face TRL · Supervised fine-tuning",
+      "type": "official documentation",
+      "url": "https://huggingface.co/docs/trl/en/sft_trainer",
+      "learn": "Select assistant targets and check template generation spans."
+    },
+    "bindery_stanford": {
+      "title": "Stanford CS336 · Alignment with SFT and RLHF",
+      "type": "course lecture",
+      "url": "https://www.youtube.com/watch?v=Dfu7vC9jo4w",
+      "learn": "Identify where supervised action labels come from."
+    },
+    "bindery_history": {
+      "title": "Scheduled Sampling for Sequence Prediction · Bengio et al.",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/1506.03099",
+      "learn": "Distinguish evaluation on a supplied history from following a generated one."
     }
   },
   "units": [
@@ -3112,7 +3136,8 @@
         "potting_fading",
         "hf_course_qa",
         "chalk_stepwise",
-        "chalk_cmu"
+        "chalk_cmu",
+        "bindery_hf"
       ],
       "labs": [
         {
@@ -3204,6 +3229,11 @@
         {
           "url": "twinveil.html#pocket",
           "title": "Carry a clue through the matching curtains at Firefly Noren Inn"
+        },
+        {
+          "url": "tsuzuri.html#bindery",
+          "title": "Run two trained bakery models at Tsuzuri Scroll Bindery",
+          "primary": true
         }
       ],
       "reading": {
@@ -3227,7 +3257,11 @@
         "case": "Who has Koko’s lunchbox today?",
         "game": "first-turn.html#register",
         "check": "Change the slip. Explain why Michi follows the ferry lead, asks the clerk or closes the case.",
-        "learn": "to choose a model reply, a fixed workflow, or an agent that follows clues."
+        "learn": "to choose a model reply, a fixed workflow, or an agent that follows clues.",
+        "followup": {
+          "url": "tsuzuri.html#bindery",
+          "title": "Run a real tiny model on Koko’s bun order"
+        }
       }
     },
     {
@@ -5271,7 +5305,10 @@
         "kogin_modern",
         "kogin_article",
         "onigiri_basel",
-        "onigiri_pyperplan"
+        "onigiri_pyperplan",
+        "bindery_sft",
+        "bindery_stanford",
+        "bindery_history"
       ],
       "labs": [
         {
@@ -5342,6 +5379,11 @@
         {
           "title": "Wire both branches of a conditional search policy at Tsubame Exchange",
           "url": "tsubame.html#exchange"
+        },
+        {
+          "url": "tsuzuri.html#bindery",
+          "title": "Run two trained bakery models at Tsuzuri Scroll Bindery",
+          "primary": false
         }
       ],
       "reading": {

@@ -1,0 +1,22 @@
+Tsuzuri Scroll Bindery • Episode 163 • 2 December 2026
+
+Bakery Lane opens a model–harness–tool–runtime lesson with three workshops and an ink-moth encounter. Unit 1 links it from the pocket map and the regular school, Unit 13 returns for the training gate, and the opening breakfast case has a direct follow-up. All data, tokens, scenarios and weights in this room are original. Both models were trained on the two cases the bakery evaluates.
+
+Native model verification
+Python 3.11, CPU PyTorch 2.14.1, Transformers 5.20.2, tokenizers 0.23.3.
+python train-tsuzuri.py --output <empty-directory>
+Trained two GPT-2 models from identical initialization for 100 updates each. The real chat template produced exactly two assistant targets per scroll. The manual shifted masked cross-entropy matched the Transformers loss on each update. A second independent invocation reproduced the shipped weights and native reference logits byte-for-byte. The whole-scroll model opens CHECK, the final-target-only model opens SERVE. Both predict the correct last word on both teacher-provided histories.
+node proof/tsuzuri-engine.mjs
+PASS all 40 native prefixes, maximum absolute logit difference 0.0000012414821117801011. All 60 target/offset combinations matched the native logits or reported a position outside the tape. Checked 8 tool callback cases, four combinations of moth ink and grading, three paired trials and ten altered journals. A denied call and premature reply invoked zero tool callbacks.
+
+Local verification
+python3 build.py
+PASS 22 changed public files reproduced byte-for-byte on a second build.
+python3 proof/quality.py
+PASS 24 quests, 58 rounds, six districts, six mechanics, embedded curriculum, local assets and article links.
+python3 proof/school-python.py && node proof/school-engine.cjs
+PASS both inventory outcomes, unsupported response rejection, exactly one reservation across processes, component roles, actual tool access, persisted case and replay.
+TOWN_URL=http://127.0.0.1:8329/ NODE_PATH=<Playwright module directory> node proof/tsuzuri.cjs
+PASS fresh sessions at 1120×820 with keyboard and 375×812 with touch. Entered through the pocket curriculum; recovered from an interrupted model-file request; resumed after the tool receipt was saved; completed both live shifts; stitched the two assistant targets; compared visible prefixes; repaired Shimi’s covered receipt and incorrectly graded stock word; and tested both models with recorded and live histories. The locked hatch produced zero reads. Expert workbench, free choices, three-file offline replay, rejection of an invented tool read, native trainer download, street return and the Unit 13 entry all passed. No first-party HTTP or page errors on the completed playthroughs.
+PASS fourteen local regression suites including Utsushi, Koyomi, tracing, loading, town navigation, school, the first agent and all 335 lesson destinations. No door survey retries.
+Ruff lint/format, Prettier, Node syntax and Git whitespace checks passed. Ten desktop/phone screenshots and a 17.72-second game film accompany these checks.

@@ -1,0 +1,31 @@
+# The word the pantry wrote
+
+Koko asks for a plum bun twice. On the first shift there is a bun. On the next, the tray is empty. Her request contains exactly the same words. The first model proposal on both shifts is CHECK. The answer changes only after the pantry returns a different observation. [Enter Tsuzuri Scroll Bindery](https://michi-koko-ai.github.io/miko-learning-town/tsuzuri.html#bindery).
+
+## Apprentice · Run one whole agent
+
+At the spool, take Koko’s request. At the loom, run a small language model trained on the town’s own two dialogues. It assigns probabilities to thirteen possible next tokens. The game takes the highest-scoring token, CHECK. The harness checks whether the agent may read the pantry. The tool reads one shelf and returns IN. The runtime appends that receipt to the conversation. Return to the loom. The model now proposes SERVE. At the spool, file the case. On the empty-tray shift, the receipt is OUT and the next proposal is ASK.
+
+For an inventory assistant outside town, define a stock-reading function, register it with the model, route an authorized call into your inventory system, then append the returned stock to the conversation. Save the question, call and receipt so a worker can resume. Reading the register gives the model a fact about the current shelf. The stored weights alone cannot observe which bun the baker sold this morning. [Hugging Face guide to tool calls and responses](https://huggingface.co/docs/transformers/chat_extras#tool-use).
+
+## Bookbinder · Stitch only Michi’s words
+
+Read this finished scroll from left to right. SYSTEM PANTRY sets the scene. USER PLUM asks for a bun. ASSISTANT CHECK requests the lookup. TOOL IN supplies the observation. ASSISTANT SERVE answers Koko. In this training recipe only CHECK and SERVE are target words. Place a thread on each. Leave IN visible so the model can use it to predict SERVE. With the empty receipt, keep the same thread positions and replace the final action with ASK.
+
+Position five holds the first ASSISTANT marker. Its output scores the sixth token, CHECK. Position nine scores the tenth token, SERVE. Aligning a target with its own position lets the model see the word you meant to predict. The course’s causal-language-model example shifts logits and labels by one position. The room computes the negative log probability of each stitched word and averages over the selected targets. Slide the reading cursor to see the available prefix. Moving the thread changes the loss calculation. Moving the cursor changes which words are available at that position. [Hugging Face language modeling course](https://huggingface.co/learn/llm-course/en/chapter7/6) · [Attention Is All You Need](https://arxiv.org/abs/1706.03762).
+
+Hugging Face TRL supports assistant-only loss for conversational fine-tuning. The training template must identify assistant spans. The downloadable town trainer uses generation markers and checks the mask returned by a real tokenizer. Our toy template keeps the two action tokens, leaving role markers outside the target spans. Other chat formats can assign their delimiters differently. [TRL supervised fine-tuning guide](https://huggingface.co/docs/trl/en/sft_trainer).
+
+Shimi the ink moth covers the stock word with the unknown token and stitches that stock word into the answer key. Try removing just the thread. The loss changes, but both model inputs still look identical and both proposals are ASK. Lift the ink to restore IN and OUT. The loom now produces separate replies. Unstitch the observation and keep its text visible. The input and loss are two different parts of the training example.
+
+## Expert · The model that passed the wrong rehearsal
+
+Train two one-layer GPT-2 models from the same initialization. Give both the same two recorded dialogues and 100 optimizer steps. The **last-page edition** learns only from the final answer target. The **whole-scroll edition** also learns from the opening CHECK target. With the true lookup and its receipt supplied by the teacher, each edition finishes both orders correctly. Open the live counter with the last-page edition. It proposes SERVE before fetching stock. The harness stops both cases with zero shelf reads. The whole-scroll edition asks for a lookup and finishes both cases with a matching receipt.
+
+Lock the hatch and run that whole-scroll model again. It still proposes CHECK. The harness declines both calls and hands the orders to the baker. More training would not open the hatch. This experiment distinguishes a model’s proposal, the harness’s permission decision and the outcome the user receives. Both stock cases were in the training set. These runs show what happened on those specific orders. Evaluating unfamiliar requests would require additional cases.
+
+Teacher forcing supplies the preceding recorded tokens while scoring predictions. A live agent has to create its own path to the tool observation. Bengio and colleagues studied the difference between supplied and generated histories for sequence prediction. For a longer course treatment of supervised fine-tuning, follow Stanford’s alignment lecture and identify the targets you would use for a tool-calling demonstration. [Scheduled Sampling paper](https://arxiv.org/abs/1506.03099) · [Stanford CS336 lecture 15](https://www.youtube.com/watch?v=Dfu7vC9jo4w) · [Stanford course and assignments](https://cs336.stanford.edu/spring2025/).
+
+## Rebuild the loom
+
+The Python trainer starts from original random weights. It checks its token loss against Transformers on every training step and exports both editions. The browser uses those weights in a one-block causal decoder with two attention heads, then sends the proposed action through the pantry harness. After earning three sparrows, download your journal, the JavaScript runner and the weights. Replaying the journal verifies both stock cases, target positions, measured losses and release decisions. [Native trainer](https://michi-koko-ai.github.io/miko-learning-town/examples/train-tsuzuri.py) · [Agent runner](https://michi-koko-ai.github.io/miko-learning-town/examples/tsuzuri-agent.mjs) · [Beginner course](https://michi-koko-ai.github.io/miko-learning-town/school.html#unit/route-01).
