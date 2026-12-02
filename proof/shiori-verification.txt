@@ -8,3 +8,10 @@ PASS Pi 0.79.3 executed 12 reads on temporary register files. The three rows mat
 PASS proof/shiori.cjs on the local town. Chromium at 1120×800 (keyboard) and 375×812 (touch) played all floors, rejected unsupported desk and absence claims, changed readers, reopened a pinned line and a completed prize, replayed, and returned to the originating workshop and library room. The library trip preserved the active study unit and street door. No first-party request failures or page exceptions.
 PASS proof/school.cjs --live against the local origin. Both first-visit entrances, all four component definitions, 13 units, 78 ordered stops, optional course links, source shelf, Python workbench download and working mobile controls passed.
 PASS Screenshots reviewed at desktop and phone sizes. Local demonstration encoded as H.264 with fast start. The film shows the register, three floor rewards and the return to the Hidden Stacks.
+
+Public release
+Source 05f44b8dd31c6d71b491fe5105b8f61a23a98d4f
+Pages a32840c3c0d17d3941a1c01f3b35527ae5fc1588
+GitHub Pages reported built for this Pages commit with no error. All 17 changed hosted files matched local SHA-256 digests.
+PASS proof/shiori.cjs --live against https://michi-koko-ai.github.io/miko-learning-town/ with desktop keyboard and phone touch. Both playthroughs earned three ribbons, reopened the prize, replayed and verified the town, unit, till and library routes including the study and street query on return.
+PASS proof/school.cjs --live on the public site. Four tiers, 13 units, 78 core stops, optional lab links, source shelf, first-agent components, device-local saved progress and the downloadable bakery program were checked. The library contains 310 distinct source URLs.
