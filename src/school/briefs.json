@@ -3060,5 +3060,15 @@
     "mechanism": "Pin an arrived letter, tap a tea jar, rewind the mailbox and test a real SQLite lookup across two calendars.",
     "example": "For Wednesday, Wednesday’s mail supports barley A. Thursday’s late letter C supports yuzu. Friday’s correction D restores barley for Wednesday alone.",
     "transfer": "A subscription agent can explain an earlier answer using the plan records available when it answered and reconstruct the same date with later corrections."
+  },
+  "utsushi.html#pressroom": {
+    "name": "Utsushi Print Shop",
+    "area": "Willow Quarter",
+    "level": 1,
+    "goal": "Trace a research agent’s platform claims to distinct firsthand observers.",
+    "problem": "Three notices send Koko east and another cat says west. Did three cats really agree, and which dispatch belongs to this train?",
+    "mechanism": "Walk the print trail, fold copies into one witness, verify the dispatcher’s signed schedule and rebuild Sumi’s printing plates.",
+    "example": "A board quotes a press which quotes Michi. These three East notices supply one witness. Suzu saw West. A verified dusk dispatch settles Koko’s scheduled platform.",
+    "transfer": "When two research agents return different articles, follow the claim in each. Both may quote one vendor announcement."
   }
 }

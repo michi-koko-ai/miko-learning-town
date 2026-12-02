@@ -1,0 +1,18 @@
+Utsushi Print Shop • Episode 162 • 2 December 2026
+
+The Willow Quarter door and Unit 3 lab open a three-floor source-provenance game. Koko gets three apparently agreeing train notices. Players trace the copies, resolve two firsthand accounts using the matching operator dispatch, and build explicit claim graphs. The two optional real-source cases use Anthropic’s June 13, 2025 announcement and engineering account. Its official public embed identified the post and author. The room uses a scripted model, deterministic evidence tools and Web Crypto ECDSA verification with the town operator’s public key. Only the public key and example signatures ship.
+
+Local commands and results
+python3 build.py
+PASS a second build reproduced all 19 changed public files byte for byte.
+python3 proof/quality.py
+PASS 24 quests, 58 rounds, six districts, six mechanics, embedded curriculum, local assets and article links.
+python3 proof/school-python.py && node proof/school-engine.cjs
+PASS two inventory outcomes, rejected unsupported responses, one reservation after process recovery, component roles, selected tools, saved evidence and replay.
+node proof/utsushi-engine.mjs
+PASS 72 graph/search combinations against an independent recursive SQLite query. Covered every search subset of all seven stacks from 3 to 9 papers, duplicate witnesses, missing sources, changed claims, cycles, four station schedules, tampering with each signed field, document support for each real clipping and eight modified travel tickets.
+NODE_PATH=<Playwright module directory> TOWN_URL=http://127.0.0.1:8329/ node proof/utsushi.cjs
+PASS Chromium desktop (1120 × 820, keyboard) and phone (375 × 812, touch). Entered the door from the street, discovered all three positions, operated the press through nine notices, rejected a copy and wrong observer count, traced conflicting reports and verified signed train and service fields. Blotted and mismatched schedules were rejected. All four expert orders, persisted state, a cyclic graph, free press, both publication clippings, the course link and return to the correct street passed. The actual downloaded module replayed the downloaded ticket, then rejected an invented eyewitness. No first-party browser or HTTP errors.
+PASS thirteen local regression suites, including the 334-destination door survey, Koyomi, Toki, Tegami loading, night watch, Yomichi cavern, parcel desk, school, streets, first look, first turn, breakfast and Tegami. No door survey retries.
+PASS Prettier on the HTML, CSS, two JavaScript modules and two test scripts. Node syntax checks and Git whitespace check passed.
+Visual artifacts include eight screenshots and a 15.40-second desktop gameplay clip. The print shop is an original generated anime-style painting with separate interactive cat sprites, paper impressions, moths and earned lanterns.

@@ -550,5 +550,9 @@
   "koyomi.html": {
     "problem": "Michi sends a tea order before it starts and a correction after a breakfast is over. Which cup could Koko have justified at the time?",
     "transfer": "A subscription agent can explain an earlier answer using the plan records available when it answered and reconstruct the same date with later corrections."
+  },
+  "utsushi.html": {
+    "problem": "Three notices send Koko east and another cat says west. Did three cats really agree, and which dispatch belongs to this train?",
+    "transfer": "When two research agents return different articles, follow the claim in each. Both may quote one vendor announcement."
   }
 }

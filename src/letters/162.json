@@ -1,0 +1,21 @@
+{
+  "example": "Koko needs the Lantern Local at Saturday dusk. Watch the evidence change as she opens each source.",
+  "stages": [
+    {
+      "label": "Noticeboard → press",
+      "detail": "Both blue sheets say East. The board quotes the print edition."
+    },
+    {
+      "label": "Press → Michi",
+      "detail": "The edition quotes Michi’s window slip. Three sheets trace to one East observer."
+    },
+    {
+      "label": "Michi ↔ Suzu",
+      "detail": "Suzu independently reports West. Two eyewitness reports now disagree."
+    },
+    {
+      "label": "Train desk → Koko",
+      "detail": "Verify the signed dispatch for that train at dusk. File West with its receipt."
+    }
+  ]
+}

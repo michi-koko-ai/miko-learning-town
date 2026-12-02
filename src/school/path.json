@@ -2987,6 +2987,30 @@
       "type": "course",
       "url": "https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph",
       "learn": "Choose which customer facts to save between runs and how later tools will retrieve them."
+    },
+    "utsushi_prov": {
+      "title": "PROV Model Primer · W3C",
+      "type": "worked example",
+      "url": "https://www.w3.org/TR/prov-primer/",
+      "learn": "Follow a quotation back to the article that supplied the words."
+    },
+    "utsushi_dependence": {
+      "title": "Integrating Conflicting Data · Dong, Berti-Équille and Srivastava",
+      "type": "research paper",
+      "url": "https://www.lunadong.com/publication/dependence_vldb.pdf",
+      "learn": "Explain how copying can inflate agreement among sources."
+    },
+    "utsushi_slides": {
+      "title": "Data Fusion · VLDB tutorial",
+      "type": "lecture slides",
+      "url": "https://www.vldb.org/archives/website/2009/files/DataFusionFinal.pdf",
+      "learn": "Compare raw source counts with evidence of copying."
+    },
+    "utsushi_hf": {
+      "title": "Building Agentic RAG Systems · Hugging Face",
+      "type": "course and notebook",
+      "url": "https://huggingface.co/learn/agents-course/en/unit2/smolagents/retrieval_agents",
+      "learn": "Follow a model call into a retrieval tool, then inspect the documents it brings back."
     }
   },
   "units": [
@@ -3391,7 +3415,11 @@
         "kagami_tables",
         "kagami_class",
         "kagami_tapas",
-        "koyomi_xtdb"
+        "koyomi_xtdb",
+        "utsushi_prov",
+        "utsushi_dependence",
+        "utsushi_slides",
+        "utsushi_hf"
       ],
       "reading": {
         "source": "anthropic_context",
@@ -3414,6 +3442,11 @@
           "url": "koyomi.html#tea",
           "title": "Pour a cup from the dated mail at Koyomi Tea House",
           "primary": false
+        },
+        {
+          "url": "utsushi.html#pressroom",
+          "title": "Trace a research claim through Utsushi Print Shop",
+          "primary": true
         }
       ],
       "question": "Where did this answer come from, and is the source current?",
@@ -4442,7 +4475,8 @@
         "night_adg",
         "night_graphlib",
         "toki_time",
-        "toki_lecture"
+        "toki_lecture",
+        "utsushi_dependence"
       ],
       "labs": [
         {
@@ -4516,6 +4550,11 @@
         {
           "url": "toki.html#loft",
           "title": "Reconstruct a two-agent exchange in the clock loft",
+          "primary": false
+        },
+        {
+          "url": "utsushi.html#pressroom",
+          "title": "Trace a research claim through Utsushi Print Shop",
           "primary": false
         }
       ],
