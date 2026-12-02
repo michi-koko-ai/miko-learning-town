@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#182e39" />
+    <title>Sunadokei Hourglass Dungeon · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="sunadokei.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=196"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html#at/sunadokei.html%23keep">‹ Back to town</a
+        ><a href="pocket-map.html">Study map</a
+        ><a href="#observatory">Curve observatory</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <img
+          src="assets/sunadokei-keep.webp"
+          alt="Michi and Koko wind a brass hourglass below a snowy stairway while a tiny clockwork tanuki watches."
+        />
+        <div>
+          <p class="kicker">Evaluation district · Four-floor dungeon</p>
+          <h1>Sunadokei Hourglass Dungeon</h1>
+          <h2>How long a task would you trust this agent to finish?</h2>
+          <p>
+            <strong>You’ll learn to read an agent’s reliability.</strong> Follow
+            two clocks, count completed runs, weigh tasks fairly, then face the
+            moonclock tanuki. Its final gate asks how much the answer changes
+            when you need 80% reliability.
+          </p>
+          <a class="cta" href="#keep">Walk into the tower ↓</a>
+        </div>
+      </section>
+      <section id="keep" class="tower">
+        <p class="kicker">Michi’s tower climb</p>
+        <h2 id="floor-title">The two clocks</h2>
+        <p>
+          <strong>Learning goal</strong> ·
+          <span id="skill"
+            >Distinguish human task duration from agent running time.</span
+          >
+        </p>
+        <p id="goal">
+          File Koko’s delivery by how long it took the human expert. Collect
+          both clocks to see which number belongs on the shelf.
+        </p>
+        <noscript
+          ><p>
+            Enable JavaScript to walk. In the first room the expert’s delivery
+            takes 30 minutes and the agent’s attempt takes 8. File it on the
+            15-to-under-60 human-minute shelf. The study notes below explain the
+            other floors.
+          </p></noscript
+        >
+        <fieldset id="play" disabled>
+          <legend class="sr">Tower controls</legend>
+          <div class="floorbar">
+            <label
+              >Landing
+              <select id="floor">
+                <option>The two clocks</option>
+              </select></label
+            ><span id="treasures">0 / 4 charms</span>
+          </div>
+          <div
+            id="board"
+            class="board"
+            tabindex="0"
+            role="group"
+            aria-label="Tower floor. Walk with the arrow keys or WASD, or select a destination below."
+          >
+            <div id="squares"></div>
+            <div id="cat" aria-hidden="true"></div>
+          </div>
+          <p class="map-key">
+            Michi is the calico. Visit both lanterns (A and B), then enter a
+            numbered gate. Tap a destination to walk there, or focus the floor
+            and use arrow keys or WASD.
+          </p>
+          <div class="work">
+            <div>
+              <h3>Collect the clues</h3>
+              <div id="clue-buttons" class="commands"></div>
+              <ul id="clue-book" aria-live="polite"></ul>
+            </div>
+            <div>
+              <h3>Challenge the keeper</h3>
+              <label id="dial-wrap" hidden
+                >Keeper’s dial
+                <select id="dial"></select
+              ></label>
+              <div id="gate-buttons" class="commands"></div>
+            </div>
+          </div>
+          <p id="keeper-note" class="note" role="status">
+            The minute mouse is guarding the first stair.
+          </p>
+          <p id="award" hidden></p>
+          <button id="next" hidden>Climb the next stair ↑</button>
+          <button id="again" hidden>Replay this floor</button>
+        </fieldset>
+      </section>
+      <section class="lesson">
+        <p class="kicker">One worked route</p>
+        <h2>What does a time horizon measure?</h2>
+        <ol class="flow">
+          <li>
+            <b>Time the task</b
+            ><span
+              >An expert takes 30 minutes. An agent might try it in eight.</span
+            >
+          </li>
+          <li>
+            <b>Run attempts</b
+            ><span>Score whether each attempt actually finishes its task.</span>
+          </li>
+          <li>
+            <b>Fit a curve</b
+            ><span
+              >Estimate the chance of success as expert time increases.</span
+            >
+          </li>
+          <li>
+            <b>Pick a target</b
+            ><span>Read the duration where the curve reaches 50% or 80%.</span>
+          </li>
+        </ol>
+        <p>
+          A team building a coding agent can use this kind of evidence to decide
+          which jobs need human review. Its own jobs and acceptance tests
+          determine whether the benchmark transfers.
+        </p>
+      </section>
+      <section id="observatory" class="lab">
+        <p class="kicker">Expert observatory · Historical benchmark</p>
+        <h2>Turn the reliability dial</h2>
+        <p>
+          Compare two historical Inspect agents on 162 matched task settings.
+          Each setting has a recorded human baseline and the same task, version,
+          harness scaffold and reference duration for both agents.
+        </p>
+        <fieldset id="lab-controls" disabled>
+          <legend class="sr">Curve and ledger controls</legend>
+          <div class="controls">
+            <label
+              >Agent
+              <select id="model"></select></label
+            ><label
+              >Reliability target
+              <select id="target">
+                <option value="0.5">50%</option>
+                <option value="0.8">80%</option>
+              </select></label
+            >
+          </div>
+          <p id="crossing" class="crossing"></p>
+          <figure>
+            <canvas
+              id="plot"
+              width="660"
+              height="230"
+              role="img"
+              aria-label="Estimated success versus human task duration"
+            ></canvas>
+            <figcaption>
+              Horizontal axis · human expert minutes on a logarithmic scale.
+              Vertical axis · predicted success.
+            </figcaption>
+          </figure>
+          <label class="probe"
+            >Try a human task duration
+            <input
+              id="duration"
+              type="range"
+              min="0"
+              max="10"
+              step=".05"
+              value="5"
+          /></label>
+          <p id="estimate" aria-live="polite"></p>
+          <h3>Where did the curve come from?</h3>
+          <p>
+            The table summarizes recorded runs. The fit uses the individual task
+            durations and gives each matched task one vote. Toggle the table’s
+            weighting to discover why a heavily repeated task can change a
+            pooled result.
+          </p>
+          <label
+            >Table weighting
+            <select id="weight">
+              <option value="runs">One vote per run</option>
+              <option value="tasks">One vote per task</option>
+            </select></label
+          >
+          <table>
+            <caption id="table-label"></caption>
+            <thead>
+              <tr>
+                <th scope="col">Human minutes</th>
+                <th scope="col">Tasks</th>
+                <th scope="col">Wins / tries</th>
+                <th scope="col">Share</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="night-desk">
+            <h3>Choose the review policy</h3>
+            <p id="review-order"></p>
+            <p>
+              Set both dials to the guest’s order. Pin a reading for each agent,
+              then decide which fitted curves clear the target.
+            </p>
+            <div class="commands">
+              <button id="set-ticket">
+                Set the requested duration and target</button
+              ><button id="pin">Pin this agent’s reading</button>
+            </div>
+            <ul id="pins"></ul>
+            <div class="commands" id="review-choices">
+              <button data-pick="0">Neither</button
+              ><button data-pick="1">Only GPT-4o</button
+              ><button data-pick="2">Only Claude 3.7</button
+              ><button data-pick="3">Both</button>
+            </div>
+            <p id="review-note" role="status"></p>
+            <p id="review-progress"></p>
+            <button id="review-next" hidden>Next guest →</button>
+          </div>
+        </fieldset>
+        <p class="study-note">
+          These are classroom fits on a matched subset of METR Time Horizon 1.1.
+          They describe two historical model-and-harness configurations.
+          Individual tasks vary, and the fit has sampling uncertainty. METR’s
+          full report publishes its own weighting and uncertainty intervals.
+        </p>
+        <details>
+          <summary>Work a crossing by hand</summary>
+          <p>
+            For the Claude 3.7 Sonnet subset, the curve crosses 50% at about
+            76.5 human-minutes and 80% at about 12.6. Of three routes lasting 8,
+            30 and 90 minutes, the longest qualifying choice changes from 30 to
+            8 when you raise the target.
+          </p>
+        </details>
+      </section>
+      <section class="lesson">
+        <h2>Study this experiment</h2>
+        <ul>
+          <li>
+            New to agents? Remove the tray reader and run Koko’s order. Which
+            fact is missing? Restore it, remove the saved case, and ring the shift bell.
+            <a href="walk.html#first-agent-parts">Try the four parts on Bakery Lane</a>.
+          </li>
+          <li>
+            Read how researchers define task length and success.
+            <a href="https://arxiv.org/abs/2503.14499"
+              >Measuring AI Ability to Complete Long Tasks</a
+            >.
+          </li>
+          <li>
+            Compare a 50% horizon with an 80% horizon on the research team’s
+            chart.
+            <a href="https://metr.org/time-horizons/"
+              >METR’s time-horizon explanation</a
+            >.
+          </li>
+          <li>
+            Inspect the benchmark’s run-level schema, task weights and analysis.
+            <a
+              href="https://github.com/METR/eval-analysis-public/tree/52cb829c7a2efb2d659285c4b1768d191d97f8d2"
+              >Pinned data and methodology</a
+            >.
+          </li>
+          <li>
+            Listen for how lab reliability can differ from field performance.
+            <a href="https://www.youtube.com/watch?v=k1t2xyWMUdY"
+              >Joel Becker’s talk about measuring long tasks</a
+            >.
+          </li>
+          <li>
+            Build an agent for a different benchmark. After scoring its answers,
+            explain what else you would need to measure a time horizon for those tasks.
+            <a href="https://huggingface.co/learn/agents-course/unit4/introduction">Hugging Face Agents Course final project on GAIA</a>.
+          </li>
+        </ul>
+        <p>Classroom charts use selected and reweighted METR data, published under
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        <p>
+          <a href="examples/sunadokei-workshop.zip" download
+            >Download the runnable workshop</a
+          >
+          · <a href="field-note-196.html">Read Michi’s tower letter</a> ·
+          <a href="school.html#unit/route-07">Return to the evaluation unit</a>
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+    <script type="application/json" id="keep-data">
+      {"revision": "52cb829c7a2efb2d659285c4b1768d191d97f8d2", "sha256": "609f904f4b6ae32129388da89d036e00bac511ad94223d2be1e58fc2b45b55cd", "matched": 162, "bounds": [15, 60, 240], "models": {"GPT-4o (Inspect)": {"bins": [{"tasks": 106, "successes": 479, "runs": 556, "equalTaskSuccess": 0.8207547169811321}, {"tasks": 29, "successes": 29, "runs": 116, "equalTaskSuccess": 0.25}, {"tasks": 12, "successes": 6, "runs": 48, "equalTaskSuccess": 0.125}, {"tasks": 15, "successes": 1, "runs": 60, "equalTaskSuccess": 0.016666666666666666}], "curve": {"intercept": 1.8597071132393137, "slope": -0.61264750811311}}, "Claude 3.7 Sonnet (Inspect)": {"bins": [{"tasks": 106, "successes": 527, "runs": 556, "equalTaskSuccess": 0.9355345911949685}, {"tasks": 29, "successes": 88, "runs": 115, "equalTaskSuccess": 0.7672413793103449}, {"tasks": 12, "successes": 21, "runs": 47, "equalTaskSuccess": 0.4375}, {"tasks": 15, "successes": 6, "runs": 58, "equalTaskSuccess": 0.1}], "curve": {"intercept": 3.336617636907756, "slope": -0.5331495387407156}}}}
+    </script>
+    <script type="module" src="sunadokei.mjs"></script>
+  </body>
+</html>

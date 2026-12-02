@@ -571,3 +571,12 @@
 .arrival-order-card .three-out { display:none; }
 .arrival-order-card #today-three:checked ~ .three-out { display:block; }
 .arrival-order-card #today-three:checked ~ .two-out { display:none; }
+#first-agent-lab { border-block:1px solid #c9ba98; padding-block:.65rem; }
+#first-agent-lab h3 { margin:0 0 .45rem; }
+#first-agent-lab label { display:block; font-weight:650; }
+#first-agent-lab select { display:block; max-width:100%; padding:.4rem; font:inherit; }
+#first-agent-run { padding:.45rem .7rem; border:1px solid #365843; border-radius:.45rem; background:#285641; color:#fffced; font:inherit; cursor:pointer; }
+#first-agent-trace { margin:.5rem 0; padding-left:1.7rem; font-size:.92rem; }
+#first-agent-trace li { padding:.14rem 0 .14rem .2rem; }
+#first-agent-trace li::marker { color:#345441; font-weight:bold; }
+#first-agent-result { font-weight:650; }

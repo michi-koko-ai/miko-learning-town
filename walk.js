@@ -569,6 +569,10 @@
       )
       .join('') + '<a href="journey.html">Explore the full game trail</a>';
   function arriveFromUrl() {
+    if (location.hash === '#first-agent-parts') {
+      jump('playhouse.html#bakery', 'Koko is waiting at the bakery bell.');
+      return;
+    }
     let path = '';
     try {
       path = decodeURIComponent(location.hash.replace(/^#at\//, ''));
