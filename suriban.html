@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#312e4d" />
+    <title>Suriban Print Shop · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Catch a carbon-copy tanuki with Michi and Koko. Trace a perfect agent score to its tickets, run three workshops and build an honest exam for a new shop."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="suriban.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=137"></script>
+    <script defer src="school-brief.js?v=130b"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="suriban.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#press">Skip to the press</a>
+    <header>
+      <nav>
+        <a href="walk.html">🐾 Bakery Lane</a
+        ><a data-study-return href="school.html#unit/route-07"
+          >Evaluation course</a
+        ><a href="field-note-137.html">Field letter</a>
+      </nav>
+    </header>
+    <main id="shop">
+      <section class="poster">
+        <img
+          src="assets/suriban-shop.webp"
+          width="1080"
+          height="720"
+          alt="Michi and Koko hold paper tickets up to the light while a folded tanuki hides at their print counter."
+        />
+        <div>
+          <p class="district">Festival ticket office</p>
+          <h1>Suriban <br />Print Shop</h1>
+          <p>
+            <strong
+              >Koko’s clerk got every rehearsal ticket right. Can it handle
+              tomorrow’s customers?</strong
+            >
+          </p>
+          <p>
+            <b>You’ll learn</b> how copied tickets inflate an agent’s test score
+            and how to choose a fair test for the places it will work.
+          </p>
+          <a class="start" href="#press">Lift the first print ↓</a>
+        </div>
+      </section>
+      <section class="bench" id="press">
+        <div class="rail"><i></i><i></i><i></i></div>
+        <div class="counter">
+          <p id="shift" class="district">Apprentice shift</p>
+          <h2 id="mission" tabindex="-1">Catch the carbon copies</h2>
+          <p id="goal">
+            Hold each print against the rehearsal book. Sort by the underlying
+            order and shop.
+          </p>
+          <div id="scene"></div>
+          <p id="feedback" role="status" aria-live="polite"></p>
+          <div id="next"></div>
+          <noscript
+            >Enable JavaScript to work the press. The example and course links
+            below are available to read.</noscript
+          >
+        </div>
+      </section>
+      <section class="guide">
+        <h2>Where the score comes from</h2>
+        <ol class="flow">
+          <li><b>Demonstrations</b>Plum reservation → ring the bell seal.</li>
+          <li>
+            <b>Fit a clerk</b>Remember an order, learn a shop’s seals, or read
+            the live controls.
+          </li>
+          <li>
+            <b>Choose the exam</b>Same order, new order at Plum, or new order at
+            Fuji?
+          </li>
+          <li>
+            <b>Inspect the ledger</b>One requested reservation should leave one
+            booking.
+          </li>
+        </ol>
+        <p>
+          For a customer-support agent, two messages from one booking can
+          describe the same case. Keeping a booking’s copies on one side of the
+          split tests fresh orders. Holding out a whole merchant asks a harder
+          question about moving the agent to another shop.
+        </p>
+        <details>
+          <summary>Courses, research and the runnable experiment</summary>
+          <p>
+            The cats collect four demonstrations. The ticket file and shop
+            handbook are lookup policies fitted from those demonstrations. The
+            third clerk reads the current counter’s action labels. All three
+            operate on simulated shop ledgers.
+          </p>
+          <p>
+            <a href="https://osu-nlp-group.github.io/Mind2Web/"
+              >Mind2Web research project</a
+            >
+            ·
+            <a href="https://aclanthology.org/2022.acl-long.577/"
+              >Lee et al. on train–test overlap</a
+            >
+            ·
+            <a
+              href="https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data"
+              >Grouped cross-validation guide</a
+            >
+            ·
+            <a href="field-note-137.html"
+              >Course assignments and worked example</a
+            >.
+          </p>
+          <p>
+            <a href="examples/suriban.mjs" download
+              >Download the ticket experiment</a
+            >. Run <code>node suriban.mjs</code> to score all three clerks on
+            all three shifts. Add <code>--folds</code> to replay the grouped
+            cross-validation experiment.
+          </p>
+        </details>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>
