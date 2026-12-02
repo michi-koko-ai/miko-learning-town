@@ -5480,6 +5480,8 @@ const TownTrail = (() => {
       ['Evaluation', 'Harnesses'], 'suriban.html#shop', () => raw('miko-suriban-v1')?.earned === true);
     add('Koko’s Potting Bench', 'Design the environment, read its sensors and test what an agent changes', 'Bell Bakery', 0,
       ['Foundations', 'Evaluation'], 'potting.html#bench', () => raw('miko-potting-bench-v1')?.earned === true);
+    add('Tenbin Bell Kitchens', 'Route agent inference requests using paired choices and queue feedback', 'Cloudberry Balloon Port', 3,
+      ['Serving', 'Evaluation'], 'tenbin.html#kitchens', () => raw('miko-tenbin-v1')?.badge === true);
     add('Suzuri Ink Loft', 'Project a branch of a Pi session and compact the evidence for its next turn', 'Bell Bakery', 0,
       ['Memory', 'Harnesses'], 'suzuri.html#loft', () => raw('miko-suzuri-v1')?.seals?.[3] === true);
     add('Yamabiko Moon Bakery', 'Trace runtime interrupts, stable reply order and replay-safe tool receipts', 'Bell Bakery', 0,

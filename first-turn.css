@@ -354,3 +354,13 @@ button:disabled {
     transition: none;
   }
 }
+
+.cutaway { margin:.8rem 0; padding:.55rem .7rem; border:1px solid #a3b7a4; border-radius:.55rem; }
+.cutaway summary,.cutaway label { cursor:pointer; }
+.cutaway summary { font-weight:750; }
+.cutaway ol { padding-left:1.4rem; }
+.cutaway li { margin:.35rem 0; }
+.cutaway label,.cutaway output { display:block; }
+.cutaway fieldset { border:1px solid #a3b7a4; min-width:0; }
+.cutaway output { padding:.55rem; margin-top:.5rem; color:#1c4338; background:#ecf3df; border-radius:.4rem; }
+.cover .cutaway a { color:#fff3b9; }
