@@ -9,7 +9,8 @@
       .replaceAll('<', '&lt;')
       .replaceAll('>', '&gt;')
       .replaceAll('"', '&quot;');
-  const requested = new URLSearchParams(location.search).get('study');
+  const entry = new URLSearchParams(location.search);
+  const requested = entry.get('study');
   function unitFor(key) {
     const route = data.routes[requested];
     return route?.stops?.includes(key) || route?.labs?.includes(key) ? requested : data.units[key];
@@ -18,20 +19,33 @@
     const u = unitFor(key);
     return u ? 'school.html#unit/' + u : 'school.html#path';
   }
+  function courseStep(key) {
+    const route = data.routes[requested];
+    const at = route?.stops?.indexOf(key) ?? -1;
+    if (at < 0) return null;
+    const next = route.stops[at + 1];
+    if (!next) return { href: guideHref(key), label: 'Review this unit · ' + route.title, review: true };
+    const dest = new URL(next, location.href);
+    dest.searchParams.set('study', requested);
+    if (entry.has('street')) dest.searchParams.set('street', next);
+    for (const ticket of ['course','tram','commission']) {
+      if (entry.get(ticket)) dest.searchParams.set(ticket, entry.get(ticket));
+    }
+    return { href: dest.pathname.split('/').pop() + dest.search + dest.hash,
+      label: 'Next lesson · ' + data.lessons[next].name };
+  }
   function lessonNav(key) {
     const u = unitFor(key),
       r = data.routes[u];
     if (!r) return '<p><a href="school.html#path">See the full learning path</a></p>';
-    const i = r.stops.indexOf(key),
-      n = i >= 0 ? r.stops[i + 1] : null;
-    const next = n ? n.replace('#', '?study=' + u + '#') : null;
+    const next = courseStep(key);
     return (
       '<div class="brief-nav"><a href="' +
       guideHref(key) +
       '">Study unit · ' +
       esc(r.title) +
       '</a>' +
-      (requested === u && next ? ' · <a href="' + next + '">Next practice →</a>' : '') +
+      (next && !next.review ? ' · <a href="' + esc(next.href) + '">Next practice →</a>' : '') +
       '</div>'
     );
   }
@@ -102,7 +116,7 @@
       document.querySelector('.first-cta').textContent = 'Continue building your first agent →';
     }
   }
-  window.SchoolBrief = { door, arrival };
+  window.SchoolBrief = { door, arrival, courseStep };
   const workbench = document.getElementById('agent-components');
   if (workbench) {
     const previous = workbench.contains(document.activeElement) ? document.activeElement : null;
