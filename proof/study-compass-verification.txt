@@ -6,3 +6,9 @@ PASS all 78 canonical core stops in order, directly compared with src/school/pat
 proof/study-compass.cjs, desktop 1120 × 820 and touch 375 × 812
 PASS local town button led to Script or scout? and a worked example. A wrong answer kept the stamp count at zero. Completing both existing rounds in the real game advanced the existing town passport to one and recommended The missing ferry bell. Returning preserved the old physical door until the learner chose to walk on. Reload, four stage selectors, the school roadmap link, matching unit and course reading, study-unit query and field-letter diagram worked. A recoverable fetch failure retried successfully. Changing from an active bun delivery to the compass paused the quest and kept the saved bun order.
 PASS local regression playthroughs for first look, school, streets, Clockwork Till, Bellflower Bun Run and Wind-up Geta Dungeon. The public town continues to have 295 mapped lesson entrances. Visual review covered five desktop and five phone screenshots and a 19.40-second H.264 recording at 1120 × 820.
+
+Public acceptance · https://michi-koko-ai.github.io/miko-learning-town/
+GitHub Pages reported built for c8f586c81ef33f65d8900ea15f0094bb32e43eeb. All 11 changed hosted files matched the SHA-256 of the tested source release c5f28bb624d2f9e432e103110483b3e0679249ce.
+PASS hosted study-compass.cjs at desktop and phone sizes. A fresh passport advanced only after the player completed both rounds. The school, first-look, streets, Bellflower, Clockwork Till and Wind-up Geta browser checks passed against the public site.
+PASS visited all 295 exact public destinations and checked their study-unit links, worked examples and return tickets.
+PASS hosted tram.cjs. All 104 game pages retained a working return ticket. The player rode four stations, resumed a half-finished trip and dispatched a passenger by touch.
