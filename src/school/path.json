@@ -3305,6 +3305,24 @@
       "type": "research paper",
       "url": "https://proceedings.mlr.press/v15/ross11a.html",
       "learn": "Trace how one wrong action changes the situations that appear on later turns."
+    },
+    "komon_qbc": {
+      "title": "Query by committee · Seung, Opper and Sompolinsky",
+      "type": "research paper",
+      "url": "https://collaborate.princeton.edu/en/publications/query-by-committee/",
+      "learn": "Choose an example that separates candidate routing rules."
+    },
+    "komon_cmu": {
+      "title": "CMU Machine Learning · Active Learning with Burr Settles",
+      "type": "course lecture",
+      "url": "https://www.cs.cmu.edu/~tom/10701_sp11/lectures.shtml",
+      "learn": "Find the April 19 lecture and compare uncertainty sampling with committee disagreement."
+    },
+    "komon_testing": {
+      "title": "Active Testing · Kossen and colleagues",
+      "type": "research paper",
+      "url": "https://proceedings.mlr.press/v139/kossen21a.html",
+      "learn": "Explain why the cases selected to teach a router do not by themselves establish its accuracy on future traffic."
     }
   },
   "units": [
@@ -4674,7 +4692,10 @@
         "awase_checklist",
         "awase_talk",
         "awase_contrast",
-        "dojo_ross"
+        "dojo_ross",
+        "komon_qbc",
+        "komon_testing",
+        "komon_cmu"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -4800,6 +4821,11 @@
           "url": "ferry-dojo.html#school",
           "title": "Teach a ferry apprentice from demonstrations and repair its notebook",
           "primary": false
+        },
+        {
+          "url": "komon.html#house",
+          "title": "Spend three teaching stamps at Komon Sorting House",
+          "primary": true
         }
       ],
       "question": "How can you tell whether a change really helped?",
@@ -4834,6 +4860,10 @@
           {
             "url": "awase.html#counter",
             "title": "Change one ticket and test what the booking agent actually did"
+          },
+          {
+            "url": "komon.html#house",
+            "title": "Teach and evaluate a dispatch agent in three stamps"
           }
         ]
       }
@@ -5041,6 +5071,11 @@
           "url": "mizuhiki.html#house",
           "title": "Join the right guests’ worker results at Mizuhiki Knot House",
           "primary": true
+        },
+        {
+          "url": "komon.html#house",
+          "title": "Spend three teaching stamps at Komon Sorting House",
+          "primary": false
         }
       ],
       "reading": {
@@ -5831,7 +5866,8 @@
         "madoromi_reset",
         "madoromi_td",
         "dojo_bc",
-        "dojo_ross"
+        "dojo_ross",
+        "komon_qbc"
       ],
       "labs": [
         {
@@ -5916,6 +5952,11 @@
         {
           "url": "ferry-dojo.html#school",
           "title": "Teach a ferry apprentice from demonstrations and repair its notebook",
+          "primary": false
+        },
+        {
+          "url": "komon.html#house",
+          "title": "Spend three teaching stamps at Komon Sorting House",
           "primary": false
         }
       ],

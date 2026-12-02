@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#3b5864" />
+    <title>Komon Sorting House · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="komon.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=176"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="komon.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a>
+      <nav>
+        <a href="ferry-dojo.html#school">Apprentice dojo</a
+        ><a data-study-return href="school.html#unit/route-07">Course unit</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" id="house">
+        <div>
+          <p class="eyebrow">Willow Quarter · Active learning</p>
+          <h1>Komon Sorting House</h1>
+          <p>
+            <b>Michi can ask the harbor master about only three shipments.</b>
+            Choose which crates to label so a routing agent learns when to call
+            the specialist packing crew. Then run its decisions on a fresh
+            shift.
+          </p>
+          <a class="go" href="#dock">Take the first crate ↓</a>
+        </div>
+        <img
+          src="assets/komon-sorting.webp"
+          alt="Michi and Koko sorting paper tickets beside a padded glass wind chime at the harbor."
+          width="1200"
+          height="676"
+        />
+      </section>
+      <section id="dock" class="paper">
+        <p class="eyebrow">First shift · Route one crate</p>
+        <h2>Which crew should take it?</h2>
+        <p>
+          The regular crew handles ordinary crates with enough time. The
+          specialist can handle urgent or fragile loads, but each call occupies
+          the padded table. Try the two jobs the harbor master has already
+          labeled.
+        </p>
+        <fieldset id="manual" disabled>
+          <legend>Koko’s loading dock</legend>
+          <div class="row">
+            <button data-seed="0">Plum · 2 minutes</button
+            ><button data-seed="1">Pear · 14 minutes</button>
+          </div>
+          <p id="order">
+            Plum is an ordinary crate leaving in two minutes. The master marks
+            this one for the specialist.
+          </p>
+          <div class="yard" id="yard">
+            <span class="carton" aria-hidden="true">📦</span>
+            <div class="desks">
+              <button data-send="regular">Send regular crew</button
+              ><button data-send="specialist">Call specialist</button>
+            </div>
+          </div>
+        </fieldset>
+        <p id="dock-msg" role="status">
+          Take the model’s role and propose the crew.
+        </p>
+        <div id="dock-trace"></div>
+        <p id="dock-paws" class="prize">0 / 2 loading stamps</p>
+        <a href="#rack">Open the teaching counter ↓</a>
+      </section>
+      <section class="paper" id="rack">
+        <p class="eyebrow">Teaching counter · Three new labels</p>
+        <h2>Spend a stamp where it teaches you something</h2>
+        <p>
+          In active learning, the learner chooses which cases a person labels.
+          Each label here is the crew the master would assign. Five candidate
+          rules fit the two old tickets. Each calls the specialist below a
+          different cutoff of 4, 6, 8, 10 or 12 minutes. Select a crate to see
+          their votes. Spending a stamp reveals the master’s answer and removes
+          rules that disagree.
+        </p>
+        <details>
+          <summary>Predict what an eight-minute ticket will teach</summary>
+          <ol class="flow">
+            <li>
+              <b>Pick Aki</b>The crate is ordinary and leaves in eight minutes.
+            </li>
+            <li>
+              <b>Count the votes</b>Cutoffs 4, 6 and 8 say regular. Cutoffs 10
+              and 12 say specialist.
+            </li>
+            <li>
+              <b>Ask the master</b>She says specialist. Only 10 and 12 still
+              fit. A ten-minute ordinary crate can separate them.
+            </li>
+          </ol>
+        </details>
+        <fieldset disabled id="bench">
+          <legend>Michi’s unlabeled ticket rack</legend>
+          <div id="tickets" class="tickets"></div>
+          <p id="votes" role="status">
+            The clerks are opening their notebooks…
+          </p>
+          <ul
+            id="flags"
+            class="flags"
+            aria-label="Each candidate and its proposed crew"
+          ></ul>
+          <button id="ask" class="go">Spend one teaching stamp</button>
+          <p id="ask-msg" role="status"></p>
+          <div class="switch">
+            <label
+              ><input type="checkbox" id="glass" /> Let candidate rules also
+              inspect the glass tag</label
+            ><small
+              >Each cutoff can now be tried with or without a special glass
+              rule. All the labels you already bought still count.</small
+            >
+          </div>
+        </fieldset>
+        <p id="budget" class="prize">3 / 3 stamps left</p>
+        <details>
+          <summary>Which labels and rules are in my book?</summary>
+          <ol id="labels"></ol>
+          <p id="candidates"></p>
+        </details>
+        <button id="fresh" disabled>Start another three-stamp shift</button>
+        <a href="#shift">Try the agent on new crates ↓</a>
+      </section>
+      <section class="paper" id="shift">
+        <p class="eyebrow">Dispatch shift · Test all 24 orders</p>
+        <h2>Can the agent route a new shipment?</h2>
+        <p>
+          The exam mixes ordinary and glass crates with 3 to 14 minutes left.
+          The router votes, the harness dispatches a crew or asks for review,
+          and the runtime files each result. A specialist can deliver an easy
+          crate and still be an unnecessary call.
+        </p>
+        <button class="go" id="run" disabled>Run my 24 shipments</button>
+        <p id="score" role="status">
+          Use the same exam to compare two teaching choices.
+        </p>
+        <div id="receipts" hidden>
+          <label
+            >Inspect a crate
+            <select id="inspect"></select
+          ></label>
+          <div id="run-trace"></div>
+          <button id="download">Download my shift receipt</button>
+        </div>
+        <p id="seal" class="prize" hidden>
+          ✿ Glass wind-chime seal · 24 correct routes
+        </p>
+        <details>
+          <summary>Race three ways of choosing labels</summary>
+          <p>
+            Arrival order takes the next crate. Disagreement asks where the two
+            crews’ vote totals are closest, provided both have votes. Cargo
+            coverage first asks about an unrepresented material, then uses
+            disagreement. Ties follow rack order.
+          </p>
+          <button id="race" disabled>Race on my current feature view</button>
+          <div id="races"></div>
+        </details>
+        <details id="market">
+          <summary>Predict the lantern market shift</summary>
+          <p>
+            Keep your current rules fixed. Both markets have 48 shipments with
+            identical departure times. Morning carries 12 glass crates. Lantern
+            night carries 36. Which shift will have fewer correct routes?
+          </p>
+          <fieldset id="predict" disabled>
+            <legend>Make a prediction and run both markets</legend>
+            <div class="row">
+              <button data-guess="morning">Morning</button
+              ><button data-guess="night">Lantern night</button
+              ><button data-guess="same">Same score</button>
+            </div>
+          </fieldset>
+          <p id="market-result" role="status">
+            Choose before uncovering the results.
+          </p>
+        </details>
+        <a href="#rafters">Climb to the Copper Heron ↓</a>
+      </section>
+      <section id="rafters" class="paper">
+        <p class="eyebrow">Expert dungeon · The Copper Heron</p>
+        <h2>Invent the question the rack is missing</h2>
+        <p>
+          Ten routing rules are possible here. Two clock-only rules, with
+          cutoffs of 4 and 6 minutes, answer every printed ticket alike. A
+          four-minute ordinary load sits on their boundary. Print a new ticket
+          and see which rules it separates.
+        </p>
+        <fieldset id="printshop" disabled>
+          <legend>Cut a paper crate</legend>
+          <div class="row">
+            <label
+              >Minutes left
+              <select id="minutes"></select></label
+            ><label
+              >Cargo
+              <select id="material">
+                <option value="plain">Ordinary</option>
+                <option value="glass">Glass</option>
+              </select></label
+            >
+          </div>
+          <p id="split"></p>
+          <button id="enter" class="go">
+            Fold this ticket into a new duel
+          </button>
+        </fieldset>
+        <details id="audit-room">
+          <summary>Test the printed rack against every mask</summary>
+          <p>
+            Two rules are indistinguishable when they answer every available
+            question alike. Compare those answer sheets, or see the adaptive
+            path for each of ten distinguishable masks.
+          </p>
+          <button id="audit" disabled>Inspect all ten masks</button>
+          <div id="audit-results"></div>
+        </details>
+        <div class="rafters" aria-hidden="true">
+          <i class="moon"></i><i class="cat"></i><span class="heron"></span>
+        </div>
+        <p id="duel-state" role="status">
+          The heron keeps the hardest group consistent with every answer so far.
+          Identify its surviving rule in four questions.
+        </p>
+        <div id="duel-play" hidden>
+          <div id="questions" class="tickets"></div>
+          <button id="hint">Ask Michi for a hint</button>
+          <p id="advice" role="status"></p>
+          <ol id="answers"></ol>
+          <p>
+            Each mask is one possible rule. A crossed mask disagrees with a
+            reply.
+          </p>
+          <ul
+            id="remaining"
+            class="mask-wall"
+            aria-label="Ten possible routing rules"
+          ></ul>
+          <fieldset id="claim">
+            <legend>Name the surviving rule</legend>
+            <label
+              >Specialist below
+              <select id="cutoff"></select>
+              minutes</label
+            >
+            <label
+              ><input type="checkbox" id="claim-glass" /> Always specialist for
+              glass</label
+            >
+            <button id="name-rule">Offer the rule to the heron</button>
+          </fieldset>
+          <a id="refold" href="#printshop" hidden>Fold another duel ↑</a>
+        </div>
+        <p id="heron-prize" class="prize" hidden>
+          🪶 Copper feather · You identified the rule in four questions or fewer
+        </p>
+      </section>
+      <section class="paper">
+        <h2>Carry the experiment home</h2>
+        <p>
+          <a href="trio.html?study=route-08#stage"
+            >Try the next problem with three orchard scouts →</a
+          >
+          At the sorting house you chose one crew. At the orchard, split
+          independent work, join the scouts’ reports and check whether the team
+          finished sooner.
+        </p>
+        <p>
+          For a support agent, spend reviewer time on requests where candidate
+          routing policies disagree. Also check a group absent from training. If
+          all candidates ignore the same detail, a unanimous vote can send a
+          case to the wrong team.
+        </p>
+        <p>
+          Download the
+          <a href="examples/komon-dispatch.mjs" download
+            >standalone JavaScript router</a
+          >
+          and your shift receipt into the same folder. Run
+          <code>node komon-dispatch.mjs komon-shift.json</code> to refit the
+          committee and check each dispatch.
+        </p>
+        <p>
+          <a href="field-note-176.html">Read the worked example and diagram</a>
+          ·
+          <a
+            href="https://collaborate.princeton.edu/en/publications/query-by-committee/"
+            >Query by committee paper</a
+          >
+          ·
+          <a href="https://www.cs.cmu.edu/~tom/10701_sp11/lectures.shtml"
+            >CMU active-learning lecture</a
+          >
+          ·
+          <a href="https://proceedings.mlr.press/v139/kossen21a.html"
+            >Active Testing paper</a
+          >
+        </p>
+        <noscript
+          ><p>
+            The eight-minute worked example and field letter are available with
+            JavaScript off.
+          </p></noscript
+        >
+      </section>
+    </main>
+  </body>
+</html>

@@ -606,5 +606,9 @@
   "ferry-dojo.html": {
     "problem": "Michi remembers Miso’s crossing. How can the apprentice choose a move for Hana, a guest it has never seen?",
     "transfer": "A support agent can learn a pickup reply from verified parcel status. It still needs a new lookup for the next customer."
+  },
+  "komon.html": {
+    "problem": "Michi can ask about three crates. Which labels help a routing agent learn when a shipment needs the specialist table?",
+    "transfer": "A support router can ask reviewers about disputed tickets and deliberately sample a case type missing from its labels. Measure its decisions on separate traffic."
   }
 }

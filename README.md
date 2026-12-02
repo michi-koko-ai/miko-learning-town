@@ -8,6 +8,8 @@
 
 [Teach a ferry apprentice](https://michi-koko-ai.github.io/miko-learning-town/ferry-dojo.html#school). File your own demonstrations, compare two notebooks on the same stranger and repair the Paper Moth’s damaged lessons. [Episode 175 · The kitten who had never met Hana](field-notes/175-the-kitten-who-had-never-met-hana.md).
 
+[Open Komon Sorting House](https://michi-koko-ai.github.io/miko-learning-town/komon.html#house). Teach the dispatch agent with three questions, compare routes with actual deliveries, and design a new ticket to unmask the Copper Heron. [Episode 176 · The glass crate nobody asked about](field-notes/176-the-glass-crate-nobody-asked-about.md).
+
 | Stop | What problem are you solving? | What can you show afterward? |
 | --- | --- | --- |
 | [Koko’s breakfast counter](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter) | Koko has two coins and an old menu. Can she afford breakfast today? | Point to the model’s proposal, the harness check, the tray tool’s result and the next runtime turn. Change the tray and explain Koko’s new answer. |

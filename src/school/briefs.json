@@ -3200,5 +3200,15 @@
     "mechanism": "File your moves, compare two ways of grouping examples, then repair a damaged teaching book and replay the crossings.",
     "example": "Miso and Hana both see an open two-coin ferry. A group keyed by the observed slip can reuse Miso’s boarding move for Hana.",
     "transfer": "A support agent can learn a pickup reply from verified parcel status. It still needs a new lookup for the next customer."
+  },
+  "komon.html#house": {
+    "name": "Komon Sorting House",
+    "area": "Willow Quarter",
+    "level": 1,
+    "goal": "Use a limited label budget to teach a routing agent and test what its available features can explain.",
+    "problem": "Michi can ask about three crates. Which labels help a routing agent learn when a shipment needs the specialist table?",
+    "mechanism": "Pick teaching tickets, inspect committee votes, run a separate 24-crate exam and invent a question that separates two indistinguishable rules.",
+    "example": "An eight-minute ordinary crate splits five rules three to two. Asking the master eliminates three rules. A fourteen-minute glass crate exposes a missing feature.",
+    "transfer": "A support router can ask reviewers about disputed tickets and deliberately sample a case type missing from its labels. Measure its decisions on separate traffic."
   }
 }

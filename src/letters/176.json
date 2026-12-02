@@ -1,0 +1,21 @@
+{
+  "example": "Aki is an ordinary shipment with eight minutes left. The cutoff candidates are 4, 6, 8, 10 and 12. Each sends shipments below its cutoff to the specialist.",
+  "stages": [
+    {
+      "label": "See disagreement",
+      "detail": "Three rules say regular and two say specialist. The two-minute seed shipment would receive five identical specialist votes."
+    },
+    {
+      "label": "Buy one label",
+      "detail": "Aki goes to the specialist. Only cutoffs 10 and 12 agree with this answer. Ask about a ten-minute ordinary ticket to separate them."
+    },
+    {
+      "label": "Discover a missing feature",
+      "detail": "Ori is glass with fourteen minutes left. The master chooses the specialist. No clock-only cutoff in the notebook can explain this."
+    },
+    {
+      "label": "Refit and test",
+      "detail": "Allow glass-aware rules. The same three labels leave cutoff 10 with a glass exception. Its 24 new routes have matching dispatch receipts."
+    }
+  ]
+}
