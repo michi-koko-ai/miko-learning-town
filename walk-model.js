@@ -53,6 +53,7 @@ const WalkTown = (() => {
     'playhouse.html#bakery': 'The agent loop',
     'playhouse.html#tea': 'Context packing',
     'playhouse.html#post': 'Agent dependencies',
+    'midway.html#moonclock': 'Open and closed workloads',
     'midway.html#pond/1': 'Memory updates',
     'midway.html#pond/2': 'Episodic recall',
     'midway.html#pond/3': 'Abstaining on missing evidence',
