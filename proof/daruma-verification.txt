@@ -7,3 +7,5 @@ node proof/daruma.cjs captured seven screenshots on desktop and seven on phone, 
 The practice split has 32 records per class. After training the second shift without replay, correct counts were 1, 0, 32 and 31. Training with zero B, zero C, one B and one D gave 32, 31, 32 and 31. On the separate test writers the selected learner scored 176/178, 158/182, 170/177 and 173/183.
 
 Local regressions passed proof/first-look.cjs, proof/streets.cjs, proof/school.cjs and proof/tram.cjs with --live. They covered Bakery Lane, all four first-role definitions, 293 map entries, 103 tram destinations, the six-floor dungeon, 78 core stops in 13 units and the 113-letter series. Data attribution, license, original ImageGen prompt, program and course references accompany the release.
+
+GitHub Pages built 20fa69768462bf112981bbb67f2b838a5b77c72f. All 20 changed public site files matched their local SHA-256. Both hosted dojo runs reproduced the downloaded experiment, all school and street regressions passed, all 103 tram pages had their return control, and all 293 public lesson destinations opened with their study links and worked examples.
