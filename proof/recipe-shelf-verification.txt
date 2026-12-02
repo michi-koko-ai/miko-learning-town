@@ -13,3 +13,7 @@ Reviewed the desktop and phone room screenshots and the playthrough contact shee
 
 Teaching assumptions
 The simulator supplies a trusted edition notice and counts authoritative ledger reads. Its comparisons use exact counters and a two-slot cache. The source letter distinguishes these rules from TinyLFU and Caffeine’s production policies.
+
+Public release
+Source 1e3628e65f6fda51f738f7c4f71de74ebfa6fd8e and Pages f276311c22f1606a344cf170e8e597d1e83bcd40 were pushed atomically. GitHub reported the Pages build as built. All 19 changed site files served by Pages matched their tested SHA-256 hashes.
+The desktop and touch recipe game, prior café counters and beginner school playthrough passed against GitHub Pages. A separate Chromium sweep checked all 301 published lesson destinations, their study-unit links, worked examples and street return tickets. Every destination passed with zero first-party HTTP or browser errors on its successful visit.
