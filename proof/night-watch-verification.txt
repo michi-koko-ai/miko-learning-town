@@ -18,3 +18,11 @@ Reproduce from the repository root with python3 -m http.server 8329 --directory 
 
 Slow-load regression
 The initial hosted tour of Tegami timed out on Koko’s first hint. Holding its imported module reproduced a visible, enabled button that discarded the first keypress. The hint now mounts with its handler, and the signal box exposes its bell after its dispatcher starts. Both games use a versioned module URL. node proof/tegami-loading.cjs delayed each import on desktop and phone and confirmed the first available keypress or tap was answered. Both full games then passed locally.
+
+Public acceptance · 2026-12-02
+Signal Box source 6c16dbabefd2702cb608f3c1c583410da758d4d6
+Source including the slow-load repair 68ce093c00878f4f589b110c920fef90dc31b36a
+GitHub Pages build 6563f9c96d056040092f989ba58b2f617746504b reported built. Each of the 22 changed public files matched the tested local SHA-256.
+All twelve hosted browser suites passed. Night Watch and Tegami accepted the first available keyboard press and touch with imports intentionally delayed. Their complete desktop and phone playthroughs and actual downloaded checkers passed. Bakery breakfast, first look, first turn, parcel desk, school, streets, planner and cavern scenarios passed. The door survey visited 331 destinations and verified their problem, mechanism, worked example, course link and street-return ticket. One request for the Bento Workshop image returned HTTP 503 on the first visit. Its automatic repeat loaded the image and passed.
+Public game https://michi-koko-ai.github.io/miko-learning-town/night-watch.html#shift
+Research letter https://michi-koko-ai.github.io/miko-learning-town/field-note-159.html
