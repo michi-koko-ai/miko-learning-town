@@ -5472,6 +5472,8 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Mizuhiki Knot House', 'Agent result joins, case identity and workflow soundness', 'Canal Works', 2,
+      ['Harnesses', 'Planning'], 'mizuhiki.html#house', () => raw('miko-mizuhiki-v1')?.audits?.length === 4);
     add('Naruko Bell Forge', 'Agent handoffs, nested run checks and turn limits', 'Willow Quarter', 1,
       ['Harnesses', 'Planning'], 'naruko.html#forge', () => raw('miko-naruko-v1')?.cases?.length === 4);
     add('Tsuzuri Scroll Bindery', 'A trained model, a pantry tool and assistant-only supervision', 'Bakery Lane', 0,

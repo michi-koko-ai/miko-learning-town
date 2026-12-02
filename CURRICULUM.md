@@ -2,6 +2,8 @@
 
 Start at [Koko’s Breakfast Counter](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter). Build one agent to answer from fresh stock. Change the guest and tray, then pick a model, workflow or agent for three other jobs. Each unit in the [course map](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) names the problem, skill, game and graduation check. [Research and course sequence](field-notes/157-two-coins-at-the-bakery.md).
 
+[Wrap two guest orders at Mizuhiki Knot House](https://michi-koko-ai.github.io/miko-learning-town/mizuhiki.html#house). Match worker results by guest, untangle two broken release rules and test four real LangGraph shifts. [Illustrated letter, paper and video course](field-notes/165-two-guests-one-knot.md).
+
 [Cast a festival bell at Naruko Bell Forge](https://michi-koko-ai.github.io/miko-learning-town/naruko.html#forge). Pass Michi’s baton or give Koko a nested ticket, restore the run stamps and see whether a two-turn team can sign for a bell it already made. [Field letter, SDK captures and multi-agent course](field-notes/164-one-bell-two-tickets.md).
 
 [Run the loom at Tsuzuri Scroll Bindery](https://michi-koko-ai.github.io/miko-learning-town/tsuzuri.html#bindery). Run a trained model against two pantry shelves, stitch only the assistant’s actions and catch an edition that passes a recorded test but never asks for stock. [Field letter, native trainer and course sources](field-notes/163-the-word-the-pantry-wrote.md).

@@ -3090,5 +3090,15 @@
     "mechanism": "Pass a baton, open a nested work ticket, restore the run and tool stamps, then budget model turns and replay the kiln ledger.",
     "example": "Two shared turns cast K1 and stop before a receipt. With two turns on each ticket, Koko returns a workshop slip and Michi signs the guest’s receipt after four calls.",
     "transfer": "A returns specialist can take a whole case or calculate a refund for a lead. Put the customer-facing check on the run that actually replies and count tool effects separately."
+  },
+  "mizuhiki.html#house": {
+    "name": "Mizuhiki Knot House",
+    "area": "Canal Works",
+    "level": 2,
+    "goal": "Choose when a team may combine two tool results and release a guest order.",
+    "problem": "Michi ties Ume’s cord and Koko writes Sora’s tag. Which guest can take a parcel home?",
+    "mechanism": "Match guest IDs, move work tickets through the loom, repair a stranded or early release and predict the guest receipts in four real runtime configurations.",
+    "example": "Issuing both jobs with separate release edges can send a tag-only receipt and then a complete receipt. Requiring both results sends one complete parcel.",
+    "transfer": "A support coordinator must match eligibility and address results to the same request and check the actual customer-facing receipt."
   }
 }

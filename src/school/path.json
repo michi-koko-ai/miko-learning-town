@@ -3059,6 +3059,30 @@
       "type": "video course",
       "url": "https://www.deeplearning.ai/courses/multi-ai-agent-systems-with-crewai",
       "learn": "Trace the owner of each specialist task in the event-planning crew."
+    },
+    "mizuhiki_sound": {
+      "title": "Soundness of Workflow Nets · van der Aalst et al.",
+      "type": "research paper",
+      "url": "https://www.vdaalst.com/publications/p628.pdf",
+      "learn": "Distinguish completion, proper completion and absence of dead transitions."
+    },
+    "mizuhiki_course": {
+      "title": "Process Mining · Eindhoven University of Technology",
+      "type": "video course",
+      "url": "https://www.coursera.org/learn/process-mining",
+      "learn": "Watch lectures 2.4 and 2.5 and trace a counterexample through a net."
+    },
+    "mizuhiki_snakes": {
+      "title": "First steps with SNAKES · Franck Pommereau",
+      "type": "author tutorial",
+      "url": "https://snakes.ibisc.univ-evry.fr/tutorial/first-steps-with-snakes.html",
+      "learn": "Bind the same guest identifier to both input arcs before packing."
+    },
+    "mizuhiki_edges": {
+      "title": "StateGraph.add_edge · LangChain",
+      "type": "official documentation",
+      "url": "https://reference.langchain.com/python/langgraph/graph/state/StateGraph/add_edge",
+      "learn": "Compare the multi-source edge with two independent release edges."
     }
   },
   "units": [
@@ -4539,7 +4563,11 @@
         "naruko_tools",
         "naruko_hf",
         "naruko_magentic",
-        "naruko_crewai"
+        "naruko_crewai",
+        "mizuhiki_sound",
+        "mizuhiki_course",
+        "mizuhiki_snakes",
+        "mizuhiki_edges"
       ],
       "labs": [
         {
@@ -4624,6 +4652,11 @@
           "url": "naruko.html#forge",
           "title": "Commission a bell across two agent runs at Naruko Bell Forge",
           "primary": true
+        },
+        {
+          "url": "mizuhiki.html#house",
+          "title": "Join the right guests’ worker results at Mizuhiki Knot House",
+          "primary": true
         }
       ],
       "reading": {
@@ -4643,10 +4676,20 @@
         "game": "trio.html#stage",
         "check": "Give each worker a task, join the replies and measure the run.",
         "learn": "to split independent work among agents and check the combined result.",
-        "followup": {
-          "url": "yomichi.html#cavern",
-          "title": "Play the three-floor dungeon · coordinate two cats on one bridge"
-        }
+        "followups": [
+          {
+            "url": "yomichi.html#cavern",
+            "title": "Play the three-floor dungeon · coordinate two cats on one bridge"
+          },
+          {
+            "url": "naruko.html#forge",
+            "title": "Decide who signs the guest’s answer at the bell forge"
+          },
+          {
+            "url": "mizuhiki.html#house",
+            "title": "Decide which worker results belong together at the knot house"
+          }
+        ]
       }
     },
     {
@@ -4833,7 +4876,9 @@
         "night_graphlib",
         "night_pregel",
         "night_blog",
-        "oai_tool_guards"
+        "oai_tool_guards",
+        "mizuhiki_sound",
+        "mizuhiki_edges"
       ],
       "labs": [
         {
@@ -4913,6 +4958,11 @@
         {
           "url": "naruko.html#forge",
           "title": "Commission a bell across two agent runs at Naruko Bell Forge",
+          "primary": false
+        },
+        {
+          "url": "mizuhiki.html#house",
+          "title": "Join the right guests’ worker results at Mizuhiki Knot House",
           "primary": false
         }
       ],

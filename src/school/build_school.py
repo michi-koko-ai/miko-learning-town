@@ -44,13 +44,15 @@ def build_school(script_tags, trail):
             reading = path["sources"][unit["reading"]["source"]]
             title = escape(unit["title"])
             url = escape(unit["id"])
-            followup = pocket.get("followup")
+            followups = pocket.get("followups", [])
+            if pocket.get("followup"):
+                followups = [pocket["followup"], *followups]
             extra = ""
-            if followup:
+            for followup in followups:
                 if followup["url"] not in {lab["url"] for lab in unit.get("labs", [])}:
                     raise ValueError(f"Unknown follow-up lab for {url}")
                 dest = followup["url"].replace("#", "?study=" + unit["id"] + "#", 1)
-                extra = f'<p><a href="{escape(dest)}">{escape(followup["title"])}</a></p>'
+                extra += f'<p><a href="{escape(dest)}">{escape(followup["title"])}</a></p>'
             cards_html.append(
                 f'<li><span class="label">Unit {url[-2:]} · {title}</span><h3>{escape(pocket["case"])}</h3>'
                 f'<p><b>You’ll learn</b> {escape(pocket["learn"])}</p>'

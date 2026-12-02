@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#343957" />
+    <title>Mizuhiki Knot House · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="naruko.css" />
+    <link rel="stylesheet" href="mizuhiki.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script type="module" src="mizuhiki.mjs"></script>
+    <script defer src="school-guides.js?v=165"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a
+        ><a data-study-return href="school.html#unit/route-08">Agent teams</a
+        ><a href="pocket-map.html">Pocket curriculum</a>
+      </nav>
+    </header>
+    <main id="house">
+      <p class="kicker">Canal Works · Evening gift market</p>
+      <h1>Mizuhiki Knot House</h1>
+      <p class="lead">
+        <strong>Learn when an agent team can finish a job.</strong> Michi ties
+        gift cords. Koko writes address tags. Ume’s cord and Sora’s tag are both
+        ready. Is there a parcel you can send?
+      </p>
+      <p class="real-job">
+        <b>At a support desk</b> · Two helpers check a refund and a delivery
+        address. The harness needs both results for the same request before it
+        releases the order.
+      </p>
+      <noscript
+        ><a href="field-note-165.html"
+          >Read the illustrated two-guest lesson.</a
+        >
+        Enable JavaScript to wrap a parcel.</noscript
+      >
+      <div id="game" hidden>
+        <nav class="levels" aria-label="Knot House floors">
+          <button data-floor="0">1 · Match the guests</button
+          ><button data-floor="1">2 · Untangle the loom</button
+          ><button data-floor="2">3 · Run the night shift</button>
+        </nav>
+        <div class="workshop">
+          <div class="stage">
+            <div class="scene">
+              <img
+                src="assets/mizuhiki-knot-house.webp"
+                width="1200"
+                height="800"
+                alt="A smiling paper-cord spirit watches over a canal-side shop. A cord table, calligraphy desk and white parcel stand on tatami mats."
+              /><b id="awards"></b>
+              <div id="token" aria-hidden="true"></div>
+              <span id="flying-knot" aria-hidden="true">✿</span>
+              <span class="cat michi" aria-label="Michi"></span
+              ><span class="cat koko" aria-label="Koko"></span>
+              <button class="spot counter" data-place="cord">
+                <span>Cord table</span></button
+              ><button class="spot furnace" data-place="tag">
+                <span>Tag desk</span></button
+              ><button class="spot packing" data-place="pack">
+                <span>Parcel stand</span>
+              </button>
+            </div>
+            <div class="shelf">
+              <b>Guest shelf</b> <output id="shelf"></output>
+            </div>
+          </div>
+          <section class="ticket">
+            <p class="kicker" id="rank"></p>
+            <h2 id="mission" tabindex="-1"></h2>
+            <p id="job"></p>
+            <div id="controls"></div>
+            <p id="feedback" role="status"></p>
+            <div id="next" class="actions"></div>
+          </section>
+        </div>
+        <section class="paper">
+          <p class="kicker" id="drawing-kind">Work tickets</p>
+          <h2 id="drawing">Where are the pieces?</h2>
+          <div id="diagram"></div>
+        </section>
+        <details class="paper">
+          <summary>How would I build this in an agent harness?</summary>
+          <p>
+            Give every tool request a case ID. Store each returned piece under
+            its case and job name. When a worker finishes, the runtime checks
+            which actions are enabled. The wrapping tool can consume a cord and
+            a tag only when they name the same guest. In this shop a scripted
+            model suggests each visit and you operate the harness.
+          </p>
+          <p>
+            For example, record <code>eligibility(Ume)</code> and
+            <code>address(Sora)</code>. The refund agent still needs
+            <code>address(Ume)</code> before it can finish Ume’s case.
+          </p>
+          <a href="field-note-165.html"
+            >Read the worked examples and original sources →</a
+          >
+        </details>
+        <section class="paper" id="souvenir" hidden>
+          <p class="kicker">Three knots earned</p>
+          <h2>Musubi’s seal trials</h2>
+          <p>
+            Can you catch a seal that sends the wrong guest’s parcel? Can you
+            catch one that withholds a perfectly good parcel? Put pieces on the
+            test tables and inspect the allowed pairs.
+          </p>
+          <div id="seal-game"></div>
+          <p id="seal-status" role="status"></p>
+          <h3>Your plum-blossom parcel</h3>
+          <p>
+            Take home your guest IDs, the two loom repairs and all four night
+            shifts. Replay the ledger with the same libraries used to check the
+            shop.
+          </p>
+          <div class="actions">
+            <button id="save">Save my knot journal</button
+            ><a href="examples/mizuhiki.py" download>Save the Python shop</a
+            ><a href="examples/mizuhiki-native.json" download
+              >Save the native records</a
+            >
+          </div>
+          <p>
+            With Python 3.12, <code>SNAKES==0.9.33</code> and
+            <code>langgraph==1.2.24</code>, run
+            <code>python mizuhiki.py --journal mizuhiki-journal.json</code>.
+          </p>
+        </section>
+      </div>
+      <footer>
+        <a href="field-note-165.html">Michi’s illustrated field letter →</a
+        ><a href="naruko.html#forge">Visit Naruko Bell Forge →</a>
+      </footer>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

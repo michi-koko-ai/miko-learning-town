@@ -1,0 +1,18 @@
+Mizuhiki Knot House · Episode 165 · 2 December 2026
+
+Two guest orders teach a case-aware join. Ume’s cord and Sora’s tag are genuine results from separate workers. The harness preserves both pieces until they can be matched to their own guests. The night shift compares a single all-worker edge and independent release edges with unequal-length branches.
+
+Native experiments
+Python 3.12, SNAKES 0.9.33 and LangGraph 1.2.24. The net engine enabled and fired the actual guest bindings and enumerated the four one-guest workshop nets. The graph runtime executed the issue, thread, tie, address and wrap nodes. Model suggestions are scripted. All experiments run offline.
+python mizuhiki.py --archive fresh.json
+PASS a separate capture matched every byte of the shipped reference file. Four nets expose 27 reachable markings and 29 enabled transitions in total. The two identity rules cover 32 guest-tray comparisons. Four LangGraph runs contain complete superstep histories and exact guest receipts.
+node proof/mizuhiki-engine.mjs
+PASS independent browser model against every native marking, transition, pairing and history. Three harness seals were checked over 16 layouts each. Five altered journals were rejected.
+Both workers with an all-worker join sent exactly one complete parcel. Independent inbound edges sent a tag-only receipt followed by a complete receipt. Sending only the tag worker to the all-worker join returned from LangGraph with zero receipts and one known tag.
+
+Local acceptance
+python3 build.py · python3 proof/quality.py · python3 proof/school-python.py · node proof/school-engine.cjs
+PASS reproducible generated build covering 22 changed public files and the existing curriculum, browser agent and downloadable Python agent. Ruff lint/format, Prettier and Git whitespace checks passed.
+MIZUHIKI_PYTHON=<Python with both pinned libraries> NODE_PATH=<Playwright modules> node proof/mizuhiki.cjs
+PASS 1120×820 keyboard with animation and 375×812 touch with reduced motion. Entered the first bakery lesson, walked into the new house, held a mixed pair, served Sora before Ume, recovered after reload, repaired both faulty looms, explored alternate token markings and recovered a failed book download. The four shift predictions, corrections after a wrong forecast, open shift, and three seal challenges passed. Checked the pocket curriculum, previous forge and regular unit links and returned to the correct street door. No first-party HTTP or browser errors on the successful courses. Downloaded the actual journal, native program and reference archive, then replayed them and rejected a substituted guest ID.
+PASS all sixteen local regression suites, including the 337-destination lesson and return survey without retries. The school exercised four tiers, 13 units and 78 core stops. Eight screenshots and the 19.28-second film are in proof/.

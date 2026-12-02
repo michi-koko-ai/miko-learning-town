@@ -1,0 +1,21 @@
+{
+  "example": "Bring two accurate tool results to the parcel stand. Follow the guest ID before deciding whether the harness may release the order.",
+  "stages": [
+    {
+      "label": "Michi · tie for Ume",
+      "detail": "The cord worker puts a plum guest ticket on a real cord."
+    },
+    {
+      "label": "Koko · write for Sora",
+      "detail": "The tag worker returns a valid address carrying the moon guest ticket."
+    },
+    {
+      "label": "Harness · check both names",
+      "detail": "The waiting pieces belong to different requests. The harness keeps both and waits for a matching result."
+    },
+    {
+      "label": "Guest · collect one parcel",
+      "detail": "Koko writes Ume’s tag. Both Ume pieces are consumed and Sora’s tag stays available for her own order."
+    }
+  ]
+}

@@ -562,5 +562,9 @@
   "naruko.html": {
     "problem": "Michi takes an order and Koko casts one bell. Who can sign the guest’s receipt when the team has two turns per ticket?",
     "transfer": "A returns specialist can take a whole case or calculate a refund for a lead. Put the customer-facing check on the run that actually replies and count tool effects separately."
+  },
+  "mizuhiki.html": {
+    "problem": "Michi ties Ume’s cord and Koko writes Sora’s tag. Which guest can take a parcel home?",
+    "transfer": "A support coordinator must match eligibility and address results to the same request and check the actual customer-facing receipt."
   }
 }
