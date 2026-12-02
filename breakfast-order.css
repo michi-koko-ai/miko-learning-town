@@ -464,3 +464,8 @@ summary {
 .tray-preview label { display: block; margin-bottom: .35rem; font-weight: 700; }
 .tray-preview select { max-width: 100%; font: inherit; }
 .tray-preview p { margin: .45rem 0 0; }
+
+.turn-slips {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:.4rem;list-style:none;counter-reset:turn;padding:0;margin:.65rem 0}
+.turn-slips li {counter-increment:turn;background:#fffaf0;border-left:3px solid #bd865b;padding:.5rem .65rem;border-radius:.35rem;font-size:.95rem}
+.turn-slips b {display:block;color:#284d42}
+.turn-slips b::before {content:counter(turn) " · "}
