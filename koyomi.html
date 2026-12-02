@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#354839" />
+    <title>Koyomi Tea House · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="koyomi.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="vendor/sqlite-3510000/sqlite3.js"></script>
+    <script type="module" src="koyomi.mjs"></script>
+    <script defer src="school-guides.js?v=161"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a
+        ><a href="breakfast-order.html?study=route-01#counter">Bakery Lane</a
+        ><a data-study-return href="school.html#unit/route-05">Memory course</a>
+      </nav>
+    </header>
+    <main id="tea">
+      <p class="kicker">Bakery Lane · Michi’s tea club</p>
+      <h1>Koyomi Tea House</h1>
+      <p class="lead">
+        <strong>You’ll learn how an agent remembers a changing fact.</strong>
+        Michi sends a new tea order before it starts and a correction after it
+        mattered. Help Koko pour the right cup using only the letters she had
+        that day.
+      </p>
+      <p id="opening" role="status">Opening Koko’s recipe drawer…</p>
+      <noscript
+        ><p>
+          <a href="field-note-161.html">Read the illustrated tea-order lesson</a
+          >.
+        </p></noscript
+      >
+      <div id="shop" hidden>
+        <nav id="levels" aria-label="Tea house shifts">
+          <button data-level="0">1 · Pour a cup</button
+          ><button data-level="1">2 · Rewind the mail</button
+          ><button data-level="2">3 · Mend the calendar</button>
+        </nav>
+        <section class="play">
+          <div class="scene">
+            <img
+              src="assets/koyomi-teahouse.webp"
+              width="1200"
+              height="800"
+              alt="A sunlit Japanese tea counter opens onto Bakery Lane. Three painted jars hold barley, yuzu and plum tea. A small steam spirit floats above the kettle."
+            /><span class="sprite michi" aria-label="Michi"></span
+            ><span class="sprite koko" aria-label="Koko"></span
+            ><button
+              data-tea="barley"
+              class="jar j0"
+              aria-label="Select the barley jar"
+            >
+              <span>Barley</span></button
+            ><button
+              data-tea="yuzu"
+              class="jar j1"
+              aria-label="Select the yuzu jar"
+            >
+              <span>Yuzu</span></button
+            ><button
+              data-tea="plum"
+              class="jar j2"
+              aria-label="Select the plum jar"
+            >
+              <span>Plum</span></button
+            ><span id="charms"></span>
+            <div id="served-cup" hidden>
+              <span class="steam" aria-hidden="true">♨</span
+              ><span class="bowl" aria-hidden="true"></span
+              ><span id="cup-label"></span>
+            </div>
+          </div>
+          <div class="station">
+            <p class="kicker" id="rank"></p>
+            <h2 tabindex="-1" id="mission"></h2>
+            <p id="instruction"></p>
+            <div id="counter">
+              <div class="dates">
+                <span>Tea for <b id="served-day"></b></span
+                ><span>Mail through <b id="known-day"></b></span>
+              </div>
+              <div id="slips" aria-label="Letters in Koko’s drawer"></div>
+              <p id="cup" aria-live="polite"></p>
+              <div class="buttons">
+                <button id="pour" class="primary">Serve with my receipt</button
+                ><button id="ask">Ask Michi for a note</button>
+              </div>
+            </div>
+            <div id="engine">
+              <fieldset>
+                <legend>Build the memory lookup</legend>
+                <label
+                  ><input type="checkbox" value="1" /> Only letters received by
+                  the cutoff</label
+                ><label
+                  ><input type="checkbox" value="2" /> The service date has
+                  reached the start</label
+                ><label
+                  ><input type="checkbox" value="4" /> The service date is
+                  before the end</label
+                ><label
+                  ><input type="checkbox" value="8" /> Choose the newest
+                  qualifying letter</label
+                >
+              </fieldset>
+              <button id="test" class="primary">Test all 64 date pairs</button>
+              <div id="audit"></div>
+            </div>
+            <p id="message" role="status"></p>
+            <div class="buttons">
+              <button id="next" hidden></button
+              ><button id="reset" class="quiet">Restart this shift</button>
+            </div>
+          </div>
+        </section>
+        <section class="paper" id="echo" hidden>
+          <p class="kicker">Recover an agent turn</p>
+          <h2>The steam spirit smudged a date</h2>
+          <p>
+            On <b>Thursday</b>, Koko answered “What was Wednesday’s tea?” The
+            model copied the service date into a tool call and left out the
+            mailbox date. Try the incomplete call, then recover the date from
+            the original request.
+          </p>
+          <div class="buttons">
+            <button data-echo="missing">Send the incomplete call</button
+            ><button data-echo="service">Use the service day · Wed</button
+            ><button data-echo="original">Use the original mailbox · Thu</button
+            ><button data-echo="today">Use today’s mail · Sun</button>
+          </div>
+          <pre id="tool-trace"></pre>
+          <p id="echo-msg" role="status"></p>
+        </section>
+        <section class="paper" id="amend" hidden>
+          <p class="kicker">The steam spirit’s last order</p>
+          <h2>Write Sunday’s correction</h2>
+          <p>
+            Michi gives you a fresh envelope today, Sunday. Choose the dates it
+            covers. Predict how many days on the current menu will change flavor
+            when Koko files it.
+          </p>
+          <p id="menu-before"></p>
+          <div class="controls">
+            <label>First service day<select id="begin"></select></label
+            ><label>Last service day, included<select id="last"></select></label
+            ><label>New tea<select id="flavor"></select></label
+            ><label
+              >Days that change flavor<select id="prediction"></select
+            ></label>
+          </div>
+          <button id="file" class="primary">Predict and file my letter</button
+          ><button id="again" hidden>Write another letter</button>
+          <p id="amend-msg" role="status"></p>
+        </section>
+        <section class="paper">
+          <p class="kicker">Memory lookup</p>
+          <h2>How does Koko choose a letter?</h2>
+          <ol class="flow">
+            <li>Read both dates</li>
+            <li>Open arrived mail</li>
+            <li>Keep dates that fit</li>
+            <li>Cite the latest match</li>
+          </ol>
+          <p>
+            On Tuesday, a note can already promise plum for Saturday. It cannot
+            change Tuesday’s cup. In a support agent, the same check can answer
+            which plan a customer had on a service date using the records
+            available when the agent replied.
+          </p>
+        </section>
+        <section class="paper" id="calendar">
+          <p class="kicker">Expert bench · Two clocks for one memory</p>
+          <h2>Look across service days or down through time</h2>
+          <p>
+            Each square answers one order. <b>Across</b> changes the day the tea
+            is for. <b>Down</b> lets Koko open more mail. Select a square to
+            inspect the cup and its evidence. Eve is the day before opening.
+          </p>
+          <div class="legend">
+            <span data-color="barley">B · Barley</span
+            ><span data-color="yuzu">Y · Yuzu</span
+            ><span data-color="plum">P · Plum</span><span>— · No note</span>
+          </div>
+          <div id="matrix"></div>
+          <p id="cell" role="status"></p>
+          <details id="evidence">
+            <summary>Inspect the letters at these dates</summary>
+            <ol id="explain"></ol>
+          </details>
+          <details>
+            <summary>See the SQLite lookup</summary>
+            <pre id="query"></pre>
+            <p id="version"></p>
+          </details>
+        </section>
+        <section class="paper">
+          <h2>Take the tea book home</h2>
+          <p>
+            Your database keeps every letter. Your ticket file records the cups
+            you served, the sources you pinned, your calendar square and each
+            amendment.
+          </p>
+          <div class="buttons">
+            <button id="save-db">Save my SQLite book</button
+            ><button id="save-json">Save my tickets</button
+            ><a href="examples/koyomi-check.py" download
+              >Download the checker</a
+            >
+          </div>
+          <p>
+            Run
+            <code
+              >python3 koyomi-check.py koyomi.sqlite3 koyomi-tickets.json</code
+            >
+            to replay your shift with the Python standard library.
+          </p>
+        </section>
+      </div>
+      <section class="paper">
+        <h2>Study time-aware agent memory</h2>
+        <p>
+          Engineers call this a <b>bitemporal</b> question. The effective dates
+          describe when an order applies. The recorded date describes when the
+          system learned it. Keeping both lets a later worker explain an earlier
+          answer after a correction arrives.
+        </p>
+        <p>
+          <a href="field-note-161.html"
+            >Open the illustrated field letter, memory papers, course and
+            conference talk</a
+          >
+          · <a href="pocket-map.html">Follow the pocket curriculum</a>
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>
