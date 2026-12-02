@@ -10,3 +10,6 @@ All 28 preceding browser suites passed locally, including the 346-destination do
 
 Deterministic and quality checks
 The model checker walked 255353 reachable proposal transitions, 3829 grounded endings and 215049 bounded handoffs. All 32 workbench runs matched their independently expected outcomes. The general Node and Python school checks passed. The site rebuilt with python3 build.py. Syntax checks, Prettier and git diff --check passed.
+
+Public acceptance
+GitHub Pages built 393266ebd5f4a9725fa9906eb1f802c43bb4ae01. All 25 changed public files matched the tested local bytes. The hosted door survey checked all 346 destinations. All 30 browser suites passed against the published site, including the two first-walk suites. On the first public run the keyboard automation tried the mask ledger while its button was still disabled. The browser test now waits for the first enabled activation. Both keyboard and touch runs then passed again locally and on the public site, including the downloaded program and postcard replay. The existing deliberately delayed-loading test also passed against the public site.

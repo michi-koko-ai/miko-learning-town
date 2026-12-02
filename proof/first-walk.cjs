@@ -33,7 +33,9 @@ const base = process.env.TOWN_URL || "http://127.0.0.1:8329/",
             errors.push(r.status() + " " + r.url());
         });
         const hit = async (l) => {
-            await l.waitFor({ state: "visible" });
+            await l
+              .and(p.locator(":not(:disabled)"))
+              .waitFor({ state: "visible" });
             if (phone) await l.tap();
             else await l.press("Enter");
           },
