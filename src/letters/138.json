@@ -1,0 +1,21 @@
+{
+  "example": "Three desks are empty just after the keeper dispatches two jobs. Can Koko certify that the swarm is done?",
+  "stages": [
+    {
+      "label": "Dispatch",
+      "detail": "The keeper sends orders to the shrine and mill. Both are still in flight. Each send adds one outstanding obligation."
+    },
+    {
+      "label": "Adopt",
+      "detail": "Koko takes the keeper as her parent on first receiving the mill order. When a second order arrives from Michi, Koko can acknowledge that extra message immediately."
+    },
+    {
+      "label": "Return",
+      "detail": "Koko finishes the jobs on her desk and waits for the subjobs she sent out. Only then does she send the held mill ribbon back to her parent."
+    },
+    {
+      "label": "Close",
+      "detail": "The keeper receives all its outstanding replies and has no local job. Under the game’s finite, reliable-delivery assumptions, that local state proves the diffusing computation has finished."
+    }
+  ]
+}

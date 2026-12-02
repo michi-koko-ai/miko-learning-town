@@ -2830,5 +2830,15 @@
     "mechanism": "Trace each print to its booking and shop. Fit the clerks on demonstrations, give them held-out tickets and score their actions against independent booking ledgers.",
     "example": "The shop handbook earns 4/4 on new orders at Plum and Kiri, then 0/4 at Ume and Fuji. The second test asks whether the clerk can handle a counter absent from its demonstrations.",
     "transfer": "Group an agent’s support tickets by underlying case for a fresh-case evaluation, or by merchant when the release will serve merchants absent in training."
+  },
+  "yoru.html#quay": {
+    "name": "Yoru Bell Quay",
+    "area": "Swarm Orchard",
+    "level": 2,
+    "goal": "Distinguish idle workers, a quiet computation and a coordinator that can prove termination.",
+    "problem": "Michi, Koko and the keeper can all have empty desks while a crane carrying a new job is still crossing the river.",
+    "mechanism": "Attach each newly engaged worker to its first sender, track replies for outgoing messages and release the first acknowledgment after local and delegated work clear.",
+    "example": "The keeper sends two orders and goes idle. Even if neither order has reached a worker, the keeper still tracks two replies. The last ribbon closes the run only after the keeper is idle.",
+    "transfer": "A coordinator whose workers spawn follow-up research jobs can track delegated obligations before declaring the run quiet. The output still needs its separate task-quality check."
   }
 }

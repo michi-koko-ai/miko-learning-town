@@ -458,5 +458,9 @@
   "suriban.html": {
     "problem": "A clerk gets four copied bookings right. Koko needs to know whether it can handle fresh customers at a familiar shop or transfer to two new shops.",
     "transfer": "Group an agent’s support tickets by underlying case for a fresh-case evaluation, or by merchant when the release will serve merchants absent in training."
+  },
+  "yoru.html": {
+    "problem": "Michi, Koko and the keeper can all have empty desks while a crane carrying a new job is still crossing the river.",
+    "transfer": "A coordinator whose workers spawn follow-up research jobs can track delegated obligations before declaring the run quiet. The output still needs its separate task-quality check."
   }
 }

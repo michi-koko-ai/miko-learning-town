@@ -2309,6 +2309,42 @@
       "type": "technical guide",
       "url": "https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data",
       "learn": "Keep each booking or each shop together when assigning a fold. Identify which future customers each split represents."
+    },
+    "yoru_original": {
+      "title": "Dijkstra and Scholten · Termination detection for diffusing computations",
+      "type": "research paper",
+      "url": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD684.html",
+      "learn": "Follow a work message and its reverse signal. Explain how the initial gate can detect that the computation has died out."
+    },
+    "yoru_mit": {
+      "title": "MIT 6.852J · Stable property and termination detection",
+      "type": "university lecture",
+      "url": "https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/d72e861cb207400c3496d81bdabd3f0e_MIT6_852JF09_lec12.pdf",
+      "learn": "Use the parent-and-acknowledgment algorithm on a crossed message. Identify the first sender still responsible for an active worker."
+    },
+    "yoru_talk": {
+      "title": "Rebecca Davidsson · Dijkstra–Scholten termination detection",
+      "type": "recorded explanation",
+      "url": "https://www.youtube.com/watch?v=w7FcNMvp-3A",
+      "learn": "Follow a detection tree, then trace the moment Michi leaves the tree and later joins under Koko in the worker lab."
+    },
+    "yoru_chat": {
+      "title": "Microsoft AutoGen · Team termination conditions",
+      "type": "framework documentation",
+      "url": "https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/tutorial/termination.html",
+      "learn": "Compare a conversation message limit with proof that every delegated application job finished. Which one can the keeper establish?"
+    },
+    "yoru_node": {
+      "title": "Node.js · Worker threads",
+      "type": "runtime reference",
+      "url": "https://nodejs.org/api/worker_threads.html",
+      "learn": "Locate the worker message port, send a work order and compare its receipt with the separately owned keeper ledger."
+    },
+    "yoru_outbox": {
+      "title": "AWS · Transactional outbox pattern",
+      "type": "engineering guide",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+      "learn": "Trace one retained message from a state change through a retry and identify the key the consumer uses to ignore duplicate deliveries."
     }
   },
   "units": [
@@ -3519,7 +3555,12 @@
         "kamen_course",
         "kamen_talk",
         "guild_scipy",
-        "mill_ray_groups"
+        "mill_ray_groups",
+        "yoru_original",
+        "yoru_mit",
+        "yoru_talk",
+        "yoru_chat",
+        "yoru_node"
       ],
       "labs": [
         {
@@ -3570,6 +3611,11 @@
         {
           "url": "mizuwa.html#mill",
           "title": "Find two real benches for a coordinated worker pair"
+        },
+        {
+          "url": "yoru.html#quay",
+          "title": "Carry a work crane across Yoru Bell Quay",
+          "primary": true
         }
       ],
       "reading": {
@@ -3755,7 +3801,8 @@
         "last_messages",
         "last_design",
         "last_handlers",
-        "last_blog"
+        "last_blog",
+        "yoru_outbox"
       ],
       "labs": [
         {
@@ -3818,6 +3865,10 @@
           "title": "Run the three windows at Hoshi’s Last Lantern",
           "url": "hoshipost.html#office",
           "primary": true
+        },
+        {
+          "url": "yoru.html#quay",
+          "title": "Prove when the night crew can close its run"
         }
       ],
       "reading": {

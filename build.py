@@ -177,6 +177,11 @@ with zipfile.ZipFile(DIST / 'examples/omoide-desk.zip', 'w') as archive:
         info = zipfile.ZipInfo(name, date_time=(2026, 12, 1, 0, 0, 0))
         archive.writestr(info, (ROOT / 'examples' / name).read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
 
+with zipfile.ZipFile(DIST / 'examples/yoru-workers.zip', 'w') as archive:
+    for name in ('yoru-quay.mjs', 'yoru-worker.mjs', 'yoru-crew.mjs'):
+        info = zipfile.ZipInfo(name, date_time=(2026, 12, 1, 0, 0, 0))
+        archive.writestr(info, (DIST / 'examples' / name).read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+
 with zipfile.ZipFile(DIST / 'examples/yatai-lab.zip', 'w') as archive:
     sources = [ROOT / 'examples/yatai' / name for name in ('README.md', 'package.json', 'pi.mjs', 'agents_counter.py', 'check.py')]
     for source in sources + [DIST / 'yatai-runs.json']:
