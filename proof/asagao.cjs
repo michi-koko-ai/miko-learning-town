@@ -10,6 +10,40 @@ const capture = !process.argv.includes("--live");
 (async () => {
   const browser = await chromium.launch();
   try {
+    for (const [game, room, course, start] of [
+      ["asagao", "nursery", "route-07", "Plant"],
+      ["hoshipost", "office", "route-04", "peek"],
+    ]) {
+      const slow = await browser.newPage();
+      let release;
+      const hold = new Promise((resolve) => {
+        release = resolve;
+      });
+      await slow.route("**/" + game + ".mjs*", async (route) => {
+        await hold;
+        await route.continue();
+      });
+      try {
+        const url = game + ".html?study=" + course + "#" + room;
+        await slow.goto(new URL(url, base).href, { waitUntil: "commit" });
+        await slow.locator(".learn-goal").waitFor();
+        assert.equal(await slow.locator("#task").textContent(), "");
+        assert.equal(
+          await slow.locator("#unit").getAttribute("href"),
+          "school.html#unit/" + course,
+        );
+        release();
+        await slow.locator("#task").filter({ hasText: start }).waitFor();
+        console.log(
+          "PASS",
+          game,
+          "return ticket matches the requested course before the game module loads.",
+        );
+      } finally {
+        release();
+        await slow.close();
+      }
+    }
     for (const phone of [false, true]) {
       const size = phone
         ? { width: 375, height: 812 }

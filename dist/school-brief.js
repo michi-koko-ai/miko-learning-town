@@ -161,6 +161,8 @@
     const key = b ? exact : first;
     if (last === exact && panel.childElementCount) return;
     last = exact;
+    for (const link of document.querySelectorAll('[data-study-return]'))
+      link.setAttribute('href', guideHref(key));
     if (b) {
       panel.innerHTML =
         intro(b.goal) +

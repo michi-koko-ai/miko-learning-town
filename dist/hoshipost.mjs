@@ -216,9 +216,6 @@ function render(focus) {
       preventScroll: focus !== "#task",
     });
 }
-const course = new URLSearchParams(location.search).get("study");
-if (window.SchoolGuides?.routes[course]?.labs.includes("hoshipost.html#office"))
-  $("unit").href = "school.html#unit/" + course;
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
