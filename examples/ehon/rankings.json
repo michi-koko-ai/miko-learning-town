@@ -1,0 +1,199 @@
+{
+  "model": "ModernVBERT/colmodernvbert",
+  "base_revision": "17604b47f51828a5e904557094552bf23fdd9fca",
+  "adapter_revision": "4c604428a6e1a7e33d0fb34837f0cdecbc22026e",
+  "sha256": {
+    "moon-dawn": "e77884b0b281aca57fd3f970f02aad001be861ea34b9631beee83d6177026621",
+    "moon-night-old": "f6ec86fdd35563baa24f71fb2d625d09ae6562742d01171272d0705322a8f33e",
+    "moon-night": "aa690ee552bf48f8d606f2d305efce55c9b0c684bc8197e438c7e74a896c17c9",
+    "bloom-night": "4524c98fe630ab0cc1e7429ac9eaf5960b3be109ceb7987ff09a50273dd14b36",
+    "tea": "6f787a67eed9758291a1e3f5f93f05a78a4f2d70eb1596d9dc12eabd9f356547"
+  },
+  "dimensions": 128,
+  "packages": {
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.25.1",
+    "peft": "0.22.0",
+    "qdrant-client": "1.20.0",
+    "Pillow": "13.0.0"
+  },
+  "asks": {
+    "first": {
+      "query_vectors": 24,
+      "ranks": [
+        {
+          "page": "tea",
+          "maxsim": 17.07915,
+          "pooled": 0.210962,
+          "vectors": 1149
+        },
+        {
+          "page": "moon-night-old",
+          "maxsim": 9.7641,
+          "pooled": 0.050175,
+          "vectors": 1149
+        },
+        {
+          "page": "moon-dawn",
+          "maxsim": 9.76383,
+          "pooled": 0.088294,
+          "vectors": 1149
+        },
+        {
+          "page": "moon-night",
+          "maxsim": 9.7328,
+          "pooled": 0.101575,
+          "vectors": 1149
+        },
+        {
+          "page": "bloom-night",
+          "maxsim": 9.62581,
+          "pooled": 0.073863,
+          "vectors": 1149
+        }
+      ]
+    },
+    "moon": {
+      "query_vectors": 32,
+      "ranks": [
+        {
+          "page": "moon-night",
+          "maxsim": 22.03128,
+          "pooled": 0.351738,
+          "vectors": 1149
+        },
+        {
+          "page": "moon-night-old",
+          "maxsim": 21.97901,
+          "pooled": 0.327111,
+          "vectors": 1149
+        },
+        {
+          "page": "moon-dawn",
+          "maxsim": 21.23242,
+          "pooled": 0.354508,
+          "vectors": 1149
+        },
+        {
+          "page": "bloom-night",
+          "maxsim": 19.58637,
+          "pooled": 0.317151,
+          "vectors": 1149
+        },
+        {
+          "page": "tea",
+          "maxsim": 13.75163,
+          "pooled": 0.160344,
+          "vectors": 1149
+        }
+      ]
+    },
+    "bloom": {
+      "query_vectors": 26,
+      "ranks": [
+        {
+          "page": "bloom-night",
+          "maxsim": 16.07845,
+          "pooled": 0.183187,
+          "vectors": 1149
+        },
+        {
+          "page": "moon-night",
+          "maxsim": 15.47498,
+          "pooled": 0.200864,
+          "vectors": 1149
+        },
+        {
+          "page": "moon-night-old",
+          "maxsim": 15.42974,
+          "pooled": 0.186159,
+          "vectors": 1149
+        },
+        {
+          "page": "moon-dawn",
+          "maxsim": 14.47012,
+          "pooled": 0.202088,
+          "vectors": 1149
+        },
+        {
+          "page": "tea",
+          "maxsim": 10.54643,
+          "pooled": 0.030102,
+          "vectors": 1149
+        }
+      ]
+    },
+    "archive": {
+      "query_vectors": 34,
+      "ranks": [
+        {
+          "page": "moon-night-old",
+          "maxsim": 22.02101,
+          "pooled": 0.206646,
+          "vectors": 1149
+        },
+        {
+          "page": "moon-night",
+          "maxsim": 21.38589,
+          "pooled": 0.223809,
+          "vectors": 1149
+        },
+        {
+          "page": "moon-dawn",
+          "maxsim": 20.44589,
+          "pooled": 0.207063,
+          "vectors": 1149
+        },
+        {
+          "page": "bloom-night",
+          "maxsim": 19.79668,
+          "pooled": 0.194647,
+          "vectors": 1149
+        },
+        {
+          "page": "tea",
+          "maxsim": 14.43779,
+          "pooled": 0.083179,
+          "vectors": 1149
+        }
+      ]
+    },
+    "absent": {
+      "query_vectors": 32,
+      "ranks": [
+        {
+          "page": "moon-night",
+          "maxsim": 19.64225,
+          "pooled": 0.210427,
+          "vectors": 1149
+        },
+        {
+          "page": "moon-night-old",
+          "maxsim": 19.50891,
+          "pooled": 0.202152,
+          "vectors": 1149
+        },
+        {
+          "page": "moon-dawn",
+          "maxsim": 18.72023,
+          "pooled": 0.212106,
+          "vectors": 1149
+        },
+        {
+          "page": "bloom-night",
+          "maxsim": 17.38011,
+          "pooled": 0.178122,
+          "vectors": 1149
+        },
+        {
+          "page": "tea",
+          "maxsim": 12.05567,
+          "pooled": -0.002847,
+          "vectors": 1149
+        }
+      ]
+    }
+  }
+}

@@ -560,3 +560,14 @@
 @media (max-width:760px) {
   .heading:has(+ .lane-opening) { margin-block: .12rem; }
 }
+
+
+.arrival-order-card { margin:.25rem 0; color:#264c3c; }
+.arrival-order-card summary { cursor:pointer; font-size:.88rem; font-weight:760; text-decoration:underline; text-underline-offset:.15em; }
+.arrival-order-card[open] { padding:.5rem .65rem; background:#fffbeb; border:1px solid #c9ba98; border-radius:.5rem; }
+.arrival-order-card p { margin:.38rem 0; font-size:.9rem; line-height:1.35; }
+.arrival-order-card fieldset { margin:.4rem 0; padding:.45rem .6rem; border:1px dashed #8c805d; border-radius:.45rem; }
+.arrival-order-card label { cursor:pointer; display:inline-block; padding:.3rem .2rem; }
+.arrival-order-card .three-out { display:none; }
+.arrival-order-card #today-three:checked ~ .three-out { display:block; }
+.arrival-order-card #today-three:checked ~ .two-out { display:none; }

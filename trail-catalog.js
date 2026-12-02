@@ -370,6 +370,8 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Ehon Picture Library', 'Visual document retrieval, MaxSim and evidence grounding', 'Bakery Lane', 0,
+      ['Foundations', 'Evaluation'], 'ehon.html#desk', () => raw('miko-ehon-complete-v1') === true);
     add('Hoshizora Lantern Railway', 'Mixed-initiative control and checking a resumed approval', 'Bakery Lane', 0,
       ['Foundations', 'Harnesses'], 'hoshizora.html#depot', () => raw('miko-hoshizora-complete-v1') === true);
     add('Teru Teru Promise Porch', 'Prospective memory, revised intentions and delivery receipts', 'Bakery Lane', 0,
