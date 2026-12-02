@@ -2549,6 +2549,48 @@
       "type": "public post",
       "url": "https://x.com/AnthropicAI/status/1966236220868247701",
       "learn": "Follow the engineering guide and choose metrics for the courier quote tools."
+    },
+    "flume_compiler": {
+      "title": "Kim et al. · An LLM Compiler for Parallel Function Calling",
+      "type": "paper",
+      "url": "https://proceedings.mlr.press/v235/kim24y.html",
+      "learn": "Trace a plan with result references through task dispatch, execution and replanning."
+    },
+    "flume_rewoo": {
+      "title": "Xu et al. · ReWOO",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2305.18323",
+      "learn": "Explain how a planner can refer to information that a worker has yet to retrieve."
+    },
+    "flume_impl": {
+      "title": "SqueezeAILab · LLMCompiler",
+      "type": "implementation",
+      "url": "https://github.com/SqueezeAILab/LLMCompiler",
+      "learn": "Compare the classroom scheduler with the authors’ implementation."
+    },
+    "flume_langchain": {
+      "title": "LangChain · Plan-and-Execute Agents",
+      "type": "engineering post",
+      "url": "https://www.langchain.com/blog/planning-agents",
+      "learn": "Compare planning, reasoning with evidence references and dependency-aware dispatch."
+    },
+    "flume_video": {
+      "title": "LangChain · LangGraph Planning Agents",
+      "type": "recorded tutorial",
+      "url": "https://www.youtube.com/watch?v=uRya4zRrRx4",
+      "learn": "Watch how tool outputs travel into dependent calls and how the joiner decides whether to finish."
+    },
+    "flume_ray": {
+      "title": "Ray Core · A Gentle Introduction by Example",
+      "type": "tutorial",
+      "url": "https://docs.ray.io/en/latest/ray-core/examples/gentle_walkthrough.html",
+      "learn": "Follow a task reference passed into a downstream task."
+    },
+    "flume_claude": {
+      "title": "Anthropic · Parallel tool use",
+      "type": "documentation",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+      "learn": "Associate tool replies with the original requests and examine who chooses the execution order."
     }
   },
   "units": [
@@ -3429,7 +3471,15 @@
         "tsubame_course",
         "tsubame_talk",
         "tsubame_recording",
-        "tsubame_tool_post"
+        "tsubame_tool_post",
+        "flume_compiler",
+        "flume_rewoo",
+        "flume_impl",
+        "flume_langchain",
+        "flume_video",
+        "flume_ray",
+        "flume_claude",
+        "tea_openai_fn"
       ],
       "reading": {
         "source": "react",
@@ -3474,6 +3524,10 @@
         {
           "title": "Open courier quote envelopes and learn when to book",
           "url": "tsubame.html#exchange"
+        },
+        {
+          "title": "Wire a streamed tool plan at Nagashi Noodle Flume",
+          "url": "nagashi.html#flume"
         }
       ],
       "electives": [
@@ -3810,7 +3864,15 @@
         "yoru_talk",
         "yoru_chat",
         "yoru_node",
-        "ms_orchestration_course"
+        "ms_orchestration_course",
+        "flume_compiler",
+        "flume_rewoo",
+        "flume_impl",
+        "flume_langchain",
+        "flume_video",
+        "flume_ray",
+        "flume_claude",
+        "tea_openai_fn"
       ],
       "labs": [
         {
@@ -3866,6 +3928,10 @@
           "url": "yoru.html#quay",
           "title": "Carry a work crane across Yoru Bell Quay",
           "primary": true
+        },
+        {
+          "title": "Dispatch two cooks, join the replies and replan a sold-out topping",
+          "url": "nagashi.html#flume"
         }
       ],
       "reading": {

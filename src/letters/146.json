@@ -1,0 +1,21 @@
+{
+  "example": "Koko needs a plum bowl by bell six. Which calls can start while Michi is still reading the ticket?",
+  "stages": [
+    {
+      "label": "Name the inputs",
+      "detail": "Pick topping refers to the output of Read ticket. Chill noodles refers to the rinsed batch. Serve needs both the cold noodles and the topping."
+    },
+    {
+      "label": "Release ready calls",
+      "detail": "At bell zero Michi reads the ticket and Koko starts rinsing. The dispatcher waits for each result before starting its dependent call."
+    },
+    {
+      "label": "Join the replies",
+      "detail": "The topping arrives at four and the noodles at five. Serve runs once from five to six. Ten bells of cook time elapsed across six bells on the diner’s clock."
+    },
+    {
+      "label": "Revise one branch",
+      "detail": "A sold-out plum is a failed topping result. Use the ticket’s yuzu permission or ask the diner. Keep the chilled batch and issue a receipt only after a permitted topping arrives."
+    }
+  ]
+}

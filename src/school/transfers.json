@@ -486,5 +486,9 @@
   "tsubame.html": {
     "problem": "Koko can already save five bells on delivery. Another courier might offer more, but opening its quote costs bells.",
     "transfer": "A delivery assistant can compare the cost of quoting another carrier with the likely saving, keep the best confirmed offer and book once."
+  },
+  "nagashi.html": {
+    "problem": "Two cooks can help one diner, but a topping chosen before the ticket arrives could be wrong.",
+    "transfer": "A parcel agent can read an order and check depot hours concurrently, then use the confirmed address to request a route and ask before substituting a pickup point."
   }
 }

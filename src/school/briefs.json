@@ -2900,5 +2900,15 @@
     "mechanism": "Compare the expected improvement with the lookup fee. Keep opened offers in the run record. When couriers share a ferry, update the remaining choices after each reply.",
     "example": "The bakery guarantees five. Swallow costs two and offers fourteen or zero. Opening and keeping the better offer earns twelve or three net bells, averaging 7.5.",
     "transfer": "A delivery assistant can compare the cost of quoting another carrier with the likely saving, keep the best confirmed offer and book once."
+  },
+  "nagashi.html#flume": {
+    "name": "Nagashi Noodle Flume",
+    "area": "Nagashi Noodle Flume",
+    "level": 1,
+    "goal": "Build a tool plan that can run independent calls together and wait for real results before serving.",
+    "problem": "Two cooks can help one diner, but a topping chosen before the ticket arrives could be wrong.",
+    "mechanism": "Wire references between tool calls. Dispatch each released call when its inputs and a worker are ready. If a topping fails, revise the affected branch and preserve completed work.",
+    "example": "Ticket and rinse start at zero. Send the topping at two, chilling at three and serving at five. The plum bowl arrives at six after ten bells of total tool work.",
+    "transfer": "A parcel agent can read an order and check depot hours concurrently, then use the confirmed address to request a route and ask before substituting a pickup point."
   }
 }

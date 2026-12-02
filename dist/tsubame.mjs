@@ -416,6 +416,7 @@ function draw(feedback = "", focus = "") {
       button("day", "Deal another day") +
       button("reset", "Rewind this shift") +
       button("again", "Replay the six shifts") +
+      '<a href="walk.html#at/nagashi.html%23flume">Next kitchen job · dispatch two noodle cooks →</a>' +
       "</div>";
   }
   $("after").innerHTML = after;

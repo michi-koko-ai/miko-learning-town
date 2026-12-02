@@ -1,0 +1,17 @@
+Nagashi Noodle Flume · Episode 146
+December 2, 2026
+
+Local acceptance
+
+python3 build.py, python3 proof/quality.py, node --check dist/nagashi.mjs and git diff --check passed. The syllabus has 13 units, 78 core stops and 413 distinct source URLs. The release adds the exact street door, planning and orchestration course labs, a town arrival link, the graduate handoff from Tsubame Courier Exchange, the illustrated field letter and a standalone Node example.
+
+node proof/nagashi-engine.mjs tested all 625 combinations for the four typed input sockets, including unknown sources, type mismatches and cycles. An independent breadth-first search over simultaneous dispatch choices computed minimum finish times for all 36 combinations of crew size, plan release mode and rinse duration in the stocked kitchen. The engine matched those schedules. Across 432 kitchen configurations the checks verified result identity, producer completion before consumer start, exclusive worker occupancy, elapsed work, permission checks, cancellation, one final bowl or a declined order, and retention of completed work after replanning. The default two-cook schedule needs six bells for ten bells of tool work. The streamed schedule needs seven, the whole-scroll schedule ten, and the consented replacement after asking takes eight with thirteen bells of work.
+
+proof/nagashi.cjs passed in Chromium at 1120×820 with mouse drag and keyboard, and at 375×812 with touch. Players entered from Bakery Lane and the multi-agent course, corrected a cyclic connection and a typed input error, replayed a too-slow shift, raced the early planner scroll, revised the failed topping branch, asked the diner and honored a refusal. The game restored an in-flight call and a verified wiring board across reload, kept the apron after replay, ran and compared the editable kitchen policies, downloaded the exact native module and operated the field letter diagram. Twelve screenshots and a 17.04-second H.264 demo at 1120×820 accompany this release. The mobile feedback and a decoded video frame were inspected visually.
+
+The local 318-door survey checked learning objectives, problems, mechanisms, examples, study-unit links and street returns. First-look, school, streets and the complete Tsubame game passed. Its graduates reached the new exact street door on both layouts.
+
+Art
+The built-in image generation tool produced dist/assets/nagashi-flume.webp, 1080×720. The original prompt follows.
+
+A 3:2 landscape cover illustration for a cozy Japanese anime learning game. Original hand-inked lines and luminous watercolor, sunny summer afternoon. Two expressive cat cooks in a hillside nagashi-somen noodle pavilion. Michi is a calico wearing an orange scarf, on the left looking at a small wooden order slip with a plum drawing. Koko is a grey tabby wearing a green scarf, on the right catching white somen noodles with chopsticks from a split-bamboo flume. Two parallel bamboo water channels cross the middle towards a ceramic serving bowl. Shiso leaves, ume plum and a little lemon-yellow broth spirit with round eyes beside the bowl. Wooden bridges, green bamboo grove and blue wind chimes in the town behind. Focus on two full cat faces, chopsticks and flowing noodles; believable playful activity, softly painted perspective, favorite illustrated Japanese children's cookbook aesthetic. Both cats and flume inside the frame. No text, numbers, diagrams, UI or lettering.

@@ -209,6 +209,8 @@ async function play(browser, phone) {
       fs.readFileSync(await download.path()),
       fs.readFileSync(path.join(__dirname, "../dist/examples/tsubame.mjs")),
     );
+    await press(p.getByRole("link",{name:"Next kitchen job · dispatch two noodle cooks →"}));
+    await see("#door-name","Nagashi Noodle Flume");await press(p.locator("#door-enter"));await see("#title","Read the first ticket");
     await go("walk.html#at/tsubame.html%23exchange");
     await see("#door-place", "Stamp earned");
     await go("field-note-145.html");

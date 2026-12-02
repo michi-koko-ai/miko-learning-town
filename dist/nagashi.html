@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#1e4949" />
+    <title>Nagashi Noodle Flume · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="nagashi.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=146"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="nagashi.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#counter">Skip to the cooks</a>
+    <header>
+      <nav>
+        <a class="brand" href="walk.html"
+          ><img src="assets/paw.png" alt="" />Miko Town</a
+        ><a data-study-return href="school.html#unit/route-06"
+          >Planning course</a
+        ><a href="tsubame.html#exchange">Courier exchange</a>
+      </nav>
+    </header>
+    <main id="flume">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Summer kitchen · Parallel tool calls</p>
+          <h1>Nagashi Noodle Flume</h1>
+          <p class="lead">
+            Can Michi and Koko serve the right bowl before the festival bell?
+          </p>
+          <p>
+            <strong>You’ll learn</strong> which agent tools can run together,
+            which must wait for a reply, and how to change a plan when a tool
+            fails.
+          </p>
+          <a class="primary" href="#counter">Tie on an apron ↓</a>
+        </div>
+        <img
+          src="assets/nagashi-flume.webp"
+          width="1080"
+          height="720"
+          alt="Michi reads a plum order slip while Koko catches noodles from two bamboo flumes. A little broth spirit watches the bowl."
+        />
+      </section>
+      <section class="kitchen" id="counter" aria-labelledby="title">
+        <div class="noren"></div>
+        <div class="pad">
+          <p class="eyebrow" id="chapter"></p>
+          <h2 id="title" tabindex="-1">Read the first ticket</h2>
+          <p id="brief"></p>
+          <div id="board"></div>
+          <p id="note" role="status"></p>
+          <div id="finish"></div>
+        </div>
+        <noscript
+          ><p>
+            Read the diner’s ticket while the noodles rinse. Pick the topping
+            after the ticket arrives. Chill after rinsing. Serve only once cold
+            noodles and a confirmed topping are ready.
+            <a href="field-note-146.html">Read the worked example.</a>
+          </p></noscript
+        >
+      </section>
+      <section class="guide">
+        <h2>From agent plan to bowl</h2>
+        <ol class="steps">
+          <li>
+            <b>Planner</b> Writes tool calls and names the earlier replies each
+            call needs.
+          </li>
+          <li>
+            <b>Dispatcher</b> Resolves the named replies and finds a free cook.
+          </li>
+          <li><b>Executor</b> Runs the kitchen tool and returns its result.</li>
+          <li>
+            <b>Join and review</b> Checks whether the goal is met or another
+            plan is needed.
+          </li>
+        </ol>
+        <p>
+          A support agent could read a parcel ticket while checking the depot
+          hours. It needs the address on the ticket before looking up the route.
+          In this game, recipe cards stand in for a model-generated plan. The
+          dispatcher, tools, clock and result checks run in your browser.
+        </p>
+        <p>
+          <a href="field-note-146.html"
+            >Field letter, research and recorded tutorial →</a
+          >
+          ·
+          <a download href="examples/nagashi.mjs"
+            >Download the runnable kitchen</a
+          >
+        </p>
+        <p>
+          Run <code>node nagashi.mjs</code> to inspect the streamed schedule.
+          Use <code>node nagashi.mjs --sold-out</code> for a revised plan.
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>
