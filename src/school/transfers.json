@@ -658,5 +658,9 @@
   "teruteru.html": {
     "problem": "A delivery assistant must tell Hana when her parcel actually reaches her current locker.",
     "transfer": "Match a locker-confirmed scan to the right parcel and latest address, then record one receipt for her request. Try the same rule after cancellation and a new request."
+  },
+  "hoshizora.html": {
+    "problem": "A calendar helper has an approved invitation when another clerk changes the room or Koko takes over sending.",
+    "transfer": "Carry the time and resource version into a draft. Recheck the current sender and event before updating the invitation."
   }
 }

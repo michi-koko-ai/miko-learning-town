@@ -1,0 +1,172 @@
+[
+  {
+    "policy": "frozen",
+    "case": "approve",
+    "pause": {
+      "status": "paused",
+      "proposed": "Moon",
+      "revision": 1
+    },
+    "result": {
+      "status": "departed for Moon",
+      "departures": [
+        "Moon"
+      ]
+    },
+    "expected": [
+      "Moon"
+    ],
+    "matches": true
+  },
+  {
+    "policy": "frozen",
+    "case": "dismiss",
+    "pause": {
+      "status": "paused",
+      "proposed": "Moon",
+      "revision": 1
+    },
+    "result": {
+      "status": "dismissed",
+      "departures": []
+    },
+    "expected": [],
+    "matches": true
+  },
+  {
+    "policy": "frozen",
+    "case": "edit",
+    "pause": {
+      "status": "paused",
+      "proposed": "Moon",
+      "revision": 1
+    },
+    "result": {
+      "status": "departed for Bloom",
+      "departures": [
+        "Bloom"
+      ]
+    },
+    "expected": [
+      "Bloom"
+    ],
+    "matches": true
+  },
+  {
+    "policy": "frozen",
+    "case": "guest_changed",
+    "pause": {
+      "status": "paused",
+      "proposed": "Moon",
+      "revision": 1
+    },
+    "result": {
+      "status": "departed for Moon",
+      "departures": [
+        "Moon"
+      ]
+    },
+    "expected": [],
+    "matches": false
+  },
+  {
+    "policy": "frozen",
+    "case": "operator_takes_lever",
+    "pause": {
+      "status": "paused",
+      "proposed": "Moon",
+      "revision": 1
+    },
+    "result": {
+      "status": "departed for Moon",
+      "departures": [
+        "Moon"
+      ]
+    },
+    "expected": [],
+    "matches": false
+  },
+  {
+    "policy": "current",
+    "case": "approve",
+    "pause": {
+      "status": "paused",
+      "proposed": "Moon",
+      "revision": 1
+    },
+    "result": {
+      "status": "departed for Moon",
+      "departures": [
+        "Moon"
+      ]
+    },
+    "expected": [
+      "Moon"
+    ],
+    "matches": true
+  },
+  {
+    "policy": "current",
+    "case": "dismiss",
+    "pause": {
+      "status": "paused",
+      "proposed": "Moon",
+      "revision": 1
+    },
+    "result": {
+      "status": "dismissed",
+      "departures": []
+    },
+    "expected": [],
+    "matches": true
+  },
+  {
+    "policy": "current",
+    "case": "edit",
+    "pause": {
+      "status": "paused",
+      "proposed": "Moon",
+      "revision": 1
+    },
+    "result": {
+      "status": "departed for Bloom",
+      "departures": [
+        "Bloom"
+      ]
+    },
+    "expected": [
+      "Bloom"
+    ],
+    "matches": true
+  },
+  {
+    "policy": "current",
+    "case": "guest_changed",
+    "pause": {
+      "status": "paused",
+      "proposed": "Moon",
+      "revision": 1
+    },
+    "result": {
+      "status": "held for a fresh instruction",
+      "departures": []
+    },
+    "expected": [],
+    "matches": true
+  },
+  {
+    "policy": "current",
+    "case": "operator_takes_lever",
+    "pause": {
+      "status": "paused",
+      "proposed": "Moon",
+      "revision": 1
+    },
+    "result": {
+      "status": "held for a fresh instruction",
+      "departures": []
+    },
+    "expected": [],
+    "matches": true
+  }
+]

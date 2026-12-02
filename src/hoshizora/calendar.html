@@ -1,0 +1,82 @@
+<section id="paper-desk">
+  <small>Outside the railway · Expert transfer</small>
+  <h2>The paper invitation</h2>
+  <p>
+    Hana wants to move her meeting to the morning. Two slots fit. Read the
+    calendar, fold a proposed time into her invitation and collect her seal. A
+    draft can be right when she approves it and out of date when the assistant
+    sends it.
+  </p>
+  <p>
+    <strong>Worked example</strong> · At nine in Tokyo it is midnight UTC. The
+    current invitation says Lantern Hall. If another clerk changes it to Rain
+    Pavilion while your draft waits, read the new room into your draft before
+    asking Hana again.
+  </p>
+  <ol class="flow" aria-label="From a guest’s wish to a calendar update">
+    <li><b>Ask</b>Resolve the time Hana meant.</li>
+    <li><b>Preview</b>Show time, room and version.</li>
+    <li><b>Approve</b>Attach the guest’s decision to that draft.</li>
+    <li>
+      <b>Dispatch</b>Check the sender and resource version before updating.
+    </li>
+  </ol>
+  <fieldset id="paper-controls" disabled>
+    <legend>Work the invitation desk</legend>
+    <label
+      >Shift
+      <select id="paper-shift">
+        <option value="blossom">Two morning slots</option>
+        <option value="rain">A room changes</option>
+        <option value="hand">Koko takes the seal</option>
+      </select></label
+    >
+    <p id="paper-goal"></p>
+    <div class="paper-board">
+      <div class="station-slip">
+        <h3>Guest and calendar</h3>
+        <p id="paper-guest"></p>
+        <p id="paper-seen"></p>
+        <div class="controls">
+          <button data-paper="read">Read calendar</button
+          ><button data-paper="ask">Ask Hana</button>
+        </div>
+      </div>
+      <div class="station-slip" id="paper-card">
+        <h3>Your paper invitation</h3>
+        <p id="paper-draft"></p>
+        <div class="controls">
+          <button data-paper="early">Fold 09:00 JST</button
+          ><button data-paper="late">Fold 10:00 JST</button>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button data-paper="approve">Show Hana the draft</button
+      ><button data-paper="send">Dispatch as Michi</button
+      ><button data-paper="hand">Hand to Koko</button>
+    </div>
+    <p class="slip" id="paper-status" role="status"></p>
+    <p id="paper-stamps"></p>
+    <div class="controls">
+      <button id="paper-again">Replay this shift</button
+      ><button id="paper-next" hidden>Next invitation →</button
+      ><button id="paper-export" hidden>Take my invitation book</button>
+    </div>
+  </fieldset>
+  <p>
+    This desk updates one existing event in a local simulation. Google Calendar
+    lets an application condition an update on the event’s ETag. An outdated
+    version yields a 412 response. Your program must separately track who may
+    send and what the guest approved.
+    <a
+      href="https://developers.google.com/workspace/calendar/api/guides/version-resources"
+      >Calendar version guide</a
+    >.
+  </p>
+  <noscript
+    >Hana chooses ten. Read the existing room, fold ten into the preview, get
+    approval and update once. If Koko takes over, leave sending to
+    her.</noscript
+  >
+</section>

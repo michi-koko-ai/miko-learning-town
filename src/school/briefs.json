@@ -3320,5 +3320,14 @@
     "goal": "Keep a future promise, recognize its cue and act once when it comes due.",
     "mechanism": "The runtime keeps the latest instruction. The harness checks the guest or clock before recording a handoff.",
     "example": "A postcard mentions Hana while another guest orders sesame. Wrap the bun now. Return the umbrella when Hana comes in."
+  },
+  "hoshizora.html#depot": {
+    "name": "Hoshizora Lantern Railway",
+    "area": "Bakery Lane",
+    "level": 0,
+    "problem": "Two station roofs glow. How far can Michi help before Koko must choose a branch?",
+    "goal": "Choose when to suggest, ask, act or hand control back to the guest.",
+    "mechanism": "The model proposes a track. The harness checks the current driver and ticket revision before the movement tool runs.",
+    "example": "Cross the bridge shared by both routes. At the junction ask which roof Koko means. If she changes her ticket, withdraw the waiting move."
   }
 }

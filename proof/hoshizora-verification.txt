@@ -1,0 +1,22 @@
+Hoshizora Lantern Railway · release 189
+
+Local verification · 2026-12-02
+
+From a fresh Bakery Lane visit the first-walk route opened the railway. Desktop keyboard play at 1120 × 812 and touch at 375 × 812 completed all three rail journeys. The tests tried dispatch with the wrong driver, compared a guess with asking at the fork, intercepted a stale proposal, took the lever back and drove the cart on connected track. Both suites earned three tickets, exported the log, reloaded the progress and rejected an altered save.
+
+The same playthrough tested all twelve combinations of route policy, destination and new evidence. In the Bloom case with no announcement a guess took eight track segments, one question and one mistaken delivery. The shared route took four segments, one question and no mistaken delivery.
+
+The invitation desk ran all three shifts. It rejected an unapproved send, kept the changed room, rejected the former sender, handed the invitation to Koko and suppressed a duplicate after the receipt. The downloadable workshop validated both books and rejected a forged one. Reload restored six seals and the town passport entry. The curriculum link opened the correct study unit and the street return reopened the same door.
+
+The downloaded signal-box program used LangGraph 1.2.24 and langgraph-checkpoint-sqlite 3.1.3. Ten decisions each paused and resumed in separate Python processes. Recomputed results matched the saved records. The study uses a scripted model and a local calendar.
+
+A separate 320-pixel test covered delayed module startup, malformed records, blocked storage, the reading route with JavaScript disabled and direct research-panel entry. The full local regression covered 58 prior suites, including 361 lesson doors. Both new suites passed. Build reproducibility, all eight ZIP files, Ruff, JavaScript syntax and whitespace checks passed. The desktop recording and phone screenshots were visually inspected.
+
+Reproduce from the project root with Playwright on NODE_PATH, the built site at TOWN_URL, and a Python 3.12 environment with the workshop packages on HOSHI_PYTHON.
+
+python3 build.py
+node dist/examples/hoshizora/check-track.mjs
+ruff check dist/examples/hoshizora/signal_box.py
+node proof/hoshizora.cjs --live
+node proof/hoshizora-start.cjs
+node proof/lesson-purpose.cjs

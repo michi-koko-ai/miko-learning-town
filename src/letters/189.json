@@ -1,0 +1,21 @@
+{
+  "example": "Koko asks for the station with a glowing roof. Moon tower and Bloom shrine both glow, and both routes start with the same bridge.",
+  "stages": [
+    {
+      "label": "Model suggests",
+      "detail": "Crossing the bridge brings the cart closer to either station. The model can propose it while Koko’s final destination is uncertain."
+    },
+    {
+      "label": "Harness checks",
+      "detail": "Who holds the lever? Is the cart still here, and is this the current ticket? A proposal alone cannot move it."
+    },
+    {
+      "label": "Tool moves",
+      "detail": "The movement tool advances one connected track segment. At the junction, the two possible destinations call for different moves."
+    },
+    {
+      "label": "Guest steers",
+      "detail": "Ask Koko which branch she means. If a correction arrives while a previous move is queued, withdraw it or let the harness refuse it."
+    }
+  ]
+}

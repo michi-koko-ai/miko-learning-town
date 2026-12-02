@@ -3545,6 +3545,24 @@
       "type": "course",
       "url": "https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph",
       "learn": "Practice storing and updating a user instruction across visits."
+    },
+    "mixed_initiative": {
+      "title": "Horvitz · Principles of mixed-initiative user interfaces",
+      "type": "research paper",
+      "url": "https://www.microsoft.com/en-us/research/publication/principles-mixed-initiative-user-interfaces/",
+      "learn": "Decide when a calendar assistant can make progress and when to ask the guest."
+    },
+    "hindsight_rail": {
+      "title": "Javdani and colleagues · Shared Autonomy via Hindsight Optimization",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/1503.07619",
+      "learn": "Look for actions that help multiple plausible goals before the destination is known."
+    },
+    "calendar_versions": {
+      "title": "Google Calendar · Versions and conditional updates",
+      "type": "API guide",
+      "url": "https://developers.google.com/workspace/calendar/api/guides/version-resources",
+      "learn": "Explain what an event version checks when another clerk edits the room."
     }
   },
   "units": [
@@ -3788,6 +3806,11 @@
           "url": "teruteru.html#porch",
           "title": "Keep a simple promise while serving a bun",
           "primary": false
+        },
+        {
+          "url": "hoshizora.html#depot",
+          "title": "Run a proposed move at the Lantern Railway",
+          "primary": false
         }
       ],
       "reading": {
@@ -3817,6 +3840,10 @@
           "title": "Run a real tiny model on Koko’s bun order"
         },
         "followups": [
+          {
+            "url": "hoshizora.html#depot",
+            "title": "Run a proposed move at the Lantern Railway"
+          },
           {
             "url": "teruteru.html#porch",
             "title": "Keep a simple promise while serving a bun"
@@ -4268,7 +4295,10 @@
         "tegami_reason",
         "sensu_pi",
         "monaka_queries",
-        "monaka_aalpy"
+        "monaka_aalpy",
+        "mixed_initiative",
+        "hindsight_rail",
+        "calendar_versions"
       ],
       "labs": [
         {
@@ -4364,6 +4394,11 @@
         {
           "url": "surimono.html#press",
           "title": "Pass a stop signal through an agent harness at the print house"
+        },
+        {
+          "url": "hoshizora.html#depot",
+          "title": "Hand the lever back and protect an approved invitation",
+          "primary": true
         }
       ],
       "reading": {
@@ -4400,6 +4435,10 @@
         },
         "learn": "to build the loop that checks tool requests and sends results back to the model.",
         "followups": [
+          {
+            "url": "hoshizora.html#depot",
+            "title": "Hand the lever back and protect an approved invitation"
+          },
           {
             "url": "monaka.html#kitchen",
             "title": "Finish a wafer from its saved guest history"

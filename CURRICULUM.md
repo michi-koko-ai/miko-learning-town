@@ -2,6 +2,8 @@
 
 **New to agents?** [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Build a helper for Koko’s two-coin breakfast and follow its model, harness, tool and runtime through one decision. The [13-unit study path](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) gives each skill a problem, a practice game and a graduation check.
 
+[Ride Hoshizora Lantern Railway](https://michi-koko-ai.github.io/miko-learning-town/hoshizora.html#depot). Let Michi cross a shared bridge, choose a station with Koko, then recover an invitation when the room changes. [Episode 189 and its sources](field-notes/189-who-holds-the-lever.md).
+
 [Serve a rainy shift on Teru Teru Promise Porch](https://michi-koko-ai.github.io/miko-learning-town/teruteru.html#porch). Keep Hana’s umbrella, inspect the courier’s badge and wire a parcel bell that remembers whom it has notified. [Episode 188 and its reading shelf](field-notes/188-the-umbrella-that-waited.md).
 
 [Work the two windows at Katanuki Candy Counter](https://michi-koko-ai.github.io/miko-learning-town/katanuki.html#counter). Arrange overlapping tool calls, repair the candy tray and carry three smudged ferry manifests through the fog. [Episode 187 and its sources](field-notes/187-two-bags-for-one-sugar-cat.md).

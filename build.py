@@ -192,7 +192,13 @@ for marker, name in [('__WEEK__', 'week.json'), ('__RIBBONS__', 'ribbon-runs.jso
     porch_room = porch_room.replace(marker, json.dumps(data, ensure_ascii=False).replace('<', r'\u003c'))
 (DIST / 'teruteru.html').write_text(porch_room)
 
-for workshop in ('kitsunebi', 'katanuki', 'teruteru'):
+rail_source = ROOT / 'src/hoshizora'
+rail_room = (rail_source / 'room.template.html').read_text().replace('__PAPER_DESK__', (rail_source / 'calendar.html').read_text())
+rail_room = rail_room.replace('__ROUTE_LAB__', (rail_source / 'trials.html').read_text())
+rail_runs = json.loads((DIST / 'examples/hoshizora/signal-runs.json').read_text())
+(DIST / 'hoshizora.html').write_text(rail_room.replace('__SIGNALS__', json.dumps(rail_runs, ensure_ascii=False).replace('<', r'\u003c')))
+
+for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora'):
     with zipfile.ZipFile(DIST / 'examples' / (workshop + '-workshop.zip'), 'w') as archive:
         for source in sorted((DIST / 'examples' / workshop).iterdir()):
             if source.is_file() and not source.name.startswith('.'):

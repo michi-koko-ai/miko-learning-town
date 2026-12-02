@@ -1,0 +1,58 @@
+<details id="route-lab">
+  <summary>Run the same four journeys with three helpers</summary>
+  <p>
+    Koko can want Moon or Bloom. At the junction, a conductor sometimes reads
+    the ticket aloud. Each helper gets the same four combinations. Predict which
+    helper asks the fewest questions and which takes an unnecessary detour.
+  </p>
+  <div class="controls">
+    <label
+      >Guest’s destination
+      <select id="trial-goal">
+        <option value="bloom">Bloom shrine</option>
+        <option value="moon">Moon tower</option>
+      </select></label
+    ><label
+      >At the junction
+      <select id="trial-clue">
+        <option value="silent">No announcement</option>
+        <option value="heard">Conductor reads the ticket</option>
+      </select></label
+    >
+  </div>
+  <div class="trial-results">
+    <table>
+      <caption>
+        Measured trips in this teaching simulation
+      </caption>
+      <thead>
+        <tr>
+          <th>Helper</th>
+          <th>Track segments</th>
+          <th>Questions</th>
+          <th>Wrong stops rung</th>
+        </tr>
+      </thead>
+      <tbody id="trial-rows"></tbody>
+    </table>
+  </div>
+  <label
+    >Open one conductor’s log
+    <select id="trial-rule">
+      <option value="first">Ask at the depot</option>
+      <option value="fork">Take shared track, then ask</option>
+      <option value="moon">Assume Moon at a fork</option>
+    </select></label
+  >
+  <ol id="trial-log"></ol>
+  <p>
+    The game measures track segments, questions and mistaken deliveries
+    separately. It uses discrete known tracks. Javdani and colleagues studied
+    continuous robot assistance under uncertain goals, including how people
+    rated their control.
+    <a href="https://arxiv.org/abs/1503.07619"
+      >Shared Autonomy via Hindsight Optimization</a
+    >
+    · <a href="examples/hoshizora/route-trials.mjs" download>Trial program</a>.
+  </p>
+</details>
