@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#24483e" />
+    <title>Omoide Tea Inn · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Serve breakfast with Michi and Koko. Learn four kinds of agent memory, recall a cited event, update a guest preference and test a reusable tea recipe."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="omoide.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=135"></script>
+    <script defer src="school-brief.js?v=130b"></script>
+    <script defer src="course-ticket.js"></script>
+    <script defer src="vendor/sqlite-3510000/sqlite3.js"></script>
+    <script type="module" src="omoide.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#front">Skip to the front desk</a>
+    <header>
+      <nav>
+        <a href="walk.html">🐾 Bakery Lane</a
+        ><a data-study-return href="school.html#unit/route-05">Study path</a
+        ><a href="field-note-135.html">Field letter</a>
+      </nav>
+    </header>
+    <main id="inn">
+      <section class="welcome">
+        <div class="art">
+          <img
+            src="assets/omoide-inn.webp"
+            width="1080"
+            height="720"
+            alt="Michi opens a wooden keepsake drawer while Koko offers a cup of tea at their ryokan desk."
+          />
+        </div>
+        <div class="invitation">
+          <p class="kicker">Michi and Koko’s ryokan</p>
+          <h1>Omoide Tea Inn</h1>
+          <p>
+            <b
+              >Koko drank plum tea during a storm. Does that make it her
+              usual?</b
+            >
+            The guest book says barley, and today’s room tag asks for plum just
+            this once.
+          </p>
+          <p>
+            <b>You’ll learn</b> how an agent uses working, episodic, semantic
+            and procedural memory. File a slip, retrieve evidence for breakfast,
+            and test a new house recipe before serving it.
+          </p>
+          <button class="primary" id="start">Take the front-desk keys ↓</button>
+        </div>
+      </section>
+      <section class="front" id="front">
+        <div class="strip" aria-label="Inn shifts">
+          <span>File</span><span>Recall</span><span>Test a recipe</span
+          ><span>Reopen</span>
+        </div>
+        <div class="floor">
+          <p id="rank" class="kicker">First shift · Agent memory</p>
+          <h2 id="title" tabindex="-1">Open the memory drawers</h2>
+          <p id="mission">
+            Koko is arriving. Keep today’s request, the rainy-day event, her
+            usual tea and the house rule where the next clerk can use them.
+          </p>
+          <div id="board"><p>Opening the inn’s local SQLite desk…</p></div>
+          <p id="feedback" role="status" aria-live="polite"></p>
+          <div id="after"></div>
+        </div>
+      </section>
+      <section class="notes">
+        <h2>Follow one agent turn</h2>
+        <ol class="flow">
+          <li><b>Goal</b> Answer Koko’s question about the rainy visit.</li>
+          <li><b>Retrieve</b> The harness reads one dated episode.</li>
+          <li>
+            <b>Working memory</b> Put the retrieved note in the current context.
+          </li>
+          <li><b>Act</b> Answer “plum” and cite the visit.</li>
+        </ol>
+        <p>
+          A support agent can look up a previous refund for a historical
+          question, a billing preference for a future order, or a procedure for
+          handling a missing receipt.
+        </p>
+        <details>
+          <summary>Courses, papers and the runnable desk</summary>
+          <p>
+            The memory roles follow the CoALA framework. In this inn, queries
+            and a small rule interpreter make the decisions. SQLite holds the
+            records. Reopening the page rebuilds its in-memory database from
+            moves saved on this device.
+          </p>
+          <p>
+            <a href="https://arxiv.org/abs/2309.02427">CoALA paper</a> ·
+            <a
+              href="https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph"
+              >DeepLearning.AI memory course</a
+            >
+            ·
+            <a
+              href="https://langchain-ai.github.io/langmem/concepts/conceptual_guide/"
+              >LangMem guide</a
+            >
+            ·
+            <a href="https://voyager.minedojo.org/">Voyager’s skill library</a>.
+          </p>
+          <p>
+            <a href="examples/omoide-desk.zip" download
+              >Download the SQLite desk</a
+            >. Unzip it and run <code>python3 omoide_lab.py</code> to file the
+            slips, test every recipe, close the database and read the next
+            breakfast from disk.
+          </p>
+        </details>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>
