@@ -340,3 +340,8 @@ $("save").onclick = () => {
 };
 sync();
 render();
+for (const control of document.querySelectorAll(
+  "#floors, #desk-controls, #save",
+))
+  control.hidden = false;
+$("opening")?.remove();

@@ -672,6 +672,8 @@ el("room").onclick = (e) => {
     );
   }
 };
+const kokoControl = el("koko-control");
+kokoControl?.replaceWith(kokoControl.content);
 el("koko-hint").onclick = () => {
   const hints = [
     [

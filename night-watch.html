@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="yomichi.css" />
     <link rel="stylesheet" href="night-watch.css" />
     <link rel="stylesheet" href="school-brief.css" />
-    <script type="module" src="night-watch.mjs"></script>
+    <script type="module" src="night-watch.mjs?v=159b"></script>
     <script defer src="school-guides.js?v=159"></script>
     <script defer src="school-brief.js?v=142"></script>
     <script defer src="course-ticket.js"></script>
@@ -35,7 +35,8 @@
           for the bridge to clear.
         </p>
       </div>
-      <nav id="floors" aria-label="Signal box floors">
+      <p id="opening" role="status">Opening the signal box…</p>
+      <nav hidden id="floors" aria-label="Signal box floors">
         <button data-level="0">1 · Read the signal</button
         ><button data-level="1">2 · Wire the bridge</button
         ><button data-level="2">3 · Race the clocks</button>
@@ -64,7 +65,7 @@
             A · Amber gate　 B · Bridge　 C · Plum gate　 D · Cart bay
           </p>
         </div>
-        <div class="controls">
+        <div class="controls" id="desk-controls" hidden>
           <p class="kicker" id="rank"></p>
           <h2 tabindex="-1" id="mission"></h2>
           <p id="instructions"></p>
@@ -142,7 +143,7 @@
           <p class="kicker">Dispatcher’s log</p>
           <h2>What did the runtime observe?</h2>
           <div id="log"></div>
-          <button id="save">Save my dispatch log</button>
+          <button id="save" hidden>Save my dispatch log</button>
         </div>
       </section>
       <section class="card">
