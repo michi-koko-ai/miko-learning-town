@@ -1894,7 +1894,7 @@
         },
         {
           "url": "playhouse.html#bakery",
-          "action": "Run the loop as a physical bakery game."
+          "action": "Deliver the bun, identify the signed receipt and predict which change reopens the order."
         },
         {
           "url": "index.html#play/q03",
@@ -1953,7 +1953,9 @@
         "noren_bakker",
         "noren_stanford",
         "ramune_guide",
-        "ramune_explain"
+        "ramune_explain",
+        "anthropic_evals",
+        "tau_bench"
       ],
       "labs": [
         {
@@ -2479,7 +2481,8 @@
         "emaki_video",
         "emaki_model",
         "noren_bakker",
-        "noren_stanford"
+        "noren_stanford",
+        "hf_action_cycle"
       ],
       "labs": [
         {
@@ -2917,7 +2920,10 @@
         "guild_mrta",
         "guild_matching",
         "guild_recitation",
-        "guild_ortools"
+        "guild_ortools",
+        "openai_trace",
+        "tau_bench",
+        "tau_talk"
       ],
       "labs": [
         {

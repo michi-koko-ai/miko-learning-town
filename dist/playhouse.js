@@ -39,22 +39,27 @@
   }
   function newSession(id) {
     return {index:counts[id]%rooms[id].rounds.length,station:'',observed:false,bun:'',baked:'',heat:0,packed:[],clock:0,
-      routes:[null,null],won:false,started:false,tip:rooms[id].hint};
+      routes:[null,null],won:false,started:false,tip:rooms[id].hint,log:PlazaReceipts.newLog()};
   }
   function activeRound() {return rooms[room].rounds[session.index];}
   function toneWin(){playTone(659);setTimeout(()=>playTone(880),100);}
   function stopClock(){if(auto!==null)clearInterval(auto);auto=null;}
   function win(message) {
     if(session.won)return;
-    session.won=true;session.tip=message;counts[room]=Math.min(9999,counts[room]+1);save();stopClock();toneWin();
+    session.won=true;session.tip=message;
+    PlazaReceipts.complete(room, session, message);
+    counts[room]=Math.min(9999,counts[room]+1);save();stopClock();toneWin();
     lead.petAt=buddy.petAt=performance.now();effects('✦');effects('♡',buddy.x,buddy.y-12);
-    say(message);renderNotes();renderBench();
+    say(message);renderNotes();renderBench();$('receipt-desk').querySelector('summary').focus();
   }
-  function announce(message){session.tip=message;say(message);renderBench();updateTrail();}
+  function announce(message,kind='station'){
+    PlazaReceipts.record(session.log,kind,message);
+    session.tip=message;say(message);renderBench();updateTrail();
+  }
   function newRound(retry=false) {
     const index=session.index; stopClock();sessions[room]=newSession(room);session=sessions[room];
     if(retry)session.index=index;
-    say(session.tip);renderNotes();renderBench();
+    say(session.tip);renderNotes();renderBench();PlazaReceipts.show(room);
   }
   function clockSound(){ $('sound').textContent=sound?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',sound); }
   $('sound').onclick=()=>{sound=!sound;clockSound();save();playTone(540);};
@@ -76,7 +81,7 @@
     lead.x=id?48:51;lead.y=id?85:83;buddy.x=lead.x+12;buddy.y=lead.y-4;
     lead.face=1;buddy.face=-1;
     say(session?.tip||'I can smell the berry buns! Shall we ring the bakery bell?');
-    renderNotes();renderBench();
+    renderNotes();renderBench();PlazaReceipts.show(room);
     if(id)scene.focus({preventScroll:true});
     window.scrollTo(0,0);
   }
@@ -152,17 +157,17 @@
     session.station=id;playTone(350);
     $('stations').querySelectorAll('[data-spot]').forEach(b=>b.toggleAttribute('data-selected',b.dataset.spot===id));
     if(room==='bakery'){
-      if(id==='ticket'){session.observed=true;announce(activeRound().guest+' rang in a fresh order for one '+activeRound().bun.toLowerCase()+' bun. The current ticket is clipped to your apron.');}
+      if(id==='ticket'){session.observed=true;announce(activeRound().guest+' rang in a fresh order for one '+activeRound().bun.toLowerCase()+' bun. The current ticket is clipped to your apron.','ticket');}
       if(id==='oven')announce(session.baked?'Your baked bun is ready. Carry it to the serving counter.':'Pick a filling at the workbench. Turn the oven twice for a golden crust.');
       if(id==='guest'){
         const r=activeRound();
         if(!session.baked){announce('The serving tray is empty. Bake a bun at the oven first.');}
         else if(!session.observed){announce('There is no current ticket to match this bun to. Ring the ticket bell.');}
-        else if(session.baked!==r.bun){session.baked='';session.bun='';session.heat=0;announce(r.guest+' returned that bun. The ticket asks for '+r.bun.toLowerCase()+'. Try a fresh batch.');}
+        else if(session.baked!==r.bun){session.baked='';session.bun='';session.heat=0;announce(r.guest+' returned that bun. The ticket asks for '+r.bun.toLowerCase()+'. Try a fresh batch.','returned');}
         else win(r.guest+' takes the golden '+r.bun.toLowerCase()+' bun and signs the ticket. One observed order, one confirmed delivery!');
       }
     } else if(room==='tea'){
-      if(id==='guestnote'){session.observed=true;announce(activeRound().guest+' asks, “'+activeRound().ask+'”');}
+      if(id==='guestnote'){session.observed=true;announce(activeRound().guest+' asks, “'+activeRound().ask+'”','request');}
       if(id==='shelf')announce('Tap a leaf card to put it on the tray. Tap it again to take it off. Leave one space for the answer.');
       if(id==='serve')serveTea();
     } else {
@@ -173,14 +178,14 @@
   function bakeAction(action,value) {
     if(action==='fill'){session.bun=value;session.heat=0;session.baked='';announce(value+' dough is in the oven. Give it two beats of heat.');}
     if(action==='heat'&&session.bun&&!session.baked){session.heat=Math.min(3,session.heat+1);playTone(315+session.heat*65);announce(['','Still pale. One more beat.','Golden! Lift your bun now.','The crust is scorched. Pick a filling to start a fresh batch.'][session.heat]);}
-    if(action==='lift'&&session.bun&&!session.baked){if(session.heat===2){session.baked=session.bun;effects('🥐');announce('A golden '+session.bun.toLowerCase()+' bun! Walk to Serve guest with your tray.');}else announce(session.heat<2?'The center is still doughy. The oven needs two beats.':'This one is scorched. Mix another bun.');}
+    if(action==='lift'&&session.bun&&!session.baked){if(session.heat===2){session.baked=session.bun;effects('🥐');announce('A golden '+session.bun.toLowerCase()+' bun! Walk to Serve guest with your tray.','baked');}else announce(session.heat<2?'The center is still doughy. The oven needs two beats.':'This one is scorched. Mix another bun.','failed-lift');}
   }
   function packedSize(){return session.packed.reduce((n,i)=>n+activeRound().cards[i][1],0);}
   function packCard(i) {
     const r=activeRound();
     if(session.packed.includes(i)){session.packed=session.packed.filter(x=>x!==i);announce('Returned '+r.cards[i][0]+' to the shelf.');}
     else if(packedSize()+r.cards[i][1]>r.capacity)announce('The tray is full. Return a leaf card to the shelf and try again.');
-    else {session.packed.push(i);effects('🍃');announce('Packed '+r.cards[i][0]+'. '+(r.capacity-packedSize())+' spaces remain.');}
+    else {session.packed.push(i);effects('🍃');announce('Packed '+r.cards[i][0]+'. '+(r.capacity-packedSize())+' spaces remain.','pack-'+i);}
   }
   function serveTea() {
     const r=activeRound();
@@ -194,11 +199,14 @@
     const r=activeRound(),route=['Moon','Sun'][i];
     if(session.routes[i]!==null){announce(route+' mail already has a worker. Check the route board for its receipt.');return;}
     if(i===1&&r.dependent&&session.routes[0]!==0){announce('The Sun envelope has no address yet. Bring back the Moon receipt to reveal it.');return;}
-    session.routes[i]=r.times[i];session.started=true;effects('✉');announce(route+' mail dispatched at beat '+session.clock+'. '+r.times[i]+' beats to return.');
+    session.routes[i]=r.times[i];session.started=true;effects('✉');announce(route+' mail dispatched at beat '+session.clock+'. '+r.times[i]+' beats to return.','dispatch-'+i);
   }
   function beat() {
     if(room!=='post'||session.won||session.clock>=activeRound().deadline){stopClock();return;}
-    session.clock++;session.routes=session.routes.map(n=>n===null?null:Math.max(0,n-1));playTone(390);
+    session.clock++;session.routes=session.routes.map((n,i)=>{
+      if(n===1)PlazaReceipts.record(session.log,'arrival-'+i,['Moon','Sun'][i]+' worker returned a receipt at beat '+session.clock+'.');
+      return n===null?null:Math.max(0,n-1);
+    });playTone(390);
     const deadline=session.clock>=activeRound().deadline;
     if(deadline||session.routes.every(n=>n===0))stopClock();
     announce(session.routes.every(n=>n===0)?'Both receipts are in! Bring them to the stamp desk.':deadline?'The closing bell rang. Check the desk, then retry this shift.':'Beat '+session.clock+'. Check the routes for incoming mail.');
@@ -310,7 +318,13 @@
     const r=rooms[room];
     if(session.won){
       const next=order[(order.indexOf(room)+1)%order.length];
-      $('bench').innerHTML='<div class="bench won"><h3><span class="reward-icon">'+r.icon+'</span>'+r.stamp+' stamp!</h3><p>'+counts[room]+' '+(counts[room]===1?'shift':'shifts')+' completed here.</p><div class="worktop">'+button('again','Play next shift','class="strong"')+button('next','Visit '+rooms[next].title)+'</div></div>';return;
+      $('bench').innerHTML='<div class="bench won"><h3><span class="reward-icon">'+r.icon+'</span>'+r.stamp+' stamp!</h3><p>'+counts[room]+' '+(counts[room]===1?'shift':'shifts')+' completed here.</p><div class="worktop">'+button('again','Play next shift')+button('next','Visit '+rooms[next].title)+'</div></div>';
+      const stop=window.SchoolBrief?.courseStep('playhouse.html#'+room);
+      if(stop){
+        const link=document.createElement('a');link.className='receipt-course';link.id='plaza-next-study';
+        link.href=stop.href;link.textContent=stop.label;$('bench').querySelector('.worktop').prepend(link);
+      }
+      return;
     }
     const focused=document.activeElement?.closest('#bench [data-act]');
     const oldKey=focused&&[focused.dataset.act,focused.dataset.value];

@@ -342,30 +342,33 @@
   },
   "playhouse.html#bakery": {
     "problem": "Yesterday’s chalkboard names a different order. Koko needs the bun on today’s live ticket and proof that it reached the correct guest.",
-    "mechanism": "Run an observe–act–check loop: read the live ticket, use the bakery tool, then verify the guest’s receipt before stopping.",
+    "mechanism": "You choose the next move for the model. The harness checks actions, the bell and oven act as tools, and the runtime keeps the ticket and tray between turns. The guest signs for a matching bun.",
     "example": "Pippa ordered honey today. Michi rings the bell, reads “Honey”, bakes a honey bun and waits for Pippa to accept it.",
     "name": "Bell Bakery",
-    "goal": "The agent loop",
+    "goal": "Use an agent loop to deliver the right order and identify the evidence that lets it stop.",
     "area": "Plaza playrooms",
-    "level": 0
+    "level": 0,
+    "transfer": "Close a parcel request after the carrier records delivery for the matching package."
   },
   "playhouse.html#tea": {
-    "problem": "Pack a tiny tea tray with just enough evidence to answer a guest.",
-    "mechanism": "First, pip’s question tells the agent which evidence matters. Then, one of four game spaces stays free for the answer.",
+    "problem": "Pip wants today’s caffeine-free tea. The shelf holds an old menu and a poem as well as the current menu. Only four spaces fit on the tray.",
+    "mechanism": "Read the request, pack the current evidence and leave space for the answer. The receipt detective lets you remove one card to see which fact goes missing.",
     "example": "Pip asks for a caffeine-free tea. In this four-space game window, the request takes one space, today’s menu takes two, and the reply needs one.",
     "name": "Teacup Library",
-    "goal": "Context and token budgets",
+    "goal": "Build a small context window that contains the evidence needed to answer.",
     "area": "Plaza playrooms",
-    "level": 1
+    "level": 1,
+    "transfer": "A support assistant needs the customer’s question, the current policy and room in its context budget to answer."
   },
   "playhouse.html#post": {
-    "problem": "Dispatch the cats, watch their routes, and stamp one verified delivery.",
-    "mechanism": "First, the coordinator gives each worker a route, a return address and a receipt to bring back. Then, the desk waits for both distinct receipts and stamps the batch once.",
+    "problem": "Two letters must arrive before the desk closes. On one shift the second worker needs an address carried by the first.",
+    "mechanism": "Dispatch independent routes together. If one route needs an earlier result, wait for it. Join one receipt from each worker at the desk.",
     "example": "Moon mail takes three beats. Sun mail takes two. Sending both at beat zero brings both receipts home by beat three. Sending them one after another takes five beats.",
     "name": "Star Post",
-    "goal": "Agent crews and dependencies",
+    "goal": "Coordinate two workers and verify their distinct results before closing a job.",
     "area": "Plaza playrooms",
-    "level": 2
+    "level": 2,
+    "transfer": "A shopping assistant needs both an inventory result and a price result before promising a quote."
   },
   "midway.html#pond/1": {
     "problem": "Find Fig’s current ribbon color. Catch the observation that supports it.",

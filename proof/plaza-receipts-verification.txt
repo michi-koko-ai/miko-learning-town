@@ -1,0 +1,26 @@
+Michi’s receipt detective · release 120
+Tested in Chromium on a clean browser profile at 1120×820 with a keyboard and at 375×812 with touch.
+
+python3 build.py && python3 proof/quality.py
+PASS Embedded curriculum, the 24 island quests, 52 rounds and local page dependencies.
+
+node proof/compass-order.mjs
+PASS The ordered core and stage project in each of the four curriculum tiers.
+
+node proof/school.cjs --live
+PASS First-visit definitions, the bakery helper, persisted reservation, four tiers, thirteen readings, 78 core placements, source shelf and Python download.
+
+node proof/first-look.cjs --live
+PASS The definitions, first observed outcome and first play button fit on both viewports. The opening example is operable before JavaScript starts.
+
+node proof/study-compass.cjs --live && node proof/curriculum-rewards.cjs --live
+PASS Real first quest, incorrect answer, saved stamp, second quest, bakery entrance, return tickets and all 78 curriculum handoffs.
+
+node proof/plaza-receipts.cjs
+Opening: switch among ferry, blank and signed slips; exactly one outcome is visible.
+Bakery: actually return the wrong filling, trace the corrected order to a guest signature, change the filling, reread the ticket and follow the next lesson into the token quest.
+Library: pack and remove a card, identify the current evidence, reorder the cards and remove the menu.
+Post: dispatch independent routes together; on the third shift try to send Sun before Moon brings the address. Inspect the actual return beats and test a duplicated route.
+Cross-check all nine desktop shifts and one shift in each room on mobile. Make incorrect and correct predictions, reload the completed reviews, verify stamp counts, and compare the JSON download with the stored browser receipt.
+Check a pre-existing passport, damaged receipt, long interaction log and two tabs reviewing different shifts.
+Screenshots show the opening, bakery and three room cases. The H.264 walkthrough covers the opening and all three rooms.

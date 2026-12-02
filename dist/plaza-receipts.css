@@ -1,0 +1,20 @@
+#receipt-desk { margin: 0 1rem 1.3rem; padding: .85rem 1rem; background: #fffaea; border: 2px dashed #a48158; border-radius: 1rem; color: #473325 }
+#receipt-desk[hidden], #receipt-sheet [hidden] { display: none }
+#receipt-desk > summary { cursor: pointer; font-weight: 800; color: #65391e }
+#receipt-sheet { max-width: 62ch; margin: 1rem auto 0; overflow-wrap: anywhere }
+#receipt-sheet h3, #receipt-sheet h4 { margin: .4rem 0 }
+#receipt-sheet p, #receipt-sheet li { line-height: 1.5 }
+#receipt-sheet fieldset { min-width: 0; margin: 1rem 0 .6rem; padding: .6rem .8rem; border: 1px solid #cbb78e; border-radius: .6rem }
+#receipt-sheet legend { font-weight: 700; padding: 0 .25rem }
+#receipt-sheet button { background: #fff; color: #4b382c; border: 1px solid #a99370; border-radius: .55rem; padding: .55rem .75rem; margin: .2rem .25rem .2rem 0; font: inherit; text-align: left; cursor: pointer }
+#receipt-sheet button:disabled { opacity: .72; cursor: default }
+#receipt-sheet output { display: block; line-height: 1.5 }
+#receipt-sheet a { display: inline-block; padding: .5rem; color: #654521 }
+#receipt-sheet .case-label { font-size: .8rem; color: #6d512a; font-weight: 700; margin: .1rem 0 }
+#receipt-sheet .receipt-badge { background: #f7e4a7; border-radius: .65rem; padding: .7rem; font-weight: 700 }
+.receipt-timeline { padding-left: 2.25rem; border-left: 3px solid #b9cc9a }
+.receipt-timeline li { padding: .25rem; margin: .25rem 0 }
+.receipt-flow { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; list-style: none; padding: 0 }
+.receipt-flow li { background: #e6eddc; border: 1px solid #afc39f; border-radius: .5rem; padding: .3rem .55rem; font-weight: 700 }
+.receipt-flow li + li::before { content: '→ '; color: #416643 }
+.receipt-course { display: inline-block; padding: .65rem .9rem; color: white; background: #4c6846; border-radius: .75rem; font-weight: 700 }

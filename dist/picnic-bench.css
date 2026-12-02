@@ -201,8 +201,9 @@
 .arrival-trace input { accent-color: #245742; }
 .arrival-trace input:focus-visible { outline: 2px solid #285641; outline-offset: 2px; }
 .school-arrival .arrival-trace p { font-size: inherit; margin: .1rem 0 0; line-height: 1.3; }
-.arrival-trace .blank-answer, #slip-blank:checked ~ .ferry-answer { display: none; }
-#slip-blank:checked ~ .blank-answer { display: block; }
+.arrival-trace .blank-answer, .arrival-trace .signed-answer,
+#slip-blank:checked ~ .ferry-answer, #slip-signed:checked ~ .ferry-answer { display: none; }
+#slip-blank:checked ~ .blank-answer, #slip-signed:checked ~ .signed-answer { display: block; }
 .picnic-bench {
   color: #294336;
 }

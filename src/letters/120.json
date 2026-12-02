@@ -1,0 +1,21 @@
+{
+  "example": "Pippa orders honey. A golden bun on Michi’s tray and Pippa’s signed ticket tell you two different things. Follow the evidence through one bakery shift.",
+  "stages": [
+    {
+      "label": "Observe",
+      "detail": "The ticket bell returns Pippa’s current order for honey."
+    },
+    {
+      "label": "Choose and act",
+      "detail": "Michi chooses honey. The oven returns a golden bun after two heat beats."
+    },
+    {
+      "label": "Check the outcome",
+      "detail": "Pippa accepts the matching bun. The simulated order closes."
+    },
+    {
+      "label": "Change one fact",
+      "detail": "Replace honey with plum. Pippa’s unchanged order would stay open."
+    }
+  ]
+}
