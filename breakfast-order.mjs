@@ -111,6 +111,63 @@ function receive(answer) {
   saveProgress();
   next("receipt");
 }
+function drawOrder() {
+  const board = ["jobs", "job-slip", "badge"].includes(phase);
+  const ended = phase === "receipt";
+  const call = "readTray(" + order.bun + ")";
+  const proposed = phase === "permit" || Boolean(observation);
+  const captions = {
+    model: proposed ? "Proposed " + call : "Has yesterday’s menu",
+    harness: observation ? "Allowed " + call : "May run a price lookup",
+    tool: observation
+      ? observation.stock +
+        " " +
+        observation.bun +
+        " left · " +
+        observation.price +
+        " coins each"
+      : "Today’s stock and price are unknown",
+    runtime: ended
+      ? "Order closed"
+      : evidence
+        ? "Recovered the filed slip"
+        : saved
+          ? saved.observation
+            ? "Filed the goal and slip"
+            : "Filed the name only"
+          : "Waiting for a filed slip",
+    reply: ended
+      ? answers[modelProposal(order, evidence).answer]
+      : evidence
+        ? "Use the recovered slip to decide"
+        : "Waiting for today’s evidence",
+  };
+  const guide = {
+    model: "Propose a lookup",
+    harness: "Check the request",
+    tool: "Read today’s tray",
+    runtime: "Keep the case",
+    reply: "Answer or ask",
+  };
+  $("order-goal").textContent = board
+    ? "Your bakery helper can check one tray, hand off its evidence and answer a guest."
+    : "Goal · Can " +
+      order.guest +
+      " buy a " +
+      order.bun +
+      " bun with " +
+      order.budget +
+      " coins?";
+  for (const node of document.querySelectorAll(".flow [data-role]")) {
+    node.querySelector("span").textContent = (board ? guide : captions)[
+      node.dataset.role
+    ];
+    if (node.dataset.role === part[phase])
+      node.setAttribute("aria-current", "step");
+    else node.removeAttribute("aria-current");
+  }
+}
+
 function render() {
   const first = order.id === "plum";
   $("request").textContent = order.guest + " wants a " + order.bun + " bun";
@@ -141,11 +198,7 @@ function render() {
   $("trace").textContent = trace.length
     ? trace.join(" → ")
     : "The guest’s request and yesterday’s menu are all the model has seen.";
-  for (const node of document.querySelectorAll("[data-role]")) {
-    if (node.dataset.role === part[phase])
-      node.setAttribute("aria-current", "step");
-    else node.removeAttribute("aria-current");
-  }
+  drawOrder();
   const who = order.guest;
   if (phase === "start") {
     show(

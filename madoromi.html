@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#583661" />
+    <title>Madoromi Star Slide · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="madoromi.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script type="module" src="madoromi.mjs"></script>
+    <script defer src="school-guides.js?v=168"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a
+        ><a data-study-return href="school.html#unit/route-13"
+          >Learning agents</a
+        ><a href="pocket-map.html">Course map</a>
+      </nav>
+    </header>
+    <main id="slide">
+      <p class="kicker">Lantern Heights · Michi’s movie club</p>
+      <h1>Madoromi Star Slide</h1>
+      <p class="guide">
+        <b>Learn why an agent needs to know what ended a run.</b> Koko can earn
+        two stars at the picnic or six at the summit. If the clock sheep’s
+        camera stops halfway, what should a future courier learn from that ride?
+      </p>
+      <p class="guide">
+        In a warehouse simulator, a recording can stop while a cart still has
+        time to deliver. Mark the cause, then race two couriers to see what your
+        training records taught them.
+        <a href="breakfast-order.html?study=route-01#parts"
+          >Meet the model, harness, tools and runtime at breakfast →</a
+        >
+      </p>
+      <noscript
+        ><a href="field-note-168.html"
+          >Read the illustrated star-slide lesson.</a
+        >
+        Enable JavaScript to ride.</noscript
+      >
+      <div id="game" hidden>
+        <nav class="floors" aria-label="Movie club floors">
+          <button data-floor="0">1 · Ride the slide</button
+          ><button data-floor="1">2 · Cut the film</button
+          ><button data-floor="2">3 · Race the couriers</button
+          ><span class="rank" id="crests"></span>
+        </nav>
+        <div class="pair">
+          <section>
+            <div
+              id="scene"
+              class="scene"
+              aria-label="Star slide with a launch, middle cloud, summit and picnic landing"
+            >
+              <div class="cat" data-cat="koko" role="img" aria-label="Koko">
+                <small>Koko</small>
+              </div>
+              <div class="cat" data-cat="michi" role="img" aria-label="Michi">
+                <small>Michi</small>
+              </div>
+              <div
+                class="cat"
+                data-cat="planner"
+                role="img"
+                aria-label="Clock sheep"
+              >
+                <small>Sheep</small>🐑
+              </div>
+              <span class="sky" id="position"></span>
+            </div>
+            <p class="action-help" id="legend"></p>
+          </section>
+          <section class="panel">
+            <div id="playlist"></div>
+            <span class="kicker" id="rank"></span>
+            <h2 id="title" tabindex="-1"></h2>
+            <p id="brief"></p>
+            <p class="counter" id="counter"></p>
+            <div id="controls"></div>
+            <div class="row" id="actions"></div>
+            <p id="message" role="status"></p>
+          </section>
+        </div>
+        <section class="film">
+          <h2 id="diagramTitle">The courier’s film strip</h2>
+          <div id="diagram"></div>
+        </section>
+        <details class="film">
+          <summary>Where is the agent in this game?</summary>
+          <p>
+            On the first floor you supply Koko’s actions. The slide is her
+            environment. It returns an observation, a reward and the
+            order-ending flag. A camera wrapper adds the recording-cutoff flag.
+            The collector saves that transition before resetting the next ride.
+            Upstairs, a tabular learner uses those transitions to estimate
+            action values. Its policy chooses the highest-valued available move.
+          </p>
+          <p>
+            A support harness can also record why a run stopped and what it last
+            observed. The star-return calculation applies to this game’s
+            specified reward and discount.
+            <a href="field-note-168.html"
+              >See the step diagram, framework code and research →</a
+            >
+          </p>
+        </details>
+        <section id="reward" class="film" hidden>
+          <p class="kicker">Three star reels</p>
+          <h2>Your director’s booth</h2>
+          <p>
+            Film an original untimed ride, then add it to a training shelf.
+            Choose the guest’s deadline separately and race all three couriers.
+            Save the journal to rerun your film and their learned first moves in
+            Gymnasium.
+          </p>
+          <div id="studio"></div>
+          <p id="studioStatus" role="status"></p>
+          <div class="row">
+            <button id="journal">Save my film journal</button
+            ><a href="examples/madoromi.py" download>Save the Python workshop</a
+            ><a href="examples/madoromi-native.json" download
+              >Save the native film book</a
+            >
+          </div>
+          <p>
+            Install <code>gymnasium==1.4.0</code>, then run
+            <code>python madoromi.py --journal madoromi-journal.json</code>.
+          </p>
+        </section>
+      </div>
+      <footer>
+        <a href="chidori.html#bridges">Walk Chidori Tide Bridges →</a
+        ><a href="field-note-168.html">Read Michi’s film-club letter →</a>
+      </footer>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>
