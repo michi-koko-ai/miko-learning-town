@@ -76,7 +76,7 @@
     "title": "Script or scout?",
     "concept": "Workflow versus agent",
     "story": "The schoolhouse needs one helper for a fixed closing ritual and another for a lost-kitten search whose next clue is unknown.",
-    "takeaway": "Use a workflow when the path is known. Use an agent when observations must determine the next action, with a budget and stop rule.",
+    "takeaway": "A fixed workflow can branch on a live result when the application defines the routes. In an agent loop the model chooses which permitted action to take next. The harness enforces the budget and stopping rules.",
     "source": {
       "title": "Building effective agents",
       "url": "https://www.anthropic.com/research/building-effective-agents"

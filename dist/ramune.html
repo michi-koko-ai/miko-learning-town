@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#1d514a" />
+    <title>Ramune Switchboard · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="ramune.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=119"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="ramune.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="walk.html"
+        ><img src="assets/paw.png" alt="" /> Miko Town</a
+      >
+      <nav>
+        <a href="school.html#unit/route-01">Beginner course</a
+        ><a href="field-note-119.html">Michi’s field letter</a>
+      </nav>
+    </header>
+    <main>
+      <section class="shop">
+        <img
+          class="shop-art"
+          src="assets/ramune-school.webp"
+          alt="Michi and Koko at a summer ramune stand with glass soda bottles, two colorful cords and a brass lever."
+        />
+        <div>
+          <p class="over">Bakery Lane · Soda school</p>
+          <h1>Ramune Switchboard</h1>
+          <p>
+            <b>Your problem</b> Koko has three jobs. Write a soda sign, sort
+            color-coded crates and find a missing delivery.
+          </p>
+          <p>
+            <b>You’ll learn</b> when one model reply is enough, how a workflow
+            can branch, and who picks the next tool in an agent loop.
+          </p>
+          <a id="serve" href="#counter" class="primary"
+            >Open the soda counter ↓</a
+          >
+        </div>
+      </section>
+      <section id="counter" tabindex="-1" aria-label="Ramune soda counter">
+        <nav id="tabs" aria-label="Soda school counters"></nav>
+        <div class="station">
+          <div class="meter">
+            <span id="badge"></span><span id="progress"></span>
+          </div>
+          <h2 id="title"></h2>
+          <div id="game"></div>
+          <p id="feedback" aria-live="polite" role="status"></p>
+        </div>
+      </section>
+      <section class="transfer">
+        <h2>Who chooses the next tool?</h2>
+        <ol class="blueprint">
+          <li>
+            <b>One reply</b> Given the fruit and price, a model drafts the sign.
+          </li>
+          <li>
+            <b>Wired workflow</b> A tool reads the tag. The shop’s table chooses
+            the matching shelf.
+          </li>
+          <li>
+            <b>Agent loop</b> A model can propose a tool after each clue. The
+            harness checks and runs it. The runtime carries the receipt to the
+            next turn.
+          </li>
+        </ol>
+        <p>
+          The switchboard runs entirely in your browser. You act as the model on
+          the scout counter. You can inspect each proposal, the observed result
+          and the rule that stopped the search.
+        </p>
+        <a href="examples/ramune-switchboard.mjs" download
+          >Download the runnable switchboard</a
+        >
+        · <a href="field-note-119.html">Read the illustrated example</a>
+      </section>
+      <aside data-lesson-guide></aside>
+    </main>
+  </body>
+</html>

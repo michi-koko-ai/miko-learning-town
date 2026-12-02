@@ -1859,6 +1859,18 @@
       "type": "video",
       "url": "https://see.stanford.edu/Course/CS229/51",
       "learn": "Start at 4:13 and name a condition that is hidden from the agent at the fork."
+    },
+    "ramune_guide": {
+      "title": "OpenAI · A practical guide to building agents",
+      "type": "engineering guide",
+      "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+      "learn": "Identify when a conventional rule can handle a request and when an agent needs to choose the next tool."
+    },
+    "ramune_explain": {
+      "title": "Chi, de Leeuw, Chiu and LaVancher · Eliciting Self-Explanations Improves Understanding",
+      "type": "research paper",
+      "url": "https://education.asu.edu/sites/g/files/litvpz656/files/lcl/chideleeuwchiulavancher_2.pdf",
+      "learn": "Read the study setting, then compare your explanation of who chose the icebox with the two actual traces."
     }
   },
   "units": [
@@ -1866,7 +1878,7 @@
       "id": "route-01",
       "tier": 0,
       "title": "Model, workflow, agent",
-      "problem": "A fluent answer can sound like a completed task. Koko needs to know whether a helper only wrote a sentence, followed a fixed recipe, or checked the world and acted.",
+      "problem": "Koko needs to know whether a helper wrote an answer, followed rules that can branch on a live result, or let a model choose the next action.",
       "outcome": "Choose between a single model response, a fixed workflow and an agent. Draw the loop from a user goal to an observed tool result.",
       "example": "A support team can answer a fixed FAQ from a known page. A damaged-order investigation may need the helper to ask for a photo, read the order and choose its next action from that evidence.",
       "prerequisite": "Start with Michi’s First Agent School. The town exercises need no prior coding. For the optional Python build, know what a function and a dictionary are.",
@@ -1939,9 +1951,15 @@
         "geta_options",
         "geta_berkeley",
         "noren_bakker",
-        "noren_stanford"
+        "noren_stanford",
+        "ramune_guide",
+        "ramune_explain"
       ],
       "labs": [
+        {
+          "url": "ramune.html#sign",
+          "title": "Teach back the three designs at the Ramune Switchboard"
+        },
         {
           "url": "delivery.html#counter",
           "title": "Build your first delivery agent"

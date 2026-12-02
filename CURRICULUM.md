@@ -59,7 +59,7 @@ Each place contains four quests. Beginners can follow the ferry route in order. 
 | Context window | The amount of information the model can handle in a request, measured in tokens. Instructions, conversation, tool results and room for an answer compete for space. |
 | Tool | A capability the application can execute, such as looking up a departure or reserving a seat. A model can request its use. |
 | Agent | A system in which the model can choose a next action from the goal and observations. The application supplies the tools, permissions, limits and state. |
-| Workflow | A sequence of steps specified by the application. A workflow can include model calls and can contain an agent. |
+| Workflow | Steps and branches specified by the application. A blue crate and a red crate can trigger different tools under the same workflow. A workflow can include model calls and can contain an agent. |
 | Retrieval | Looking up relevant material outside the model. Retrieval-augmented generation, or RAG, makes that material available when an answer is generated. |
 | Inference | Running a trained model on an input. In a generative model, prefill processes the prompt and decode produces new output tokens. |
 | Trace | A record of related events or timed operations in one request. A span can represent a lookup, a model call or a handoff. |

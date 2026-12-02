@@ -10,7 +10,7 @@
   },
   "index.html#play/q02": {
     "problem": "The schoolhouse needs one helper for a fixed closing ritual and another for a lost-kitten search whose next clue is unknown.",
-    "mechanism": "Use a workflow when the path is known. Use an agent when observations must determine the next action, with a budget and stop rule.",
+    "mechanism": "A fixed workflow can branch on a live result when the application defines the routes. In an agent loop the model chooses which permitted action to take next. The harness enforces the budget and stopping rules.",
     "example": "Who should run the nightly three-bell closing routine? Choose “A fixed workflow with three checked steps”. The known sequence stays predictable, testable, and inexpensive.",
     "name": "Script or scout?",
     "goal": "Workflow versus agent",
@@ -2679,5 +2679,14 @@
     "problem": "Three lights can disagree, and festival guests visit the two rooms at different rates.",
     "mechanism": "Choose an observation rule and forecast the door for the same three flashes. Enumerate the weighted outcomes under both booking registers.",
     "example": "With seven left bookings per right one, right → left → right yields 7 to 3 odds for left. Under equal bookings those same flashes favor right."
+  },
+  "ramune.html#sign": {
+    "name": "Ramune Switchboard",
+    "area": "Ramune Switchboard",
+    "level": 0,
+    "goal": "Choose a single reply, a branching workflow or an agent and identify who selected the next action",
+    "problem": "Michi needs a sign, two known crate routes and help finding a delivery whose next stop is unknown.",
+    "mechanism": "Wire a table before the shift, then act as a scout after each receipt. Compare matching blue-crate traces and choose suitable helpers for three new costume jobs.",
+    "example": "Both helpers read blue ticket R12 and visit the icebox. The route table chose one shelf. On the other run the scout proposed the shelf after reading the ticket."
   }
 }

@@ -369,6 +369,8 @@ const TownTrail = (() => {
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
     add('Michi’s Request Counter', 'Choose an action from a parcel scan, ferry notice or test receipt', 'First Agent School', 0,
       ['Foundations', 'Harnesses'], 'school.html#commission/support', () => raw('miko-school-commission-v1/support')?.stamps?.filter(Boolean).length === 2);
+    add('Ramune Switchboard', 'Choose a model reply, branching workflow or scout agent and explain who owns the next action', 'Ramune Switchboard', 0,
+      ['Foundations', 'Harnesses'], 'ramune.html#sign', () => raw('miko-ramune-school-v1')?.stamp === true);
     add('Firefly Noren Inn', 'Carry a clue past two identical curtains', 'Firefly Noren Inn', 0,
       ['Foundations', 'Memory'], 'twinveil.html#pocket', () => has(raw('miko-twinveil-v1')?.seals, 0));
     add('Firefly Guest Ledger', 'Update a belief and test a memory policy against every guest roll', 'Firefly Noren Inn', 3,

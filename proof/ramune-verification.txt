@@ -1,0 +1,7 @@
+Ramune Switchboard · release 119
+PASS python3 build.py && python3 proof/quality.py. The revised first-quest explanation is present in the playable quest and its school brief.
+PASS node proof/ramune-model.mjs. Checked all 16 combinations of wiring and tickets and all 500 three-read scout sequences against independently derived expected actions, budgets and outcomes. Matched blue receipts with distinct decision owners. Tested invalid tools, handoff, terminal replay and the wrong rainy-day tag.
+PASS node proof/compass-order.mjs. All 78 ordered core stops and four stage projects still resolve.
+PASS local proof/ramune.cjs. Desktop 1120 × 820 and touch 375 × 812 entered through the real beginner compass and both rounds of the first quest. Played a bad sign, repaired a bad cord, compared downloaded Node receipts, followed a redirected crate, rejected a lucky guess for route credit and handed off a mismatched tag after three reads. Both runs identified the trace ambiguity, matched three costume jobs, saved and exported a local explanation, rewired the counter on replay and kept the previously earned field card and street stamp. Verified the school link and letter diagram.
+PASS local first-look, school, study-compass, streets and tram browser suites. Walked all four districts and verified the tram return links on 106 game pages. The streets index contains 298 lesson doors.
+Visual review · Five desktop and five phone screenshots, including the current tool clue immediately above the phone’s action buttons. H.264 playthrough 19.48 seconds at 1120 × 820.

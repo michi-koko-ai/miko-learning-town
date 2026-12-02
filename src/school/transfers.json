@@ -418,5 +418,9 @@
   "twinveil.html": {
     "problem": "A later tool result can omit an earlier fact, and some observations are noisy.",
     "transfer": "Keep the information a later decision requires in per-order state. When clues are unreliable, identify the prior, their reliability and whether they share a source before combining them."
+  },
+  "ramune.html": {
+    "problem": "A production workflow and an agent can produce identical tool calls on an ordinary request.",
+    "transfer": "Inspect who chooses the next action, then test an unfamiliar case. A known status-to-queue table can branch in code. An investigation can delegate source selection to a model within a tool budget."
   }
 }

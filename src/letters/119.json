@@ -1,0 +1,25 @@
+{
+  "example": "Two blue-crate shifts produce exactly the same tool calls and receipts. Reveal who chose the second call.",
+  "stages": [
+    {
+      "label": "Read R12",
+      "detail": "Both controllers read the same ticket. Its code is blue."
+    },
+    {
+      "label": "Wire selects",
+      "detail": "The table installed before the shift maps blue to the icebox. Red would have sent the same workflow to the pantry."
+    },
+    {
+      "label": "Scout selects",
+      "detail": "On the second shift you stand in for the model and propose the icebox after observing the blue slip. The harness accepts the read."
+    },
+    {
+      "label": "Match the receipt",
+      "detail": "Both icebox reads return crate R12. The shared stop rule closes both jobs."
+    },
+    {
+      "label": "Change the ticket",
+      "detail": "R41 is forwarded. The fixed table hands off. The scout can follow the pier keeper’s new clue to a cart within three reads."
+    }
+  ]
+}
