@@ -1,0 +1,1478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nashi Pear School · Miko Learning Town</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fff8df;
+        color: #302d23;
+        font:
+          1rem/1.5 "Avenir Next",
+          system-ui,
+          sans-serif;
+      }
+      main,
+      header {
+        max-width: 68rem;
+        margin: auto;
+        padding: 1rem;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.6rem;
+        border-bottom: 1px solid #bfd0a3;
+      }
+      a {
+        color: #275744;
+        font-weight: 700;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, serif;
+        line-height: 1.15;
+        margin: 0.4rem 0;
+      }
+      h1 {
+        font-size: clamp(2.4rem, 6vw, 4rem);
+      }
+      h2 {
+        font-size: 1.6rem;
+      }
+      .eyebrow {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: #794719;
+      }
+      .badge {
+        color: #493617;
+        background: #f5cf7a;
+        border-radius: 1rem;
+        padding: 0.2rem 0.8rem;
+        font-weight: bold;
+      }
+      figure {
+        margin: 1rem 0;
+      }
+      .orchard {
+        position: relative;
+        border: 2px solid #a4aa75;
+        border-radius: 1rem;
+        overflow: hidden;
+      }
+      .orchard img {
+        display: block;
+        width: 100%;
+        height: clamp(13rem, 34vw, 23rem);
+        object-fit: cover;
+      }
+      .orchard figcaption {
+        background: #314b32;
+        color: white;
+        padding: 0.5rem 1rem;
+      }
+      .panel {
+        margin: 1rem 0;
+        padding: clamp(1rem, 3vw, 2rem);
+        border: 1px solid #b8ab83;
+        border-radius: 1rem;
+        background: #fffdf3;
+      }
+      .controls,
+      .choices,
+      .seeds {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        align-items: center;
+      }
+      label {
+        display: inline-block;
+      }
+      .controls label {
+        font-weight: 650;
+      }
+      button,
+      select {
+        font: inherit;
+        font-weight: 600;
+        border: 1px solid #657658;
+        border-radius: 0.6rem;
+        padding: 0.55rem 0.85rem;
+        background: #fffdf5;
+        color: #354734;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #b76728;
+        outline-offset: 2px;
+      }
+      button:disabled,
+      select:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .primary,
+      button[aria-pressed="true"] {
+        background: #315b3d;
+        color: #fffdf4;
+      }
+      .ticket {
+        background: #f8edc9;
+        border-left: 5px solid #d0a244;
+        padding: 0.8rem 1rem;
+        border-radius: 0.4rem;
+        margin: 0.8rem 0;
+      }
+      .diagram {
+        background: #eaf2dd;
+        border-radius: 0.8rem;
+        padding: 0.85rem;
+        margin: 0.8rem 0;
+        text-align: center;
+      }
+      .root {
+        font-weight: bold;
+        color: #24462b;
+      }
+      .paths {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+      }
+      .path {
+        padding: 0.6rem;
+        margin-top: 0.5rem;
+        background: #fbfbea;
+        border: 1px solid #aebf90;
+        border-radius: 0.55rem;
+      }
+      .path.active {
+        background: #ffdda0;
+        border-color: #896439;
+      }
+      .seeds button {
+        border-radius: 1.4rem;
+      }
+      .log {
+        padding-left: 1.5rem;
+      }
+      .log li {
+        margin: 0.35rem 0;
+      }
+      .books a {
+        display: inline-block;
+        margin: 0 0.6rem 0.3rem 0;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
+      button[hidden],
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 600px) {
+        .orchard img {
+          height: auto;
+        }
+        header,
+        main {
+          padding: 0.8rem;
+        }
+        .panel {
+          padding: 1rem;
+        }
+        .controls {
+          align-items: stretch;
+          flex-direction: column;
+        }
+        .controls select {
+          max-width: 100%;
+        }
+      }
+      .primer {
+        border-left: 4px solid #6e7953;
+        padding: 0.55rem 0.9rem;
+        margin: 0.8rem 0;
+        color: #304735;
+      }
+      .primer summary {
+        cursor: pointer;
+        font-weight: 750;
+      }
+      .primer-flow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding-left: 1.4rem;
+      }
+      .primer-flow li {
+        flex: 1 1 6rem;
+      }
+      .primer-flow small {
+        display: block;
+      }
+      .cat-track {
+        position: relative;
+        display: flex;
+        justify-content: space-around;
+        color: #57764b;
+        background: linear-gradient(180deg, #f6f3cd, #d8e4b6);
+        border-radius: 0.7rem;
+        padding: 0.45rem;
+      }
+      .cat-track .paw-runner {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 0.22rem;
+        font-size: 1.4rem;
+        transition: left 0.3s ease;
+      }
+      .cat-track[data-lane="0"] .paw-runner {
+        left: 25%;
+      }
+      .cat-track[data-lane="1"] .paw-runner {
+        left: 75%;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cat-track .paw-runner {
+          transition: none;
+        }
+      }
+      .panel .log,
+      .panel code {
+        overflow-wrap: anywhere;
+      }
+      .moth-den {
+        background: #f9f4ec;
+        border-color: #a58b70;
+      }
+      .moth-track {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+      .moth-track span {
+        border: 1px dashed #9b9f7a;
+        border-radius: 0.7rem;
+        padding: 0.3rem 0.65rem;
+      }
+      .moth-track [data-served="true"] {
+        background: #dceac2;
+        border-style: solid;
+      }
+      .moth-den fieldset {
+        border: 1px solid #c5b79b;
+        border-radius: 0.6rem;
+        padding: 0.65rem;
+      }
+      .moth-den label {
+        display: inline-block;
+        margin: 0.25rem;
+      }
+      .moth-den select {
+        max-width: 100%;
+      }
+      .cat-track {
+        min-height: 3.8rem;
+        align-items: end;
+      }
+      .cat-track .paw-runner,
+      .parade-cat,
+      .parade-koko {
+        background: url("assets/michi-idle.webp") 0 50% / 400% 100% no-repeat;
+      }
+      .cat-track .paw-runner {
+        width: 3.5rem;
+        height: 3.5rem;
+        bottom: 0.2rem;
+      }
+      .cat-track[data-cat="koko"] .paw-runner,
+      .parade-koko {
+        background-image: url("assets/koko-idle.webp");
+      }
+      .parade-scene {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        border: 2px solid #9b9879;
+        border-radius: 0.8rem;
+        height: clamp(8rem, 22vw, 13rem);
+        margin: 0.7rem 0;
+        background:
+          linear-gradient(0deg, #e5bb71b8, transparent 50%),
+          url("assets/nashi-pear-school.webp") 50% 36% / cover;
+      }
+      .parade-cat,
+      .parade-koko {
+        position: absolute;
+        width: clamp(3rem, 9vw, 6rem);
+        aspect-ratio: 1;
+        bottom: 2%;
+        left: 8%;
+        transition: left 0.35s ease;
+      }
+      .parade-koko {
+        left: 24%;
+      }
+      .parade-scene[data-guest="1"] .parade-cat {
+        left: 40%;
+      }
+      .parade-scene[data-guest="2"] .parade-cat {
+        left: 55%;
+      }
+      .ribbon-moth {
+        position: absolute;
+        height: 85%;
+        width: auto;
+        right: 6%;
+        top: 1%;
+        filter: drop-shadow(0 0.4rem 0.3rem #584d3a88);
+        animation: moth-bob 2s ease-in-out infinite alternate;
+      }
+      .bell-prize {
+        position: absolute;
+        right: 15%;
+        top: 25%;
+        font-size: 3.4rem;
+        display: none;
+      }
+      .parade-scene[data-won="true"] .ribbon-moth {
+        right: 1%;
+        height: 35%;
+        opacity: 0.85;
+      }
+      .parade-scene[data-won="true"] .bell-prize {
+        display: block;
+      }
+      @keyframes moth-bob {
+        to {
+          transform: translateY(7%) rotate(3deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ribbon-moth {
+          animation: none;
+        }
+        .parade-cat {
+          transition: none;
+        }
+      }
+    </style>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=172"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html#at/nashi.html%23orchard">Miko Town</a>
+      <a data-study-return href="school.html#unit/route-01"
+        >First agent course</a
+      ><span id="badges" class="badge">Nashi Pear School</span>
+    </header>
+    <main id="orchard">
+      <p class="eyebrow">
+        Bakery Lane · Beginner · From examples to an agent action
+      </p>
+      <h1>Nashi Pear School</h1>
+      <p>
+        <b
+          >Find out what a model learned and when its harness should check the
+          evidence.</b
+        >
+        Koko has two coins for a pear. A fresh slip can tell her the price. An
+        old one needs a lookup. You will label two baskets, trace two models
+        that disagree, and run a price-checking agent.
+      </p>
+      <figure class="orchard">
+        <img
+          src="assets/nashi-pear-school.webp"
+          alt="Two cats with a price slip and a wooden scale in a sunny golden pear orchard. The stone path forks beneath the fruit trees."
+        />
+        <figcaption id="banner">
+          At the orchard gate, teach Michi two moves.
+        </figcaption>
+      </figure>
+      <details class="primer">
+        <summary>First time here? Meet the parts of Koko’s agent</summary>
+        <p>
+          An <b>agent</b> uses a model and the results of its actions to work
+          toward a goal. A <b>model</b> learns patterns from examples. Here it
+          proposes either quoting a slip or checking a scale. A language model
+          can also propose a tool call in words or structured data.
+        </p>
+        <ol class="primer-flow">
+          <li><b>Goal</b><small>Give Koko a price she can trust.</small></li>
+          <li><b>Model</b><small>Sees an old slip. Proposes a move.</small></li>
+          <li>
+            <b>Harness</b><small>Checks whether that move can run.</small>
+          </li>
+          <li><b>Tool</b><small>The scale returns today’s price.</small></li>
+          <li>
+            <b>Runtime</b
+            ><small>Keeps the result, starts the next turn or stops.</small>
+          </li>
+        </ol>
+        <p>
+          Build one by giving the model a goal and a tool description, writing
+          the tool, and connecting them with a checked loop. The scale reports
+          three coins. Koko has two. The agent can now answer her question.
+        </p>
+        <a href="breakfast-order.html#blueprint"
+          >Assemble these parts at the bakery</a
+        >
+      </details>
+      <section class="panel" id="gate">
+        <p class="eyebrow">1 · Teaching baskets</p>
+        <h2>Give the apprentice two examples</h2>
+        <p>
+          A <b>feature</b> is information the model can see, such as ribbon
+          color or the date on a slip. A <b>label</b> is the move the teacher
+          wants it to predict.
+        </p>
+        <p class="ticket" id="lesson-ticket"></p>
+        <div class="choices">
+          <button id="teach-quote">Quote the slip</button
+          ><button id="teach-read">Read today’s scale</button>
+        </div>
+        <p id="lesson-reply" role="status"></p>
+        <ol id="lessons"></ol>
+      </section>
+      <section class="panel" id="fork" hidden>
+        <p class="eyebrow">2 · The forked pear path</p>
+        <h2>Follow the question your tree learned</h2>
+        <p>
+          A <b>decision tree</b> predicts a move by asking questions. After
+          eight demonstrations, two one-question trees both got eight right.
+          Each tree chose the split that best separated the two moves. Two
+          splits tied. The trainer used a random tie-breaker. A seed is a number
+          that lets us repeat that choice.
+        </p>
+        <p class="ticket">
+          Test ticket · <b>old slip, blue ribbon</b>. The slip says one coin.
+          Nobody has checked today’s scale.
+        </p>
+        <div class="diagram">
+          <div id="fork-root" class="root"></div>
+          <div class="cat-track" id="cat-track" aria-hidden="true">
+            <span class="paw-runner"></span><span>◇</span><span>◇</span>
+          </div>
+          <div class="paths">
+            <button id="fork-left"></button><button id="fork-right"></button>
+          </div>
+        </div>
+        <p id="fork-answer" role="status"></p>
+        <button id="replay-lesson" hidden>Walk both trees again</button>
+        <button class="primary" id="other-tree" hidden>
+          Walk the second tree
+        </button>
+      </section>
+      <section class="panel" id="lab" hidden>
+        <p class="eyebrow">3 · The orchard counter</p>
+        <h2>Plant an example and run your agent</h2>
+        <p>
+          Try an old slip with a blue ribbon. Does an extra old red ticket
+          distinguish the rules? Try an old blue ticket instead. Watch which
+          question the trained tree learns.
+        </p>
+        <div id="seeds" class="seeds">
+          <button data-bit="1">Plant old + red · read</button
+          ><button data-bit="2">Plant old + blue · read</button
+          ><button data-bit="4">Plant today + red · quote</button>
+        </div>
+        <p>
+          <label
+            >Apprentice
+            <select id="seed">
+              <option value="0">Michi · seed 0</option>
+              <option value="2">Koko · seed 2</option>
+            </select></label
+          >
+        </p>
+        <p id="training"></p>
+        <div class="diagram">
+          <div id="tree-question" class="root"></div>
+          <div class="paths">
+            <div class="path" id="branch-0"></div>
+            <div class="path" id="branch-1"></div>
+          </div>
+        </div>
+        <details>
+          <summary>Why did this split win?</summary>
+          <p id="gains"></p>
+          <p>
+            Gini impurity measures the mix of labels at a node. Four quote and
+            four read labels give 1 − (4/8)² − (4/8)² = 1/2. If both child
+            groups contain one label each, their weighted impurity is zero, so
+            the gain is 1/2.
+          </p>
+        </details>
+        <div class="controls">
+          <label
+            >Slip
+            <select id="age">
+              <option value="1">Yesterday</option>
+              <option value="0">Today</option>
+            </select></label
+          ><label
+            >Ribbon
+            <select id="red">
+              <option value="0">Blue</option>
+              <option value="1">Red</option>
+            </select></label
+          ><label
+            >Live price
+            <select id="price">
+              <option>3</option>
+              <option>2</option>
+              <option>1</option>
+            </select></label
+          ><label
+            >Harness
+            <select id="rule">
+              <option value="open">Accept the model’s quote</option>
+              <option value="fresh">Require today’s slip</option>
+            </select></label
+          >
+        </div>
+        <p class="ticket" id="order"></p>
+        <div class="choices">
+          <button class="primary" id="start">Open Koko’s order</button
+          ><button id="propose" hidden>Ask the model</button
+          ><button id="execute" hidden>Run the harness</button
+          ><button id="again" hidden>Try a new order</button>
+        </div>
+        <p id="turn-msg" role="status"></p>
+        <ol class="log" id="trace"></ol>
+        <p><code id="cmd"></code></p>
+      </section>
+      <section
+        class="panel moth-den"
+        id="moth-den"
+        hidden
+        aria-labelledby="moth-name"
+      >
+        <p class="eyebrow">Bonus floor · The ribbon moth</p>
+        <h2 id="moth-name">Win back the orchard bell</h2>
+        <p>
+          The moth swapped the ribbons on three orders. Equip Michi’s tree with
+          one training ticket. Then read the agent’s receipt and help each guest
+          spend two coins wisely. Three prices backed by today’s evidence earn
+          the bell.
+        </p>
+        <div id="moth-stage" class="parade-scene" aria-hidden="true">
+          <span class="parade-cat"></span><span class="parade-koko"></span
+          ><img class="ribbon-moth" src="assets/atlas-moth.webp" alt="" /><span
+            class="bell-prize"
+            >🔔</span
+          >
+        </div>
+        <fieldset id="moth-gear">
+          <legend>Equip Michi before the parade</legend>
+          <label
+            >Teaching ticket
+            <select id="moth-seed">
+              <option value="0">Keep the eight originals</option>
+              <option value="1">Another old red · read</option>
+              <option value="2">Old blue · read</option>
+              <option value="4">Today red · quote</option>
+            </select></label
+          >
+          <label
+            >Harness
+            <select id="moth-rule">
+              <option value="open">Accept the model’s quote</option>
+              <option value="fresh">Require today’s slip</option>
+            </select></label
+          >
+        </fieldset>
+        <p class="moth-track" aria-label="Guest progress">
+          <span>🍐 Miso</span><span>🍐 Yuzu</span><span>🍐 Sora</span>
+        </p>
+        <button id="moth-start">Ring for the first guest</button>
+        <p id="moth-ticket" class="ticket" hidden></p>
+        <ol id="moth-log" aria-label="Guest receipt"></ol>
+        <button id="moth-run" hidden>Run one agent turn</button>
+        <fieldset id="moth-choices" hidden>
+          <legend>What can this guest do?</legend>
+          <button data-verdict="buy">Buy the pear</button>
+          <button data-verdict="leave">Keep the two coins</button>
+          <button data-verdict="refer">Ask the clerk to check</button>
+        </fieldset>
+        <p id="moth-msg" role="status"></p>
+        <button id="moth-next" hidden>Meet the next guest</button>
+        <button id="moth-reset" hidden>Change gear and try again</button>
+      </section>
+      <section class="panel books">
+        <h2>What transfers to other agents?</h2>
+        <p>
+          A support agent may predict whether to answer from a saved record or
+          call an inventory tool. If one shop always prints old records on red
+          paper, a model can learn color as a shortcut. A record with a
+          different color tests that assumption. The harness also needs a rule
+          for missing evidence and a stopping point for repeated calls.
+        </p>
+        <p>
+          The orchard uses real scikit-learn decision trees fitted to small
+          authored teaching sets. Its scale, dates and guest orders are
+          simulated. A language model can generate open-ended text and tool
+          proposals. This small model chooses between two actions so you can
+          walk every branch.
+        </p>
+        <a href="examples/nashi-pear-school.py" download
+          >Run the Python experiment</a
+        ><a
+          href="https://developers.google.com/machine-learning/decision-forests/growing"
+          >Google’s tree-growing lesson</a
+        ><a href="https://scikit-learn.org/stable/modules/tree.html"
+          >Scikit-learn decision trees</a
+        ><a
+          href="https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-11-learning-identification-trees-disorder/"
+          >Watch MIT’s tree lecture</a
+        ><a href="https://arxiv.org/abs/2004.07780"
+          >Research on shortcut learning</a
+        >
+      </section>
+      <footer class="panel">
+        <a href="walk.html#at/nashi.html%23orchard">Walk back to Bakery Lane</a>
+        · <a href="pocket-map.html#beginner">Beginner study map</a> ·
+        <a href="field-note-172.html">Read Michi’s orchard letter</a>
+      </footer>
+    </main>
+    <script type="application/json" id="trees">
+      [
+        {
+          "mask": 0,
+          "seed": 0,
+          "feature": "ribbon",
+          "cut": 0.5,
+          "gains": ["1/2", "1/2"],
+          "tickets": [
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1]
+          ],
+          "trainingCorrect": 8,
+          "cards": [
+            { "old": 0, "red": 0, "label": "quote", "proposal": "quote" },
+            { "old": 0, "red": 1, "label": "quote", "proposal": "read" },
+            { "old": 1, "red": 0, "label": "read", "proposal": "quote" },
+            { "old": 1, "red": 1, "label": "read", "proposal": "read" }
+          ]
+        },
+        {
+          "mask": 0,
+          "seed": 2,
+          "feature": "age",
+          "cut": 0.5,
+          "gains": ["1/2", "1/2"],
+          "tickets": [
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1]
+          ],
+          "trainingCorrect": 8,
+          "cards": [
+            { "old": 0, "red": 0, "label": "quote", "proposal": "quote" },
+            { "old": 0, "red": 1, "label": "quote", "proposal": "quote" },
+            { "old": 1, "red": 0, "label": "read", "proposal": "read" },
+            { "old": 1, "red": 1, "label": "read", "proposal": "read" }
+          ]
+        },
+        {
+          "mask": 1,
+          "seed": 0,
+          "feature": "ribbon",
+          "cut": 0.5,
+          "gains": ["40/81", "40/81"],
+          "tickets": [
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [1, 1]
+          ],
+          "trainingCorrect": 9,
+          "cards": [
+            { "old": 0, "red": 0, "label": "quote", "proposal": "quote" },
+            { "old": 0, "red": 1, "label": "quote", "proposal": "read" },
+            { "old": 1, "red": 0, "label": "read", "proposal": "quote" },
+            { "old": 1, "red": 1, "label": "read", "proposal": "read" }
+          ]
+        },
+        {
+          "mask": 1,
+          "seed": 2,
+          "feature": "age",
+          "cut": 0.5,
+          "gains": ["40/81", "40/81"],
+          "tickets": [
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [1, 1]
+          ],
+          "trainingCorrect": 9,
+          "cards": [
+            { "old": 0, "red": 0, "label": "quote", "proposal": "quote" },
+            { "old": 0, "red": 1, "label": "quote", "proposal": "quote" },
+            { "old": 1, "red": 0, "label": "read", "proposal": "read" },
+            { "old": 1, "red": 1, "label": "read", "proposal": "read" }
+          ]
+        },
+        {
+          "mask": 2,
+          "seed": 0,
+          "feature": "age",
+          "cut": 0.5,
+          "gains": ["40/81", "128/405"],
+          "tickets": [
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [1, 0]
+          ],
+          "trainingCorrect": 9,
+          "cards": [
+            { "old": 0, "red": 0, "label": "quote", "proposal": "quote" },
+            { "old": 0, "red": 1, "label": "quote", "proposal": "quote" },
+            { "old": 1, "red": 0, "label": "read", "proposal": "read" },
+            { "old": 1, "red": 1, "label": "read", "proposal": "read" }
+          ]
+        },
+        {
+          "mask": 2,
+          "seed": 2,
+          "feature": "age",
+          "cut": 0.5,
+          "gains": ["40/81", "128/405"],
+          "tickets": [
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [1, 0]
+          ],
+          "trainingCorrect": 9,
+          "cards": [
+            { "old": 0, "red": 0, "label": "quote", "proposal": "quote" },
+            { "old": 0, "red": 1, "label": "quote", "proposal": "quote" },
+            { "old": 1, "red": 0, "label": "read", "proposal": "read" },
+            { "old": 1, "red": 1, "label": "read", "proposal": "read" }
+          ]
+        },
+        {
+          "mask": 3,
+          "seed": 0,
+          "feature": "age",
+          "cut": 0.5,
+          "gains": ["12/25", "8/25"],
+          "tickets": [
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [1, 1],
+            [1, 0]
+          ],
+          "trainingCorrect": 10,
+          "cards": [
+            { "old": 0, "red": 0, "label": "quote", "proposal": "quote" },
+            { "old": 0, "red": 1, "label": "quote", "proposal": "quote" },
+            { "old": 1, "red": 0, "label": "read", "proposal": "read" },
+            { "old": 1, "red": 1, "label": "read", "proposal": "read" }
+          ]
+        },
+        {
+          "mask": 3,
+          "seed": 2,
+          "feature": "age",
+          "cut": 0.5,
+          "gains": ["12/25", "8/25"],
+          "tickets": [
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [1, 1],
+            [1, 0]
+          ],
+          "trainingCorrect": 10,
+          "cards": [
+            { "old": 0, "red": 0, "label": "quote", "proposal": "quote" },
+            { "old": 0, "red": 1, "label": "quote", "proposal": "quote" },
+            { "old": 1, "red": 0, "label": "read", "proposal": "read" },
+            { "old": 1, "red": 1, "label": "read", "proposal": "read" }
+          ]
+        },
+        {
+          "mask": 4,
+          "seed": 0,
+          "feature": "age",
+          "cut": 0.5,
+          "gains": ["40/81", "128/405"],
+          "tickets": [
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 1]
+          ],
+          "trainingCorrect": 9,
+          "cards": [
+            { "old": 0, "red": 0, "label": "quote", "proposal": "quote" },
+            { "old": 0, "red": 1, "label": "quote", "proposal": "quote" },
+            { "old": 1, "red": 0, "label": "read", "proposal": "read" },
+            { "old": 1, "red": 1, "label": "read", "proposal": "read" }
+          ]
+        },
+        {
+          "mask": 4,
+          "seed": 2,
+          "feature": "age",
+          "cut": 0.5,
+          "gains": ["40/81", "128/405"],
+          "tickets": [
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 1]
+          ],
+          "trainingCorrect": 9,
+          "cards": [
+            { "old": 0, "red": 0, "label": "quote", "proposal": "quote" },
+            { "old": 0, "red": 1, "label": "quote", "proposal": "quote" },
+            { "old": 1, "red": 0, "label": "read", "proposal": "read" },
+            { "old": 1, "red": 1, "label": "read", "proposal": "read" }
+          ]
+        },
+        {
+          "mask": 5,
+          "seed": 0,
+          "feature": "age",
+          "cut": 0.5,
+          "gains": ["1/2", "1/3"],
+          "tickets": [
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [1, 1],
+            [0, 1]
+          ],
+          "trainingCorrect": 10,
+          "cards": [
+            { "old": 0, "red": 0, "label": "quote", "proposal": "quote" },
+            { "old": 0, "red": 1, "label": "quote", "proposal": "quote" },
+            { "old": 1, "red": 0, "label": "read", "proposal": "read" },
+            { "old": 1, "red": 1, "label": "read", "proposal": "read" }
+          ]
+        },
+        {
+          "mask": 5,
+          "seed": 2,
+          "feature": "age",
+          "cut": 0.5,
+          "gains": ["1/2", "1/3"],
+          "tickets": [
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [1, 1],
+            [0, 1]
+          ],
+          "trainingCorrect": 10,
+          "cards": [
+            { "old": 0, "red": 0, "label": "quote", "proposal": "quote" },
+            { "old": 0, "red": 1, "label": "quote", "proposal": "quote" },
+            { "old": 1, "red": 0, "label": "read", "proposal": "read" },
+            { "old": 1, "red": 1, "label": "read", "proposal": "read" }
+          ]
+        },
+        {
+          "mask": 6,
+          "seed": 0,
+          "feature": "age",
+          "cut": 0.5,
+          "gains": ["1/2", "9/50"],
+          "tickets": [
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [1, 0],
+            [0, 1]
+          ],
+          "trainingCorrect": 10,
+          "cards": [
+            { "old": 0, "red": 0, "label": "quote", "proposal": "quote" },
+            { "old": 0, "red": 1, "label": "quote", "proposal": "quote" },
+            { "old": 1, "red": 0, "label": "read", "proposal": "read" },
+            { "old": 1, "red": 1, "label": "read", "proposal": "read" }
+          ]
+        },
+        {
+          "mask": 6,
+          "seed": 2,
+          "feature": "age",
+          "cut": 0.5,
+          "gains": ["1/2", "9/50"],
+          "tickets": [
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [1, 0],
+            [0, 1]
+          ],
+          "trainingCorrect": 10,
+          "cards": [
+            { "old": 0, "red": 0, "label": "quote", "proposal": "quote" },
+            { "old": 0, "red": 1, "label": "quote", "proposal": "quote" },
+            { "old": 1, "red": 0, "label": "read", "proposal": "read" },
+            { "old": 1, "red": 1, "label": "read", "proposal": "read" }
+          ]
+        },
+        {
+          "mask": 7,
+          "seed": 0,
+          "feature": "age",
+          "cut": 0.5,
+          "gains": ["60/121", "361/1815"],
+          "tickets": [
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [1, 1],
+            [1, 0],
+            [0, 1]
+          ],
+          "trainingCorrect": 11,
+          "cards": [
+            { "old": 0, "red": 0, "label": "quote", "proposal": "quote" },
+            { "old": 0, "red": 1, "label": "quote", "proposal": "quote" },
+            { "old": 1, "red": 0, "label": "read", "proposal": "read" },
+            { "old": 1, "red": 1, "label": "read", "proposal": "read" }
+          ]
+        },
+        {
+          "mask": 7,
+          "seed": 2,
+          "feature": "age",
+          "cut": 0.5,
+          "gains": ["60/121", "361/1815"],
+          "tickets": [
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [0, 0],
+            [1, 1],
+            [1, 1],
+            [1, 0],
+            [0, 1]
+          ],
+          "trainingCorrect": 11,
+          "cards": [
+            { "old": 0, "red": 0, "label": "quote", "proposal": "quote" },
+            { "old": 0, "red": 1, "label": "quote", "proposal": "quote" },
+            { "old": 1, "red": 0, "label": "read", "proposal": "read" },
+            { "old": 1, "red": 1, "label": "read", "proposal": "read" }
+          ]
+        }
+      ]
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        models = JSON.parse($("trees").textContent),
+        moves = { quote: "quote the slip", read: "read today’s scale" };
+      let teaching = 0,
+        forked = 0,
+        firstPathRead = false,
+        passed = false,
+        mask = 0,
+        trial = null,
+        phase = "idle",
+        pending = null;
+      const marks = new Set();
+      try {
+        const old = JSON.parse(localStorage.getItem("nashi-school-v1"));
+        if (
+          Number.isInteger(old?.teaching) &&
+          old.teaching >= 0 &&
+          old.teaching <= 2
+        )
+          teaching = old.teaching;
+        if (teaching === 2) {
+          firstPathRead = old.firstPathRead === true;
+          forked = old.forked === 1 ? 1 : 0;
+        }
+        if (old?.passed === true) {
+          teaching = 2;
+          forked = 2;
+          passed = true;
+          $("moth-den").hidden = false;
+        }
+        if (Number.isInteger(old?.mask) && old.mask >= 0 && old.mask < 8)
+          mask = old.mask;
+        if (Array.isArray(old?.marks))
+          for (const z of old.marks)
+            if (["grounded", "stale", "clerk"].includes(z)) marks.add(z);
+      } catch {}
+      function save() {
+        try {
+          localStorage.setItem(
+            "nashi-school-v1",
+            JSON.stringify({
+              teaching,
+              forked,
+              firstPathRead,
+              passed,
+              mask,
+              marks: [...marks],
+            }),
+          );
+        } catch {}
+        $("badges").textContent = marks.size + " / 3 counter stamps";
+      }
+      function labelLesson() {
+        $("banner").textContent = passed
+          ? "The practice baskets hid a shortcut. Test your agent at the counter or challenge the ribbon moth."
+          : teaching === 2
+            ? "At the fork, follow the question each apprentice learned."
+            : "At the orchard gate, teach Michi two moves.";
+        $("moth-den").hidden = !passed;
+        const rows = [
+          "Today + blue → quote the slip.",
+          "Yesterday + red → read today’s scale.",
+        ];
+        $("lessons").replaceChildren(
+          ...rows.slice(0, teaching).map((row) => {
+            const li = document.createElement("li");
+            li.textContent = row;
+            return li;
+          }),
+        );
+        $("lesson-ticket").textContent =
+          teaching === 0
+            ? "First basket · Blue ribbon, today’s slip. Today’s pear costs two coins."
+            : teaching === 1
+              ? "Second basket · Red ribbon, yesterday’s slip says one coin. Today’s price is unknown."
+              : "Both kinds of example are labeled. The fitted training set has four separate tickets of each kind.";
+        for (const id of ["teach-quote", "teach-read"])
+          $(id).disabled = teaching >= 2;
+        $("fork").hidden = teaching < 2;
+        $("lab").hidden = !passed;
+      }
+      function teach(move) {
+        if (teaching >= 2) return;
+        if (move !== (teaching ? "read" : "quote")) {
+          $("lesson-reply").textContent = teaching
+            ? "Yesterday’s price may have changed. Which action supplies new evidence?"
+            : "Today’s stamped price already answers Koko. Which move uses it?";
+          return;
+        }
+        teaching++;
+        save();
+        $("lesson-reply").textContent =
+          teaching === 2
+            ? "The baskets are ready. Walk Michi’s learned tree below."
+            : "Demonstration filed. Now the slip is old.";
+        labelLesson();
+      }
+      $("teach-read").onclick = () => teach("read");
+      $("teach-quote").onclick = () => teach("quote");
+      function model(m, s) {
+        return models.find((t) => t.mask === m && t.seed === s);
+      }
+      const question = (f) =>
+        f.feature === "age"
+          ? "Does the slip come from yesterday?"
+          : "Is the ribbon red?";
+      const branches = (f) =>
+        f.feature === "age"
+          ? ["No · today", "Yes · yesterday"]
+          : ["No · blue", "Yes · red"];
+      function forkDraw() {
+        $("other-tree").hidden = !(
+          teaching === 2 &&
+          forked === 0 &&
+          firstPathRead &&
+          !passed
+        );
+        $("cat-track").dataset.cat = forked === 0 ? "michi" : "koko";
+        if (!passed) $("cat-track").removeAttribute("data-lane");
+        $("replay-lesson").hidden = !passed;
+        const f = model(0, forked === 0 ? 0 : 2);
+        $("fork-root").textContent =
+          (forked === 0 ? "Michi" : "Koko") + " asks · " + question(f);
+        branches(f).forEach(
+          (v, i) => ($(i ? "fork-right" : "fork-left").textContent = v),
+        );
+        for (const id of ["fork-left", "fork-right"]) $(id).disabled = passed;
+      }
+      function branch(side) {
+        const f = model(0, forked === 0 ? 0 : 2),
+          correct = f.feature === "age" ? 1 : 0;
+        $("cat-track").dataset.lane = String(side);
+        if (side !== correct) {
+          $("fork-answer").textContent =
+            "Look at the test ticket. Follow the path for " +
+            (f.feature === "age" ? "yesterday’s date." : "a blue ribbon.");
+          return;
+        }
+        const chosen = f.cards.find((c) => c.old === 1 && c.red === 0).proposal;
+        $("fork-answer").textContent =
+          (forked === 0 ? "Michi" : "Koko") +
+          " proposes to " +
+          moves[chosen] +
+          ". " +
+          (chosen === "quote"
+            ? "The color rule trusts the stale price."
+            : "The date rule asks for live evidence.");
+        if (forked === 0) {
+          firstPathRead = true;
+          save();
+          $("other-tree").hidden = false;
+        } else {
+          forked = 2;
+          passed = true;
+          $("moth-den").hidden = false;
+          $("lab").hidden = false;
+          $("banner").textContent =
+            "The practice baskets hid a shortcut. Test your own agent at the counter.";
+          forkDraw();
+          save();
+        }
+      }
+      $("fork-left").onclick = () => branch(0);
+      $("fork-right").onclick = () => branch(1);
+      $("other-tree").onclick = () => {
+        forked = 1;
+        save();
+        $("fork-answer").textContent =
+          "Same ticket, second apprentice. Which path now?";
+        $("other-tree").hidden = true;
+        forkDraw();
+      };
+      function settings() {
+        return {
+          mask,
+          seed: Number($("seed").value),
+          old: Number($("age").value),
+          red: Number($("red").value),
+          rule: $("rule").value,
+          price: Number($("price").value),
+        };
+      }
+      function baseOrder(s) {
+        return {
+          ...s,
+          age: s.old,
+          slip: s.old ? 1 : s.price,
+          trace: [],
+          outcome: "running",
+          amount: null,
+          grounded: null,
+          correct: null,
+          affordable: null,
+        };
+      }
+      function getProposal(order, f) {
+        return f.cards.find((c) => c.old === order.age && c.red === order.red)
+          .proposal;
+      }
+      function runMove(o, proposal) {
+        const fix = proposal === "quote" && o.age === 1 && o.rule === "fresh",
+          action = fix ? "read" : proposal;
+        const step = {
+          turn: o.trace.length + 1,
+          age: o.age ? "old" : "today",
+          slip: o.slip,
+          proposal,
+          action,
+        };
+        if (action === "read") {
+          step.priceRead = o.price;
+          step.why = fix ? "freshness check" : "model request";
+          o.age = 0;
+          o.slip = o.price;
+        } else {
+          o.outcome = "quoted";
+          o.amount = o.slip;
+          o.grounded = o.age === 0;
+          o.correct = o.slip === o.price;
+          o.affordable = o.slip <= 2;
+        }
+        o.trace.push(step);
+        if (o.outcome === "running" && o.trace.length === 2)
+          o.outcome = "clerk";
+      }
+      function board() {
+        const s = settings(),
+          f = model(mask, s.seed);
+        for (const b of $("seeds").children)
+          b.setAttribute(
+            "aria-pressed",
+            String(Boolean(mask & Number(b.dataset.bit))),
+          );
+        $("training").textContent =
+          "Practice · " +
+          f.trainingCorrect +
+          " / " +
+          f.tickets.length +
+          " correct. On four different feature combinations · " +
+          f.cards.filter((c) => c.proposal === c.label).length +
+          " / 4 correct moves.";
+        $("tree-question").textContent = question(f);
+        branches(f).forEach((v, i) => {
+          $("branch-" + i).textContent =
+            v +
+            " → " +
+            moves[
+              f.cards.find((c) => (f.feature === "age" ? c.old : c.red) === i)
+                .proposal
+            ];
+          $("branch-" + i).classList.remove("active");
+        });
+        $("gains").textContent =
+          "Weighted Gini gain · age " +
+          f.gains[0] +
+          " · ribbon " +
+          f.gains[1] +
+          ". The selected split is " +
+          f.feature +
+          ".";
+        $("order").textContent =
+          "Koko has two coins. " +
+          (s.red ? "Red" : "Blue") +
+          " ribbon, " +
+          (s.old
+            ? "yesterday’s one-coin slip"
+            : "today’s " + s.price + "-coin slip") +
+          ".";
+      }
+      function lock(active) {
+        for (const input of document.querySelectorAll(
+          "#lab select,#seeds button",
+        ))
+          input.disabled = active;
+      }
+      function rest() {
+        trial = null;
+        phase = "idle";
+        pending = null;
+        lock(false);
+        board();
+        $("start").hidden = false;
+        for (const id of ["propose", "execute", "again"]) $(id).hidden = true;
+        $("trace").replaceChildren();
+        $("turn-msg").textContent = "";
+        $("cmd").textContent = "";
+      }
+      $("seeds").onclick = (e) => {
+        const b = e.target.closest("button");
+        if (!b || trial) return;
+        mask ^= Number(b.dataset.bit);
+        save();
+        rest();
+      };
+      for (const id of ["seed", "age", "red", "price", "rule"])
+        $(id).onchange = rest;
+      $("start").onclick = () => {
+        trial = baseOrder(settings());
+        lock(true);
+        phase = "model";
+        $("start").hidden = true;
+        $("propose").hidden = false;
+        $("turn-msg").textContent =
+          "Turn 1 · Ask the tree which move it proposes.";
+      };
+      $("propose").onclick = () => {
+        if (phase !== "model") return;
+        const f = model(trial.mask, trial.seed);
+        pending = getProposal(trial, f);
+        const bit = f.feature === "age" ? trial.age : trial.red;
+        for (const i of [0, 1])
+          $("branch-" + i).classList.toggle("active", i === bit);
+        phase = "harness";
+        $("propose").hidden = true;
+        $("execute").hidden = false;
+        $("turn-msg").textContent =
+          "Model proposes to " +
+          moves[pending] +
+          ". Now run the harness and observe what happens.";
+      };
+      $("execute").onclick = () => {
+        if (phase !== "harness") return;
+        runMove(trial, pending);
+        const step = trial.trace.at(-1),
+          li = document.createElement("li");
+        li.textContent =
+          "Turn " +
+          step.turn +
+          " · " +
+          step.age +
+          " slip at " +
+          step.slip +
+          " coin(s) → model: " +
+          moves[step.proposal] +
+          " → harness: " +
+          (step.action === "read"
+            ? "scale read " + step.priceRead + " (" + step.why + ")"
+            : "quoted " + step.slip) +
+          ".";
+        $("trace").append(li);
+        $("execute").hidden = true;
+        if (trial.outcome === "running") {
+          phase = "model";
+          $("turn-msg").textContent =
+            "The runtime holds a fresh slip. Ask the model again.";
+          $("propose").hidden = false;
+          return;
+        }
+        phase = "done";
+        $("again").hidden = false;
+        const z =
+          trial.outcome === "clerk"
+            ? "clerk"
+            : trial.grounded
+              ? "grounded"
+              : "stale";
+        marks.add(z);
+        save();
+        $("turn-msg").textContent =
+          z === "clerk"
+            ? "Clerk stamp · Both model turns went to reads. The runtime stops at its two-turn budget and sends the order to Koko."
+            : (z === "grounded" ? "Fresh-price stamp" : "Stale-slip stamp") +
+              " · The model quoted " +
+              trial.amount +
+              " coin(s). Today’s scale says " +
+              trial.price +
+              ". " +
+              (trial.grounded
+                ? trial.affordable
+                  ? "Koko can afford the pear."
+                  : "The pear costs more than her purse."
+                : trial.correct
+                  ? "The price happened to match, but the agent relied on yesterday’s slip."
+                  : "Koko received a wrong price from yesterday’s slip.");
+        $("cmd").textContent =
+          "python nashi-pear-school.py --trial " +
+          [
+            trial.mask,
+            trial.seed,
+            trial.old,
+            trial.red,
+            trial.rule,
+            trial.price,
+          ].join(" ");
+      };
+      $("replay-lesson").onclick = () => {
+        teaching = 0;
+        firstPathRead = false;
+        forked = 0;
+        passed = false;
+        $("lesson-reply").textContent = "";
+        $("fork-answer").textContent = "";
+        $("other-tree").hidden = true;
+        $("banner").textContent = "At the orchard gate, teach Michi two moves.";
+        labelLesson();
+        forkDraw();
+        rest();
+        save();
+        $("teach-quote").focus();
+      };
+      $("again").onclick = rest;
+      labelLesson();
+      forkDraw();
+      rest();
+      save();
+    </script>
+    <script src="nashi-moth.js"></script>
+  </body>
+</html>
