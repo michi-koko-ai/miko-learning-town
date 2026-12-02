@@ -217,6 +217,15 @@ async function play(browser, phone) {
     await floor(5, "Mirror workshop");
     await p.reload();
     await wait("#score", "Bronze Mirror Charm");
+    const workshopUrl = p.url();
+    await press(
+      p.getByRole("link", { name: "Follow Koko to the moon bakery →" }),
+    );
+    await wait("#door-name", "Yamabiko Moon Bakery");
+    await press(p.locator("#door-enter"));
+    await wait("h1", "Yamabiko Moon Bakery");
+    await p.goto(workshopUrl);
+    await wait("#title", "Mirror workshop");
     const ask = async (q, training) => {
       await p.locator("#phrase").fill(q);
       await p.locator("#training").selectOption(training);

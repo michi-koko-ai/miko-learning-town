@@ -2940,5 +2940,15 @@
     "mechanism": "Run candidate programs, move a lantern, label the new winners and keep only programs consistent with both examples.",
     "example": "Five, two and four lanterns become four, three and four. Aoi and Rin now tie while the first-float shortcut still says only Aoi.",
     "transfer": "A table assistant can change a test table to check whether a generated query ranked by returns or revenue, and ask the user when the intended measure is missing."
+  },
+  "yamabiko.html#oven": {
+    "name": "Yamabiko Moon Bakery",
+    "area": "Bell Bakery",
+    "level": 0,
+    "goal": "Trace a paused agent node, preserve the meaning of its replies, and make a repeated tool call return its original receipt.",
+    "problem": "Koko approved one order. A worker restarted at line one, baked twice and can even send a declined order if the saved questions change places.",
+    "mechanism": "Step through node re-entry, move the approval guard before the oven, pin the question order and stamp a logical key on each tool operation.",
+    "example": "A yes to wrapping and a no to delivery hold the bun on the original recipe. Reversing the two questions on replay makes the yes authorize the courier.",
+    "transfer": "An order agent can record customer approval on its own thread and reuse a shipment ID when the courier accepts a parcel but its confirmation goes missing."
   }
 }

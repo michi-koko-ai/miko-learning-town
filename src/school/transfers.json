@@ -502,5 +502,9 @@
   "kagami.html": {
     "problem": "Aoi is first in line and carries the most lanterns and bells. Naming Aoi once leaves several explanations.",
     "transfer": "A table assistant can change a test table to check whether a generated query ranked by returns or revenue, and ask the user when the intended measure is missing."
+  },
+  "yamabiko.html": {
+    "problem": "Koko approved one order. A worker restarted at line one, baked twice and can even send a declined order if the saved questions change places.",
+    "transfer": "An order agent can record customer approval on its own thread and reuse a shipment ID when the courier accepts a parcel but its confirmation goes missing."
   }
 }

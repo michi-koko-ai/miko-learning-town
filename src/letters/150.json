@@ -1,0 +1,21 @@
+{
+  "example": "The bakery has one order, one yes and two buns. What state survived when Koko returned?",
+  "stages": [
+    {
+      "label": "Run the first attempt",
+      "detail": "The oven makes bun 1. The runtime asks whether to send MOON-17 and waits for Koko’s ticket."
+    },
+    {
+      "label": "Resume and trace",
+      "detail": "The worker enters line 1 again. The oven makes bun 2. The saved yes lets the courier deliver once."
+    },
+    {
+      "label": "Repair the recipe",
+      "detail": "Ask, check the answer, bake, then dispatch. A decline now ends the order before either tool runs."
+    },
+    {
+      "label": "Survive a lost reply",
+      "detail": "After a courier accepts MOON-17, a new worker repeats the operation using the same logical key. The tool returns the first receipt."
+    }
+  ]
+}

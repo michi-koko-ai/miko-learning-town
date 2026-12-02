@@ -2669,6 +2669,30 @@
       "type": "engineering post",
       "url": "https://research.google/blog/using-neural-networks-to-find-answers-in-tables/",
       "learn": "Compare selecting cells and aggregating them with enumerating programs."
+    },
+    "yamabiko_academy": {
+      "title": "LangChain Academy · Human-in-the-loop and dynamic breakpoints",
+      "type": "course",
+      "url": "https://academy.langchain.com/courses/intro-to-langgraph",
+      "learn": "Work through module 3 and compare pausing at a node boundary with an interrupt inside it."
+    },
+    "yamabiko_announce": {
+      "title": "LangChain · Human-in-the-loop agents with interrupt",
+      "type": "engineering post",
+      "url": "https://www.langchain.com/blog/making-it-easier-to-build-human-in-the-loop-agents-with-interrupt",
+      "learn": "Follow a reviewer reply into a restarted node."
+    },
+    "yamabiko_flux": {
+      "title": "Flux · Automated Verification of Idempotence for Stateful Serverless Applications",
+      "type": "research paper",
+      "url": "https://www.usenix.org/conference/osdi23/presentation/ding",
+      "learn": "Compare a repeated execution with what the customer observes at the tool boundary."
+    },
+    "yamabiko_primm": {
+      "title": "Sue Sentance · Predict, Run, Investigate, Modify, Make",
+      "type": "teaching article",
+      "url": "https://suesentance.net/2017/09/01/primm-a-structured-approach-to-teaching-programming/",
+      "learn": "Predict the trace before running the bakery program and vary one condition in the workshop."
     }
   },
   "units": [
@@ -3191,9 +3215,17 @@
         "last_course",
         "last_messages",
         "kage_induction",
-        "lane_langgraph"
+        "lane_langgraph",
+        "lg_interrupt",
+        "lg_interrupt_video",
+        "yamabiko_academy",
+        "yamabiko_primm"
       ],
       "labs": [
+        {
+          "url": "yamabiko.html#oven",
+          "title": "Trace an approval gate at the moon bakery"
+        },
         {
           "url": "origami.html#pier",
           "title": "Fold a conversation aboard Origami Ferry"
@@ -4223,9 +4255,15 @@
         "last_design",
         "last_handlers",
         "last_blog",
-        "yoru_outbox"
+        "yoru_outbox",
+        "yamabiko_announce",
+        "yamabiko_flux"
       ],
       "labs": [
+        {
+          "url": "yamabiko.html#oven",
+          "title": "Recover the right reply and deduplicate a courier call"
+        },
         {
           "url": "clocktower.html#bell",
           "title": "Race two workers at Plum Bell Clocktower"

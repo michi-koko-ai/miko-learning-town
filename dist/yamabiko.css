@@ -1,0 +1,564 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  background: #faf2dd;
+  color: #302739;
+  font:
+    1rem/1.48 "Nunito",
+    "Avenir Next",
+    system-ui,
+    sans-serif;
+}
+button,
+select {
+  font: inherit;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+a {
+  color: #74384a;
+  text-underline-offset: 0.18em;
+}
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #c15c1c;
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  padding: 0.6rem;
+  background: white;
+  z-index: 9;
+}
+.skip:focus {
+  top: 0.3rem;
+}
+header {
+  background: #282639;
+  color: #fff2dc;
+  border-bottom: 3px solid #c38b52;
+}
+nav {
+  max-width: 73rem;
+  margin: auto;
+  padding: 0.64rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1.05rem;
+  flex-wrap: wrap;
+}
+nav a {
+  color: inherit;
+  font-size: 0.92rem;
+  font-weight: 720;
+}
+.brand {
+  margin-right: auto;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.brand img {
+  width: 30px;
+  height: 30px;
+}
+main {
+  max-width: 73rem;
+  margin: auto;
+  padding: 1rem clamp(0.7rem, 3vw, 2.3rem) 3rem;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3.7rem);
+  margin: 1.4rem 0;
+}
+.hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 1rem 3rem 1.2rem 1.2rem;
+  outline: 1px solid #b88e66;
+  box-shadow: 0 5px 0 #be956c;
+}
+.hero h1 {
+  font:
+    700 clamp(2.8rem, 5.8vw, 5.2rem)/0.98 "Baskervville",
+    Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  margin: 0.55rem 0;
+}
+.over {
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+  margin: 0;
+  color: #714032;
+}
+.lead {
+  font-weight: 800;
+  font-size: 1.07rem;
+}
+.primary,
+button {
+  display: inline-block;
+  border: 1px solid #9f846c;
+  background: #fbf2df;
+  color: #3b2b38;
+  border-radius: 0.5rem;
+  padding: 0.54rem 0.8rem;
+  text-decoration: none;
+  font-weight: 750;
+  line-height: 1.3;
+}
+.primary,
+.go {
+  background: #493448;
+  color: #fff0d6;
+  border-color: #493448;
+  box-shadow: 0 2px 0 #241b29;
+}
+button:hover,
+a.primary:hover {
+  filter: brightness(0.95);
+}
+button[aria-pressed="true"] {
+  background: #f5d69f;
+  box-shadow: inset 0 0 0 2px #885a35;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.overview,
+.notes {
+  border-top: 1px solid #c8af91;
+  padding: 1rem 0.1rem;
+}
+.overview h2,
+.notes h2 {
+  font:
+    700 1.42rem Georgia,
+    serif;
+  margin: 0 0 0.65rem;
+}
+.overview ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+.overview li {
+  position: relative;
+  padding: 0.25rem 0.8rem;
+  border-inline-start: 3px solid #b67e58;
+}
+.overview li b {
+  display: block;
+}
+.overview li + li:before {
+  content: "→";
+  position: absolute;
+  left: -0.85rem;
+  top: 0.3rem;
+  color: #714032;
+}
+.overview p {
+  margin: 0.65rem 0 0;
+}
+#shift {
+  border: 2px solid #443244;
+  border-radius: 1rem;
+  background: #fff9e9;
+  padding: clamp(0.81rem, 2vw, 1.5rem);
+  margin: 0.7rem 0 1.4rem;
+  box-shadow: 0 5px 0 #c8a87f;
+  scroll-margin-top: 0.5rem;
+}
+.shift-head,
+#journey,
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.shift-head {
+  justify-content: space-between;
+}
+#score,
+.medal {
+  font-weight: 800;
+  color: #6e442d;
+}
+#title {
+  font:
+    700 clamp(1.9rem, 4vw, 3rem)/1.05 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  margin: 0.55rem 0;
+}
+#task {
+  margin: 0.4rem 0 1rem;
+  max-width: 76ch;
+}
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.box {
+  background: #f4e9d0;
+  border: 1px solid #bba281;
+  border-radius: 0.75rem;
+  padding: 0.85rem;
+  min-width: 0;
+}
+.box h3,
+.terminal h3 {
+  margin: 0.2rem 0 0.55rem;
+  font-size: 1.08rem;
+}
+.terminal {
+  color: #ffeed2;
+  background: #302d42;
+  border-radius: 0.75rem;
+  padding: 0.95rem;
+  min-width: 0;
+}
+.terminal .over {
+  color: #f4c899;
+}
+.program {
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.2rem;
+}
+.program li {
+  padding: 0.24rem 0.45rem;
+  border-inline-start: 3px solid transparent;
+  overflow-wrap: anywhere;
+  border-radius: 0.15rem;
+}
+.program li.live {
+  border-color: #ffc17d;
+  background: #55465c;
+}
+.program small {
+  font-variant-numeric: tabular-nums;
+  color: #d2bfce;
+  padding-right: 0.3rem;
+}
+.rack {
+  padding: 0.45rem 0.25rem 0.28rem 0.12rem;
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-height: 2.7rem;
+  border-bottom: 4px solid #c78c61;
+}
+.bun {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: 2rem;
+  height: 1.3rem;
+  background: #fbd091;
+  border: 2px solid #c58d5b;
+  border-radius: 65% 60% 40% 40%;
+  color: #6a3b34;
+  font: bold 0.7rem monospace;
+  letter-spacing: 0.12rem;
+}
+.bun:before,
+.bun:after {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  width: 0.38rem;
+  height: 0.7rem;
+  border-radius: 70%;
+  background: #f7c988;
+  border: 1px solid #ac704e;
+  transform: rotate(-18deg);
+}
+.bun:before {
+  left: 0.4rem;
+}
+.bun:after {
+  left: 0.9rem;
+  transform: rotate(12deg);
+}
+.counter {
+  margin: 0.38rem 0;
+  font-weight: 760;
+}
+.trace {
+  padding-left: 1.4rem;
+  font:
+    0.91rem/1.47 "IBM Plex Mono",
+    ui-monospace,
+    monospace;
+}
+.trace li {
+  margin: 0.3rem 0;
+}
+.terminal summary {
+  color: #ffe3af;
+}
+.buttons {
+  margin: 0.55rem 0;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0.5rem 0 0.8rem;
+}
+legend,
+label {
+  font-weight: 750;
+}
+select {
+  padding: 0.35rem;
+  max-width: 100%;
+  border: 1px solid #9f846c;
+  border-radius: 0.3rem;
+  background: #fff8e9;
+  color: #392938;
+}
+.notice {
+  padding: 0.65rem 0.88rem;
+  margin: 0.7rem 0;
+  border-left: 4px solid #ae6446;
+  background: #f5e1cd;
+}
+.notice.good {
+  border-color: #4c765a;
+  background: #e4eedd;
+}
+.notice b {
+  display: block;
+}
+#journey {
+  margin-top: 0.7rem;
+}
+#journey label {
+  margin-left: auto;
+}
+.tiles {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0;
+}
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.35rem 0;
+  padding: 0.38rem;
+  background: #fff9eb;
+  border: 1px solid #cdb698;
+  border-radius: 0.45rem;
+}
+.tile code {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.tile button {
+  min-width: 2.4rem;
+  padding: 0.4rem;
+}
+.tile[draggable="true"] {
+  cursor: grab;
+}
+.outcomes,
+.wires {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.55rem 0;
+}
+.slip {
+  padding: 0.55rem 0.7rem;
+  background: #fff8e7;
+  color: #382b38;
+  border-left: 3px solid #b58650;
+}
+.slip b,
+.slip small {
+  display: block;
+}
+.slip small {
+  font-size: 0.87rem;
+}
+.crossed {
+  border-color: #ad483f;
+  background: #f7dfd5;
+}
+.thread {
+  font-family: ui-monospace, monospace;
+}
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.5rem;
+}
+.controls label {
+  display: grid;
+  gap: 0.2rem;
+}
+.tale {
+  margin: 0.4rem 0;
+}
+.tale code {
+  background: #ffeed3;
+  padding: 0.04rem 0.25rem;
+}
+.recipe-name {
+  display: block;
+  color: #6e473a;
+  font-weight: 720;
+}
+.notes code,
+code {
+  font:
+    0.93em/1.4 "IBM Plex Mono",
+    ui-monospace,
+    monospace;
+}
+#message:empty {
+  display: none;
+}
+@media (max-width: 720px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+    margin: 0.55rem 0 1rem;
+  }
+  .hero img {
+    max-height: 13rem;
+    object-fit: cover;
+    object-position: center 46%;
+    border-radius: 0.75rem 1.7rem 0.75rem 0.75rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.55rem, 11vw, 3.25rem);
+  }
+  .hero p {
+    margin: 0.45rem 0;
+  }
+  .overview ol {
+    grid-template-columns: 1fr 1fr;
+  }
+  .overview li + li:before {
+    content: none;
+  }
+  .bench {
+    grid-template-columns: 1fr;
+  }
+  .tile button,
+  .buttons button {
+    min-height: 2.6rem;
+  }
+  nav {
+    gap: 0.5rem 0.7rem;
+  }
+  nav a {
+    font-size: 0.83rem;
+  }
+  #journey label {
+    margin-left: 0;
+  }
+  .program li {
+    font-size: 0.93rem;
+  }
+  .notes {
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bun {
+    animation: arrive 0.28s ease-out;
+  }
+  @keyframes arrive {
+    from {
+      transform: translateY(-0.45rem);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+
+.spirit {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 0;
+}
+.spirit-face {
+  width: 4.8rem;
+  height: 4.8rem;
+  flex: none;
+  border-radius: 50%;
+  border: 3px solid #cba679;
+  background: #758aa8 url("assets/yamabiko-oven.webp") 49% 29% / 500% auto
+    no-repeat;
+}
+.spirit b {
+  display: block;
+  color: #f1c796;
+  font-size: 0.83rem;
+}
+.spirit strong {
+  font:
+    700 1.24rem/1.2 Georgia,
+    serif;
+}
+.seals {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin: 0.4rem 0 0.8rem;
+}
+.seals li {
+  font-size: 0.81rem;
+  padding: 0.19rem 0.43rem;
+  border: 1px dashed #cbb59e;
+  border-radius: 0.35rem;
+}
+.seals [data-seal="matched"] {
+  color: #e0ffdf;
+  border-style: solid;
+  background: #39533e;
+}
+.seals [data-seal="repair"] {
+  color: #fff1dc;
+  border-style: solid;
+  background: #84483d;
+}

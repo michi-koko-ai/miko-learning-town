@@ -1,0 +1,24 @@
+Yamabiko Moon Bakery · Field Letter 150
+December 2, 2026
+
+Local acceptance
+
+Fresh desktop visitors now see Bakery Lane level with the opening question. Its beginner-to-expert study guide and runtime example link to the new bakery door. The previous parade's earned mirror charm opens the same door. The night shift is an optional practice in unit 04 on harnesses and unit 10 on durable execution. The course has 13 units, 78 core game stops and 430 source records.
+
+python3 build.py, python3 proof/quality.py, node --check dist/yamabiko.mjs, node proof/yamabiko-engine.mjs and git diff --check passed. An independent ordering condition checked every permutation of the four instruction cards. Only one of 24 met all three order contracts. Eight combinations of reply values and version choice tested how the same two answers bind. A separate count oracle checked 144 combinations of recipe, guest, receipt key and fault. Eight multi-ticket watches tested a failure at each of the two tool boundaries under every key policy. Additional tests checked wrong-thread replies, saved runs, unchanged inputs and all four CLI modes using the downloadable module through a symlink.
+
+Playwright played the normal desktop town entrance at 1120×820 and the durable-execution course entrance on a 375×812 touch viewport. It stepped one line at a time, kept focus and the trace available, withheld the reply until the player predicted, rejected the wrong ticket, resumed after a reload, produced two buns and one delivery, and identified the repeated operation. Dragging a recipe slip and using its touch arrows both repaired the guard. Replaying two answer slots on changed and pinned recipes produced opposite courier results. The boss left two unprotected tickets with per-attempt keys and exposed the collision with a shared key. The per-ticket, per-operation key protected all three. The workshop resumed a crashed worker across reload, matched the service receipt, held a declined ticket and reopened the earned Copper Moon Bell.
+
+The public-format local street survey reached all 322 lesson doors, checked the relevant goal, example, unit and return ticket, and checked first-party browser and response errors. Six further browser regressions passed for the parcel desk, school, town streets, first look, first turn, and lantern parade. The parade's extended regression earned the charm, followed the invitation to the bakery and returned to the saved workshop on both devices.
+
+Visual review covered the town and bakery entrances, crossed questions, touch boss ledger, and frames from the 21.04-second H.264 demo at 1120×820. Each customer seal has a textual verdict. Keyboard players can keep a trace open and step repeatedly with focus retained.
+
+Research and scope
+
+LangGraph's JavaScript interrupt documentation, LangChain's developer video, engineering announcement and Academy course ground the restarted node and ordered replies. The AWS Builders' Library and Ding and colleagues' OSDI paper inform the tool-ledger exercise. The lesson uses the Predict, Run, Investigate, Modify, Make sequence described by Sue Sentance. This local interpreter uses one node per ticket and exercises one logical bake and shipment each. External service writes and receipts are modeled as a single operation. It does not call LangGraph, an LLM or a courier service.
+
+Art
+
+Built-in image generation supplied the original illustration, exported as the 1080×720 dist/assets/yamabiko-oven.webp.
+
+Original Japanese storybook anime key art for a small educational game, landscape 3:2. Midnight in a rural Japanese wooden bun bakery on a cozy little covered bridge with a navy noren. A sleepy joyful calico cat called Michi in a burnt-orange scarf holds a wooden peel with two identical rabbit-shaped moon buns. Koko, a soft gray tabby with a green scarf, holds a pale blank order ticket beside three small plum, cream and gold paper order slips clipped in sequence on a string. A mischievous translucent blue mountain echo spirit, tiny round with two ear tufts, peeks into the copper tile oven and has just caused a second bun to appear. Paint the warm peach copper dawn glow of the oven against cobalt and violet night, playful determined cat expressions, simple large subjects, wide enough to take in the whole bakery interior. Original ink and gouache anime style, clean silhouetted rounded shapes, a few sharply observed kitchen details. No labels, no text, no symbols on tickets, no letters, no speech balloon, no watermarks.

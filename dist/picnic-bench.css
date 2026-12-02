@@ -453,7 +453,7 @@
   min-height: 0;
   aspect-ratio: 1.7;
   container-type: inline-size;
-  align-self: center;
+  align-self: start;
 }
 .lane-opening .cat { width: clamp(39px, 11cqw, 100px); }
 .lane-opening .cat.buddy { width: clamp(36px, 10cqw, 90px); }
