@@ -1,0 +1,25 @@
+{
+  "example": "Michi says 17:00. Koko has yesterday’s board and a live keeper log. Decide which receipt can close the passenger’s job.",
+  "stages": [
+    {
+      "label": "Response ends",
+      "detail": "A model event contains the proposed time. The passenger still needs evidence."
+    },
+    {
+      "label": "Make the lookup",
+      "detail": "The board returns yesterday’s 17:00. The harness attaches the result and the model asks for a second source."
+    },
+    {
+      "label": "Read today’s slip",
+      "detail": "The keeper’s log identifies Moon Pier today at 18:20."
+    },
+    {
+      "label": "Check and ring",
+      "detail": "The final time matches that receipt. Koko rings the bell and the passenger gets the source."
+    },
+    {
+      "label": "Try both limits",
+      "detail": "In thick fog, three model turns stop at the runtime. A fourth turn can propose another read, which the two-read cap blocks."
+    }
+  ]
+}

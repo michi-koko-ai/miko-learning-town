@@ -28,13 +28,14 @@
     "transfer": "A returns agent answering a question about a past purchase needs the policy in effect on the purchase date."
   },
   "index.html#play/q04": {
-    "problem": "A foggy-day scout gets two authorized lookups. Both return no usable departure time.",
-    "mechanism": "A stopping policy must cover success, exhausted budgets, and escalation when uncertainty remains.",
-    "example": "Arrange the bounded fog search. The run explores the agreed alternatives, preserves observations, and ends honestly when its budget is spent.",
+    "problem": "The ferry passenger needs today’s departure. A model may request a lookup, repeat an old time or run out of output halfway through a request.",
+    "mechanism": "Read the response, return tool results to the matching call and check the final answer against today’s evidence. Count model turns and tool reads separately.",
+    "example": "A completed response says 17:00. Yesterday’s board also says 17:00. Today’s keeper log says 18:20, so the passenger gets 18:20 with the keeper receipt.",
     "name": "A ladder out of the loop",
-    "goal": "Success and exhaustion stopping conditions",
+    "goal": "Tell when a model response has ended, when an agent needs another turn and when the passenger’s job can close.",
     "area": "Island quests",
-    "level": 0
+    "level": 0,
+    "transfer": "A support agent can finish writing while a delivery is still unconfirmed. Verify the carrier record, or hand the open case to an operator with its checked sources."
   },
   "index.html#play/q05": {
     "problem": "Michi is repairing a timetable tool that needs a pier, date, and direction before it can search.",

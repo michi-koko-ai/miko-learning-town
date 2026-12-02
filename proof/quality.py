@@ -10,7 +10,7 @@ dist=root/'dist'
 quests=json.loads((dist/'quests.json').read_text())
 assert [q['id'] for q in quests]==[f'q{i:02d}' for i in range(1,25)]
 assert [q['district'] for q in quests]==[d for d in range(6) for _ in range(4)]
-assert sum(len(q['rounds']) for q in quests)==55
+assert sum(len(q['rounds']) for q in quests)==58
 assert all(q['title'] in (root/'CURRICULUM.md').read_text() for q in quests)
 for q in quests:
     assert q['story'] and q['source']['url'].startswith('https://') and q['takeaway']
@@ -25,6 +25,8 @@ for q in quests:
             assert r['min']<=r['correct']<=r['max']
         elif r['kind']=='satchel':
             assert q['id']=='q03' and r['order'] in {'today','yesterday','missing'}
+        elif r['kind']=='mistbell':
+            assert q['id']=='q04' and r['floor'] in {'wick','echo','cloud'}
         else:
             raise ValueError(r['kind'])
 index=(dist/'index.html').read_text()
@@ -45,4 +47,5 @@ for f in dist.glob('*.html'):
         assert not {'trail-catalog.js', 'archive-book.js', 'lantern-book.js'}.intersection(scripts), f
 assert all((dist/u).exists() for u in re.findall(r'url\(([^)]+)\)',(dist/'town.css').read_text()))
 assert [r['order'] for r in quests[2]['rounds'] if r['kind']=='satchel']==['today','yesterday','missing']
-print('PASS 24 quests, 55 rounds, six districts, five mechanics, embedded curriculum, local assets and article links.')
+assert [r['floor'] for r in quests[3]['rounds'] if r['kind']=='mistbell']==['wick','echo','cloud']
+print('PASS 24 quests, 58 rounds, six districts, six mechanics, embedded curriculum, local assets and article links.')

@@ -1889,6 +1889,24 @@
       "type": "research talk",
       "url": "https://aclanthology.org/2021.emnlp-main.586.mp4",
       "learn": "Follow how the authors evaluated questions that change their answer with temporal or geographical context."
+    },
+    "mist_claude": {
+      "title": "Claude Messages · handle stop reasons",
+      "type": "official documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "learn": "Distinguish a completed response, a tool request and output cut short."
+    },
+    "mist_turns": {
+      "title": "OpenAI Agents SDK · runner lifecycle and turn limits",
+      "type": "official documentation",
+      "url": "https://openai.github.io/openai-agents-python/running_agents/",
+      "learn": "Trace a model turn, a tool result and the behavior when the runner reaches its limit."
+    },
+    "mist_output": {
+      "title": "OpenAI Responses · reasoning and output limits",
+      "type": "official documentation",
+      "url": "https://developers.openai.com/api/docs/guides/reasoning?api-mode=responses",
+      "learn": "Identify an incomplete response when the generation reaches its output limit."
     }
   },
   "units": [
@@ -1920,7 +1938,7 @@
         },
         {
           "url": "index.html#play/q04",
-          "action": "Set success, failure, and exhaustion stops."
+          "action": "Climb three floors, attach the right slips, and distinguish model-turn exhaustion from a tool-read cap."
         },
         {
           "url": "harbor.html#sail/bell",
@@ -1976,7 +1994,11 @@
         "tau_bench",
         "bento_situated",
         "bento_unanswerable",
-        "bento_qa_talk"
+        "bento_qa_talk",
+        "mist_claude",
+        "mist_turns",
+        "mist_output",
+        "tea_openai_fn"
       ],
       "labs": [
         {
@@ -2342,7 +2364,11 @@
         "kingyo_claude",
         "pipe_hf",
         "pipe_stdio",
-        "pipe_class"
+        "pipe_class",
+        "mist_claude",
+        "mist_turns",
+        "mist_output",
+        "tea_openai_fn"
       ],
       "labs": [
         {

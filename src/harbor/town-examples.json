@@ -28,14 +28,13 @@
     ]
   },
   "q04": {
-    "example": "A scarf scout may inspect three market stalls. It stops immediately when the blue scarf is found, or after the third miss reports where it looked and asks Michi for help.",
+    "example": "A model finishes a message claiming 17:00. The echo carries yesterday’s board. Today’s keeper log has the 18:20 departure.",
     "stages": [
-      {"label": "Define stop rules", "detail": "Success or three completed lookups ends the run."},
-      {"label": "Inspect next stall", "detail": "The scout records a clear found or not-found observation."},
-      {"label": "Check completion", "detail": "A match ends the search; a miss consumes one lookup."},
-      {"label": "Report or retry", "detail": "The scout answers on success or retries while budget remains."}
-    ],
-    "returnTo": 1
+      {"label": "Read response", "detail": "A complete sentence can still repeat yesterday’s time."},
+      {"label": "Request a lookup", "detail": "The harness checks the authorized tool and returns each result to its call."},
+      {"label": "Match the receipt", "detail": "Verify today’s Moon Pier entry before announcing 18:20."},
+      {"label": "Stop or hand off", "detail": "A verified answer closes the job. With no supporting receipt at the limit, leave the question open for the harbor desk."}
+    ]
   },
   "q05": {
     "example": "The parcel tool requires shelf ID and delivery date. A missing date is rejected before execution; shelf Z-99 passes the schema but returns a not-found result that Koko can handle.",

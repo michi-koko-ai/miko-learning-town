@@ -1,0 +1,21 @@
+Mistbell Tower · release 122
+
+The beginner stopping-policy quest now has two introductory moves and three illustrated tower floors. Michi proposes, the harness checks the envelope and budget, a local tool returns evidence, and the passenger accepts a verified time or an explicit handoff. The provider field views are deterministic teaching examples.
+
+python3 build.py && python3 proof/quality.py
+PASS 24 district quests, 58 rounds, six mechanics, curriculum integrity, local assets and field-letter navigation.
+
+node dist/examples/mistbell.js
+PASS five paths. Wick ends with a verified 16:40. Both Echo routes end with a verified 18:20, using two and one tool reads respectively. Both Cloud runs end with the time unknown, one because of the model-turn cap and one because of the tool-read cap.
+
+node proof/mistbell.cjs
+Enumerates valid and rejected actions on every reachable path, checks immutable event history, matching result identifiers in each provider view, terminal state and resource ceilings.
+Desktop keyboard (1120×820) and mobile touch (375×812) enter from the actual town door and operate all floors. Both try an incorrect bell and envelope, reload with an unattached slip, compare both source routes, run both cap settings, inspect and export the trace, earn one stamp, and take the next curriculum link into Lantern Harbor.
+
+node proof/check.cjs
+Full town playthrough including every quest round, Three.js street navigation, festival simulations, 25/25 completions, six stamps, 1,060 XP after reload, duplicate-reward prevention and the illustrated mobile fallback.
+
+node proof/compass-order.mjs && node proof/school.cjs --live && node proof/furoshiki.cjs --live
+Four curriculum tiers, 78 core placements, the first-agent introduction, the working bento counter, and its link into the tower quest.
+
+Art provenance and the full generation prompt are in mistbell-art.txt. The screenshots and H.264 movie are actual browser captures.

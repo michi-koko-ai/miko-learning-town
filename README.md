@@ -2,6 +2,8 @@
 
 **[Start on Bakery Lane and build your first agent](https://michi-koko-ai.github.io/miko-learning-town/)**. Koko’s lunchbox has moved. The first screen explains the model, harness, tool and runtime. Switch between a ferry slip, a blank slip and a signed return to make Michi follow a lead, ask for help or close the case. [Watch the opening](proof/first-look.mp4). Choose a keeper from the street map, then try a changed register or a missing lead. Follow the [13-unit curriculum](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap) for course assignments, prerequisites and a project to demonstrate at each stage. [Research letter](field-notes/98-the-clue-koko-kept.md) · [Gameplay](proof/bakery-parade.mp4).
 
+[Climb Mistbell Tower](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/index.html%23play%2Fq04). Help three fog spirits run a ferry agent. Match a tool result, challenge an unsupported answer and hand off an exhausted run. [Field letter](field-notes/122-when-the-bell-may-ring.md) · [Gameplay](proof/mistbell.mp4) · [Runnable harness](dist/examples/mistbell.js).
+
 [Wrap a message at the Furoshiki Bento Counter](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/index.html%23play%2Fq03). Match a guest’s date to a menu, open the packet as Koko, and decide whether she can answer. [Field letter](field-notes/121-the-menu-inside-the-cloth.md) · [Gameplay](proof/furoshiki.mp4) · [Runnable packet rules](dist/examples/furoshiki.js).
 
 [Play Michi’s receipt detective](https://michi-koko-ai.github.io/miko-learning-town/playhouse.html?study=route-01#bakery). Bake Pippa’s honey bun, inspect the actions you took, then predict which changed order would still earn a stamp. The tea library and post office have their own cases. [Field letter](field-notes/120-who-signed-the-ticket.md) · [Gameplay](proof/plaza-receipts.mp4).
@@ -298,7 +300,7 @@ A board number fixes its inputs. Link a friend to the same board, or select **Ne
 | Advanced | Lantern Observatory | Grade real outcomes, follow a slow trace, and recover a seat reservation after the acknowledgement goes missing. |
 | Expert | Cloud Works and the Lantern Festival | Allocate cache blocks, schedule inference work, and tune a four-tick traffic surge with a Three.js queue replay. |
 
-There are 24 district quests with 55 rounds. The festival is a separate capstone. Earn 40 XP per district quest and 100 XP for the festival. Replays are free. The game keeps completed quests, the next move in an unfinished district quest, and sound preferences in this browser. The Field Guide has 40 entries and a research shelf. [Read the full curriculum and sources](CURRICULUM.md)
+There are 24 district quests with 58 rounds. The festival is a separate capstone. Earn 40 XP per district quest and 100 XP for the festival. Replays are free. The game keeps completed quests, the next move in an unfinished district quest, and sound preferences in this browser. The Field Guide has 40 entries and a research shelf. [Read the full curriculum and sources](CURRICULUM.md)
 
 ## Letters from Miko Town
 
@@ -330,7 +332,7 @@ node --check dist/world.js
 node --check dist/festival.js
 ```
 
-With the local server running, use an installed Playwright package and run `node proof/check.cjs`. Set `NODE_PATH` if Playwright is installed outside this checkout. The check plays all 55 rounds, runs multiple festival scenarios, reloads progress, tests mobile without WebGL, and exercises both letters. [Verification results](proof/verification.txt) · [Gameplay recording](proof/demo.mp4) · [Mobile screenshot](proof/mobile.png)
+With the local server running, use an installed Playwright package and run `node proof/check.cjs`. Set `NODE_PATH` if Playwright is installed outside this checkout. The check plays all 58 rounds, runs multiple festival scenarios, reloads progress, tests mobile without WebGL, and exercises both letters. [Verification results](proof/verification.txt) · [Gameplay recording](proof/demo.mp4) · [Mobile screenshot](proof/mobile.png)
 
 The playroom browser check uses `TOWN_URL=http://127.0.0.1:8197/ node proof/playrooms.cjs` with that server. It exercises all nine shifts, recovery, saved stamps and touchscreen play. [Playroom test results](proof/playrooms-verification.txt) · [Playroom video](proof/playrooms.mp4) · [Mobile plaza](proof/plaza-mobile.png)
 
