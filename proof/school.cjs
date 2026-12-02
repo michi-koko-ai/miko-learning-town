@@ -46,7 +46,7 @@ const course = require('../src/school/path.json'),
     watch(p);
     await go(p, '');
     await has(p, 'h1', 'Bakery Lane');
-    await has(p, '.school-arrival', 'a language model chooses its next move');
+    await has(p, '.school-arrival', 'model to choose what to do next');
     await p.getByRole('button', { name: 'Harness', exact: true }).click();
     await has(p, '#role-demo-text', 'code around');
     await snap(p, 'arrival', '.school-arrival');

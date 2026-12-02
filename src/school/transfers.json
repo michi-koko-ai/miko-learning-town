@@ -478,5 +478,9 @@
   "futaba.html": {
     "problem": "Koko says Michi likes plum, but Michi has yet to confirm a standing order. A clerk who files every remark under its speaker can pour the wrong cup.",
     "transfer": "A group scheduling assistant can quote a teammate’s report, honor a single-visit change and ask the person concerned before recording a standing preference."
+  },
+  "kage.html": {
+    "problem": "Yesterday Moon rang Bell. Today the director changes the score and a moth adds unsigned copies.",
+    "transfer": "A support agent can infer a local tool nickname from examples. Its harness checks the registered tool and the caller’s permission before running it."
   }
 }

@@ -57,7 +57,7 @@ async function run(browser, phone) {
       if (film) await page.waitForTimeout(3200);
     }
     await page.goto(base);
-    await see(".welcome-copy", "try its job");
+    await see(".welcome-copy", "change the slip");
     await role("Model");
     await play("ask");
     await see("#desk-reply", "Look again");

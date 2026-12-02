@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#302737" />
+    <title>Kage-e Shadow Theatre · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Move shadow slides with Michi and Koko. See a tiny attention circuit copy an action from tonight’s demonstrations, then check the stage manager’s score before moving a real prop."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="kage.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=144"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="kage.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#booth">Skip to the cue strip</a>
+    <header>
+      <nav>
+        <a class="brand" href="walk.html"
+          ><img src="assets/paw.png" alt="" />Miko Town</a
+        ><a data-study-return href="school.html#unit/route-04">Harness course</a
+        ><a href="teahouse.html#counter">Token Teahouse</a>
+      </nav>
+    </header>
+    <main id="stage">
+      <section class="poster">
+        <div class="copy">
+          <p class="kicker">Festival district · Shadow-play booth</p>
+          <h1>Kage-e Shadow Theatre</h1>
+          <p class="lead">
+            Yesterday Moon rang the bell. Tonight it might lift the curtain. How
+            can Michi learn the cue before the show?
+          </p>
+          <p>
+            <b>You’ll learn</b> how a model uses examples in its current input,
+            how training changes its weights, and why a stage manager checks a
+            proposed action.
+          </p>
+          <a class="primary" href="#booth">Light the projector ↓</a>
+        </div>
+        <img
+          src="assets/kage-theatre.webp"
+          width="1080"
+          height="720"
+          alt="Michi and Koko at a wooden shadow projector. Moon, leaf and wave cutouts glow on its screen while a purple moth watches."
+        />
+      </section>
+      <section id="booth" aria-labelledby="title">
+        <div class="rail" aria-label="Theatre acts">
+          <span>Read a cue</span><span>Recut the strip</span
+          ><span>Train the lantern</span><span>Moth’s show</span
+          ><span>Open stage</span>
+        </div>
+        <div class="play">
+          <p class="kicker" id="chapter"></p>
+          <h2 id="title" tabindex="-1">The first cue</h2>
+          <div id="board"></div>
+          <p id="note" role="status" aria-live="polite"></p>
+        </div>
+        <noscript
+          ><p>
+            Moon followed by Bell is an example. When the final token is Moon, a
+            trained reader can use the earlier pair to propose Bell.
+            <a href="field-note-144.html">Read the illustrated example.</a>
+          </p></noscript
+        >
+      </section>
+      <section class="backstage">
+        <h2>From shadow to action</h2>
+        <ol class="flow">
+          <li><b>Give examples</b> The book shows Moon followed by Bell.</li>
+          <li>
+            <b>Remember a neighbour</b> A first attention head carries
+            information about Moon into Bell’s position.
+          </li>
+          <li>
+            <b>Match and copy</b> A second head uses the final Moon to read from
+            that earlier position. Bell gains probability.
+          </li>
+          <li>
+            <b>Check the call</b> The harness inspects the show, seal and ticket
+            before it moves a prop.
+          </li>
+        </ol>
+        <p>
+          This small attention model runs in your browser. Its circuit layout is
+          supplied. Three numeric gains train on generated stage rolls. The prop
+          calls operate a local stage simulator.
+        </p>
+        <p>
+          <a href="field-note-144.html"
+            >Field letter, course, papers and talk →</a
+          >
+          · <a download href="examples/kage.mjs">Download the runnable model</a>
+        </p>
+        <p>
+          Run <code>node kage.mjs</code> to train and test it, or
+          <code>node kage.mjs --show</code> to replay the five stage calls.
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

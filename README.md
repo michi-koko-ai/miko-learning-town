@@ -8,6 +8,8 @@
 
 [Trace Koko’s first agent on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Tap Model, Harness, Tool or Runtime, then swap the register slip. Follow the exact lookup, clue, next move and saved case for each outcome. [Watch the opening](proof/first-look.mp4).
 
+[Play Kage-e Shadow Theatre](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/kage.html%23stage). Swap two shadow slides, train a tiny model, and catch the velvet moth’s unsigned cue before a prop moves. [Field letter, research and course links](field-notes/144-the-moon-that-lifted-the-curtain.md) · [Watch the game](proof/kage.mp4).
+
 [Take a seat at Futaba Tea Table](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/futaba.html%23table). Tie the speaker and guest ribbons, ask whose source supports a cup, and repair a group-memory reader on 22 orders. [Field letter and research](field-notes/143-two-names-on-one-tea-slip.md) · [Gameplay](proof/futaba.mp4).
 
 [Climb Kagaribi Lantern Steps](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/kagaribi.html%23steps). Place lanterns on candidate plans, use a courier clue, and check both the ticket and crane seal before delivery. [Field letter](field-notes/141-the-lantern-that-missed-the-crane.md) · [Gameplay](proof/kagaribi.mp4).

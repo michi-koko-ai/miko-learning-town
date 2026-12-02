@@ -2471,6 +2471,54 @@
       "type": "recorded talk",
       "url": "https://www.youtube.com/watch?v=s67bE2Ur3bY",
       "learn": "Sketch how moving from an individual conversation to a group changes the people whose words the agent must track."
+    },
+    "kage_framework": {
+      "title": "A Mathematical Framework for Transformer Circuits",
+      "type": "research article",
+      "url": "https://transformer-circuits.pub/2021/framework/index.html",
+      "learn": "Follow how two attention heads compose so an earlier token can influence what a later head reads."
+    },
+    "kage_induction": {
+      "title": "In-context Learning and Induction Heads",
+      "type": "research article",
+      "url": "https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html",
+      "learn": "Trace the repeated-token copying pattern and study the causal evidence in small attention-only models."
+    },
+    "kage_formation": {
+      "title": "What needs to go right for an induction head?",
+      "type": "paper",
+      "url": "https://proceedings.mlr.press/v235/singh24c.html",
+      "learn": "Compare the mechanisms that must form in a trained model with the two-head layout supplied in this game."
+    },
+    "kage_heads": {
+      "title": "Which Attention Heads Matter for In-Context Learning?",
+      "type": "paper",
+      "url": "https://proceedings.mlr.press/v267/yin25e.html",
+      "learn": "Compare induction and function-vector heads on the authors’ few-shot learning tasks."
+    },
+    "kage_cs25": {
+      "title": "Stanford CS25 · Transformers United",
+      "type": "course",
+      "url": "https://web.stanford.edu/class/cs25/",
+      "learn": "Find the transformer seminar and pair its induction-heads lecture with the stage microscope."
+    },
+    "kage_talk": {
+      "title": "Stanford CS25 · Transformer Circuits, Induction Heads, In-Context Learning",
+      "type": "talk",
+      "url": "https://www.youtube.com/watch?v=pC4zRb_5noQ",
+      "learn": "Watch the account of how a repeated cue retrieves the token that previously followed it."
+    },
+    "lane_langgraph": {
+      "title": "DeepLearning.AI · AI Agents in LangGraph",
+      "type": "course",
+      "url": "https://www.deeplearning.ai/alpha/short-courses/ai-agents-in-langgraph",
+      "learn": "Build a loop from scratch, then inspect how state and human input work across steps."
+    },
+    "lane_llmops": {
+      "title": "Full Stack Deep Learning · LLMOps",
+      "type": "lecture",
+      "url": "https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/llmops/",
+      "learn": "Compare evaluation metrics and track a deployed model’s behavior."
     }
   },
   "units": [
@@ -2971,7 +3019,9 @@
         "shiori_revisions",
         "shiori_snapshot",
         "last_course",
-        "last_messages"
+        "last_messages",
+        "kage_induction",
+        "lane_langgraph"
       ],
       "labs": [
         {
@@ -3037,6 +3087,10 @@
         {
           "title": "Run the three windows at Hoshi’s Last Lantern",
           "url": "hoshipost.html#office"
+        },
+        {
+          "title": "Check which stage cues the harness can execute",
+          "url": "kage.html#stage"
         }
       ],
       "reading": {
@@ -4122,7 +4176,8 @@
         "kasuri_slora",
         "kasuri_blog",
         "kasuri_talk",
-        "kasuri_vllm"
+        "kasuri_vllm",
+        "lane_llmops"
       ],
       "reading": {
         "source": "pagedattention",
@@ -4378,7 +4433,13 @@
         "kaga_best",
         "kaga_tot",
         "kaga_impl",
-        "kaga_lats"
+        "kaga_lats",
+        "kage_framework",
+        "kage_induction",
+        "kage_formation",
+        "kage_heads",
+        "kage_cs25",
+        "kage_talk"
       ],
       "labs": [
         {
@@ -4429,6 +4490,10 @@
         {
           "url": "kagaribi.html#steps",
           "title": "Certify the highest-scoring route at the moon mirror"
+        },
+        {
+          "title": "Train and flatten two attention heads at Kage-e Shadow Theatre",
+          "url": "kage.html#stage"
         }
       ],
       "reading": {

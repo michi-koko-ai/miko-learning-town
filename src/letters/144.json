@@ -1,0 +1,21 @@
+{
+  "example": "The director swaps two examples before tonight’s show. How does Michi learn the new cue and decide when the prop may move?",
+  "stages": [
+    {
+      "label": "Read the cue",
+      "detail": "Earlier Moon is followed by Bell. A head at Bell carries information about the previous Moon into this position."
+    },
+    {
+      "label": "Follow the match",
+      "detail": "The head at the final Moon reads from Bell’s position. Swap two examples and the same trained model now proposes Curtain."
+    },
+    {
+      "label": "Check the score",
+      "detail": "The moth adds three unsigned Curtain slips. The model favors Curtain, but the only sealed Night entry says Bell. The harness holds the call."
+    },
+    {
+      "label": "Keep the receipt",
+      "detail": "With the corrected score, Night / Call 4 lifts Curtain. A repeated ticket returns its first receipt and the curtain rises once."
+    }
+  ]
+}

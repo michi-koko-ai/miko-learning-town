@@ -2880,5 +2880,15 @@
     "mechanism": "Index source slips by speaker and subject. Match the authorship, scope and time cutoff to the question, then return the source or ask the guest.",
     "example": "At bell five Koko’s P5 supports reporting plum as Koko’s belief. Michi’s own P4 supports serving sencha as Michi’s usual.",
     "transfer": "A group scheduling assistant can quote a teammate’s report, honor a single-visit change and ask the person concerned before recording a standing preference."
+  },
+  "kage.html#stage": {
+    "name": "Kage-e Shadow Theatre",
+    "area": "Kage-e Shadow Theatre",
+    "level": 1,
+    "goal": "Use tonight’s examples to predict a prop, then decide whether the harness may play it.",
+    "problem": "Yesterday Moon rang Bell. Today the director changes the score and a moth adds unsigned copies.",
+    "mechanism": "Two attention heads connect the final cue to an earlier cue and its following prop. The harness checks the current show, seal and ticket before recording an effect.",
+    "example": "Three unsigned Moon–Curtain pairs outweigh the sealed Moon–Bell pair in the model. The harness holds Curtain.",
+    "transfer": "A support agent can infer a local tool nickname from examples. Its harness checks the registered tool and the caller’s permission before running it."
   }
 }

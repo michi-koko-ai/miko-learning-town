@@ -1,0 +1,11 @@
+Kage-e Shadow Theatre and the Bakery Lane study guide · Episode 144
+
+Local acceptance, December 2, 2026
+
+The site build, content and asset validator, and git diff whitespace check passed. The curriculum contains four tiers, 13 units, 78 core stops, 316 exact lesson doors, and 401 distinct source URLs.
+
+node proof/kage-engine.mjs checked 1,316 independent two-head matrix passes, 300 finite-difference gradient components, all 324 nonsymmetric cue rolls, disjoint training and test orderings, and balanced labels and distractors. All three training winds decrease loss. The trained toy model gets 216/216 training and 108/108 held-out correct. Flat first-head position preference gets 60/108 and flat second-head matching gets 36/108. Inference after an example swap changes Bell to Curtain with unchanged weights. Replaying a stage ticket returns the same receipt, conflicting calls and missing permission move no prop, and another show has an independent ticket namespace.
+
+proof/kage.cjs passed in Chromium at 1120×820 and 375×812 with keyboard, mouse drag and touch. Both routes exercised a four-tier guide with a playable project and original course for each tier. The test entered the theatre from the exact street and the expert study unit, corrected a wrong slide, changed the cue book, trained two heads, ran both interventions, handled five moth calls, reopened the saved curtain receipt and collected the Lantern Prism. The studio changed three bindings, final cue, echo and lens, handled a reused ticket and a fresh ticket, exposed both attention weights, and downloaded the exact runnable module. The article’s four-step diagram responded to the keyboard. Both cats are visible in the final theatre art. Six desktop and six phone screenshots accompany the 14.8-second H.264 playthrough at 1120×820.
+
+The local Chromium door survey visited all 316 destinations and checked their learning objectives, problems, mechanisms, worked examples, study links and street returns. First-look, parcel-desk, school, streets and teahouse browser checks passed, including first-screen roles and worked outcomes, all 78 core study links, three bridges, six relic floors, and local stamp persistence.
