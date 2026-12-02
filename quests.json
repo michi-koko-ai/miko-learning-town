@@ -186,8 +186,8 @@
     "district": 0,
     "title": "A ladder out of the loop",
     "concept": "Success and exhaustion stopping conditions",
-    "story": "A foggy-day scout gets two authorized lookups. Both return no usable departure time.",
-    "takeaway": "A stopping policy must cover success, exhausted budgets, and escalation when uncertainty remains.",
+    "story": "Koko needs a verified departure time for a passenger. Practice a bounded search, then climb Mistbell Tower to operate the harness yourself.",
+    "takeaway": "A model response can end while the job still needs a tool result. Verify the departure against the right receipt, or hand off the open question when the run reaches its limit.",
     "source": {
       "title": "Building effective agents",
       "url": "https://www.anthropic.com/research/building-effective-agents"
@@ -223,6 +223,21 @@
           }
         ],
         "correct": 0
+      },
+      {
+        "kind": "mistbell",
+        "floor": "wick",
+        "prompt": "Wake Dewdrop with a verified departure bell."
+      },
+      {
+        "kind": "mistbell",
+        "floor": "echo",
+        "prompt": "Lift Echo Puff’s spell. Can today’s receipt support the time Michi announces?"
+      },
+      {
+        "kind": "mistbell",
+        "floor": "cloud",
+        "prompt": "Guide Cloud Mochi home when a run reaches its limit."
       }
     ]
   },

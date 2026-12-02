@@ -186,9 +186,12 @@ function renderRound(){
   controls='<label class="dial"><input id="dial" type="range" aria-label="Choose '+escape(r.unit)+'" min="'+r.min+'" max="'+r.max+'" value="'+r.min+'"><output id="dial-value"></output></label><div class="dialog-actions"><button class="secondary" id="check">Test setting</button></div>';
  }else if(r.kind==='satchel'){
   controls='<section class="furoshiki" id="bento-counter" aria-label="Furoshiki Bento Counter"></section>';
+ }else if(r.kind==='mistbell'){
+  controls='<section id="mistbell" class="mist-tower" aria-label="Mistbell Tower"></section>';
  }
  showDialog(districts[q.district].name+' · '+districts[q.district].level,'<div class="tiny">'+escape(q.concept)+'</div><h2 id="dialog-title">'+escape(q.title)+'</h2>'+ (q.id==='q01'?ferryBoard(currentRound):'')+'<div class="cat-speech"><b>Quest briefing</b> · '+escape(q.story)+'</div><div class="round-head"><small>Move '+(currentRound+1)+' of '+count+'</small><button class="example-jump">Example &amp; flow</button><span class="round-dots">'+dots+'</span></div><h3 class="round-prompt">'+escape(r.prompt)+'</h3>'+controls+'<div id="feedback" aria-live="polite"></div><div id="advance"></div>'+inQuestExample(q.id));
  if(r.kind==='satchel')window.FuroshikiCounter.mount($('#bento-counter'),r.order,grade);
+ if(r.kind==='mistbell')window.MistbellTower.mount($('#mistbell'),r.floor,grade);
  if(r.kind==='choice')$$('[data-option]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.option);grade(i===r.correct,r.options[i].feedback);});
  if(r.kind==='order'||r.kind==='pack'){
   const order=r.kind==='order';
@@ -234,9 +237,10 @@ function finish(){
   $('.finish .dialog-actions').before(practice);
  }
  const onward=window.SchoolBrief?.courseStep?.('index.html#play/'+q.id);
- if(q.id==='q03'){
-  const letter=document.createElement('a');letter.className='source';letter.href='field-note-121.html';
-  letter.textContent='Koko’s field letter · The menu inside the cloth';
+ if(q.id==='q03'||q.id==='q04'){
+  const letter=document.createElement('a');letter.className='source';
+  letter.href=q.id==='q03'?'field-note-121.html':'field-note-122.html';
+  letter.textContent=q.id==='q03'?'Koko’s field letter · The menu inside the cloth':'Koko’s field letter · When the bell may ring';
   $('.finish .dialog-actions').before(letter);
  }
  if(onward){

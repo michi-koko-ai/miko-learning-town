@@ -1,0 +1,28 @@
+.mist-tower { margin: 1rem 0; padding: .85rem; border: 1px solid #9988bf; border-radius: 1rem; background: #352e4b; color: #fff1de }
+.mist-lookout {position:relative; isolation:isolate; overflow:hidden; border-radius:.55rem}
+.mist-lookout img { width: 100%; max-height: 15rem; object-fit: cover; object-position: 56% 66%; display: block }
+.mist-lookout::after {content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(6deg,#e6d9ff 0%,transparent 65%);opacity:var(--mist,.34);transition:opacity .5s}
+.mist-ward {position:absolute;bottom:.45rem;left:.45rem;right:auto;z-index:2;background:#302539ed;color:#ffedc1;padding:.3rem .55rem;border-radius:.45rem;font-size:.83rem}
+.mist-lookout[data-cleared=true] .mist-ward {background:#ffe0a2;color:#372537}
+.mist-flow {display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;padding:0;margin:.5rem 0;list-style:none;font-size:.78rem}
+.mist-flow li+li::before {content:'→ ';color:#d2bddf}
+.mist-flow [aria-current] {color:#ffe5a6;font-weight:bold;text-decoration:underline}
+.mist-tower h4 { margin: .65rem 0 .4rem; font-size: 1.24rem; color: #ffe4a5 }
+.mist-tower p { margin: .5rem 0; line-height: 1.45 }
+.mist-ladder,.mist-bank { display:flex; flex-wrap:wrap; gap:.45rem; padding:0; margin:.6rem 0; list-style:none }
+.mist-ladder li { font-size:.8rem; color:#dacde8 }
+.mist-ladder li+li::before {content:'↑ '; color:#e8c783}
+.mist-ladder [aria-current] {font-weight:bold; color:#ffe5a6; text-decoration:underline}
+.mist-slip { padding:.65rem .8rem; color:#423044; background:#fff0d7; border-radius:.5rem; border-left:4px solid #ddb36a }
+.mist-slip h5 {font-size:1.05rem; margin:.1rem 0}
+.mist-count,.mist-pouch strong {color:#ffe5a6}
+.mist-pouch {display:grid; gap:.2rem; margin:.65rem 0}
+.mist-tower button {border:1px solid #bca9c8; border-radius:.55rem; background:#514562; color:#fff5df; font:inherit; padding:.58rem .75rem; cursor:pointer}
+.mist-tower button[aria-pressed=true] {background:#ffe1aa;color:#3e3041}
+.mist-tower button:focus-visible,.mist-tower summary:focus-visible {outline:3px solid #ffcf84;outline-offset:2px}
+.mist-feedback {color:#ffdfb8;font-weight:650}
+.mist-tower pre {max-width:100%; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; background:#282438; padding:.6rem; color:#efe4ff; border-radius:.4rem}
+.mist-events {padding-left:1.5rem}
+.mist-events li {padding:.15rem 0}
+@media(max-width:540px){.mist-lookout img{max-height:10rem}}
+@media(prefers-reduced-motion:reduce){.mist-lookout::after{transition:none}}
