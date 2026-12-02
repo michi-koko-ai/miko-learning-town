@@ -24,3 +24,11 @@ Ten screenshots and an H.264 desktop walkthrough accompany this report. The move
 Artwork
 Built-in image generation produced the original background at dist/assets/yomichi-cavern.webp. Existing town sprites supply the two selectable cats. The art prompt was:
 A wide 3:2 hand-painted Japanese anime adventure background for Yomichi Lantern Cavern, a cozy small dungeon in a magical cat town. In a cool indigo limestone grotto, a one-cat-wide golden wooden footbridge stretches from left to right across luminous jade water, and a small waiting alcove with a solitary paper lantern branches off the midpoint towards the rear. Straight-on high three-quarter view, footbridge running horizontally around the middle-lower half of the frame. Amber and plum lanterns mark the two exits, a single round shy lavender cave spirit with two little ears peers down from the far upper right ledge. Delicate ink edges, jewel-toned painted shadows, luminous reflected details, warmly lit cream stone, a few fireflies. Clear silhouette, scene fills frame, suitable for putting interactive character sprites and destination labels over it. No lettering, no words, no diagram lines, no interface, no large foreground characters.
+
+Public acceptance · 2026-12-02
+Source release 7184e2530923b47943f25ec1cfccb35ccab97e68
+GitHub Pages build 0489a122dfe11cd120414e12460fd64b13d54419
+Source dist and Pages tree 4b5e1bd7f352c7b19c1f9f6e7a6d46e8e7d51197
+PASS GitHub Pages built this release and all 21 changed public files matched the tested SHA-256 hashes. The public GitHub API returned the same H.264 walkthrough blob e780cf309331040f1a45f94d972985cc7755c1b2 (3,775,051 bytes; 25 seconds).
+PASS public desktop and touch walkthroughs of all three cavern floors, two collision types, shutter experiments, both search branches, route downloads, independent solver checks, school, field letter and return to the original street. The public door survey visited all 330 destinations and school verified all 78 core stops.
+The combined public run passed Yomichi, breakfast-order, doors, parcel desk, school, streets, first look, first turn and Onigiri. Tegami timed out waiting for Koko’s first hint on that run. Its isolated public retry passed the full desktop and phone flows, including that hint and the downloaded Pi histories.
