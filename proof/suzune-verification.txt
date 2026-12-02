@@ -1,0 +1,19 @@
+Episode 134 · Suzune Bell Counter
+
+Learning goal
+Decide when a harness can act, needs clarification, or must send an empty prediction set for review. Fit a split-conformal cutoff on labeled calibration tickets and inspect the coverage and workload on another shift.
+
+Design and checks
+- The village counter has three shelf emblems. A beginner handles a singleton, a two-shelf tie at the cutoff and an empty set. All three paths produce a different action and a saved receipt.
+- The ribbon rack sorts nine held-out true-shelf miss scores. Targets of 80%, 90% and 95% require rank 8, rank 9 and the spare hook, producing minimum scores of 45, 35 and 0.
+- The sealed-envelope experiment hides one of ten distinct-score tickets before each recalibration. Exactly eight of the ten possible hidden positions are covered at the 80% target.
+- The night inspector records 5/5 daytime and 3/5 nighttime coverage. A wrong singleton creates a wrong solo dispatch. An empty set creates a manual referral. Including all three shelves covers all ten tickets and requires ten questions.
+- The trained reader fits a three-class nearest-centroid model on 687 UCI digit images. Another 229 calibrate its cutoff and the final 229 measure the fitted rule. At a minimum of 780 points, the unmasked test set yields 178 covered and 51 clerk referrals. Masking the first four columns on those same test images yields 25 covered and 204 clerk referrals. These are measured results on one reproducible split. The browser recomputes individual scores from the learned centers. The shift totals come from the Python experiment.
+
+Local verification
+- python3 build.py and python3 proof/quality.py passed for the original 24 quests, 58 rounds, six mechanics, six districts, embedded curriculum and local dependencies.
+- node proof/suzune-engine.mjs passed 5,151 integer score triples at four cutoffs, equality cases, exact finite ranks, the spare hook, both day/night ledgers and the hold-one-out experiment.
+- ruff check dist/examples/suzune_reader.py passed. Running the Python experiment with both the predownloaded archive and a fresh UCI download yielded a byte-identical browser model and score receipt. The archive hash and attribution are in the downloadable script.
+- proof/suzune.cjs passed at 1120 and 375 pixels. Verified town and study entry, touch/keyboard play, hanging bells by drag, wrong decisions, all rewards, reload and cross-tab progress, three targets, ten hidden tickets, a failed reader fetch and retry, all twelve browser/Python score comparisons, and both downloaded scripts.
+- proof/first-look.cjs, proof/school.cjs and proof/streets.cjs passed. All 307 local game doors were separately opened to check the example, the study unit and the return ticket. The curriculum has thirteen units, 78 core stops and 348 distinct source URLs.
+- Eighteen screenshots and the 29.8-second H.264 gameplay recording are in this directory.

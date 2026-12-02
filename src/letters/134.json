@@ -1,0 +1,21 @@
+{
+  "example": "Michi sees shelf scores of 48, 45 and 7. Koko’s tag is still folded. Should the model’s favorite shelf get the pouch?",
+  "stages": [
+    {
+      "label": "Calibrate",
+      "detail": "Nine earlier labeled tickets give rank eight for an 80% target. Its miss score is 55, so keep any new shelf score of at least 45."
+    },
+    {
+      "label": "Mark shelves",
+      "detail": "Plum scores 48 and Moon scores exactly 45. Both receive bells. Wave scores 7 and stays unmarked."
+    },
+    {
+      "label": "Ask the owner",
+      "detail": "The two-shelf set triggers a question. Koko opens the tag and points to the crescent."
+    },
+    {
+      "label": "File receipt",
+      "detail": "Michi hands the pouch to Moon and records one assisted pickup. The true shelf was inside the original set."
+    }
+  ]
+}

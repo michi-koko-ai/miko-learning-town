@@ -12,6 +12,8 @@ Begin on [Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Bui
 
 [Trace Koko’s first agent on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Tap Model, Harness, Tool or Runtime, then swap the register slip. Follow the exact lookup, clue, next move and saved case for each outcome. [Watch the opening](proof/first-look.mp4).
 
+[Walk to Suzune Bell Counter](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/suzune.html%23counter). Mark plausible shelves, ask for a claim tag and calibrate the bell cord on nine past tickets. Compare coverage with the number of guests who need help. [Research and worked example](field-notes/134-the-bell-between-two-shelves.md).
+
 [Play Twin Postmarks with Michi and Koko](https://michi-koko-ai.github.io/miko-learning-town/journey.html#passport/register). Stamp two different tickets at each level, from deciding when an agent stops to finding an extra reservation behind a successful reply. [Episode 133 and its readings](field-notes/133-two-tickets-one-lantern.md).
 
 [Run the wheel at Mizuwa Paper Mill](https://michi-koko-ai.github.io/miko-learning-town/walk.html#at/mizuwa.html%23mill). Share CPU and memory, race four bells against the rain, and reserve space for Kappa’s two workers and write a five-bell scheduling charter. [Mill letter](field-notes/132-four-racks-by-a-silent-wheel.md) · [Gameplay](proof/mizuwa.mp4).

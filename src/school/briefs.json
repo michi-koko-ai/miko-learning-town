@@ -2790,5 +2790,15 @@
     "mechanism": "Compare each cat’s largest fraction of CPU or RAM before each bell. At the twin press, place each whole bundle on a distinct node and commit only when both fit.",
     "example": "Michi holds 12/18 of RAM and Koko holds 6/9 of CPU. The shares tie. The wheel is full so the next job spends nothing.",
     "transfer": "A tool-serving runtime can prioritize workers by their resource shares, then check the individual nodes before reserving a distributed job."
+  },
+  "suzune.html#counter": {
+    "name": "Suzune Bell Counter",
+    "area": "Maneki Umbrella Stand",
+    "level": 1,
+    "goal": "Build a set of plausible actions, calibrate its cutoff and decide when an agent needs help.",
+    "problem": "The lost pouch could be on Plum or Moon. Choosing the highest-scoring shelf would send Michi to Plum, but Koko’s tag says Moon.",
+    "mechanism": "Keep every shelf scoring at least the calibrated cutoff. Send a singleton, ask the owner about a larger set, or refer an empty set to the clerk.",
+    "example": "Scores 48, 45 and 7 with a cutoff of 45 keep Plum and Moon. A crescent on the claim tag selects Moon.",
+    "transfer": "A support routing agent can ask a focused question when several destinations qualify, then audit missed routes and human workload on a new shift."
   }
 }

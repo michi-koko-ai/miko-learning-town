@@ -442,5 +442,9 @@
   "mizuwa.html": {
     "problem": "Four drying racks are open but Koko cannot start another stamp. Across the stream, a two-worker job also waits despite enough total free resources.",
     "transfer": "A tool-serving runtime can prioritize workers by their resource shares, then check the individual nodes before reserving a distributed job."
+  },
+  "suzune.html": {
+    "problem": "The lost pouch could be on Plum or Moon. Choosing the highest-scoring shelf would send Michi to Plum, but Koko’s tag says Moon.",
+    "transfer": "A support routing agent can ask a focused question when several destinations qualify, then audit missed routes and human workload on a new shift."
   }
 }

@@ -2165,6 +2165,42 @@
       "type": "learning science paper",
       "url": "https://doi.org/10.1037/a0019902",
       "learn": "Examine how delayed transfer was measured with new questions. Write a second ticket that changes which action an agent should take."
+    },
+    "suzune_knowno": {
+      "title": "Ren et al. · Robots That Ask for Help",
+      "type": "research paper",
+      "url": "https://proceedings.mlr.press/v229/ren23a.html",
+      "learn": "Identify how a planner turns a set of possible actions into a request for help. Compare the paper’s multi-step setting with the counter’s one-step tickets."
+    },
+    "suzune_demo": {
+      "title": "KnowNo · Authors’ robot demonstrations",
+      "type": "research project",
+      "url": "https://robot-help.github.io/",
+      "learn": "Watch an ambiguous request. Identify what the human clarification adds to the available actions."
+    },
+    "suzune_tutorial": {
+      "title": "Angelopoulos and Bates · A gentle introduction to conformal prediction",
+      "type": "technical primer",
+      "url": "https://arxiv.org/abs/2107.07511",
+      "learn": "Use held-out true-label scores to compute a finite-sample cutoff. Explain what marginal coverage says about one new exchangeable example."
+    },
+    "suzune_berkeley": {
+      "title": "Berkeley · Advanced Topics in Statistical Learning",
+      "type": "lecture slides",
+      "url": "https://www.stat.berkeley.edu/~ryantibs/statlearn-s24/lectures/conformal.pdf",
+      "learn": "Work through the order-statistic construction and the role of exchangeability. Apply it to the nine completed claim tickets."
+    },
+    "suzune_talk": {
+      "title": "Anastasios Angelopoulos · A tutorial on conformal prediction",
+      "type": "recorded talk",
+      "url": "https://www.youtube.com/watch?v=nql000Lu_iE",
+      "learn": "Watch how a prediction set trades specificity for coverage. Contrast the 80% and 95% help queues."
+    },
+    "suzune_digits": {
+      "title": "Alpaydin and Kaynak · Optical Recognition of Handwritten Digits",
+      "type": "dataset",
+      "url": "https://doi.org/10.24432/C50P49",
+      "learn": "Train a three-digit shelf reader, choose a cutoff on separate labeled examples, and measure how obscuring the same test images changes coverage and referral load."
     }
   },
   "units": [
@@ -2987,7 +3023,13 @@
         "geta_robot",
         "noren_pomdp",
         "noren_berkeley",
-        "noren_stanford"
+        "noren_stanford",
+        "suzune_knowno",
+        "suzune_demo",
+        "suzune_tutorial",
+        "suzune_berkeley",
+        "suzune_talk",
+        "suzune_digits"
       ],
       "reading": {
         "source": "react",
@@ -3018,6 +3060,11 @@
         {
           "url": "twinveil.html#ledger",
           "title": "Audit noisy fireflies against the guest register"
+        },
+        {
+          "url": "suzune.html#counter",
+          "title": "Hang bells over plausible agent actions at Suzune Bell Counter",
+          "primary": true
         }
       ],
       "electives": [
@@ -3124,7 +3171,10 @@
         "asagao_pin",
         "kamen_auction",
         "postmark_checklist",
-        "postmark_talk"
+        "postmark_talk",
+        "suzune_tutorial",
+        "suzune_berkeley",
+        "suzune_digits"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -3214,6 +3264,10 @@
         {
           "url": "kamen.html#exchange",
           "title": "Check a three-bid deadline against the best assignment"
+        },
+        {
+          "url": "suzune.html#counter",
+          "title": "Audit coverage and help requests on Suzune’s night shift"
         }
       ],
       "question": "How can you tell whether a change really helped?",

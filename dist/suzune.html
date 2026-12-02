@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2b324b" />
+    <title>Suzune Bell Counter · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Hang a bell over every plausible shelf with Michi and Koko. Learn when an agent can act on its own, how to calibrate a prediction set, and when to ask for help."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="suzune.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=134"></script>
+    <script defer src="school-brief.js?v=130b"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="suzune.mjs"></script>
+    <script type="module" src="suzune-reader.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#bench">Skip to the bell counter</a>
+    <header>
+      <nav>
+        <a href="walk.html">🐾 Bakery Lane</a
+        ><a data-study-return href="school.html#unit/route-06">Study path</a
+        ><a href="field-note-134.html">Field letter</a>
+      </nav>
+    </header>
+    <main id="counter">
+      <section class="intro">
+        <div class="scene">
+          <img
+            src="assets/suzune-counter.webp"
+            alt="Michi and Koko tend three marked shelves at a lantern-lit festival lost-and-found."
+            width="1080"
+            height="720"
+          />
+        </div>
+        <div class="welcome">
+          <p class="location">Festival lost-and-found</p>
+          <h1>Suzune Bell Counter</h1>
+          <p>
+            <strong>Koko lost her indigo pouch.</strong> The model gives Plum 48
+            points and Moon 45. Both look plausible. Which shelf should Michi
+            open?
+          </p>
+          <p>
+            <b>You’ll learn</b> to build a set of possible actions, use a
+            guest’s clue when the set is ambiguous, and test the rule on a
+            different shift.
+          </p>
+          <button type="button" class="start" id="start">
+            Take the bell cord ↓
+          </button>
+        </div>
+      </section>
+      <section id="bench" class="bench" aria-labelledby="shift-title">
+        <nav class="shifts" aria-label="Counter shifts" id="shifts"></nav>
+        <div class="work">
+          <div class="workhead">
+            <span id="level"></span><span id="seal-count"></span>
+          </div>
+          <h2 id="shift-title" tabindex="-1"></h2>
+          <p id="mission"></p>
+          <div id="board"></div>
+          <p id="feedback" role="status" aria-live="polite"></p>
+          <div id="next"></div>
+        </div>
+      </section>
+      <section class="field">
+        <h2>Follow one pickup request</h2>
+        <ol class="flow">
+          <li><b>Model</b>Scores Plum, Moon and Wave.</li>
+          <li><b>Harness</b>Keeps every shelf that reaches the cutoff.</li>
+          <li>
+            <b>Action</b>One shelf? Deliver. Several? Ask. None? Call the clerk.
+          </li>
+          <li><b>Runtime</b>Saves the ticket, selected shelves and receipt.</li>
+        </ol>
+        <p>
+          <strong>Outside town</strong> A support agent deciding which
+          department should handle a return can propose several routes. A
+          focused question can distinguish a damaged product from a late
+          shipment.
+        </p>
+        <details>
+          <summary>Research and runnable example</summary>
+          <p>
+            KnowNo studies help-seeking in robot planning. The counter teaches
+            one-step prediction sets with fixed model scores. Its shelf scores
+            and tickets are a teaching fixture. Each earlier ticket has exactly
+            one verified shelf.
+          </p>
+          <p>
+            <a href="https://proceedings.mlr.press/v229/ren23a.html"
+              >KnowNo paper</a
+            >
+            ·
+            <a href="https://robot-help.github.io/">Authors’ demonstrations</a>
+            ·
+            <a href="https://arxiv.org/abs/2107.07511"
+              >Angelopoulos and Bates tutorial</a
+            >
+            ·
+            <a
+              href="https://www.stat.berkeley.edu/~ryantibs/statlearn-s24/lectures/conformal.pdf"
+              >Berkeley lecture</a
+            >
+            ·
+            <a href="https://www.youtube.com/watch?v=nql000Lu_iE"
+              >Author’s chalk talk</a
+            >.
+          </p>
+          <p>
+            <a download href="examples/suzune.mjs"
+              >Download the score experiment</a
+            >
+            and run <code>node suzune.mjs</code>. Compare the two shift ledgers
+            at four target levels.
+          </p>
+        </details>
+      </section>
+      <section class="field">
+        <details id="reader">
+          <summary>Play the handwritten ticket reader</summary>
+          <h2>Can Michi read a partly covered digit?</h2>
+          <p>
+            A trained classifier reads locker digits 0, 1 and 2. Slide the paper
+            shutter over a real ticket. The harness keeps every digit scoring at
+            least 780 out of 1,000. Watch when it sends the ticket to the clerk.
+          </p>
+          <div id="reader-station">
+            <p role="status">Opening the ticket tray…</p>
+          </div>
+          <p class="small">
+            The reader was fitted on 687 digit images. A separate 229 set the
+            cutoff. The shift ledger measures all 229 test images under the same
+            shutter. These three display slips were selected because their true
+            digits leave the set after four columns are covered.
+          </p>
+          <p>
+            <a href="examples/suzune_reader.py" download
+              >Download the Python experiment</a
+            >. Run <code>python3 suzune_reader.py</code> to retrieve the
+            verified public dataset and reproduce the ledger.
+          </p>
+          <p class="small">
+            Digit images by E. Alpaydin and C. Kaynak. The town masks columns
+            for this experiment.
+            <a href="https://doi.org/10.24432/C50P49"
+              >UCI Optical Recognition of Handwritten Digits</a
+            >
+            ·
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a
+            >.
+          </p>
+        </details>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>
