@@ -12,3 +12,6 @@ A real LangGraph 1.2.24 thread with langgraph-checkpoint-sqlite 3.1.3 ran across
 
 Build and regressions
 The static build, school Python and JavaScript examples, bookboat engine cases, Ruff, scoped Prettier and Git whitespace checks passed. The first local sweep exposed a generated bakery page missing its new preview controls and an opening that exceeded the phone’s first screen. The change now lives in the bakery template, the preview tolerates cached markup, and the shorter opening fits. The existing breakfast artwork check waits for decoding. A complete rerun passed all 46 prior browser suites, including 355 lesson doors. Both new game suites passed separately.
+
+Public acceptance
+GitHub Pages built 60bdd433b9b6c6dff79370c36bd10cecb85db382 from source commit b53099cdea52575e999403bfbf85e0ecb6385b39. All 28 changed public files matched the SHA-256 hashes of the local distribution. All 48 hosted browser suites returned success on the release sweep. The public door audit reached 355 lesson destinations, checked examples and study links, and followed return tickets. The new hosted playthroughs reproduced the native evidence on desktop and phone.
