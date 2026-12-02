@@ -3035,6 +3035,30 @@
       "type": "research paper",
       "url": "https://arxiv.org/abs/1506.03099",
       "learn": "Distinguish evaluation on a supplied history from following a generated one."
+    },
+    "naruko_tools": {
+      "title": "Tools and agents as tools · OpenAI Agents SDK",
+      "type": "official documentation",
+      "url": "https://openai.github.io/openai-agents-python/tools/",
+      "learn": "Give the specialist its own bounded run and return the result to the manager."
+    },
+    "naruko_hf": {
+      "title": "Multi-agent systems · Hugging Face Agents Course",
+      "type": "course and notebook",
+      "url": "https://huggingface.co/learn/agents-course/en/unit2/smolagents/multi_agent_systems",
+      "learn": "Build a manager with a specialist and identify who owns the final output."
+    },
+    "naruko_magentic": {
+      "title": "Magentic-One · Fourney et al.",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2411.04468",
+      "learn": "Compare an orchestrator’s progress ledger with a record of physical tool effects."
+    },
+    "naruko_crewai": {
+      "title": "Multi AI Agent Systems with crewAI · João Moura",
+      "type": "video course",
+      "url": "https://www.deeplearning.ai/courses/multi-ai-agent-systems-with-crewai",
+      "learn": "Trace the owner of each specialist task in the event-planning crew."
     }
   },
   "units": [
@@ -4510,7 +4534,12 @@
         "night_graphlib",
         "toki_time",
         "toki_lecture",
-        "utsushi_dependence"
+        "utsushi_dependence",
+        "oai_tool_guards",
+        "naruko_tools",
+        "naruko_hf",
+        "naruko_magentic",
+        "naruko_crewai"
       ],
       "labs": [
         {
@@ -4590,6 +4619,11 @@
           "url": "utsushi.html#pressroom",
           "title": "Trace a research claim through Utsushi Print Shop",
           "primary": false
+        },
+        {
+          "url": "naruko.html#forge",
+          "title": "Commission a bell across two agent runs at Naruko Bell Forge",
+          "primary": true
         }
       ],
       "reading": {
@@ -4798,7 +4832,8 @@
         "night_adg",
         "night_graphlib",
         "night_pregel",
-        "night_blog"
+        "night_blog",
+        "oai_tool_guards"
       ],
       "labs": [
         {
@@ -4874,6 +4909,11 @@
           "url": "night-watch.html#shift",
           "title": "Run the delayed cart at Yomichi Signal Box",
           "primary": true
+        },
+        {
+          "url": "naruko.html#forge",
+          "title": "Commission a bell across two agent runs at Naruko Bell Forge",
+          "primary": false
         }
       ],
       "reading": {

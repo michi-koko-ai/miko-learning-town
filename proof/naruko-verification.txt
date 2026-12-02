@@ -1,0 +1,18 @@
+Naruko Bell Forge · Episode 164 · 2 December 2026
+
+The opening bakery ticket teaches the learner to give Koko a tool to check today’s tray. The new Unit 8 forge shows a second real use case up front. A support lead can turn a guest over to a specialist or request an estimate and own the final answer.
+
+Native behavior and browser model
+Python 3.12, openai-agents 0.26.1, two scripted local models and an in-memory bell rack. Runner.run, Agent.as_tool, the handoff, nested turn limits, both kinds of guardrail and actual function dispatch ran through the SDK. The extra shared allowance belongs to the application. No credentials or remote model calls are needed.
+python naruko-sdk.py --grid fresh.json
+PASS 80 distinct SDK configurations and eight shared-purse experiments. A second native capture matched the shipped file byte-for-byte. Enabling the extra application experiment preserved all 80 original records.
+node proof/naruko-engine.mjs
+PASS 128 combinations of the two input budgets, two routes and four ribbon rules. The 80 distinct native records, eight purse outcomes, every event cursor, two stamp assignments and five invalid journal checks passed.
+With two turns on one ticket, the tool has cast K1 and the guest has no final reply. With two turns on each of two tickets, four model calls deliver a ribbon receipt from Michi. With three pooled chimes the nested order stops after Koko returns the inner slip. The fourth chime purchases Michi’s reply. Each run starts with a fresh in-memory rack.
+
+Local acceptance
+python3 build.py · python3 proof/quality.py · python3 proof/school-python.py · node proof/school-engine.cjs
+PASS reproducible build across 22 changed public files, town curriculum, browser agent and downloaded Python agent checks. Ruff lint/format, Prettier and Git whitespace checks passed.
+NARUKO_PYTHON=<Python with the pinned SDK> NODE_PATH=<Playwright modules> node proof/naruko.cjs
+PASS 1120×820 keyboard and 375×812 touch. Entered through Bakery Lane and the street door, recovered a cast order after reload, repaired two stamp boards, recovered from an interrupted SDK book download, and compared all four commissions. A wrong prediction and a wrong ribbon rule received different corrective feedback. Tested free forge, all three purse rounds, saved progress, both course-unit links and the return to the same street door. Replayed the downloaded journal with the actual downloaded Python script and rejected an altered physical bell record. No first-party HTTP or browser errors in the completed playthroughs.
+PASS all 15 local regression suites after restoring the entry-page harness definition used by two older scenarios. The door survey verified all 336 destinations, examples, study links and return tickets without retry. The school checked 13 units and 78 core stops across four tiers. Ten keyboard/touch screenshots and a 21.88-second game film accompany the checks.

@@ -1,0 +1,21 @@
+{
+  "example": "Give Michi and Koko the same two-turn limit. Follow the baton and box routes to see what gets signed.",
+  "stages": [
+    {
+      "label": "Michi · route the order",
+      "detail": "Hand off the existing guest ticket or call Koko as a tool with a separate ticket."
+    },
+    {
+      "label": "Koko · cast K1",
+      "detail": "A model turn requests the kiln. Its mold check, casting and serial observation put one bell on the rack."
+    },
+    {
+      "label": "Koko · return a slip",
+      "detail": "A two-turn handoff has already exhausted its shared limit. A two-turn nested worker still has one turn for its plain slip."
+    },
+    {
+      "label": "Michi · wrap the guest receipt",
+      "detail": "On the nested route, Michi’s outer run gets Koko’s result and uses its second turn to answer the guest."
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 **[Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/)**. Koko has two coins and yesterday’s menu. Take her breakfast order to learn what the model proposes, how the harness checks a tool call and how the runtime recovers the case after a shift change. [Play the first lesson](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter) · [Follow the illustrated 13-unit curriculum](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html).
 
+[Cast a festival bell at Naruko Bell Forge](https://michi-koko-ai.github.io/miko-learning-town/naruko.html#forge). Pass Michi’s baton or give Koko a nested ticket, restore the run stamps and see whether a two-turn team can sign for a bell it already made. [Field letter, SDK captures and multi-agent course](field-notes/164-one-bell-two-tickets.md).
+
 [Run the loom at Tsuzuri Scroll Bindery](https://michi-koko-ai.github.io/miko-learning-town/tsuzuri.html#bindery). Run a trained model against two pantry shelves, stitch only the assistant’s actions and catch an edition that passes a recorded test but never asks for stock. [Field letter, native trainer and course sources](field-notes/163-the-word-the-pantry-wrote.md).
 
 [Ring the platform bell at Utsushi Print Shop](https://michi-koko-ai.github.io/miko-learning-town/utsushi.html#pressroom). Trace three notices to one eyewitness, settle a platform dispute with a signed dispatch and rebuild four claim trails in Sumi’s ink den. [Field letter, course and source-dependence paper](field-notes/162-the-notice-with-three-bylines.md).

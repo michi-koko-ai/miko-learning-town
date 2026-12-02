@@ -3080,5 +3080,15 @@
     "mechanism": "Carry an order between spool, loom and pantry, stitch assistant-only targets and compare two trained editions under recorded and live tests.",
     "example": "Both editions finish a supplied IN receipt with SERVE. Only the whole-scroll edition first asks to CHECK the real shelf. A locked hatch prevents even that edition from reading stock.",
     "transfer": "A stock-support agent must propose an authorized lookup and use the returned inventory. A correct answer on a supplied transcript does not show it can request that lookup."
+  },
+  "naruko.html#forge": {
+    "name": "Naruko Bell Forge",
+    "area": "Willow Quarter",
+    "level": 1,
+    "goal": "Trace who owns the agent run, which checks fire, and how far separate turn limits let the team get.",
+    "problem": "Michi takes an order and Koko casts one bell. Who can sign the guest’s receipt when the team has two turns per ticket?",
+    "mechanism": "Pass a baton, open a nested work ticket, restore the run and tool stamps, then budget model turns and replay the kiln ledger.",
+    "example": "Two shared turns cast K1 and stop before a receipt. With two turns on each ticket, Koko returns a workshop slip and Michi signs the guest’s receipt after four calls.",
+    "transfer": "A returns specialist can take a whole case or calculate a refund for a lead. Put the customer-facing check on the run that actually replies and count tool effects separately."
   }
 }
