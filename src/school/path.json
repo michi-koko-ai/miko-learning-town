@@ -2357,6 +2357,60 @@
       "type": "course",
       "url": "https://learn.microsoft.com/en-us/training/modules/agent-orchestration-patterns/",
       "learn": "Choose a coordination pattern for workers checking different leads and explain how the results return to the coordinator."
+    },
+    "kasuri_paper": {
+      "title": "Hu et al. · LoRA",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "learn": "Calculate one rank-one correction and explain why the pretrained matrix can stay frozen."
+    },
+    "kasuri_course": {
+      "title": "Hugging Face LLM Course · Low-rank adaptation",
+      "type": "course",
+      "url": "https://huggingface.co/learn/llm-course/en/chapter11/4",
+      "learn": "Compare rank, trainable weights and merged inference for one target layer."
+    },
+    "kasuri_code": {
+      "title": "Microsoft · LoRA reference implementation",
+      "type": "source code",
+      "url": "https://github.com/microsoft/LoRA",
+      "learn": "Find the adapter factors and trace a merge before inference."
+    },
+    "kasuri_slora": {
+      "title": "Sheng et al. · S-LoRA",
+      "type": "research paper",
+      "url": "https://proceedings.mlsys.org/paper_files/paper/2024/hash/906419cd502575b617cc489a1a696a67-Abstract-Conference.html",
+      "learn": "Explain why adapter weights and active sequences compete for memory."
+    },
+    "kasuri_blog": {
+      "title": "LMSYS · Recipe for serving thousands of concurrent LoRA adapters",
+      "type": "engineering blog",
+      "url": "https://www.lmsys.org/blog/2023-11-15-slora/",
+      "learn": "Trace an adapter request from loading to batched inference with unified paging."
+    },
+    "kasuri_talk": {
+      "title": "USENIX ATC · Toppings presentation",
+      "type": "research talk",
+      "url": "https://www.usenix.org/conference/atc25/presentation/li-suyi-toppings",
+      "learn": "Compare the costs of loading an adapter, occupying GPU pages and running ongoing requests."
+    },
+    "kasuri_vllm": {
+      "title": "vLLM · Serving LoRA adapters",
+      "type": "implementation guide",
+      "url": "https://docs.vllm.ai/en/stable/features/lora/",
+      "learn": "Identify the requested adapter on a shared model server."
+    },
+    "kasuri_peft": {
+      "title": "Hugging Face PEFT · Adapter merging methods",
+      "type": "engineering blog",
+      "url": "https://huggingface.co/blog/peft_merging",
+      "learn": "Compare exact sums of low-rank updates with alternative ways to combine and compress adapters."
+    },
+    "kasuri_post": {
+      "title": "Sourab Mangrulkar · Adapter merging announcement",
+      "type": "author post",
+      "url": "https://huggingface.co/posts/smangrul/850816632583824",
+      "learn": "Follow the author’s implementation notes and linked code-copilot thread after inspecting the loom’s cross terms."
     }
   },
   "units": [
@@ -3979,7 +4033,11 @@
         "mill_course",
         "mill_ray_resources",
         "mill_ray_groups",
-        "mill_ray_scale"
+        "mill_ray_scale",
+        "kasuri_slora",
+        "kasuri_blog",
+        "kasuri_talk",
+        "kasuri_vllm"
       ],
       "reading": {
         "source": "pagedattention",
@@ -4016,6 +4074,10 @@
           "url": "mizuwa.html#mill",
           "title": "Run the waterwheel and place Kappa’s worker pair",
           "primary": true
+        },
+        {
+          "url": "kasuri.html#loom",
+          "title": "Pack two shop adapters beside the shared serving loom"
         }
       ],
       "electives": [
@@ -4222,7 +4284,12 @@
         "noren_stanford",
         "cart_coma",
         "cart_talk",
-        "cart_grad"
+        "cart_grad",
+        "kasuri_paper",
+        "kasuri_course",
+        "kasuri_code",
+        "kasuri_peft",
+        "kasuri_post"
       ],
       "labs": [
         {
@@ -4264,6 +4331,11 @@
         {
           "title": "Rewind one cat at the Twin-Bell Cart Pull",
           "url": "orchard.html#carts"
+        },
+        {
+          "url": "kasuri.html#loom",
+          "title": "Train a rank-one action adapter at Kasuri Loom House",
+          "primary": true
         }
       ],
       "reading": {

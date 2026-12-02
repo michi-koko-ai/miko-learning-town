@@ -1,0 +1,21 @@
+{
+  "example": "Koko’s parcel ticket is missing two clues. How does training change what the agent proposes, and who supplies the actual keeper?",
+  "stages": [
+    {
+      "label": "Base score",
+      "detail": "One known clue and two missing clues give input [1, 2, 0]. The base layer scores reply at 3 and lookup at 0."
+    },
+    {
+      "label": "Low-rank correction",
+      "detail": "A selects a one-dimensional signal. B turns it into a correction for the two action scores. Only the factor weights are trained."
+    },
+    {
+      "label": "Check the proposal",
+      "detail": "After 16 passes the validation scores are about [1.356, 1.644]. Lookup wins. The harness checks Koko’s ticket K17."
+    },
+    {
+      "label": "Read the live fact",
+      "detail": "The register gives the keeper for this shop day. The runtime can carry that specific observation into the next model turn."
+    }
+  ]
+}

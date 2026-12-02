@@ -2,6 +2,8 @@
 
 Start with [one complete agent turn](https://michi-koko-ai.github.io/miko-learning-town/first-turn.html#register). Koko needs today’s lunchbox. Take the register seat, decide what counts as success, inspect the allowed lookup and save the observation. Earn the three stamps by following a named keeper, asking about a blank slip and recognizing a signed return. Continue into the [beginner builder](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=workbench).
 
+[Train and serve adapters at Kasuri Loom House](https://michi-koko-ai.github.io/miko-learning-town/kasuri.html#loom). Follow the first register turn into an expert lab on low-rank adaptation. Compare a frozen layer to its trained correction, prove that one shuttle cannot weave a diagonal update, then serve three tagged requests within six pages. [Letter 140 and primary sources](field-notes/140-two-shuttles-for-a-crane.md).
+
 
 New to AI agents? Start with [Koko’s first picnic shift](https://michi-koko-ai.github.io/miko-learning-town/walk.html?lesson=first-shift). Write a picnic sign with a model, pack one rice ball per guest with a fixed rule, then search for a lunchbox by following a changing clue. Reopen the saved case after the shift changes. Take the same idea into parcel support before building your own delivery helper. The [four-stage syllabus](https://michi-koko-ai.github.io/miko-learning-town/school.html#roadmap) shows the question, project and evidence for each stage. [Letter 91 and course references](field-notes/91-one-picnic-three-jobs.md).
 

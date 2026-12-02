@@ -466,5 +466,9 @@
   "first-turn.html": {
     "problem": "Yesterday’s label points to the bakery. Koko needs to find and recover her plum lunchbox today.",
     "transfer": "A support agent looking for a missing parcel can verify the order, call a tracking tool, save its actual reply and choose its next step from that evidence."
+  },
+  "kasuri.html": {
+    "problem": "Koko needs today’s parcel keeper, but a model that answers from yesterday’s label keeps sending her to the wrong counter.",
+    "transfer": "A support model can learn to propose a tracking lookup for missing parcels while the tool supplies live shipping facts. A serving system can route each shop to its own adapter on a shared base."
   }
 }

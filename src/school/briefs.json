@@ -2850,5 +2850,15 @@
     "mechanism": "Carry ticket K17 through each part of the loop. Let the new register slip determine whether the agent follows a lead, asks for help or stops.",
     "example": "K17 names the ferry keeper and has no signature. A visit is warranted. A later slip signed by Koko for the matching tag can close the case.",
     "transfer": "A support agent looking for a missing parcel can verify the order, call a tracking tool, save its actual reply and choose its next step from that evidence."
+  },
+  "kasuri.html#loom": {
+    "name": "Kasuri Loom House",
+    "area": "Kasuri Loom House",
+    "level": 3,
+    "goal": "Train a low-rank update, test the proposed action and budget a shared serving rack for two adapters.",
+    "problem": "Koko needs today’s parcel keeper, but a model that answers from yesterday’s label keeps sending her to the wrong counter.",
+    "mechanism": "Train two small factor matrices on action examples, add their correction to the base scores and use the harness to read a current register. Pin each serving request to its adapter.",
+    "example": "The base gives [3, 0] to reply and lookup. After 16 passes the adapter gives about [1.356, 1.644], so the agent proposes a lookup. The register supplies the keeper for this day.",
+    "transfer": "A support model can learn to propose a tracking lookup for missing parcels while the tool supplies live shipping facts. A serving system can route each shop to its own adapter on a shared base."
   }
 }

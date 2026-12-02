@@ -220,6 +220,7 @@ const WalkTown = (() => {
     'hoshipost.html#office': 'Runtime message receipts',
     'hoshi.html#grove': 'When should an agent act on a future intention?',
     'cranegate.html#loft': 'What if the world changes before the agent acts?',
+    'kasuri.html#loom': 'How can two shuttles teach a model to request a lookup?',
     'first-turn.html#register': 'Which part can actually read today’s lunchbox slip?',
     'yoru.html#quay': 'Can the keeper hear a work order still crossing the river?',
     'suriban.html#shop': 'Was this booking already in the rehearsal book?',
