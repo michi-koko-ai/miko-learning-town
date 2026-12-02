@@ -1943,6 +1943,36 @@
       "type": "research talk",
       "url": "https://www.youtube.com/watch?v=gPeIgjHdB6w",
       "learn": "Follow the simulated town’s memory, reflection and planning architecture. Trace a reflection to the events that informed it."
+    },
+    "shiori_observe": {
+      "title": "Observations · Hugging Face Agents Course",
+      "type": "course",
+      "url": "https://huggingface.co/learn/agents-course/unit1/observations",
+      "learn": "Read one tool result, then choose whether to answer or seek another observation."
+    },
+    "shiori_pi": {
+      "title": "The read tool · Pi source",
+      "type": "implementation",
+      "url": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/src/core/tools/read.ts",
+      "learn": "Translate a request for three lines into a path, offset and limit. Inspect the continuation hint."
+    },
+    "shiori_claude": {
+      "title": "Read · Claude Agent SDK tool inputs",
+      "type": "documentation",
+      "url": "https://code.claude.com/docs/en/agent-sdk/typescript#read",
+      "learn": "Find the file path, offset and limit fields used for a bounded read."
+    },
+    "shiori_revisions": {
+      "title": "Transactions and concurrency · Berkeley CS 186",
+      "type": "course",
+      "url": "https://cs186berkeley.net/notes/note11/",
+      "learn": "Describe how two reads of a changing register can tell different stories."
+    },
+    "shiori_snapshot": {
+      "title": "Transaction isolation · PostgreSQL",
+      "type": "documentation",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "learn": "Compare successive reads under Read Committed and Repeatable Read."
     }
   },
   "units": [
@@ -2034,7 +2064,8 @@
         "mist_claude",
         "mist_turns",
         "mist_output",
-        "tea_openai_fn"
+        "tea_openai_fn",
+        "shiori_observe"
       ],
       "labs": [
         {
@@ -2121,7 +2152,8 @@
       "streetPractice": {
         "title": "Carry a bun through town and revise the delivery plan",
         "url": "walk.html?lesson=bun-run"
-      }
+      },
+      "registerPractice": "shiori.html?from=first"
     },
     {
       "id": "route-02",
@@ -2410,7 +2442,12 @@
         "mist_claude",
         "mist_turns",
         "mist_output",
-        "tea_openai_fn"
+        "tea_openai_fn",
+        "shiori_observe",
+        "shiori_pi",
+        "shiori_claude",
+        "shiori_revisions",
+        "shiori_snapshot"
       ],
       "labs": [
         {
@@ -2496,7 +2533,8 @@
         "lake.html#reeds",
         "lake.html#bells"
       ],
-      "harnessPractice": true
+      "harnessPractice": true,
+      "registerPractice": "shiori.html?from=harness"
     },
     {
       "id": "route-05",
@@ -3236,7 +3274,9 @@
         "stencil_course",
         "stencil_video",
         "bloom_rocks",
-        "bloom_paper"
+        "bloom_paper",
+        "shiori_revisions",
+        "shiori_snapshot"
       ],
       "labs": [
         {
@@ -3485,7 +3525,9 @@
         "ribbon_codex",
         "ribbon_cc",
         "stencil_aip",
-        "stencil_paper"
+        "stencil_paper",
+        "shiori_pi",
+        "shiori_claude"
       ],
       "labs": [
         {
@@ -3516,7 +3558,8 @@
         "cinema.html#rewind",
         "cinema.html#twins"
       ],
-      "harnessPractice": true
+      "harnessPractice": true,
+      "registerPractice": "shiori.html?from=coding"
     },
     {
       "id": "route-13",

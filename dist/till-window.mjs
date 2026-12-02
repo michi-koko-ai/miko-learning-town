@@ -228,7 +228,7 @@ export function showTill(root) {
           button("download", "Save repair receipt") +
           ' · <a download href="examples/till-repair.mjs">Download the runnable harness</a><p>Replay your saved run with Node · <code>node till-repair.mjs clockwork-till-repair.json</code></p></section>'
         : "") +
-      '<p><a href="field-note-115.html">Read the illustrated field letter</a> · <a href="school.html#unit/route-04">Continue the harness course</a> · <a href="walk.html#at/playhouse.html%23bakery">Back to the bakery</a></p>' +
+      '<p><a href="shiori.html?from=till">Read the same register through Pi, Claude Code and Codex →</a> · <a href="field-note-115.html">Read the illustrated field letter</a> · <a href="school.html#unit/route-04">Continue the harness course</a> · <a href="walk.html#at/playhouse.html%23bakery">Back to the bakery</a></p>' +
       (storageOK
         ? ""
         : "<p>Progress is available in this tab. This browser could not save it to the device.</p>") +

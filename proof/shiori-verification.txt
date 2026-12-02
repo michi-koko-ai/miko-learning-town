@@ -1,0 +1,10 @@
+Shiori’s Bookmark Burrow · Episode 125
+
+Local release checks
+PASS python3 build.py and python3 proof/quality.py. All 24 island quests, 58 rounds, six districts and six mechanics passed along with asset and field-letter checks.
+PASS node proof/compass-order.mjs. The four ranks retained their ordered 18, 24, 18 and 18 core stops, stage projects and progress handling.
+PASS node proof/shiori-checks.mjs /path/to/pi-coding-agent. All 528 combinations of observed pages, pinned lines and answers agreed with the independent expected outcomes.
+PASS Pi 0.79.3 executed 12 reads on temporary register files. The three rows matched the game for each read. Each non-final window supplied the expected continuation offset. The 12 equivalent sed commands returned the same rows. Claude Code request fields were checked against the documented Read interface. The web game runs locally without invoking a hosted model.
+PASS proof/shiori.cjs on the local town. Chromium at 1120×800 (keyboard) and 375×812 (touch) played all floors, rejected unsupported desk and absence claims, changed readers, reopened a pinned line and a completed prize, replayed, and returned to the originating workshop and library room. The library trip preserved the active study unit and street door. No first-party request failures or page exceptions.
+PASS proof/school.cjs --live against the local origin. Both first-visit entrances, all four component definitions, 13 units, 78 ordered stops, optional course links, source shelf, Python workbench download and working mobile controls passed.
+PASS Screenshots reviewed at desktop and phone sizes. Local demonstration encoded as H.264 with fast start. The film shows the register, three floor rewards and the return to the Hidden Stacks.

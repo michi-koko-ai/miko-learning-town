@@ -1,0 +1,21 @@
+{
+  "example": "B-24 really visited Pier on line 1. Can Michi send the guest there now?",
+  "stages": [
+    {
+      "label": "Read",
+      "detail": "The harness returns lines 1–3. B-24 has a MOVED entry for Pier."
+    },
+    {
+      "label": "Check the rule",
+      "detail": "MOVED allows another handoff. Later rows can change the answer."
+    },
+    {
+      "label": "Observe",
+      "detail": "The last window shows B-24 at Bakery on line 8. Line 9 belongs to another ticket."
+    },
+    {
+      "label": "Answer",
+      "detail": "Pin line 8 and answer Bakery. The chronological register has no later handoff."
+    }
+  ]
+}

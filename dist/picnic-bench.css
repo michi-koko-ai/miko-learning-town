@@ -427,3 +427,5 @@
 }
 #job-design { font-size: .88rem; line-height: 1.4; }
 #job-design .job-flow { font-size: inherit; margin: .3rem 0; font-weight: 720; }
+
+.first-build{margin:.35rem 0 .6rem;color:#234a3b}.first-build summary{cursor:pointer;font-weight:750;text-decoration:underline;text-underline-offset:.16em}.first-build ol{padding-left:1.35rem;margin:.5rem 0}.first-build li+li{margin-top:.25rem}.first-build a{color:#24513d;font-weight:700}

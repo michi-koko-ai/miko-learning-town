@@ -6,6 +6,8 @@ Begin on [Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Bui
 
 ![Michi and Koko in a little stone plaza. Six paths lead to the schoolhouse, workshop, library, orchard, observatory and engine room.](dist/assets/town.webp)
 
+[Play the three-floor register dungeon](https://michi-koko-ai.github.io/miko-learning-town/shiori.html). Beginners practice reading tool output, harness builders decide when an observation is sufficient, and experienced learners prove an absence across a changing register. [Course notes and worked examples](field-notes/125-the-fox-between-two-editions.md).
+
 ## Build one agent across four chapters
 
 Follow Michi’s lunch order from a bakery window to a receiver’s shelf. Pick a recipe piece, run the order, then point to the event that proves what happened. Each chapter gives you a second customer to check whether your design still works. [Play the Bento Recipe Workshop](https://michi-koko-ai.github.io/miko-learning-town/bentobook.html#workshop).

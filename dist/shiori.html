@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#233b37" />
+    <title>Shiori’s Bookmark Burrow · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Explore a three-floor paper dungeon with Michi and Koko. Learn when a tool result gives an AI agent enough evidence to answer."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="shiori.css" />
+    <script type="module" src="shiori.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Go to the register</a>
+    <header>
+      <nav>
+        <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a
+        ><a id="back" href="school.html#unit/route-04">Harness workshop</a>
+      </nav>
+    </header>
+    <main>
+      <section class="cover">
+        <div>
+          <p class="eyeline">Under the town library</p>
+          <h1>Shiori’s Bookmark Burrow</h1>
+          <p>
+            Michi can suggest a pickup desk. Koko needs a receipt before she
+            sends a guest there. Read a little of the register at a time and
+            earn three ribbons for the sleepy paper fox.
+          </p>
+          <p>
+            <b>You’ll learn</b> when a tool result gives an agent enough
+            evidence to answer, when to look again, and what the runtime must
+            remember between reads.
+          </p>
+          <a class="enter" href="#desk">Open the register ↓</a>
+        </div>
+        <img
+          src="assets/shiori.webp"
+          alt="Michi and Koko lift three silk bookmarks above a sleeping paper fox in their lantern-lit library."
+        />
+      </section>
+      <section id="desk" tabindex="-1" aria-label="Register game">
+        <h2>Light the first shelf</h2>
+        <p>The register opens when JavaScript is ready.</p>
+      </section>
+      <div id="announcer" class="sr" role="status" aria-atomic="true"></div>
+      <details class="guide">
+        <summary>Follow one request through an agent</summary>
+        <ol>
+          <li><b>Goal</b> Koko asks where ticket P-17 ended its journey.</li>
+          <li>
+            <b>Model</b> It proposes reading lines 4–6. A proposal alone gives
+            Koko no desk.
+          </li>
+          <li>
+            <b>Harness and tool</b> The harness dispatches the read. The tool
+            returns three rows. Line 5 pairs P-17 with a sealed Pier receipt.
+          </li>
+          <li>
+            <b>Runtime</b> It keeps the result and its edition with this case.
+            The next model turn can cite line 5 and answer “Pier.”
+          </li>
+        </ol>
+        <p>
+          In this browser game you make the model’s decisions. The three reader
+          settings show equivalent requests. The register, edition checks and
+          three-line window are town rules.
+        </p>
+      </details>
+      <footer>
+        <a href="field-note-125.html">Field letter and original sources</a
+        ><a href="school.html#roadmap">Beginner → expert curriculum</a
+        ><a href="examples/shiori-register.mjs" download
+          >Download the game rules</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
