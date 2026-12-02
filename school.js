@@ -385,6 +385,7 @@
           '</ol><div class="assessment"><b>Prove you understand</b><p>' +
           esc(u.mastery) +
           '</p>' +
+          (u.streetPractice ? '<a class="subcta" href="' + esc(u.streetPractice.url) + '">' + esc(u.streetPractice.title) + ' →</a> ' : '') +
           (u.labs || []).map(lab => '<a class="subcta" href="' + esc(lab.studyUrl || lab.url) + '">' + esc(lab.title) + ' →</a>').join(' ') +
           '</div>' + (u.electives?.length ?
             '<details class="unit-electives"><summary>Optional town games (' + u.electives.length + ')</summary><p>Choose a game at your level. The six core stops above count toward this unit.</p><ul>' +

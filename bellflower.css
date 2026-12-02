@@ -1,0 +1,278 @@
+#bun-intro[hidden],
+#bun-errand[hidden],
+#bun-hud[hidden],
+#bun-bakery-start[hidden],
+#bun-map-act[hidden] {
+  display: none;
+}
+.on-bun-run .school-arrival {
+  display: none;
+}
+#bun-intro,
+#bun-errand {
+  scroll-margin-top: 1rem;
+  color: #3c322b;
+}
+#bun-intro {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.3rem;
+  align-items: center;
+  background: #fffbeb;
+  border: 2px solid #a09570;
+  border-radius: 18px;
+  padding: 1rem 1.35rem;
+  margin: 0.5rem 0 0.85rem;
+}
+#bun-intro h2,
+#bun-errand h3 {
+  font-family: Georgia, serif;
+  color: #3e443a;
+  font-size: clamp(1.55rem, 3vw, 2.4rem);
+  line-height: 1.12;
+  margin: 0.2rem 0 0.55rem;
+}
+#bun-intro p,
+#bun-errand p {
+  margin: 0.45rem 0;
+  line-height: 1.45;
+}
+.bun-over {
+  font-weight: 800;
+  color: #5a496b;
+  letter-spacing: 0.055em;
+  font-size: 0.81rem;
+}
+.bun-paper,
+.bun-slip {
+  border-left: 4px solid #777391;
+  padding: 0.6rem 1rem;
+  background: #f5f1f8;
+  border-radius: 4px 12px 12px 4px;
+}
+.bun-flow,
+.bun-stamps {
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+  list-style: none;
+  margin: 0.45rem 0;
+}
+.bun-flow li {
+  font-weight: bold;
+  font-size: 0.86rem;
+}
+.bun-flow li:not(:last-child)::after {
+  content: " →";
+  color: #6a5480;
+}
+#bun-hud {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 0.12rem 0.45rem;
+  max-width: calc(100% - 24px);
+  background: #fff9e9f5;
+  color: #343a32;
+  border: 2px solid #635842;
+  border-radius: 12px;
+  padding: 0.4rem 0.68rem;
+  box-shadow: 0 3px 0 #443c302b;
+}
+#bun-hud span,
+#bun-hud strong {
+  grid-column: 1/-1;
+  font-size: 0.84rem;
+  line-height: 1.22;
+}
+#bun-hud span {
+  color: #655571;
+  font-weight: bold;
+}
+#bun-hud button {
+  font-size: 0.8rem;
+  min-height: 29px;
+  padding: 0.2rem 0.55rem;
+}
+#bun-errand button,
+#bun-hud button,
+#bun-bakery-start {
+  border: 1px solid #725e72;
+  background: #fff9ed;
+  color: #42364a;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.45em 0.8em;
+  border-radius: 9px;
+  cursor: pointer;
+}
+#bun-hud button {
+  font-size: 0.8rem;
+}
+#bun-hud #bun-map-act,
+#bun-errand .bun-primary {
+  background: #5b496b;
+  color: white;
+}
+#bun-errand button:hover,
+#bun-hud button:hover {
+  outline: 2px solid #d0a556;
+}
+#bun-errand button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+.bun-carry #koko::before {
+  content: "🎁";
+  position: absolute;
+  bottom: 8%;
+  right: -12%;
+  font-size: 1.1rem;
+}
+#bun-errand {
+  background: #fffaf0;
+  border: 2px solid #aa9876;
+  border-radius: 18px;
+  margin: 1rem 0;
+  overflow: hidden;
+}
+.bun-book {
+  padding: clamp(0.85rem, 2.4vw, 1.65rem);
+}
+.bun-stamps {
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+}
+.bun-stamps li {
+  font-size: 0.8rem;
+  background: #eee8da;
+  color: #695a4d;
+  border-radius: 20px;
+  padding: 0.18rem 0.55rem;
+}
+.bun-stamps [aria-current] {
+  background: #dfd1e9;
+  color: #44364f;
+}
+.bun-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.bun-controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.55rem 0;
+}
+#bun-direction {
+  font-weight: 800;
+}
+#bun-errand summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+#bun-errand li {
+  overflow-wrap: anywhere;
+}
+.bun-example {
+  padding: 0.5rem 0;
+}
+.bun-exam {
+  border-top: 2px dashed #b5a28b;
+  margin-top: 1rem;
+  padding: 1rem 0;
+}
+.bun-exam select {
+  font: inherit;
+  padding: 0.35rem;
+  border-radius: 0.4rem;
+  max-width: 100%;
+}
+#bun-message {
+  color: #574866;
+  font-weight: 700;
+}
+#bun-reward figure {
+  margin: 0.8rem 0;
+}
+#bun-reward img {
+  max-width: 550px;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+#bun-reward figcaption {
+  font-weight: 700;
+  color: #55485d;
+}
+#bun-bakery-start {
+  display: inline-block;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  #bun-intro,
+  .bun-columns {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+  #bun-intro {
+    padding: 0.8rem 1rem;
+  }
+  .bun-flow {
+    margin: 0.15rem 0;
+  }
+  .bun-paper {
+    padding: 0.45rem 0.7rem;
+  }
+  #bun-hud {
+    bottom: 3px;
+    left: 5px;
+    max-width: calc(100% - 10px);
+    padding: 0.2rem 0.5rem;
+  }
+  #bun-hud span,
+  #bun-hud strong {
+    font-size: 0.76rem;
+  }
+  .bun-stamps {
+    gap: 0.2rem;
+  }
+  .bun-stamps li {
+    padding: 0.15rem 0.4rem;
+  }
+  #bun-intro h2 {
+    font-size: 1.55rem;
+  }
+}
+
+@media (max-width: 700px) {
+  #bun-hud {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    max-width: none;
+    margin: 0.3rem 0 0.55rem;
+    padding: 0.55rem 0.7rem;
+  }
+  #bun-map-place,
+  #bun-map-note {
+    width: 100%;
+  }
+  #bun-hud span,
+  #bun-hud strong {
+    font-size: 0.86rem;
+  }
+  #bun-hud button {
+    min-height: 40px;
+  }
+}
