@@ -3467,6 +3467,24 @@
       "url": "https://strandsagents.com/docs/learning/multi-agent-patterns-graph-workflows/",
       "type": "course lesson",
       "learn": "Compare a wired edge with the data that the next node actually receives."
+    },
+    "kumade_patterns": {
+      "title": "Workflow Control-Flow Patterns · Russell and colleagues",
+      "type": "paper",
+      "url": "https://research.tue.nl/en/publications/workflow-control-flow-patterns-a-revised-view/",
+      "learn": "Draw the split and join of a ticket that activates one or two stalls."
+    },
+    "kumade_course": {
+      "title": "Inclusive gateways · Sander Leemans",
+      "type": "course lecture",
+      "url": "https://www.youtube.com/watch?v=Bad7ZsOBRQs",
+      "learn": "Trace which incoming paths can still reach a join."
+    },
+    "kumade_bpmn": {
+      "title": "Inclusive gateways · Camunda",
+      "type": "framework documentation",
+      "url": "https://docs.camunda.io/docs/components/modeler/bpmn/inclusive-gateways/",
+      "learn": "Compare a structured fan-out with the general BPMN join rules."
     }
   },
   "units": [
@@ -3826,7 +3844,8 @@
         "sensu_pi",
         "narabikae_order",
         "narabikae_blank",
-        "strands_helpers"
+        "strands_helpers",
+        "kumade_course"
       ],
       "reading": {
         "source": "anthropic_tools",
@@ -3893,6 +3912,10 @@
           "primary": true
         },
         {
+          "url": "kumade.html#fair",
+          "title": "Dispatch Koko’s helpers at Kumade Fair"
+        },
+        {
           "url": "ayatori.html#theatre",
           "title": "Give Michi a bellkeeper tool at the puppet theatre"
         }
@@ -3921,6 +3944,10 @@
           {
             "url": "narabikae.html#station",
             "title": "Swap two ferry signs and see the model’s actual choice"
+          },
+          {
+            "url": "kumade.html#fair",
+            "title": "Dispatch Koko’s helpers at Kumade Fair"
           },
           {
             "url": "ayatori.html#theatre",
@@ -5252,7 +5279,10 @@
         "mizuhiki_edges",
         "strands_swarms",
         "strands_helpers",
-        "strands_graph"
+        "strands_graph",
+        "kumade_patterns",
+        "kumade_course",
+        "kumade_bpmn"
       ],
       "labs": [
         {
@@ -5349,6 +5379,10 @@
           "primary": false
         },
         {
+          "url": "kumade.html#fair",
+          "title": "Join the selected helpers at Kumade Lucky Rake Fair"
+        },
+        {
           "url": "ayatori.html#theatre",
           "title": "Compare specialist calls, graphs and swarms at Ayatori"
         }
@@ -5382,6 +5416,10 @@
           {
             "url": "mizuhiki.html#house",
             "title": "Decide which worker results belong together at the knot house"
+          },
+          {
+            "url": "kumade.html#fair",
+            "title": "Join the selected helpers at Kumade Lucky Rake Fair"
           },
           {
             "url": "ayatori.html#theatre",

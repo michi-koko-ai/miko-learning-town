@@ -1,0 +1,21 @@
+{
+  "example": "Koko orders one golden fan and one paper crane for a lucky rake.",
+  "stages": [
+    {
+      "label": "Model proposes",
+      "detail": "Michi reads the two-charm request and suggests two helpers."
+    },
+    {
+      "label": "Harness dispatches",
+      "detail": "The harness records K12 issue 2 and its selected fan and crane branches."
+    },
+    {
+      "label": "Tools report",
+      "detail": "The fan arrives first. Koko is still painting the crane, so the wrapper waits."
+    },
+    {
+      "label": "Runtime joins",
+      "detail": "Both requested receipts now match K12 issue 2. The wrapper records one complete rake."
+    }
+  ]
+}

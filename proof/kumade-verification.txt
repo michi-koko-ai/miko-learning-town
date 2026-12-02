@@ -1,0 +1,12 @@
+Episode 185 · Kumade Lucky Rake Fair
+
+Local checks
+- Built the town with python3 build.py and checked the patch with git diff --check.
+- Prettier checked the fair page, styles, modules and three tests. Ruff checked both Python programs and their formatting.
+- node proof/kumade-engine.mjs checked all four guest menus in both arrival orders, 24 closing rules, seven independent expected package schedules, eight mail states, progress receipts and action limits.
+- node proof/school-engine.cjs and python3 proof/school-python.py passed the bakery agent and tool outcome checks.
+- 50 existing browser suites passed locally, including all 357 exact lesson destinations, course links, examples and return tickets.
+- The two new browser suites passed. At 1120 and 375 pixels, a player entered from the town, moved between booths, observed a blocked and an early join, filed eight envelopes, repaired the seven expert cases, earned a postcard and re-entered from the curriculum. Both downloaded native programs reproduced every archived row (12 Strands and 14 LangGraph). Both widths also replayed the exported ledger and rejected an edited copy.
+- At 320 pixels, the worked example stayed readable while the module was held. Controls became playable when it arrived. An invalid save did not award charms, the recording outage displayed instructions, and a player earned the first prize with storage disabled. JavaScript-disabled reading includes the worked order and diagram.
+- The revised arrival passed a fresh desktop and phone walk. Both cats, role definitions, the example and the first action fit before scrolling. The initial mobile overflow found while editing the introduction was corrected.
+- Visual evidence: kumade-*.jpg, kumade.mp4, and the refreshed first-look captures. No hosted model credentials are needed.

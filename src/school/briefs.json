@@ -3284,5 +3284,14 @@
     "goal": "Trace who controls the next turn and what evidence travels in a specialist call, graph and swarm.",
     "mechanism": "A specialist returns to its caller. A graph follows its wired edge. A swarm actor can hand the task and selected context to a peer.",
     "example": "Both actors finish after Michi passes an empty pocket. The pickup ledger stays empty. Passing PLUM-A17 lets the bellkeeper verify the guest’s lantern."
+  },
+  "kumade.html#fair": {
+    "name": "Kumade Lucky Rake Fair",
+    "area": "Bakery Lane",
+    "level": 0,
+    "problem": "Koko ordered one fan. Why is Michi waiting for a crane nobody requested?",
+    "goal": "Choose which helpers to call and decide when their results can be combined.",
+    "mechanism": "The harness records the requested branches. The runtime matches each receipt to its ticket and wraps once all selected branches have succeeded.",
+    "example": "A fan-only order can wrap after the fan arrives. A fan-and-crane order must wait while Koko folds, paints and carries the crane."
   }
 }
