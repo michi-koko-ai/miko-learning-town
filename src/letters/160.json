@@ -1,0 +1,21 @@
+{
+  "example": "Trace the question that Koko opened at 09:57 although Michi posted it at 10:02.",
+  "stages": [
+    {
+      "label": "M2 · Send Q17",
+      "detail": "Michi’s desk records the outgoing stock question at 10:02, carrying vector [2, 0]."
+    },
+    {
+      "label": "K2 · Open Q17",
+      "detail": "Koko’s slow clock reads 09:57. The matching envelope establishes the send before the receive. Her vector becomes [2, 2]."
+    },
+    {
+      "label": "K3 · Send S17",
+      "detail": "Koko reports a plum bun in stock, price two coins. This return is a second message."
+    },
+    {
+      "label": "M3 → M4 · Answer",
+      "detail": "Michi opens S17 and can offer the two-coin bun. Koko lighting the oven was independent of Michi mailing Q17."
+    }
+  ]
+}

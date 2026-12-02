@@ -3040,5 +3040,15 @@
     "mechanism": "Observe finishing times, wire a release between the cats, then compare individual signals with a group bell.",
     "example": "The manifest finishes at four and the cart reaches the bay at seven. Koko can enter at seven. With only the necessary wires, the shift finishes at eleven.",
     "transfer": "Two coding agents can read separate tickets in parallel. Their integration jobs need a release signal when they share one test machine."
+  },
+  "toki.html#loft": {
+    "name": "Toki Postmark Loft",
+    "area": "Canal Works",
+    "level": 2,
+    "goal": "Reconstruct an agent exchange when clocks disagree and trace records are incomplete.",
+    "problem": "Koko appears to open a stock question before Michi sends it. Which facts about their work can the traces prove?",
+    "mechanism": "Stamp two workers’ events, trace matched message arrows, then repair a propagated parent and two input links in an SDK capture.",
+    "example": "Michi sends Q17 at 10:02 and Koko receives Q17 at 09:57. The envelope proves the order. Losing its seal removes that evidence from the partial trace.",
+    "transfer": "A support agent checks price and budget across two services. Use trace context to follow the handoff and the tool observations to explain the answer."
   }
 }

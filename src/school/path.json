@@ -2933,6 +2933,30 @@
       "type": "engineering blog",
       "url": "https://www.langchain.com/blog/building-langgraph",
       "learn": "Relate concurrent execution and durability to the agent runtime’s job."
+    },
+    "toki_time": {
+      "title": "Time, Clocks, and the Ordering of Events · Leslie Lamport",
+      "type": "research paper",
+      "url": "https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system/",
+      "learn": "Use desk order and matching envelopes to derive the order of two agents’ observations."
+    },
+    "toki_lecture": {
+      "title": "Logical Time · Martin Kleppmann",
+      "type": "course lecture",
+      "url": "https://www.youtube.com/watch?v=x-D8iFU1d-o",
+      "learn": "Predict how a vector clock changes on message receipt, then test the loft’s worked pair."
+    },
+    "toki_otel": {
+      "title": "OpenTelemetry · Traces Data Model",
+      "type": "official documentation",
+      "url": "https://opentelemetry.io/docs/specs/otel/trace/data-model/",
+      "learn": "Follow the propagated parent and the answer’s two input links."
+    },
+    "toki_sdk": {
+      "title": "OpenAI Agents SDK · Tracing",
+      "type": "official documentation",
+      "url": "https://openai.github.io/openai-agents-python/tracing/",
+      "learn": "Follow an emitted tool span through a turn to the agent that ran it."
     }
   },
   "units": [
@@ -4366,7 +4390,9 @@
         "yomichi_solver",
         "yomichi_timing",
         "night_adg",
-        "night_graphlib"
+        "night_graphlib",
+        "toki_time",
+        "toki_lecture"
       ],
       "labs": [
         {
@@ -4435,6 +4461,11 @@
         {
           "url": "night-watch.html#shift",
           "title": "Run the delayed cart at Yomichi Signal Box",
+          "primary": false
+        },
+        {
+          "url": "toki.html#loft",
+          "title": "Reconstruct a two-agent exchange in the clock loft",
           "primary": false
         }
       ],
@@ -4830,7 +4861,11 @@
         "lane_llmops",
         "tenbin_stale",
         "tenbin_envoy",
-        "tenbin_talk"
+        "tenbin_talk",
+        "toki_time",
+        "toki_lecture",
+        "toki_otel",
+        "toki_sdk"
       ],
       "reading": {
         "source": "pagedattention",
@@ -4875,6 +4910,11 @@
         {
           "url": "kasuri.html#loom",
           "title": "Pack two shop adapters beside the shared serving loom"
+        },
+        {
+          "url": "toki.html#loft",
+          "title": "Reconstruct a two-agent exchange in the clock loft",
+          "primary": true
         }
       ],
       "electives": [
@@ -4920,7 +4960,11 @@
         "case": "Why is one model kitchen idle while another has a line?",
         "game": "tenbin.html#kitchens",
         "check": "Replay the same burst with two rules. Report the last finish and total waiting.",
-        "learn": "to trace a slow response through queues, model computation and memory."
+        "learn": "to trace a slow response through queues, model computation and memory.",
+        "followup": {
+          "url": "toki.html#loft",
+          "title": "Follow a real handoff upstairs at Toki Postmark Loft"
+        }
       }
     },
     {

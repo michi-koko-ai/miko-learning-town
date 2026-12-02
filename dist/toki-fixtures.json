@@ -1,0 +1,940 @@
+{
+  "versions": {
+    "openai-agents": "0.26.1",
+    "opentelemetry-sdk": "1.45.2"
+  },
+  "wires": {
+    "0": {
+      "parent": null,
+      "links": [],
+      "carrier": null,
+      "spans": [
+        {
+          "name": "question",
+          "id": "45d85decfb136962",
+          "trace": "b7583f9a04f9c71682387f79fd6b2219",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "stock",
+          "id": "0a133747b2b0443a",
+          "trace": "4ba09f85bb43f4f5a1b89e9e14a79e43",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "purse",
+          "id": "d486219ba52fe8d9",
+          "trace": "0a86026b5423ee4bcea979f8c131aef1",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "weather",
+          "id": "57b38a346f71c852",
+          "trace": "bb1e9b1ac99c68e57520601e452567a6",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "answer",
+          "id": "c51a8530f2f08336",
+          "trace": "49affc1efdeed3da36d1bf59593face1",
+          "parent": null,
+          "links": []
+        }
+      ]
+    },
+    "1": {
+      "parent": "question",
+      "links": [],
+      "carrier": "00-c6542b09c6b53facc6cf74ea68bfa684-9be973194dbc6066-03",
+      "spans": [
+        {
+          "name": "question",
+          "id": "9be973194dbc6066",
+          "trace": "c6542b09c6b53facc6cf74ea68bfa684",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "stock",
+          "id": "c4eee835e87a7832",
+          "trace": "c6542b09c6b53facc6cf74ea68bfa684",
+          "parent": "9be973194dbc6066",
+          "links": []
+        },
+        {
+          "name": "purse",
+          "id": "6743d73c28f284e9",
+          "trace": "c34cfce15445a4c383e799f175a9f59d",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "weather",
+          "id": "304067e617baa30d",
+          "trace": "f686ac993bbefe5c25dc7ed2a3368a4e",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "answer",
+          "id": "23d4c740f9dcefeb",
+          "trace": "081c30133b1854c891f11cab5cdcf8ad",
+          "parent": null,
+          "links": []
+        }
+      ]
+    },
+    "2": {
+      "parent": null,
+      "links": [
+        "stock"
+      ],
+      "carrier": null,
+      "spans": [
+        {
+          "name": "question",
+          "id": "56b31b8832566daa",
+          "trace": "5680d99db5f51321a0250c58dcd0de60",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "stock",
+          "id": "9bafe822b8f21446",
+          "trace": "e489f1b519b7055eb25fb40684c75a1c",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "purse",
+          "id": "cbf9c25495709ed6",
+          "trace": "244428ed0a9ad71712e69504462b9d26",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "weather",
+          "id": "eee249fbe713951e",
+          "trace": "4b6f2b3b0099f860b0b0c80a5048fb34",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "answer",
+          "id": "52925bc72a54362f",
+          "trace": "0aed36ec254e4338e8e565a0440bf422",
+          "parent": null,
+          "links": [
+            "9bafe822b8f21446"
+          ]
+        }
+      ]
+    },
+    "3": {
+      "parent": "question",
+      "links": [
+        "stock"
+      ],
+      "carrier": "00-ef96bf986cbbef351dbd949a5d3957c1-b6ed4c852e6c2fd7-03",
+      "spans": [
+        {
+          "name": "question",
+          "id": "b6ed4c852e6c2fd7",
+          "trace": "ef96bf986cbbef351dbd949a5d3957c1",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "stock",
+          "id": "873bdd425f871165",
+          "trace": "ef96bf986cbbef351dbd949a5d3957c1",
+          "parent": "b6ed4c852e6c2fd7",
+          "links": []
+        },
+        {
+          "name": "purse",
+          "id": "88de8d699e5a543f",
+          "trace": "f295b2f19dfbb2eeb77f00e7b9876ec4",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "weather",
+          "id": "42d883463f0bd4bf",
+          "trace": "f76fdee4b1a2bf211ed7dd14a3aa45a7",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "answer",
+          "id": "5a1af743c9f01718",
+          "trace": "3317a6d878c77d04c2bbc6a62ac1dcf9",
+          "parent": null,
+          "links": [
+            "873bdd425f871165"
+          ]
+        }
+      ]
+    },
+    "4": {
+      "parent": null,
+      "links": [
+        "purse"
+      ],
+      "carrier": null,
+      "spans": [
+        {
+          "name": "question",
+          "id": "6197900bdbb101f5",
+          "trace": "ad9b80ca8f740563a2c5cee9979635ea",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "stock",
+          "id": "b2d577968d7b5b11",
+          "trace": "350f35090beedab0d7dc0238faf74e60",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "purse",
+          "id": "2fd33d9d7abde1ce",
+          "trace": "dcfd9c21bbf21eaf3226a99bd1dab3d1",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "weather",
+          "id": "0d73d7a70817a9ca",
+          "trace": "74a6f492a3b352658c0ceb0e860b0e69",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "answer",
+          "id": "12f63f4ecc2d7d47",
+          "trace": "5b7ef8b521f254965d933cb2002f1223",
+          "parent": null,
+          "links": [
+            "2fd33d9d7abde1ce"
+          ]
+        }
+      ]
+    },
+    "5": {
+      "parent": "question",
+      "links": [
+        "purse"
+      ],
+      "carrier": "00-53aef4b5b93b26ce797d332af5b50391-8937d90ac9e95f80-03",
+      "spans": [
+        {
+          "name": "question",
+          "id": "8937d90ac9e95f80",
+          "trace": "53aef4b5b93b26ce797d332af5b50391",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "stock",
+          "id": "ffcf778397e94066",
+          "trace": "53aef4b5b93b26ce797d332af5b50391",
+          "parent": "8937d90ac9e95f80",
+          "links": []
+        },
+        {
+          "name": "purse",
+          "id": "19f2ec66091fe4d4",
+          "trace": "61b3ceafb7ce5bd827e3763266a1324f",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "weather",
+          "id": "ec2f109d88472d6b",
+          "trace": "6f5c1db4ddd055d9608b22bd2c5b1d69",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "answer",
+          "id": "c4ea069b6c23ceaf",
+          "trace": "4bf8673c6c1bc45898b47268939423c1",
+          "parent": null,
+          "links": [
+            "19f2ec66091fe4d4"
+          ]
+        }
+      ]
+    },
+    "6": {
+      "parent": null,
+      "links": [
+        "stock",
+        "purse"
+      ],
+      "carrier": null,
+      "spans": [
+        {
+          "name": "question",
+          "id": "dcd9e88f492d5ae0",
+          "trace": "31225c9082d92a2c5c612badffa5135b",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "stock",
+          "id": "aa7f8bd4fdc473cd",
+          "trace": "e416e239bf8718615bb0fbd4e25ebfab",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "purse",
+          "id": "ae587f94faae2803",
+          "trace": "e516d2401e2bd82c7ff8914bee8b8976",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "weather",
+          "id": "5b48e718dc056740",
+          "trace": "27d88722b3ece497fc5ad3ebffed6641",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "answer",
+          "id": "90ff3a36791c4900",
+          "trace": "50dd47cce0ca00df9020a9ed12a625bb",
+          "parent": null,
+          "links": [
+            "aa7f8bd4fdc473cd",
+            "ae587f94faae2803"
+          ]
+        }
+      ]
+    },
+    "7": {
+      "parent": "question",
+      "links": [
+        "stock",
+        "purse"
+      ],
+      "carrier": "00-a317287d0f22aa81ea31b0e12fd2cae8-845abfaef3e81f34-03",
+      "spans": [
+        {
+          "name": "question",
+          "id": "845abfaef3e81f34",
+          "trace": "a317287d0f22aa81ea31b0e12fd2cae8",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "stock",
+          "id": "a76af561a66a3163",
+          "trace": "a317287d0f22aa81ea31b0e12fd2cae8",
+          "parent": "845abfaef3e81f34",
+          "links": []
+        },
+        {
+          "name": "purse",
+          "id": "80b77349b546380c",
+          "trace": "109ad342542964a7623d5a544121a02b",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "weather",
+          "id": "b9ae3f51e48bc601",
+          "trace": "fb63226f5377af6c934576b9f9175b90",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "answer",
+          "id": "41aefc4fb66bdc0a",
+          "trace": "45e53e5c488bc7f614caf12cb14026dc",
+          "parent": null,
+          "links": [
+            "a76af561a66a3163",
+            "80b77349b546380c"
+          ]
+        }
+      ]
+    },
+    "8": {
+      "parent": null,
+      "links": [
+        "weather"
+      ],
+      "carrier": null,
+      "spans": [
+        {
+          "name": "question",
+          "id": "753b815281360f35",
+          "trace": "045bba2df4821a3c48f05b1544dc7b7a",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "stock",
+          "id": "380e1b76ba2fbe8e",
+          "trace": "0870757d59d7b32b3250eecbc141043c",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "purse",
+          "id": "c080c05b26f2c1d4",
+          "trace": "33e9cd2a57e747548ea2bcd1b96fd535",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "weather",
+          "id": "78bbc769a6dd7af4",
+          "trace": "a991ff724603c49353373e60666bddad",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "answer",
+          "id": "e4e054dc09b17491",
+          "trace": "8cb347de73c588b31c507258f67f70f9",
+          "parent": null,
+          "links": [
+            "78bbc769a6dd7af4"
+          ]
+        }
+      ]
+    },
+    "9": {
+      "parent": "question",
+      "links": [
+        "weather"
+      ],
+      "carrier": "00-a73a32de3847766a3cddbb7cb023b96e-5d4bb5dab33e6de2-03",
+      "spans": [
+        {
+          "name": "question",
+          "id": "5d4bb5dab33e6de2",
+          "trace": "a73a32de3847766a3cddbb7cb023b96e",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "stock",
+          "id": "bbaa12b1db8a33f3",
+          "trace": "a73a32de3847766a3cddbb7cb023b96e",
+          "parent": "5d4bb5dab33e6de2",
+          "links": []
+        },
+        {
+          "name": "purse",
+          "id": "daaf627b489dc860",
+          "trace": "7e75b7e7d11c18b8af5c61e58085d2c5",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "weather",
+          "id": "18665aa570a30141",
+          "trace": "8946a65d7a0b23a4951ad01a64b17efa",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "answer",
+          "id": "a8be6f464e7c8612",
+          "trace": "ce91a6291f309a5e7bf79f2f1394345a",
+          "parent": null,
+          "links": [
+            "18665aa570a30141"
+          ]
+        }
+      ]
+    },
+    "10": {
+      "parent": null,
+      "links": [
+        "stock",
+        "weather"
+      ],
+      "carrier": null,
+      "spans": [
+        {
+          "name": "question",
+          "id": "a8dab52e366c5e3d",
+          "trace": "b03a01b15ae4f3db87e8e70560c1083d",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "stock",
+          "id": "b9709e5f785de153",
+          "trace": "469d28c7081db9bd58858943639f2984",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "purse",
+          "id": "85c9ef60d22b82e5",
+          "trace": "1bd4a10dc750ad4f9424ea5d4fdd4d4a",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "weather",
+          "id": "f19630a69fbc5f0f",
+          "trace": "10b33407a03a23803c5b38ef631e4ced",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "answer",
+          "id": "45b937d1f7419509",
+          "trace": "411bfb5bd3d4800a5468e72c9d1a0e0e",
+          "parent": null,
+          "links": [
+            "b9709e5f785de153",
+            "f19630a69fbc5f0f"
+          ]
+        }
+      ]
+    },
+    "11": {
+      "parent": "question",
+      "links": [
+        "stock",
+        "weather"
+      ],
+      "carrier": "00-6ab11bc935a28914be658bb33a63f212-f249e514cdccde93-03",
+      "spans": [
+        {
+          "name": "question",
+          "id": "f249e514cdccde93",
+          "trace": "6ab11bc935a28914be658bb33a63f212",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "stock",
+          "id": "7a87186d5623e7d6",
+          "trace": "6ab11bc935a28914be658bb33a63f212",
+          "parent": "f249e514cdccde93",
+          "links": []
+        },
+        {
+          "name": "purse",
+          "id": "3837b5905d2f2215",
+          "trace": "c98862e34186e09063a2cd9ae8625127",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "weather",
+          "id": "d95fde4450865de4",
+          "trace": "b0201d3f3075d41dee1db941a1ae6bcc",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "answer",
+          "id": "a3048d1e9089d93f",
+          "trace": "51fe90bd2cc2c1709a8ef7e403059795",
+          "parent": null,
+          "links": [
+            "7a87186d5623e7d6",
+            "d95fde4450865de4"
+          ]
+        }
+      ]
+    },
+    "12": {
+      "parent": null,
+      "links": [
+        "purse",
+        "weather"
+      ],
+      "carrier": null,
+      "spans": [
+        {
+          "name": "question",
+          "id": "5b1b013ca8a07ef3",
+          "trace": "8cb1c40eab8f2664078d3bd2792df631",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "stock",
+          "id": "c87ab6eda249f653",
+          "trace": "41dd314bae945757f82a22819a61e2f5",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "purse",
+          "id": "d0010ebfe1b1147a",
+          "trace": "b0529df475e430961a7b0a57e6a00c17",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "weather",
+          "id": "022bc82a38f7c598",
+          "trace": "9ad2b1ba6db1777964362c8c79c66b6b",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "answer",
+          "id": "89e978117b451650",
+          "trace": "edddb996192ca47aac895db26fb33338",
+          "parent": null,
+          "links": [
+            "d0010ebfe1b1147a",
+            "022bc82a38f7c598"
+          ]
+        }
+      ]
+    },
+    "13": {
+      "parent": "question",
+      "links": [
+        "purse",
+        "weather"
+      ],
+      "carrier": "00-1c73ee7a697ed799204f898e7d5f8bd6-80484c7d0f82c24e-03",
+      "spans": [
+        {
+          "name": "question",
+          "id": "80484c7d0f82c24e",
+          "trace": "1c73ee7a697ed799204f898e7d5f8bd6",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "stock",
+          "id": "1a3357c7cf2def62",
+          "trace": "1c73ee7a697ed799204f898e7d5f8bd6",
+          "parent": "80484c7d0f82c24e",
+          "links": []
+        },
+        {
+          "name": "purse",
+          "id": "529edd513061d37e",
+          "trace": "d1310ff4ef89d5392c446dd0af14a7e8",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "weather",
+          "id": "e8f72162d9494f3f",
+          "trace": "2d4130073563cf933f28237ac1744c23",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "answer",
+          "id": "f310ac201456d489",
+          "trace": "e8e00c086b6f31820bebcb55c6c03d0f",
+          "parent": null,
+          "links": [
+            "529edd513061d37e",
+            "e8f72162d9494f3f"
+          ]
+        }
+      ]
+    },
+    "14": {
+      "parent": null,
+      "links": [
+        "stock",
+        "purse",
+        "weather"
+      ],
+      "carrier": null,
+      "spans": [
+        {
+          "name": "question",
+          "id": "a1a14a1165c2ff5e",
+          "trace": "475a75836cdc3b17c8deae81da27a8f3",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "stock",
+          "id": "d3348faa0deaca54",
+          "trace": "d4544fb7461b6dc63f65bb050e3c64d8",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "purse",
+          "id": "0e8255df4b700ae3",
+          "trace": "0e41c326db9cecb80ca8d0c1b70cb4fd",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "weather",
+          "id": "551f57771db7cf9a",
+          "trace": "7ae6af743bbff4f3679711ab73820200",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "answer",
+          "id": "ff076877212d4a3e",
+          "trace": "fcae220c723fe493e9fa3c8f7fb8481c",
+          "parent": null,
+          "links": [
+            "d3348faa0deaca54",
+            "0e8255df4b700ae3",
+            "551f57771db7cf9a"
+          ]
+        }
+      ]
+    },
+    "15": {
+      "parent": "question",
+      "links": [
+        "stock",
+        "purse",
+        "weather"
+      ],
+      "carrier": "00-0310dbe4993724d2b527230e4b84bdce-83e148720c46407d-03",
+      "spans": [
+        {
+          "name": "question",
+          "id": "83e148720c46407d",
+          "trace": "0310dbe4993724d2b527230e4b84bdce",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "stock",
+          "id": "110d4aeb20544eed",
+          "trace": "0310dbe4993724d2b527230e4b84bdce",
+          "parent": "83e148720c46407d",
+          "links": []
+        },
+        {
+          "name": "purse",
+          "id": "76663ef985113b53",
+          "trace": "76699dfb10acde80ce7c98cc4617d61c",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "weather",
+          "id": "d1417012b1b8d083",
+          "trace": "d7c0f94bcac3421bcc2e8e356d95e0a1",
+          "parent": null,
+          "links": []
+        },
+        {
+          "name": "answer",
+          "id": "07f8be3b209db8bb",
+          "trace": "ae84079fd4eedd964ddd7051df611157",
+          "parent": null,
+          "links": [
+            "110d4aeb20544eed",
+            "76663ef985113b53",
+            "d1417012b1b8d083"
+          ]
+        }
+      ]
+    }
+  },
+  "stocked": {
+    "final": "Offer plum",
+    "spans": [
+      {
+        "id": "span_f214bf0c5b174550923c3313",
+        "parent": "span_d70ebbdb39da4aff9c4c6adc",
+        "kind": "function",
+        "name": "read_purse",
+        "target": null,
+        "trace": "trace_3e160fac2cf549e88962b4ed5f3095fe",
+        "result": {
+          "coins": 2
+        }
+      },
+      {
+        "id": "span_d70ebbdb39da4aff9c4c6adc",
+        "parent": "span_840599aa43d34ecf84860c75",
+        "kind": "custom",
+        "name": "turn",
+        "target": null,
+        "trace": "trace_3e160fac2cf549e88962b4ed5f3095fe"
+      },
+      {
+        "id": "span_eb090c898b014b87b06d59ac",
+        "parent": "span_585ba82d27fd4ada8f1e49d1",
+        "kind": "handoff",
+        "name": "Koko",
+        "target": "Koko",
+        "trace": "trace_3e160fac2cf549e88962b4ed5f3095fe"
+      },
+      {
+        "id": "span_585ba82d27fd4ada8f1e49d1",
+        "parent": "span_840599aa43d34ecf84860c75",
+        "kind": "custom",
+        "name": "turn",
+        "target": null,
+        "trace": "trace_3e160fac2cf549e88962b4ed5f3095fe"
+      },
+      {
+        "id": "span_840599aa43d34ecf84860c75",
+        "parent": "span_bb55ee0cc24842189ad428a1",
+        "kind": "agent",
+        "name": "Michi",
+        "target": null,
+        "trace": "trace_3e160fac2cf549e88962b4ed5f3095fe"
+      },
+      {
+        "id": "span_61c0a2f3108e43d1816c0065",
+        "parent": "span_7185b573a61c4289b94ec6a0",
+        "kind": "function",
+        "name": "read_tray",
+        "target": null,
+        "trace": "trace_3e160fac2cf549e88962b4ed5f3095fe",
+        "result": {
+          "stock": 1,
+          "price": 2
+        }
+      },
+      {
+        "id": "span_7185b573a61c4289b94ec6a0",
+        "parent": "span_a82534ba6ece4e848c0104a0",
+        "kind": "custom",
+        "name": "turn",
+        "target": null,
+        "trace": "trace_3e160fac2cf549e88962b4ed5f3095fe"
+      },
+      {
+        "id": "span_05d5626d102447f4b3007511",
+        "parent": "span_a82534ba6ece4e848c0104a0",
+        "kind": "custom",
+        "name": "turn",
+        "target": null,
+        "trace": "trace_3e160fac2cf549e88962b4ed5f3095fe"
+      },
+      {
+        "id": "span_a82534ba6ece4e848c0104a0",
+        "parent": "span_bb55ee0cc24842189ad428a1",
+        "kind": "agent",
+        "name": "Koko",
+        "target": null,
+        "trace": "trace_3e160fac2cf549e88962b4ed5f3095fe"
+      },
+      {
+        "id": "span_bb55ee0cc24842189ad428a1",
+        "parent": null,
+        "kind": "custom",
+        "name": "task",
+        "target": null,
+        "trace": "trace_3e160fac2cf549e88962b4ed5f3095fe"
+      }
+    ]
+  },
+  "empty": {
+    "final": "Hold order",
+    "spans": [
+      {
+        "id": "span_5043222b687a4c26b3f0e0db",
+        "parent": "span_6e938f3b3c91425883012bfb",
+        "kind": "function",
+        "name": "read_purse",
+        "target": null,
+        "trace": "trace_392103416edf4698b8ff6c79d020409e",
+        "result": {
+          "coins": 2
+        }
+      },
+      {
+        "id": "span_6e938f3b3c91425883012bfb",
+        "parent": "span_2673dfda4d2d4694911613d8",
+        "kind": "custom",
+        "name": "turn",
+        "target": null,
+        "trace": "trace_392103416edf4698b8ff6c79d020409e"
+      },
+      {
+        "id": "span_f0581c098c82445d8dc30487",
+        "parent": "span_49b5f7cc90134b959881cdad",
+        "kind": "handoff",
+        "name": "Koko",
+        "target": "Koko",
+        "trace": "trace_392103416edf4698b8ff6c79d020409e"
+      },
+      {
+        "id": "span_49b5f7cc90134b959881cdad",
+        "parent": "span_2673dfda4d2d4694911613d8",
+        "kind": "custom",
+        "name": "turn",
+        "target": null,
+        "trace": "trace_392103416edf4698b8ff6c79d020409e"
+      },
+      {
+        "id": "span_2673dfda4d2d4694911613d8",
+        "parent": "span_1e5d451509b9435fae2bca33",
+        "kind": "agent",
+        "name": "Michi",
+        "target": null,
+        "trace": "trace_392103416edf4698b8ff6c79d020409e"
+      },
+      {
+        "id": "span_34ad2792bf10475b823777b2",
+        "parent": "span_8b63245b88c7463d9cd7d47d",
+        "kind": "function",
+        "name": "read_tray",
+        "target": null,
+        "trace": "trace_392103416edf4698b8ff6c79d020409e",
+        "result": {
+          "stock": 0,
+          "price": 2
+        }
+      },
+      {
+        "id": "span_8b63245b88c7463d9cd7d47d",
+        "parent": "span_8ea55c3c6c8b4e8fa261faeb",
+        "kind": "custom",
+        "name": "turn",
+        "target": null,
+        "trace": "trace_392103416edf4698b8ff6c79d020409e"
+      },
+      {
+        "id": "span_f2db2e46c5864b198559c179",
+        "parent": "span_8ea55c3c6c8b4e8fa261faeb",
+        "kind": "custom",
+        "name": "turn",
+        "target": null,
+        "trace": "trace_392103416edf4698b8ff6c79d020409e"
+      },
+      {
+        "id": "span_8ea55c3c6c8b4e8fa261faeb",
+        "parent": "span_1e5d451509b9435fae2bca33",
+        "kind": "agent",
+        "name": "Koko",
+        "target": null,
+        "trace": "trace_392103416edf4698b8ff6c79d020409e"
+      },
+      {
+        "id": "span_1e5d451509b9435fae2bca33",
+        "parent": null,
+        "kind": "custom",
+        "name": "task",
+        "target": null,
+        "trace": "trace_392103416edf4698b8ff6c79d020409e"
+      }
+    ]
+  }
+}

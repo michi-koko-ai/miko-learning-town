@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#302d4b" />
+    <title>Toki Postmark Loft · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="toki.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script type="module" src="toki.mjs"></script>
+    <script defer src="school-guides.js?v=160"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a
+        ><a href="tegami.html#post">Post office</a
+        ><a data-study-return href="school.html#unit/route-11"
+          >Observability course</a
+        >
+      </nav>
+    </header>
+    <main id="loft">
+      <div class="intro">
+        <p class="eyebrow">Canal Works · Above the post office</p>
+        <h1>Toki Postmark Loft</h1>
+        <p>
+          <strong>You’ll learn how to read a trace</strong> — the record of what
+          agents and their tools did. Koko’s clock says she opened a question at
+          09:57. Michi’s says she mailed it at 10:02. Follow their envelope to
+          find out what happened.
+        </p>
+      </div>
+      <p id="loading" role="status">Unrolling the postmarks…</p>
+      <div id="game" hidden>
+        <nav id="chapters" aria-label="Loft shifts">
+          <button data-level="0">1 · Deliver</button
+          ><button data-level="1">2 · Investigate</button
+          ><button data-level="2">3 · Repair</button>
+        </nav>
+        <section class="counter">
+          <div class="paint">
+            <img
+              width="1200"
+              height="800"
+              src="assets/toki-loft.webp"
+              alt="Two clock desks face each other in a timber loft. A cord carries envelopes between Michi’s amber desk and Koko’s plum desk."
+            />
+            <div class="dial michi"><b>Michi</b><span id="clock-m"></span></div>
+            <div class="dial koko"><b>Koko</b><span id="clock-k"></span></div>
+            <button
+              class="cat michi"
+              id="cat-m"
+              aria-label="Stamp at Michi’s desk"
+            ></button
+            ><button
+              class="cat koko"
+              id="cat-k"
+              aria-label="Stamp at Koko’s desk"
+            ></button
+            ><span id="flying" aria-hidden="true">✉</span
+            ><span id="charms"></span>
+          </div>
+          <div class="panel">
+            <p id="rank" class="eyebrow"></p>
+            <h2 id="mission" tabindex="-1"></h2>
+            <p id="task"></p>
+            <div id="post">
+              <div class="choices">
+                <button id="stamp-m"></button><button id="stamp-k"></button>
+              </div>
+            </div>
+            <div id="detective">
+              <p id="pair" class="ticket"></p>
+              <div id="verdicts" class="choices"></div>
+            </div>
+            <div id="loom">
+              <fieldset>
+                <legend>Wire the question and the answer</legend>
+                <label
+                  ><input type="checkbox" value="1" /> Carry Michi’s trace
+                  context with Q17</label
+                ><label
+                  ><input type="checkbox" value="2" /> Link the answer to the
+                  stock slip</label
+                ><label
+                  ><input type="checkbox" value="4" /> Link the answer to the
+                  purse</label
+                ><label
+                  ><input type="checkbox" value="8" /> Link the answer to the
+                  weather vane</label
+                >
+              </fieldset>
+              <button class="primary" id="wire">Print this trace</button>
+            </div>
+            <p id="feedback" role="status"></p>
+            <button id="to-evidence" hidden>
+              Compare the two tool receipts →
+            </button>
+            <button id="next" hidden></button
+            ><button id="restart" class="quiet">Restart this shift</button>
+          </div>
+        </section>
+        <section class="paper" id="wiring-result" hidden>
+          <p class="eyebrow">OpenTelemetry · Local SDK capture</p>
+          <h2>Which relationships survived?</h2>
+          <div id="connections"></div>
+          <details>
+            <summary>Inspect traceparent and span IDs</summary>
+            <pre id="carrier"></pre>
+          </details>
+        </section>
+        <section class="paper" id="trace-paper">
+          <p class="eyebrow">Thread diagram</p>
+          <h2>Follow the postmarks</h2>
+          <p id="legend"></p>
+          <div id="diagram"></div>
+          <p id="route"></p>
+          <details id="ledger">
+            <summary>Inspect the event ledger</summary>
+            <ol id="entries"></ol>
+          </details>
+        </section>
+        <section class="paper" id="sdk">
+          <p class="eyebrow">Harness inspection</p>
+          <h2>Which agent actually called the tool?</h2>
+          <p>
+            In the delivery game, Michi requests stock and answers after Koko
+            replies. Try a handoff instead. Michi gives the guest to Koko, who
+            checks stock and answers the guest herself. These recorded SDK runs
+            use a scripted model and local tools.
+          </p>
+          <div class="choices">
+            <button data-stock="stocked">One plum bun left</button
+            ><button data-stock="empty">Empty tray</button>
+          </div>
+          <div id="sdk-tree"></div>
+          <p id="sdk-answer"></p>
+          <details id="evidence-comparison">
+            <summary>Compare the two tool receipts</summary>
+            <table>
+              <caption>
+                Observed values in each agent run
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Tool</th>
+                  <th scope="col">Full tray</th>
+                  <th scope="col">Empty tray</th>
+                </tr>
+              </thead>
+              <tbody id="observations"></tbody>
+            </table>
+            <p>Which tool returned the value that changed Koko’s answer?</p>
+            <div class="choices">
+              <button data-claim="read_purse">Stamp the purse</button
+              ><button data-claim="read_tray">Stamp the tray</button>
+            </div>
+            <p id="claim" role="status"></p>
+          </details>
+          <details>
+            <summary>Inspect the recorded span IDs</summary>
+            <pre id="raw"></pre>
+          </details>
+        </section>
+        <section class="paper" id="workshop">
+          <p class="eyebrow">Expert · Experiment bench</p>
+          <h2>Can moving a clock change your evidence?</h2>
+          <p>
+            Choose two events. Change Koko’s clock or take away one envelope’s
+            matching seal. Predict what a reader of the remaining trace can
+            establish.
+          </p>
+          <div class="settings">
+            <label>First stamp<select id="left"></select></label
+            ><label>Second stamp<select id="right"></select></label
+            ><label
+              >Koko’s clock<select id="offset">
+                <option value="-6">6 minutes slow</option>
+                <option value="0">On time</option>
+                <option value="6">6 minutes fast</option>
+              </select></label
+            ><label
+              >Trace coverage<select id="mask">
+                <option value="none">Both seals kept</option>
+                <option value="Q17">Question seal lost</option>
+                <option value="S17">Stock seal lost</option>
+              </select></label
+            ><label>My prediction<select id="guess"></select></label>
+          </div>
+          <button class="primary" id="try">Inspect my pair</button>
+          <p id="result" role="status"></p>
+          <div id="experiment-diagram"></div>
+        </section>
+        <div class="choices export">
+          <button id="save">Save my case file</button
+          ><a href="examples/toki-check.py" download>Download the SDK checker</a
+          ><a href="toki-fixtures.json" download>Download the captured spans</a>
+        </div>
+      </div>
+      <section class="paper">
+        <h2>Try this on a real support agent</h2>
+        <p>
+          A customer asks whether a product is in stock. One agent checks the
+          budget, another reads inventory. A send and its matching receive can
+          explain why a worker was ready, even when the two machines disagree
+          about the time. Inspect the actual tool result to see which
+          observation the answer used.
+        </p>
+        <p>
+          <a href="field-note-160.html"
+            >Read the worked example, paper, course lecture and engineering
+            references</a
+          >
+          ·
+          <a href="breakfast-order.html?study=route-01#counter"
+            >Learn the model, harness, tool and runtime at breakfast</a
+          >
+        </p>
+        <details>
+          <summary>Replay my case with the real SDKs</summary>
+          <p>
+            With Python 3.12, install <code>openai-agents==0.26.1</code> and
+            <code>opentelemetry-sdk==1.45.2</code> in a virtual environment. Run
+            <code>python toki-check.py toki-case.json</code>. The checker makes
+            the handoff, executes both local tools and inspects the emitted
+            spans. Each run generates fresh span IDs.
+          </p>
+        </details>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

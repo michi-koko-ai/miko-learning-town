@@ -1,0 +1,25 @@
+# The envelope that arrived yesterday
+
+Michi has a two-coin breakfast ticket. Before promising a bun, she sends Koko a question about today’s tray. Michi’s clock says 10:02 when she sends it. Koko’s says 09:57 when she opens it. Did a model invent the answer? Check the envelope marked Q17. The receive belongs to the send even though Koko’s clock is six minutes slow. [Play the three shifts at Toki Postmark Loft](https://michi-koko-ai.github.io/miko-learning-town/toki.html#loft).
+
+## Build one exchange
+
+A trace records operations during a run. A span describes one operation and can identify its parent. An event marks something that happened. The loft starts with seven events. Tap a cat to stamp the next one at that desk. Try stamping Koko twice before Michi posts the question. The first tap lights the oven. The second must wait for Q17. Try Michi first on another shift and watch a different valid ordering unfold.
+
+Follow one thread. Michi reads the ticket at M1 and sends Q17 at M2. Koko opens it at K2 and mails stock slip S17 at K3. Michi opens S17 at M3 and offers the bun at M4. Koko lighting the oven at K1 can happen before or after Michi mails Q17. The game tracks every event on both desks and both message pairs. That coverage is what allows us to call those two events concurrent. Lamport defines the ordering using events at one process, message transmission and chains of those relationships. [Lamport’s original paper and author’s note](https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system/).
+
+## Read a clock without guessing
+
+Give each desk two counters in the order Michi, Koko. Each cat increments its own counter on an event. A send carries the current pair. On receive, take the larger value in each position across the local pair and the received pair, then increment the receiver’s position. Michi sends Q17 with [2, 0]. Koko’s oven stamp is [0, 1]. Opening Q17 produces [2, 2]. The first two pairs are incomparable. Neither first event had learned of the other. The pair attached to the receive includes both histories. [Yale’s worked logical-clock notes](https://www.cs.yale.edu/homes/aspnes/pinewiki/LogicalClocks.html) · [Martin Kleppmann’s Logical Time lecture](https://www.youtube.com/watch?v=x-D8iFU1d-o) · [Cambridge course slides](https://www.cl.cam.ac.uk/teaching/1920/ConcDisSys/mk-materials/CDS-L12.pdf).
+
+Now remove the Q17 seal at the expert bench. The collector still knows the order at each desk, but it lost the evidence matching that send and receive. It also lacks the complete vector stamps in this view. “Unknown” is the right answer for that pair. Some other pairs still have an intact path. Try M1 and M4. Moving the clock by six minutes changes the display without changing either path.
+
+## Inspect the handoff
+
+In the delivery game Michi keeps the guest and waits for a reply. At the harness desk, try transferring responsibility for the guest. The OpenAI Agents SDK runner executes a local read_purse tool for Michi. The scripted model requests a handoff. Koko calls read_tray and compares the result with the purse in the history. With stock one and price two she offers plum. With stock zero she holds the order. Compare the two tool receipts. Both purse reads returned two coins. Stamp the tray receipt to explain the changed answer and earn the brass bobbin after repairing the trace. Open the span IDs and follow the function’s parent through its turn to its agent. The two agent spans in these captures belong to the same task. The handoff has its own span. The calls and handoff run in the SDK with a local trace processor. [OpenAI Agents SDK tracing guide](https://openai.github.io/openai-agents-python/tracing/).
+
+## Repair the instrumentation
+
+In a second, separately instrumented version of the stock check, the question sender injects trace context into an envelope. The stock reader extracts the context and records the sender as its parent. The operation comparing budget and stock starts a fresh trace with links to both inputs. Try adding the weather vane. A valid link can still describe the application incorrectly. The clerk’s calculation reads the purse and stock. It never asks about wind. These captures use OpenTelemetry’s in-memory exporter. The raw IDs differ when you rerun the checker, while the named relationships stay the same. [OpenTelemetry trace data model](https://opentelemetry.io/docs/specs/otel/trace/data-model/) · [Python instrumentation guide](https://opentelemetry.io/docs/languages/python/instrumentation/).
+
+A recorded order tells you which event could have informed a later event. To investigate what a particular answer used, inspect the tool result and compare runs where you change only that input. Anthropic’s account of building a multi-agent research system describes tracing agent behavior to diagnose failures. Try that exercise on your own two stocked and empty runs in the loft. [Anthropic’s engineering account](https://www.anthropic.com/research/multi-agent-research-system) · [Follow the observability curriculum](https://michi-koko-ai.github.io/miko-learning-town/school.html#unit/route-11).
