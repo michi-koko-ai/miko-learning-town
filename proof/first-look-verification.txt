@@ -17,3 +17,6 @@ node proof/recipe-shelf.cjs --live
 git diff --check
 
 The streets suite covered 301 mapped doors, all three district bridges, six monster floors, saved rewards and touch travel. The café suite played all three new shifts. Reviewed six first-look screenshots and the 8.96-second H.264 gameplay film at 1120 × 820.
+
+Public verification
+GitHub Pages built revision 9b51ea46a9e8cbaf1340765df36d0a22c2af7478 from source 441e880acd0093592b0ecea828804e47668b9421. SHA-256 checks of the three changed public files matched the local copy after deployment. The published site passed first-look.cjs, school.cjs, streets.cjs and recipe-shelf.cjs with --live. These public runs included walking before scrolling, a zero-JavaScript clue change, travel through all four districts across three playable bridges, six monster floors, saved rewards, local tool caching and return trips. The repository visibility is PUBLIC.
