@@ -11,3 +11,6 @@ All 25 earlier local browser suites passed. The door survey visited all 344 less
 
 Quality
 python3 build.py, node proof/school-engine.cjs, python3 proof/school-python.py, node --check, Ruff lint/format, Prettier and git diff --check passed. The remaining experimental limitation is the authored pair of binary features and synthetic prices. The results do not measure an LLM’s accuracy on real shopping.
+
+Hosted acceptance, 2 December 2026
+GitHub Pages successfully built 4ce836aae91cd22df106bd837d4bc847644b4425. All 20 changed hosted files matched the tested files byte for byte. All 26 public browser suites passed, including both complete orchard playthroughs, recovery, the open Unit 1 study card and the fresh-town bakery. The street survey reached all 344 lesson destinations on its first pass.
