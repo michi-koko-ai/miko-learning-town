@@ -56,6 +56,9 @@ const TownTrail = (() => {
         () => Number(raw('miko-playhouse-v1')?.counts?.[id]) > 0,
       );
     }
+    add('Moonclock Mail Train', 'Measure arrivals, queue delay and coordinated omission.',
+      'Moonlight Midway', 2, ['Serving', 'Evaluation'], 'midway.html#moonclock',
+      () => raw('miko-moonclock-v1/watch') === true);
     Object.entries(MidwayBooks.booths).forEach(([id, b]) =>
       b.lessons.forEach((l, i) => {
         const k = id + '/' + (i + 1),

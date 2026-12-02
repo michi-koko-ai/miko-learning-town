@@ -2015,6 +2015,36 @@
       "type": "course",
       "url": "https://15445.courses.cs.cmu.edu/fall2024/slides/06-bufferpool.pdf",
       "learn": "Use a short sequence of page requests to see how a scan changes a recency-managed cache."
+    },
+    "moonclock_nsdi": {
+      "title": "Open Versus Closed · Schroeder, Wierman and Harchol-Balter",
+      "type": "research paper",
+      "url": "https://www.usenix.org/conference/nsdi-06/open-versus-closed-cautionary-tale",
+      "learn": "Distinguish arrivals driven by completions from independent arrivals."
+    },
+    "moonclock_k6": {
+      "title": "Grafana k6 · Open and closed models",
+      "type": "official documentation",
+      "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/",
+      "learn": "See why the arrival rate of a closed test falls when iterations slow down."
+    },
+    "moonclock_wrk2": {
+      "title": "Gil Tene · wrk2 latency measurement notes",
+      "type": "author implementation",
+      "url": "https://github.com/giltene/wrk2",
+      "learn": "Compare measuring from the intended send time with measuring from actual transmission."
+    },
+    "moonclock_talk": {
+      "title": "Gil Tene · How NOT to Measure Latency, Strange Loop",
+      "type": "author talk",
+      "url": "https://www.youtube.com/watch?v=lJ8ydIuPFeU",
+      "learn": "Follow the latency-measurement pitfalls and interpret the missing festival tickets."
+    },
+    "moonclock_mlperf": {
+      "title": "MLCommons · MLPerf Inference workload scenarios",
+      "type": "benchmark specification",
+      "url": "https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc#3-scenarios",
+      "learn": "Compare what starts the next query under SingleStream and Server, and where LoadGen starts the latency clock."
     }
   },
   "units": [
@@ -2943,7 +2973,9 @@
         "emaki_lost",
         "emaki_data",
         "emaki_nolima",
-        "nafuda_bfcl"
+        "nafuda_bfcl",
+        "moonclock_nsdi",
+        "moonclock_k6"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -3021,6 +3053,10 @@
         {
           "url": "emaki.html#examiner",
           "title": "Compare four-pocket binders on matched document positions"
+        },
+        {
+          "title": "Find the missing wait on the Moonclock Mail Train",
+          "url": "midway.html#moonclock"
         }
       ],
       "question": "How can you tell whether a change really helped?",
@@ -3474,7 +3510,12 @@
         "shelf_tinylfu",
         "shelf_caffeine",
         "shelf_aws",
-        "shelf_cmu"
+        "shelf_cmu",
+        "moonclock_nsdi",
+        "moonclock_k6",
+        "moonclock_wrk2",
+        "moonclock_talk",
+        "moonclock_mlperf"
       ],
       "reading": {
         "source": "pagedattention",
@@ -3501,6 +3542,11 @@
         {
           "title": "Serve and cache one tool result at the Two-Clip Tea Rail",
           "url": "cafe.html#shelf"
+        },
+        {
+          "title": "Find the missing wait on the Moonclock Mail Train",
+          "url": "midway.html#moonclock",
+          "primary": true
         }
       ],
       "electives": [

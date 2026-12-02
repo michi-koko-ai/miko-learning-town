@@ -1,0 +1,14 @@
+Moonclock Mail Train · local release checks
+
+The downloadable event-driven engine was compared with an independent Python FIFO worker that advances one beat at a time. All 2,016 combinations matched every arrival, service start, finish and nearest-rank p90. The tests explored all 128 possible platform manifests, including a missing guest replaced by a phantom ticket. They also exercised duplicate evidence, the two-rehearsal award condition and invalid actions.
+
+Fixture: independent festival arrivals at even beats before 40, one-beat service, first-in-first-out waiting, no drops, and a pause from 4 until 12. Drain the queue after the arrival window. The reply-paced client waits one beat after delivery. The festival completed 20 tickets, p90 = 7. The reply-paced run completed 16, p90 = 1. The festival ticket at beat 8 started at 14 and finished at 15. No request arrived at beat 8 in the reply-paced run. Rest settings 4 and 5 gave festival p90 values 3 and 4.
+
+Local verification
+python3 build.py and python3 proof/quality.py passed.
+node proof/moonclock-checks.mjs and node proof/compass-order.mjs passed.
+node --check passed for the Midway router, new game and browser script.
+proof/moonclock.cjs passed at 1120 × 840 with keyboard input and 375 × 812 with touch emulation. It exercised a mistaken manifest, replay, saved state, both clocks, missing receipts, measured boundary, reward, adjustable schedules, field-letter diagram, map return and recovery from an injected module-load failure.
+proof/midway.cjs --live passed all twelve existing acts. proof/school.cjs --live passed the beginner journey, 13 study units and 78 ordered core stops.
+A separate local Chromium sweep verified 302 town destinations, study-unit links, examples and return tickets.
+Six screenshots accompany the 11.64-second H.264 playthrough at 1120 × 840. Reviewed the platform scene, phone punchboard and repair ledger, and a video contact sheet.

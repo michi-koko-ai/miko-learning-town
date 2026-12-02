@@ -6,6 +6,8 @@ Begin on [Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Bui
 
 ![Michi and Koko in a little stone plaza. Six paths lead to the schoolhouse, workshop, library, orchard, observatory and engine room.](dist/assets/town.webp)
 
+[Rehearse a workload at Moonclock Mail Train](https://michi-koko-ai.github.io/miko-learning-town/midway.html?study=route-11#moonclock). Read an individual ticket, find coordinated omission, then prove a p90 latency boundary using adjacent rehearsals. [Worked example and research](field-notes/128-the-clock-that-missed-the-queue.md).
+
 [Serve a shift at the Two-Clip Tea Rail](https://michi-koko-ai.github.io/miko-learning-town/cafe.html?study=route-05#shelf). Connect tool use, memory and serving through cache freshness, admission and aging. Build a queue and compare three policies with a future-aware minimum. [Worked examples and course readings](field-notes/127-the-crane-that-wanted-a-clip.md).
 
 [Run the Twin-Bell Cart Pull](https://michi-koko-ai.github.io/miko-learning-town/orchard.html?study=route-08#carts). Multi-agent orchestration and policy learning share this lab. Compare a team reward with two rest replays, calculate a policy-weighted baseline, then update the agent and measure its expected return. [Worked example and readings](field-notes/126-which-cat-moved-the-moon.md).

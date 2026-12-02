@@ -2740,5 +2740,15 @@
     "mechanism": "Check the recipe edition before reuse. Serve misses from the ledger, then choose whether to clip a copy. Compare recency, frequency and aging on the same guest queue.",
     "example": "Four one-time specials arrive between two pairs of regulars. Passing the specials along keeps both warm cards and saves two ledger reads.",
     "transfer": "A support agent caches a versioned lookup. Check whether its source changed and measure how many authoritative reads a cache rule saves across typical and changing traffic."
+  },
+  "midway.html#moonclock": {
+    "name": "Moonclock Mail Train",
+    "area": "Moonlight Midway",
+    "level": 2,
+    "goal": "Measure how a waiting load generator can hide queue delay in an agent service.",
+    "problem": "Scheduled mail keeps reaching Michi while her tool worker is asleep. A test that waits for each reply reports an almost empty platform.",
+    "mechanism": "Run independent arrivals and a reply-paced client against the same one-beat worker. Compare who arrived, when work started, and when delivery finished.",
+    "example": "A courier arrives at beat 8, starts service at 14 and leaves at 15. Its seven-beat wait from arrival to delivery has no corresponding request in the reply-paced run.",
+    "transfer": "Independent customer jobs and dependent tool calls from one agent generate different traffic. Choose a workload that matches the question before setting a latency target."
   }
 }

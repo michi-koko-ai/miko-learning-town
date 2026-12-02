@@ -1,0 +1,21 @@
+{
+  "example": "The stamp needs one beat. How can a courier who arrives at beat eight take seven beats to receive a reply?",
+  "stages": [
+    {
+      "label": "Arrive",
+      "detail": "The independent festival bell admits a ticket at beat 8. Another tool call is still waiting for the stamp to wake."
+    },
+    {
+      "label": "Queue",
+      "detail": "The stamp wakes at beat 12. It serves the arrivals from 4 and 6 before reaching Koko’s beat 8 ticket."
+    },
+    {
+      "label": "Deliver",
+      "detail": "Service starts at beat 14 and finishes at 15. Six beats in line plus one beat of service makes seven."
+    },
+    {
+      "label": "Compare",
+      "detail": "The reply-paced client is waiting for its beat 4 request and issues nothing at beat 8. Its next request arrives at 14."
+    }
+  ]
+}

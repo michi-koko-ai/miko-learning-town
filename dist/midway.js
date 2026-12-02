@@ -23,7 +23,7 @@
   function home(){
     const next=nextTicket(),[id,round]=next.split('/'), start=booths[id].lessons[Number(round)-1];
     return heading('Moonlight Midway','Four little games about the systems behind AI agents. Pick a lantern to play.','Miko Learning Town')+
-      '<div class="home-grid"><div class="hero" aria-label="Four illuminated booths along the moonlit promenade">'+names.map(id=>'<a class="pin pin-'+id+'" href="'+href(id,0)+'">'+booths[id].icon+' '+({pond:'Pond',theater:'Theater',bells:'Bells',rail:'Rail'}[id])+'</a>').join('')+'</div><aside class="ticket"><div class="mini">Your midway pass</div><h2>'+start.title+'</h2><p>'+start.goal+'</p><a class="bigbutton" href="#'+next+'">'+(tickets.size===12?'Revisit':'Play')+' '+booths[id].short+'</a><div class="stamp-counter">'+stamps()+'</div><p class="tail">Tickets stay in this browser. You can visit the booths in any order.</p><a href="#shelf">Visit the reading tent</a><a href="dream.html" class="garden-ticket"><span>❧</span><span><b>Moonseed Conservatory</b><small>Six more memory experiments</small></span></a></aside></div><h2 class="section-title">Choose a booth</h2><div class="booths">'+names.map(id=>{const b=booths[id];return '<a class="booth-card" href="'+href(id,0)+'"><img alt="" src="assets/midway-'+id+'.webp"><div><span class="mini">'+b.topic+'</span><strong>'+b.short+'</strong><small>'+b.blurb+'</small></div></a>';}).join('')+'</div>';
+      '<div class="home-grid"><div class="hero" aria-label="Four illuminated booths along the moonlit promenade">'+names.map(id=>'<a class="pin pin-'+id+'" href="'+href(id,0)+'">'+booths[id].icon+' '+({pond:'Pond',theater:'Theater',bells:'Bells',rail:'Rail'}[id])+'</a>').join('')+'</div><aside class="ticket"><div class="mini">Your midway pass</div><h2>'+start.title+'</h2><p>'+start.goal+'</p><a class="bigbutton" href="#'+next+'">'+(tickets.size===12?'Revisit':'Play')+' '+booths[id].short+'</a><div class="stamp-counter">'+stamps()+'</div><p class="tail">Tickets stay in this browser. You can visit the booths in any order.</p><a href="#shelf">Visit the reading tent</a><a href="#moonclock" class="garden-ticket"><span>◷</span><span><b>Moonclock Mail Train</b><small>Catch the wait that went missing</small></span></a><a href="dream.html" class="garden-ticket"><span>❧</span><span><b>Moonseed Conservatory</b><small>Six more memory experiments</small></span></a></aside></div><h2 class="section-title">Choose a booth</h2><div class="booths">'+names.map(id=>{const b=booths[id];return '<a class="booth-card" href="'+href(id,0)+'"><img alt="" src="assets/midway-'+id+'.webp"><div><span class="mini">'+b.topic+'</span><strong>'+b.short+'</strong><small>'+b.blurb+'</small></div></a>';}).join('')+'</div>';
   }
   function shelf(){
     const ids=filter==='all'?names:[filter];
@@ -89,10 +89,28 @@
     const next=s.round<2?key(s.id,s.round+1):nextTicket();
     return scenery()+'<div class="talk"><span class="face" style="background-image:url(assets/'+name.toLowerCase()+'-idle.webp)" aria-hidden="true"></span><div><strong>'+name+'</strong><p role="status" id="message">'+(s.message||lesson().goal)+'</p></div></div><div class="work">'+(s.won?'<div class="ticket-won"><h2>★ Ticket earned</h2><p>'+lesson().title+' · '+tickets.size+' of 12 tickets</p><div class="row"><a class="bigbutton" href="#'+next+'">Play next act</a><a href="#midway">Midway map</a></div></div>':({pond:pondWork,theater:theaterWork,bells:bellWork,rail:railWork}[s.id]()))+'<div class="row">'+button('rewind','','Rewind this act')+'</div></div>';
   }
+  let closePost;
   function load(){
     const [id,act]=location.hash.slice(1).split('/');
     if(id==='main' && root.childElementCount)return;
+    closePost?.();
+    closePost=undefined;
     s=null;page=id;filter='all';
+    if(id==='moonclock'){
+      document.title='The Moonclock Mail Train · Miko Town';
+      root.innerHTML='<p role="status">Opening the mail platform…</p>';
+      import('./moonclock.mjs').then(({openPost})=>{
+        if(page!=='moonclock')return;
+        closePost?.();
+        closePost=openPost(root,chime);
+      }).catch(()=>{
+        if(page!=='moonclock')return;
+        root.innerHTML='<p>The platform could not open. <button id="retry-post">Reopen the platform</button></p>';
+        document.getElementById('retry-post').onclick=()=>location.reload();
+      });
+      window.scrollTo(0,0);
+      return;
+    }
     if(id==='shelf'){filter=names.includes(act)?act:'all';root.innerHTML=shelf();}
     else if(names.includes(id)){
       const index=/^[1-3]$/.test(act)?Number(act)-1:0,k=key(id,index);

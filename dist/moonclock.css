@@ -1,0 +1,378 @@
+.moon-post {
+  --ink: #202d3b;
+  --navy: #173549;
+  --brass: #ba8841;
+  --paper: #fff4d9;
+  max-width: 850px;
+  margin: 1rem auto;
+  color: var(--ink);
+  background: #f7edd7;
+  border: 2px solid #be9560;
+  border-radius: 1rem;
+  overflow: hidden;
+  font-family: Nunito, system-ui, sans-serif;
+  line-height: 1.45;
+}
+.moon-post > header {
+  position: static;
+  display: block;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--navy);
+  color: #fff4d9;
+  border-bottom: 4px solid var(--brass);
+}
+.moon-post > header p {
+  max-width: 65ch;
+  margin: 0.3rem 0;
+}
+.moon-post > header p:first-child {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #f1cd90;
+}
+.moon-post h1,
+.moon-post h2,
+.moon-post h3 {
+  font-family: Georgia, serif;
+  line-height: 1.12;
+  color: var(--navy);
+  margin: 0.35rem 0 0.6rem;
+}
+.moon-post h1 {
+  font-size: clamp(2.1rem, 5.6vw, 3.7rem);
+  color: #fff5dd;
+}
+.moon-post h2 {
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+}
+.post-work,
+.post-how {
+  padding: clamp(0.8rem, 2.6vw, 1.55rem);
+}
+.post-work p {
+  margin: 0.65rem 0;
+}
+.post-shifts,
+.post-bells,
+.post-flow,
+.post-values {
+  list-style: none;
+  padding: 0;
+}
+.post-shifts {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #cfba96;
+  background: #ebe0c4;
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+.post-shifts li[aria-current] {
+  color: #175c52;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+.post-scene {
+  position: relative;
+  isolation: isolate;
+  min-height: 10.75rem;
+  height: clamp(10.75rem, 25vw, 17rem);
+  border: 2px solid var(--brass);
+  border-radius: 0.75rem;
+  background: #193448 url(assets/midway-rail.webp) center 62% / cover;
+  overflow: hidden;
+}
+.post-clock,
+.post-desk {
+  position: absolute;
+  z-index: 1;
+  color: #fff7d9;
+  background: #152a3df2;
+  border: 1px solid #cead75;
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.35rem;
+}
+.post-clock {
+  top: 0.5rem;
+  left: 0.5rem;
+  font-weight: 850;
+}
+.post-desk {
+  right: 0.5rem;
+  bottom: 0.5rem;
+  font-size: 0.86rem;
+}
+.post-desk span {
+  display: block;
+}
+.post-cast {
+  position: absolute;
+  left: 7%;
+  bottom: 10%;
+  display: flex;
+  align-items: end;
+}
+.post-cast i {
+  display: block;
+  width: clamp(3.2rem, 9vw, 5.6rem);
+  aspect-ratio: 1;
+  background: url(assets/michi-idle.webp) left center/400% 100%;
+  filter: drop-shadow(0 2px 2px #172533);
+}
+.post-cast i + i {
+  width: clamp(2.9rem, 8.2vw, 5rem);
+  background-image: url(assets/koko-idle.webp);
+}
+.post-queue,
+.post-actions,
+.post-tallies,
+.post-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.post-queue {
+  padding: 0.45rem 0.25rem;
+  font-size: 0.9rem;
+}
+.post-queue span,
+.post-values li {
+  background: #fffbef;
+  border: 1px solid #b49e77;
+  border-radius: 0.3rem;
+  padding: 0.12rem 0.4rem;
+}
+.post-bells,
+.post-flow {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.65rem 0;
+}
+.post-bells li,
+.post-flow li {
+  background: #fdf8e9;
+  border: 1px solid #ad956f;
+  border-radius: 0.4rem;
+  flex: 1;
+  padding: 0.45rem;
+  font-size: 0.85rem;
+  text-align: center;
+}
+.post-bells strong,
+.post-flow small,
+.post-flow b {
+  display: block;
+}
+.post-bells [aria-current] {
+  box-shadow: inset 0 -4px #268175;
+}
+.post-flow b {
+  font-size: 1.25rem;
+  color: var(--navy);
+}
+.post-flow li + li {
+  position: relative;
+}
+.post-flow li + li:before {
+  content: "→";
+  position: absolute;
+  left: -0.63rem;
+  top: 30%;
+  background: #f7edd7;
+}
+.moon-post button,
+.moon-post select {
+  appearance: auto;
+  min-height: 2.6rem;
+  border: 1px solid #6b705e;
+  border-radius: 0.45rem;
+  background: #fffaf0;
+  color: #183e42;
+  padding: 0.5rem 0.8rem;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+.moon-post button:hover,
+.moon-post button[aria-pressed="true"] {
+  color: white;
+  background: #225957;
+}
+.moon-post :focus-visible {
+  outline: 3px solid #a64f20;
+  outline-offset: 2px;
+}
+.post-actions {
+  margin: 0.65rem 0;
+}
+.post-select {
+  margin: 0.7rem 0;
+  font-weight: 750;
+}
+.post-slip,
+.post-work #post-status:not(:empty) {
+  border-left: 4px solid #4b8076;
+  padding: 0.5rem 0.75rem;
+  background: #e5eee2;
+}
+.post-tallies {
+  align-items: stretch;
+}
+.post-tally {
+  flex: 1 1 14rem;
+  background: #fffbef;
+  border: 1px solid #baa47f;
+  border-radius: 0.5rem;
+  padding: 0.7rem;
+}
+.post-tally > strong,
+.post-tally > span {
+  display: block;
+}
+.post-tally > strong {
+  font:
+    800 1.8rem Georgia,
+    serif;
+  color: #22675b;
+}
+.post-tally > span {
+  font-size: 0.85rem;
+}
+.post-values {
+  display: flex;
+  gap: 0.22rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+.post-values li[aria-current] {
+  color: white;
+  background: #225957;
+}
+.moon-post table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.8rem 0;
+}
+.moon-post td,
+.moon-post th {
+  text-align: left;
+  border-bottom: 1px solid #cab89a;
+  padding: 0.34rem;
+}
+.moon-post caption {
+  text-align: left;
+  font-weight: 800;
+}
+.moon-post summary {
+  cursor: pointer;
+  font-weight: 750;
+}
+.post-how {
+  border-top: 1px solid #c5b391;
+}
+.moon-post footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.6rem 1.15rem;
+  background: #e8ddc2;
+  padding: 0.8rem 1rem;
+}
+.moon-post footer a,
+.moon-post a {
+  color: #204d59;
+}
+@media (max-width: 500px) {
+  .moon-post {
+    margin: 0.5rem 0;
+  }
+  .post-bells {
+    gap: 0.22rem;
+  }
+  .post-bells li {
+    padding: 0.28rem 0.06rem;
+  }
+  .post-actions button {
+    flex: 1 1 8rem;
+  }
+  .post-desk {
+    max-width: 54%;
+  }
+  .post-shifts {
+    gap: 0.3rem 0.6rem;
+  }
+}
+
+.moon-post .post-board {
+  table-layout: fixed;
+  font-size: 0.85rem;
+}
+.post-board th:first-child {
+  width: 18%;
+}
+.moon-post .post-board td,
+.moon-post .post-board th {
+  padding: 0.18rem;
+  text-align: center;
+}
+.moon-post .post-board th:first-child {
+  text-align: left;
+}
+.post-board button {
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.1rem;
+  color: #254a50;
+  font-size: 1.05rem;
+}
+.post-board button[aria-pressed="true"] {
+  outline: 2px solid #a56825;
+}
+
+.post-signal {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 42%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.6rem;
+  color: #203541;
+  background: #fff2d4;
+  border: 2px solid #bb8847;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  box-shadow: 0 2px 0 #5c4735;
+}
+.post-signal span {
+  font-size: 1.2rem;
+  color: #8d472c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .post-signal {
+    animation: mail-land 0.28s ease-out;
+  }
+  @keyframes mail-land {
+    from {
+      opacity: 0.3;
+      transform: translateY(-0.65rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+@media (max-width: 500px) {
+  .post-bells li {
+    font-size: 0.74rem;
+  }
+}
