@@ -3338,5 +3338,14 @@
     "goal": "Find the right scanned page and point to the cell that supports your answer.",
     "mechanism": "A trained visual encoder ranks the five scans. The harness checks the source and cell, then files the answer with its page fingerprint.",
     "example": "Fox leaves Moon Tower from Gate 4 on the current sheet. The withdrawn edition puts Fox at Gate 2. Read the date before stamping the platform."
+  },
+  "irodori.html#orders": {
+    "name": "Irodori Card Press",
+    "area": "Bakery Lane",
+    "level": 0,
+    "problem": "Michi needs the Bloom Shrine timetable. Can she find it if Koko brings only Moon Tower pages?",
+    "goal": "Build a shortlist, rank the pages on it and show which setting changes a guest’s answer.",
+    "mechanism": "Compressed search cards order the shelf. The second pass uses the full page vectors only for the pages on the cart. The harness checks the named row before it answers.",
+    "example": "The pocket plate puts Bloom fourth. Three pages leave the answer on the shelf. With four, the second pass selects Bloom and Fox’s departure reads 19:10."
   }
 }

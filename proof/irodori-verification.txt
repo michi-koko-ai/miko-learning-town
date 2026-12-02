@@ -1,0 +1,19 @@
+Irodori Card Press · local acceptance
+
+Start from Bakery Lane. Follow the first walk to Ehon Picture Library and wheel the books upstairs. A separate check approached the new physical door from the street, entered the printshop and returned to the same building. The primary course ticket opens Unit 3. The expert curriculum assignment returns to Unit 11.
+
+Three cart jobs passed at 1120, 375 and 320 pixels. A three-page pocket cart left Bloom Shrine on the shelf. Adding the fourth sheet recovered Fox’s 19:10 departure. The larger plate recovered it in the first slot. The Ink Moth, transition back to the cart, excessive page count, changed plate, stamps and reload were exercised.
+
+The night desk distinguished a missing candidate, a ranking error and a wrong row on the correct sheet. Both commissions passed with five supported receipts, including the scoped missing-Heron report. Across 40 settings, the native JS checker verified 200 receipts and the three configurations that meet the two contracts. Other checks covered no JavaScript, delayed scripts, two tabs, keyboard stamps, malformed saves and memory-only play.
+
+The ten-file downloaded workshop format includes the original page vectors. A fresh extraction replayed all 25 ColModernVBERT reference scores and all 50 Qdrant prefetch/rerank experiments. FastEmbed 0.9.1 and Qdrant client 1.20.0 produced the recorded outcomes. The printed work counts use this five-page shelf.
+
+All 62 prior local browser suites passed, including 363 curriculum destinations. Both new browser suites passed. The build reproduced the published artifacts byte for byte and preserved the previous library ZIP even when a Python cache was present. Ruff, JavaScript checks, whitespace validation, desktop film inspection and phone screenshots passed. The H.264 video is 10.48 seconds at 1120 by 812.
+
+Reproduce with the built town served at TOWN_URL and Playwright on NODE_PATH.
+
+python3 build.py
+node proof/irodori.cjs --live
+node proof/irodori-start.cjs
+node dist/examples/irodori/check-night.mjs
+ruff check dist/examples/irodori/*.py

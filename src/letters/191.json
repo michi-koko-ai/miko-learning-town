@@ -1,0 +1,21 @@
+{
+  "example": "Koko asks for Fox’s departure at Bloom Shrine. The small search cards put three Moon Tower sheets ahead of Bloom.",
+  "stages": [
+    {
+      "label": "Print the shelf",
+      "detail": "Each fixed-width card stands in for the vectors describing a scanned page."
+    },
+    {
+      "label": "Load the candidates",
+      "detail": "The first three pocket cards all name Moon Tower. Add the fourth to bring along Bloom Shrine."
+    },
+    {
+      "label": "Read the cart",
+      "detail": "Score each selected page with the original query and page vectors. The Bloom sheet moves to first place."
+    },
+    {
+      "label": "Check the row",
+      "detail": "Find Fox in the second row. The departure is 19:10. The stamp records the source and the cart size."
+    }
+  ]
+}

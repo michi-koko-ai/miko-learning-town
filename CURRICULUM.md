@@ -1,6 +1,8 @@
 # Miko Learning Town
 
-**New to agents?** [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Build a helper for Koko’s two-coin breakfast and follow its model, harness, tool and runtime through one decision. The [13-unit study path](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) gives each skill a problem, a practice game and a graduation check.
+**New to agents?** [Play Irodori Card Press](https://michi-koko-ai.github.io/miko-learning-town/irodori.html#orders). Load a book cart, outwit the Ink Moth, then find which stage of an agent’s search loses the right timetable. [Episode 191 and runnable workshop](field-notes/191-the-page-left-on-the-shelf.md).
+
+[Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Build a helper for Koko’s two-coin breakfast and follow its model, harness, tool and runtime through one decision. The [13-unit study path](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) gives each skill a problem, a practice game and a graduation check.
 
 [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/walk.html). Open Koko’s breakfast agent, change the price and see which part reads the tray. In [Ehon Picture Library](https://michi-koko-ai.github.io/miko-learning-town/ehon.html#desk), use a trained visual retriever to find the right timetable, then stamp the printed cell that answers the guest. [Episode 190 and course readings](field-notes/190-the-gate-on-the-wrong-page.md).
 

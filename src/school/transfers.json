@@ -666,5 +666,9 @@
   "ehon.html": {
     "problem": "An invoice assistant finds two scans from the same vendor, each showing the same line items and different charges.",
     "transfer": "Search both scans, check the revision, and cite the exact item and amount. If a charge is absent, name the document and rows you inspected."
+  },
+  "irodori.html": {
+    "problem": "An invoice assistant confidently reads the wrong vendor’s document. Which stage lost the revised invoice?",
+    "transfer": "Check whether the current invoice entered the shortlist, whether the reader opened it and whether the amount came from the right line. Increasing the final reader’s budget can help only on pages it receives."
   }
 }

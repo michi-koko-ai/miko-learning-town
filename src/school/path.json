@@ -3593,6 +3593,30 @@
       "type": "course",
       "url": "https://www.deeplearning.ai/courses/multi-vector-image-retrieval",
       "learn": "Build a ColPali image index and compare its patch matches with the library game."
+    },
+    "irodori_paper": {
+      "title": "MUVERA · fixed dimensional encodings",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2405.19504",
+      "learn": "Compare the two encodings used for a question and a page."
+    },
+    "irodori_course": {
+      "title": "Multi-vector search · Qdrant Academy",
+      "type": "video course",
+      "url": "https://qdrant.tech/course/multi-vector-search/",
+      "learn": "Build a two-stage search and compare shortlist recall and final ranking."
+    },
+    "irodori_article": {
+      "title": "MUVERA · Google Research",
+      "type": "engineering article",
+      "url": "https://research.google/blog/muvera-making-multi-vector-retrieval-as-fast-as-single-vector-search/",
+      "learn": "Follow a vector through partitioning, printing and candidate reranking."
+    },
+    "irodori_api": {
+      "title": "Multi-stage queries · Qdrant",
+      "type": "reference",
+      "url": "https://qdrant.tech/documentation/search/hybrid-queries/",
+      "learn": "Use named vectors to prefetch candidate pages and rescore only that shortlist."
     }
   },
   "units": [
@@ -4160,7 +4184,11 @@
         "ehon_moderne",
         "ehon_course",
         "ehon_talk",
-        "ehon_multivector"
+        "ehon_multivector",
+        "irodori_paper",
+        "irodori_course",
+        "irodori_article",
+        "irodori_api"
       ],
       "reading": {
         "source": "anthropic_context",
@@ -4192,6 +4220,11 @@
         {
           "url": "ehon.html#desk",
           "title": "Find evidence on a picture at Ehon Picture Library",
+          "primary": true
+        },
+        {
+          "url": "irodori.html#orders",
+          "title": "Run the two-stage search tool at Irodori Card Press",
           "primary": true
         }
       ],
@@ -4225,6 +4258,10 @@
           {
             "url": "ehon.html#desk",
             "title": "Stamp a scan at Ehon Picture Library"
+          },
+          {
+            "url": "irodori.html#orders",
+            "title": "Run the two-stage search tool at Irodori Card Press"
           }
         ]
       }
@@ -6085,7 +6122,11 @@
         "toki_time",
         "toki_lecture",
         "toki_otel",
-        "toki_sdk"
+        "toki_sdk",
+        "irodori_paper",
+        "irodori_course",
+        "irodori_article",
+        "irodori_api"
       ],
       "reading": {
         "source": "pagedattention",
@@ -6135,6 +6176,11 @@
           "url": "toki.html#loft",
           "title": "Reconstruct a two-agent exchange in the clock loft",
           "primary": true
+        },
+        {
+          "url": "irodori.html#orders",
+          "title": "Test the cost of an image search at the evening desk",
+          "primary": false
         }
       ],
       "electives": [
@@ -6184,7 +6230,13 @@
         "followup": {
           "url": "toki.html#loft",
           "title": "Follow a real handoff upstairs at Toki Postmark Loft"
-        }
+        },
+        "followups": [
+          {
+            "url": "irodori.html#orders",
+            "title": "Test the cost of an image search at the evening desk"
+          }
+        ]
       }
     },
     {

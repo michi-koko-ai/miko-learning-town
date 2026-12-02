@@ -206,12 +206,18 @@ ehon_data['readings'] = json.loads((ehon_kit / 'rankings.json').read_text())
 ehon_room = (ehon_source / 'room.template.html').read_text()
 (DIST / 'ehon.html').write_text(ehon_room.replace('__MATERIALS__', json.dumps(ehon_data, ensure_ascii=False).replace('<', r'\u003c')))
 
-for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon'):
+press = ROOT / 'src/irodori'
+press_room = (press / 'room.template.html').read_text().replace('__NIGHT__', (press / 'night.html').read_text())
+press_data = json.loads((DIST / 'examples/irodori/study.json').read_text())
+(DIST / 'irodori.html').write_text(press_room.replace('__STUDY__', json.dumps(press_data, ensure_ascii=False).replace('<', r'\u003c')))
+
+for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon', 'irodori'):
     with zipfile.ZipFile(DIST / 'examples' / (workshop + '-workshop.zip'), 'w') as archive:
         workshop_root = DIST / 'examples' / workshop
         for source in sorted(workshop_root.rglob('*')):
-            if source.is_file() and not source.name.startswith('.'):
-                info = zipfile.ZipInfo(source.relative_to(workshop_root).as_posix(), date_time=(2026, 12, 2, 0, 0, 0))
+            relative = source.relative_to(workshop_root)
+            if source.is_file() and all(not part.startswith('.') and part != '__pycache__' for part in relative.parts):
+                info = zipfile.ZipInfo(relative.as_posix(), date_time=(2026, 12, 2, 0, 0, 0))
                 info.external_attr = 0o644 << 16
                 archive.writestr(info, source.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
 

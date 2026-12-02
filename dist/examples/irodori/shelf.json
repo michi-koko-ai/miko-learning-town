@@ -1,0 +1,171 @@
+{
+  "pages": [
+    {
+      "id": "moon-dawn",
+      "station": "Moon Tower",
+      "sheet": "Morning trains",
+      "edition": "8 June · current",
+      "color": "#336466",
+      "mark": "☾",
+      "rows": [
+        [
+          "Fox",
+          "07:20",
+          "Gate 2"
+        ],
+        [
+          "Crane",
+          "08:10",
+          "Gate 4"
+        ],
+        [
+          "Koi",
+          "09:40",
+          "Gate 1"
+        ]
+      ]
+    },
+    {
+      "id": "moon-night-old",
+      "station": "Moon Tower",
+      "sheet": "Lantern Night trains",
+      "edition": "1 June · withdrawn",
+      "color": "#726877",
+      "mark": "☾",
+      "rows": [
+        [
+          "Fox",
+          "18:20",
+          "Gate 2"
+        ],
+        [
+          "Crane",
+          "19:10",
+          "Gate 4"
+        ],
+        [
+          "Koi",
+          "20:40",
+          "Gate 1"
+        ]
+      ]
+    },
+    {
+      "id": "moon-night",
+      "station": "Moon Tower",
+      "sheet": "Lantern Night trains",
+      "edition": "8 June · current",
+      "color": "#514877",
+      "mark": "☾",
+      "rows": [
+        [
+          "Fox",
+          "18:20",
+          "Gate 4"
+        ],
+        [
+          "Crane",
+          "19:10",
+          "Gate 2"
+        ],
+        [
+          "Koi",
+          "20:40",
+          "Gate 1"
+        ]
+      ]
+    },
+    {
+      "id": "bloom-night",
+      "station": "Bloom Shrine",
+      "sheet": "Lantern Night trains",
+      "edition": "8 June · current",
+      "color": "#944e5b",
+      "mark": "✿",
+      "rows": [
+        [
+          "Crane",
+          "18:20",
+          "Gate 1"
+        ],
+        [
+          "Fox",
+          "19:10",
+          "Gate 3"
+        ],
+        [
+          "Koi",
+          "20:40",
+          "Gate 2"
+        ]
+      ]
+    },
+    {
+      "id": "tea",
+      "station": "Tea House",
+      "sheet": "Festival deliveries",
+      "edition": "8 June · current",
+      "color": "#655e3c",
+      "mark": "♨",
+      "rows": [
+        [
+          "Jasmine",
+          "07:15",
+          "Pier 4"
+        ],
+        [
+          "Plum",
+          "08:30",
+          "Pier 2"
+        ],
+        [
+          "Mint",
+          "10:00",
+          "Pier 1"
+        ]
+      ]
+    }
+  ],
+  "asks": [
+    {
+      "id": "first",
+      "name": "The tea slip",
+      "q": "Which pier receives the Plum delivery at the Tea House?",
+      "page": "tea",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "moon",
+      "name": "A lantern ticket",
+      "q": "On the current Lantern Night timetable at Moon Tower, which gate does the Fox train use?",
+      "page": "moon-night",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "bloom",
+      "name": "Two flower stamps",
+      "q": "When does the Fox train leave Bloom Shrine on Lantern Night?",
+      "page": "bloom-night",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "archive",
+      "name": "The lost correction",
+      "q": "On the withdrawn 1 June Lantern Night timetable at Moon Tower, which gate did the Crane use?",
+      "page": "moon-night-old",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "absent",
+      "name": "The missing heron",
+      "q": "What gate is printed for the Heron train on the current Lantern Night sheet at Moon Tower?",
+      "page": "moon-night",
+      "row": null,
+      "col": null
+    }
+  ]
+}
