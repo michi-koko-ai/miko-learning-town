@@ -226,6 +226,7 @@ function render() {
     }
   }
   document.querySelector(".illustration").dataset.phase = phase;
+  $("satchel-invite").hidden = phase !== "receipt" && phase !== "badge";
   $("marks").textContent = stamps.size + " / 3 tray stamps";
   $("choices").replaceChildren();
   $("feedback").textContent = note;
