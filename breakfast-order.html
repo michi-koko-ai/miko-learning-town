@@ -25,36 +25,11 @@
         <p class="eyebrow">Bakery Lane · Beginner · Lesson 1</p>
         <h1>Koko’s breakfast order</h1>
         <p>
-          <strong>You’ll learn what an AI agent is</strong> by building one that
-          can find an affordable bun on today’s tray. An agent is a program that uses a model to pick its next action, checks what happened, and continues until it can answer or needs help. Koko has two coins. Yesterday’s menu cannot tell her what she can buy today. <a href="#blueprint">Pack the four parts</a> · <a href="#parts">See the agent diagram ↓</a>
+          <strong>You’ll learn what an AI agent is</strong> by helping Koko buy breakfast. An agent is a program that uses a model to choose actions toward a goal. Koko has two coins and yesterday’s menu. Play the model’s next move, give the harness a tray-reading tool, and let the runtime keep its receipt. The order ends when Koko has an answer supported by today’s tray.
+        </p>
+        <p><a href="#order-counter">Take Koko’s first order ↓</a> · <a href="#first-recipe">How the four parts work</a> · <a href="#blueprint">Pack the four parts</a> · <a href="#parts">See the agent diagram</a>
         </p>
       </div>
-      <section class="counter-intro" aria-labelledby="first-recipe">
-        <h2 id="first-recipe">How will my agent find out?</h2>
-        <ol class="counter-recipe" aria-label="One agent turn, in order">
-          <li><b>Model</b><span>A language model generates a suggestion. Here it asks to read Koko’s plum tray.</span></li>
-          <li><b>Harness</b><span>After checking the suggestion, the harness runs the tray tool. The harness is the code around the model.</span></li>
-          <li><b>Tool</b><span>A function reads today’s stock and price. Its reply becomes the next clue.</span></li>
-          <li><b>Runtime</b><span>The running program saves the clue with Koko’s order and continues the turn.</span></li>
-        </ol>
-        <div class="tray-preview">
-          <p><b>Yesterday’s clue</b> · The menu says “one coin.” The model can draft an answer from that clue. To learn today’s price, it needs a fresh reading. Raise the price above Koko’s budget and follow the four parts below.</p>
-          <label for="preview-tray">Try changing today’s plum tray</label>
-          <select id="preview-tray" disabled><option value="ready">Two buns at two coins</option><option value="dear">Two buns at three coins</option><option value="empty">Empty tray at two coins</option></select>
-          <ol class="turn-slips" aria-label="Live agent trace for this tray">
-            <li><b>Model proposes</b> <code id="preview-call">readTray(plum)</code></li>
-            <li><b>Harness checks</b> <span id="preview-check">Read permission for the plum tray.</span></li>
-            <li><b>Tool returns</b> <span id="preview-reading">2 buns at 2 coins each.</span></li>
-            <li><b>Runtime carries</b> <span id="preview-state">The tray reading and Koko’s two-coin budget enter the next turn.</span></li>
-          </ol>
-          <p id="preview-turn" role="status">Read plum tray → 2 buns at 2 coins → tell Koko she can afford one.</p>
-        </div>
-        <details><summary>What makes this an agent?</summary>
-          <p>Its goal is to help Koko buy breakfast. A model learns patterns from examples and can suggest a move. The surrounding program gives it instructions, tools and their results. If the bun costs three coins, the next move might be to look for a cheaper one. A receipt or a turn limit ends the job. A price display needs only a lookup. A helper that can find another shop or ask the guest uses each observation to choose its next action. The bakery uses scripted model decisions so you can replay the same orders.</p>
-          <p>A model has learned patterns during training. During a turn it uses what you give it, including the tool result. The same application can implement both the harness and the runtime. Here you can point to the code that checks a proposed lookup and the code that keeps Koko’s order for the next turn. <a href="https://huggingface.co/learn/agents-course/en/unit1/what-are-agents">Hugging Face’s first agent lesson</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic’s examples of workflows and agents</a>.</p>
-          <p>Try the same design on a missing parcel. A tracking tool can return a locker address, a missing number, or a delivery receipt. Each result calls for a different next move. <a href="walk.html?lesson=parcel-desk">Play the parcel case</a>. To see this loop in another harness, watch <a href="https://www.youtube.com/watch?v=ZpXWGjISMs8">AWS Developers’ first Strands lesson</a>.</p>
-        </details>
-      </section>
       <section class="bench" id="order-counter" aria-label="Play the bakery counter">
         <div class="illustration">
           <img
@@ -93,6 +68,32 @@
             read the illustrated curriculum.</noscript
           >
         </div>
+      </section>
+      <section class="counter-intro" aria-labelledby="first-recipe">
+        <h2 id="first-recipe">How will my agent find out?</h2>
+        <ol class="counter-recipe" aria-label="One agent turn, in order">
+          <li><b>Model</b><span>A language model generates a suggestion. Here it asks to read Koko’s plum tray.</span></li>
+          <li><b>Harness</b><span>After checking the suggestion, the harness runs the tray tool. The harness is the code around the model.</span></li>
+          <li><b>Tool</b><span>A function reads today’s stock and price. Its reply becomes the next clue.</span></li>
+          <li><b>Runtime</b><span>The running program saves the clue with Koko’s order and continues the turn.</span></li>
+        </ol>
+        <div class="tray-preview">
+          <p><b>Yesterday’s clue</b> · The menu says “one coin.” The model can draft an answer from that clue. To learn today’s price, it needs a fresh reading. Raise the price above Koko’s budget and follow the four parts below.</p>
+          <label for="preview-tray">Try changing today’s plum tray</label>
+          <select id="preview-tray" disabled><option value="ready">Two buns at two coins</option><option value="dear">Two buns at three coins</option><option value="empty">Empty tray at two coins</option></select>
+          <ol class="turn-slips" aria-label="Live agent trace for this tray">
+            <li><b>Model proposes</b> <code id="preview-call">readTray(plum)</code></li>
+            <li><b>Harness checks</b> <span id="preview-check">Read permission for the plum tray.</span></li>
+            <li><b>Tool returns</b> <span id="preview-reading">2 buns at 2 coins each.</span></li>
+            <li><b>Runtime carries</b> <span id="preview-state">The tray reading and Koko’s two-coin budget enter the next turn.</span></li>
+          </ol>
+          <p id="preview-turn" role="status">Read plum tray → 2 buns at 2 coins → tell Koko she can afford one.</p>
+        </div>
+        <details><summary>What makes this an agent?</summary>
+          <p>Its goal is to help Koko buy breakfast. A model learns patterns from examples and can suggest a move. The surrounding program gives it instructions, tools and their results. If the bun costs three coins, the next move might be to look for a cheaper one. A receipt or a turn limit ends the job. A price display needs only a lookup. A helper that can find another shop or ask the guest uses each observation to choose its next action. The bakery uses scripted model decisions so you can replay the same orders.</p>
+          <p>A model has learned patterns during training. During a turn it uses what you give it, including the tool result. The same application can implement both the harness and the runtime. Here you can point to the code that checks a proposed lookup and the code that keeps Koko’s order for the next turn. <a href="https://huggingface.co/learn/agents-course/en/unit1/what-are-agents">Hugging Face’s first agent lesson</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic’s examples of workflows and agents</a>.</p>
+          <p>Try the same design on a missing parcel. A tracking tool can return a locker address, a missing number, or a delivery receipt. Each result calls for a different next move. <a href="walk.html?lesson=parcel-desk">Play the parcel case</a>. To see this loop in another harness, watch <a href="https://www.youtube.com/watch?v=ZpXWGjISMs8">AWS Developers’ first Strands lesson</a>.</p>
+        </details>
       </section>
       <section class="apron-bench" id="blueprint" aria-labelledby="blueprint-title">
         <p class="eyebrow">Beginner · Build an agent from its parts</p>

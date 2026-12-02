@@ -1,0 +1,69 @@
+{
+  "issued": {
+    "assume": {
+      "before": [
+        1
+      ],
+      "after": [
+        1
+      ],
+      "receipt": null
+    },
+    "fresh-key": {
+      "before": [
+        1
+      ],
+      "after": [
+        1,
+        2
+      ],
+      "receipt": 2
+    },
+    "same-key": {
+      "before": [
+        1
+      ],
+      "after": [
+        1
+      ],
+      "receipt": 1
+    },
+    "inspect": {
+      "before": [
+        1
+      ],
+      "after": [
+        1
+      ],
+      "receipt": 1
+    }
+  },
+  "unissued": {
+    "assume": {
+      "before": [],
+      "after": [],
+      "receipt": null
+    },
+    "fresh-key": {
+      "before": [],
+      "after": [
+        1
+      ],
+      "receipt": 1
+    },
+    "same-key": {
+      "before": [],
+      "after": [
+        1
+      ],
+      "receipt": 1
+    },
+    "inspect": {
+      "before": [],
+      "after": [
+        1
+      ],
+      "receipt": 1
+    }
+  }
+}

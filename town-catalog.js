@@ -5472,6 +5472,8 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Kakehashi Ticket Bridge', 'Tool identity and durable recovery across model providers', 'Kakehashi Ticket Bridge', 1,
+      ['Harnesses', 'Memory'], 'kakehashi.html#pair', () => ['pair-messages', 'pair-responses', 'ledger-issued', 'ledger-unissued', 'stamp-vision', 'stamp-textOnly'].every(key => raw('miko.kakehashi.v1.' + key) === 'earned'));
     add('Irodori Card Press', 'Two-stage retrieval and search budgets', 'Bakery Lane', 0,
       ['Foundations', 'Serving'], 'irodori.html#orders', () => raw('miko-irodori-complete-v1') === true);
     add('Ehon Picture Library', 'Visual document retrieval, MaxSim and evidence grounding', 'Bakery Lane', 0,
