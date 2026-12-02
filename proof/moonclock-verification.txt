@@ -12,3 +12,7 @@ proof/moonclock.cjs passed at 1120 × 840 with keyboard input and 375 × 812 wit
 proof/midway.cjs --live passed all twelve existing acts. proof/school.cjs --live passed the beginner journey, 13 study units and 78 ordered core stops.
 A separate local Chromium sweep verified 302 town destinations, study-unit links, examples and return tickets.
 Six screenshots accompany the 11.64-second H.264 playthrough at 1120 × 840. Reviewed the platform scene, phone punchboard and repair ledger, and a video contact sheet.
+
+Public release
+Source dcd4e422ece08fd8c09b40b6519bcd7c7ec9fc36 and Pages 498b6d5d3ba5ce690dcb625b4a4aae690b8def1a were pushed atomically. GitHub reported the Pages build as built. All 18 changed site files matched their local SHA-256 hashes after deployment.
+The published game passed both keyboard and touch playthroughs. The original Midway's twelve acts, the first-screen walk with Michi and Koko, and the 13-unit study path also passed in Chromium. A separate public sweep checked all 302 learning destinations, their worked examples, study links and exact street return tickets where applicable. Each destination passed with zero first-party HTTP or browser errors on its successful visit.
