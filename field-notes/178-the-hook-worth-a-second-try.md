@@ -1,0 +1,29 @@
+# The hook worth a second try
+
+Koko gets one more turn at a summer festival balloon pool. Cotton catches a balloon 55% of the time. Reed might be wonderful or dreadful. She has no earlier evidence for this pool, so she starts with a uniform distribution over its possible success rate. Cotton has the better immediate chance. Michi hands her a second ticket. Why might she pick reed now? [Fish at Mizufusen Balloon Pool](https://michi-koko-ai.github.io/miko-learning-town/mizufusen.html#pond).
+
+## What can one observation buy?
+
+The game assumes the reed rate stays fixed during a visit. Given that rate, each attempt is an independent catch or slip. A Beta(1, 1) prior averages 1/2. After a catch, adding one catch unit gives Beta(2, 1), averaging 2/3. After a slip it gives Beta(1, 2), averaging 1/3. Cotton’s rate was known, so observing cotton teaches us nothing new about reed. The paper tutorial works through related Bernoulli bandits and posterior updates. [Russo and colleagues’ tutorial](https://web.stanford.edu/~bvr/pubs/TS_Tutorial_FnT.pdf).
+
+With two tries, choose reed first and then use the better hook for the remaining try. Half the time the final choice is reed at 2/3. The other half it is cotton at 11/20. Count the expected first catch as well. The answer is 1/2 + (1/2 × 2/3) + (1/2 × 11/20) = **133/120 expected catches**. Cotton first leaves the second decision unchanged and gives **11/10**. A difference of 1/120 in expectation is small enough that a single lucky round tells you very little about the quality of the plan.
+
+## A plan that can actually run
+
+The three underwater rooms ask for one, three and seven hook choices respectively. Every choice belongs to a particular history. At the Moon Axolotl’s root, cotton and reed both average 50%, but cotton starts at Beta(2, 2) and reed starts at Beta(1, 1). The same catch moves those two estimates by different amounts. The browser scores your whole tree, and the downloadable Python grader adds up all leaf probabilities with exact fractions and compares every legal program. [Enter the grotto](https://michi-koko-ai.github.io/miko-learning-town/mizufusen.html#grotto) · [Download the independent grader](https://michi-koko-ai.github.io/miko-learning-town/examples/mizufusen_exact.py).
+
+Send your tree to the ferry desk. A cotton node calls the buoy register. A reed node calls the dock runner. Suppose the requested ticket is P-2, edition 13, and the chosen tool says edition 12. The harness refers this guest to the harbor master. The runtime records a verified failure and takes the slip branch for the next guest. A matching edition and ticket instead produce directions and a catch branch. The verifier trusts the simulated issuer’s gate for the current edition. A real deployment also needs a trustworthy source of those editions.
+
+## Four ways to choose the next tool
+
+A greedy router samples each reader once and then follows the higher observed success rate, breaking ties in favor of the first reader. An early bad draw can leave the better reader unused. Our upper-confidence router gives rarely tried tools a bonus using the square root of twice the log of the current round divided by the tool’s call count. The score can exceed one because it is used to rank actions. Berkeley’s exploration lecture connects this principle to larger agent problems. [Auer, Cesa-Bianchi and Fischer’s UCB1 paper](https://abbeel.berkeley.edu/cs287-fa09/readings/Auer%2Bal-UCB.pdf) · [Berkeley CS285 exploration lecture](https://rail.eecs.berkeley.edu/deeprlcourse-fa19/static/slides/lec-18.pdf).
+
+Thompson sampling draws one plausible rate for each reader from its current posterior and chooses the larger draw. A small history leaves plenty of room for an unfamiliar reader to win. The recent-window router instead keeps just the last twelve guests when computing its optimistic score. Its shorter memory lets it forget old conditions, although it discards useful evidence on a quiet day. The game’s simple window rule is an illustration. Garivier and Moulines analyze specific algorithms and bounds for changing reward distributions. [Thompson sampling tutorial](https://web.stanford.edu/~bvr/pubs/TS_Tutorial_FnT.pdf) · [Non-stationary bandit paper](https://arxiv.org/abs/0805.3415).
+
+## What problem does this solve outside town?
+
+Netflix has described exploring artwork when a title has little interaction history. The image chosen affects which response can be observed. Its production system also uses member and title context. The balloon workshop isolates the smaller case of one decision per guest and feedback from one selected tool. Lucky Lantern Arcade takes the next question in a different direction. Once the shift has already happened, what can its incomplete logs tell you about another router? [Netflix’s engineering report](https://netflixtechblog.com/maps-netflixs-multimodal-asset-personalization-at-scale-32f96320785e) · [Robert Schapire’s Microsoft Research talk](https://www.microsoft.com/en-us/research/video/the-contextual-bandits-problem-a-new-fast-and-simple-algorithm/) · [Visit Lucky Lantern Arcade](https://michi-koko-ai.github.io/miko-learning-town/lantern.html#duel).
+
+## Replay the race
+
+The race gives four policies the same 64 seeded days, each with 80 guests. On changing-tide days the simulated success chances switch after guest 40. The scorekeeper uses those rates to calculate expected lost answers. Routers choose with their own observed receipts. A new seed or objective can change the ranking. Download your shift and the standalone router and run `node mizufusen.mjs mizufusen-shift.json` to reproduce every decision, verification and reply. [Run a shift](https://michi-koko-ai.github.io/miko-learning-town/mizufusen.html#ferry) · [Get the router](https://michi-koko-ai.github.io/miko-learning-town/examples/mizufusen.mjs).

@@ -3220,5 +3220,15 @@
     "mechanism": "Trace one ticket, choose which facts go to the fan and model slip, then serve three dungeon shifts with a limited ink budget.",
     "example": "The lookup stores Pear Gate in display details. The next model message says only “Ticket checked.” Adding the confirmed gate to final content lets Michi answer.",
     "transfer": "Check both the tracking widget and the agent’s actual input when a customer asks for their pickup address."
+  },
+  "mizufusen.html#stall": {
+    "name": "Mizufusen Balloon Pool",
+    "area": "Willow Quarter",
+    "level": 1,
+    "goal": "Decide when evidence from an unfamiliar tool can improve future choices.",
+    "problem": "Koko has two tries at a balloon. When should her agent give up a little immediate success to learn which hook to use next?",
+    "mechanism": "Make a catch, wire both outcome branches, send your plan to a ferry agent, then compare four online routers across matched shifts.",
+    "example": "With one try, cotton at 55% beats reed at 50%. With two tries, test reed first. A catch raises its estimate to two thirds and a slip sends the final try to cotton.",
+    "transfer": "Route a ferry lookup to one of two readers, verify its edition and use only the selected tool’s receipt to update the next choice."
   }
 }

@@ -614,5 +614,9 @@
   "sensu.html": {
     "problem": "Koko sees Pear Gate painted on her fan. Why does her agent still ask which gate to use?",
     "transfer": "Check both the tracking widget and the agent’s actual input when a customer asks for their pickup address."
+  },
+  "mizufusen.html": {
+    "problem": "Koko has two tries at a balloon. When should her agent give up a little immediate success to learn which hook to use next?",
+    "transfer": "Route a ferry lookup to one of two readers, verify its edition and use only the selected tool’s receipt to update the next choice."
   }
 }

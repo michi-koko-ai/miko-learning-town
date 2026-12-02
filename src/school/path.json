@@ -3341,6 +3341,24 @@
       "type": "online course",
       "url": "https://huggingface.co/learn/agents-course/unit1/observations",
       "learn": "Explain which observation can influence the next decision."
+    },
+    "mizu_ucb": {
+      "title": "Auer, Cesa-Bianchi and Fischer · finite-time bandit analysis",
+      "type": "research paper",
+      "url": "https://abbeel.berkeley.edu/cs287-fa09/readings/Auer%2Bal-UCB.pdf",
+      "learn": "Relate a tool’s observation count to its optimistic exploration bonus."
+    },
+    "mizu_ts": {
+      "title": "Russo and colleagues · a tutorial on Thompson sampling",
+      "type": "research tutorial",
+      "url": "https://web.stanford.edu/~bvr/pubs/TS_Tutorial_FnT.pdf",
+      "learn": "Sample a plausible success rate for each tool using its earlier receipts."
+    },
+    "mizu_cs285": {
+      "title": "Berkeley CS285 · exploration",
+      "type": "university lecture",
+      "url": "https://rail.eecs.berkeley.edu/deeprlcourse-fa19/static/slides/lec-18.pdf",
+      "learn": "Compare optimism and posterior sampling when only one action is observed."
     }
   },
   "units": [
@@ -4508,7 +4526,10 @@
         "madoromi_reset",
         "madoromi_td",
         "ajisai_google",
-        "ajisai_shift"
+        "ajisai_shift",
+        "mizu_cs285",
+        "mizu_ucb",
+        "mizu_ts"
       ],
       "reading": {
         "source": "react",
@@ -4590,6 +4611,11 @@
           "url": "first-walk.html#pier",
           "title": "Connect two tool calls at Hotaru Ferry School",
           "primary": false
+        },
+        {
+          "url": "mizufusen.html#stall",
+          "title": "Plan balloon catches and train a ferry tool router",
+          "primary": true
         }
       ],
       "electives": [
@@ -4614,7 +4640,13 @@
           "url": "komorebi.html#lodge",
           "title": "Build the runtime policy · tick the bridge and ferry routes"
         },
-        "learn": "to change a plan when a new observation invalidates the next step."
+        "learn": "to change a plan when a new observation invalidates the next step.",
+        "followups": [
+          {
+            "url": "mizufusen.html#stall",
+            "title": "Try an unfamiliar hook and send your branch plan to a ferry agent"
+          }
+        ]
       }
     },
     {
@@ -4730,7 +4762,8 @@
         "dojo_ross",
         "komon_qbc",
         "komon_testing",
-        "komon_cmu"
+        "komon_cmu",
+        "mizu_ucb"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -4861,6 +4894,11 @@
           "url": "komon.html#house",
           "title": "Spend three teaching stamps at Komon Sorting House",
           "primary": true
+        },
+        {
+          "url": "mizufusen.html#stall",
+          "title": "Plan balloon catches and train a ferry tool router",
+          "primary": false
         }
       ],
       "question": "How can you tell whether a change really helped?",
@@ -5908,7 +5946,8 @@
         "madoromi_td",
         "dojo_bc",
         "dojo_ross",
-        "komon_qbc"
+        "komon_qbc",
+        "mizu_ts"
       ],
       "labs": [
         {
@@ -5998,6 +6037,11 @@
         {
           "url": "komon.html#house",
           "title": "Spend three teaching stamps at Komon Sorting House",
+          "primary": false
+        },
+        {
+          "url": "mizufusen.html#stall",
+          "title": "Plan balloon catches and train a ferry tool router",
           "primary": false
         }
       ],

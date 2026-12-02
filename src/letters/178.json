@@ -1,0 +1,21 @@
+{
+  "example": "Koko can use cotton at a known 55% or test a reed hook whose current estimate is 50%. With two tries, the first outcome can change her second decision.",
+  "stages": [
+    {
+      "label": "Pick with one try",
+      "detail": "Cotton gives 0.55 expected catches. Reed gives 0.50. With nobody else waiting there is no later choice to improve."
+    },
+    {
+      "label": "Try reed with two guests",
+      "detail": "The unknown rate is fixed for the visit. Start with Beta(1, 1). A catch updates it to Beta(2, 1). A slip updates it to Beta(1, 2). Only the chosen hook produces a receipt."
+    },
+    {
+      "label": "Branch on the receipt",
+      "detail": "After a catch choose reed at 2/3. After a slip choose cotton at 11/20. The plan averages 133/120 catches, compared with 11/10 when choosing cotton first."
+    },
+    {
+      "label": "Execute the same plan",
+      "detail": "Cotton now calls the buoy register and reed calls the dock runner. A current ferry slip follows the catch branch. A stale reply follows the slip branch and triggers a referral for that guest."
+    }
+  ]
+}
