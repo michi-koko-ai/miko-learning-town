@@ -15,3 +15,6 @@ The school check additionally verified all four tiers, thirteen first readings a
 The eight JPEGs show both screen sizes. The 23-second desktop recording follows a live playthrough. The scene uses the existing cavern painting and the town’s Michi and Koko sprites.
 
 Reproduce from the repository root with python3 -m http.server 8329 --directory dist and Playwright available to Node. Use TOWN_URL to select another deployment. Run node proof/night-watch.cjs --live to skip local media capture.
+
+Slow-load regression
+The initial hosted tour of Tegami timed out on Koko’s first hint. Holding its imported module reproduced a visible, enabled button that discarded the first keypress. The hint now mounts with its handler, and the signal box exposes its bell after its dispatcher starts. Both games use a versioned module URL. node proof/tegami-loading.cjs delayed each import on desktop and phone and confirmed the first available keypress or tap was answered. Both full games then passed locally.
