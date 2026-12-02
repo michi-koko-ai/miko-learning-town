@@ -1,0 +1,21 @@
+{
+  "example": "Koko can read Pear Gate on her painted fan. Follow the same lookup through Pi to find out what Michi’s model receives.",
+  "stages": [
+    {
+      "label": "Watch a preview",
+      "detail": "The tool emits a partial update while the clerk is looking. A custom renderer draws a turning fan. The preview has no confirmed gate."
+    },
+    {
+      "label": "Open the final result",
+      "detail": "The completed lookup has text saying “Ticket checked.” Its details hold GATE_PEAR and a wisteria stamp. The renderer can paint those details."
+    },
+    {
+      "label": "Inspect the next input",
+      "detail": "With another model turn enabled, the three tested Pi adapters carry the final text. Putting GATE_PEAR in that text makes it available in the next request."
+    },
+    {
+      "label": "End at the counter",
+      "detail": "If both tools ask to finish, the Pi loop ends with the tool results. There is no second model request, even when the final text contains the gate."
+    }
+  ]
+}

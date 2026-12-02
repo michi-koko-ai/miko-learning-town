@@ -3323,6 +3323,24 @@
       "type": "research paper",
       "url": "https://proceedings.mlr.press/v139/kossen21a.html",
       "learn": "Explain why the cases selected to teach a router do not by themselves establish its accuracy on future traffic."
+    },
+    "sensu_pi": {
+      "title": "Pi · agent tool result contract, version 0.79.3",
+      "type": "implementation",
+      "url": "https://raw.githubusercontent.com/earendil-works/pi/v0.79.3/packages/agent/src/types.ts",
+      "learn": "Trace which fields a tool returns for the model and for a renderer."
+    },
+    "sensu_host": {
+      "title": "OpenAI · tool result fields in a ChatGPT plugin",
+      "type": "host documentation",
+      "url": "https://developers.openai.com/plugins/reference",
+      "learn": "Follow content, structuredContent and _meta across the host boundary."
+    },
+    "sensu_observations": {
+      "title": "Hugging Face Agents Course · observations",
+      "type": "online course",
+      "url": "https://huggingface.co/learn/agents-course/unit1/observations",
+      "learn": "Explain which observation can influence the next decision."
     }
   },
   "units": [
@@ -3656,7 +3674,9 @@
         "sugar_pal",
         "sugar_examples",
         "sugar_talk",
-        "hotaru_toolsandbox"
+        "hotaru_toolsandbox",
+        "sensu_observations",
+        "sensu_pi"
       ],
       "reading": {
         "source": "anthropic_tools",
@@ -3711,6 +3731,11 @@
           "url": "first-walk.html#pier",
           "title": "Connect two tool calls at Hotaru Ferry School",
           "primary": true
+        },
+        {
+          "url": "sensu.html#shop",
+          "title": "Fold a tool reply for a guest and a model at Sensu Fan Shop",
+          "primary": true
         }
       ],
       "question": "How can a proposed tool call become one authorized action?",
@@ -3729,6 +3754,10 @@
           {
             "url": "first-walk.html#pier",
             "title": "Follow a ferry ID through two dependent tool calls"
+          },
+          {
+            "url": "sensu.html#shop",
+            "title": "Compare Koko’s painted fan with the model’s tool result"
           }
         ]
       }
@@ -3956,7 +3985,8 @@
         "tegami_observe",
         "tegami_parallel",
         "tegami_google",
-        "tegami_reason"
+        "tegami_reason",
+        "sensu_pi"
       ],
       "labs": [
         {
@@ -4038,6 +4068,11 @@
         {
           "title": "Check which stage cues the harness can execute",
           "url": "kage.html#stage"
+        },
+        {
+          "url": "sensu.html#shop",
+          "title": "Fold a tool reply for a guest and a model at Sensu Fan Shop",
+          "primary": false
         }
       ],
       "reading": {
@@ -5170,7 +5205,8 @@
         "suzu_resources",
         "suzu_reopen",
         "suzu_course",
-        "suzu_talk"
+        "suzu_talk",
+        "sensu_host"
       ],
       "reading": {
         "source": "mcp",
@@ -5201,6 +5237,11 @@
           "url": "suzumushi.html#library",
           "title": "Tune a listening harness and deliver fresh evidence at Suzumushi Library",
           "primary": true
+        },
+        {
+          "url": "sensu.html#shop",
+          "title": "Fold a tool reply for a guest and a model at Sensu Fan Shop",
+          "primary": false
         }
       ],
       "question": "How do tools and independent agents agree on messages?",

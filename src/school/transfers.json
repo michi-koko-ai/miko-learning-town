@@ -610,5 +610,9 @@
   "komon.html": {
     "problem": "Michi can ask about three crates. Which labels help a routing agent learn when a shipment needs the specialist table?",
     "transfer": "A support router can ask reviewers about disputed tickets and deliberately sample a case type missing from its labels. Measure its decisions on separate traffic."
+  },
+  "sensu.html": {
+    "problem": "Koko sees Pear Gate painted on her fan. Why does her agent still ask which gate to use?",
+    "transfer": "Check both the tracking widget and the agent’s actual input when a customer asks for their pickup address."
   }
 }

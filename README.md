@@ -1,5 +1,7 @@
 # Miko Learning Town
 
+[Fold a tool reply at Sensu Fan Shop](https://michi-koko-ai.github.io/miko-learning-town/sensu.html#shop). Follow one gate from a lookup to two readers, befriend three paper spirits and inspect native Pi and MCP captures. [Episode 177 · The gate on the other side of the fan](field-notes/177-the-gate-on-the-other-side-of-the-fan.md).
+
 **[Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/)**. Koko has two coins and yesterday’s menu. Take her breakfast order to learn what the model proposes, how the harness checks a tool call and how the runtime recovers the case after a shift change. [Play the first lesson](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter) · [Follow the illustrated 13-unit curriculum](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html).
 
 ## Your first walk with Michi and Koko

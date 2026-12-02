@@ -3210,5 +3210,15 @@
     "mechanism": "Pick teaching tickets, inspect committee votes, run a separate 24-crate exam and invent a question that separates two indistinguishable rules.",
     "example": "An eight-minute ordinary crate splits five rules three to two. Asking the master eliminates three rules. A fourteen-minute glass crate exposes a missing feature.",
     "transfer": "A support router can ask reviewers about disputed tickets and deliberately sample a case type missing from its labels. Measure its decisions on separate traffic."
+  },
+  "sensu.html#shop": {
+    "name": "Sensu Fan Shop",
+    "area": "Bakery Lane",
+    "level": 0,
+    "goal": "Build a tool result that gives each reader the evidence needed for the next action.",
+    "problem": "Koko sees Pear Gate painted on her fan. Why does her agent still ask which gate to use?",
+    "mechanism": "Trace one ticket, choose which facts go to the fan and model slip, then serve three dungeon shifts with a limited ink budget.",
+    "example": "The lookup stores Pear Gate in display details. The next model message says only “Ticket checked.” Adding the confirmed gate to final content lets Michi answer.",
+    "transfer": "Check both the tracking widget and the agent’s actual input when a customer asks for their pickup address."
   }
 }

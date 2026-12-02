@@ -1,5 +1,7 @@
 # Miko Learning Town
 
+[Fold a tool reply at Sensu Fan Shop](https://michi-koko-ai.github.io/miko-learning-town/sensu.html#shop). Follow one gate from a lookup to two readers, befriend three paper spirits and inspect native Pi and MCP captures. [Episode 177 · The gate on the other side of the fan](field-notes/177-the-gate-on-the-other-side-of-the-fan.md).
+
 [Follow Koko’s first walk](https://michi-koko-ai.github.io/miko-learning-town/first-walk.html#route) to connect the bakery, orchard and mask shop. Unit 2 adds a new ferry problem where the second tool needs the first tool’s result. [Field letter and readings](field-notes/174-the-ferry-that-moved-between-calls.md).
 
 [Teach a ferry apprentice](https://michi-koko-ai.github.io/miko-learning-town/ferry-dojo.html#school). File your own demonstrations, compare two notebooks on the same stranger and repair the Paper Moth’s damaged lessons. [Episode 175 · The kitten who had never met Hana](field-notes/175-the-kitten-who-had-never-met-hana.md).
