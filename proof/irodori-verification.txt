@@ -17,3 +17,7 @@ node proof/irodori.cjs --live
 node proof/irodori-start.cjs
 node dist/examples/irodori/check-night.mjs
 ruff check dist/examples/irodori/*.py
+
+Hosted acceptance
+
+GitHub Pages reported a successful build of d8aea8787c34c48dc182acd20a35b7d080205297. All 33 changed public files matched the SHA-256 hashes of the locally tested release. All 64 browser suites passed against https://michi-koko-ai.github.io/miko-learning-town/ including the 363-destination curriculum walk, both new printshop suites, the desktop and phone deliveries, and the night desk.
