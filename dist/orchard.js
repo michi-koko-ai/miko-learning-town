@@ -51,6 +51,8 @@
       '<section class="orchard-home"><div><span class="mini">Michi &amp; Koko’s field crew</span><h1>Swarm Orchard</h1><p>Take the speaking bell, send scouts across the creek, and trace a rumor to its roots.</p><a class="bigbutton" href="#' +
       next +
       '">Walk into the orchard</a> <a class="theater-link" href="trio.html#stage">Visit the lantern theater</a></div></section><div class="routes">' +
+      '<a href="#carts"><span class="mini">Festival yard</span><strong>' +
+      (get('badge/carts') ? '★ ' : '') + 'The Twin-Bell Cart Pull</strong><small>Rewind one agent and measure its contribution</small></a>' +
       keys
         .map(
           (k) =>
@@ -280,8 +282,26 @@
     }
     frame = requestAnimationFrame(stride);
   }
+  let closeFestival;
   function load() {
     stop();
+    closeFestival?.();
+    closeFestival = undefined;
+    if (location.hash === '#carts') {
+      s = null;
+      document.title = 'The Twin-Bell Cart Pull · Swarm Orchard';
+      app.innerHTML = '<p role="status">Opening the festival yard…</p>';
+      import('./cart-festival.mjs').then(({openFestival}) => {
+        if (location.hash !== '#carts') return;
+        closeFestival?.();
+        closeFestival = openFestival(app);
+      }).catch(() => {
+        if (location.hash !== '#carts') return;
+        app.innerHTML = '<p>The festival yard could not open. <button type="button" id="retry-carts">Reopen the festival</button></p>';
+        document.getElementById('retry-carts').addEventListener('click', () => location.reload(), { once: true });
+      });
+      return;
+    }
     const k = location.hash.slice(1);
     if (!keys.includes(k)) {
       s = null;

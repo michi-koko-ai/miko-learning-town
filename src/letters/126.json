@@ -1,0 +1,21 @@
+{
+  "example": "Both cats took Plum. Koko earned a share of the team’s six bells. Would the crew have done better with another Koko action?",
+  "stages": [
+    {
+      "label": "Fix Michi",
+      "detail": "Keep Michi at Plum. The carts, payout and starting yard stay the same."
+    },
+    {
+      "label": "Replace Koko",
+      "detail": "Rest returns 6, Plum returns 6 and Moon returns 10. Each replay begins from the same original shift."
+    },
+    {
+      "label": "Weight alternatives",
+      "detail": "The bag holds one Rest, one Plum and two Moon ribbons. Average all four returns to get 8."
+    },
+    {
+      "label": "Assign credit",
+      "detail": "The actual return of 6 minus the policy baseline of 8 gives an advantage of −2 for choosing Plum."
+    }
+  ]
+}

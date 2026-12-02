@@ -2720,5 +2720,15 @@
     "problem": "Two docks share the name Sakura Pier. A timetable from the wrong dock can look perfectly valid.",
     "mechanism": "Stamp landmarks and stable IDs onto search results. Ask the passenger for missing intent, match the landmark, then read the selected timetable.",
     "example": "Mari wants the pier beside the bakery. The register pairs bakery with SK-14. Its outbound timetable says 16:20. A timetable for the lily pond answers a different question."
+  },
+  "orchard.html#carts": {
+    "problem": "Michi and Koko earn one shared delivery score. Which move actually helped?",
+    "mechanism": "Replay the same yard with one action changed. First compare against rest. Then average all of Koko’s alternatives with her policy probabilities.",
+    "example": "Michi takes Plum for 6 bells and Koko takes Moon for 4. Rest Koko and the crew earns 6. Her contribution relative to resting is 4.",
+    "transfer": "On a fixed support case, keep one worker’s result and compare a second worker’s independent lookup, duplicate lookup or absence. Track whether the combined answer improves.",
+    "name": "The Twin-Bell Cart Pull",
+    "goal": "Measure one agent’s contribution to a shared reward.",
+    "area": "Swarm Orchard",
+    "level": 2
   }
 }

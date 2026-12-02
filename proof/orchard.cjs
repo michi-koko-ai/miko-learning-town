@@ -159,7 +159,11 @@ const pass = (m) => {
     await wait(p, '#controls', 'Outing complete');
     await go('journey.html#harnesses');
     await p.locator('#query').fill('Swarm Orchard');
-    await wait(p, '#total', '3 matching');
+    for (const outing of ['handoff', 'crew', 'board']) {
+      await wait(p, '#games a[href="orchard.html#' + outing + '"] strong', '★');
+    }
+    const newOuting = p.locator('#games a[href="orchard.html#carts"] strong');
+    assert.equal(await newOuting.textContent(), 'The Twin-Bell Cart Pull');
     await wait(p, '#total', '3 of ');
     await go('field-note-12.html');
     await p.locator('town-flow [data-step="2"]').click();

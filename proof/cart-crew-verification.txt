@@ -1,0 +1,11 @@
+The Twin-Bell Cart Pull · Episode 126
+
+PASS python3 build.py and python3 proof/quality.py. Verified 24 original island quests, 58 rounds, six districts, six mechanics, shared catalog hashes, local assets and field-letter links.
+PASS node proof/compass-order.mjs. The four ranks retain 18, 24, 18 and 18 ordered core stops and their stage projects.
+PASS node proof/cart-crew-checks.mjs. Checked all 27 joint actions against independent payoff tables, both small-cart crew assignments, isolated removal comparisons and reward gates. Verified the 8 and 7 conditional baselines. Finite differences match all three analytic gradient components at nine distinct policies. Team-score and baseline-adjusted updates have the same expectation. The starting gradient variance sums are 35.625 and 1.5.
+PASS node dist/examples/cart-crew.mjs. Moon probability rises from 25.0% to 30.8% at step one and 82.3% at step eight. The expected team return increases from 7 to 9.29 bells in the one-turn simulated yard.
+PASS proof/cart-crew.cjs at the local town. Keyboard at 1180×850 and touch at 375×812. Tested the street door and expert course entry, wrong answers, both first-shift assignments, two separate giant-cart replays, policy change, eight updates, reset, durable passport stamp and return routes. A deliberately interrupted module download recovered on retry at the same street and game.
+PASS proof/school.cjs --live at the local town. Checked the opening lesson, all 13 units, 78 core stops, assigned optional labs, original reading shelf, mobile controls and saved progress.
+PASS proof/orchard.cjs --live at the local town. Original handoff, parallel crew and provenance outings remained playable. Their badges appeared beside the unearned cart destination in the journey catalog.
+PASS Desktop and mobile screenshots inspected. H.264 demo reviewed at 1180×850, 16.48 seconds, including both crews, a counterfactual comparison, the policy trainer and the illustrated field letter.
+PASS All 300 local town learning doors rendered their expected lesson, worked example, study unit and return ticket, with no first-party browser or HTTP errors.

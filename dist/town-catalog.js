@@ -5611,6 +5611,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Planning'], 'relay.html#race', () => raw('miko-orchard-relay-v1/stamp/race') === true);
     add('Moonseal Memory Vault', 'Measured coding-agent repair and revision-bound acceptance', 'Moonseal Memory Vault', 3,
       ['Harnesses', 'Evaluation'], 'moonvault.html#door', () => raw('miko-moonvault-v1/stamp/door') === true);
+    add('The Twin-Bell Cart Pull', 'Team returns, difference rewards and counterfactual credit', 'Swarm Orchard', 2,
+      ['Harnesses', 'Evaluation', 'Planning'], 'orchard.html#carts', () => raw('miko-orchard-v1/badge/carts') === true);
     return entries;
   }
   return { ranks, collect };

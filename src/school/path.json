@@ -1973,6 +1973,24 @@
       "type": "documentation",
       "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
       "learn": "Compare successive reads under Read Committed and Repeatable Read."
+    },
+    "cart_coma": {
+      "title": "Counterfactual Multi-Agent Policy Gradients",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/1705.08926",
+      "learn": "Keep the other agents fixed and average one agent’s alternative actions under its policy."
+    },
+    "cart_talk": {
+      "title": "Counterfactual multi-agent policy gradients · Shimon Whiteson",
+      "type": "talk",
+      "url": "https://www.microsoft.com/en-us/research/video/counterfactual-multi-agent-policy-gradients/",
+      "learn": "Follow the speaker’s explanation of cooperative credit assignment and centralized training."
+    },
+    "cart_grad": {
+      "title": "Policy optimization · OpenAI Spinning Up",
+      "type": "course",
+      "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html",
+      "learn": "Work through why subtracting an action-independent baseline can preserve the expected policy gradient."
     }
   },
   "units": [
@@ -3058,7 +3076,10 @@
         "guild_ortools",
         "openai_trace",
         "tau_bench",
-        "tau_talk"
+        "tau_talk",
+        "cart_coma",
+        "cart_talk",
+        "cart_grad"
       ],
       "labs": [
         {
@@ -3096,6 +3117,10 @@
         {
           "url": "mikoshi.html#hall",
           "title": "Allocate three simultaneous jobs at Mikoshi Ribbon Guild"
+        },
+        {
+          "title": "Rewind one cat at the Twin-Bell Cart Pull",
+          "url": "orchard.html#carts"
         }
       ],
       "reading": {
@@ -3624,7 +3649,10 @@
         "geta_critic",
         "noren_pomdp",
         "noren_berkeley",
-        "noren_stanford"
+        "noren_stanford",
+        "cart_coma",
+        "cart_talk",
+        "cart_grad"
       ],
       "labs": [
         {
@@ -3662,6 +3690,10 @@
         {
           "url": "twinveil.html#ledger",
           "title": "Audit noisy fireflies against the guest register"
+        },
+        {
+          "title": "Rewind one cat at the Twin-Bell Cart Pull",
+          "url": "orchard.html#carts"
         }
       ],
       "reading": {
