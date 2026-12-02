@@ -20,3 +20,9 @@ ruff check dist/examples/hoshizora/signal_box.py
 node proof/hoshizora.cjs --live
 node proof/hoshizora-start.cjs
 node proof/lesson-purpose.cjs
+
+Public acceptance
+
+GitHub Pages reported a successful build of 3eaaea8a1a69cdfbb528b51c29af9ccfbf0575e4 from source 45a464a04345540fc6ae0408ad04e22e99cb252f. All 31 changed hosted files matched the local release by SHA-256.
+
+Across 60 public browser suites, 59 passed on their first run. Tsubaki timed out opening its street door. An isolated rerun passed the complete Tsubaki playthrough on desktop and phone. The railway, three invitation shifts, native workshop and 361 curriculum doors all passed against the public site.
