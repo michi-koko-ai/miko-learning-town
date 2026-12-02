@@ -1,0 +1,24 @@
+Kagami Lantern Parade · Field Letter 149
+December 2, 2026
+
+Local acceptance
+
+Bakery Lane tells the learner to change Koko's lunchbox slip and decide whether Michi should follow a lead, ask for help, or stop. A door on that street and the graduation receipt in Konpeitō Counting House lead to Kagami Lantern Parade. The new lab is part of units 03 and 13. The course has 13 units across four tiers, 78 core game stops and 426 source records.
+
+python3 build.py, python3 proof/quality.py, node --check dist/kagami.mjs, node proof/kagami-engine.mjs and git diff --check passed. An independent sorting oracle checked 122,472 predictions across seven rulebooks, four questions, six row orders and all rosters with counts zero to two. A graph traversal visited all 78 ways to distribute eleven lanterns among the three cats. Additional checks covered identification under four opponent masks, the two-token limit, exact ties, contradictory evidence, ambiguous requests and three standalone Node runs through a symlink.
+
+proof/kagami.cjs verified keyboard, mouse drag, and touch at 1120×820 and 375×812. The desktop entered from the town. The phone entered from the expert unit. Both corrected a wrong column, signed a tied example, saved the evidence across a reload, ran out of mirror tokens, recovered with an informative query, and identified the spirit. In the moon procession they received distinct results for bells and lanterns. Replaying a guest preserved the charm. The workshop compared one label, two labels and an explicit program. The suite also checked the module download against the source bytes and opened the illustrated letter and street return.
+
+The local street survey reached all 321 study doors. Six additional browser suites passed for the parcel desk, school, streets, first look, first turn and previous sugar shop. The first-look test checked that both cats, the live street, the role diagram and the first action fit before scrolling on desktop and phone.
+
+Visual review covered the lantern workshop, receipt, hero, interactive carts, and phone duel. The dark sign now uses a light text label and four distinct mask silhouettes. Instant scrolling keeps the desktop drag targets steady. The H.264 demo is 20.84 seconds at 1120×820.
+
+Research
+
+Pasupat and Liang's two ACL papers and the authors' presentation and dataset informed the contrast between a correct answer and a correct program. Stanford CS224U course slides, the SEMPRE project, Percy Liang's Stanford seminar and Google's TAPAS paper and engineering article are linked in the field letter. The local game uses a controlled grammar and seven candidate rules. The mirror probabilities apply a uniform prior over the surviving rules.
+
+Art
+
+The built-in image-generation tool supplied the original 1080×720 illustration, dist/assets/kagami-parade.webp. Generation prompt follows.
+
+Landscape 3:2 handpainted Japanese festival anime storybook, original children's game key art. Dusk at a little hillside town bridge, richly colored indigo of night and warm coral orange paper lanterns. Michi the smiling calico cat in an orange neckerchief crouches on left moving a glowing little paper lantern from a cart, Koko the gray tabby with green neckerchief holds an antique circular bronze hand mirror on right catching its reflection. Three distinct cute miniature wooden festival floats in the middle distance decorated respectively with apricot lanterns and turquoise bronze bells; a fluffy plum-colored mirror spirit with a tiny theatrical mask peeks over a float. Vibrant opaque watercolor, lively rounded cat silhouettes, confident ink contours, sumptuous warm lamplight on cats' whiskers, cozy mountains, Japanese bridge and wooden townhouses. Composition keeps both cats and the round mirror within middle 75 percent of the canvas. No writing, no letters, no numbers, no labels, no UI, no border.

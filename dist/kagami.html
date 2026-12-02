@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#303348" />
+    <title>Kagami Lantern Parade · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="kagami.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=149"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="kagami.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#stage">Skip to the parade</a>
+    <header>
+      <nav>
+        <a class="brand" href="walk.html"
+          ><img src="assets/paw.png" alt="" /> Miko Town</a
+        ><a data-study-return href="school.html#unit/route-03"
+          >Grounded answers course</a
+        ><a href="konpeito.html#shop">Sugar shop</a>
+      </nav>
+      <script>
+        if (new URLSearchParams(location.search).get("study") === "route-13") {
+          const link = document.querySelector("[data-study-return]");
+          link.href = "school.html#unit/route-13";
+          link.textContent = "Learning systems course";
+        }
+      </script>
+    </header>
+    <main id="bridge">
+      <section class="hero">
+        <div>
+          <p class="over">Lantern festival · Semantic parsing</p>
+          <h1>Kagami Lantern Parade</h1>
+          <p class="lead">
+            Koko asks who carried the most lanterns. Aoi leads the parade and
+            carries five. Did Michi count the lanterns, or just name the first
+            cat?
+          </p>
+          <p>
+            <strong>You’ll learn</strong> to turn a question into a program,
+            change the parade to test its meaning, and teach an agent from the
+            answers.
+          </p>
+          <a class="primary" href="#stage">Light the first float ↓</a>
+        </div>
+        <img
+          src="assets/kagami-parade.webp"
+          alt="Koko holds up a bronze mirror while Michi moves a paper lantern between three festival carts on a village bridge."
+          width="1080"
+          height="720"
+        />
+      </section>
+      <section id="stage" aria-labelledby="title">
+        <div class="night">
+          <div class="bar">
+            <p class="over" id="floor">Act one</p>
+            <span id="score">Parade rehearsal</span>
+          </div>
+          <h2 id="title" tabindex="-1">Give the words a job</h2>
+          <p id="task">
+            Read the lantern column and find the highest count. Koko wants every
+            cat tied at the top.
+          </p>
+          <div id="scene"></div>
+        </div>
+        <div id="desk">
+          <div id="action"></div>
+          <div id="message" role="status" aria-live="polite"></div>
+          <div id="journey"></div>
+        </div>
+      </section>
+      <section class="sheet">
+        <h2>Follow Koko’s question</h2>
+        <ol class="flow">
+          <li><b>Words</b>“Who carried the most lanterns?”</li>
+          <li><b>Program</b>Read the lantern counts and find the largest.</li>
+          <li><b>Execution</b>Five, two, four. Five belongs to Aoi.</li>
+          <li>
+            <b>New evidence</b>Move one lantern from Aoi to Mugi. Now Aoi and
+            Rin share first place.
+          </li>
+        </ol>
+        <p>
+          The answer a program produces on a particular table is called its
+          <b>denotation</b>. A training example can give the answer without
+          revealing which program produced it. In this game, the agent learns by
+          ruling out word mappings and shortcuts that disagree with your signed
+          examples.
+        </p>
+      </section>
+      <section class="sheet">
+        <h2>Take the mirror home</h2>
+        <p>
+          <a href="field-note-149.html">Read the illustrated field letter</a> ·
+          <a href="https://aclanthology.org/P16-1003/"
+            >Read the counterfactual-table paper</a
+          >
+          ·
+          <a
+            href="https://web.stanford.edu/class/cs224u/2014/slides/cs224u-2014-lec11-complearning.pdf"
+            >Study semantic parsing at Stanford</a
+          >
+        </p>
+        <p>
+          <a download href="examples/kagami.mjs"
+            >Download the runnable learner</a
+          >
+          · <a href="school.html#roadmap">See the full learning journey</a>
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

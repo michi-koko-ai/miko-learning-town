@@ -498,5 +498,9 @@
   "konpeito.html": {
     "problem": "A plausible guess leaves a guest without sugar stars. A program can also run successfully while buying too few bags.",
     "transfer": "A fulfillment assistant can calculate shipping boxes from confirmed item counts, check capacity on another order and ask for a missing quantity before quoting."
+  },
+  "kagami.html": {
+    "problem": "Aoi is first in line and carries the most lanterns and bells. Naming Aoi once leaves several explanations.",
+    "transfer": "A table assistant can change a test table to check whether a generated query ranked by returns or revenue, and ask the user when the intended measure is missing."
   }
 }

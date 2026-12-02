@@ -5480,6 +5480,8 @@ const TownTrail = (() => {
       ['Evaluation', 'Harnesses'], 'suriban.html#shop', () => raw('miko-suriban-v1')?.earned === true);
     add('Koko’s Potting Bench', 'Design the environment, read its sensors and test what an agent changes', 'Bell Bakery', 0,
       ['Foundations', 'Evaluation'], 'potting.html#bench', () => raw('miko-potting-bench-v1')?.earned === true);
+    add('Kagami Lantern Parade', 'Teach executable meanings with counterfactual tables and tied answers', 'Bell Bakery', 0,
+      ['Foundations', 'Evaluation'], 'kagami.html#bridge', () => raw('miko-kagami-v1')?.badge === true);
     add('Konpeitō Counting House', 'Program-aided reasoning, typed instructions and test orders', 'Bell Bakery', 0,
       ['Foundations', 'Harnesses'], 'konpeito.html#shop', () => raw('miko-konpeito-v1')?.badge === true);
     add('Terakoya Chalk House', 'Model, harness, tool and runtime in an adaptive case game', 'Bell Bakery', 0,

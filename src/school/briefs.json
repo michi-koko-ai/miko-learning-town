@@ -2930,5 +2930,15 @@
     "mechanism": "A harness checks the tile types. An interpreter computes from ticket values. Pack the trays, vary the guest count, and ask for any missing input.",
     "example": "Five guests need fifteen stars. Two in the pantry leave thirteen to buy. Three five-star bags cover the order and leave two spare stars.",
     "transfer": "A fulfillment assistant can calculate shipping boxes from confirmed item counts, check capacity on another order and ask for a missing quantity before quoting."
+  },
+  "kagami.html#bridge": {
+    "name": "Kagami Lantern Parade",
+    "area": "Bell Bakery",
+    "level": 0,
+    "goal": "Turn a question into an executable meaning and use a changed roster to distinguish competing explanations.",
+    "problem": "Aoi is first in line and carries the most lanterns and bells. Naming Aoi once leaves several explanations.",
+    "mechanism": "Run candidate programs, move a lantern, label the new winners and keep only programs consistent with both examples.",
+    "example": "Five, two and four lanterns become four, three and four. Aoi and Rin now tie while the first-float shortcut still says only Aoi.",
+    "transfer": "A table assistant can change a test table to check whether a generated query ranked by returns or revenue, and ask the user when the intended measure is missing."
   }
 }

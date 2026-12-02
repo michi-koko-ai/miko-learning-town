@@ -1,0 +1,9 @@
+{
+ "example":"Aoi leads in lanterns, bells and row position. What single change can show which of these a parade agent used?",
+ "stages":[
+  {"label":"Compile the question","detail":"Most and lanterns compile to ARGMAX(lanterns). The roster has five, two and four lanterns. The returned name is Aoi."},
+  {"label":"Identify the ambiguity","detail":"Reading the bell column also returns Aoi. So do picking the first float and always naming Aoi. One answer leaves four possible rules."},
+  {"label":"Change the world","detail":"Pass one lantern from Aoi to Mugi. The lantern counts become four, three and four. The intended answer now contains both Aoi and Rin. Only one of the four programs returns this set."},
+  {"label":"Use the learned mapping","detail":"On the moon roster, ask about the fewest bells. Mugi and Rin have two each. If the guest omits the decoration, ask them for the missing column before dispatch."}
+ ]
+}

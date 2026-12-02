@@ -2639,6 +2639,36 @@
       "type": "author interview",
       "url": "https://www.youtube.com/watch?v=QQLI0cAR0Ds",
       "learn": "Hear two PAL coauthors discuss arithmetic tasks and evaluating generated programs."
+    },
+    "kagami_worlds": {
+      "title": "Pasupat and Liang · Inferring Logical Forms From Denotations",
+      "type": "paper",
+      "url": "https://aclanthology.org/P16-1003/",
+      "learn": "Compare the programs that match an original answer with those that survive changed tables."
+    },
+    "kagami_tables": {
+      "title": "Pasupat and Liang · Compositional Semantic Parsing on Semi-Structured Tables",
+      "type": "paper",
+      "url": "https://aclanthology.org/P15-1142/",
+      "learn": "Trace a question into operations over an unfamiliar table."
+    },
+    "kagami_class": {
+      "title": "Stanford CS224U · Learning compositional semantic theories",
+      "type": "course slides",
+      "url": "https://web.stanford.edu/class/cs224u/2014/slides/cs224u-2014-lec11-complearning.pdf",
+      "learn": "Compare receiving an executable form with receiving only its answer."
+    },
+    "kagami_talk": {
+      "title": "Percy Liang · Semantic Parsing for Natural Language Interfaces",
+      "type": "university seminar",
+      "url": "https://www.youtube.com/watch?v=wPVCmzjs3Ig",
+      "learn": "Follow the challenges of representing meaning and gathering training signals."
+    },
+    "kagami_tapas": {
+      "title": "Google Research · Using Neural Networks to Find Answers in Tables",
+      "type": "engineering post",
+      "url": "https://research.google/blog/using-neural-networks-to-find-answers-in-tables/",
+      "learn": "Compare selecting cells and aggregating them with enumerating programs."
     }
   },
   "units": [
@@ -3022,7 +3052,10 @@
         "mmr_video",
         "bento_situated",
         "bento_unanswerable",
-        "bento_qa_talk"
+        "bento_qa_talk",
+        "kagami_tables",
+        "kagami_class",
+        "kagami_tapas"
       ],
       "reading": {
         "source": "anthropic_context",
@@ -3032,6 +3065,10 @@
         {
           "url": "washi.html#archive",
           "title": "Repair the torn notices at Washi Ferry Archive"
+        },
+        {
+          "url": "kagami.html#bridge",
+          "title": "Teach a parade agent to answer from a roster"
         },
         {
           "url": "kanzashi.html#atelier",
@@ -4623,12 +4660,19 @@
         "tsubame_paper",
         "tsubame_course",
         "tsubame_talk",
-        "tsubame_recording"
+        "tsubame_recording",
+        "kagami_worlds",
+        "kagami_class",
+        "kagami_talk"
       ],
       "labs": [
         {
           "url": "cascade.html#shop",
           "title": "Tune a candy fork and print a measured SmolLM2 tool argument at Konpeito Cascade"
+        },
+        {
+          "url": "kagami.html#bridge",
+          "title": "Select counterfactual tables with a two-token annotation budget"
         },
         {
           "url": "ink.html#book",
