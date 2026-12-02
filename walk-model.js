@@ -70,6 +70,7 @@ const WalkTown = (() => {
     'dream.html#ledger/1': 'Sharing private notes',
     'dream.html#ledger/2': 'Updating shared facts',
     'dream.html#suitcase/1': 'Compaction handoffs',
+    'orchard.html#carts': 'Multi-agent credit assignment',
     'dream.html#suitcase/2': 'Recovering source pointers',
     'signal.html#eras': 'Protocol negotiation',
     'signal.html#catalogs': 'Capability discovery',

@@ -1,0 +1,293 @@
+.cart-festival {
+  --ink: #302b3e;
+  --pine: #245446;
+  --cream: #fff9e9;
+  --gold: #f5d88d;
+  --edge: #c5b28c;
+  background: #f3e8d3;
+  border-radius: 16px;
+  color: var(--ink);
+  padding: clamp(0.75rem, 2.5vw, 2rem);
+  line-height: 1.5;
+  max-width: 1100px;
+  margin: auto;
+  box-shadow: 0 5px 0 #463545;
+}
+.cart-festival h1,
+.cart-festival h2,
+.cart-festival h3 {
+  font-family: Georgia, serif;
+  line-height: 1.12;
+  color: #342a42;
+  margin: 0.35rem 0;
+}
+.cart-festival h1 {
+  font-size: clamp(2rem, 5vw, 3.7rem);
+  letter-spacing: -0.04em;
+}
+.cart-festival h2 {
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+.cart-festival p {
+  margin: 0.38rem 0;
+}
+.cart-kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #783a36;
+}
+.cart-body {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(15rem, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+  align-items: start;
+}
+.cart-play,
+.cart-side,
+#cart-judge,
+.cart-how {
+  background: var(--cream);
+  border: 1px solid var(--edge);
+  border-radius: 0.75rem;
+  padding: clamp(0.75rem, 1.5vw, 1.2rem);
+}
+#cart-scene {
+  aspect-ratio: 1.9;
+  background: #b0aaa7 url(assets/festival-carts.webp) center/cover;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 0.65rem;
+  border: 1px solid #9c806f;
+  margin: 0.8rem 0;
+}
+.cart-banner {
+  position: absolute;
+  left: 50%;
+  top: 0.4rem;
+  transform: translateX(-50%);
+  font-size: 0.83rem;
+  background: #332e45ed;
+  border: 1px solid #eacf93;
+  color: #fff8e6;
+  padding: 0.3rem 0.65rem;
+  border-radius: 1.5rem;
+  white-space: nowrap;
+}
+#cart-scene .orchard-cat {
+  width: clamp(2.15rem, 6vw, 4.6rem);
+  transition:
+    left 0.38s ease-out,
+    top 0.38s ease-out;
+}
+#cart-docks {
+  position: absolute;
+  bottom: 0.3rem;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  z-index: 3;
+}
+.cart-festival button,
+.cart-festival .cart-actions button {
+  font: inherit;
+  font-weight: 680;
+  font-size: 0.93rem;
+  min-height: 2.7rem;
+  cursor: pointer;
+  color: #263830;
+  border: 1px solid #918065;
+  border-radius: 0.45rem;
+  background: #fff1ce;
+  padding: 0.4rem 0.75rem;
+}
+.cart-festival button:disabled {
+  cursor: default;
+  color: #4f4944;
+  background: #f2e8cb;
+}
+.cart-festival button:hover:enabled {
+  background: #ffe4a5;
+}
+.cart-festival button[aria-pressed="true"],
+.cart-festival button[data-cart="ring"],
+.cart-festival button[data-cart="next"] {
+  color: #fff8e6;
+  background: var(--pine);
+}
+.cart-festival button[aria-pressed="true"]:hover,
+.cart-festival button[data-cart="ring"]:hover,
+.cart-festival button[data-cart="next"]:hover {
+  background: #193f36;
+}
+#cart-docks button {
+  min-width: 22%;
+  min-height: 2.15rem;
+  background: #fff4deef;
+  padding: 0.18rem 0.43rem;
+  font-size: 0.84rem;
+}
+.cart-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin: 0.45rem 0;
+}
+.cart-actions span {
+  font-size: 0.88rem;
+}
+.cart-festival button:focus-visible,
+.cart-festival a:focus-visible,
+.cart-festival summary:focus-visible {
+  outline: 3px solid #ac462c;
+  outline-offset: 2px;
+}
+#cart-say {
+  padding: 0.55rem 0.75rem;
+  background: #deeadb;
+  border-left: 4px solid #47745b;
+  border-radius: 0.25rem;
+  color: #263f35;
+}
+.cart-side ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.cart-side li {
+  border-left: 3px solid #9e8aac;
+  padding: 0.4rem 0.65rem;
+  background: #f0eaf3;
+  margin: 0.4rem 0;
+}
+.cart-side li.actual {
+  border-color: #a87330;
+  background: #faebc8;
+}
+.cart-side li span,
+.cart-side small {
+  display: block;
+}
+.cart-side small {
+  font-size: 0.87rem;
+}
+.cart-side h3 {
+  margin-top: 1rem;
+}
+.ribbon-bag {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+  color: #372d37;
+}
+.ribbon-bag span {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
+  font-size: 0.74rem;
+  padding: 0.45rem 0.15rem 1rem;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+  background: #efc8b7;
+}
+.ribbon-bag b {
+  font:
+    700 1.2rem/1.65 Georgia,
+    serif;
+}
+.ribbon-bag .r-moon {
+  background: #d7d2ee;
+}
+.ribbon-bag .r-rest {
+  background: #d5e5cc;
+}
+#cart-judge,
+.cart-how {
+  margin-top: 0.85rem;
+}
+#cart-judge[hidden] {
+  display: none;
+}
+.cart-how summary {
+  cursor: pointer;
+  font-weight: 780;
+}
+.cart-how ol {
+  padding-left: 1.4rem;
+}
+.cart-how li {
+  margin: 0.35rem 0;
+}
+.cart-festival footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0.6rem;
+  background: transparent;
+  color: var(--ink);
+}
+.cart-festival footer a,
+.cart-how a {
+  color: #285341;
+}
+@media (max-width: 760px) {
+  .cart-body {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+  .cart-banner {
+    font-size: 0.75rem;
+  }
+  .cart-side {
+    padding: 0.8rem;
+  }
+  .cart-intro p {
+    font-size: 0.96rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cart-scene .orchard-cat {
+    transition: none;
+  }
+}
+
+.cart-tanuki {
+  float: right;
+  width: clamp(2.8rem, 8vw, 5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin: 0 0 0.35rem 0.5rem;
+}
+.cart-train {
+  border-top: 2px dashed var(--edge);
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+}
+.cart-chances {
+  max-width: 30rem;
+}
+.cart-chances > div {
+  display: grid;
+  grid-template-columns: 5rem 1fr 3.5rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cart-chances meter {
+  width: 100%;
+}
+.cart-train button {
+  margin: 0.2rem 0.3rem 0.2rem 0;
+}
+.cart-train details {
+  margin-top: 0.4rem;
+}
+.cart-train summary {
+  cursor: pointer;
+  font-weight: 680;
+}
