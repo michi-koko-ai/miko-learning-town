@@ -2147,6 +2147,24 @@
       "type": "engineering blog",
       "url": "https://www.anyscale.com/blog/how-we-scaled-ray-from-batch-inference-to-10000-node-training-clusters",
       "learn": "Trace where group placement and later task dispatch need different coordination at scale."
+    },
+    "postmark_checklist": {
+      "title": "CheckList · Behavioral testing of NLP models",
+      "type": "research paper",
+      "url": "https://aclanthology.org/2020.acl-main.442/",
+      "learn": "Compare a simple functionality test with an invariance test. Vary one irrelevant input and state which output property must hold."
+    },
+    "postmark_talk": {
+      "title": "CheckList · ACL conference presentation",
+      "type": "recorded talk",
+      "url": "https://slideslive.com/38929272",
+      "learn": "Watch the authors turn a capability into test cases. Design a name-change test for the lantern shop’s final reservation count."
+    },
+    "postmark_butler": {
+      "title": "Andrew Butler · Testing and transfer of learning",
+      "type": "learning science paper",
+      "url": "https://doi.org/10.1037/a0019902",
+      "learn": "Examine how delayed transfer was measured with new questions. Write a second ticket that changes which action an agent should take."
     }
   },
   "units": [
@@ -2240,7 +2258,8 @@
         "mist_output",
         "tea_openai_fn",
         "shiori_observe",
-        "kamen_course"
+        "kamen_course",
+        "postmark_butler"
       ],
       "labs": [
         {
@@ -2328,7 +2347,11 @@
         "title": "Carry a bun through town and revise the delivery plan",
         "url": "walk.html?lesson=bun-run"
       },
-      "registerPractice": "shiori.html?from=first"
+      "registerPractice": "shiori.html?from=first",
+      "postmark": {
+        "url": "journey.html#passport/register",
+        "title": "Decide when the lunchbox search can stop"
+      }
     },
     {
       "id": "route-02",
@@ -2897,7 +2920,11 @@
         "post.html#tray",
         "post.html#notices",
         "vector.html#clock"
-      ]
+      ],
+      "postmark": {
+        "url": "journey.html#passport/pocket",
+        "title": "Choose which orders can read Koko’s pier preference"
+      }
     },
     {
       "id": "route-06",
@@ -3095,7 +3122,9 @@
         "moonclock_k6",
         "asagao_paper",
         "asagao_pin",
-        "kamen_auction"
+        "kamen_auction",
+        "postmark_checklist",
+        "postmark_talk"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -3603,7 +3632,11 @@
         "koi.html#kiln",
         "koi.html#dragon",
         "lake.html#eclipse"
-      ]
+      ],
+      "postmark": {
+        "url": "journey.html#passport/receipt",
+        "title": "Recover an old lantern order or accept a new one"
+      }
     },
     {
       "id": "route-11",
@@ -3806,7 +3839,9 @@
         "stencil_aip",
         "stencil_paper",
         "shiori_pi",
-        "shiori_claude"
+        "shiori_claude",
+        "postmark_checklist",
+        "postmark_talk"
       ],
       "labs": [
         {
@@ -3838,7 +3873,11 @@
         "cinema.html#twins"
       ],
       "harnessPractice": true,
-      "registerPractice": "shiori.html?from=coding"
+      "registerPractice": "shiori.html?from=coding",
+      "postmark": {
+        "url": "journey.html#passport/ink",
+        "title": "Grade two releases using the booking ledger"
+      }
     },
     {
       "id": "route-13",

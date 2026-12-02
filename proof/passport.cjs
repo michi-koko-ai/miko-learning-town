@@ -16,6 +16,10 @@ const solutions = [
   [1, 5, 6],
   [2, 37.5, 40],
   [0, 6, 8],
+  [[0, 1], 1, 0],
+  [[0, 1], 0, 2],
+  [[0, 1], 0, 1],
+  [[1, 0], 1, 0],
 ];
 const pass = (line) => {
   results.push('PASS ' + line);
@@ -93,9 +97,16 @@ const pass = (line) => {
       for (let i = 0; i < solutions.length; i++) {
         if (i % 3 === 0 && (day || i > 0)) await mail('start').click();
         const [answer, v0, v1] = solutions[i];
-        await p.locator('[data-choice="' + answer + '"]').click();
-        await p.locator('#mail-value').fill(String(day ? v1 : v0));
-        await p.locator('#mail-value').press('Enter');
+        const action = Array.isArray(answer) ? answer[day] : answer;
+        await p.locator('[data-choice="' + action + '"]').click();
+        const number = String(day ? v1 : v0);
+        if (Array.isArray(answer)) {
+          await p.locator('[name="post-count"][value="' + number + '"]').check();
+          await p.locator('#mail-form button').click();
+        } else {
+          await p.locator('#mail-value').fill(number);
+          await p.locator('#mail-value').press('Enter');
+        }
         await has(p, '.return-note', 'Stamped answer');
         await pause();
         if (!day && i === 0) {
@@ -110,7 +121,7 @@ const pass = (line) => {
       });
     }
     pass(
-      'Played all sixteen transfer scenarios across two local dates including a daylight-saving transition. A wrong answer exposed the correction, a draft survived reload, and each delivered card earned a single recorded visit.',
+      'Played all twenty-four transfer scenarios across two local dates including a daylight-saving transition. A wrong answer exposed the correction, a draft survived reload, and each delivered card earned a single recorded visit.',
     );
     await p.locator('#share summary').click();
     const dl = p.waitForEvent('download');
@@ -121,7 +132,7 @@ const pass = (line) => {
     await download.saveAs(dest);
     const contents = fs.readFileSync(dest, 'utf8');
     assert.ok(contents.includes('1 of ' + total + ' game destinations'));
-    assert.ok(contents.includes('8 of 8 recall topics practiced'));
+    assert.ok(contents.includes('12 of 12 recall topics practiced'));
     assert.ok(contents.includes('Parcel Patchboard'));
     pass(
       'The downloadable postcard reports actual game completion, levels and practiced topics. Recall postmarks leave the destination count intact.',

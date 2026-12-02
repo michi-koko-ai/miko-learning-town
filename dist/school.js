@@ -386,6 +386,7 @@
           '</ol><div class="assessment"><b>Prove you understand</b><p>' +
           esc(u.mastery) +
           '</p>' +
+          (u.postmark ? '<a class="subcta" href="' + esc(u.postmark.url) + '">Twin Postmarks · ' + esc(u.postmark.title) + ' →</a> ' : '') +
           (u.registerPractice ? '<a class="subcta" href="' + esc(u.registerPractice) + '">Read a case with Shiori and decide when the agent can answer →</a> ' : '') +
           (u.harnessPractice ? '<a class="subcta" href="#harness-window">Repair the clockwork till with three harness lenses →</a> ' : '') +
           (u.streetPractice ? '<a class="subcta" href="' + esc(u.streetPractice.url) + '">' + esc(u.streetPractice.title) + ' →</a> ' : '') +

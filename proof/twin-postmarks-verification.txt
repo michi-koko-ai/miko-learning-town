@@ -1,0 +1,14 @@
+Episode 133 · Twin Postmarks
+
+Learning goal
+Use a returned observation to choose an agent’s next move, scope a memory, recover an external effect, and assess a behavioral test. The opening describes the learning problem, the four agent components and the lunchbox goal. Four paired shifts add eight tickets to the daily passport and can also be played on demand.
+
+Local checks
+- python3 build.py and python3 proof/quality.py passed. 24 founding quests, 58 rounds, six districts, six mechanics, embedded curriculum, local assets and article links.
+- proof/first-look.cjs passed at 1120 and 375 pixels. The town, two walking cats, four tappable component definitions and first workbench entry fit the initial screen. The no-JavaScript worked example passed.
+- proof/school.cjs passed the first-agent build, persisted recovery, four tiers, 13 units, all 78 core stops and each unit’s external first reading. The library contains 342 distinct source URLs.
+- proof/streets.cjs passed three crossing games and six monster floors, street return, reward and saved progress. All 306 existing lesson doors were separately opened to check their examples, unit links and return tickets.
+- proof/twin-postmarks.cjs passed at 1100 and 375 pixels. Each of the eight tickets accepted its distinct action/count combination. Wrong stamps showed their simulated consequences. All four seals survived reload and the in-progress daily answer stayed intact. Each of the four curriculum links opened the correct exercise.
+- proof/passport.cjs passed all 24 daily cases on two local dates around daylight-saving time. Draft answers, correction grades, the downloadable passport and phone play passed.
+- The expert bench ran all eight combinations of reply loss and retry policy. With loss for both guests and fresh keys the two stored counts were 2 and 2. Equality passed and one-per-order failed. With original keys both guests received one lantern. The browser download matched the local executable byte for byte. The agent decisions and ledgers in this game are deterministic simulations.
+- Eight gameplay screenshots and a 37-second H.264 walkthrough are in this directory. All browser runs reported zero first-party page or HTTP errors.

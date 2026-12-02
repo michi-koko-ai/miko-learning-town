@@ -1,0 +1,21 @@
+{
+  "example": "The lantern shop replies “Booked!” on both trials. Can Koko stamp the candidate as passing?",
+  "stages": [
+    {
+      "label": "Freeze the task",
+      "detail": "Each guest orders one lantern from a fresh ledger. The supported names are ordinary labels in this fixture."
+    },
+    {
+      "label": "Rename the guest",
+      "detail": "Yuki becomes Sora. The requested quantity and the expected booking count stay at one."
+    },
+    {
+      "label": "Read the ledger",
+      "detail": "The first candidate writes two rows for Sora. Both replies sounded successful, but one extra reservation fails the paired test."
+    },
+    {
+      "label": "Try the repair",
+      "detail": "The repair reuses the operation key during the retry. Sora gets one reservation and the same pair passes."
+    }
+  ]
+}
