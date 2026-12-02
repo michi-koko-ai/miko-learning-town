@@ -220,6 +220,7 @@ const WalkTown = (() => {
     'hoshipost.html#office': 'Runtime message receipts',
     'hoshi.html#grove': 'When should an agent act on a future intention?',
     'cranegate.html#loft': 'What if the world changes before the agent acts?',
+    'potting.html#bench': 'Can Michi sense which plant needs a drink?',
     'omoide.html#inn': 'Does one rainy breakfast change a guest’s usual tea?',
     'suzune.html#counter': 'Which shelves should an uncertain agent keep?',
     'umbrella.html#stand': 'When an agent should ask its user a question',

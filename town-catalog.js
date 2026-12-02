@@ -5468,6 +5468,8 @@ const TownTrail = (() => {
       ['Harnesses', 'Evaluation'], 'ink.html#book', () => raw('miko-ink-dungeon-v1/stamp/book') === true);
     add('Forget-Me-Not Paper Shrine', 'Scoped forgetting, summary provenance and delayed memory writes', 'Forget-Me-Not Paper Shrine', 2,
       ['Memory', 'Harnesses'], 'shrine.html#shrine', () => raw('miko-shrine-v1/stamp/shrine') === true);
+    add('Koko’s Potting Bench', 'Design the environment, read its sensors and test what an agent changes', 'Bell Bakery', 0,
+      ['Foundations', 'Evaluation'], 'potting.html#bench', () => raw('miko-potting-bench-v1')?.earned === true);
     add('Omoide Tea Inn', 'Choose among working, episodic, semantic and procedural memory', 'Rulebook Ryokan', 1,
       ['Memory', 'Evaluation'], 'omoide.html#inn', () => raw('miko-omoide-v1')?.earned === true);
     add('Rulebook Ryokan', 'Project instructions in Codex, Pi and Claude Code', 'Rulebook Ryokan', 1,

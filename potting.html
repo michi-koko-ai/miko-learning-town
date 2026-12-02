@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#214b43" />
+    <title>Koko’s Potting Bench · Miko Learning Town</title>
+    <meta
+      name="description"
+      content="Build an agent’s world before choosing its model. Read a soil sensor, tend two morning-glory pots and catch a faulty clip with Michi and Koko."
+    />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="potting.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=136"></script>
+    <script defer src="school-brief.js?v=130b"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="potting.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#game">Skip to the beds</a>
+    <header>
+      <nav>
+        <a href="walk.html">🐾 Bakery Lane</a
+        ><a data-study-return href="school.html#unit/route-01"
+          >First agent course</a
+        ><a href="field-note-136.html">Field letter</a>
+      </nav>
+    </header>
+    <main id="bench">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">Bakery Lane · The nursery</p>
+          <h1>Koko’s Potting Bench</h1>
+          <p>
+            <strong>Can Michi water only the plants that need it?</strong> A
+            plum pot and a moon pot sit on the sill. Their soil is hidden. One
+            might already be damp. Watering it again would soak the roots.
+          </p>
+          <p>
+            <b>You’ll learn</b> to design an agent’s task. Give it a way to
+            sense the world, an action that changes it and a result you can
+            check.
+          </p>
+          <a href="#game" class="button">Tend the seedlings ↓</a>
+        </div>
+        <img
+          src="assets/asagao-nursery.webp"
+          width="1080"
+          height="720"
+          alt="Michi tending morning glories beside two glazed pots at Koko’s nursery."
+        />
+      </section>
+      <section id="game" class="game">
+        <div class="canopy"></div>
+        <div class="game-inner">
+          <p id="shift" class="eyebrow"></p>
+          <h2 tabindex="-1" id="mission">Michi’s first seedling</h2>
+          <p id="goal">
+            Start with one plant. A sensor reads the soil, a watering can
+            changes it and a fresh reading helps Michi decide when to stop.
+          </p>
+          <div id="scene"></div>
+          <p id="response" role="status" aria-live="polite"></p>
+          <div id="next"></div>
+          <noscript
+            >This game needs JavaScript. The garden diagram and the step-by-step
+            field letter are available below.</noscript
+          >
+        </div>
+      </section>
+      <section class="reading">
+        <h2>Draw the agent’s world</h2>
+        <ol class="diagram">
+          <li>
+            <b>Environment</b>Two pots have moisture hidden under the soil.
+          </li>
+          <li><b>Sensor</b>A clip or hand probe returns a reading.</li>
+          <li><b>Decision</b>If a pot is dry, choose the watering can.</li>
+          <li><b>Actuator</b>The can adds one measure of water. Read again.</li>
+        </ol>
+        <p>
+          <b>Performance measure</b> Count the pots that actually end damp. A
+          green clip is one piece of evidence about that outcome.
+        </p>
+        <p>
+          Carry the same drawing to a delivery agent. Its environment includes
+          the carrier’s live order records. A lookup reads a record. A booking
+          tool changes one. Check the reservation the customer asked for.
+        </p>
+        <details>
+          <summary>How this fits a language-model agent</summary>
+          <p>
+            The little garden runs an inspectable rule. In an LLM-powered
+            version, the model can propose a probe or a pour, the harness checks
+            the pot and permitted action, and the runtime records each result
+            for the next turn. Both versions need a defined task and a way to
+            judge what actually happened.
+          </p>
+          <p>
+            <a href="school.html#first-agent"
+              >Build the model-driven bakery version</a
+            >
+            ·
+            <a
+              href="https://inst.eecs.berkeley.edu/~cs188/textbook/search/agents.html"
+              >Berkeley CS 188 on task environments</a
+            >
+            ·
+            <a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf"
+              >Russell and Norvig’s agent chapter</a
+            >
+            ·
+            <a
+              href="https://gymnasium.farama.org/introduction/create_custom_env/"
+              >Gymnasium environment tutorial</a
+            >
+            ·
+            <a href="examples/potting.mjs" download
+              >Download the game’s environment and policies</a
+            >. Run <code>node potting.mjs</code> to print the eight policy
+            experiments.
+          </p>
+        </details>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>
