@@ -446,5 +446,9 @@
   "suzune.html": {
     "problem": "The lost pouch could be on Plum or Moon. Choosing the highest-scoring shelf would send Michi to Plum, but Koko’s tag says Moon.",
     "transfer": "A support routing agent can ask a focused question when several destinations qualify, then audit missed routes and human workload on a new shift."
+  },
+  "omoide.html": {
+    "problem": "Koko drank plum in a storm, usually drinks barley and asks for plum on this stay. Sending one tea for every future request would confuse three different kinds of evidence.",
+    "transfer": "A support agent can recall a prior refund, update a billing preference, and test a reusable refund policy while keeping each record’s scope and provenance."
   }
 }

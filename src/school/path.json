@@ -2201,6 +2201,54 @@
       "type": "dataset",
       "url": "https://doi.org/10.24432/C50P49",
       "learn": "Train a three-digit shelf reader, choose a cutoff on separate labeled examples, and measure how obscuring the same test images changes coverage and referral load."
+    },
+    "omoide_seminar": {
+      "title": "Ted Sumers at Sony CSL · Cognitive Architectures for Language Agents",
+      "type": "recorded talk",
+      "url": "https://www.youtube.com/watch?v=_EiTxQI60kw",
+      "learn": "Follow an action that reads internal memory and one that changes the environment. At the inn, identify which happens when Michi opens the rain diary and which happens when she serves the tea."
+    },
+    "omoide_slides": {
+      "title": "Shunyu Yao · On Formulating and Evaluating Language Agents",
+      "type": "talk slides",
+      "url": "https://ysymyth.github.io/papers/on_formulating_and_evaluating_language_agents.pdf",
+      "learn": "Sketch the memory, retrieval and decision steps for one agent turn. Trace how Koko’s current request can change a proposed breakfast."
+    },
+    "omoide_coala": {
+      "title": "Cognitive Architectures for Language Agents · Sumers et al.",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2309.02427",
+      "learn": "Trace how a language agent retrieves long-term memory into working memory. Classify a past event, a fact and a reusable procedure."
+    },
+    "omoide_langmem": {
+      "title": "LangMem · Core memory concepts",
+      "type": "framework documentation",
+      "url": "https://langchain-ai.github.io/langmem/concepts/conceptual_guide/",
+      "learn": "Compare example-based episodic recall, collections of facts and behavioral instructions. Choose what should change after a guest correction."
+    },
+    "omoide_course": {
+      "title": "DeepLearning.AI · Long-Term Agentic Memory with LangGraph",
+      "type": "online course",
+      "url": "https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph",
+      "learn": "Study the email assistant that uses semantic, episodic and procedural memory, then apply each role to one tea order."
+    },
+    "omoide_engineering": {
+      "title": "LangChain · Long-term memory SDK",
+      "type": "engineering blog",
+      "url": "https://www.langchain.com/blog/langmem-sdk-launch",
+      "learn": "Compare memory work on the request path and in the background. Decide when a new preference must be visible."
+    },
+    "omoide_claude": {
+      "title": "Anthropic · Memory tool",
+      "type": "provider documentation",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+      "learn": "Trace a model’s request to read or change a memory file. Identify the client that owns persistence and access scope."
+    },
+    "omoide_sessions": {
+      "title": "OpenAI Agents SDK · Sessions",
+      "type": "SDK guide",
+      "url": "https://openai.github.io/openai-agents-python/sessions/",
+      "learn": "Follow the history of one session across runs. Decide what additional write rule could turn a guest’s new statement into a reusable profile fact."
     }
   },
   "units": [
@@ -2867,7 +2915,15 @@
         "shelf_cmu",
         "asagao_paper",
         "asagao_pin",
-        "asagao_letta"
+        "asagao_letta",
+        "omoide_coala",
+        "omoide_langmem",
+        "omoide_course",
+        "omoide_seminar",
+        "omoide_slides",
+        "omoide_engineering",
+        "omoide_claude",
+        "omoide_sessions"
       ],
       "labs": [
         {
@@ -2934,6 +2990,11 @@
         {
           "title": "Tend two retention rules in the morning-glory nursery",
           "url": "asagao.html#nursery",
+          "primary": true
+        },
+        {
+          "url": "omoide.html#inn",
+          "title": "Serve breakfast from four memory drawers at Omoide Tea Inn",
           "primary": true
         }
       ],
@@ -3174,7 +3235,8 @@
         "postmark_talk",
         "suzune_tutorial",
         "suzune_berkeley",
-        "suzune_digits"
+        "suzune_digits",
+        "omoide_coala"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -3268,6 +3330,10 @@
         {
           "url": "suzune.html#counter",
           "title": "Audit coverage and help requests on Suzune’s night shift"
+        },
+        {
+          "url": "omoide.html#inn",
+          "title": "Test a shared house procedure on practice and surprise breakfasts"
         }
       ],
       "question": "How can you tell whether a change really helped?",

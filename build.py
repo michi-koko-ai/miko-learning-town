@@ -170,6 +170,13 @@ wish_book = dict(cases=json.loads(wish_records.read_text()), recipes=wish_recipe
 shutil.copyfile(wish_script, DIST / 'examples' / wish_script.name)
 shutil.copyfile(wish_records, DIST / 'examples/tanabata-receipts.json')
 tengu_files = ('tengu-market.mjs', 'tengu-dispatch.mjs', 'play-tengu.mjs', 'check-tengu.py')
+# The downloadable native experiment and the browser load the same schema.
+shutil.copyfile(ROOT / 'examples/omoide.sql', DIST / 'examples/omoide.sql')
+with zipfile.ZipFile(DIST / 'examples/omoide-desk.zip', 'w') as archive:
+    for name in ('omoide.sql', 'omoide_lab.py'):
+        info = zipfile.ZipInfo(name, date_time=(2026, 12, 1, 0, 0, 0))
+        archive.writestr(info, (ROOT / 'examples' / name).read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+
 with zipfile.ZipFile(DIST / 'examples/yatai-lab.zip', 'w') as archive:
     sources = [ROOT / 'examples/yatai' / name for name in ('README.md', 'package.json', 'pi.mjs', 'agents_counter.py', 'check.py')]
     for source in sources + [DIST / 'yatai-runs.json']:

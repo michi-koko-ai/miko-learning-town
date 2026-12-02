@@ -1,0 +1,21 @@
+{
+  "example": "Two slips say plum. Which one can support Koko’s answer about the rainy visit?",
+  "stages": [
+    {
+      "label": "Read the goal",
+      "detail": "Koko asks about a past event during stay K08. Her usual tea or current request would answer a different question."
+    },
+    {
+      "label": "Find the episode",
+      "detail": "Read the rainy-day record scoped to Koko and visit K08. It says she drank plum after the barley kettle emptied."
+    },
+    {
+      "label": "Work this turn",
+      "detail": "Place that retrieved observation and its source in the current working context."
+    },
+    {
+      "label": "Reply and cite",
+      "detail": "Michi answers plum and cites K08. The guest book still says barley until Koko explicitly changes her usual."
+    }
+  ]
+}

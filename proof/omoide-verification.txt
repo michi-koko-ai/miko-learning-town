@@ -1,0 +1,13 @@
+Episode 135 · Omoide Tea Inn
+
+A player has to answer three different questions about the same guest. Two pieces of evidence say “plum”. The source establishes which question each record can answer. The final shift asks the learner to keep the dated events, change a standing fact and execute a tested procedure on a new order.
+
+Runtime
+The browser uses the bundled SQLite WebAssembly build. Native Python uses sqlite3. Both execute examples/omoide.sql. The planner and tests are deterministic. The browser reconstructs its in-memory database from the device’s accepted moves. The downloadable native lab closes and reopens an on-disk database.
+
+Validated locally
+- python3 build.py, python3 proof/quality.py, Ruff, JavaScript syntax checks and git diff --check passed.
+- python3 proof/omoide-engine.py verified four candidate recipes on six dated tickets, 256 generated guest/request/stock decisions, guest-scoped facts, expiring working memory, frozen historical evaluations and byte-identical source in the downloadable kit. K08 stayed plum, K22 stayed barley and Koko’s amended usual was sencha. The next breakfast with plum and barley in stock yielded “ask”.
+- proof/omoide.cjs played on 1120×860 desktop and 375×812 touch. It recovered from a failed schema fetch, dragged and filed slips, rejected a correct cup with an incorrect citation, used keyboard input, read SQL bindings, resumed play in a second tab and reloaded the desk. Each practice recipe had to agree with the native receipts. The final charm survived replay, checked-out context disappeared, and both course entrance and street return worked.
+- The 19.84-second H.264 gameplay recording is 1120×860. Seven desktop and seven phone screenshots show arrival, drawers, a cited lookup, delivery inspection, tests, profile amendment and free play.
+- proof/first-look.cjs checked the new-player view and four component definitions at both sizes, all eight parcel decisions and the no-JavaScript worked example. proof/school.cjs checked 13 units, 78 core stops, first readings, practice questions, source shelf and active-unit return. proof/streets.cjs crossed all three bridges, earned the first bakery stamp and completed all six monster floors. A browser traversal verified all 308 exact lesson doors, study links, examples and street returns.
