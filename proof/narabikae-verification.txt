@@ -14,3 +14,6 @@ The engine check verified candidate masses and IDs, 24 practice letter choices, 
 
 Art
 Two original ImageGen illustrations show Michi and Koko at a Japanese ferry counter and three station spirits. The proportions are retained in dist/assets/narabikae-windows.webp and dist/assets/narabikae-spirits.webp.
+
+Public play
+GitHub Pages built ed64ea76a108c381d83e720675c1100860c24826 from the tested site tree. All 24 changed published files matched their local bytes. All 40 public browser suites passed on the first run, including the new 1120px keyboard and 375px touch playthroughs, the 320px startup and fallback checks, the normal town entrance, and all 351 lesson destinations.
