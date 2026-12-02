@@ -88,7 +88,7 @@
       }
     } catch {}
     const exploring = scene.grade > 0 || scene.block > 1 || location.hash.startsWith('#at/');
-    const readingParcel = new URLSearchParams(location.search).get('lesson') === 'parcel-case';
+    const readingParcel = ['parcel-case', 'parcel-desk'].includes(new URLSearchParams(location.search).get('lesson'));
     const compact = exploring || (graduate && !readingParcel);
     panel.classList.toggle('visiting', compact);
     let next = panel.querySelector('.school-resume');
