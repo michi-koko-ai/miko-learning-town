@@ -66,6 +66,7 @@ async function play(browser, phone) {
     await text("#order-goal", "Can Koko buy a plum bun with 2 coins?");
     await text('[data-role="tool"]', "unknown");
     assert.equal(await page.locator(".flow li").count(), 5);
+    await page.locator(".illustration img").evaluate((img) => img.decode());
     assert.ok(
       await page
         .locator(".illustration img")

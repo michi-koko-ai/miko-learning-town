@@ -1,0 +1,14 @@
+Bunko Canal Bookboats and the bakery opening · December 2, 2026
+
+A first-time player enters Bakery Lane with both cats and the first learning goal. At the bakery the visitor can change one fact and watch the same lookup lead to an affordable bun, a budget question or an invitation to try another shop. The preview uses the same model proposal, controlled tool dispatch, saved observation and final decision as the game. The decisions are scripted.
+
+Local acceptance
+Fresh desktop (1120px, keyboard) and phone (375px, touch) journeys played from the normal town URL through the bakery preview, first walk and bookboat. Both deliberately obtained a stale page before copying it, demonstrated a backward read, resumed a different clerk’s case across reload, and tried separate books and threads. Each repaired both dock dependencies, checked all 24 arrival orders, earned three illustrated bookmarks, downloaded the PNG and replayed the downloaded JSON in both JavaScript and Python. Changing the recorded visible pages failed both replays. The physical door, lesson brief, memory unit, earlier game and field letter opened. The five screenshots for each viewport and the desktop H.264 film accompany this report.
+
+A 320px delayed-start test held back the game module, exercised the static diagram and then played after loading. It also checked corrupt progress, the missing recording, a session with storage disabled and a readable worked example without JavaScript. Browser automation verifies the observable steps and outcomes. Learner comprehension has not been measured with a human study.
+
+Native and independent results
+A real LangGraph 1.2.24 thread with langgraph-checkpoint-sqlite 3.1.3 ran across two Python processes for each policy. Both retained the same request and one station edit. With minimum 0 the replacement read Willow at West. With minimum 2 it recovered Maple at the station. The packaged recordings matched fresh executions on both device journeys. The separate three-store SQLite workshop exercised all four own-write and highest-read choices and a newer, unseen edit. Packet checks cover all four policies, all 24 permutations, duplicate packets and missing predecessors. The unchecked dock has four safe arrival orders and the fully checked dock has 24. The receipts and costs represent this toy’s assumptions.
+
+Build and regressions
+The static build, school Python and JavaScript examples, bookboat engine cases, Ruff, scoped Prettier and Git whitespace checks passed. The first local sweep exposed a generated bakery page missing its new preview controls and an opening that exceeded the phone’s first screen. The change now lives in the bakery template, the preview tolerates cached markup, and the shorter opening fits. The existing breakfast artwork check waits for decoding. A complete rerun passed all 46 prior browser suites, including 355 lesson doors. Both new game suites passed separately.

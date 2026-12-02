@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#294b5d" />
+    <title>Bunko Canal Bookboats · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="bunko.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=183"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="bunko.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html#at/bunko.html%23canal">‹ Bakery Lane</a>
+      <nav>
+        <a href="first-walk.html#route">First agent</a
+        ><a href="pocket-map.html">Course map</a>
+      </nav>
+    </header>
+    <main id="canal">
+      <section class="landing">
+        <div class="intro">
+          <p class="label">Bakery Lane · Memory workshop</p>
+          <h1>Bunko Canal Bookboats</h1>
+          <p>
+            Koko tells the station she’ll meet Michi at Maple Pier. Across the
+            canal, a bookboat still sends her to Willow. Both clerks read a real
+            page. Which one should her agent trust?
+          </p>
+          <p>
+            <b>You’ll learn</b> to carry a record of what an agent has written
+            or seen, then use it to catch an outdated tool result.
+          </p>
+          <a class="primary" href="#play">Open Koko’s first order ↓</a>
+        </div>
+        <div
+          class="map"
+          id="map"
+          aria-label="Canal map. Choose a dock, or use left and right arrows at a dock button."
+        >
+          <img
+            src="assets/bunko-canal.webp"
+            alt="Two floating bookshops and a station share a spring canal, linked by wooden bridges. Michi and Koko carry a book along the dock."
+          /><span id="cat" aria-hidden="true"></span>
+          <div id="ports">
+            <button disabled data-dock="west">West boat</button
+            ><button disabled data-dock="station" aria-pressed="true">
+              Station</button
+            ><button disabled data-dock="east">East boat</button>
+          </div>
+        </div>
+      </section>
+      <section id="play">
+        <div class="rooms" aria-label="Bookboat journey">
+          <button data-room="0" aria-current="step">First crossing</button
+          ><button data-room="1" disabled>Maple Tanuki</button
+          ><button data-room="2" disabled>Otter Librarian</button
+          ><button data-room="3" disabled>Moon Heron</button>
+        </div>
+        <article id="walk">
+          <div class="medal" id="portrait" aria-hidden="true"></div>
+          <p class="label" id="grade">Koko’s first errand</p>
+          <h2 id="title">Where is my pickup?</h2>
+          <p id="why">
+            Read-your-writes means Koko can see her own edit or a later one.
+            Stamp Maple, then see whether West can keep that promise.
+          </p>
+          <div class="work">
+            <div class="console">
+              <p class="label">Michi’s instructions</p>
+              <p id="hint" aria-live="polite">
+                At the station, stamp Maple as Koko’s new pier.
+              </p>
+              <fieldset disabled id="buttons">
+                <legend id="location">At the station</legend>
+                <div class="choices">
+                  <button class="primary" id="write">Stamp Maple</button
+                  ><button id="read">Read this shelf</button
+                  ><button id="copy">Deliver next page</button
+                  ><button id="forward">Forward to station</button
+                  ><button hidden id="other">Michi adds Pine</button>
+                </div>
+                <div hidden id="handoff">
+                  <label
+                    >Thread
+                    <select id="guest">
+                      <option value="koko">Koko</option>
+                      <option value="michi">Michi</option>
+                    </select></label
+                  ><label
+                    >Book
+                    <select id="book">
+                      <option value="route">Pickup pier</option>
+                      <option value="ribbon">Ribbon colour</option>
+                    </select></label
+                  >
+                  <div class="choices">
+                    <button id="pack">Pack checkpoint</button
+                    ><button id="switch-clerk">Change clerks</button
+                    ><button id="restore">Restore checkpoint</button>
+                  </div>
+                </div>
+                <label
+                  ><input type="checkbox" id="own" /> Carry my last write
+                  receipt</label
+                ><label
+                  ><input type="checkbox" id="seen" /> Keep my highest read
+                  receipt</label
+                >
+              </fieldset>
+              <div class="travel">
+                <span>Walk to</span
+                ><button data-walk="west" disabled>West boat</button
+                ><button data-walk="station" disabled>Station</button
+                ><button data-walk="east" disabled>East boat</button>
+              </div>
+              <p id="news" role="status"></p>
+              <button hidden id="next" class="primary"></button
+              ><button disabled id="reset">Restart this crossing</button>
+            </div>
+            <div class="register">
+              <p class="label">The actual shelves</p>
+              <table>
+                <caption id="caption">
+                  Pickup book · latest page on each shelf
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Dock</th>
+                    <th>Page</th>
+                    <th>Entry</th>
+                  </tr>
+                </thead>
+                <tbody id="shelves">
+                  <tr>
+                    <td>West boat</td>
+                    <td>1</td>
+                    <td>Willow</td>
+                  </tr>
+                  <tr>
+                    <td>Station</td>
+                    <td>1</td>
+                    <td>Willow</td>
+                  </tr>
+                  <tr>
+                    <td>East boat</td>
+                    <td>1</td>
+                    <td>Willow</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="bookmark">
+                <b id="bookmark">Koko’s bookmark</b>
+                <p id="minimum">Minimum page 0</p>
+                <p id="receipt">No tool receipt yet.</p>
+              </div>
+              <p id="cost"></p>
+              <details>
+                <summary>See the actions in this run</summary>
+                <ol id="journal"></ol>
+              </details>
+            </div>
+          </div>
+        </article>
+        <article id="freight" hidden>
+          <div class="medal heron" aria-hidden="true"></div>
+          <p class="label">Floor 3 · Moon Heron</p>
+          <h2>Open the moonlight freight dock</h2>
+          <p>
+            <b>Learn causal visibility.</b> A page that relies on another change
+            should become visible only after that change does.
+          </p>
+          <p>
+            The label names Maple because the route changed. The print stub
+            names the label. The plum poem is independent. Packets can arrive in
+            any order. Can you open the poem while the stub waits?
+          </p>
+          <ol class="dependencies" aria-label="Packet dependencies">
+            <li>Maple route</li>
+            <li>Pickup label</li>
+            <li>Print stub</li>
+          </ol>
+          <p class="label">Independent packet · Plum poem</p>
+          <fieldset id="wires">
+            <legend>Dock rules</legend>
+            <label
+              ><input type="checkbox" id="label-wire" /> Hold a label until its
+              route is visible.</label
+            ><label
+              ><input type="checkbox" id="stub-wire" /> Hold a stub until its
+              label is visible.</label
+            >
+          </fieldset>
+          <p id="dock-hint">
+            First, deliver the stub with both rules off. Inspect which missing
+            page it refers to.
+          </p>
+          <div class="choices" id="crates">
+            <button data-packet="stub">Deliver stub</button
+            ><button data-packet="label">Deliver label</button
+            ><button data-packet="poem">Deliver poem</button
+            ><button data-packet="route">Deliver route</button>
+          </div>
+          <div class="queues">
+            <div><small>Waiting to publish</small><b id="queue">Empty</b></div>
+            <div>
+              <small>Visible at this dock</small><b id="visible">Empty</b>
+            </div>
+          </div>
+          <p id="packet-news" role="status"></p>
+          <div class="choices">
+            <button id="clear-tape">Fresh delivery tape</button
+            ><button class="primary" id="race">
+              Try all 24 arrival orders
+            </button>
+          </div>
+          <p id="score" role="status"></p>
+          <details hidden id="race-report">
+            <summary>Inspect the arrival orders</summary>
+            <ol id="list"></ol>
+          </details>
+          <button hidden id="award">
+            Show the repaired dock to Moon Heron
+          </button>
+          <p id="award-news" role="status"></p>
+        </article>
+        <p id="gifts" aria-live="polite">Three spirit bookmarks to earn.</p>
+        <div id="collection" aria-label="Bookmark collection">
+          <span>Maple leaf</span><span>Otter’s book</span
+          ><span>Heron’s moon</span>
+        </div>
+        <button hidden id="souvenir">Download my illustrated bookmarks</button>
+        <p id="souvenir-note" role="status"></p>
+        <noscript
+          ><p>
+            Worked crossing. Both shelves begin with Willow on page 1. The
+            station records Maple on page 2. West still has page 1. A request
+            carrying minimum 2 must wait or visit another shelf. After the
+            courier delivers page 2, West can answer Maple. Enable JavaScript to
+            walk and deliver pages.
+          </p></noscript
+        >
+      </section>
+      <section>
+        <p class="label">Build the memory lookup</p>
+        <h2>What travels with Koko’s question?</h2>
+        <ol class="flow">
+          <li>
+            <b>1 · Model proposes</b>“Where should I collect my parcel?” Ask to
+            read the pickup book.
+          </li>
+          <li>
+            <b>2 · Harness checks</b>Look up Koko’s thread and book. Attach her
+            minimum acceptable revision.
+          </li>
+          <li>
+            <b>3 · Tool observes</b>West has page 1. When Koko needs page 2,
+            return pending or ask the station.
+          </li>
+          <li>
+            <b>4 · Runtime remembers</b>Keep the observed revision in Koko’s
+            case. The next clerk can resume with it.
+          </li>
+        </ol>
+        <p>
+          <b>Outside town</b> a support agent updates a pickup address and
+          immediately reopens the order. A fresh conversation alone cannot make
+          a delayed database copy catch up. The read needs a suitable
+          consistency guarantee.
+        </p>
+      </section>
+      <details id="workshop">
+        <summary>Runtime workshop · Resume a real LangGraph thread</summary>
+        <p>
+          A first Python process records Maple in the external pickup ledger. A
+          second process resumes the same thread from SQLite. The west copy
+          still has Willow. Change what the first clerk saves and inspect the
+          recorded outcomes.
+        </p>
+        <label
+          >Checkpoint contents
+          <select id="mode">
+            <option value="0">Guest request only</option>
+            <option value="1">Guest request and minimum page</option>
+          </select></label
+        >
+        <p id="native" role="status">Loading the two native runs…</p>
+        <ol id="graph-flow"></ol>
+        <p>
+          <a href="examples/bunko-graph.json" download
+            >Download the two process traces</a
+          >
+          ·
+          <a href="examples/bunko_thread.py" download
+            >Download the LangGraph program</a
+          >
+        </p>
+        <details>
+          <summary>Run it yourself</summary>
+          <pre><code>python -m pip install langgraph==1.2.24 langgraph-checkpoint-sqlite==3.1.3
+python bunko_thread.py</code></pre>
+          <p>
+            The program uses temporary databases and a scripted routing
+            decision. It runs without a model account.
+          </p>
+        </details>
+        <h3>What does a real service carry?</h3>
+        <p>
+          Cloudflare D1 can start a session with a previous opaque bookmark. The
+          client passes the bookmark back unchanged. Cosmos DB session tokens
+          are partition-bound. The toy uses visible page numbers so you can
+          reason about two books with independent histories.
+          <a href="https://developers.cloudflare.com/d1/worker-api/d1-database/"
+            >D1 Sessions API</a
+          >
+          ·
+          <a
+            href="https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-manage-consistency"
+            >Cosmos DB session tokens</a
+          >.
+        </p>
+      </details>
+      <section>
+        <h2>The bookboat reading shelf</h2>
+        <ul>
+          <li>
+            <a
+              href="https://pages.cs.wisc.edu/~remzi/Classes/739/Papers/bayou-sessions94.pdf"
+              >Terry and colleagues · Session guarantees</a
+            >
+            · Explain read-your-writes and monotonic reads using two crossings.
+          </li>
+          <li>
+            <a
+              href="https://www.cs.cmu.edu/~srini/15-849/S06/lectures/19-discon.pdf"
+              >Carnegie Mellon · Disconnected operation lecture</a
+            >
+            · Follow one session across different replicas.
+          </li>
+          <li>
+            <a href="https://blog.cloudflare.com/d1-read-replication-beta/"
+              >Cloudflare · How D1 implements global read replication</a
+            >
+            · Compare an old local read and a bookmark-aware lookup.
+          </li>
+          <li>
+            <a
+              href="https://docs.langchain.com/oss/python/langgraph/persistence"
+              >LangGraph · Persistence</a
+            >
+            · Locate the thread state resumed by the replacement clerk.
+          </li>
+          <li>
+            <a
+              href="https://www.cs.princeton.edu/~wlloyd/papers/cops-sosp11.pdf"
+              >Lloyd and colleagues · COPS</a
+            >
+            · Trace why a dependent write can wait at a remote replica.
+          </li>
+        </ul>
+        <p><a href="field-note-183.html">Read Koko’s field letter →</a></p>
+        <button id="save" disabled>Download my canal shift</button>
+        <p>
+          After the regatta, replay the shift with
+          <code>node bunko.mjs bunko-shift.json</code> using
+          <a href="examples/bunko.mjs" download>the game engine</a>.
+          <a href="examples/bunko_boats.py" download
+            >The independent SQLite workshop</a
+          >
+          runs the four bookmark rules and checks your packet tape with
+          <code>python3 bunko_boats.py bunko-shift.json</code>.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="walk.html#at/bunko.html%23canal">Return to the street</a
+      ><a href="school.html#unit/route-05">Study agent memory →</a>
+    </footer>
+  </body>
+</html>

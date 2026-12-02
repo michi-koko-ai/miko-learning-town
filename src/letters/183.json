@@ -1,0 +1,21 @@
+{
+  "example": "Koko changes Willow to Maple, but the west boat still carries yesterday’s page.",
+  "stages": [
+    {
+      "label": "Model proposes",
+      "detail": "Koko asks for the pickup pier. The planner proposes reading her order."
+    },
+    {
+      "label": "Harness attaches evidence",
+      "detail": "The clerk attaches the pickup bookmark from Koko’s thread. The minimum is page 2."
+    },
+    {
+      "label": "Tool observes",
+      "detail": "West has page 1. The station serves Maple from page 2, or the courier can bring that page to West."
+    },
+    {
+      "label": "Runtime resumes",
+      "detail": "Save the minimum beside the request. A new clerk can repeat the lookup after the previous process exits."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "carry_bookmark": false,
+    "write": {
+      "state": {
+        "request": "K17",
+        "keep": false,
+        "minimum": 0
+      },
+      "next": [
+        "visit"
+      ],
+      "primary_rows": 2,
+      "boat_rows": 1
+    },
+    "resumed": {
+      "state": {
+        "request": "K17",
+        "keep": false,
+        "minimum": 0,
+        "answer": "Willow",
+        "source": "boat"
+      },
+      "next": [],
+      "primary_rows": 2,
+      "boat_rows": 1
+    }
+  },
+  {
+    "carry_bookmark": true,
+    "write": {
+      "state": {
+        "request": "K17",
+        "keep": true,
+        "minimum": 2
+      },
+      "next": [
+        "visit"
+      ],
+      "primary_rows": 2,
+      "boat_rows": 1
+    },
+    "resumed": {
+      "state": {
+        "request": "K17",
+        "keep": true,
+        "minimum": 2,
+        "answer": "Maple",
+        "source": "station"
+      },
+      "next": [],
+      "primary_rows": 2,
+      "boat_rows": 1
+    }
+  }
+]

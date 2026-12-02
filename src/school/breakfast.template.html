@@ -7,7 +7,7 @@
     <title>Koko’s breakfast order · Miko Learning Town</title>
     <link rel="icon" href="assets/paw.png" />
     <link rel="stylesheet" href="breakfast-order.css" />
-    <script type="module" src="breakfast-order.mjs"></script>
+    <script type="module" src="breakfast-order.mjs?v=183"></script>
     <link rel="stylesheet" href="school-brief.css" />
     <script defer src="school-guides.js?v=174"></script>
     <script defer src="school-brief.js?v=142"></script>
@@ -26,20 +26,25 @@
         <h1>Koko’s breakfast order</h1>
         <p>
           <strong>You’ll learn what an AI agent is</strong> by building one that
-          can find an affordable bun on today’s tray. You have an old price and two coins. Your job is to find today’s price, then decide whether Koko can buy breakfast. <a href="#blueprint">Pack the four parts</a> · <a href="#parts">See the agent diagram ↓</a>
+          can find an affordable bun on today’s tray. An agent is a program that uses a model to pick its next action, checks what happened, and continues until it can answer or needs help. Koko has two coins. Yesterday’s menu cannot tell her what she can buy today. <a href="#blueprint">Pack the four parts</a> · <a href="#parts">See the agent diagram ↓</a>
         </p>
       </div>
       <section class="counter-intro" aria-labelledby="first-recipe">
         <h2 id="first-recipe">How will my agent find out?</h2>
         <ol class="counter-recipe" aria-label="One agent turn, in order">
-          <li><b>Model</b><span>Proposes “look up the bun.”</span></li>
-          <li><b>Harness</b><span>After the check, the harness runs the tray tool.</span></li>
-          <li><b>Tool</b><span>Reads today’s price. For example, three coins.</span></li>
-          <li><b>Runtime</b><span>Keeps that result for the next turn.</span></li>
+          <li><b>Model</b><span>A language model generates a suggestion. Here it asks to read Koko’s plum tray.</span></li>
+          <li><b>Harness</b><span>After checking the suggestion, the harness runs the tray tool. The harness is the code around the model.</span></li>
+          <li><b>Tool</b><span>A function reads today’s stock and price. Its reply becomes the next clue.</span></li>
+          <li><b>Runtime</b><span>The running program saves the clue with Koko’s order and continues the turn.</span></li>
         </ol>
+        <div class="tray-preview">
+          <label for="preview-tray">Try changing today’s plum tray</label>
+          <select id="preview-tray" disabled><option value="ready">Two buns at two coins</option><option value="dear">Two buns at three coins</option><option value="empty">Empty tray at two coins</option></select>
+          <p id="preview-turn" role="status">Read plum tray → 2 buns at 2 coins → tell Koko she can afford one.</p>
+        </div>
         <details><summary>What makes this an agent?</summary>
-          <p>Its goal is to help Koko buy breakfast. A model learns patterns from examples and can suggest a move. The surrounding program gives it instructions, tools and their results. If the bun costs three coins, the next move might be to look for a cheaper one. A receipt or a turn limit ends the job.</p>
-          <p>Try the same design on a missing parcel. A tracking tool can return a locker address, a missing number, or a delivery receipt. Each result calls for a different next move. <a href="walk.html?lesson=parcel-desk">Play the parcel case</a>.</p>
+          <p>Its goal is to help Koko buy breakfast. A model learns patterns from examples and can suggest a move. The surrounding program gives it instructions, tools and their results. If the bun costs three coins, the next move might be to look for a cheaper one. A receipt or a turn limit ends the job. A price display needs only a lookup. A helper that can find another shop or ask the guest uses each observation to choose its next action. The bakery uses scripted model decisions so you can replay the same orders.</p>
+          <p>Try the same design on a missing parcel. A tracking tool can return a locker address, a missing number, or a delivery receipt. Each result calls for a different next move. <a href="walk.html?lesson=parcel-desk">Play the parcel case</a>. To see this loop in another harness, watch <a href="https://www.youtube.com/watch?v=ZpXWGjISMs8">AWS Developers’ first Strands lesson</a>.</p>
         </details>
       </section>
       <section class="bench" id="order-counter" aria-label="Play the bakery counter">

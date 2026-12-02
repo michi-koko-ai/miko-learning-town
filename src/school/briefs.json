@@ -3266,5 +3266,14 @@
     "goal": "Identify the moment a tool acts and verify the outcome after a stop request.",
     "mechanism": "The harness passes a stop signal. The tool can check before printing or before replying. The runtime can inspect the receipt for the original order.",
     "example": "Ring the bell after pressing P17. The tool returns an error and the physical tray still contains INK-P17."
+  },
+  "bunko.html#canal": {
+    "name": "Bunko Canal Bookboats",
+    "area": "Bakery Lane",
+    "level": 0,
+    "problem": "Koko changed her pickup pier to Maple. Why did the next clerk send her to Willow?",
+    "goal": "Catch an outdated tool result and resume with the right memory bookmark.",
+    "mechanism": "Pin the lowest acceptable page to the thread and the book. Wait for a copy or check a source with that page.",
+    "example": "West has Willow on page 1. Koko carries her receipt for page 2. Deliver page 2 and West can answer Maple."
   }
 }

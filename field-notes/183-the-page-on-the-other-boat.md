@@ -1,0 +1,29 @@
+# The page on the other boat
+
+Koko hands the clerk her new pickup address, Maple Pier, then crosses the bridge. The west bookboat sends her to Willow. Both clerks read their books correctly. The courier carrying page 2 is still on the water. Help Koko decide which answers her agent can safely use. [Board the Bunko Canal Bookboats](https://michi-koko-ai.github.io/miko-learning-town/bunko.html#canal).
+
+## Start with one agent and one question
+
+An agent uses a model to propose its next step, acts through tools and uses observations to decide what to do next. The model proposes “read the pickup order.” The harness checks the guest and attaches Koko’s bookmark. A tool reads the actual shelf. The runtime carries the result into the next turn. A support team faces the same problem when its agent changes a pickup address and immediately reopens the order. A simple lookup suffices to display one address. An agent can investigate a conflict or ask for help when the source it tried is behind.
+
+Start on Bakery Lane if these roles are new. Change a tray from two coins to three and explain why the next action changes. The Hugging Face course introduces actions and observations. Anthropic’s engineering article compares a fixed workflow with a model-directed sequence. The Full Stack lecture demonstrates how adding tools changes what a language model application can do. [Play the breakfast example](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html#counter) · [Hugging Face Agents Course](https://huggingface.co/learn/agents-course/en/unit1/what-are-agents) · [Anthropic on building effective agents](https://www.anthropic.com/research/building-effective-agents) · [Full Stack LLM Bootcamp lecture](https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/augmented-language-models/).
+
+## Two trips teach two different promises
+
+1. Stamp Maple as pickup page 2. With no bookmark, West still returns Willow, page 1. Carry the receipt for Koko’s own edit. West must wait, catch up, or send the lookup to a suitable source. This is **read-your-writes** for this book.
+2. Read Lotus, page 3, at East after another clerk edits the route. Koko’s own-write minimum of 2 still allows West to return Maple, page 2. Save the greatest revision Koko has observed as well. West must now wait for page 3. This models **monotonic reads**.
+3. Let a clerk add Pine, page 4, at the station. East can still serve Lotus on page 3 under both promises. Koko has never seen Pine. Visiting the station reveals the difference between her minimum and the newest page in this single-writer example.
+
+The session-guarantees paper defines four promises. Our crossings exercise the two promises about reads. The university lecture works through clients visiting different replicas. Production systems can track more than an integer when changes have multiple origins. [Terry et al., Session Guarantees for Weakly Consistent Replicated Data](https://pages.cs.wisc.edu/~remzi/Classes/739/Papers/bayou-sessions94.pdf) · [Carnegie Mellon lecture on disconnected operation](https://www.cs.cmu.edu/~srini/15-849/S06/lectures/19-discon.pdf).
+
+## A saved conversation can reopen on an old shelf
+
+Otter Librarian changes shifts. Pack Koko’s pickup bookmark into her checkpoint before leaving. The independent ribbon book can still serve Gold on page 1. A new Michi thread carries its own reading history. In the downloadable experiment two real Python processes use one LangGraph thread ID. Each run writes Maple once at the station. Saving only the guest request allows the second clerk to answer Willow. Saving the request and its minimum page makes the second clerk obtain Maple from the station. The two stores are local SQLite databases and the model’s routing decision is scripted. [LangGraph persistence guide](https://docs.langchain.com/oss/python/langgraph/persistence) · [Run the two-process program](https://michi-koko-ai.github.io/miko-learning-town/examples/bunko_thread.py) · [Inspect the recorded state](https://michi-koko-ai.github.io/miko-learning-town/examples/bunko-graph.json).
+
+Cloudflare D1 lets a client pass a previous session bookmark into a new session. Its API treats the bookmark as opaque. Azure documents how a Cosmos DB session token applies to a partition. Our separate pickup and ribbon books give the player a way to reason about scope. The pictured boats and visible page numbers belong to the game. [Cloudflare’s replication engineering article](https://blog.cloudflare.com/d1-read-replication-beta/) · [D1 session API](https://developers.cloudflare.com/d1/worker-api/d1-database/) · [Microsoft’s session token guide](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-manage-consistency).
+
+## Moon Heron opens the freight dock
+
+A delivery stub refers to a label that refers to a changed route. A plum poem refers to none of them. Deliver the stub first. Without checks it appears on the dock before its label. Wire the two dependencies, then send the stub, the label twice, and the poem. Only the poem appears. When the route arrives, all three related changes can become visible in order. Repeated delivery of one named packet creates one page.
+
+Of the 24 possible orders of the four distinct packets, immediate publication respects the dependencies in four. Checking both references works in all 24. If the route never arrives, the label and stub stay pending. This game isolates the idea of checking dependencies at a replica. COPS also addresses grouping, versioning and multi-datacenter execution. What evidence would an agent need before saying a printed label is ready at this dock? [Lloyd et al., Don’t Settle for Eventual](https://www.cs.princeton.edu/~wlloyd/papers/cops-sosp11.pdf) · [Run the SQLite crossing and independent packet checker](https://michi-koko-ai.github.io/miko-learning-town/examples/bunko_boats.py).

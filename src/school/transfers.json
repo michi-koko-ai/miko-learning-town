@@ -634,5 +634,9 @@
   "surimono.html": {
     "problem": "A seat reservation agent lost its reply after a customer asked to stop.",
     "transfer": "Look up the original order and the tool’s final state. Report the confirmed reservation, an empty final order, a pending action or an unknown result."
+  },
+  "bunko.html": {
+    "problem": "A support agent saves a new pickup address and reopens the order from a delayed copy.",
+    "transfer": "Carry the session bookmark for that order and route reads to a copy that can satisfy it. Track a newer read too if the guest must never go backward."
   }
 }

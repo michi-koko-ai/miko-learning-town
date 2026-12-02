@@ -1,5 +1,6 @@
 import {
   orders,
+  runOrder,
   modelProposal,
   dispatch,
   checkpoint,
@@ -53,6 +54,32 @@ const part = {
   handoff: "runtime",
   decide: "reply",
 };
+// Let a first-time visitor change one fact and see a complete turn before playing.
+const previewTray = $("preview-tray");
+const previewShelves = {
+  ready: { stock: 2, price: 2 },
+  dear: { stock: 2, price: 3 },
+  empty: { stock: 0, price: 2 },
+};
+function previewTurn() {
+  const guest = orders.find((row) => row.id === "plum");
+  const shelf = { bun: guest.bun, ...previewShelves[previewTray.value] };
+  const { record, final } = runOrder(guest, [shelf]);
+  const { stock, price } = record.observation;
+  const endings = {
+    offer: "tell Koko she can afford one.",
+    "over-budget": "ask Koko before spending more than two coins.",
+    "sold-out": "ask Koko whether to try another shop.",
+  };
+  $("preview-turn").textContent =
+    "Read plum tray → " + stock + " buns at " + price + " coins → " + endings[final.answer];
+}
+if (previewTray) {
+  previewTray.addEventListener("change", previewTurn);
+  previewTray.disabled = false;
+  previewTurn();
+}
+
 function saveProgress() {
   try {
     localStorage.setItem(

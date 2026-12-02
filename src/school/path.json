@@ -3419,6 +3419,42 @@
       "type": "paper",
       "url": "https://www.cs.cmu.edu/~wing/publications/HerlihyWing90.pdf",
       "learn": "Mark invocation, effect and response on a print operation."
+    },
+    "bunko_session": {
+      "title": "Terry et al. · Session guarantees",
+      "type": "paper",
+      "url": "https://pages.cs.wisc.edu/~remzi/Classes/739/Papers/bayou-sessions94.pdf",
+      "learn": "Compare what the guest has written with the highest page the guest has read."
+    },
+    "bunko_cmu": {
+      "title": "Carnegie Mellon · Disconnected operation",
+      "type": "university lecture",
+      "url": "https://www.cs.cmu.edu/~srini/15-849/S06/lectures/19-discon.pdf",
+      "learn": "Trace a client moving between two delayed replicas."
+    },
+    "bunko_d1": {
+      "title": "Cloudflare · Read replication in D1",
+      "type": "engineering blog",
+      "url": "https://blog.cloudflare.com/d1-read-replication-beta/",
+      "learn": "Follow the bookmark from one request to the next."
+    },
+    "bunko_cops": {
+      "title": "Lloyd et al. · COPS",
+      "type": "paper",
+      "url": "https://www.cs.princeton.edu/~wlloyd/papers/cops-sosp11.pdf",
+      "learn": "Predict which replicated changes can become visible while a dependency is missing."
+    },
+    "strands_opening": {
+      "title": "AWS Developers · How AI Agents Really Work",
+      "type": "video course",
+      "url": "https://www.youtube.com/watch?v=ZpXWGjISMs8",
+      "learn": "Trace one model proposal through its harness, tool result and next turn."
+    },
+    "strands_swarms": {
+      "title": "Strands Agents · Multi-agent patterns and swarms",
+      "type": "course lesson",
+      "url": "https://strandsagents.com/docs/learning/multi-agent-patterns-agent-swarms/",
+      "learn": "Draw who owns the next turn after a handoff, then compare that path with an agent called as a tool."
     }
   },
   "units": [
@@ -3527,7 +3563,8 @@
         "nashi_sklearn",
         "nashi_mit_lecture",
         "dojo_bc",
-        "dojo_rail"
+        "dojo_rail",
+        "strands_opening"
       ],
       "labs": [
         {
@@ -4368,7 +4405,10 @@
         "tsuba_merge",
         "tsuba_mit",
         "anthropic_tools",
-        "tsuba_docs"
+        "tsuba_docs",
+        "bunko_session",
+        "bunko_cmu",
+        "bunko_d1"
       ],
       "labs": [
         {
@@ -4482,6 +4522,10 @@
           "url": "tsubaki.html#house",
           "title": "Preserve another agent’s name tile and build Pi tool calls at Tsubaki Sign House",
           "primary": true
+        },
+        {
+          "url": "bunko.html#canal",
+          "title": "Carry Koko’s memory bookmark across the bookboats"
         }
       ],
       "reading": {
@@ -4529,6 +4573,10 @@
           {
             "url": "tsubaki.html#house",
             "title": "Edit a shared guest list without losing a newer name"
+          },
+          {
+            "url": "bunko.html#canal",
+            "title": "Carry Koko’s memory bookmark across the bookboats"
           }
         ]
       }
@@ -5180,7 +5228,8 @@
         "mizuhiki_sound",
         "mizuhiki_course",
         "mizuhiki_snakes",
-        "mizuhiki_edges"
+        "mizuhiki_edges",
+        "strands_swarms"
       ],
       "labs": [
         {
@@ -5526,7 +5575,8 @@
         "tsuba_docs",
         "surimono_mcp",
         "surimono_mit",
-        "surimono_wing"
+        "surimono_wing",
+        "bunko_cops"
       ],
       "labs": [
         {
@@ -5631,6 +5681,10 @@
         {
           "url": "surimono.html#press",
           "title": "Reconcile interrupted print jobs against the physical ledger"
+        },
+        {
+          "url": "bunko.html#canal",
+          "title": "Resume a pickup case beside a delayed replica"
         }
       ],
       "reading": {
@@ -5667,6 +5721,10 @@
           {
             "url": "surimono.html#press",
             "title": "Reconcile interrupted print jobs against the physical ledger"
+          },
+          {
+            "url": "bunko.html#canal",
+            "title": "Resume a pickup case beside a delayed replica"
           }
         ]
       }
