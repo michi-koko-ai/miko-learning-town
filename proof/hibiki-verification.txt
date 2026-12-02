@@ -16,3 +16,10 @@ PASS 1120×820 keyboard and 375×812 touch. Opened Koko’s first agent lesson f
 PASS seventeen local regression suites, including 338 town destinations, study units and return tickets without door-survey retries. The school exercised 13 units, four tiers and 78 core stops.
 NODE_PATH=<Playwright modules> node proof/hibiki-film.cjs
 PASS 178 timestamped frames from one browser performance with the live output of its Web Audio instruments. The film includes two performances, all three tape rules and a surprise after restarting the first night shift. ffprobe reported H.264 video 20.200 seconds and AAC audio 20.218 seconds. Decoded mean audio level −22.1 dB, peak −3.3 dB.
+
+Public acceptance · 2 December 2026
+Source release 06fe9a008c6f8e0de3165e4dddd40c0e5a2ee463
+Pages release 6294d8578f136cb5915ef254621ba122850ab7fe
+GitHub Pages reported built for that revision. The distributed tree equaled the source dist tree. All 22 changed files served from Pages matched their local SHA-256 digests.
+All 19 hosted browser suites passed. They included the new keyboard and touch performance, the previous workshops, first-time arrival, breakfast, curriculum and all 338 lesson destinations with study units and street returns. The door survey completed without retries.
+Each hosted Hibiki playthrough exported the student's original score, playable WAVs, journal, native workshop and reference data. The downloaded program accepted the authentic tune and rejected a modified recovered state. A separate fresh-directory download of the public Python workshop reproduced its full 27-session, 117-checkpoint archive byte for byte.
