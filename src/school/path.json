@@ -25,7 +25,7 @@
         "prior": "Bring only a question. You can play every core practice in your browser.",
         "course": "hf_what_agent",
         "reference": "fsdl_augmented",
-        "assignment": "Read Unit 1 on agents and tools. In the lunchbox game, predict what remains when you unplug each part. Compare a proposal with an actual register result. Choose a helper for three new jobs, then run a second shift with a different clue."
+        "assignment": "Read Unit 1 on agents and tools. On Bakery Lane, try the four parcel-desk jobs. Change the locker scan to a signed pickup and explain why the model proposes a different move. Build the lunchbox helper, unplug a part, and predict which job it can still do."
       }
     },
     {

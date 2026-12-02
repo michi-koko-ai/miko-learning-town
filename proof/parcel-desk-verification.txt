@@ -1,0 +1,8 @@
+Bakery Lane parcel desk • episode 142
+
+Local acceptance
+python3 build.py, python3 proof/quality.py, node proof/parcel-desk.mjs and git diff --check passed.
+The native check covers three next moves, no reads for another guest’s ticket, stale names and records, an unrelated signature, partial files, shift isolation and the five-step agent trace.
+proof/parcel-desk.cjs passed on desktop (1120×820) and touch phone (375×812). The player played all four roles on the opening street, caught a wrong ticket and stale source, reopened a saved scan after reload, and ran the whole agent on all three slips. The four follow-on labs, register link, illustrated letter, and returning-graduate arrival were checked.
+proof/first-look.cjs, proof/first-turn.cjs, proof/school.cjs and proof/streets.cjs passed locally. The first street and its problem, role diagram and tool-result choices remain visible on both viewports. The original worked example also runs without JavaScript. The curriculum and street suites found the four tiers, thirteen units, 78 core stops, 314 destination entries and 142 letters.
+Eight screenshots and a 14.52-second H.264 1120×820 demo accompany the tests. Desktop model, phone team trace and a harness frame from the demo were visually inspected.

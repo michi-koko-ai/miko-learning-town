@@ -529,3 +529,21 @@
   .lane-opening .welcome-copy .school-links { flex-direction:row; flex-wrap:nowrap; gap:.55rem }
   .lane-opening .welcome-copy #turn-start,.lane-opening .welcome-copy #bench-start { font-size:.89rem; white-space:nowrap }
 }
+
+#parcel-desk { margin-top:.65rem; padding:.7rem; border:1px dashed #8c7950; border-radius:.65rem; background:#faf1d9; color:#2c382e; }
+#parcel-desk .desk-kicker,#desk-marks { font-size:.78rem; font-weight:750; }
+#desk-heading { margin:.25rem 0; font-size:1.1rem; }
+#desk-clue { padding:.4rem .55rem; border-inline-start:3px solid #917142; background:#fffaf0; }
+#desk-choices { display:flex; gap:.35rem; flex-wrap:wrap; margin:.4rem 0; }
+#parcel-desk button { font:inherit; font-weight:650; cursor:pointer; min-height:2.45rem; padding:.35rem .55rem; border:1px solid #506b53; background:#fffdf4; color:#244c39; border-radius:.45rem; }
+#parcel-desk :focus-visible { outline:3px solid #99541b; outline-offset:2px; }
+#desk-reply:empty { display:none; }
+.desk-stamps { padding:.4rem 0; }
+#desk-strip { display:flex; flex-wrap:wrap; gap:.25rem; list-style:none; padding:0; margin:.2rem 0; }
+#desk-strip li { font-size:.76rem; padding:.14rem .36rem; border:1px dotted #7f765e; border-radius:.35rem; }
+#desk-strip .inked { border:1px solid #38684e; background:#d7e7cf; }
+#desk-strip .inked::before { content:"✓ "; }
+#desk-practice { font-size:.88rem; font-weight:700; color:#234e39; }
+#parcel-desk #desk-runlog { display:block; list-style:decimal; margin:.4rem 0 .65rem; padding-left:1.6rem; }
+#parcel-desk #desk-runlog[hidden],#parcel-desk [hidden] { display:none; }
+#parcel-desk #desk-runlog li { display:list-item; border:0; padding:0; color:inherit; }

@@ -1,0 +1,21 @@
+{
+  "example": "Koko’s shift changes after the scanner finds K17 in Locker 7. Can the next clerk tell what to do?",
+  "stages": [
+    {
+      "label": "Propose a lookup",
+      "detail": "Koko asks for her parcel. The model proposes consulting the scanner for a current observation."
+    },
+    {
+      "label": "Check and read",
+      "detail": "The harness allows K17 and makes one tool call. Today’s scan points to Locker 7."
+    },
+    {
+      "label": "Save and reopen",
+      "detail": "The runtime keeps the ticket and scan together. The next clerk reopens the same case."
+    },
+    {
+      "label": "Act on evidence",
+      "detail": "Visit Locker 7. With a blank scan ask the depot. With Koko’s signed pickup close her case."
+    }
+  ]
+}

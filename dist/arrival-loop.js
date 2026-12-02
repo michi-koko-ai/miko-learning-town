@@ -1,3 +1,5 @@
+import { showDesk } from "./parcel-desk.mjs";
+
 // The paper slip is the observation. Each role sees the same selected case.
 (() => {
   const trace = document.querySelector(".arrival-trace");
@@ -26,7 +28,7 @@
   const parts = {
     Model(s) {
       return [
-        "The model gets Koko’s goal and the observation “" +
+        "A language model learns patterns in text and predicts the next token. Here it gets Koko’s goal and the observation “" +
           s.note +
           "”. It proposes the next move, “" +
           s.action +
@@ -71,6 +73,7 @@
     if (!role) return;
     const slip = trace.querySelector("input:checked").id.replace("slip-", "");
     const [event, flow] = parts[role](slips[slip]);
+    showDesk(role, slip);
     trace.querySelector("#arrival-role").textContent =
       role + " · Koko’s ticket K17";
     trace.querySelector("#arrival-event").textContent = event;
@@ -103,5 +106,9 @@
     show();
     previous?.focus();
   };
-  show();
+  if (new URLSearchParams(location.search).get("lesson") === "parcel-desk" && !location.hash) {
+    role = "Model";
+    show();
+    buttons[0].focus();
+  } else show();
 })();
