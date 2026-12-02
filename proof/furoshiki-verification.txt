@@ -19,3 +19,9 @@ The rules suite enumerates every pack. It also tests unsupported replies, a rece
 The browser suite uses a 1120×820 keyboard browser and a 375×812 touch browser. It enters from the town door, solves both budget moves and all three bento orders, and attempts overflow, a lucky guess, and a responsible answer with an incomplete pack.
 It reloads between guests, reopens the historical order, changes the evidence and asks for an absent record. It checks the 40 XP stamp, the field letter, downloadable program and transfer into the next curriculum lesson.
 The JPGs and H.264 gameplay movie were captured from these controls.
+
+Public acceptance
+Source 72dd1c3faa5f3f36bba40a6a05e85c389fc8c7ca produced Pages ef553853ec66b3a2e54d1d139fdf260156670391. GitHub reported built. SHA-256 matched for all thirteen changed site files.
+The hosted game completed on both desktop and touch profiles, including the three orders, missing day, rejected overflow, correct historical slip, saved restart and named next lesson. The field letter and downloadable executable loaded from the live site.
+The full hosted baseline passed all 55 rounds, 25 completions including the festival, six district stamps, 1,060 XP and replay without duplicate rewards. The opening still fits on desktop and phone, and all 78 curriculum handoffs matched their units.
+A separate browser sweep verified the examples, study-unit links and return tickets at all 298 public lesson entrances. No first-party browser or HTTP errors surfaced in the successful checks.
