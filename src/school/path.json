@@ -3287,6 +3287,24 @@
       "type": "research paper",
       "url": "https://machinelearning.apple.com/research/toolsandbox-stateful-conversational-llm-benchmark",
       "learn": "Identify a second call whose valid argument depends on the state returned by an earlier one."
+    },
+    "dojo_bc": {
+      "title": "Behavioral cloning · imitation documentation",
+      "type": "implementation guide",
+      "url": "https://imitation.readthedocs.io/en/latest/algorithms/bc.html",
+      "learn": "Separate the observation available at decision time from the demonstrator’s action."
+    },
+    "dojo_rail": {
+      "title": "CS285 lecture 2 · Imitation learning",
+      "type": "course lecture",
+      "url": "https://www.youtube.com/watch?v=tbLaFtYpWWU",
+      "learn": "Explain how fitting a policy on demonstrations differs from rolling that policy out on new guests."
+    },
+    "dojo_ross": {
+      "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning · Ross, Gordon and Bagnell",
+      "type": "research paper",
+      "url": "https://proceedings.mlr.press/v15/ross11a.html",
+      "learn": "Trace how one wrong action changes the situations that appear on later turns."
     }
   },
   "units": [
@@ -3393,7 +3411,9 @@
         "nashi_google",
         "nashi_shortcut",
         "nashi_sklearn",
-        "nashi_mit_lecture"
+        "nashi_mit_lecture",
+        "dojo_bc",
+        "dojo_rail"
       ],
       "labs": [
         {
@@ -3505,6 +3525,11 @@
           "url": "first-walk.html#pier",
           "title": "Connect two tool calls at Hotaru Ferry School",
           "primary": false
+        },
+        {
+          "url": "ferry-dojo.html#school",
+          "title": "Teach a ferry apprentice from demonstrations and repair its notebook",
+          "primary": true
         }
       ],
       "reading": {
@@ -3537,6 +3562,10 @@
           {
             "url": "nashi.html#orchard",
             "title": "Follow two trees to see what a model learned"
+          },
+          {
+            "url": "ferry-dojo.html#school",
+            "title": "Teach a kitten from your own ferry moves"
           }
         ]
       }
@@ -4644,7 +4673,8 @@
         "ajisai_talk",
         "awase_checklist",
         "awase_talk",
-        "awase_contrast"
+        "awase_contrast",
+        "dojo_ross"
       ],
       "reading": {
         "source": "dlai_agentic",
@@ -4765,6 +4795,11 @@
           "url": "awase.html#counter",
           "title": "Design paired booking tests and identify the masked clerks at Awase Mask Counter",
           "primary": true
+        },
+        {
+          "url": "ferry-dojo.html#school",
+          "title": "Teach a ferry apprentice from demonstrations and repair its notebook",
+          "primary": false
         }
       ],
       "question": "How can you tell whether a change really helped?",
@@ -5794,7 +5829,9 @@
         "madoromi_pardo",
         "madoromi_flags",
         "madoromi_reset",
-        "madoromi_td"
+        "madoromi_td",
+        "dojo_bc",
+        "dojo_ross"
       ],
       "labs": [
         {
@@ -5875,6 +5912,11 @@
           "url": "madoromi.html#slide",
           "title": "Ride and train the clock sheep’s couriers at Madoromi Star Slide",
           "primary": true
+        },
+        {
+          "url": "ferry-dojo.html#school",
+          "title": "Teach a ferry apprentice from demonstrations and repair its notebook",
+          "primary": false
         }
       ],
       "reading": {

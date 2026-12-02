@@ -1,0 +1,17 @@
+Hotaru Apprentice Dojo · 2 December 2026
+
+Play and learning
+Three manual teaching tickets generate real observation and action pairs by replaying the existing ferry engine. The inputs exposed to the classifier are the current saved pier or one of three board categories, plus the optional guest name. The affordability feature uses the guest’s purse and the observed fare. No new passenger’s hidden location, price or boarding state enters a proposal. The runtime still checks each tool call and reply. Four different guests are reserved for the playable exam. The two Paper Moth books have their own demonstrations.
+
+Local browser acceptance
+Passed 1120px desktop keyboard and 375px mobile touch runs from the home URL through Koko’s first walk to the dojo. Both filed three demonstrations, changed grouping, saw the unseen-key and tied-vote handoffs, corrected a training take, earned both awards, repaired two moth books, and replayed the dungeon while keeping the prize after reload. Both downloaded the notebook and both modules from the page, reproduced the exam with Node.js and rejected an altered tool observation. Both tested the street return, pocket curriculum and illustrated field letter. Fourteen screenshots cover the two viewports. The 13.64-second desktop video shows the actual browser interaction.
+A separate 320px playthrough held the model module, waited for the first enabled tap, imported a genuine-shaped previous ferry receipt and took Koko’s trip first. Invalid histories earned no progress. A browser with no storage still taught a trip in memory. A JavaScript-disabled reader opened the printed explanation and field letter.
+All 30 previous browser suites passed locally. The lesson survey checked all 347 destinations for a purpose, worked example, assigned curriculum unit and return route.
+
+Model and release checks
+The native checker independently predicted every action across 96 new configurations with new guest names, two piers, two printed tickets, two fares, open or closed boarding, and a possible tide change. It checked all nine clean labels, name and slip keys, unseen inputs, conflicting votes, the six-turn cap, corrupted saves, mislabels masked by a majority, and both two-step dungeon repairs. The existing ferry and school engine checks also passed. The static build, syntax checks, Prettier and git diff --check passed.
+
+Art
+Built-in ImageGen produced dist/assets/ferry-dojo.webp. The source was resized proportionally to 1200 pixels wide for the site.
+Final generation prompt
+Wide landscape illustrated game background for Miko Learning Town. Inside a tiny Japanese wooden ferry dojo on a dusky harbor, Michi the small calico cat in a coral-red scarf and Koko the charcoal striped tabby in a moss-green scarf teach a cream-colored kitten apprentice. The apprentice has one paw over two open notebooks: one has simple cat portrait stamps, the other a small drawing of a ferry and two coins. The apprentice looks up with recognition. A little playful folded-paper moth perches on the till, boats and lanterns glow through the open window, readable silhouettes and warm rich color, hand-painted anime RPG background with fine ink outlines and soft paper grain, gentle expressions. Emphasize cats, notebooks and harbor so the scene reads at mobile size. No text or lettering and no interface or frames.

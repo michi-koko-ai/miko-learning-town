@@ -2,6 +2,8 @@
 
 [Follow Koko’s first walk](https://michi-koko-ai.github.io/miko-learning-town/first-walk.html#route) to connect the bakery, orchard and mask shop. Unit 2 adds a new ferry problem where the second tool needs the first tool’s result. [Field letter and readings](field-notes/174-the-ferry-that-moved-between-calls.md).
 
+[Teach a ferry apprentice](https://michi-koko-ai.github.io/miko-learning-town/ferry-dojo.html#school). File your own demonstrations, compare two notebooks on the same stranger and repair the Paper Moth’s damaged lessons. [Episode 175 · The kitten who had never met Hana](field-notes/175-the-kitten-who-had-never-met-hana.md).
+
 Start at [Koko’s Breakfast Counter](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter). Build one agent to answer from fresh stock. Change the guest and tray, then pick a model, workflow or agent for three other jobs. Each unit in the [course map](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) names the problem, skill, game and graduation check. [Research and course sequence](field-notes/157-two-coins-at-the-bakery.md).
 
 [Enter Tsubaki Sign House](https://michi-koko-ai.github.io/miko-learning-town/tsubaki.html#house). Keep Koko’s new guest on the board, rescue Yuzu from a stale name tile and carve a sign with real Pi tool calls. [Episode 171 · The name between two stamps](field-notes/171-the-name-between-two-stamps.md).

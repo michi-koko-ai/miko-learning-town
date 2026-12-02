@@ -602,5 +602,9 @@
   "first-walk.html": {
     "problem": "Koko’s ticket names East Pier. Her ferry may now board at West. Which board can tell her whether two coins are enough?",
     "transfer": "A support agent can look up a customer order, carry the returned shipment ID to a carrier tool and check the returned parcel identity before answering."
+  },
+  "ferry-dojo.html": {
+    "problem": "Michi remembers Miso’s crossing. How can the apprentice choose a move for Hana, a guest it has never seen?",
+    "transfer": "A support agent can learn a pickup reply from verified parcel status. It still needs a new lookup for the next customer."
   }
 }

@@ -1,0 +1,21 @@
+{
+  "example": "Hana has never sailed with the kitten. She wants Willow and has two coins. The demonstration shelf holds Miso’s affordable ferry and Yuzu’s closed ferry.",
+  "stages": [
+    {
+      "label": "Show a move",
+      "detail": "Miso’s open board costs two coins. He has two. Michi tells him to board. File the observation paired with that action."
+    },
+    {
+      "label": "Fit the notebook",
+      "detail": "Count the moves seen with each key. The slip-only entry for open within budget now has one vote for boarding."
+    },
+    {
+      "label": "Start a new run",
+      "detail": "Hana starts with an empty case. The directory and board establish that her own Willow ferry is open and affordable."
+    },
+    {
+      "label": "Propose and check",
+      "detail": "The kitten chooses the boarding move from its votes. The harness checks Hana’s actual board and purse before closing her case."
+    }
+  ]
+}

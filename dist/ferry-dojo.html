@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#23464e" />
+    <title>Hotaru Apprentice Dojo · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="ferry-dojo.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=175"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="ferry-dojo.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a>
+      <nav>
+        <a href="first-walk.html#pier">Ferry school</a
+        ><a data-study-return href="school.html#unit/route-01">Course unit</a>
+      </nav>
+    </header>
+    <main>
+      <section id="school" class="hero">
+        <div>
+          <p class="over">Harbor · Learning from demonstrations</p>
+          <h1>Hotaru Apprentice Dojo</h1>
+          <p>
+            <b
+              >Michi remembers Miso’s trip. Can she teach a kitten to help Hana
+              tomorrow?</b
+            >
+            Teach two trips, choose what the apprentice can see, then send it
+            out to meet a stranger.
+          </p>
+          <a class="cta" href="#teacher">Teach the first trip ↓</a>
+        </div>
+        <img
+          src="assets/ferry-dojo.webp"
+          alt="Michi and Koko teaching a kitten with two ferry notebooks at the lantern-lit harbor."
+          width="1200"
+          height="676"
+        />
+      </section>
+      <section class="paper" id="teacher">
+        <p class="over">Floor 1 · The demonstration counter</p>
+        <h2>Show the kitten what to do</h2>
+        <p>
+          A saved trip remembers what happened to one passenger. To train a
+          policy, pair what you could see <em>before</em> each decision with the
+          move you made. The policy will use those pairs to choose a move on a
+          fresh trip.
+        </p>
+        <details>
+          <summary>Follow Michi’s three-move example</summary>
+          <ol class="flow">
+            <li>
+              <b>Empty slip</b>Miso asks for Plum. Choose “Find my ferry.” The
+              directory returns East.
+            </li>
+            <li>
+              <b>East slip</b>Read the East board. Plum is open and costs two
+              coins. Miso has two.
+            </li>
+            <li>
+              <b>Open, affordable</b>Tell Miso to board. Filing this trip
+              teaches three observation–action pairs.
+            </li>
+          </ol>
+        </details>
+        <fieldset id="studio" disabled>
+          <legend>Choose a teaching ticket</legend>
+          <div class="tabs" id="teachers"></div>
+          <p id="teacher-order"></p>
+          <div class="counter">
+            <div>
+              <span class="over" id="view-title">Before your next move</span
+              ><strong id="teacher-view"></strong>
+            </div>
+            <div>
+              <span class="over">Ferry receipt</span
+              ><span id="teacher-receipt"></span>
+            </div>
+          </div>
+          <ol
+            id="dock-line"
+            class="dock-line"
+            aria-label="The live teaching trip"
+          >
+            <li><b>Directory</b><span>Find the ferry</span></li>
+            <li><b>Pier board</b><span>Read its slip</span></li>
+            <li><b>Reply</b><span>Help the guest</span></li>
+          </ol>
+          <div id="actions" class="actions"></div>
+          <p role="status" id="teacher-say">
+            The apprentice is setting out the stamps…
+          </p>
+          <button type="button" id="file" class="positive" disabled>
+            File this demonstration
+          </button>
+          <button type="button" id="retry">Start a fresh take</button>
+          <button type="button" id="import" hidden>
+            Use my ferry-school trip
+          </button>
+          <a id="next-lesson" href="#race" hidden>Try the notebook race →</a>
+        </fieldset>
+        <p id="file-count" class="reward">Your teaching shelf is empty.</p>
+        <details>
+          <summary>Look inside the teaching notebook</summary>
+          <div id="rows"></div>
+        </details>
+        <a href="#race">Take the lift to the notebook race ↓</a>
+      </section>
+      <section class="paper" id="race">
+        <p class="over">Floor 2 · The notebook race</p>
+        <h2>Help a guest you’ve never seen</h2>
+        <p>
+          Hana has two coins and wants Willow. Her printed ticket suggests West.
+          She has never been in the teaching notebook. Predict which notebook
+          can still help her.
+        </p>
+        <fieldset disabled id="race-controls">
+          <legend>How should the apprentice group its examples?</legend>
+          <div class="modes">
+            <label
+              ><input type="radio" name="focus" value="guest" checked /> Guest
+              name + slip</label
+            ><label
+              ><input type="radio" name="focus" value="slip" /> Slip
+              alone</label
+            >
+          </div>
+          <button id="next-turn" class="positive">
+            Run one apprentice turn
+          </button>
+          <button id="restart-race">Replay this notebook</button>
+        </fieldset>
+        <p id="race-msg" role="status">
+          File Miso’s and Yuzu’s trips to open the race.
+        </p>
+        <div id="race-turns"></div>
+        <p id="race-stamp" class="reward" hidden>
+          ✿ Stranger stamp · You tried both notebooks on Hana.
+        </p>
+        <a href="#exam">Take the lift to the Paper Moth ↓</a>
+      </section>
+      <section class="paper" id="exam">
+        <p class="over">Floor 3 · Paper Moth’s crossing</p>
+        <h2>Find the missing lesson</h2>
+        <p>
+          Four new passengers arrive. Sora has three coins for a four-coin
+          ferry. A kitten who has only seen affordable or closed ferries can
+          reach a board and still need help. Run the crossings and inspect the
+          first unfamiliar slip.
+        </p>
+        <div class="moth">
+          <span aria-hidden="true">✧</span>
+          <p>
+            <b>The Paper Moth collects unanswered tickets.</b> Help all four
+            strangers in the same exam run to earn the lantern pin. The exam
+            guests never become training rows.
+          </p>
+        </div>
+        <button disabled id="launch" class="positive">
+          Run the four crossings
+        </button>
+        <button type="button" id="correct" disabled>
+          Teach Koko’s extra trip
+        </button>
+        <p id="exam-result" role="status">
+          The apprentice uses the notebook selected upstairs.
+        </p>
+        <div id="fleet"></div>
+        <p id="pin" class="reward" hidden>
+          🏮 Harbor teacher pin · Four new passengers reached a grounded answer.
+        </p>
+        <a href="#moth" id="moth-link" hidden>Enter the Paper Moth dungeon ↓</a>
+        <button id="download" disabled>Download my exam notebook</button>
+        <details>
+          <summary>Build and replay this policy on my computer</summary>
+          <p>
+            Download both modules and your exam notebook into one folder. The
+            runner fits the counts again, starts four empty cases, and checks
+            every recorded move.
+          </p>
+          <p>
+            <a download href="examples/ferry-dojo.mjs">Apprentice runner</a> ·
+            <a download href="examples/first-walk-ferry.mjs"
+              >Ferry tools and runtime</a
+            >
+          </p>
+          <code>node ferry-dojo.mjs hotaru-notebook.json</code>
+        </details>
+      </section>
+      <section id="moth" class="paper">
+        <p class="over">Bonus dungeon · Two paper lanterns</p>
+        <h2>Unfold the Paper Moth</h2>
+        <p>
+          The moth swapped action labels in Michi’s nine-row teaching book.
+          Watch the apprentice run with the damaged book, open a failed
+          crossing, and repair one example at a time. Each repaired book
+          relights a lantern.
+        </p>
+        <div class="arena" aria-hidden="true">
+          <i class="lantern" id="fare-lamp"></i
+          ><i class="lantern" id="pier-lamp"></i><span class="guide-cat"></span
+          ><span class="paper-moth">✦</span>
+        </div>
+        <p id="moth-score" role="status">
+          Earn the harbor teacher pin to enter the dungeon.
+        </p>
+        <fieldset id="moth-tools" disabled>
+          <legend>Repair Michi’s practice copy</legend>
+          <label
+            >Teaching row
+            <select id="moth-row"></select></label
+          ><label
+            >Action to teach
+            <select id="moth-move"></select></label
+          ><button id="patch" class="positive">Restitch and run</button>
+          <button id="unfold">Restore this puzzle</button>
+        </fieldset>
+        <p id="moth-msg" role="status"></p>
+        <div id="moth-fleet"></div>
+        <button id="climb" hidden>Climb to the second lantern</button>
+        <button id="rematch" hidden>Replay both dungeon floors</button>
+        <p id="moth-prize" class="reward" hidden>
+          🦋 Origami ferry moth · Both lanterns relit
+        </p>
+      </section>
+      <section class="paper reading">
+        <h2>From ferry clerk to support agent</h2>
+        <p>
+          For a help desk, group cases by a verified observation such as
+          “package awaiting pickup.” An example can teach the action “send
+          pickup directions” for another customer. A live lookup still has to
+          establish the new customer’s parcel status.
+        </p>
+        <p>
+          The apprentice is a small count-based classifier. We supply the
+          boarding and affordability features. The classifier learns which move
+          follows each feature from the trips you file. The harness and ferry
+          tools stay the same.
+        </p>
+        <p>
+          <a href="field-note-175.html">Read the worked example and diagram</a>
+          ·
+          <a href="https://www.youtube.com/watch?v=tbLaFtYpWWU"
+            >Berkeley imitation-learning lecture</a
+          >
+          ·
+          <a
+            href="https://imitation.readthedocs.io/en/latest/algorithms/bc.html"
+            >Behavioral cloning guide</a
+          >
+          ·
+          <a href="https://proceedings.mlr.press/v15/ross11a.html"
+            >Ross, Gordon and Bagnell’s paper</a
+          >
+        </p>
+        <noscript
+          ><p>
+            You can read the worked trip above and follow the illustrated field
+            letter. Enable JavaScript to train the apprentice.
+          </p></noscript
+        >
+      </section>
+    </main>
+  </body>
+</html>

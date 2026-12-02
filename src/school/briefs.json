@@ -3190,5 +3190,15 @@
     "mechanism": "Propose directory and pier reads, keep the returned facts across turns, and choose a reply. Race a fixed workflow against a policy that follows its observations.",
     "example": "Koko’s Pear ferry moved to West. The directory returns West. The West board says three coins. With two coins Koko should keep her purse.",
     "transfer": "A support agent can look up a customer order, carry the returned shipment ID to a carrier tool and check the returned parcel identity before answering."
+  },
+  "ferry-dojo.html#school": {
+    "name": "Hotaru Apprentice Dojo",
+    "area": "Bakery Lane",
+    "level": 0,
+    "goal": "Train a small policy from demonstrations and identify which observations let it serve new guests.",
+    "problem": "Michi remembers Miso’s crossing. How can the apprentice choose a move for Hana, a guest it has never seen?",
+    "mechanism": "File your moves, compare two ways of grouping examples, then repair a damaged teaching book and replay the crossings.",
+    "example": "Miso and Hana both see an open two-coin ferry. A group keyed by the observed slip can reuse Miso’s boarding move for Hana.",
+    "transfer": "A support agent can learn a pickup reply from verified parcel status. It still needs a new lookup for the next customer."
   }
 }
