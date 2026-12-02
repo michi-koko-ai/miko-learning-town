@@ -369,6 +369,10 @@ const TownTrail = (() => {
       ['Foundations', 'Harnesses'], 'parcels.html#yard', () => raw('miko-parcel-yard-v1/stamp/yard') === true);
     add('Michi’s Request Counter', 'Choose an action from a parcel scan, ferry notice or test receipt', 'First Agent School', 0,
       ['Foundations', 'Harnesses'], 'school.html#commission/support', () => raw('miko-school-commission-v1/support')?.stamps?.filter(Boolean).length === 2);
+    add('Wind-up Geta Dungeon', 'Start a reusable skill, read the fork and return control', 'Wind-up Geta Dungeon', 0,
+      ['Foundations', 'Planning'], 'geta.html#gate', () => has(raw('miko-geta-v1')?.seals, 0));
+    add('Moonbell Duration Ledger', 'Measure skills with variable durations on paired corridors', 'Wind-up Geta Dungeon', 3,
+      ['Planning', 'Evaluation'], 'geta.html#ledger', () => has(raw('miko-geta-v1')?.seals, 3));
     add('Daruma Stamp Dojo', 'Teach a postal model and catch a forgotten route', 'Daruma Stamp Dojo', 0,
       ['Foundations', 'Memory'], 'daruma.html#dojo', () => has(raw('miko-daruma-v1')?.eyes, 1));
     add('Daruma Night Examiner', 'Freeze a replay buffer and evaluate each house', 'Daruma Stamp Dojo', 3,
