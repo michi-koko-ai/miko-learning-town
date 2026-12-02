@@ -237,7 +237,10 @@ async function game(browser, phone) {
     await go("pocket-map.html#advanced");
     const extra = q("details").filter({ has: q('a[href*="mizuhiki.html"]') });
     await click(extra.locator("summary"));
-    await click(extra.locator('a[href*="mizuhiki.html"]'));
+    await Promise.all([
+      page.waitForURL("**/mizuhiki.html?study=route-08#house"),
+      click(extra.locator('a[href*="mizuhiki.html"]')),
+    ]);
     await see("#awards", "3 / 3");
     await go("naruko.html#forge");
     await click(q('a[href="mizuhiki.html#house"]'));
