@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#204c43" />
+    <title>Koko’s breakfast order · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="breakfast-order.css" />
+    <script type="module" src="breakfast-order.mjs"></script>
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=157"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a
+        ><a href="pocket-map.html">Course map</a>
+      </nav>
+    </header>
+    <main id="counter">
+      <div class="heading">
+        <p class="eyebrow">Bakery Lane · Beginner · Lesson 1</p>
+        <h1>Koko’s breakfast order</h1>
+        <p>
+          <strong>You’ll learn what an AI agent is</strong> by building one that
+          can find an affordable bun on today’s tray.
+        </p>
+      </div>
+      <section class="bench" aria-label="Play the bakery counter">
+        <div class="illustration">
+          <img
+            src="assets/bakery-agent-school.webp"
+            width="1200"
+            height="800"
+            alt="Michi shows Koko a drawing of a bun beside the bakery’s brass bell and order ledger."
+          />
+          <div class="order">
+            <span>Breakfast ticket</span
+            ><strong id="request">Koko wants a plum bun</strong
+            ><small id="purse">Purse · 2 coins</small>
+          </div>
+          <div class="slip">
+            <span id="slip-label">Yesterday’s menu</span
+            ><strong id="slip-text">Plum buns · 1 coin</strong
+            ><span id="bun-count" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="counter-card">
+          <div class="stage-line">
+            <span id="stage">First order</span
+            ><span id="marks" aria-label="Earned stamps"></span>
+          </div>
+          <h2 id="prompt" tabindex="-1">Can Koko afford a bun today?</h2>
+          <p id="teach">
+            A language model generates text from the information it receives.
+            Yesterday’s menu gives it something to say. The baker may have
+            changed the tray since then.
+          </p>
+          <div id="choices"></div>
+          <p id="feedback" role="status"></p>
+          <noscript
+            >Enable JavaScript to play the counter, or use the course map to
+            read the illustrated curriculum.</noscript
+          >
+        </div>
+      </section>
+      <section class="blueprint" aria-labelledby="parts">
+        <p class="eyebrow">Inside the helper</p>
+        <h2 id="parts">How an agent works</h2>
+        <p>
+          An AI agent uses a model to choose actions toward a goal. The program
+          runs an allowed action, returns what happened, and gives the model
+          another turn. Here the goal is to answer Koko’s question using today’s
+          tray.
+        </p>
+        <ol class="flow">
+          <li data-role="model"><b>Model</b><span>Propose a lookup</span></li>
+          <li data-role="harness">
+            <b>Harness</b><span>Check the request</span>
+          </li>
+          <li data-role="tool"><b>Tool</b><span>Read today’s tray</span></li>
+          <li data-role="runtime"><b>Runtime</b><span>Keep the case</span></li>
+          <li data-role="reply">
+            <b>Model again</b><span>Answer or ask</span>
+          </li>
+        </ol>
+        <p id="trace" aria-live="polite"></p>
+        <details>
+          <summary>How would I build this outside the game?</summary>
+          <p>
+            For a stock assistant, give it an item and price limit, describe a
+            read-only inventory function to your model, and send it the request.
+            Check the proposed call in application code. Return the actual
+            inventory result with the conversation. Save the case if another
+            worker needs to continue. End when the answer cites that result, or
+            ask for help if stock cannot be checked.
+          </p>
+          <p>
+            The downloadable JavaScript runs this order from goal to answer. The
+            model is scripted so you can inspect every decision. A production
+            implementation would replace <code>modelProposal</code> with its
+            chosen model provider and handle tool errors and turn limits.
+          </p>
+          <p>
+            <a href="examples/breakfast-order.mjs" download
+              >Download the runnable agent example</a
+            >
+            ·
+            <a href="https://openai.com/index/unrolling-the-codex-agent-loop/"
+              >See the loop in Codex</a
+            >
+          </p>
+          <p>
+            Run <code>node breakfast-order.mjs peach</code> to see the proposed
+            lookup, saved case and over-budget reply.
+          </p>
+        </details>
+      </section>
+      <section class="after">
+        <div>
+          <p class="eyebrow">After your shift</p>
+          <h2>Choose your next lesson</h2>
+          <p>
+            Build a helper for a missing lunchbox, then follow the course
+            through memory, swarms, agent harnesses and serving.
+          </p>
+        </div>
+        <div>
+          <a href="first-turn.html?study=route-01#register"
+            >Practice a different case →</a
+          ><a href="pocket-map.html">See all 13 units and readings →</a
+          ><a href="field-note-157.html">Read Michi’s field letter →</a>
+        </div>
+      </section>
+      <div class="teacher" data-lesson-guide></div>
+    </main>
+  </body>
+</html>

@@ -370,6 +370,8 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Koko’s Breakfast Counter', 'Build a first agent from a model, harness, tool and runtime', 'Bakery Lane', 0,
+      ['Foundations', 'Harnesses'], 'breakfast-order.html#counter', () => raw('miko-breakfast-order-v1')?.badge === true);
     add('Koko’s Lunchbox Register', 'Goal, model proposal, allowed tool, saved evidence and next decision', 'Bakery Lane', 0,
       ['Foundations', 'Harnesses'], 'first-turn.html#register', () => ['ferry', 'blank', 'signed'].every(day => raw('miko-first-turn-v1/' + day) === true));
     add('Yoru Bell Quay', 'Detect termination while delegated work and replies cross in flight', 'Swarm Orchard', 2,
