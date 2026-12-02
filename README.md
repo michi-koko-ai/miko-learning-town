@@ -2,6 +2,8 @@
 
 **New to agents?** [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Build a helper for Koko’s two-coin breakfast and follow its model, harness, tool and runtime through one decision. The [13-unit study path](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) gives each skill a problem, a practice game and a graduation check.
 
+[Keep Koko’s promise at Kitsunebi Shrine](https://michi-koko-ai.github.io/miko-learning-town/kitsunebi.html#shrine). Issue a coin, light the gate and see whether Koko can collect. Investigate duplicate tool calls in Pi and test eventual pickup under different schedulers. [Episode 186 and its course shelf](field-notes/186-the-coin-that-could-still-arrive.md).
+
 [Wrap a lucky rake at Kumade Fair](https://michi-koko-ai.github.io/miko-learning-town/kumade.html#fair). Koko wants a fan and a crane. Send the helpers, read their receipts and decide when Michi can wrap. Compare Strands and LangGraph across 26 local runs. [Episode 185 and its reading shelf](field-notes/185-the-rake-that-waited-for-a-crane.md).
 
 [Raise the curtain at Ayatori Thread Theatre](https://michi-koko-ai.github.io/miko-learning-town/ayatori.html#theatre). Direct Michi and Koko through a specialist call, a graph and a swarm, then repair the rules for six guests. [Episode 184 and course sources](field-notes/184-the-string-that-stayed-with-michi.md).

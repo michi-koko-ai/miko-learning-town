@@ -3293,5 +3293,14 @@
     "goal": "Choose which helpers to call and decide when their results can be combined.",
     "mechanism": "The harness records the requested branches. The runtime matches each receipt to its ticket and wraps once all selected branches have succeeded.",
     "example": "A fan-only order can wrap after the fan arrives. A fan-and-crane order must wait while Koko folds, paints and carries the crane."
+  },
+  "kitsunebi.html#shrine": {
+    "name": "Kitsunebi Promise Shrine",
+    "area": "Bakery Lane",
+    "level": 0,
+    "problem": "Michi promised Koko one moon coin. Which receipts prove a duplicate, and when can Koko wait forever?",
+    "goal": "Build a tool that issues once and find a runtime rule that lets the guest collect.",
+    "mechanism": "A second issue breaks the safety promise. A reachable loop that keeps missing pickup can break liveness. A saved invitation keeps pickup ready after the gate closes.",
+    "example": "Koko has one coin and waits three moments. She can still collect on the fourth. Two issue receipts on K17 already break the one-coin rule."
   }
 }

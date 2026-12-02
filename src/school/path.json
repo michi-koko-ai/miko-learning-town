@@ -3485,6 +3485,30 @@
       "type": "framework documentation",
       "url": "https://docs.camunda.io/docs/components/modeler/bpmn/inclusive-gateways/",
       "learn": "Compare a structured fan-out with the general BPMN join rules."
+    },
+    "kitsunebi_liveness": {
+      "title": "Defining Liveness · Alpern and Schneider",
+      "type": "paper",
+      "url": "https://ecommons.cornell.edu/entities/publication/2ed32f4f-cc5c-413b-ba16-5498641f1939",
+      "learn": "Explain why three waiting steps alone leave eventual pickup open."
+    },
+    "kitsunebi_lamport": {
+      "title": "PlusCal tutorial, session 9 · Leslie Lamport",
+      "type": "course lesson",
+      "url": "https://lamport.azurewebsites.net/tla/tutorial/session9.html",
+      "learn": "Trace a permitted execution that violates progress, and identify the required fairness assumption."
+    },
+    "kitsunebi_video": {
+      "title": "TLA+ video course, lecture 9 · Leslie Lamport",
+      "type": "video lecture",
+      "url": "https://lamport.azurewebsites.net/video/videos.html",
+      "learn": "Compare continuously and repeatedly enabled actions at the pickup window."
+    },
+    "kitsunebi_pi": {
+      "title": "Pi agent loop · tool batches",
+      "type": "source code",
+      "url": "https://github.com/earendil-works/pi/blob/main/packages/agent/src/agent-loop.ts",
+      "learn": "Trace when Pi prepares a tool call and when the coin ledger changes."
     }
   },
   "units": [
@@ -3845,7 +3869,8 @@
         "narabikae_order",
         "narabikae_blank",
         "strands_helpers",
-        "kumade_course"
+        "kumade_course",
+        "kitsunebi_pi"
       ],
       "reading": {
         "source": "anthropic_tools",
@@ -3855,6 +3880,10 @@
         {
           "url": "nafuda.html#booth",
           "title": "Build a two-dock search tool and run the Nafuda timetable window"
+        },
+        {
+          "url": "kitsunebi.html#shrine",
+          "title": "Try one coin tool at the foxfire shrine"
         },
         {
           "url": "konpeito.html#shop",
@@ -3936,6 +3965,10 @@
           {
             "url": "first-walk.html#pier",
             "title": "Follow a ferry ID through two dependent tool calls"
+          },
+          {
+            "url": "kitsunebi.html#shrine",
+            "title": "Try one coin tool at the foxfire shrine"
           },
           {
             "url": "sensu.html#shop",
@@ -5645,12 +5678,20 @@
         "surimono_mcp",
         "surimono_mit",
         "surimono_wing",
-        "bunko_cops"
+        "bunko_cops",
+        "kitsunebi_liveness",
+        "kitsunebi_lamport",
+        "kitsunebi_video",
+        "kitsunebi_pi"
       ],
       "labs": [
         {
           "url": "yamabiko.html#oven",
           "title": "Recover the right reply and deduplicate a courier call"
+        },
+        {
+          "url": "kitsunebi.html#shrine",
+          "title": "Repair eventual pickup at Kitsunebi Promise Shrine"
         },
         {
           "url": "clocktower.html#bell",
@@ -5790,6 +5831,10 @@
           {
             "url": "surimono.html#press",
             "title": "Reconcile interrupted print jobs against the physical ledger"
+          },
+          {
+            "url": "kitsunebi.html#shrine",
+            "title": "Repair eventual pickup at Kitsunebi Promise Shrine"
           },
           {
             "url": "bunko.html#canal",

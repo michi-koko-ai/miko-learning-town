@@ -1,0 +1,237 @@
+[
+  {
+    "policy": "after",
+    "mode": "sequential",
+    "pair": {
+      "before": [
+        0,
+        1
+      ],
+      "work": [
+        1,
+        1
+      ],
+      "coins": 2,
+      "replies": [
+        {
+          "error": false,
+          "text": "Coin issued."
+        },
+        {
+          "error": true,
+          "text": "Duplicate recorded."
+        }
+      ]
+    },
+    "restart": {
+      "before": [
+        2
+      ],
+      "work": [
+        1
+      ],
+      "coins": 3,
+      "replies": [
+        {
+          "error": true,
+          "text": "Duplicate recorded."
+        }
+      ]
+    }
+  },
+  {
+    "policy": "after",
+    "mode": "parallel",
+    "pair": {
+      "before": [
+        0,
+        0
+      ],
+      "work": [
+        1,
+        1
+      ],
+      "coins": 2,
+      "replies": [
+        {
+          "error": true,
+          "text": "Duplicate recorded."
+        },
+        {
+          "error": true,
+          "text": "Duplicate recorded."
+        }
+      ]
+    },
+    "restart": {
+      "before": [
+        2
+      ],
+      "work": [
+        1
+      ],
+      "coins": 3,
+      "replies": [
+        {
+          "error": true,
+          "text": "Duplicate recorded."
+        }
+      ]
+    }
+  },
+  {
+    "policy": "before",
+    "mode": "sequential",
+    "pair": {
+      "before": [
+        0,
+        1
+      ],
+      "work": [
+        1
+      ],
+      "coins": 1,
+      "replies": [
+        {
+          "error": false,
+          "text": "Coin issued."
+        },
+        {
+          "error": true,
+          "text": "A receipt already exists."
+        }
+      ]
+    },
+    "restart": {
+      "before": [
+        1
+      ],
+      "work": [],
+      "coins": 1,
+      "replies": [
+        {
+          "error": true,
+          "text": "A receipt already exists."
+        }
+      ]
+    }
+  },
+  {
+    "policy": "before",
+    "mode": "parallel",
+    "pair": {
+      "before": [
+        0,
+        0
+      ],
+      "work": [
+        1,
+        1
+      ],
+      "coins": 2,
+      "replies": [
+        {
+          "error": false,
+          "text": "Coin issued."
+        },
+        {
+          "error": false,
+          "text": "Coin issued."
+        }
+      ]
+    },
+    "restart": {
+      "before": [
+        2
+      ],
+      "work": [],
+      "coins": 2,
+      "replies": [
+        {
+          "error": true,
+          "text": "A receipt already exists."
+        }
+      ]
+    }
+  },
+  {
+    "policy": "key",
+    "mode": "sequential",
+    "pair": {
+      "before": [
+        0,
+        1
+      ],
+      "work": [
+        1,
+        0
+      ],
+      "coins": 1,
+      "replies": [
+        {
+          "error": false,
+          "text": "Coin issued."
+        },
+        {
+          "error": false,
+          "text": "Receipt already exists."
+        }
+      ]
+    },
+    "restart": {
+      "before": [
+        1
+      ],
+      "work": [
+        0
+      ],
+      "coins": 1,
+      "replies": [
+        {
+          "error": false,
+          "text": "Receipt already exists."
+        }
+      ]
+    }
+  },
+  {
+    "policy": "key",
+    "mode": "parallel",
+    "pair": {
+      "before": [
+        0,
+        0
+      ],
+      "work": [
+        1,
+        0
+      ],
+      "coins": 1,
+      "replies": [
+        {
+          "error": false,
+          "text": "Coin issued."
+        },
+        {
+          "error": false,
+          "text": "Receipt already exists."
+        }
+      ]
+    },
+    "restart": {
+      "before": [
+        1
+      ],
+      "work": [
+        0
+      ],
+      "coins": 1,
+      "replies": [
+        {
+          "error": false,
+          "text": "Receipt already exists."
+        }
+      ]
+    }
+  }
+]

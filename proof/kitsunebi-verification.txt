@@ -1,0 +1,11 @@
+Episode 186 · Kitsunebi Promise Shrine
+
+Local checks
+- python3 build.py and git diff --check passed. Ruff checked the two model-check runners. Prettier formatted the new page, styles, modules and browser checks.
+- node proof/kitsunebi-engine.mjs checked three ordered wish replays, invalid actions, four distinct rehearsal witnesses, nine invitation predictions, a three-heart defeat, a deadline, a successful duel and the two downloadable rewards. The replay preserves receipts from failed duel tickets.
+- node proof/school-engine.cjs and python3 proof/school-python.py passed the first-agent role, live inventory, transcript, recovery and reservation checks.
+- The 52 existing local browser suites passed across the initial run and one rerun. Ajisai timed out once waiting for an earlier breakfast shift to finish reloading during concurrent testing, then passed at both widths in isolation. Every one of the 358 lesson destinations carried its worked example, learning goal, study route and street return.
+- proof/kitsunebi.cjs passed at 1120px and 375px. The player entered from the bakery introduction, walked between landmarks, played three wishes, filed the four expert witnesses, lost and recovered three hearts, defeated the fox, reloaded progress and returned via the street and study map. The JPEG screenshots and MP4 show the played room. The player’s separate PNG seal is 1000 × 680.
+- The browser downloaded the witness book, engine, two TLA+ specifications, check runners, Pi program and recorded outcomes. The engine replayed the authentic book and rejected a modified boss outcome. Pi 0.79.3 and SQLite reproduced all six archived two-agent experiments. TLC reran the 24 wish checks and nine invitation configurations. Where a counterexample is possible, its path may depend on the checker build.
+- proof/kitsunebi-start.cjs passed at 320px, with a slow module, corrupt save, unavailable recordings, blocked local storage and JavaScript disabled. The static first wish, four roles and worked example remained readable.
+- Visual review covered the actual desktop welcome, touch boss reward and frames from the recorded game. The opening names safety and liveness before the first move.

@@ -1,0 +1,21 @@
+{
+  "example": "Koko has ticket K17, one issued coin and a pickup gate that blinks.",
+  "stages": [
+    {
+      "label": "Model proposes",
+      "detail": "Michi proposes issuing K17. A repeated proposal can request the same effect twice."
+    },
+    {
+      "label": "Harness dispatches",
+      "detail": "Pi checks and schedules the calls. A batched pair can both read an empty ledger before execution."
+    },
+    {
+      "label": "Tool records",
+      "detail": "Store K17 as a unique key in the coin ledger. The second call returns the existing receipt."
+    },
+    {
+      "label": "Runtime schedules",
+      "detail": "When a valid opening occurs, save an invitation. The pickup job stays eligible after the lamp goes dark."
+    }
+  ]
+}

@@ -1,0 +1,458 @@
+[
+  {
+    "seal": false,
+    "blinks": false,
+    "duty": "none",
+    "safe": {
+      "pass": false,
+      "distinct": 3,
+      "trace": [
+        {
+          "action": "Initial",
+          "coins": 0,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 1,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 2,
+          "picked": false,
+          "gate": true
+        }
+      ],
+      "loop": null
+    },
+    "live": {
+      "pass": false,
+      "distinct": 5,
+      "trace": [
+        {
+          "action": "Initial",
+          "coins": 0,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 1,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 2,
+          "picked": false,
+          "gate": true
+        }
+      ],
+      "loop": 3
+    }
+  },
+  {
+    "seal": false,
+    "blinks": false,
+    "duty": "weak",
+    "safe": {
+      "pass": false,
+      "distinct": 3,
+      "trace": [
+        {
+          "action": "Initial",
+          "coins": 0,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 1,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 2,
+          "picked": false,
+          "gate": true
+        }
+      ],
+      "loop": null
+    },
+    "live": {
+      "pass": true,
+      "distinct": 5,
+      "trace": [],
+      "loop": null
+    }
+  },
+  {
+    "seal": false,
+    "blinks": false,
+    "duty": "strong",
+    "safe": {
+      "pass": false,
+      "distinct": 3,
+      "trace": [
+        {
+          "action": "Initial",
+          "coins": 0,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 1,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 2,
+          "picked": false,
+          "gate": true
+        }
+      ],
+      "loop": null
+    },
+    "live": {
+      "pass": true,
+      "distinct": 5,
+      "trace": [],
+      "loop": null
+    }
+  },
+  {
+    "seal": false,
+    "blinks": true,
+    "duty": "none",
+    "safe": {
+      "pass": false,
+      "distinct": 4,
+      "trace": [
+        {
+          "action": "Initial",
+          "coins": 0,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 1,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 2,
+          "picked": false,
+          "gate": true
+        }
+      ],
+      "loop": null
+    },
+    "live": {
+      "pass": false,
+      "distinct": 8,
+      "trace": [
+        {
+          "action": "Initial",
+          "coins": 0,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Turn",
+          "coins": 0,
+          "picked": false,
+          "gate": false
+        },
+        {
+          "action": "Issue",
+          "coins": 1,
+          "picked": false,
+          "gate": false
+        },
+        {
+          "action": "Issue",
+          "coins": 2,
+          "picked": false,
+          "gate": false
+        },
+        {
+          "action": "Turn",
+          "coins": 2,
+          "picked": false,
+          "gate": true
+        }
+      ],
+      "loop": 4
+    }
+  },
+  {
+    "seal": false,
+    "blinks": true,
+    "duty": "weak",
+    "safe": {
+      "pass": false,
+      "distinct": 4,
+      "trace": [
+        {
+          "action": "Initial",
+          "coins": 0,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 1,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 2,
+          "picked": false,
+          "gate": true
+        }
+      ],
+      "loop": null
+    },
+    "live": {
+      "pass": false,
+      "distinct": 8,
+      "trace": [
+        {
+          "action": "Initial",
+          "coins": 0,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 1,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 2,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Turn",
+          "coins": 2,
+          "picked": false,
+          "gate": false
+        }
+      ],
+      "loop": 3
+    }
+  },
+  {
+    "seal": false,
+    "blinks": true,
+    "duty": "strong",
+    "safe": {
+      "pass": false,
+      "distinct": 4,
+      "trace": [
+        {
+          "action": "Initial",
+          "coins": 0,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 1,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 2,
+          "picked": false,
+          "gate": true
+        }
+      ],
+      "loop": null
+    },
+    "live": {
+      "pass": true,
+      "distinct": 8,
+      "trace": [],
+      "loop": null
+    }
+  },
+  {
+    "seal": true,
+    "blinks": false,
+    "duty": "none",
+    "safe": {
+      "pass": true,
+      "distinct": 3,
+      "trace": [],
+      "loop": null
+    },
+    "live": {
+      "pass": false,
+      "distinct": 3,
+      "trace": [
+        {
+          "action": "Initial",
+          "coins": 0,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 1,
+          "picked": false,
+          "gate": true
+        }
+      ],
+      "loop": 2
+    }
+  },
+  {
+    "seal": true,
+    "blinks": false,
+    "duty": "weak",
+    "safe": {
+      "pass": true,
+      "distinct": 3,
+      "trace": [],
+      "loop": null
+    },
+    "live": {
+      "pass": true,
+      "distinct": 3,
+      "trace": [],
+      "loop": null
+    }
+  },
+  {
+    "seal": true,
+    "blinks": false,
+    "duty": "strong",
+    "safe": {
+      "pass": true,
+      "distinct": 3,
+      "trace": [],
+      "loop": null
+    },
+    "live": {
+      "pass": true,
+      "distinct": 3,
+      "trace": [],
+      "loop": null
+    }
+  },
+  {
+    "seal": true,
+    "blinks": true,
+    "duty": "none",
+    "safe": {
+      "pass": true,
+      "distinct": 5,
+      "trace": [],
+      "loop": null
+    },
+    "live": {
+      "pass": false,
+      "distinct": 5,
+      "trace": [
+        {
+          "action": "Initial",
+          "coins": 0,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 1,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Turn",
+          "coins": 1,
+          "picked": false,
+          "gate": false
+        },
+        {
+          "action": "Turn",
+          "coins": 1,
+          "picked": false,
+          "gate": true
+        }
+      ],
+      "loop": 3
+    }
+  },
+  {
+    "seal": true,
+    "blinks": true,
+    "duty": "weak",
+    "safe": {
+      "pass": true,
+      "distinct": 5,
+      "trace": [],
+      "loop": null
+    },
+    "live": {
+      "pass": false,
+      "distinct": 5,
+      "trace": [
+        {
+          "action": "Initial",
+          "coins": 0,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Issue",
+          "coins": 1,
+          "picked": false,
+          "gate": true
+        },
+        {
+          "action": "Turn",
+          "coins": 1,
+          "picked": false,
+          "gate": false
+        },
+        {
+          "action": "Turn",
+          "coins": 1,
+          "picked": false,
+          "gate": true
+        }
+      ],
+      "loop": 3
+    }
+  },
+  {
+    "seal": true,
+    "blinks": true,
+    "duty": "strong",
+    "safe": {
+      "pass": true,
+      "distinct": 5,
+      "trace": [],
+      "loop": null
+    },
+    "live": {
+      "pass": true,
+      "distinct": 5,
+      "trace": [],
+      "loop": null
+    }
+  }
+]

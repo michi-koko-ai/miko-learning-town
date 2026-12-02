@@ -646,5 +646,9 @@
   "kumade.html": {
     "problem": "A travel agent searches for the hotel and train a guest requested. The train result appears first. Can it issue the complete itinerary?",
     "transfer": "Remember which searches the guest requested. Match each reply to this itinerary revision, hold a failed search for a retry, and publish the combined itinerary once."
+  },
+  "kitsunebi.html": {
+    "problem": "A refund agent accepts an order. The tool might credit it twice, or a scheduler might keep skipping the job that sends the receipt.",
+    "transfer": "Check the payment ledger for duplicate credits. Follow the pending job through a repeating execution and state what guarantees it service."
   }
 }
