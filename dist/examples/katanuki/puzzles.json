@@ -1,0 +1,234 @@
+[
+  {
+    "id": "single",
+    "label": "One guest and one sugar cat",
+    "start": 1,
+    "expected": true,
+    "ops": [
+      {
+        "id": "Koko",
+        "client": 0,
+        "kind": "claim",
+        "call": 1,
+        "end": 2,
+        "out": "bag"
+      },
+      {
+        "id": "Clerk",
+        "client": 1,
+        "kind": "read",
+        "call": 3,
+        "end": 4,
+        "out": "0"
+      }
+    ]
+  },
+  {
+    "id": "slow",
+    "label": "A slow glance at the tray",
+    "start": 1,
+    "expected": true,
+    "ops": [
+      {
+        "id": "Michi",
+        "client": 0,
+        "kind": "read",
+        "call": 1,
+        "end": 5,
+        "out": "0"
+      },
+      {
+        "id": "Koko",
+        "client": 1,
+        "kind": "claim",
+        "call": 2,
+        "end": 3,
+        "out": "bag"
+      }
+    ]
+  },
+  {
+    "id": "double",
+    "label": "Two bags from one tray",
+    "start": 1,
+    "expected": false,
+    "ops": [
+      {
+        "id": "Michi",
+        "client": 0,
+        "kind": "claim",
+        "call": 1,
+        "end": 4,
+        "out": "bag"
+      },
+      {
+        "id": "Koko",
+        "client": 1,
+        "kind": "claim",
+        "call": 2,
+        "end": 3,
+        "out": "bag"
+      }
+    ]
+  },
+  {
+    "id": "restock",
+    "label": "A refill between two bags",
+    "start": 1,
+    "expected": true,
+    "ops": [
+      {
+        "id": "Michi",
+        "client": 0,
+        "kind": "claim",
+        "call": 1,
+        "end": 5,
+        "out": "bag"
+      },
+      {
+        "id": "Koko",
+        "client": 1,
+        "kind": "claim",
+        "call": 3,
+        "end": 7,
+        "out": "bag"
+      },
+      {
+        "id": "Baker",
+        "client": 2,
+        "kind": "refill",
+        "call": 2,
+        "end": 6,
+        "out": "added"
+      },
+      {
+        "id": "Clerk",
+        "client": 3,
+        "kind": "read",
+        "call": 8,
+        "end": 9,
+        "out": "0"
+      }
+    ]
+  },
+  {
+    "id": "late",
+    "label": "A sale with a late glance",
+    "start": 1,
+    "expected": false,
+    "ops": [
+      {
+        "id": "Koko",
+        "client": 0,
+        "kind": "claim",
+        "call": 1,
+        "end": 2,
+        "out": "bag"
+      },
+      {
+        "id": "Clerk",
+        "client": 1,
+        "kind": "read",
+        "call": 3,
+        "end": 4,
+        "out": "1"
+      }
+    ]
+  },
+  {
+    "id": "empty",
+    "label": "An empty tray while the baker waits",
+    "start": 0,
+    "expected": true,
+    "ops": [
+      {
+        "id": "Baker",
+        "client": 0,
+        "kind": "refill",
+        "call": 1,
+        "end": 7,
+        "out": "added"
+      },
+      {
+        "id": "Michi",
+        "client": 1,
+        "kind": "claim",
+        "call": 2,
+        "end": 3,
+        "out": "empty"
+      },
+      {
+        "id": "Koko",
+        "client": 2,
+        "kind": "claim",
+        "call": 4,
+        "end": 6,
+        "out": "bag"
+      }
+    ]
+  },
+  {
+    "id": "future",
+    "label": "A refill after both guests leave",
+    "start": 1,
+    "expected": false,
+    "ops": [
+      {
+        "id": "Michi",
+        "client": 0,
+        "kind": "claim",
+        "call": 1,
+        "end": 4,
+        "out": "bag"
+      },
+      {
+        "id": "Koko",
+        "client": 1,
+        "kind": "claim",
+        "call": 2,
+        "end": 3,
+        "out": "bag"
+      },
+      {
+        "id": "Baker",
+        "client": 2,
+        "kind": "refill",
+        "call": 5,
+        "end": 6,
+        "out": "added"
+      }
+    ]
+  },
+  {
+    "id": "conflict",
+    "label": "Two window readings with one refill",
+    "start": 0,
+    "expected": false,
+    "ops": [
+      {
+        "id": "Baker",
+        "client": 0,
+        "kind": "refill",
+        "call": 1,
+        "end": 6,
+        "out": "added"
+      },
+      {
+        "id": "Michi",
+        "client": 1,
+        "kind": "read",
+        "call": 2,
+        "end": 3,
+        "out": "1"
+      },
+      {
+        "id": "Koko",
+        "client": 2,
+        "kind": "read",
+        "call": 4,
+        "end": 5,
+        "out": "0"
+      }
+    ]
+  }
+]

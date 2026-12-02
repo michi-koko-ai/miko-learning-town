@@ -1,0 +1,8 @@
+Episode 187 · Katanuki Candy Counter
+
+Local acceptance
+- Entered from the town’s first-agent walk, played the candy rail, created two different histories at the actual windows, crossed all three ferry landings, downloaded both rewards and returned to the same street. The course map opens the room in units 2 and 10. The episode letter renders a model-to-runtime diagram.
+- The 1120px keyboard and 375px touch runs checked eight teaching histories, four measured histories, all six ferry readings, wrong answers with explanations, correct orders, saved progress, revalidation after a changed saved receipt, the combined town stamp and rejection of an altered ferry pass. A separate 320px check covered slow startup, corrupt saves, storage denial and the static worked example with JavaScript disabled.
+- The downloaded ZIP contained eleven workshop files. Each matched the individual served file. Node 25.4.0 with Pi 0.79.3 reproduced the four SQLite histories using a scripted model. Go 1.24.2 with Porcupine v1.3.1 confirmed seven legal and five impossible candy histories. The six complete ferry variants returned Illegal, Ok, Ok, Ok, Illegal and Illegal. The native tools and the browser use separate sequential checkers.
+- All 54 existing local browser suites passed. The map audit visited 359 lesson destinations. The school engine and downloaded Python agent passed. Two builds reproduced identical bytes for the room, walk, ZIP and episode letter. The JS modules passed Node syntax checks, Go passed vet and gofmt, and the staged diff passed the Git whitespace check.
+- Reviewed the mobile welcome, illustrated ferry, receipt rail and a frame from the 15-second H.264 gameplay recording. The candy counter and kappa ferry are original generated illustrations.

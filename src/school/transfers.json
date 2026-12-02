@@ -650,5 +650,9 @@
   "kitsunebi.html": {
     "problem": "A refund agent accepts an order. The tool might credit it twice, or a scheduler might keep skipping the job that sends the receipt.",
     "transfer": "Check the payment ledger for duplicate credits. Follow the pending job through a repeating execution and state what guarantees it service."
+  },
+  "katanuki.html": {
+    "problem": "Two ferry-booking agents send seat confirmations for the last seat. A clerk later reads zero seats left.",
+    "transfer": "Use each booking interval and reply to reconstruct a valid order, or show why a later seat release cannot justify the two confirmations."
   }
 }

@@ -3302,5 +3302,14 @@
     "goal": "Build a tool that issues once and find a runtime rule that lets the guest collect.",
     "mechanism": "A second issue breaks the safety promise. A reachable loop that keeps missing pickup can break liveness. A saved invitation keeps pickup ready after the gate closes.",
     "example": "Koko has one coin and waits three moments. She can still collect on the fourth. Two issue receipts on K17 already break the one-coin rule."
+  },
+  "katanuki.html#counter": {
+    "name": "Katanuki Candy Counter",
+    "area": "Bakery Lane",
+    "level": 0,
+    "problem": "Two helpers say they handed out the last sugar cat. Can both receipts fit one tray?",
+    "goal": "Order overlapping tool calls and explain when the recorded replies cannot all be true.",
+    "mechanism": "A valid order follows the tray rule and keeps any call that ended before another began in front of it.",
+    "example": "Koko takes the last candy while Michi is counting. A count of zero fits if Koko’s claim takes effect first."
   }
 }

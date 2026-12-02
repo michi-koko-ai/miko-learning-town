@@ -1,0 +1,50 @@
+[
+  {
+    "id": "single",
+    "result": "Ok"
+  },
+  {
+    "id": "slow",
+    "result": "Ok"
+  },
+  {
+    "id": "double",
+    "result": "Illegal"
+  },
+  {
+    "id": "restock",
+    "result": "Ok"
+  },
+  {
+    "id": "late",
+    "result": "Illegal"
+  },
+  {
+    "id": "empty",
+    "result": "Ok"
+  },
+  {
+    "id": "future",
+    "result": "Illegal"
+  },
+  {
+    "id": "conflict",
+    "result": "Illegal"
+  },
+  {
+    "id": "split-serial",
+    "result": "Ok"
+  },
+  {
+    "id": "split-overlap",
+    "result": "Illegal"
+  },
+  {
+    "id": "guarded-serial",
+    "result": "Ok"
+  },
+  {
+    "id": "guarded-overlap",
+    "result": "Ok"
+  }
+]

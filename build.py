@@ -177,12 +177,21 @@ with zipfile.ZipFile(DIST / 'examples/omoide-desk.zip', 'w') as archive:
         info = zipfile.ZipInfo(name, date_time=(2026, 12, 1, 0, 0, 0))
         archive.writestr(info, (ROOT / 'examples' / name).read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
 
-with zipfile.ZipFile(DIST / 'examples/kitsunebi-workshop.zip', 'w') as archive:
-    for source in sorted((DIST / 'examples/kitsunebi').iterdir()):
-        if source.is_file() and not source.name.startswith('.'):
-            info = zipfile.ZipInfo(source.name, date_time=(2026, 12, 2, 0, 0, 0))
-            info.external_attr = 0o644 << 16
-            archive.writestr(info, source.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+candy_source = ROOT / 'src/katanuki'
+candy_kit = DIST / 'examples/katanuki'
+candy_data = {key: json.loads((candy_kit / filename).read_text())
+              for key, filename in [('manual', 'puzzles.json'), ('native', 'agents.json'), ('verdicts', 'verdicts.json')]}
+candy_room = (candy_source / 'room.template.html').read_text()
+(DIST / 'katanuki.html').write_text(candy_room.replace('__FERRY_ROOM__', (candy_source / 'ferry.html').read_text())
+                                    .replace('__CANDY_DATA__', json.dumps(candy_data, ensure_ascii=False).replace('<', r'\u003c')))
+
+for workshop in ('kitsunebi', 'katanuki'):
+    with zipfile.ZipFile(DIST / 'examples' / (workshop + '-workshop.zip'), 'w') as archive:
+        for source in sorted((DIST / 'examples' / workshop).iterdir()):
+            if source.is_file() and not source.name.startswith('.'):
+                info = zipfile.ZipInfo(source.name, date_time=(2026, 12, 2, 0, 0, 0))
+                info.external_attr = 0o644 << 16
+                archive.writestr(info, source.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
 
 with zipfile.ZipFile(DIST / 'examples/yoru-workers.zip', 'w') as archive:
     for name in ('yoru-quay.mjs', 'yoru-worker.mjs', 'yoru-crew.mjs'):

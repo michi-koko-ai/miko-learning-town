@@ -370,6 +370,8 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Katanuki Candy Counter', 'Overlapping agent tools and linearizable histories', 'Bakery Lane', 0,
+      ['Harnesses', 'Evaluation'], 'katanuki.html#counter', () => raw('miko-katanuki-complete-v1') === true);
     add('Kitsunebi Promise Shrine', 'Tool safety, eventual pickup and runtime fairness', 'Bakery Lane', 0,
       ['Harnesses', 'Evaluation'], 'kitsunebi.html#shrine', () => raw('miko-kitsunebi-moon-v1') === true);
     add('Kumade Lucky Rake Fair', 'Dispatching helpers and joining their results', 'Bakery Lane', 0,

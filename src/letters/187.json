@@ -1,0 +1,21 @@
+{
+  "example": "Both agents were told they got the last sugar cat. The tray now reads zero.",
+  "stages": [
+    {
+      "label": "Model asks",
+      "detail": "Each guest requests a claim through its own Pi agent."
+    },
+    {
+      "label": "Harness dispatches",
+      "detail": "Both calls can enter the shared tray tool before either reply returns."
+    },
+    {
+      "label": "Tool replies",
+      "detail": "A guarded decrement hands out one bag. A split read and write can hand out two."
+    },
+    {
+      "label": "Runtime records",
+      "detail": "Order the completed calls and keep every guest’s reply. Two bags from one tray need a refill between the claims."
+    }
+  ]
+}

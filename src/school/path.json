@@ -3509,6 +3509,24 @@
       "type": "source code",
       "url": "https://github.com/earendil-works/pi/blob/main/packages/agent/src/agent-loop.ts",
       "learn": "Trace when Pi prepares a tool call and when the coin ledger changes."
+    },
+    "katanuki_paper": {
+      "title": "Linearizability · Herlihy and Wing",
+      "type": "paper",
+      "url": "https://www.cs.columbia.edu/~wing/publications/HerlihyWing90.pdf",
+      "learn": "Explain where a claim can take effect between invocation and response."
+    },
+    "katanuki_class": {
+      "title": "Distributed Systems 7.2 · Martin Kleppmann",
+      "type": "video course",
+      "url": "https://www.youtube.com/watch?v=noUNH3jDLC0",
+      "learn": "Trace overlapping operations on a shared object."
+    },
+    "katanuki_checker": {
+      "title": "Testing distributed systems for linearizability · Anish Athalye",
+      "type": "engineering article",
+      "url": "https://anishathalye.com/testing-distributed-systems-for-linearizability/",
+      "learn": "Write a sequential rule and use it to check a recorded history."
     }
   },
   "units": [
@@ -3878,6 +3896,10 @@
       },
       "labs": [
         {
+          "url": "katanuki.html#counter",
+          "title": "Serve one sugar cat at two tool windows"
+        },
+        {
           "url": "nafuda.html#booth",
           "title": "Build a two-dock search tool and run the Nafuda timetable window"
         },
@@ -3962,6 +3984,10 @@
         "check": "Send a valid request and an invalid one. Identify which call the harness can execute.",
         "learn": "to turn a proposed tool call into an allowed lookup, then use its result.",
         "followups": [
+          {
+            "url": "katanuki.html#counter",
+            "title": "Serve one sugar cat at two tool windows"
+          },
           {
             "url": "first-walk.html#pier",
             "title": "Follow a ferry ID through two dependent tool calls"
@@ -5682,9 +5708,17 @@
         "kitsunebi_liveness",
         "kitsunebi_lamport",
         "kitsunebi_video",
-        "kitsunebi_pi"
+        "kitsunebi_pi",
+        "katanuki_paper",
+        "katanuki_class",
+        "katanuki_checker"
       ],
       "labs": [
+        {
+          "url": "katanuki.html#counter",
+          "title": "Investigate the last ferry seat at Katanuki Candy Counter",
+          "primary": true
+        },
         {
           "url": "yamabiko.html#oven",
           "title": "Recover the right reply and deduplicate a courier call"
@@ -5828,6 +5862,10 @@
           "title": "Take the signal box night shift"
         },
         "followups": [
+          {
+            "url": "katanuki.html#counter",
+            "title": "Investigate the last ferry seat at Katanuki Candy Counter"
+          },
           {
             "url": "surimono.html#press",
             "title": "Reconcile interrupted print jobs against the physical ledger"

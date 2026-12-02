@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Katanuki Candy Counter · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="katanuki.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=187"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="katanuki.mjs"></script>
+  </head>
+  <body>
+    <header class="room-nav">
+      <a href="walk.html#at/katanuki.html%23counter">‹ Bakery Lane</a>
+      <nav aria-label="Study navigation">
+        <a href="first-walk.html#route">First agent</a> ·
+        <a href="pocket-map.html">Study path</a>
+      </nav>
+    </header>
+    <main id="counter">
+      <section class="hero">
+        <div>
+          <small>Michi and Koko’s candy shift</small>
+          <h1>Katanuki Candy Counter</h1>
+          <p>
+            Two cats want the last sugar cat. Both helpers bring back a receipt
+            saying “bag.” Could both tool calls have told the truth?
+          </p>
+          <p>
+            <b>You’ll learn linearizability.</b> Arrange the calls into one
+            possible history of the shared tray. Keep every guest’s reply and
+            every order forced by the clock.
+          </p>
+          <p>
+            Each model asks for candy. Its harness calls the tray tool. Your job
+            is to check whether the tool kept its promise to both guests.
+          </p>
+          <a href="#play">Open the first ticket ↓</a>
+        </div>
+        <img
+          src="assets/katanuki-counter.webp"
+          alt="Michi and Koko show two order slips for one pink cat-shaped candy on Tanuki’s tray."
+        />
+      </section>
+      <nav class="stalls" aria-label="Walk through the candy shop">
+        <a href="#play">Receipt rail</a><a href="#windows">Two windows</a
+        ><a href="#ferry">Kappa’s ferry</a>
+      </nav>
+      <section id="play">
+        <noscript
+          ><p>
+            Start with one candy. Koko’s claim returns a bag at tick 2. The
+            clerk calls at tick 3 and reads zero. Koko must come first. Change
+            the clerk’s reply to one and no order works. Enable JavaScript to
+            place the slips yourself.
+          </p></noscript
+        >
+        <label
+          >Guest history
+          <select id="cases" disabled data-ready></select
+        ></label>
+        <p id="level"></p>
+        <h2 id="title"></h2>
+        <p id="mission">
+          A claim takes one candy and returns “bag,” or returns “empty” when the
+          tray is bare. A read counts the candy. A refill adds one. Use the call
+          and return times to choose whose turn could come first.
+        </p>
+        <ol id="timeline" class="track"></ol>
+        <p>
+          A bar runs from the tool call to its reply. Two bars that overlap can
+          trade places if both receipts still fit.
+        </p>
+        <h3>Lay the slips on Tanuki’s rail</h3>
+        <div id="cards" class="row tools"></div>
+        <p id="rail" class="rail"></p>
+        <p id="stock"></p>
+        <p id="why" class="why" role="status"></p>
+        <div class="row">
+          <button id="undo" disabled data-ready>Lift last slip</button
+          ><button id="clear" disabled data-ready>Clear this rail</button
+          ><button id="search" disabled data-ready>Try every ordering</button>
+        </div>
+        <ol id="branches"></ol>
+        <div class="row">
+          <button id="approve" disabled data-ready>Seal this witness</button
+          ><button id="reject" disabled data-ready>Stamp “impossible”</button
+          ><button id="next" disabled data-ready>Next guests →</button>
+        </div>
+        <p id="stars" role="status"></p>
+        <div id="reward" hidden>
+          <h3>Tanuki’s sugar-cat stamp</h3>
+          <p>
+            You accounted for every guest on twelve shifts. Take your candy-shop
+            passport. Each page keeps the order you found or the failed branches
+            you checked.
+          </p>
+          <button id="save-book" disabled data-ready>
+            Take my receipt book (JSON)
+          </button>
+        </div>
+      </section>
+      <section id="windows" aria-labelledby="window-title">
+        <h2 id="window-title">Work both windows</h2>
+        <p>
+          Help Michi and Koko serve the last sugar cat. Let both clerks look
+          before either wraps. Who gets a bag? Switch the tool rule and play the
+          same four moves again.
+        </p>
+        <label
+          >How to take candy
+          <select id="window-rule" disabled data-ready>
+            <option value="split">Write down the stock, then wrap</option>
+            <option value="guarded">
+              Check and take together at wrapping time
+            </option>
+          </select>
+        </label>
+        <div class="counter-windows">
+          <div>
+            <strong>Michi’s window</strong>
+            <p id="window-Michi">Waiting for a guest</p>
+            <button data-window="Michi" disabled data-ready>Michi looks</button>
+          </div>
+          <div class="sugar-tray">
+            <span aria-hidden="true">🌸</span
+            ><strong id="window-stock">1 sugar cat</strong>
+          </div>
+          <div>
+            <strong>Koko’s window</strong>
+            <p id="window-Koko">Waiting for a guest</p>
+            <button data-window="Koko" disabled data-ready>Koko looks</button>
+          </div>
+        </div>
+        <p>Counter receipts</p>
+        <ol id="window-log" aria-live="polite"></ol>
+        <p id="window-result" role="status"></p>
+        <button id="window-rail" disabled>
+          Check my receipts on the rail ↑
+        </button>
+        <button id="window-again" disabled data-ready>
+          Refill and try again
+        </button>
+      </section>
+      <section>
+        <h2>Build the agent behind the counter</h2>
+        <ol class="flow">
+          <li>
+            <b>1 · Model proposes</b>Each guest’s model asks to claim one candy.
+          </li>
+          <li>
+            <b>2 · Harness calls</b>Two independent Pi agents can send requests
+            to one tray.
+          </li>
+          <li>
+            <b>3 · Tool changes stock</b>A successful claim must remove one
+            candy and give one bag.
+          </li>
+          <li>
+            <b>4 · Runtime records</b>Keep each call, each response and its
+            guest. Test the combined history.
+          </li>
+        </ol>
+      </section>
+      __FERRY_ROOM__
+      <details id="workshop" class="paper">
+        <summary>Workshop · Run two real Pi agents at one tray</summary>
+        <p>
+          Each guest gets a new agent with the same local scripted model. Each
+          tool opens its own connection to one SQLite file. In the split version
+          the tool reads the stock, waits for the second cat and later writes
+          back its snapshot. The guarded version checks stock in the decrement
+          itself. The last row is the clerk’s final stock read.
+        </p>
+        <label
+          >Tool
+          <select id="tool" disabled data-ready>
+            <option value="split">Separate read and write</option>
+            <option value="guarded">Guard the decrement</option>
+          </select></label
+        ><label
+          >Guests
+          <select id="timing" disabled data-ready>
+            <option value="overlap">Enter together</option>
+            <option value="serial">One at a time</option>
+          </select></label
+        >
+        <p id="native"></p>
+        <button id="try-native" disabled data-ready>
+          Put these actual slips on the rail
+        </button>
+        <p>
+          <a href="examples/katanuki-workshop.zip" download
+            >Download the whole workshop (ZIP)</a
+          >
+          to replay the Pi shifts, the ferry manifests and your earned candy
+          passport.
+        </p>
+        <p>
+          Porcupine checked all twelve candy histories against the same
+          sequential tray rule. A legal history shows that these observations
+          fit. Further schedules may produce different observations. The
+          workshop has completed calls and one shared object. An unanswered call
+          needs separate treatment.
+        </p>
+        <p>
+          To rerun the checker, keep the Go files together and run
+          <code>go run . puzzles.json agents.json</code>.
+          <a href="examples/katanuki/pi-counter.mjs" download>Pi program</a> ·
+          <a href="examples/katanuki/agents.json" download
+            >Measured histories</a
+          >
+          · <a href="examples/katanuki/main.go" download>Porcupine runner</a> ·
+          <a href="examples/katanuki/go.mod" download>Go module</a> ·
+          <a href="examples/katanuki/go.sum" download>Go checksums</a> ·
+          <a href="examples/katanuki/puzzles.json" download
+            >Teaching histories</a
+          >
+          ·
+          <a href="examples/katanuki/verdicts.json" download>Native verdicts</a
+          >.
+        </p>
+      </details>
+      <section>
+        <h2>Study shelf</h2>
+        <p>
+          Try the same puzzle on two agents reserving the last seat. Which
+          interval must come first? Could a restock really fit between the two
+          claims?
+          <a
+            href="https://www.cs.columbia.edu/~wing/publications/HerlihyWing90.pdf"
+            >Herlihy and Wing’s paper</a
+          >
+          ·
+          <a href="https://www.youtube.com/watch?v=noUNH3jDLC0"
+            >Cambridge lecture 7.2</a
+          >
+          ·
+          <a
+            href="https://anishathalye.com/testing-distributed-systems-for-linearizability/"
+            >Anish Athalye’s engineering walkthrough</a
+          >
+          · <a href="https://github.com/anishathalye/porcupine">Porcupine</a>.
+        </p>
+      </section>
+      <footer>
+        <a href="field-note-187.html">Koko’s illustrated field letter →</a> ·
+        <a href="kitsunebi.html#shrine">Visit the promise shrine</a> ·
+        <a data-study-return href="school.html#unit/route-10"
+          >Study reliable tool effects</a
+        >
+      </footer>
+    </main>
+    <script id="candy-data" type="application/json">
+      __CANDY_DATA__
+    </script>
+  </body>
+</html>

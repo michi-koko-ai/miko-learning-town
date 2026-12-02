@@ -1,0 +1,68 @@
+<section id="ferry" aria-labelledby="ferry-title">
+  <div class="ferry-intro">
+    <div>
+      <small>Expert · Ferry spirit challenge</small>
+      <h2 id="ferry-title">Kappa’s fog ferry</h2>
+      <p>
+        The boat has one free seat. A drop of river water washed a word off a
+        receipt. Every call finished, and the dock clock kept all its times. Can
+        you tell whether the agents overbooked?
+      </p>
+      <p>
+        Try both words on the wet ticket. Find an order that explains each
+        reading, or inspect every possible first move when a reading fails.
+      </p>
+    </div>
+    <img
+      loading="lazy"
+      src="assets/katanuki-ferry.webp"
+      width="900"
+      height="600"
+      alt="Michi and Koko examine the ferry spirit’s wet boarding slip beside a boat with one red seat."
+    />
+  </div>
+  <div id="ferry-board" hidden>
+    <nav class="row" id="ferry-stops" aria-label="Ferry landings"></nav>
+    <h3 id="ferry-name" tabindex="-1"></h3>
+    <p id="ferry-clue"></p>
+    <ol
+      id="ferry-track"
+      class="track"
+      aria-label="Recorded call and return times"
+    ></ol>
+    <label
+      >Try a word for the wet slip
+      <select id="ferry-value"></select
+    ></label>
+    <p>Lay the calls in the order they could have taken effect.</p>
+    <div id="ferry-cards" class="row tools"></div>
+    <p id="ferry-rail" class="rail"></p>
+    <p id="ferry-message" role="status"></p>
+    <div class="row">
+      <button id="ferry-undo">Lift last slip</button
+      ><button id="ferry-search">Inspect all possible first moves</button
+      ><button id="ferry-file">File this reading</button>
+    </div>
+    <ol id="ferry-branches"></ol>
+    <p id="ferry-filed"></p>
+    <fieldset id="ferry-verdict" disabled>
+      <legend>What can you tell the ferry captain?</legend>
+      <div class="row">
+        <button data-conclusion="both">Either reading fits</button
+        ><button data-conclusion="missing">We need the missing word</button
+        ><button data-conclusion="neither">Neither reading fits</button>
+      </div>
+    </fieldset>
+    <p id="ferry-report" role="status"></p>
+    <button id="ferry-next" hidden>Cross to the next landing →</button>
+    <p id="ferry-stamps"></p>
+    <div id="ferry-prize" hidden>
+      <h3>Kappa’s river pass</h3>
+      <p>
+        You carried three checked manifests through the fog. Take the ferry pass
+        and replay your evidence at home.
+      </p>
+      <button id="ferry-book">Take my ferry pass (JSON)</button>
+    </div>
+  </div>
+</section>
