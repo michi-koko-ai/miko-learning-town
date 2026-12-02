@@ -1,0 +1,244 @@
+[
+  {
+    "stopAt": "none",
+    "preflight": false,
+    "receiptCheck": false,
+    "printed": 1,
+    "receiptIds": [
+      "INK-P17"
+    ],
+    "events": [
+      "before-print",
+      "after-print",
+      "tool success"
+    ],
+    "transcript": [
+      "user ",
+      "assistant toolUse",
+      "toolResult ",
+      "assistant stop"
+    ]
+  },
+  {
+    "stopAt": "none",
+    "preflight": false,
+    "receiptCheck": true,
+    "printed": 1,
+    "receiptIds": [
+      "INK-P17"
+    ],
+    "events": [
+      "before-print",
+      "after-print",
+      "tool success"
+    ],
+    "transcript": [
+      "user ",
+      "assistant toolUse",
+      "toolResult ",
+      "assistant stop"
+    ]
+  },
+  {
+    "stopAt": "none",
+    "preflight": true,
+    "receiptCheck": false,
+    "printed": 1,
+    "receiptIds": [
+      "INK-P17"
+    ],
+    "events": [
+      "before-print",
+      "after-print",
+      "tool success"
+    ],
+    "transcript": [
+      "user ",
+      "assistant toolUse",
+      "toolResult ",
+      "assistant stop"
+    ]
+  },
+  {
+    "stopAt": "none",
+    "preflight": true,
+    "receiptCheck": true,
+    "printed": 1,
+    "receiptIds": [
+      "INK-P17"
+    ],
+    "events": [
+      "before-print",
+      "after-print",
+      "tool success"
+    ],
+    "transcript": [
+      "user ",
+      "assistant toolUse",
+      "toolResult ",
+      "assistant stop"
+    ]
+  },
+  {
+    "stopAt": "before-print",
+    "preflight": false,
+    "receiptCheck": false,
+    "printed": 1,
+    "receiptIds": [
+      "INK-P17"
+    ],
+    "events": [
+      "before-print",
+      "request stop",
+      "after-print",
+      "tool success"
+    ],
+    "transcript": [
+      "user ",
+      "assistant toolUse",
+      "toolResult ",
+      "assistant aborted"
+    ]
+  },
+  {
+    "stopAt": "before-print",
+    "preflight": false,
+    "receiptCheck": true,
+    "printed": 1,
+    "receiptIds": [
+      "INK-P17"
+    ],
+    "events": [
+      "before-print",
+      "request stop",
+      "after-print",
+      "tool error"
+    ],
+    "transcript": [
+      "user ",
+      "assistant toolUse",
+      "toolResult true",
+      "assistant aborted"
+    ]
+  },
+  {
+    "stopAt": "before-print",
+    "preflight": true,
+    "receiptCheck": false,
+    "printed": 0,
+    "receiptIds": [],
+    "events": [
+      "before-print",
+      "request stop",
+      "tool error"
+    ],
+    "transcript": [
+      "user ",
+      "assistant toolUse",
+      "toolResult true",
+      "assistant aborted"
+    ]
+  },
+  {
+    "stopAt": "before-print",
+    "preflight": true,
+    "receiptCheck": true,
+    "printed": 0,
+    "receiptIds": [],
+    "events": [
+      "before-print",
+      "request stop",
+      "tool error"
+    ],
+    "transcript": [
+      "user ",
+      "assistant toolUse",
+      "toolResult true",
+      "assistant aborted"
+    ]
+  },
+  {
+    "stopAt": "after-print",
+    "preflight": false,
+    "receiptCheck": false,
+    "printed": 1,
+    "receiptIds": [
+      "INK-P17"
+    ],
+    "events": [
+      "before-print",
+      "after-print",
+      "request stop",
+      "tool success"
+    ],
+    "transcript": [
+      "user ",
+      "assistant toolUse",
+      "toolResult ",
+      "assistant aborted"
+    ]
+  },
+  {
+    "stopAt": "after-print",
+    "preflight": false,
+    "receiptCheck": true,
+    "printed": 1,
+    "receiptIds": [
+      "INK-P17"
+    ],
+    "events": [
+      "before-print",
+      "after-print",
+      "request stop",
+      "tool error"
+    ],
+    "transcript": [
+      "user ",
+      "assistant toolUse",
+      "toolResult true",
+      "assistant aborted"
+    ]
+  },
+  {
+    "stopAt": "after-print",
+    "preflight": true,
+    "receiptCheck": false,
+    "printed": 1,
+    "receiptIds": [
+      "INK-P17"
+    ],
+    "events": [
+      "before-print",
+      "after-print",
+      "request stop",
+      "tool success"
+    ],
+    "transcript": [
+      "user ",
+      "assistant toolUse",
+      "toolResult ",
+      "assistant aborted"
+    ]
+  },
+  {
+    "stopAt": "after-print",
+    "preflight": true,
+    "receiptCheck": true,
+    "printed": 1,
+    "receiptIds": [
+      "INK-P17"
+    ],
+    "events": [
+      "before-print",
+      "after-print",
+      "request stop",
+      "tool error"
+    ],
+    "transcript": [
+      "user ",
+      "assistant toolUse",
+      "toolResult true",
+      "assistant aborted"
+    ]
+  }
+]
