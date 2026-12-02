@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#24374a" />
+    <meta
+      name="description"
+      content="Run Michi and Koko’s last-lantern ticket office. Learn what a running agent can prove with Temporal Queries, Signals and Updates."
+    />
+    <title>Hoshi’s Last Lantern · Miko Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="hoshipost.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=129"></script>
+    <script defer src="school-brief.js"></script>
+    <script defer src="course-ticket.js"></script>
+    <script type="module" src="hoshipost.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#counter">Skip to the ticket counter</a>
+    <header class="mast">
+      <a href="walk.html">🐾 Miko Town</a>
+      <nav aria-label="Town navigation">
+        <a href="hoshi.html#grove">Wish grove</a
+        ><a href="school.html#unit/route-10">Runtime course</a
+        ><a href="field-note-129.html">Field letter</a>
+      </nav>
+    </header>
+    <main>
+      <section id="office" class="intro">
+        <p class="kicker">Hoshi Wish Grove · Festival ticket office</p>
+        <h1>Hoshi’s Last Lantern</h1>
+        <p>
+          One star lantern, two guests and an empty inkpot. Can you tell Koko
+          what the booth received, what the clerk accepted and who went home
+          with a receipt?
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+      <section id="counter" tabindex="-1" aria-label="Playable ticket office">
+        <div class="steps" aria-label="Festival shifts" id="steps"></div>
+        <div class="tabletop">
+          <div class="scene" aria-label="Choose a message window">
+            <img
+              src="assets/last-lantern.webp"
+              width="1200"
+              height="800"
+              alt="Michi peeks through a brass window. A single golden star hangs over the ledger while Koko pulls the bell rope."
+            />
+            <div class="awning">
+              <span id="shutter"></span>
+              <div id="star-track" aria-label="Lantern state"></div>
+            </div>
+            <div class="windows">
+              <button data-act="query"><i>◎</i> Glass<span>Query</span></button
+              ><button data-act="signal">
+                <i>♬</i> Bell<span>Signal</span></button
+              ><button data-act="update">
+                <i>✿</i> Stamp<span>Update</span>
+              </button>
+            </div>
+          </div>
+          <section class="order">
+            <p class="kicker" id="chapter"></p>
+            <h2 id="task" tabindex="-1"></h2>
+            <p id="instruction"></p>
+            <div id="actions"></div>
+            <p id="status" role="status" aria-live="polite"></p>
+          </section>
+        </div>
+        <div class="books">
+          <section>
+            <h3>Worker’s board</h3>
+            <div id="board"></div>
+          </section>
+          <section>
+            <h3>Service history</h3>
+            <p class="fine">Signal and update events for this run</p>
+            <ol id="events"></ol>
+          </section>
+        </div>
+        <div id="prize"></div>
+      </section>
+      <details class="notes">
+        <summary>How the agent reaches this office</summary>
+        <ol class="flow">
+          <li><b>Goal</b> Koko wants to reserve the last lantern.</li>
+          <li>
+            <b>Harness</b> Its reservation tool sends an update with the guest’s
+            claim ID.
+          </li>
+          <li>
+            <b>Runtime</b> The worker checks stock, records the holder and waits
+            for ink.
+          </li>
+          <li>
+            <b>Reply</b> The harness returns the printed receipt to the model,
+            which can now confirm the booking.
+          </li>
+        </ol>
+      </details>
+      <details id="native" class="notes">
+        <summary>Compare the real Temporal runs</summary>
+        <div id="native-view" aria-live="polite">
+          Open the evidence to load the recorded runs.
+        </div>
+      </details>
+      <footer>
+        <a id="unit" href="school.html#unit/route-10">Return to study unit</a
+        ><a href="field-note-129.html">Worked example and course</a
+        ><a download href="examples/last_lantern.py"
+          >Download the Python worker</a
+        ><a href="last-lantern-runs.json">Recorded histories</a>
+      </footer>
+    </main>
+  </body>
+</html>

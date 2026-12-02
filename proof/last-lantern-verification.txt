@@ -1,0 +1,22 @@
+Episode 129 · From Bakery Lane to Hoshi’s Last Lantern
+
+Learning acceptance
+A fresh arrival starts in Bakery Lane. The first viewport names the lunchbox problem, explains an agent, shows model, harness, tool and runtime, and lets players change a clue. Opening the casebook exposes four decisions about the same parcel. Tested all eight choices and all four worked flows. A graduate following the parcel shortcut from a saved advanced street reaches the bakery case and can walk into Hoshi’s office. The clue and parcel controls on walk.html also worked with JavaScript disabled.
+
+Native runtime evidence
+The Python 3.12 example used temporalio 1.37.0 with an ephemeral local Temporal development server. Three separate server runs produced byte-identical last-lantern-runs.json. Each exercised both guest orders, a stopped worker, validator rejection, the accepted-but-waiting handler, the rival, original-ID retry and the mirror order. The third fixture handled two offline signals, restored the identical blue board and completed an ink-ready reservation. The game simulates a missing client reply. The worker directly checks what a repeated update ID returns in the same run.
+
+Local checks passed
+python3 build.py
+python3 proof/quality.py
+node proof/last-lantern-engine.mjs (16,807 five-command schedules and seven mirror omissions)
+node proof/compass-order.mjs (18 + 24 + 18 + 18 ordered core stops)
+node --check dist/hoshipost.mjs, dist/walk.js and dist/school-brief.js
+ruff check --isolated --no-cache dist/examples/last_lantern.py
+git diff --check
+proof/last-lantern.cjs, proof/first-look.cjs, proof/hoshi.cjs --live, proof/school.cjs --live, proof/streets.cjs --live
+All 303 lesson destinations rendered their expected learning guidance and return tickets in the door sweep. The four stages cover thirteen units and 78 core stops. The source shelf contains 327 distinct URLs.
+
+Browser capture
+Keyboard 1160 × 840 and touch 375 × 812 for the festival. Each guest won a different race. Both charms, saved progress, failure and retry, native evidence, a field-letter diagram, download equality, course returns and the entrance from the grove passed.
+Keyboard 1120 × 820 and touch 375 × 812 for the bakery. Both cats walked between visible houses before scrolling. The register demonstration and the first builder remained reachable. Inspected screenshots and frames from the H.264 recordings, last-lantern.mp4 (12.64 s) and first-look.mp4 (12.16 s).

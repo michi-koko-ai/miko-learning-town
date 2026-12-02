@@ -102,6 +102,25 @@ const capture = !process.argv.includes("--live");
           () => document.documentElement.scrollWidth <= innerWidth + 1,
         ),
       );
+      const parcel = page.locator("#agent-transfer");
+      await parcel.locator(":scope > summary").click();
+      const stops = parcel.locator(".parcel-stop");
+      const flowTerms = ["harness calls tool", "save observation", "original receipt", "inspect final bookings"];
+      for (let i = 0; i < flowTerms.length; i++) {
+        const stop = stops.nth(i);
+        await stop.locator("summary").click();
+        await stop.locator(".parcel-flow").filter({ hasText: flowTerms[i] }).waitFor();
+        for (let n = 0; n < 2; n++) {
+          await stop.locator("label").nth(n).click();
+          assert.ok(await stop.locator(".parcel-feedback").nth(n).isVisible());
+          assert.equal(await stop.locator(".parcel-feedback").nth(1 - n).isVisible(), false);
+        }
+        if (i === 2) {
+          await stop.scrollIntoViewIfNeeded();
+          await shot("parcel");
+        }
+      }
+      await parcel.locator(":scope > summary").click();
       await page.locator("#ticket-launch").click();
       await page.locator("#ticket-turns[open]").waitFor();
       await page
@@ -112,6 +131,17 @@ const capture = !process.argv.includes("--live");
       await page.getByRole("button", { name: "Close ticket window" }).click();
       await page.locator("#bench-start").click();
       await page.locator("#first-shift[open]").waitFor();
+      await page.evaluate(() => {
+        localStorage.setItem("miko-agent-school-v1/graduated", "true");
+        sessionStorage.setItem("miko-street-v1", JSON.stringify({door:"hoshipost.html#office"}));
+      });
+      await page.goto(new URL("walk.html?lesson=parcel-case", base).href);
+      assert.ok(await parcel.isVisible());
+      assert.equal(await parcel.getAttribute("open"), "");
+      await page.locator("#street-name").filter({ hasText: "Bakery Lane" }).waitFor();
+      await stops.nth(2).locator("summary").click();
+      await stops.nth(2).locator("a").click();
+      await page.locator("#task").filter({ hasText: "peek" }).waitFor();
       assert.deepEqual(errors, []);
       const video = page.video();
       await ctx.close();
@@ -136,7 +166,7 @@ const capture = !process.argv.includes("--live");
       console.log(
         "PASS",
         size.width,
-        "Two distinct cats walked between visible houses, four role definitions and playable worked example above the fold, both outcomes, ticket game and full builder.",
+        "Two distinct cats walked between visible houses, four role definitions and playable worked example above the fold, both outcomes, ticket game, builder, eight parcel decisions and direct expert revisit.",
       );
     }
     const offline = await browser.newContext({ javaScriptEnabled: false });
@@ -145,6 +175,10 @@ const capture = !process.argv.includes("--live");
     await p.locator('label[for="slip-blank"]').click();
     assert.ok(await p.locator("#blank-result").isVisible());
     assert.equal(await p.locator("#ferry-result").isVisible(), false);
+    await p.locator("#agent-transfer > summary").click();
+    await p.locator(".parcel-stop summary").first().click();
+    await p.locator(".parcel-stop label").nth(1).click();
+    assert.ok(await p.locator("#parcel-feedback-0-1").isVisible());
     await offline.close();
     console.log(
       "PASS the worked example can be operated before JavaScript runs.",

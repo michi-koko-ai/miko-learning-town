@@ -214,6 +214,7 @@ const WalkTown = (() => {
     'hojicha.html#windows': 'Who runs this tool and which result belongs on the return tray?',
     'yoriai.html#council': 'Can three scouts agree on the wrong stage, and which inspection would settle it?',
     'noren.html#stall': 'Which tool fields identify the same lunchbox after a belt turn?',
+    'hoshipost.html#office': 'Runtime message receipts',
     'hoshi.html#grove': 'When should an agent act on a future intention?',
     'cranegate.html#loft': 'What if the world changes before the agent acts?',
     'umbrella.html#stand': 'When an agent should ask its user a question',

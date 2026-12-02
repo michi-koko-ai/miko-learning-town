@@ -221,7 +221,7 @@ const base = process.env.TOWN_URL || "http://127.0.0.1:8316/",
       await see("main", "thirteen bells");
       await p.goto(new URL("school.html#unit/route-05", base).href);
       await p
-        .locator('a[href="hoshi.html#grove"]')
+        .locator('#unit-route-05 a[href="hoshi.html?study=route-05#grove"]')
         .first()
         .waitFor({ state: "attached" });
       await p.goto(new URL("walk.html#at/hoshi.html%23grove", base).href);

@@ -2045,6 +2045,36 @@
       "type": "benchmark specification",
       "url": "https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc#3-scenarios",
       "learn": "Compare what starts the next query under SingleStream and Server, and where LoadGen starts the latency clock."
+    },
+    "last_course": {
+      "title": "Interacting with Workflows · Temporal Learn",
+      "type": "course",
+      "url": "https://learn.temporal.io/courses/interacting_with_workflows/",
+      "learn": "Use the Signal and Query sections to trace what the caller receives when the office worker is paused."
+    },
+    "last_messages": {
+      "title": "Temporal Python · Workflow message passing",
+      "type": "official documentation",
+      "url": "https://docs.temporal.io/develop/python/message-passing",
+      "learn": "Distinguish update acceptance, validation, result retrieval and handler completion."
+    },
+    "last_design": {
+      "title": "Temporal · Workflow Update protocol design",
+      "type": "architecture note",
+      "url": "https://github.com/temporalio/temporal/blob/main/docs/architecture/workflow-update.md",
+      "learn": "Follow the exchange between client, service and worker and find which messages enter durable history."
+    },
+    "last_handlers": {
+      "title": "Temporal · Handling Signals, Queries and Updates",
+      "type": "engineering guide",
+      "url": "https://docs.temporal.io/handling-messages",
+      "learn": "Inspect the concurrency rules and the scope of update-ID deduplication."
+    },
+    "last_blog": {
+      "title": "Temporal developer roadmap · Workflow Update",
+      "type": "engineering blog",
+      "url": "https://temporal.io/blog/temporal-roadmap-summer-2023-recap",
+      "learn": "Read the developer motivation for a tracked message with validation."
     }
   },
   "units": [
@@ -2523,7 +2553,9 @@
         "shiori_pi",
         "shiori_claude",
         "shiori_revisions",
-        "shiori_snapshot"
+        "shiori_snapshot",
+        "last_course",
+        "last_messages"
       ],
       "labs": [
         {
@@ -2585,6 +2617,10 @@
         {
           "url": "pipepost.html#counter",
           "title": "Reassemble a real tool reply in the bamboo post office"
+        },
+        {
+          "title": "Run the three windows at Hoshi’s Last Lantern",
+          "url": "hoshipost.html#office"
         }
       ],
       "reading": {
@@ -3374,7 +3410,12 @@
         "bloom_rocks",
         "bloom_paper",
         "shiori_revisions",
-        "shiori_snapshot"
+        "shiori_snapshot",
+        "last_course",
+        "last_messages",
+        "last_design",
+        "last_handlers",
+        "last_blog"
       ],
       "labs": [
         {
@@ -3432,6 +3473,11 @@
         {
           "url": "hotarubi.html#night",
           "title": "Recover a receipt behind a stale or damaged memory filter"
+        },
+        {
+          "title": "Run the three windows at Hoshi’s Last Lantern",
+          "url": "hoshipost.html#office",
+          "primary": true
         }
       ],
       "reading": {

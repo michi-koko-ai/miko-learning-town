@@ -1,0 +1,21 @@
+{
+  "example": "Michi holds the last star lantern. Her update was accepted, the inkpot is empty, and Koko’s rival claim just failed. What can the two callers prove?",
+  "stages": [
+    {
+      "label": "Read",
+      "detail": "A Query returned one free lantern and a blue ribbon. It added no message event to the run."
+    },
+    {
+      "label": "Notify",
+      "detail": "A Signal carrying a coral ribbon was recorded while the worker slept. After it woke, a Query confirmed the new color."
+    },
+    {
+      "label": "Hold",
+      "detail": "The first Update reserved the lantern before waiting for ink. The rival failed validation. A Query showed a holder and a blank receipt."
+    },
+    {
+      "label": "Recover",
+      "detail": "The ink Signal let the first Update complete. Sending the original Update ID again in the same run returned the same STAR-1 receipt."
+    }
+  ]
+}

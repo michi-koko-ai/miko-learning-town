@@ -2750,5 +2750,15 @@
     "mechanism": "Run independent arrivals and a reply-paced client against the same one-beat worker. Compare who arrived, when work started, and when delivery finished.",
     "example": "A courier arrives at beat 8, starts service at 14 and leaves at 15. Its seven-beat wait from arrival to delivery has no corresponding request in the reply-paced run.",
     "transfer": "Independent customer jobs and dependent tool calls from one agent generate different traffic. Choose a workload that matches the question before setting a latency target."
+  },
+  "hoshipost.html#office": {
+    "name": "Hoshi’s Last Lantern",
+    "area": "Hoshi Wish Grove",
+    "level": 2,
+    "goal": "Choose how to inspect or change an agent run and verify what the caller can claim.",
+    "problem": "One lantern is left. Koko wants to read the board, notify a sleeping clerk, and reserve it with a result she can recover.",
+    "mechanism": "Use a query to read, a signal to deliver a notice and a tracked update to reserve. Inspect acceptance, validator rejection, completion and a retry within one workflow run.",
+    "example": "Michi’s update is accepted with the inkpot empty. A query shows Michi holds the lantern and the receipt is blank. Deliver ink, then repeat her original update ID to recover STAR-1/Michi.",
+    "transfer": "A support harness can read case status, notify a paused workflow or request a tracked amendment. Use the runtime’s evidence before confirming the change to the customer."
   }
 }

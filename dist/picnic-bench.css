@@ -458,7 +458,8 @@
 .lane-opening .cat { width: clamp(39px, 11cqw, 100px); }
 .lane-opening .cat.buddy { width: clamp(36px, 10cqw, 90px); }
 .lane-opening .arrival-trace { grid-area: clue; margin: .3rem 0 0; }
-.lane-opening .first-build { grid-area: build; margin: 0; }
+.lane-opening .first-casebook { grid-area: build; min-width: 0; }
+.lane-opening .first-build { margin: 0; }
 .lane-opening > .welcome-flow { grid-area: parts; }
 .lane-opening .school-resume { grid-area: resume; }
 .school-arrival.lane-opening.visiting {
@@ -468,7 +469,7 @@
 }
 .lane-opening.visiting .street-frame { aspect-ratio: 2.22; }
 .lane-opening.visiting > .arrival-trace,
-.lane-opening.visiting > .first-build,
+.lane-opening.visiting > .first-casebook,
 .lane-opening.visiting ~ .lane-extras { display: none; }
 .lane-extras {
   margin: 1rem 0;
@@ -493,3 +494,18 @@
   .school-arrival.lane-opening .school-links { display: flex; align-items: center; gap: .55rem; margin-top: .35rem; }
   .lane-opening .arrival-trace { margin: .1rem 0 0; }
 }
+
+/* The casebook works with native disclosures and radio choices before scripts load. */
+.parcel-case { margin: .4rem 0; color: #234a3b; }
+.parcel-case summary { cursor: pointer; font-weight: 750; }
+.parcel-case > summary { text-decoration: underline; text-underline-offset: .16em; }
+.parcel-case[open] { padding: .65rem; border: 1px solid #baa981; border-radius: .55rem; background: #fff9e9; }
+.parcel-stop { border-block-start: 1px solid #d6c7ab; padding: .45rem 0; }
+.parcel-stop fieldset { border: 0; padding: 0; margin: .5rem 0; min-width: 0; }
+.parcel-stop legend { font-weight: 650; }
+.parcel-stop label { display: block; padding: .4rem; margin-top: .28rem; border-radius: .35rem; background: #f1e8d4; cursor: pointer; }
+.parcel-stop input { accent-color: #245742; }
+.parcel-stop .parcel-feedback { display: none; }
+.parcel-stop label:has(input:checked) + .parcel-feedback { display: block; padding: .4rem .6rem; border-inline-start: 3px solid #688351; background: #e9f0df; }
+.parcel-flow b { display: block; }
+.parcel-case a { color: #24513d; font-weight: 700; }

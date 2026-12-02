@@ -426,5 +426,9 @@
   "nafuda.html": {
     "problem": "A support search returns two tickets titled “Missing parcel.” Guessing the first row can open the wrong case.",
     "transfer": "Show a distinguishing detail the customer can recognize and a stable ticket ID for the next tool. Ask for the order when the request is ambiguous, then check the selected ticket’s current status."
+  },
+  "hoshipost.html": {
+    "problem": "A customer asks for a change while an agent is already working. Its caller needs to know whether a message arrived or the change actually completed.",
+    "transfer": "Compare the caller’s response with the worker state and durable history before promising a reservation."
   }
 }

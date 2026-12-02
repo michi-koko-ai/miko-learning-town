@@ -1,0 +1,142 @@
+{
+  "races": [
+    {
+      "first": "Michi",
+      "second": "Koko",
+      "openingQuery": {
+        "available": 1,
+        "owner": "",
+        "receipt": "",
+        "ribbon": "blue"
+      },
+      "afterOfflineSignal": [
+        "Signal/hang_ribbon"
+      ],
+      "afterWakeQuery": {
+        "available": 1,
+        "owner": "",
+        "receipt": "",
+        "ribbon": "coral"
+      },
+      "afterAcceptance": {
+        "board": {
+          "available": 0,
+          "owner": "Michi",
+          "receipt": "",
+          "ribbon": "coral"
+        },
+        "events": [
+          "Signal/hang_ribbon",
+          "Accepted/ticket-Michi"
+        ]
+      },
+      "afterRejectedClaim": [
+        "Signal/hang_ribbon",
+        "Accepted/ticket-Michi"
+      ],
+      "afterCompletion": [
+        "Signal/hang_ribbon",
+        "Accepted/ticket-Michi",
+        "Signal/deliver_ink",
+        "Completed/ticket-Michi"
+      ],
+      "retryResult": "STAR-1/Michi",
+      "afterSameIdRetry": [
+        "Signal/hang_ribbon",
+        "Accepted/ticket-Michi",
+        "Signal/deliver_ink",
+        "Completed/ticket-Michi"
+      ],
+      "final": {
+        "available": 0,
+        "owner": "Michi",
+        "receipt": "STAR-1/Michi",
+        "ribbon": "coral"
+      }
+    },
+    {
+      "first": "Koko",
+      "second": "Michi",
+      "openingQuery": {
+        "available": 1,
+        "owner": "",
+        "receipt": "",
+        "ribbon": "blue"
+      },
+      "afterOfflineSignal": [
+        "Signal/hang_ribbon"
+      ],
+      "afterWakeQuery": {
+        "available": 1,
+        "owner": "",
+        "receipt": "",
+        "ribbon": "coral"
+      },
+      "afterAcceptance": {
+        "board": {
+          "available": 0,
+          "owner": "Koko",
+          "receipt": "",
+          "ribbon": "coral"
+        },
+        "events": [
+          "Signal/hang_ribbon",
+          "Accepted/ticket-Koko"
+        ]
+      },
+      "afterRejectedClaim": [
+        "Signal/hang_ribbon",
+        "Accepted/ticket-Koko"
+      ],
+      "afterCompletion": [
+        "Signal/hang_ribbon",
+        "Accepted/ticket-Koko",
+        "Signal/deliver_ink",
+        "Completed/ticket-Koko"
+      ],
+      "retryResult": "STAR-1/Koko",
+      "afterSameIdRetry": [
+        "Signal/hang_ribbon",
+        "Accepted/ticket-Koko",
+        "Signal/deliver_ink",
+        "Completed/ticket-Koko"
+      ],
+      "final": {
+        "available": 0,
+        "owner": "Koko",
+        "receipt": "STAR-1/Koko",
+        "ribbon": "coral"
+      }
+    }
+  ],
+  "mirror": {
+    "openingBoard": {
+      "available": 1,
+      "owner": "",
+      "receipt": "",
+      "ribbon": "blue"
+    },
+    "restoredBoard": {
+      "available": 1,
+      "owner": "",
+      "receipt": "",
+      "ribbon": "blue"
+    },
+    "ribbonInputs": [
+      "coral",
+      "blue"
+    ],
+    "whileAsleep": [
+      "Signal/hang_ribbon",
+      "Signal/hang_ribbon"
+    ],
+    "events": [
+      "Signal/hang_ribbon",
+      "Signal/hang_ribbon",
+      "Signal/deliver_ink",
+      "Accepted/ticket-Koko",
+      "Completed/ticket-Koko"
+    ],
+    "receipt": "STAR-1/Koko"
+  }
+}
