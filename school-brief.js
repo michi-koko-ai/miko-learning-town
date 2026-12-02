@@ -88,7 +88,8 @@
       }
     } catch {}
     const exploring = scene.grade > 0 || scene.block > 1 || location.hash.startsWith('#at/');
-    const compact = graduate || exploring;
+    const readingParcel = new URLSearchParams(location.search).get('lesson') === 'parcel-case';
+    const compact = exploring || (graduate && !readingParcel);
     panel.classList.toggle('visiting', compact);
     let next = panel.querySelector('.school-resume');
     if (!next) {

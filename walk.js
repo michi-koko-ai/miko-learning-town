@@ -619,12 +619,20 @@
       'My passport · ' + all.filter((e) => e.done()).length + '/' + all.length;
   });
   new ResizeObserver(align).observe(frame);
-  arriveFromUrl();
   const studyQuery = new URL(location.href).searchParams;
+  const openParcel = studyQuery.get('lesson') === 'parcel-case' && !location.hash;
+  if (openParcel) {
+    jump('playhouse.html#bakery', 'Koko has a parcel case for the bakery clerk.');
+    const casebook = $('agent-transfer');
+    casebook.open = true;
+    casebook.querySelector('summary').focus();
+  } else {
+    arriveFromUrl();
+  }
   if (studyQuery.get('lesson') === 'compass') {
     const rank = studyQuery.get('rank');
     openCompass(true, /^[0-3]$/.test(rank || '') ? Number(rank) : undefined);
-  } else if (studyQuery.get('lesson') !== 'bun-run') {
+  } else if (!openParcel && studyQuery.get('lesson') !== 'bun-run') {
     try {
       if (sessionStorage.getItem('miko-study-compass-v1')) openCompass(false);
     } catch {}
