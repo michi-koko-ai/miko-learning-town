@@ -2,6 +2,8 @@
 
 Start at [Koko’s Breakfast Counter](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html?study=route-01#counter). Build one agent to answer from fresh stock. Change the guest and tray, then pick a model, workflow or agent for three other jobs. Each unit in the [course map](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) names the problem, skill, game and graduation check. [Research and course sequence](field-notes/157-two-coins-at-the-bakery.md).
 
+[Carry Koko’s parcel across Chidori Tide Bridges](https://michi-koko-ai.github.io/miko-learning-town/chidori.html#bridges). Walk the high-tide detour, expose two lanterns that keep each other lit, and repair the agent’s delivery map. [Field letter, worked example and courses](field-notes/167-two-lanterns-cut-off-from-town.md).
+
 [Play the drums at Hibiki Taiko Loft](https://michi-koko-ai.github.io/miko-learning-town/hibiki.html#loft). Resend a beat ticket, splice the delivery tape and hear what the agent remembers after a SQLite restart. [Field letter, native experiment and video course](field-notes/166-the-beat-that-changed-overnight.md).
 
 [Wrap two guest orders at Mizuhiki Knot House](https://michi-koko-ai.github.io/miko-learning-town/mizuhiki.html#house). Match worker results by guest, untangle two broken release rules and test four real LangGraph shifts. [Illustrated letter, paper and video course](field-notes/165-two-guests-one-knot.md).

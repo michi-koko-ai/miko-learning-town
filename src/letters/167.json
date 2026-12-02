@@ -1,0 +1,21 @@
+{
+  "example": "Follow a delivery promise across two tides. Each lamp stands for a fact the dispatcher can use.",
+  "stages": [
+    {
+      "label": "Reports · one bridge lifts",
+      "detail": "Reed → Bell is closed. Plum → Bell is still open."
+    },
+    {
+      "label": "Map · trace a second proof",
+      "detail": "Koko walks Bakery → Plum → Bell → Pond → Pier. The dispatch tool still has a route."
+    },
+    {
+      "label": "Reports · second bridge lifts",
+      "detail": "Close Plum → Bell. Bell and Pond point to each other. No open path reaches either from the bakery."
+    },
+    {
+      "label": "Repair · choose the tool",
+      "detail": "Keep Bakery, Reed and Plum lit. The guest at the pier gets a hold receipt."
+    }
+  ]
+}

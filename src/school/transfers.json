@@ -570,5 +570,9 @@
   "hibiki.html": {
     "problem": "Michi plays DON, Koko plays KA, and the cicada resends the first ticket. What should the agent play after restarting?",
     "transfer": "A support agent should count a retried reservation event once and retain a second, genuinely new reservation with the same item."
+  },
+  "chidori.html": {
+    "problem": "Yesterday the bakery could reach the pier. Which delivery promises can Koko keep after the tide raises a bridge?",
+    "transfer": "A delivery assistant must refresh its service zones after a route closes. A different current route can still support a promise to the same guest."
   }
 }

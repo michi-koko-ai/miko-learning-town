@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#22585b" />
+    <title>Chidori Tide Bridges · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="chidori.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script type="module" src="chidori.mjs"></script>
+    <script defer src="school-guides.js?v=167"></script>
+    <script defer src="school-brief.js?v=142"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html"><img src="assets/paw.png" alt="" /> Miko Town</a
+        ><a data-study-return href="school.html#unit/route-05">Agent memory</a
+        ><a href="pocket-map.html">Course map</a>
+      </nav>
+    </header>
+    <main id="bridges">
+      <p class="job">Willow Quarter · Tide keeper’s morning rounds</p>
+      <h1>Chidori Tide Bridges</h1>
+      <p class="notes">
+        <b>Learn when an agent should change a remembered fact.</b> Yesterday
+        Koko could deliver from the bakery to the pier. Today a bridge is
+        lifting. Can the dispatch agent still promise delivery?
+      </p>
+      <p class="notes">
+        A bridge report is something the tide keeper saw. “The pier is
+        reachable” is a conclusion the agent draws from several reports. Walk
+        the bridges to test that conclusion yourself.
+      </p>
+      <p>
+        <a href="breakfast-order.html?study=route-01#counter"
+          >First time here? Build one agent with Koko at breakfast →</a
+        >
+      </p>
+      <noscript
+        ><a href="field-note-167.html"
+          >Read the bridge lesson and worked examples.</a
+        >
+        Enable JavaScript to walk the islands.</noscript
+      >
+      <div id="game" hidden>
+        <nav class="levels" aria-label="Tide workshops">
+          <button data-floor="0">1 · Walk the parcel</button
+          ><button data-floor="1">2 · Test the lanterns</button
+          ><button data-floor="2">3 · Repair the map</button
+          ><span class="badge" id="crests"></span>
+        </nav>
+        <div class="layout">
+          <section aria-label="Crossing map">
+            <div class="basin" id="basin">
+              <canvas width="1200" height="800" aria-hidden="true"></canvas>
+              <div
+                class="sprite"
+                id="cat"
+                role="img"
+                aria-label="Koko the courier"
+              ></div>
+              <div
+                id="spirit"
+                hidden
+                aria-label="The loop spirit appears over two lamps with no path from town"
+                role="img"
+              >
+                <i></i>
+              </div>
+              <div
+                class="guide"
+                role="img"
+                aria-label="Michi the tide keeper"
+              ></div>
+            </div>
+            <p class="legend" id="legend"></p>
+          </section>
+          <section class="panel">
+            <span class="step" id="step"></span>
+            <h2 id="title" tabindex="-1"></h2>
+            <p id="brief"></p>
+            <p class="route" id="trail"></p>
+            <div id="controls"></div>
+            <div class="actions" id="actions"></div>
+            <p id="message" role="status"></p>
+          </section>
+        </div>
+        <section class="log">
+          <h2 id="diagramTitle">Inside the dispatch agent</h2>
+          <div id="diagram"></div>
+        </section>
+        <details class="log">
+          <summary>Build this agent outside town</summary>
+          <p>
+            Give a delivery assistant the destination and a tool that reads
+            current service links. Its harness records the direct reports,
+            refreshes its derived delivery zones, and checks the destination
+            before calling dispatch or hold. A new conversation can reuse the
+            map, provided it reflects today’s links.
+          </p>
+          <p>
+            The tide keeper supplies a complete register for this game. A real
+            map with a missing observation may need an “unknown” result and a
+            fresh lookup. Koko’s dispatcher follows a scripted policy so you can
+            reproduce every choice.
+          </p>
+          <a href="field-note-167.html"
+            >Read the example, diagram, paper and courses →</a
+          >
+        </details>
+        <section id="reward" class="log" hidden>
+          <p class="job">Three shorebird crests</p>
+          <h2>Tide keeper’s map studio</h2>
+          <p>
+            Set yesterday’s bridges and today’s closures. Pick a guest’s island,
+            repair the lamps, then reopen your own dispatch ledger in SQLite.
+          </p>
+          <div id="studio"></div>
+          <p id="studioStatus" role="status"></p>
+          <div class="row">
+            <button id="journal">Save my tide journal</button
+            ><a href="examples/chidori.py" download>Save the Python workshop</a
+            ><a href="examples/chidori-atlas.json" download
+              >Save SQLite’s 128 maps</a
+            >
+          </div>
+          <p>
+            Run
+            <code
+              >python3 chidori.py --journal chidori-journal.json --database
+              my-tides.sqlite</code
+            >. In a new terminal run
+            <code>python3 chidori.py --read my-tides.sqlite</code> to inspect
+            the receipts. Python’s standard library is sufficient.
+          </p>
+        </section>
+      </div>
+      <footer class="after">
+        <a class="paperlink" href="hibiki.html#loft"
+          >Play the festival drums →</a
+        ><a class="paperlink" href="field-note-167.html"
+          >Read Michi’s field letter →</a
+        >
+      </footer>
+      <div data-lesson-guide></div>
+    </main>
+  </body>
+</html>

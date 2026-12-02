@@ -1,0 +1,19 @@
+Chidori Tide Bridges · Episode 167 · 2 December 2026
+
+A breakfast problem introduces the model, harness, tool and runtime. The first lesson now links directly to the five-part diagram inside the runtime frame and back to the current counter turn. At Chidori, Koko tests a different problem. Can an agent still promise delivery after one of the direct observations that supported its memory changes?
+
+Native experiment and engine
+Python standard library and SQLite. Bridge reports, a recursive SQL view, saved facts and independent dispatch receipts have separate tables or views. Each shift uses a scripted routing policy. The journal replay opens a new connection to read the committed results.
+python3 dist/examples/chidori.py --atlas fresh.json
+PASS 128 direct-report maps. Seven bridge states with three possible before/after conditions produce 2,187 deletion-only changes. The repair agrees with SQLite for all of them. Local support from previously lit neighbors keeps unreachable islands in 117 cases. An independent recapture reproduced the published reference bytes.
+node proof/chidori-engine.mjs
+PASS all 13,122 map-change/destination combinations and six altered journals. Walked routes, the player’s relighting sequence, lamp witnesses and the dispatch action were checked.
+
+Local acceptance
+python3 build.py · python3 proof/quality.py · python3 proof/school-python.py · node proof/school-engine.cjs
+PASS curriculum and asset checks, browser agent actions, native agent across processes and receipt recovery. Ruff lint and formatting, new-game Prettier checks, JavaScript syntax and Git whitespace checks passed. Twenty-five public files change in this release.
+NODE_PATH=<Playwright modules> node proof/chidori.cjs
+PASS 1120×820 keyboard and 375×812 touch. Entered from the normal bakery, followed the new diagram and its return link, used the town door, walked three orders and rejected raised crossings. The test lit the circular spirit and extinguished it with a rooted reading, repaired three commissioned maps and continued after an interrupted map-book request. Wrong tags, unsupported lights, premature sweep and wrong dispatch were refused. Reload recovered a half-relit map and a half-walked custom route.
+Koko’s custom tide had the return lane from Pond to Bell already closed, then lifted Bakery → Reed. The player relit Bell, Pond and Pier through Plum. Koko walked Bakery → Plum → Bell → Pond and filed the field observation. The downloaded Python replay opened eight receipts in a separate process and rejected an altered tool and a closed-bridge walk. Both browsers reproduced the 128-map SQLite reference from the downloaded workshop. Verified the street return, previous room, pocket curriculum, both full units and illustrated field letter.
+All 18 local regression suites passed on the final opening. Earlier wording displaced some phone content and failed existing entry checks. The final wording kept the familiar roles and lunchbox cue, shortened the bakery problem and retained the direct primary action. The verified phone view fit the town, first action, four roles and worked outcome. All 339 lesson destinations passed with their examples, study units and street returns, without a door-survey retry.
+Ten screenshots and the 30.08-second desktop playthrough are in proof/.

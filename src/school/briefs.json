@@ -3110,5 +3110,15 @@
     "mechanism": "Play two drums, group ticket strips, then close and reopen SQLite-backed shifts and compare the reconstructed score and next tool.",
     "example": "With tickets 1, 2, 1 and a bundle-only rule, the live score has three entries. On a delta-only replay the recovered score has two. A rule that remembers seen IDs produces two in both readings.",
     "transfer": "A support agent should count a retried reservation event once and retain a second, genuinely new reservation with the same item."
+  },
+  "chidori.html#bridges": {
+    "name": "Chidori Tide Bridges",
+    "area": "Willow Quarter",
+    "level": 1,
+    "goal": "Repair an agent’s derived memory when the direct facts supporting a delivery promise change.",
+    "problem": "Yesterday the bakery could reach the pier. Which delivery promises can Koko keep after the tide raises a bridge?",
+    "mechanism": "Walk the islands, operate seven bridge switches, test three lantern rules and relight the map from surviving evidence before issuing a dispatch receipt.",
+    "example": "Closing Reed → Bell still leaves Bakery → Plum → Bell → Pond → Pier. Close Plum → Bell too and the signs between Bell and Pond can keep each other lit even though the pier is cut off.",
+    "transfer": "A delivery assistant must refresh its service zones after a route closes. A different current route can still support a promise to the same guest."
   }
 }

@@ -3101,6 +3101,36 @@
       "type": "research paper",
       "url": "https://www.cs.cmu.edu/afs/cs.cmu.edu/project/scandal/public/papers/CMU-CS-90-190.html",
       "learn": "Use an associative fold to explain when changing the divider can preserve a result."
+    },
+    "chidori_dred": {
+      "title": "Maintaining views incrementally · Gupta, Mumick and Subrahmanian",
+      "type": "research paper",
+      "url": "https://doi.org/10.1145/170036.170066",
+      "learn": "Trace one overdeleted island that comes back through a second bridge."
+    },
+    "chidori_bf": {
+      "title": "Incremental Update of Datalog Materialisation · Motik et al.",
+      "type": "research paper",
+      "url": "https://www.cs.ox.ac.uk/people/ian.horrocks/Publications/download/2015/MNPH15b.pdf",
+      "learn": "Explain why two derived neighbors can appear to support each other."
+    },
+    "chidori_class": {
+      "title": "Datalog · Berkeley CS294-260",
+      "type": "university course",
+      "url": "https://inst.eecs.berkeley.edu/~cs294-260/sp24/2024-02-05-datalog",
+      "learn": "Start from one island and apply the rule until no new island lights up."
+    },
+    "chidori_sql": {
+      "title": "Recursive graph queries · SQLite",
+      "type": "official documentation",
+      "url": "https://sqlite.org/lang_with.html#queries_against_a_graph",
+      "learn": "Reopen the direct reports and run a recursive query from the bakery."
+    },
+    "chidori_video": {
+      "title": "Long-term Memory · LangChain’s LangMem conceptual guide",
+      "type": "video talk",
+      "url": "https://www.youtube.com/watch?v=snZI5ojuMRc&t=123s",
+      "learn": "Connect a delivery promise to semantic facts the dispatcher can use across shifts."
     }
   },
   "units": [
@@ -3921,7 +3951,12 @@
         "koyomi_course",
         "hibiki_delta",
         "hibiki_runtime",
-        "hibiki_prefix"
+        "hibiki_prefix",
+        "chidori_dred",
+        "chidori_bf",
+        "chidori_class",
+        "chidori_sql",
+        "chidori_video"
       ],
       "labs": [
         {
@@ -4020,6 +4055,11 @@
           "url": "hibiki.html#loft",
           "title": "Play the drum ledger and reopen a checkpoint at Hibiki Taiko Loft",
           "primary": true
+        },
+        {
+          "url": "chidori.html#bridges",
+          "title": "Walk, close and relight the bridges at Chidori Tide Bridges",
+          "primary": true
         }
       ],
       "reading": {
@@ -4059,6 +4099,10 @@
           {
             "url": "hibiki.html#loft",
             "title": "Play two drums and listen to the agent’s memory after a restart"
+          },
+          {
+            "url": "chidori.html#bridges",
+            "title": "Test a delivery promise after two bridges rise"
           }
         ]
       }
@@ -4157,7 +4201,12 @@
         "onigiri_strips",
         "onigiri_llmp",
         "yomichi_def",
-        "yomichi_cbs"
+        "yomichi_cbs",
+        "chidori_dred",
+        "chidori_bf",
+        "chidori_class",
+        "chidori_sql",
+        "chidori_video"
       ],
       "reading": {
         "source": "react",
@@ -4219,6 +4268,11 @@
         {
           "title": "Wire a streamed tool plan at Nagashi Noodle Flume",
           "url": "nagashi.html#flume"
+        },
+        {
+          "url": "chidori.html#bridges",
+          "title": "Walk, close and relight the bridges at Chidori Tide Bridges",
+          "primary": false
         }
       ],
       "electives": [
