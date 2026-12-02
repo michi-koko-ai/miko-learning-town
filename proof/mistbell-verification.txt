@@ -25,3 +25,9 @@ GitHub Pages built 47539bd2ba31f66c176ca09cc9adc6c3e669c6ec from source 3e630c5d
 
 Harbor curriculum reward
 The tower walkthrough now completes the next harbor mission and follows its unit-end review. A failed harbor launch offers revision. The first successful study-route launch leads to the first unit review, the mid-unit baton mission leads to the next curriculum game with its return ticket, and the single-pier mission closes the multi-agent unit. A free-play launch still opens the next harbor mission.
+
+Final hosted acceptance
+GitHub Pages built 445e37afcfa9a95f8d6e2c2195f5f8bc596581d8 from source 53065274db4aaada49ccdfbd770e2e2cc2747f98. SHA-256 matched both changed harbor files.
+The desktop and touch tower suites passed on the public site, including both source routes, both exhaustion mechanisms, one stamp, saved receipts, the first harbor mission and the unit review. Tests also followed the mid-unit link and the other harbor unit-end review and confirmed the normal free-play reward.
+All twelve public harbor missions, both repair cases and nine harness workbenches passed. A fresh player saw the four first-agent roles before scrolling. The course checker verified 78 canonical handoffs across thirteen units.
+The final browser sweep opened all 298 public lesson destinations and checked worked examples, study-unit links and street-return tickets. No first-party HTTP or browser errors surfaced in the successful checks.
