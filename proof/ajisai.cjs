@@ -66,6 +66,14 @@ async function run(browser, phone) {
     await go("");
     await see("#street-name", "Bakery Lane");
     await see("#learn-title", "What is an AI agent");
+    let releaseStyle;
+    const styleBarrier = new Promise((resolve) => {
+      releaseStyle = resolve;
+    });
+    await p.route("**/breakfast-order.css", async (route) => {
+      await styleBarrier;
+      await route.continue().catch(() => {});
+    });
     let heldCounter;
     const holdCounter = new Promise((resolve) => {
       heldCounter = resolve;
@@ -89,6 +97,14 @@ async function run(browser, phone) {
       await q("#breakfast-start").focus();
       await p.keyboard.press("Enter");
     }
+    await q("#bp-gate").waitFor({ state: "attached" });
+    assert(await q("#bp-tray").isDisabled());
+    assert(await q("#bp-choices button").first().isDisabled());
+    releaseStyle();
+    await p.waitForFunction(
+      () => document.getElementById("bp-gate")?.disabled === false,
+    );
+    await p.unroute("**/breakfast-order.css");
     await see("#blueprint-title", "Pack Michi");
     await hit('a[href="#blueprint"]');
     await see("#blueprint-title", "Pack Michi");
@@ -123,7 +139,29 @@ async function run(browser, phone) {
     await p.unroute("**/bakery-blueprint.mjs");
     await go("walk.html#at/ajisai.html%23arcade");
     await see("#door-enter", "Enter");
-    await hit("#door-enter");
+    let openArcade;
+    const arcadeBarrier = new Promise((resolve) => {
+      openArcade = resolve;
+    });
+    await p.route("**/ajisai.mjs", async (route) => {
+      await arcadeBarrier;
+      await route.continue().catch(() => {});
+    });
+    const door = q("#door-enter");
+    if (phone) {
+      await door.scrollIntoViewIfNeeded();
+      const box = await door.boundingBox();
+      await p.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    } else {
+      await door.focus();
+      await p.keyboard.press("Enter");
+    }
+    await q("#grade").waitFor({ state: "attached" });
+    assert(await q("#grade").isDisabled());
+    assert(await q("#wins").isDisabled());
+    openArcade();
+    await q("#fans .fan").first().waitFor();
+    await p.unroute("**/ajisai.mjs");
     await see("h1", "Ajisai Tanuki Arcade");
     await see(".lesson-purpose", "A support agent");
     await shot("arrival", "h1");

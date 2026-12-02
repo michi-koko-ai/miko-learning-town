@@ -175,3 +175,6 @@ if (prior) {
   saved = true;
 }
 draw();
+
+$("bp-prep").hidden = true;
+$("bp-gate").disabled = false;

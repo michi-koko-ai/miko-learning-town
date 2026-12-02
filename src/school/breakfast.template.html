@@ -82,7 +82,7 @@
           <li>Observation</li>
           <li>Next turn</li>
         </ol>
-        <div class="blueprint-play">
+        <fieldset class="blueprint-play" id="bp-gate" disabled><legend>Apron workbench</legend><p id="bp-prep" role="status">Michi is opening the apron pockets…</p>
           <label
             >Today’s tray
             <select id="bp-tray">
@@ -102,7 +102,7 @@
             <button id="bp-shift" hidden>Change shifts and reopen the case</button>
             <button id="bp-reset" hidden>Pack a new apron</button>
           </p>
-        </div>
+        </fieldset>
         <p>
           In a real inventory assistant, a model proposes a stock lookup, application
           code checks the request, and a tool reads the store database. The returned

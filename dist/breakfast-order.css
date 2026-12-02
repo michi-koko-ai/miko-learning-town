@@ -442,3 +442,6 @@ summary {
 .apron-bench [hidden] {
   display: none;
 }
+
+#bp-gate { min-width: 0; margin: 0; }
+#bp-gate:disabled button, #bp-gate:disabled select { opacity: .55; cursor: wait; }
