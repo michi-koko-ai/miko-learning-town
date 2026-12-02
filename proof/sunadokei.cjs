@@ -140,6 +140,7 @@ const base = process.env.TOWN_URL || "http://127.0.0.1:8329/",
         await p.locator(".brief-nav a").first().getAttribute("href"),
         "school.html#unit/route-07",
       );
+      await p.locator("#play:enabled").waitFor();
       assert.equal(await p.locator("#floor option:disabled").count(), 3);
       await shot("opening", ".hero");
       await p.locator("#board").focus();

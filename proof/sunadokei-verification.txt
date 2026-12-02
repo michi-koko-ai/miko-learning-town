@@ -28,3 +28,12 @@ Local Playwright scope includes fresh and returning bakery builds, physical town
 PASS local regression suites crumb, yume, satchel, satchel-entry, school, first-look, pocket-opening, breakfast-order, first-walk, kakehashi-start and lesson-purpose.
 PASS 368 lesson destinations, study-unit links, examples and return tickets on the local server.
 Visual evidence is in proof/sunadokei-*.jpg and proof/sunadokei.mp4. The local review included the mobile bakery trace and curve, dungeon opening and floor, the walking sprite and the recorded playthrough.
+
+Public acceptance, 2026-12-02
+Source 2b979c794685c90f12a5fe5b4d424843f55f7908
+GitHub Pages build e8af6673264a6add2b2ce297803a386f53303aef reported built.
+PASS SHA-256 of all 29 changed public site files matched the tested artifact.
+PASS 11 public regression suites, including the 13-unit course path, 26 paired study orders and 368 lesson destinations.
+The first live dungeon check inspected floor locks while the initial static form was still disabled. Updated the browser assertion to wait for the playable form. Reran the complete dedicated suite against the same public deployment.
+PASS 1120, 375 and 320 pixels: all four missing-component cases, both tray prices, fresh town entrance, blocked movement, five gates, wrong and right decisions, persisted charms and review seals, course and graduate return, printed example without JavaScript, in-session rewards with storage blocked, and workshop download.
+Reviewed local demo video: 1120 × 812, 23.84 seconds.
