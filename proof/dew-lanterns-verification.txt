@@ -24,3 +24,11 @@ node proof/school.cjs --live
 PASS all 78 core stops, unit context for optional lab links, four tiers, thirteen first readings, the source shelf and fresh-player agent builder.
 
 Desktop and phone screenshots use the prefix dew-. The H.264 film is 24.80 seconds at 1120 × 820. Both rounds use fixed town records and real JavaScript traversal. No model API call is required.
+
+Public acceptance · 2026-12-01
+Source 67764e3f9db2c14c6854f05dc00fce0717bc9714
+GitHub Pages 880189dab1421c14e47f6cfdd3c1a6b7bcaf7496 · built with no reported error
+PASS 15 changed public files matched the tested build byte for byte.
+PASS both hosted lantern rounds at 1120px and 375px including prediction replay, scores, download, retained stamps and study progression.
+PASS all six public conservatory experiments and all six revised teaching cards with working diagrams, examples and matching return tickets.
+PASS public four-stage curriculum, all 78 core stops and study context on the optional lab links.
