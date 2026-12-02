@@ -88,7 +88,7 @@ const base = process.env.TOWN_URL || "http://127.0.0.1:8329/",
         await see("#level", "Beginner");
         assert(await q('[data-round="3"]').isDisabled());
         if (phone) await act('#stalls [data-place="fan"]');
-        else await q('#stalls [data-place="wrap"]').press("ArrowRight");
+        else await q('#stalls [data-place="wrap"]:enabled').press("ArrowRight");
         await see("#location", "fan stall");
         await act("#work");
         await go("wrap");

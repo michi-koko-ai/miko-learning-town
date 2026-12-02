@@ -19,3 +19,11 @@ ruff check dist/examples/teruteru/*.py
 node proof/teruteru.cjs --live
 node proof/teruteru-start.cjs
 node proof/lesson-purpose.cjs
+
+Public acceptance, 2026-12-02
+
+Source 660592fa4ff00038843d70edb9abbb3ea67b55c6
+GitHub Pages c8da97a80719896674cb4d51a3917ef6d0aef244
+GitHub reported that the Pages build finished. All 32 changed public files matched the checked local files by SHA-256, including both room illustrations, training material, JavaScript and workshop ZIP.
+The public run passed 57 suites on the first pass, including the complete new game and 360 room learning briefs. The Fair keyboard test issued an arrow key while the stall was still disabled. After waiting for the enabled control, the isolated 58th suite passed on desktop and phone. No deployed game change was needed for that test.
+The live workshop download reproduced the 64 PM-Bench scores and nine LangGraph traces. Both parcel seals and altered-book rejection passed on the deployed game.
