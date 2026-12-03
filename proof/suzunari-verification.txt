@@ -19,3 +19,10 @@ PASS readable static example with JavaScript disabled and in-session rewards wit
 PASS local regression suites sunadokei, crumb, yume, satchel, satchel-entry, school, first-look, pocket-opening, breakfast-order, first-walk, kakehashi-start and lesson-purpose. The last suite verified 370 lesson destinations.
 Reviewed desktop and phone screenshots, the Playwright accessibility snapshot, and the 1120 × 812, 27.28-second gameplay recording.
 The public Anthropic post was verified through its publisher embed, the ADK video through YouTube's publisher metadata, and both SDK revisions through GitHub tag readback.
+
+Public acceptance, 2026-12-02
+Source 6750cad6405c9f7cb5678f773b1def9ba09c076b
+GitHub Pages build 958112c795c7bbc94e899183893c55baf41ce258 reported built.
+PASS SHA-256 for all 26 changed hosted site files matched the tested content.
+PASS all 13 public browser suites. Suzunari completed the six orders, mouse and touch drag, three workshop commissions, persisted bells and ribbons, course navigation and download at 1120, 375 and 320 pixels. Static and storage-blocked play checks passed.
+PASS all 370 public lesson destinations, unit links, examples and return tickets. The original bakery lesson, school curriculum, paired study satchel and Sunadokei dungeon passed their separate hosted playthroughs.
