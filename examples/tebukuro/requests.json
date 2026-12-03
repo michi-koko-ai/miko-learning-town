@@ -1,0 +1,395 @@
+{
+  "openai-agents": "0.26.1",
+  "openai": "3.61.0",
+  "httpx": "0.29.0",
+  "cases": [
+    {
+      "badge": {
+        "guest": "Koko",
+        "shelf": "ribbon-17"
+      },
+      "display_guest": false,
+      "requests": [
+        {
+          "model": "offline-parlor",
+          "include": [],
+          "input": [
+            {
+              "content": "Which mittens are mine?",
+              "role": "user"
+            }
+          ],
+          "instructions": "Help the guest find their mittens.",
+          "tools": [
+            {
+              "name": "read_drawer",
+              "parameters": {
+                "properties": {
+                  "compartment": {
+                    "const": "mittens",
+                    "title": "Compartment",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "compartment"
+                ],
+                "title": "read_drawer_args",
+                "type": "object",
+                "additionalProperties": false
+              },
+              "strict": true,
+              "type": "function",
+              "description": "Read the requested compartment on the guest's assigned shelf."
+            }
+          ]
+        },
+        {
+          "model": "offline-parlor",
+          "include": [],
+          "input": [
+            {
+              "content": "Which mittens are mine?",
+              "role": "user"
+            },
+            {
+              "arguments": "{\"compartment\": \"mittens\"}",
+              "call_id": "slip-1",
+              "name": "read_drawer",
+              "type": "function_call",
+              "id": "fc_test",
+              "status": "completed"
+            },
+            {
+              "call_id": "slip-1",
+              "output": "plum wool",
+              "type": "function_call_output"
+            }
+          ],
+          "instructions": "Help the guest find their mittens.",
+          "tools": [
+            {
+              "name": "read_drawer",
+              "parameters": {
+                "properties": {
+                  "compartment": {
+                    "const": "mittens",
+                    "title": "Compartment",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "compartment"
+                ],
+                "title": "read_drawer_args",
+                "type": "object",
+                "additionalProperties": false
+              },
+              "strict": true,
+              "type": "function",
+              "description": "Read the requested compartment on the guest's assigned shelf."
+            }
+          ]
+        }
+      ],
+      "tool": {
+        "guest": "Koko",
+        "shelf": "ribbon-17",
+        "compartment": "mittens",
+        "value": "plum wool"
+      },
+      "answer": "plum wool"
+    },
+    {
+      "badge": {
+        "guest": "Michi",
+        "shelf": "ribbon-42"
+      },
+      "display_guest": false,
+      "requests": [
+        {
+          "model": "offline-parlor",
+          "include": [],
+          "input": [
+            {
+              "content": "Which mittens are mine?",
+              "role": "user"
+            }
+          ],
+          "instructions": "Help the guest find their mittens.",
+          "tools": [
+            {
+              "name": "read_drawer",
+              "parameters": {
+                "properties": {
+                  "compartment": {
+                    "const": "mittens",
+                    "title": "Compartment",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "compartment"
+                ],
+                "title": "read_drawer_args",
+                "type": "object",
+                "additionalProperties": false
+              },
+              "strict": true,
+              "type": "function",
+              "description": "Read the requested compartment on the guest's assigned shelf."
+            }
+          ]
+        },
+        {
+          "model": "offline-parlor",
+          "include": [],
+          "input": [
+            {
+              "content": "Which mittens are mine?",
+              "role": "user"
+            },
+            {
+              "arguments": "{\"compartment\": \"mittens\"}",
+              "call_id": "slip-1",
+              "name": "read_drawer",
+              "type": "function_call",
+              "id": "fc_test",
+              "status": "completed"
+            },
+            {
+              "call_id": "slip-1",
+              "output": "sesame cotton",
+              "type": "function_call_output"
+            }
+          ],
+          "instructions": "Help the guest find their mittens.",
+          "tools": [
+            {
+              "name": "read_drawer",
+              "parameters": {
+                "properties": {
+                  "compartment": {
+                    "const": "mittens",
+                    "title": "Compartment",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "compartment"
+                ],
+                "title": "read_drawer_args",
+                "type": "object",
+                "additionalProperties": false
+              },
+              "strict": true,
+              "type": "function",
+              "description": "Read the requested compartment on the guest's assigned shelf."
+            }
+          ]
+        }
+      ],
+      "tool": {
+        "guest": "Michi",
+        "shelf": "ribbon-42",
+        "compartment": "mittens",
+        "value": "sesame cotton"
+      },
+      "answer": "sesame cotton"
+    },
+    {
+      "badge": {
+        "guest": "Koko",
+        "shelf": "ribbon-17"
+      },
+      "display_guest": true,
+      "requests": [
+        {
+          "model": "offline-parlor",
+          "include": [],
+          "input": [
+            {
+              "content": "Which mittens are mine?",
+              "role": "user"
+            }
+          ],
+          "instructions": "Help the guest find their mittens. The guest is Koko.",
+          "tools": [
+            {
+              "name": "read_drawer",
+              "parameters": {
+                "properties": {
+                  "compartment": {
+                    "const": "mittens",
+                    "title": "Compartment",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "compartment"
+                ],
+                "title": "read_drawer_args",
+                "type": "object",
+                "additionalProperties": false
+              },
+              "strict": true,
+              "type": "function",
+              "description": "Read the requested compartment on the guest's assigned shelf."
+            }
+          ]
+        },
+        {
+          "model": "offline-parlor",
+          "include": [],
+          "input": [
+            {
+              "content": "Which mittens are mine?",
+              "role": "user"
+            },
+            {
+              "arguments": "{\"compartment\": \"mittens\"}",
+              "call_id": "slip-1",
+              "name": "read_drawer",
+              "type": "function_call",
+              "id": "fc_test",
+              "status": "completed"
+            },
+            {
+              "call_id": "slip-1",
+              "output": "plum wool",
+              "type": "function_call_output"
+            }
+          ],
+          "instructions": "Help the guest find their mittens. The guest is Koko.",
+          "tools": [
+            {
+              "name": "read_drawer",
+              "parameters": {
+                "properties": {
+                  "compartment": {
+                    "const": "mittens",
+                    "title": "Compartment",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "compartment"
+                ],
+                "title": "read_drawer_args",
+                "type": "object",
+                "additionalProperties": false
+              },
+              "strict": true,
+              "type": "function",
+              "description": "Read the requested compartment on the guest's assigned shelf."
+            }
+          ]
+        }
+      ],
+      "tool": {
+        "guest": "Koko",
+        "shelf": "ribbon-17",
+        "compartment": "mittens",
+        "value": "plum wool"
+      },
+      "answer": "plum wool"
+    },
+    {
+      "badge": {
+        "guest": "Michi",
+        "shelf": "ribbon-42"
+      },
+      "display_guest": true,
+      "requests": [
+        {
+          "model": "offline-parlor",
+          "include": [],
+          "input": [
+            {
+              "content": "Which mittens are mine?",
+              "role": "user"
+            }
+          ],
+          "instructions": "Help the guest find their mittens. The guest is Michi.",
+          "tools": [
+            {
+              "name": "read_drawer",
+              "parameters": {
+                "properties": {
+                  "compartment": {
+                    "const": "mittens",
+                    "title": "Compartment",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "compartment"
+                ],
+                "title": "read_drawer_args",
+                "type": "object",
+                "additionalProperties": false
+              },
+              "strict": true,
+              "type": "function",
+              "description": "Read the requested compartment on the guest's assigned shelf."
+            }
+          ]
+        },
+        {
+          "model": "offline-parlor",
+          "include": [],
+          "input": [
+            {
+              "content": "Which mittens are mine?",
+              "role": "user"
+            },
+            {
+              "arguments": "{\"compartment\": \"mittens\"}",
+              "call_id": "slip-1",
+              "name": "read_drawer",
+              "type": "function_call",
+              "id": "fc_test",
+              "status": "completed"
+            },
+            {
+              "call_id": "slip-1",
+              "output": "sesame cotton",
+              "type": "function_call_output"
+            }
+          ],
+          "instructions": "Help the guest find their mittens. The guest is Michi.",
+          "tools": [
+            {
+              "name": "read_drawer",
+              "parameters": {
+                "properties": {
+                  "compartment": {
+                    "const": "mittens",
+                    "title": "Compartment",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "compartment"
+                ],
+                "title": "read_drawer_args",
+                "type": "object",
+                "additionalProperties": false
+              },
+              "strict": true,
+              "type": "function",
+              "description": "Read the requested compartment on the guest's assigned shelf."
+            }
+          ]
+        }
+      ],
+      "tool": {
+        "guest": "Michi",
+        "shelf": "ribbon-42",
+        "compartment": "mittens",
+        "value": "sesame cotton"
+      },
+      "answer": "sesame cotton"
+    }
+  ]
+}

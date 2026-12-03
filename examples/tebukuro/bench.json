@@ -1,0 +1,155 @@
+{
+  "openai-agents": "0.26.1",
+  "guest": "Yuki",
+  "shelf": "snow-31",
+  "designs": {
+    "tag-fixed": {
+      "schema": {
+        "properties": {},
+        "title": "open_claim_args",
+        "type": "object",
+        "additionalProperties": false,
+        "required": []
+      },
+      "trials": [
+        {
+          "wanted": "mittens",
+          "args": {},
+          "result": "cloud wool",
+          "expected": "cloud wool",
+          "correct": true
+        },
+        {
+          "wanted": "scarf",
+          "args": {},
+          "result": "cloud wool",
+          "expected": "maple silk",
+          "correct": false
+        }
+      ]
+    },
+    "tag-order": {
+      "schema": {
+        "properties": {
+          "compartment": {
+            "enum": [
+              "mittens",
+              "scarf"
+            ],
+            "title": "Compartment",
+            "type": "string"
+          }
+        },
+        "required": [
+          "compartment"
+        ],
+        "title": "open_claim_args",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "trials": [
+        {
+          "wanted": "mittens",
+          "args": {
+            "compartment": "mittens"
+          },
+          "result": "cloud wool",
+          "expected": "cloud wool",
+          "correct": true
+        },
+        {
+          "wanted": "scarf",
+          "args": {
+            "compartment": "scarf"
+          },
+          "result": "maple silk",
+          "expected": "maple silk",
+          "correct": true
+        }
+      ]
+    },
+    "call-fixed": {
+      "schema": {
+        "properties": {
+          "shelf": {
+            "title": "Shelf",
+            "type": "string"
+          }
+        },
+        "required": [
+          "shelf"
+        ],
+        "title": "open_claim_args",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "trials": [
+        {
+          "wanted": "mittens",
+          "args": {
+            "shelf": "main platform"
+          },
+          "result": "no matching drawer",
+          "expected": "cloud wool",
+          "correct": false
+        },
+        {
+          "wanted": "scarf",
+          "args": {
+            "shelf": "main platform"
+          },
+          "result": "no matching drawer",
+          "expected": "maple silk",
+          "correct": false
+        }
+      ]
+    },
+    "call-order": {
+      "schema": {
+        "properties": {
+          "shelf": {
+            "title": "Shelf",
+            "type": "string"
+          },
+          "compartment": {
+            "enum": [
+              "mittens",
+              "scarf"
+            ],
+            "title": "Compartment",
+            "type": "string"
+          }
+        },
+        "required": [
+          "shelf",
+          "compartment"
+        ],
+        "title": "open_claim_args",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "trials": [
+        {
+          "wanted": "mittens",
+          "args": {
+            "shelf": "main platform",
+            "compartment": "mittens"
+          },
+          "result": "no matching drawer",
+          "expected": "cloud wool",
+          "correct": false
+        },
+        {
+          "wanted": "scarf",
+          "args": {
+            "shelf": "main platform",
+            "compartment": "scarf"
+          },
+          "result": "no matching drawer",
+          "expected": "maple silk",
+          "correct": false
+        }
+      ]
+    }
+  }
+}

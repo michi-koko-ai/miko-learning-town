@@ -1,0 +1,3678 @@
+{
+  "pi_agent_core": "0.79.3",
+  "pi_ai": "0.79.3",
+  "guests": {
+    "K": {
+      "name": "Koko",
+      "shelf": "ribbon-17",
+      "mittens": "plum wool"
+    },
+    "M": {
+      "name": "Michi",
+      "shelf": "ribbon-42",
+      "mittens": "sesame cotton"
+    }
+  },
+  "shifts": [
+    {
+      "schedule": "KkMm",
+      "binding": "desk-board",
+      "events": [
+        {
+          "move": "K",
+          "guest": "Koko",
+          "kind": "admit",
+          "badge": "ribbon-17"
+        },
+        {
+          "move": "k",
+          "kind": "serve",
+          "guest": "Koko",
+          "read": {
+            "guest": "Koko",
+            "shelf": "ribbon-17",
+            "value": "plum wool"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "plum wool"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-17",
+              "guest": "Koko"
+            }
+          },
+          "answer": "plum wool",
+          "correct": true
+        },
+        {
+          "move": "M",
+          "guest": "Michi",
+          "kind": "admit",
+          "badge": "ribbon-42"
+        },
+        {
+          "move": "m",
+          "kind": "serve",
+          "guest": "Michi",
+          "read": {
+            "guest": "Michi",
+            "shelf": "ribbon-42",
+            "value": "sesame cotton"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "sesame cotton"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-42",
+              "guest": "Michi"
+            }
+          },
+          "answer": "sesame cotton",
+          "correct": true
+        }
+      ],
+      "delivered": 2,
+      "wire": {
+        "K": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "plum wool",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ],
+        "M": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "sesame cotton",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schedule": "KkMm",
+      "binding": "per-order",
+      "events": [
+        {
+          "move": "K",
+          "guest": "Koko",
+          "kind": "admit",
+          "badge": "ribbon-17"
+        },
+        {
+          "move": "k",
+          "kind": "serve",
+          "guest": "Koko",
+          "read": {
+            "guest": "Koko",
+            "shelf": "ribbon-17",
+            "value": "plum wool"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "plum wool"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-17",
+              "guest": "Koko"
+            }
+          },
+          "answer": "plum wool",
+          "correct": true
+        },
+        {
+          "move": "M",
+          "guest": "Michi",
+          "kind": "admit",
+          "badge": "ribbon-42"
+        },
+        {
+          "move": "m",
+          "kind": "serve",
+          "guest": "Michi",
+          "read": {
+            "guest": "Michi",
+            "shelf": "ribbon-42",
+            "value": "sesame cotton"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "sesame cotton"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-42",
+              "guest": "Michi"
+            }
+          },
+          "answer": "sesame cotton",
+          "correct": true
+        }
+      ],
+      "delivered": 2,
+      "wire": {
+        "K": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "plum wool",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ],
+        "M": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "sesame cotton",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schedule": "KMkm",
+      "binding": "desk-board",
+      "events": [
+        {
+          "move": "K",
+          "guest": "Koko",
+          "kind": "admit",
+          "badge": "ribbon-17"
+        },
+        {
+          "move": "M",
+          "guest": "Michi",
+          "kind": "admit",
+          "badge": "ribbon-42"
+        },
+        {
+          "move": "k",
+          "kind": "serve",
+          "guest": "Koko",
+          "read": {
+            "guest": "Michi",
+            "shelf": "ribbon-42",
+            "value": "sesame cotton"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "sesame cotton"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-42",
+              "guest": "Michi"
+            }
+          },
+          "answer": "sesame cotton",
+          "correct": false
+        },
+        {
+          "move": "m",
+          "kind": "serve",
+          "guest": "Michi",
+          "read": {
+            "guest": "Michi",
+            "shelf": "ribbon-42",
+            "value": "sesame cotton"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "sesame cotton"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-42",
+              "guest": "Michi"
+            }
+          },
+          "answer": "sesame cotton",
+          "correct": true
+        }
+      ],
+      "delivered": 1,
+      "wire": {
+        "K": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "sesame cotton",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ],
+        "M": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "sesame cotton",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schedule": "KMkm",
+      "binding": "per-order",
+      "events": [
+        {
+          "move": "K",
+          "guest": "Koko",
+          "kind": "admit",
+          "badge": "ribbon-17"
+        },
+        {
+          "move": "M",
+          "guest": "Michi",
+          "kind": "admit",
+          "badge": "ribbon-42"
+        },
+        {
+          "move": "k",
+          "kind": "serve",
+          "guest": "Koko",
+          "read": {
+            "guest": "Koko",
+            "shelf": "ribbon-17",
+            "value": "plum wool"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "plum wool"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-17",
+              "guest": "Koko"
+            }
+          },
+          "answer": "plum wool",
+          "correct": true
+        },
+        {
+          "move": "m",
+          "kind": "serve",
+          "guest": "Michi",
+          "read": {
+            "guest": "Michi",
+            "shelf": "ribbon-42",
+            "value": "sesame cotton"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "sesame cotton"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-42",
+              "guest": "Michi"
+            }
+          },
+          "answer": "sesame cotton",
+          "correct": true
+        }
+      ],
+      "delivered": 2,
+      "wire": {
+        "K": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "plum wool",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ],
+        "M": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "sesame cotton",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schedule": "KMmk",
+      "binding": "desk-board",
+      "events": [
+        {
+          "move": "K",
+          "guest": "Koko",
+          "kind": "admit",
+          "badge": "ribbon-17"
+        },
+        {
+          "move": "M",
+          "guest": "Michi",
+          "kind": "admit",
+          "badge": "ribbon-42"
+        },
+        {
+          "move": "m",
+          "kind": "serve",
+          "guest": "Michi",
+          "read": {
+            "guest": "Michi",
+            "shelf": "ribbon-42",
+            "value": "sesame cotton"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "sesame cotton"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-42",
+              "guest": "Michi"
+            }
+          },
+          "answer": "sesame cotton",
+          "correct": true
+        },
+        {
+          "move": "k",
+          "kind": "serve",
+          "guest": "Koko",
+          "read": {
+            "guest": "Michi",
+            "shelf": "ribbon-42",
+            "value": "sesame cotton"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "sesame cotton"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-42",
+              "guest": "Michi"
+            }
+          },
+          "answer": "sesame cotton",
+          "correct": false
+        }
+      ],
+      "delivered": 1,
+      "wire": {
+        "K": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "sesame cotton",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ],
+        "M": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "sesame cotton",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schedule": "KMmk",
+      "binding": "per-order",
+      "events": [
+        {
+          "move": "K",
+          "guest": "Koko",
+          "kind": "admit",
+          "badge": "ribbon-17"
+        },
+        {
+          "move": "M",
+          "guest": "Michi",
+          "kind": "admit",
+          "badge": "ribbon-42"
+        },
+        {
+          "move": "m",
+          "kind": "serve",
+          "guest": "Michi",
+          "read": {
+            "guest": "Michi",
+            "shelf": "ribbon-42",
+            "value": "sesame cotton"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "sesame cotton"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-42",
+              "guest": "Michi"
+            }
+          },
+          "answer": "sesame cotton",
+          "correct": true
+        },
+        {
+          "move": "k",
+          "kind": "serve",
+          "guest": "Koko",
+          "read": {
+            "guest": "Koko",
+            "shelf": "ribbon-17",
+            "value": "plum wool"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "plum wool"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-17",
+              "guest": "Koko"
+            }
+          },
+          "answer": "plum wool",
+          "correct": true
+        }
+      ],
+      "delivered": 2,
+      "wire": {
+        "K": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "plum wool",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ],
+        "M": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "sesame cotton",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schedule": "MmKk",
+      "binding": "desk-board",
+      "events": [
+        {
+          "move": "M",
+          "guest": "Michi",
+          "kind": "admit",
+          "badge": "ribbon-42"
+        },
+        {
+          "move": "m",
+          "kind": "serve",
+          "guest": "Michi",
+          "read": {
+            "guest": "Michi",
+            "shelf": "ribbon-42",
+            "value": "sesame cotton"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "sesame cotton"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-42",
+              "guest": "Michi"
+            }
+          },
+          "answer": "sesame cotton",
+          "correct": true
+        },
+        {
+          "move": "K",
+          "guest": "Koko",
+          "kind": "admit",
+          "badge": "ribbon-17"
+        },
+        {
+          "move": "k",
+          "kind": "serve",
+          "guest": "Koko",
+          "read": {
+            "guest": "Koko",
+            "shelf": "ribbon-17",
+            "value": "plum wool"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "plum wool"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-17",
+              "guest": "Koko"
+            }
+          },
+          "answer": "plum wool",
+          "correct": true
+        }
+      ],
+      "delivered": 2,
+      "wire": {
+        "K": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "plum wool",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ],
+        "M": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "sesame cotton",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schedule": "MmKk",
+      "binding": "per-order",
+      "events": [
+        {
+          "move": "M",
+          "guest": "Michi",
+          "kind": "admit",
+          "badge": "ribbon-42"
+        },
+        {
+          "move": "m",
+          "kind": "serve",
+          "guest": "Michi",
+          "read": {
+            "guest": "Michi",
+            "shelf": "ribbon-42",
+            "value": "sesame cotton"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "sesame cotton"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-42",
+              "guest": "Michi"
+            }
+          },
+          "answer": "sesame cotton",
+          "correct": true
+        },
+        {
+          "move": "K",
+          "guest": "Koko",
+          "kind": "admit",
+          "badge": "ribbon-17"
+        },
+        {
+          "move": "k",
+          "kind": "serve",
+          "guest": "Koko",
+          "read": {
+            "guest": "Koko",
+            "shelf": "ribbon-17",
+            "value": "plum wool"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "plum wool"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-17",
+              "guest": "Koko"
+            }
+          },
+          "answer": "plum wool",
+          "correct": true
+        }
+      ],
+      "delivered": 2,
+      "wire": {
+        "K": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "plum wool",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ],
+        "M": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "sesame cotton",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schedule": "MKkm",
+      "binding": "desk-board",
+      "events": [
+        {
+          "move": "M",
+          "guest": "Michi",
+          "kind": "admit",
+          "badge": "ribbon-42"
+        },
+        {
+          "move": "K",
+          "guest": "Koko",
+          "kind": "admit",
+          "badge": "ribbon-17"
+        },
+        {
+          "move": "k",
+          "kind": "serve",
+          "guest": "Koko",
+          "read": {
+            "guest": "Koko",
+            "shelf": "ribbon-17",
+            "value": "plum wool"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "plum wool"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-17",
+              "guest": "Koko"
+            }
+          },
+          "answer": "plum wool",
+          "correct": true
+        },
+        {
+          "move": "m",
+          "kind": "serve",
+          "guest": "Michi",
+          "read": {
+            "guest": "Koko",
+            "shelf": "ribbon-17",
+            "value": "plum wool"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "plum wool"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-17",
+              "guest": "Koko"
+            }
+          },
+          "answer": "plum wool",
+          "correct": false
+        }
+      ],
+      "delivered": 1,
+      "wire": {
+        "K": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "plum wool",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ],
+        "M": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "plum wool",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schedule": "MKkm",
+      "binding": "per-order",
+      "events": [
+        {
+          "move": "M",
+          "guest": "Michi",
+          "kind": "admit",
+          "badge": "ribbon-42"
+        },
+        {
+          "move": "K",
+          "guest": "Koko",
+          "kind": "admit",
+          "badge": "ribbon-17"
+        },
+        {
+          "move": "k",
+          "kind": "serve",
+          "guest": "Koko",
+          "read": {
+            "guest": "Koko",
+            "shelf": "ribbon-17",
+            "value": "plum wool"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "plum wool"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-17",
+              "guest": "Koko"
+            }
+          },
+          "answer": "plum wool",
+          "correct": true
+        },
+        {
+          "move": "m",
+          "kind": "serve",
+          "guest": "Michi",
+          "read": {
+            "guest": "Michi",
+            "shelf": "ribbon-42",
+            "value": "sesame cotton"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "sesame cotton"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-42",
+              "guest": "Michi"
+            }
+          },
+          "answer": "sesame cotton",
+          "correct": true
+        }
+      ],
+      "delivered": 2,
+      "wire": {
+        "K": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "plum wool",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ],
+        "M": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "sesame cotton",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schedule": "MKmk",
+      "binding": "desk-board",
+      "events": [
+        {
+          "move": "M",
+          "guest": "Michi",
+          "kind": "admit",
+          "badge": "ribbon-42"
+        },
+        {
+          "move": "K",
+          "guest": "Koko",
+          "kind": "admit",
+          "badge": "ribbon-17"
+        },
+        {
+          "move": "m",
+          "kind": "serve",
+          "guest": "Michi",
+          "read": {
+            "guest": "Koko",
+            "shelf": "ribbon-17",
+            "value": "plum wool"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "plum wool"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-17",
+              "guest": "Koko"
+            }
+          },
+          "answer": "plum wool",
+          "correct": false
+        },
+        {
+          "move": "k",
+          "kind": "serve",
+          "guest": "Koko",
+          "read": {
+            "guest": "Koko",
+            "shelf": "ribbon-17",
+            "value": "plum wool"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "plum wool"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-17",
+              "guest": "Koko"
+            }
+          },
+          "answer": "plum wool",
+          "correct": true
+        }
+      ],
+      "delivered": 1,
+      "wire": {
+        "K": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "plum wool",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ],
+        "M": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "plum wool",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schedule": "MKmk",
+      "binding": "per-order",
+      "events": [
+        {
+          "move": "M",
+          "guest": "Michi",
+          "kind": "admit",
+          "badge": "ribbon-42"
+        },
+        {
+          "move": "K",
+          "guest": "Koko",
+          "kind": "admit",
+          "badge": "ribbon-17"
+        },
+        {
+          "move": "m",
+          "kind": "serve",
+          "guest": "Michi",
+          "read": {
+            "guest": "Michi",
+            "shelf": "ribbon-42",
+            "value": "sesame cotton"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "sesame cotton"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-42",
+              "guest": "Michi"
+            }
+          },
+          "answer": "sesame cotton",
+          "correct": true
+        },
+        {
+          "move": "k",
+          "kind": "serve",
+          "guest": "Koko",
+          "read": {
+            "guest": "Koko",
+            "shelf": "ribbon-17",
+            "value": "plum wool"
+          },
+          "eventResult": {
+            "toolCallId": "drawer-call",
+            "content": [
+              {
+                "type": "text",
+                "text": "plum wool"
+              }
+            ],
+            "details": {
+              "shelf": "ribbon-17",
+              "guest": "Koko"
+            }
+          },
+          "answer": "plum wool",
+          "correct": true
+        }
+      ],
+      "delivered": 2,
+      "wire": {
+        "K": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "plum wool",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ],
+        "M": [
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          },
+          {
+            "model": "offline-parlor",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Help the guest find their mittens."
+              },
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Which mittens are mine?"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "drawer-call",
+                    "type": "function",
+                    "function": {
+                      "name": "read_drawer",
+                      "arguments": "{\"compartment\":\"mittens\"}"
+                    }
+                  }
+                ]
+              },
+              {
+                "role": "tool",
+                "content": "sesame cotton",
+                "tool_call_id": "drawer-call"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "store": false,
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "read_drawer",
+                  "description": "Read the requested compartment on the guest's assigned shelf.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "compartment": {
+                        "type": "string",
+                        "enum": [
+                          "mittens"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "compartment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
