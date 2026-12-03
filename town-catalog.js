@@ -5472,6 +5472,10 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Fude Festival Print House', 'Read the saved file or the open editor draft', 'Fude Festival Print House', 0,
+      ['Foundations','Harnesses'], 'fude.html#press-house', () => ['collector','painter','visitor','moth','twins'].every(id => raw('miko.fude.seal.' + id) === true));
+    add('Festival Editor Workshop', 'ACP request and response matching and editor-aware reads', 'Fude Festival Print House', 3,
+      ['Harnesses','Evaluation'], 'fude.html#bench', () => raw('miko.fude.editor-pin') === true && ['open draft','saved edition','no editor read','after saving','editor changed'].every(name => raw('miko.fude.envelope.' + name) === true));
     add('Hajimari Lantern School', 'Build and check a model-to-tool loop', 'Hajimari Lantern School', 0,
       ['Foundations','Harnesses'], 'hajimari.html#school', () => raw('miko.hajimari.v1.floor3') === true);
     add('Moon Moth Model Studio', 'Tool-call framing, real model turns and claim verification', 'Hajimari Lantern School', 3,

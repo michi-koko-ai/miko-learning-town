@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fude Festival Print House · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="fude.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=201"></script>
+    <script defer src="school-brief.js?v=196"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Town and workshop">
+        <a href="walk.html#at/fude.html%23press-house">‹ Bakery Lane</a
+        ><a href="#bench">Inside the editor</a>
+      </nav>
+    </header>
+    <main>
+      <section id="press-house">
+        <div class="intro">
+          <p class="eyebrow">Coding agents · Files and editor drafts</p>
+          <h1>Fude Festival Print House</h1>
+          <p>
+            <strong>Why did the parade go to the wrong place?</strong> The
+            printed invitation says Willow Bridge. Koko changed the meeting
+            place on her easel. Walk Michi to the copy your guest asked about,
+            then bring its slip to the press.
+          </p>
+        </div>
+        <div class="counter">
+          <div>
+            <div
+              id="shop"
+              role="group"
+              tabindex="0"
+              aria-label="Print shop. Left or right walks to a station. Enter operates it."
+            >
+              <img
+                class="room"
+                src="assets/fude-house.webp"
+                alt="Sunlit woodblock workshop overlooking the footbridge. An archive, a wet-ink easel and a hand press stand in a row."
+              />
+              <div class="signs">
+                <button type="button" disabled data-station="archive">
+                  Archive</button
+                ><button type="button" disabled data-station="easel">
+                  Easel</button
+                ><button type="button" disabled data-station="press">
+                  Press
+                </button>
+              </div>
+              <div id="cats" aria-hidden="true">
+                <span class="koko"></span><span class="michi"></span>
+              </div>
+              <span id="print" hidden aria-hidden="true">✿</span>
+            </div>
+            <p class="hint">
+              Tap a station to walk there. On a keyboard, use ← → to walk and
+              Enter to work.
+            </p>
+          </div>
+          <div class="desk">
+            <p class="eyebrow" id="progress">Guest 1 of 5</p>
+            <h2 id="guest">The festival archivist</h2>
+            <p id="assignment">
+              Deliver the invitation already in the festival archive.
+            </p>
+            <p id="goal">
+              Learning goal · Read the saved file when the guest asks what was
+              published.
+            </p>
+            <fieldset disabled id="pad">
+              <legend id="here">Hand press</legend>
+              <button id="work">Stamp invitation</button>
+              <button id="ask" hidden>Ask Koko for the draft</button>
+              <p id="slip">You are carrying an empty slip.</p>
+              <p id="response" role="status"></p>
+              <button type="button" id="next" hidden>Next guest →</button>
+            </fieldset>
+            <label class="replay"
+              >Guest book
+              <select id="replay" disabled></select
+            ></label>
+            <noscript
+              ><p>
+                Worked example · If Koko asks for her open draft, an editor that
+                offers a buffer reader can return Koi Pond, while the printed
+                copy still says Willow Bridge.
+              </p></noscript
+            >
+          </div>
+        </div>
+        <ol id="route">
+          <li><b>Request</b><span id="wanted"></span></li>
+          <li><b>Read</b><span id="evidence"></span></li>
+          <li><b>Deliver</b><span id="outcome"></span></li>
+        </ol>
+        <details>
+          <summary>Open Michi’s print log</summary>
+          <ol id="history"></ol>
+        </details>
+      </section>
+      <section id="bench">
+        <p class="eyebrow">Advanced workshop · Agents and editors</p>
+        <h2>Who owns the open invitation?</h2>
+        <p>
+          <strong>Learning goal</strong> · Identify which program supplied a
+          coding agent’s evidence. An editor can hold changes that have never
+          reached disk. An agent that needs those changes can ask a supporting
+          editor for them. A file path alone tells you where a file lives. The
+          operation you call determines which state you see.
+        </p>
+        <p>
+          <a href="https://agentclientprotocol.com/protocol/v1/file-system"
+            >Read the ACP v1 file-system specification</a
+          >
+        </p>
+        <details>
+          <summary>Where does this fit in an agent?</summary>
+          <p>
+            <strong
+              >Guest goal → model or policy → read tool → evidence →
+              answer.</strong
+            >
+            Here the policy is scripted so you can repeat the same experiment.
+            Its harness chooses how to read. A disk operation sees the last
+            save, and a supporting editor can supply its open buffer. The ACP
+            session carries the messages between the editor and the agent.
+          </p>
+          <p>
+            <a
+              href="https://huggingface.co/learn/agents-course/en/unit1/observations"
+              >Practice identifying an observation</a
+            >
+            ·
+            <a
+              href="https://agentclientprotocol.com/get-started/related-protocols"
+              >Compare ACP, MCP and A2A</a
+            >
+          </p>
+        </details>
+        <fieldset id="ledger-controls" disabled>
+          <legend>Replay a real ACP v1 session</legend>
+          <label
+            >Guest ticket
+            <select id="which-case"></select
+          ></label>
+          <ol id="wire">
+            <li>
+              <b>Initialize</b>
+              <p id="capability"></p>
+            </li>
+            <li>
+              <b>Guest prompt</b>
+              <p id="edition"></p>
+            </li>
+            <li>
+              <b>File reading</b>
+              <ul id="observations"></ul>
+            </li>
+            <li>
+              <b>Agent message</b>
+              <ul id="messages"></ul>
+            </li>
+          </ol>
+          <section id="post-office">
+            <h3>Match the editor’s return envelope</h3>
+            <p>
+              Find the response to the agent’s last editor file read. Match the
+              request ID <em>and</em> the direction. An update can mention a
+              destination without returning a file.
+            </p>
+            <label
+              >Recorded message
+              <select id="envelope"></select
+            ></label>
+            <p id="envelope-line"></p>
+            <details>
+              <summary>Read this JSON-RPC envelope</summary>
+              <pre id="raw-envelope"></pre>
+            </details>
+            <button id="file-envelope">Stamp this response</button>
+            <button id="no-envelope">There was no editor file read</button>
+            <p id="postal-reply" role="status"></p>
+            <p id="postal-seals"></p>
+          </section>
+          <p>Which reader supplied the last file observation in this turn?</p>
+          <button data-source="disk">Disk</button>
+          <button data-source="editor">Editor</button>
+          <button data-source="none">No file read</button>
+          <p id="explain" role="status"></p>
+        </fieldset>
+        <p id="ledger-status" role="status"></p>
+        <button id="reopen" hidden>Reopen ledger</button>
+        <h3>Build the agent’s read policy</h3>
+        <p>
+          Wire three branches. A visitor asking for the archived invitation
+          needs evidence from the saved file, even if two copies currently
+          agree. Can your helper handle all five guests?
+        </p>
+        <fieldset id="policy" disabled>
+          <legend>Where should Michi go?</legend>
+          <div class="policy-grid">
+            <label
+              >Guest asks for the published invitation<select
+                id="pick-saved"
+              ></select></label
+            ><label
+              >Guest asks for a draft and the editor offers a reader<select
+                id="pick-open"
+              ></select></label
+            ><label
+              >Guest asks for a draft and the editor has no reader<select
+                id="pick-closed"
+              ></select
+            ></label>
+          </div>
+          <button id="run-policy">Try five festival guests</button>
+          <p role="status" id="policy-score"></p>
+          <ol id="report"></ol>
+          <p id="policy-pin"></p>
+        </fieldset>
+        <h3>Pi’s file reader on the same invitation</h3>
+        <p>
+          Pi’s default reader opens the saved file. Passing an editor-aware
+          implementation to the same tool lets it read Koko’s buffer. Each row
+          is an observed return from the real Pi tool under that configuration.
+        </p>
+        <ol id="pi-ledger"></ol>
+        <p>
+          These recordings come from the downloadable workshop. The ACP agent
+          policy and the editor are small classroom programs. They exchange real
+          SDK messages. The Pi comparison calls its read tool directly. In the
+          browser, you replay their recorded results.
+        </p>
+        <p>
+          <a href="examples/fude-workshop.zip" download
+            >Download the runnable print-house workshop</a
+          >
+          · <a href="field-note-201.html">Read the field letter and sources</a>
+        </p>
+      </section>
+    </main>
+    <script type="module" src="fude-ledger.mjs"></script>
+    <script type="module" src="fude.mjs"></script>
+    <script type="module" src="fude-policy.mjs"></script>
+  </body>
+</html>
