@@ -3755,6 +3755,42 @@
       "type": "author post",
       "url": "https://x.com/ysu_nlp/status/1754365367294562680",
       "learn": "Follow the authors’ explanation of the role of information gathering in planning."
+    },
+    "haji_format": {
+      "title": "Google · FunctionGemma formatting",
+      "type": "model documentation",
+      "url": "https://gemma.ai/models/functiongemma/formatting/",
+      "learn": "Follow the delimiters that separate a tool declaration, model call and tool response."
+    },
+    "haji_blog": {
+      "title": "Google · FunctionGemma launch and training examples",
+      "type": "engineering article",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/functiongemma/",
+      "learn": "Read how the model is intended to be specialized for a particular tool set."
+    },
+    "haji_video": {
+      "title": "Google for Developers · Introducing FunctionGemma",
+      "type": "developer talk and demos",
+      "url": "https://www.youtube.com/watch?v=-Tgc_9uYJLI",
+      "learn": "Watch how developers connect natural-language requests to on-device actions."
+    },
+    "haji_course": {
+      "title": "Hugging Face Agents Course · Actions",
+      "type": "online course",
+      "url": "https://huggingface.co/learn/agents-course/en/unit1/actions",
+      "learn": "Trace one proposed action and identify what code must do before an observation exists."
+    },
+    "haji_model": {
+      "title": "MLX community · Pinned FunctionGemma 270M four-bit conversion",
+      "type": "model checkpoint",
+      "url": "https://huggingface.co/mlx-community/functiongemma-270m-it-4bit/tree/95c30bf2f45a0145d555808900312ac92a061a2f",
+      "learn": "Identify the exact quantized checkpoint used in this classroom."
+    },
+    "haji_post": {
+      "title": "Ollama · FunctionGemma runtime announcement",
+      "type": "publisher post",
+      "url": "https://x.com/ollama/status/2001705006450565424",
+      "learn": "Compare another runtime distribution with the MLX recording used in class."
     }
   },
   "units": [
@@ -3867,7 +3903,9 @@
         "strands_opening",
         "crumb_yao_talk",
         "ensoku_cs188",
-        "ensoku_travel"
+        "ensoku_travel",
+        "haji_course",
+        "haji_video"
       ],
       "labs": [
         {
@@ -4015,6 +4053,10 @@
         {
           "url": "ensoku.html#platform",
           "title": "Walk the picnic stalls and explain which fact the agent needs"
+        },
+        {
+          "url": "hajimari.html#school",
+          "title": "Carry a real model proposal through the four lantern floors"
         }
       ],
       "reading": {
@@ -4075,6 +4117,10 @@
           {
             "url": "ensoku.html#platform",
             "title": "Walk the picnic stalls and explain which fact the agent needs"
+          },
+          {
+            "url": "hajimari.html#school",
+            "title": "Carry a real model proposal through the four lantern floors"
           }
         ]
       }
@@ -4551,7 +4597,11 @@
         "calendar_versions",
         "kakehashi_handoff",
         "suzu_pi",
-        "suzu_openai"
+        "suzu_openai",
+        "haji_format",
+        "haji_model",
+        "haji_blog",
+        "haji_post"
       ],
       "labs": [
         {
@@ -4661,6 +4711,10 @@
         {
           "url": "suzunari.html#workshop",
           "title": "Test who hears each error in Pi and the OpenAI Agents SDK"
+        },
+        {
+          "url": "hajimari.html#studio",
+          "title": "Inspect a local FunctionGemma call and change the host’s stop rule"
         }
       ],
       "reading": {
@@ -4716,6 +4770,10 @@
           {
             "url": "suzunari.html#workshop",
             "title": "Test who hears each error in Pi and the OpenAI Agents SDK"
+          },
+          {
+            "url": "hajimari.html#studio",
+            "title": "Inspect a local FunctionGemma call and change the host’s stop rule"
           }
         ]
       }
@@ -5576,6 +5634,10 @@
           "url": "sunadokei.html#keep",
           "title": "Climb four reliability floors at Sunadokei Hourglass Dungeon",
           "primary": true
+        },
+        {
+          "url": "hajimari.html#studio",
+          "title": "Check a model’s price, product and stock claims against the complete receipt"
         }
       ],
       "question": "How can you tell whether a change really helped?",
@@ -5622,6 +5684,10 @@
           {
             "url": "sunadokei.html#keep",
             "title": "Climb four reliability floors at Sunadokei Hourglass Dungeon"
+          },
+          {
+            "url": "hajimari.html#studio",
+            "title": "Check a model’s price, product and stock claims against the complete receipt"
           }
         ]
       }

@@ -2,6 +2,8 @@
 
 **New to agents?** [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Build a helper for Koko’s two-coin breakfast and follow its model, harness, tool and runtime through one decision. The [13-unit study path](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) gives each skill a problem, a practice game and a graduation check.
 
+[Climb Hajimari Lantern School](https://michi-koko-ai.github.io/miko-learning-town/hajimari.html#school). Follow a real model’s plum-tray call and catch the wrong bun in its final answer. The first bakery lesson also lets you [try three helpers on the same question](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html#three-helpers). [Episode 200 and the recordings](field-notes/200-the-lantern-that-said-sesame.md).
+
 [Board Ensoku Picnic Pass](https://michi-koko-ai.github.io/miko-learning-town/ensoku.html#platform). Walk the rail booth, lunch stall and village map. Use Koko’s six coins to build an outing, then repair it when her train leaves earlier. [Episode 199 and the constraint solver](field-notes/199-the-picnic-before-the-bell.md).
 
 [Walk Sugoroku Delivery Courtyard](https://michi-koko-ai.github.io/miko-learning-town/sugoroku.html#yard). Deliver a frog’s parcel, train an apprentice on your own footsteps, then race two couriers with different replay notebooks. [Episode 198](field-notes/198-the-postcard-from-the-wrong-house.md).

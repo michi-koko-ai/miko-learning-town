@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#242b49" />
+    <title>Hajimari Lantern School · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="hajimari.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=200"></script>
+    <script defer src="school-brief.js?v=196"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html#at/hajimari.html%23school">‹ Bakery Lane</a
+        ><a href="pocket-map.html">Study map</a
+        ><a href="#studio">Model studio</a>
+      </nav>
+    </header>
+    <main>
+      <section id="school" class="base">
+        <div class="title">
+          <p class="eyebrow">Beginner · Your first model-to-tool loop</p>
+          <h1>Hajimari Lantern School</h1>
+          <p>
+            <strong>Learn what makes a model part of an agent.</strong> Koko
+            asks for today’s plum bun price. Walk Michi up four floors, fetch
+            the tray receipt and catch the moon moth before it swaps the bun’s
+            name.
+          </p>
+        </div>
+        <div class="adventure">
+          <div class="scenery">
+            <div
+              class="tower"
+              id="tower"
+              tabindex="0"
+              role="group"
+              aria-label="Four-floor lantern school. Use left or right to walk Michi, Enter to light the selected lantern, and up to climb after a correct choice."
+            >
+              <img
+                class="paint"
+                src="assets/hajimari-tower.webp"
+                alt="A moonlit paper lantern school with an entrance, bakery, receipt desk and rooftop observatory."
+              /><span class="actor michi" aria-hidden="true"></span
+              ><span class="actor koko" aria-hidden="true"></span
+              ><img
+                class="moth"
+                src="assets/foe-moth.webp"
+                alt="A moon moth waits at the top window."
+              />
+              <div id="portals" hidden>
+                <button id="left-door" aria-label="Walk to the left lantern">
+                  ◂</button
+                ><button id="right-door" aria-label="Walk to the right lantern">
+                  ▸
+                </button>
+              </div>
+            </div>
+            <p class="caption">
+              Tap a lantern or use ← → to walk. Enter lights it. ↑ climbs.
+            </p>
+          </div>
+          <div class="order">
+            <p class="ticket">
+              Koko’s order · “What is the current price of a plum bun at the
+              bakery?”
+            </p>
+            <div class="stops" id="stops" aria-label="Your four floors">
+              <span>Model</span><span>Harness</span><span>Tool + runtime</span
+              ><span>Answer</span>
+            </div>
+            <p class="eyebrow" id="stage">Floor 1 of 4 · Model</p>
+            <h2 id="challenge" tabindex="-1">
+              Find a move that could reveal today’s price
+            </h2>
+            <p class="goal" id="skill">
+              Learning goal · Explain what a model proposes before the program
+              acts.
+            </p>
+            <p id="hint">
+              Koko knows which bun she wants. Only the bakery knows today’s
+              price.
+            </p>
+            <fieldset id="play" disabled>
+              <legend class="sr">Choose and operate a lantern</legend>
+              <div class="pad">
+                <button id="left">← Left lantern</button
+                ><button id="right">Right lantern →</button>
+              </div>
+              <p class="slip" id="preview">
+                Michi starts at the ladder. Choose a lantern to inspect it.
+              </p>
+              <button class="action" id="light">Light this lantern</button
+              ><button class="action" id="climb" hidden>
+                Climb to the next floor ↑
+              </button>
+              <p id="feedback" role="status"></p>
+              <p id="charm"></p>
+              <button id="restart">Walk the school again</button>
+            </fieldset>
+            <noscript
+              ><p>
+                Worked example · The model proposed reading the plum tray. The
+                harness accepted the call, the tray returned three coins, and
+                the runtime kept the bun and price together. The next model
+                reply said sesame. Michi can quote the checked plum receipt.
+                Enable JavaScript to operate the lanterns.
+              </p></noscript
+            >
+          </div>
+        </div>
+      </section>
+      <section class="paper">
+        <p class="eyebrow">Inside the lanterns</p>
+        <h2>Trace Koko’s order</h2>
+        <ol class="flow" id="flow">
+          <li><b>Model</b><span>Propose a next move.</span></li>
+          <li><b>Harness</b><span>Check and dispatch the call.</span></li>
+          <li><b>Tool</b><span>Read the current tray.</span></li>
+          <li>
+            <b>Runtime</b><span>Carry the result into the next turn.</span>
+          </li>
+        </ol>
+        <p>
+          The school replays outputs from a local four-bit FunctionGemma model.
+          The menu check and tray lookup run in your browser. In a parcel
+          service, the same design can keep a tracking number attached to the
+          depot’s reply.
+        </p>
+      </section>
+      <section id="studio" class="paper">
+        <p class="eyebrow">Advanced · Harness and evaluation</p>
+        <h2>The moon moth’s model studio</h2>
+        <p>
+          <strong>Learning goal</strong> · Find the first place a model reply
+          loses its evidence. Compare the same five guest requests with
+          different tools, examples and stopping rules.
+        </p>
+        <fieldset id="desk" disabled>
+          <legend class="sr">Inspect a real model recording</legend>
+          <div class="settings">
+            <label
+              >Guest
+              <select id="guest"></select></label
+            ><label
+              >Recording
+              <select id="mode"></select></label
+            ><label
+              >Plum tray price
+              <select id="price">
+                <option>2</option>
+                <option selected>3</option>
+                <option>4</option>
+              </select></label
+            >
+          </div>
+          <p id="availability"></p>
+          <div class="strip">
+            <section>
+              <h3>Guest asks</h3>
+              <p id="q"></p>
+            </section>
+            <section>
+              <h3>Model produces</h3>
+              <code id="raw"></code>
+            </section>
+            <section>
+              <h3>Tool receipt</h3>
+              <p id="receipt"></p>
+            </section>
+            <section>
+              <h3>Next model turn</h3>
+              <p id="next-reply"></p>
+            </section>
+          </div>
+          <h3>What can Michi show Koko?</h3>
+          <div id="verdicts">
+            <button data-verdict="none">No tool observation</button
+            ><button data-verdict="mismatch">
+              A valid read and a mismatched answer</button
+            ><button data-verdict="ready">
+              A checked final price quote from this model
+            </button>
+          </div>
+          <p class="reply" id="verdict" role="status"></p>
+          <p id="lenses"></p>
+        </fieldset>
+        <details>
+          <summary>What changed in these recordings?</summary>
+          <p>
+            The tool menu lists two read-only functions. The worked example
+            shows a sesame lookup and reply. The bounded host stops decoding
+            when the model emits the function-call closing token. The full-turn
+            host checks the whole completion. Both use the same narrow classroom
+            parser and four-bit checkpoint. The model-alone recording has no
+            tool menu. All three-coin settings include the same five guest
+            requests. Only the bounded plum request was rerun with the two- and
+            four-coin trays.
+          </p>
+        </details>
+        <h3>Build an answer checker</h3>
+        <p>
+          Tell the harness which claims to match against the attached receipt.
+          Test it on three recorded answers and four practice replies. A guest
+          can ask only for a price, so a reply may omit stock.
+        </p>
+        <fieldset id="workbench" disabled>
+          <legend class="sr">Select checks and run seven replies</legend>
+          <div class="toggles">
+            <label
+              ><input type="checkbox" name="field" value="bun" /> Requested
+              bun</label
+            ><label
+              ><input type="checkbox" name="field" value="coins" checked />
+              Quoted price</label
+            ><label
+              ><input type="checkbox" name="field" value="available" /> Stock
+              when claimed</label
+            >
+          </div>
+          <button class="action" id="grade">Run my answer checker</button>
+          <p role="status" id="score"></p>
+          <div id="reports"></div>
+          <p id="pin"></p>
+        </fieldset>
+        <details>
+          <summary>How the checker reads the replies</summary>
+          <p>
+            The workshop pairs each sentence with explicit fields for its bun,
+            price and any stock claim. Those annotations make comparisons
+            inspectable. A production system accepting free text would also need
+            a reliable way to identify what each sentence claims.
+          </p>
+        </details>
+        <p>
+          <a href="examples/hajimari-workshop.zip" download
+            >Download the runnable model workshop</a
+          >
+          · <a href="field-note-200.html">Read the letter and research</a> ·
+          <a href="breakfast-order.html?study=route-01#three-helpers"
+            >Compare the three bakery helpers</a
+          >
+        </p>
+      </section>
+    </main>
+    <script id="records" type="application/json">
+      __HAJI_DATA__
+    </script>
+    <script type="module" src="hajimari.mjs"></script>
+  </body>
+</html>

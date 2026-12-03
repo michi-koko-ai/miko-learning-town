@@ -370,6 +370,10 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Hajimari Lantern School', 'Build and check a model-to-tool loop', 'Hajimari Lantern School', 0,
+      ['Foundations','Harnesses'], 'hajimari.html#school', () => raw('miko.hajimari.v1.floor3') === true);
+    add('Moon Moth Model Studio', 'Tool-call framing, real model turns and claim verification', 'Hajimari Lantern School', 3,
+      ['Harnesses','Evaluation'], 'hajimari.html#studio', () => ['ink','call','price','pin'].every(k=>raw('miko.hajimari.v1.' + k) === true));
     add('Ensoku Picnic Pass', 'Plan a trip under hard limits and rank feasible outings', 'Ensoku Picnic Pass', 0,
       ['Foundations','Planning'], 'ensoku.html#platform', () => ['picnic','express','bell'].every(id => raw('miko.ensoku.v1.' + id) === true));
     add('Tanuki Inspector’s Desk', 'Search coverage, feasibility and optimality', 'Ensoku Picnic Pass', 3,

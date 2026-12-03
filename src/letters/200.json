@@ -1,0 +1,21 @@
+{
+  "example": "The model says the sesame bun costs three coins. Koko asked for the plum tray.",
+  "stages": [
+    {
+      "label": "Propose",
+      "detail": "A local model produced a read_tray call for plum."
+    },
+    {
+      "label": "Dispatch",
+      "detail": "The classroom host stopped at the closing token and checked the name and argument."
+    },
+    {
+      "label": "Observe",
+      "detail": "The tool returned one bun at three coins. The runtime kept the result with read_tray(plum)."
+    },
+    {
+      "label": "Verify",
+      "detail": "The price matched but the final sentence changed plum to sesame. Quote the checked plum receipt."
+    }
+  ]
+}

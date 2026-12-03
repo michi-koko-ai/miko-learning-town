@@ -3447,5 +3447,23 @@
     "problem": "The first page offers no way to leave by bell five. Does the entire town lack a route?",
     "mechanism": "Set the page size, enumerate returned candidates and compare a scoped report with a full-menu CP-SAT run.",
     "example": "Six coins and five bells yield no outing from the first row of each stall. Express, plum picnic and garden earn six hearts when all rows are available."
+  },
+  "hajimari.html#school": {
+    "name": "Hajimari Lantern School",
+    "area": "Hajimari Lantern School",
+    "level": 0,
+    "goal": "Explain the model, harness, tool and runtime by checking an answer against its actual receipt.",
+    "problem": "Koko wants a plum price. Why can a model that reads the right tray still send her the wrong answer?",
+    "mechanism": "Walk a proposal through the host’s call boundary, read the tray, carry its arguments with its result, and verify the final quote.",
+    "example": "A recorded model reads the plum tray and gets three coins. Its next sentence quotes three coins for sesame."
+  },
+  "hajimari.html#studio": {
+    "name": "Moon Moth Model Studio",
+    "area": "Hajimari Lantern School",
+    "level": 3,
+    "goal": "Compare real model proposals under different host settings and validate each claim in the reply.",
+    "problem": "A price-only check accepts a sentence that names the wrong product. Which other claims need evidence?",
+    "mechanism": "Compare matched local model recordings, inspect the call and receipt, then configure a checker against seven annotated replies.",
+    "example": "With the four-coin plum tray in stock, the bounded model still says the sesame bun costs two coins and is sold out."
   }
 }

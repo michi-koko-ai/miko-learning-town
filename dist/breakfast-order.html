@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#204c43" />
     <title>Koko’s breakfast order · Miko Learning Town</title>
     <link rel="icon" href="assets/paw.png" />
-    <link rel="stylesheet" href="breakfast-order.css?v=195" />
+    <link rel="stylesheet" href="breakfast-order.css?v=200" />
     <script type="module" src="bakery-jobs.mjs"></script><script type="module" src="breakfast-order.mjs?v=195"></script>
     <link rel="stylesheet" href="school-brief.css" />
-    <script defer src="school-guides.js?v=195"></script>
+    <script defer src="school-guides.js?v=200"></script>
     <script defer src="school-brief.js?v=142"></script>
     <script defer src="course-ticket.js"></script>
   <script defer src="first-walk-passport.js"></script></head>
@@ -27,8 +27,10 @@
         <p>
           <strong>You’ll learn to build an agent that checks a fact before it answers.</strong> Koko has two coins and yesterday’s menu. Can she afford a plum bun today? An agent uses a model to choose its next move from what it learns. You’ll connect a tray reader, decide what the helper may do and save the receipt for the next clerk.
         </p>
-        <p><a href="#order-counter">Take Koko’s first order ↓</a> · <a href="#jobs">When do I need an agent?</a> · <a href="#first-recipe">How the four parts work</a> · <a href="#blueprint">Pack the four parts</a> · <a href="#parts">See the live agent diagram</a>
-        </p>
+        <p class="first-actions"><a class="first-order-link" href="#order-counter">Take Koko’s first order ↓</a><a href="#jobs">When do I need an agent?</a></p>
+        <details class="lesson-steps"><summary>Explore this lesson</summary>
+          <p><a href="#three-helpers">Compare three ways to answer Koko</a> · <a href="#first-recipe">How the four parts work</a> · <a href="#blueprint">Pack the four parts</a> · <a href="#parts">See the live agent diagram</a></p>
+        </details>
       </div>
       <section class="bench" id="order-counter" aria-label="Play the bakery counter">
         <div class="illustration">
@@ -88,6 +90,21 @@
           >
         </div>
       </section>
+      <section class="counter-intro" id="three-helpers" aria-labelledby="helpers-title">
+        <p class="eyebrow">One question · Three ways to answer</p>
+        <h2 id="helpers-title">Which helper can tell Koko today’s price?</h2>
+        <p>Koko asks, “What is the current price of a plum bun?” Compare a model replying from its prompt, code following a fixed recipe, and a model choosing its next action. Watch who reads the tray and who writes the reply.</p>
+        <fieldset id="helper-options" disabled><legend>Give the same order to a helper</legend>
+          <button type="button" data-way="alone" aria-pressed="false">Ask the model alone</button>
+          <button type="button" data-way="workflow" aria-pressed="false">Run a fixed lookup</button>
+          <button type="button" data-way="agent" aria-pressed="false">Let the agent choose</button>
+        </fieldset>
+        <div id="helper-reply" role="status"></div>
+        <p>The two model paths replay a small local model. The fixed recipe reads the bakery table in your browser.</p>
+        <a href="hajimari.html?study=route-01#school">Climb the four floors of this agent with Michi →</a>
+        <noscript><p>The fixed lookup finds plum at three coins. The model-directed helper read the same tray, then called the bun sesame. Check the item as well as the price.</p></noscript>
+      </section>
+      <script type="module" src="hajimari-opening.mjs"></script>
 <section id="crumb-case" class="crumb-case" aria-labelledby="crumb-title">
   <p class="eyebrow">Bakery Lane · Receipt mystery</p>
   <div class="crumb-sign">
