@@ -690,5 +690,9 @@
   "sugoroku.html": {
     "problem": "A parcel-placing agent often reaches the wrong bin and receives little feedback.",
     "transfer": "Keep scoring customer requests against their original goal. Reuse achieved bins for training copies when the action dynamics stay valid, and compare both policies on the same evaluation goals."
+  },
+  "ensoku.html": {
+    "problem": "A scheduling assistant must respect working hours while finding a guest’s preferred time.",
+    "transfer": "Carry hard requirements across turns, rank feasible options by preference, and check whether the availability tool returned every page before declaring that no meeting fits."
   }
 }

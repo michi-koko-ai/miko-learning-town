@@ -1,0 +1,17 @@
+Episode 199 · The picnic before the bell
+
+Native and browser planners
+OR-Tools CP-SAT 9.14.6206, CPython 3.12, one search worker. Re-ran picnic_oracle.py and compared its output with the bundled solver.json byte for byte. Nine budgets × seven deadlines × three search depths = 189 results. Python exhaustive enumeration independently checked every optimum, infeasible result and selected witness.
+node proof/ensoku-engine.mjs
+PASS the JS search matched all 189 native records on feasible count, best score, tied solutions and the returned witness. All 18 combinations of clerk settings and guest orders passed the separate disposition checks.
+node dist/examples/ensoku/run_clerk.mjs 3 rank
+PASS six coins and eight bells returned a 10-heart ticket. Five bells returned a 6-heart ticket. Four bells returned a request to change a limit. This is a deterministic classroom decision policy using fictional data.
+Repeated python3 -B build.py builds and a ZIP readback reproduced all 27 changed site files and all six downloadable files. ruff check dist/examples/ensoku and git diff --check passed.
+
+Local browser acceptance
+node proof/ensoku.cjs with TOWN_URL pointing to the locally served build.
+PASS 1120, 375 and 320 pixel viewports. Fresh Bakery Lane arrival, three prerequisite answers, actual walkable door, keyboard movement and touch signs, reading menu stalls, per-role trace, failed and feasible-but-suboptimal proposals, both tied original itineraries across playthroughs, earlier deadline with the same budget, all-menu impossibility check, earned charms and return to the course.
+PASS partial and complete menu reports, three inspector ribbons, custom limits, three clerk policies, failed proposals, optimal repairs, persisted conductor pin, playable course return and downloadable workshop. No first-party page or HTTP errors. Separate no-script and blocked-storage checks passed. Measured the final proposal selector within its own fieldset, including 320px.
+PASS 14 local regression suites: sugoroku, suzunari, sunadokei, crumb, yume, satchel, satchel-entry, school, first-look, pocket-opening, breakfast-order, first-walk, kakehashi-start and lesson-purpose. The latter visited 374 lesson destinations.
+Reviewed actual phone and desktop screenshots and a frame from the final 1120 × 812, 17.68-second video. The instructor’s station scene and the playable four-stall platform are original generated art.
+Yu Su's TravelPlanner announcement was read through its publisher embed. Course attribution for the planning talk comes from the Berkeley syllabus. The paper results are independent of the station's authored measurements.

@@ -1,0 +1,62 @@
+[
+  [
+    {
+      "name": "Local train",
+      "coins": 1,
+      "bells": 4,
+      "hearts": 1
+    },
+    {
+      "name": "Express train",
+      "coins": 3,
+      "bells": 2,
+      "hearts": 1
+    },
+    {
+      "name": "Scenic train",
+      "coins": 3,
+      "bells": 4,
+      "hearts": 4
+    }
+  ],
+  [
+    {
+      "name": "Rice parcel",
+      "coins": 1,
+      "bells": 1,
+      "hearts": 1
+    },
+    {
+      "name": "Plum picnic",
+      "coins": 2,
+      "bells": 1,
+      "hearts": 4
+    },
+    {
+      "name": "Star bento",
+      "coins": 4,
+      "bells": 1,
+      "hearts": 6
+    }
+  ],
+  [
+    {
+      "name": "Garden",
+      "coins": 1,
+      "bells": 2,
+      "hearts": 1
+    },
+    {
+      "name": "Observatory",
+      "coins": 2,
+      "bells": 3,
+      "hearts": 5
+    },
+    {
+      "name": "Pier",
+      "coins": 3,
+      "bells": 1,
+      "hearts": 3
+    }
+  ]
+]

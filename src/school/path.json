@@ -3713,6 +3713,48 @@
       "type": "research article and video",
       "url": "https://openai.com/index/ingredients-for-robotics-research/",
       "learn": "Compare a physical target with an achieved robot state in the simulated tasks."
+    },
+    "ensoku_travel": {
+      "title": "Xie et al. · TravelPlanner",
+      "type": "ICML paper",
+      "url": "https://proceedings.mlr.press/v235/xie24j.html",
+      "learn": "Inspect how a planning agent gathers facts and satisfies several requirements."
+    },
+    "ensoku_flex": {
+      "title": "Oh et al. · Flex-TravelPlanner",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2506.04649",
+      "learn": "Revise a plan after a new constraint arrives and preserve earlier requirements."
+    },
+    "ensoku_compass": {
+      "title": "Qin et al. · COMPASS",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/2510.07043",
+      "learn": "Separate finding a feasible plan from finding one with the highest utility."
+    },
+    "ensoku_solver": {
+      "title": "Google OR-Tools · CP-SAT solver",
+      "type": "implementation guide",
+      "url": "https://developers.google.com/optimization/cp/cp_solver",
+      "learn": "Compare optimal, feasible, infeasible and unknown outcomes on the modeled search space."
+    },
+    "ensoku_cs188": {
+      "title": "Berkeley CS188 · Constraint satisfaction problems",
+      "type": "university course",
+      "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/csp/csps.html",
+      "learn": "Identify variables, choices and constraints before ranking an outing."
+    },
+    "ensoku_talk": {
+      "title": "Yu Su at Berkeley · Reasoning, memory and planning of language agents",
+      "type": "course talk",
+      "url": "https://www.youtube.com/live/zvI4UN2_i-w",
+      "learn": "Connect information gathered by tools to a plan that can change."
+    },
+    "ensoku_post": {
+      "title": "Yu Su · TravelPlanner research announcement",
+      "type": "author post",
+      "url": "https://x.com/ysu_nlp/status/1754365367294562680",
+      "learn": "Follow the authors’ explanation of the role of information gathering in planning."
     }
   },
   "units": [
@@ -3823,7 +3865,9 @@
         "dojo_bc",
         "dojo_rail",
         "strands_opening",
-        "crumb_yao_talk"
+        "crumb_yao_talk",
+        "ensoku_cs188",
+        "ensoku_travel"
       ],
       "labs": [
         {
@@ -3967,6 +4011,10 @@
           "url": "breakfast-order.html#crumb-case",
           "title": "Catch the flour sprite by tracing a wrong reply back to its first bad receipt",
           "primary": true
+        },
+        {
+          "url": "ensoku.html#platform",
+          "title": "Walk the picnic stalls and explain which fact the agent needs"
         }
       ],
       "reading": {
@@ -4023,6 +4071,10 @@
           {
             "url": "breakfast-order.html#crumb-case",
             "title": "Repair three agents that give Koko the same wrong answer"
+          },
+          {
+            "url": "ensoku.html#platform",
+            "title": "Walk the picnic stalls and explain which fact the agent needs"
           }
         ]
       }
@@ -5106,7 +5158,10 @@
         "mizu_ucb",
         "mizu_ts",
         "sugoroku_her",
-        "sugoroku_cs224r"
+        "sugoroku_cs224r",
+        "ensoku_flex",
+        "ensoku_talk",
+        "ensoku_post"
       ],
       "reading": {
         "source": "react",
@@ -5201,6 +5256,10 @@
         {
           "url": "sugoroku.html#yard",
           "title": "Walk Michi’s wrong-address delivery and rescore a separate practice copy"
+        },
+        {
+          "url": "ensoku.html#platform",
+          "title": "Repair an outing after the tanuki changes the deadline"
         }
       ],
       "electives": [
@@ -5238,6 +5297,10 @@
           {
             "url": "sugoroku.html#yard",
             "title": "Walk Michi’s wrong-address delivery and rescore a separate practice copy"
+          },
+          {
+            "url": "ensoku.html#platform",
+            "title": "Repair an outing after the tanuki changes the deadline"
           }
         ]
       }
@@ -6689,7 +6752,9 @@
         "sugoroku_her",
         "sugoroku_cs224r",
         "sugoroku_buffer",
-        "sugoroku_video"
+        "sugoroku_video",
+        "ensoku_compass",
+        "ensoku_solver"
       ],
       "labs": [
         {
@@ -6810,6 +6875,10 @@
         {
           "url": "sugoroku.html#dojo",
           "title": "Race matched couriers trained with original and hindsight goals"
+        },
+        {
+          "url": "ensoku.html#office",
+          "title": "Compare a partial retrieval with an exact solver on the full menu"
         }
       ],
       "reading": {
@@ -6858,6 +6927,10 @@
           {
             "url": "sugoroku.html#dojo",
             "title": "Race matched couriers trained with original and hindsight goals"
+          },
+          {
+            "url": "ensoku.html#office",
+            "title": "Compare a partial retrieval with an exact solver on the full menu"
           }
         ]
       }

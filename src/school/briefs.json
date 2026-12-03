@@ -3429,5 +3429,23 @@
     "problem": "Koko’s courier finishes more routes on average. Will she finish this guest’s particular order?",
     "mechanism": "Use matched original walks, sampled transitions and update counts. Compare greedy routes conditioned on the same start and goal and score actual arrival.",
     "example": "At seed 3 with 60 walks, Koko alone reaches the bakery from the post office. Michi alone reaches the station from the stone steps."
+  },
+  "ensoku.html#platform": {
+    "name": "Ensoku Picnic Pass",
+    "area": "Ensoku Picnic Pass",
+    "level": 0,
+    "goal": "Build a plan that meets a guest’s budget and deadline, then maximize her preferences.",
+    "problem": "Can Koko afford her favorite picnic and catch the train?",
+    "mechanism": "Visit each stall, collect tool observations and propose one ticket. Check both limits before comparing hearts.",
+    "example": "Local train, plum picnic and observatory cost five coins, take eight bells and earn ten hearts."
+  },
+  "ensoku.html#office": {
+    "name": "Tanuki Inspector’s Desk",
+    "area": "Ensoku Picnic Pass",
+    "level": 3,
+    "goal": "Qualify a solver result by the options its retrieval tool actually returned.",
+    "problem": "The first page offers no way to leave by bell five. Does the entire town lack a route?",
+    "mechanism": "Set the page size, enumerate returned candidates and compare a scoped report with a full-menu CP-SAT run.",
+    "example": "Six coins and five bells yield no outing from the first row of each stall. Express, plum picnic and garden earn six hearts when all rows are available."
   }
 }

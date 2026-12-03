@@ -1,0 +1,21 @@
+{
+  "example": "Koko asks for a six-coin outing. The departure bell moves from eight to five.",
+  "stages": [
+    {
+      "label": "Get the facts",
+      "detail": "Read the rail booth, lunch stall and village map."
+    },
+    {
+      "label": "Check both limits",
+      "detail": "Five coins fit. Eight bells miss the new five-bell deadline."
+    },
+    {
+      "label": "Compare preferences",
+      "detail": "Express, plum picnic and garden cost six, take five bells and earn six hearts."
+    },
+    {
+      "label": "Check coverage",
+      "detail": "The first row of each stall hides the express. Read the full menu before declaring the trip impossible."
+    }
+  ]
+}

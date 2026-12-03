@@ -234,7 +234,13 @@ yard_records = json.loads((DIST / 'examples/sugoroku/training.json').read_text()
 yard_room = (ROOT / 'src/sugoroku/room.template.html').read_text()
 (DIST / 'sugoroku.html').write_text(yard_room.replace('__TRAINING__', json.dumps(yard_records, separators=(',', ':')).replace('<', r'\u003c')))
 
-for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon', 'irodori', 'kakehashi', 'yume', 'sunadokei', 'suzunari', 'sugoroku'):
+picnic_root = DIST / 'examples/ensoku'
+picnic_data = json.loads((picnic_root / 'solver.json').read_text())
+picnic_data['menu'] = json.loads((picnic_root / 'menu.json').read_text())
+picnic_room = (ROOT / 'src/ensoku/room.template.html').read_text()
+(DIST / 'ensoku.html').write_text(picnic_room.replace('__PICNIC_DATA__', json.dumps(picnic_data, separators=(',', ':')).replace('<', r'\u003c')))
+
+for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon', 'irodori', 'kakehashi', 'yume', 'sunadokei', 'suzunari', 'sugoroku', 'ensoku'):
     with zipfile.ZipFile(DIST / 'examples' / (workshop + '-workshop.zip'), 'w') as archive:
         workshop_root = DIST / 'examples' / workshop
         for source in sorted(workshop_root.rglob('*')):
