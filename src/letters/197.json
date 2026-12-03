@@ -1,0 +1,21 @@
+{
+  "example": "The first clerk reports a sold-out tray. The second clerk has an unplugged reader. What can Koko actually tell the guest?",
+  "stages": [
+    {
+      "label": "Propose",
+      "detail": "The model asks to read the plum tray. One proposal uses one coupon."
+    },
+    {
+      "label": "Check and run",
+      "detail": "The harness checks readTray(plum). If the argument is invalid, the reader runs zero times."
+    },
+    {
+      "label": "Read the receipt",
+      "detail": "A successful count of zero supports sold out. An offline reader leaves stock unknown."
+    },
+    {
+      "label": "Continue or hand off",
+      "detail": "Use the remaining coupon for a corrected or repeated read. If no coupon remains, ask the baker."
+    }
+  ]
+}

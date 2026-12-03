@@ -3393,5 +3393,23 @@
     "problem": "Michi can send a job for review. Which agents clear her requested threshold on the fitted historical curves?",
     "mechanism": "Fit predicted success against log human-minutes, read both curves at the same duration and compare their probabilities with the guest’s threshold.",
     "example": "At 32 human-minutes the Claude 3.7 Sonnet classroom curve clears 50% but falls below 80%. The review recommendation changes with the target."
+  },
+  "suzunari.html#counter": {
+    "name": "Suzunari Bell Bakery",
+    "area": "Suzunari Bell Bakery",
+    "level": 0,
+    "goal": "Distinguish an observed zero from an unknown result after a failed tool call.",
+    "problem": "Koko wants a plum bun. Can Michi say the tray is empty when the reader fails?",
+    "mechanism": "Follow the model proposal through validation, tool invocation and returned observation. Spend a remaining call or ask the baker when stock is unknown.",
+    "example": "A valid stock count of zero supports sold out. An unplugged reader throws and leaves the tray count unknown."
+  },
+  "suzunari.html#workshop": {
+    "name": "The Night Baker’s Harness Workshop",
+    "area": "Suzunari Bell Bakery",
+    "level": 2,
+    "goal": "Choose who handles a tool error and test both recovery and escalation.",
+    "problem": "A visiting clerk should correct a bad argument, but the operator needs to hear about an invented tool name.",
+    "mechanism": "Choose a harness and a call budget, run two requirements, then inspect model turns, tool invocations and the final outcome.",
+    "example": "The pinned OpenAI SDK’s default mode recovers from a bad argument with a second call. An unregistered tool stops that run before any invocation."
   }
 }

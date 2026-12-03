@@ -682,5 +682,9 @@
   "sunadokei.html": {
     "problem": "A team must decide which tasks to route to an agent and which need human review.",
     "transfer": "Measure the human baseline and outcomes on representative tasks. Choose a reliability threshold, examine weighting, then validate the review policy on your own deployment cases."
+  },
+  "suzunari.html": {
+    "problem": "A travel agent must distinguish an empty timetable from a failed lookup.",
+    "transfer": "Track whether a tool actually ran and whether a valid observation reached the model. Decide when to re-read, return a verified empty result or escalate to an operator."
   }
 }

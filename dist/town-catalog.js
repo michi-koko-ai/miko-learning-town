@@ -5472,6 +5472,10 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Suzunari Bell Bakery', 'Successful zero counts, tool errors and bounded repairs', 'Suzunari Bell Bakery', 0,
+      ['Foundations','Harnesses'], 'suzunari.html#counter', () => ['willow','rain','peach','paper','cedar','moth'].every(id => raw('miko.suzunari.v1.' + id) === true));
+    add('The Night Baker’s Harness Workshop', 'Model-visible tool errors and host exceptions', 'Suzunari Bell Bakery', 2,
+      ['Harnesses','Evaluation'], 'suzunari.html#workshop', () => ['smith','operator','clerk'].every(id => raw('miko.suzunari.v1.' + id) === true));
     add('Sunadokei Hourglass Dungeon', 'Human task duration, run weights and reliability targets', 'Sunadokei Hourglass Dungeon', 1,
       ['Evaluation'], 'sunadokei.html#keep', () => ['two-clocks','sample','weights','horizon'].every(id => raw('miko.sunadokei.v1.' + id) === true));
     add('Moonclock Curve Observatory', 'Task horizons, fitted probabilities and review policy', 'Sunadokei Hourglass Dungeon', 3,

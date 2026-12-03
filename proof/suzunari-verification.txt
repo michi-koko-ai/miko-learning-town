@@ -1,0 +1,21 @@
+Episode 197 · Suzunari Bell Bakery
+
+Local experiments and build
+Pi agent-core 0.79.3 at f2585c4c824149ed953f7fcda16b34c9d25fb433. OpenAI Agents SDK 0.26.1 at a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4. Both use deterministic, offline model adapters. The tool, argument validation and error handling run in the real SDK. No hosted model was called.
+node dist/examples/suzunari/pi-counter.mjs <pi-project> > pi.jsonl
+python dist/examples/suzunari/openai_counter.py > openai.jsonl
+python3 dist/examples/suzunari/compare.py pi.jsonl openai.jsonl
+PASS 19 native Pi traces and 20 native OpenAI traces match every bundled record.
+node proof/suzunari-engine.mjs
+PASS 30 standard harness, fault and budget combinations, 12 second-call repairs, 18 workshop configurations across three contracts, six distinct beginner stamps.
+python3 -B build.py
+PASS all 26 changed site files reproduced across repeated builds. The download contains exactly six workshop files. Every entry matched its source byte for byte and passed the ZIP integrity check.
+ruff check dist/examples/suzunari and git diff --check passed.
+
+Local browser acceptance
+node proof/suzunari.cjs with TOWN_URL pointed at the built site.
+PASS 1120, 375 and 320 pixel widths. Enter from the real Bakery Lane door. Drag a slip with a mouse and touch input, choose trays by keyboard or tap, make and correct wrong stock claims, spend a coupon on an unsuccessful repair, retry the order, complete all six bells, compare five harness settings, test all three two-condition contracts, and recover rewards after reload. The study route, workshop download and illustrated letter opened. No first-party browser or HTTP errors appeared.
+PASS readable static example with JavaScript disabled and in-session rewards with storage blocked.
+PASS local regression suites sunadokei, crumb, yume, satchel, satchel-entry, school, first-look, pocket-opening, breakfast-order, first-walk, kakehashi-start and lesson-purpose. The last suite verified 370 lesson destinations.
+Reviewed desktop and phone screenshots, the Playwright accessibility snapshot, and the 1120 × 812, 27.28-second gameplay recording.
+The public Anthropic post was verified through its publisher embed, the ADK video through YouTube's publisher metadata, and both SDK revisions through GitHub tag readback.

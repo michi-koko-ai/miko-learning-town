@@ -3677,6 +3677,18 @@
       "type": "researcher talk",
       "url": "https://www.youtube.com/watch?v=k1t2xyWMUdY",
       "learn": "Listen for how deployment tasks and reliability needs affect whether lab results transfer."
+    },
+    "suzu_pi": {
+      "title": "Pi agent-core 0.79.3 · Agent loop",
+      "type": "implementation",
+      "url": "https://github.com/earendil-works/pi/blob/f2585c4c824149ed953f7fcda16b34c9d25fb433/packages/agent/src/agent-loop.ts",
+      "learn": "Trace how a rejected proposal reaches the next scripted model turn."
+    },
+    "suzu_openai": {
+      "title": "OpenAI Agents SDK · Handling errors in function tools",
+      "type": "framework documentation",
+      "url": "https://openai.github.io/openai-agents-python/tools/#handling-errors-in-function-tools",
+      "learn": "Compare the default function-tool error handler with explicitly raising an exception."
     }
   },
   "units": [
@@ -4066,7 +4078,8 @@
         "narabikae_blank",
         "strands_helpers",
         "kumade_course",
-        "kitsunebi_pi"
+        "kitsunebi_pi",
+        "shiori_observe"
       ],
       "reading": {
         "source": "anthropic_tools",
@@ -4147,6 +4160,10 @@
         {
           "url": "ayatori.html#theatre",
           "title": "Give Michi a bellkeeper tool at the puppet theatre"
+        },
+        {
+          "url": "suzunari.html#counter",
+          "title": "Read a tray, repair the call and distinguish an empty result from an outage"
         }
       ],
       "question": "How can a proposed tool call become one authorized action?",
@@ -4189,6 +4206,10 @@
           {
             "url": "ayatori.html#theatre",
             "title": "Give Michi a bellkeeper tool at the puppet theatre"
+          },
+          {
+            "url": "suzunari.html#counter",
+            "title": "Read a tray, repair the call and distinguish an empty result from an outage"
           }
         ]
       }
@@ -4452,7 +4473,9 @@
         "mixed_initiative",
         "hindsight_rail",
         "calendar_versions",
-        "kakehashi_handoff"
+        "kakehashi_handoff",
+        "suzu_pi",
+        "suzu_openai"
       ],
       "labs": [
         {
@@ -4558,6 +4581,10 @@
           "url": "hoshizora.html#depot",
           "title": "Hand the lever back and protect an approved invitation",
           "primary": true
+        },
+        {
+          "url": "suzunari.html#workshop",
+          "title": "Test who hears each error in Pi and the OpenAI Agents SDK"
         }
       ],
       "reading": {
@@ -4609,6 +4636,10 @@
           {
             "url": "surimono.html#press",
             "title": "Pass a stop signal through an agent harness at the print house"
+          },
+          {
+            "url": "suzunari.html#workshop",
+            "title": "Test who hears each error in Pi and the OpenAI Agents SDK"
           }
         ]
       }
