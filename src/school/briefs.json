@@ -3411,5 +3411,23 @@
     "problem": "A visiting clerk should correct a bad argument, but the operator needs to hear about an invented tool name.",
     "mechanism": "Choose a harness and a call budget, run two requirements, then inspect model turns, tool invocations and the final outcome.",
     "example": "The pinned OpenAI SDK’s default mode recovers from a bad argument with a second call. An unregistered tool stops that run before any invocation."
+  },
+  "sugoroku.html#yard": {
+    "name": "Sugoroku Delivery Courtyard",
+    "area": "Sugoroku Delivery Courtyard",
+    "level": 1,
+    "goal": "Reuse an achieved destination for training while preserving the guest’s original delivery score.",
+    "problem": "Michi misses the shrine but reaches an ink shop. Can the failed walk teach the agent anything?",
+    "mechanism": "Record each move, keep the original goal on its receipt, and recompute the reward on a practice copy using a destination reached in this episode.",
+    "example": "Tea Lane to ink shop earns zero for the shrine and one for an ink-shop practice goal."
+  },
+  "sugoroku.html#dojo": {
+    "name": "Frog Postmaster’s Courier Dojo",
+    "area": "Sugoroku Delivery Courtyard",
+    "level": 3,
+    "goal": "Evaluate original-goal and hindsight-trained policies on the same delivery task.",
+    "problem": "Koko’s courier finishes more routes on average. Will she finish this guest’s particular order?",
+    "mechanism": "Use matched original walks, sampled transitions and update counts. Compare greedy routes conditioned on the same start and goal and score actual arrival.",
+    "example": "At seed 3 with 60 walks, Koko alone reaches the bakery from the post office. Michi alone reaches the station from the stone steps."
   }
 }

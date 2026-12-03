@@ -3689,6 +3689,30 @@
       "type": "framework documentation",
       "url": "https://openai.github.io/openai-agents-python/tools/#handling-errors-in-function-tools",
       "learn": "Compare the default function-tool error handler with explicitly raising an exception."
+    },
+    "sugoroku_her": {
+      "title": "Andrychowicz et al. · Hindsight Experience Replay",
+      "type": "research paper",
+      "url": "https://arxiv.org/abs/1707.01495",
+      "learn": "Choose a later achieved goal from a recorded trip and recompute a sparse reward."
+    },
+    "sugoroku_cs224r": {
+      "title": "Stanford CS224R · Multi-task and goal-conditioned reinforcement learning",
+      "type": "university lecture",
+      "url": "https://cs224r.stanford.edu/slides/12_cs224r_mtrl_gcrl_2026.pdf",
+      "learn": "Follow how the desired goal enters the policy and critic."
+    },
+    "sugoroku_buffer": {
+      "title": "Stable Baselines3 · HER replay buffer",
+      "type": "implementation guide",
+      "url": "https://stable-baselines3.readthedocs.io/en/master/modules/her.html",
+      "learn": "Trace future sampling from achieved goals and explain what an environment must supply."
+    },
+    "sugoroku_video": {
+      "title": "OpenAI · Ingredients for robotics research",
+      "type": "research article and video",
+      "url": "https://openai.com/index/ingredients-for-robotics-research/",
+      "learn": "Compare a physical target with an achieved robot state in the simulated tasks."
     }
   },
   "units": [
@@ -5080,7 +5104,9 @@
         "ajisai_shift",
         "mizu_cs285",
         "mizu_ucb",
-        "mizu_ts"
+        "mizu_ts",
+        "sugoroku_her",
+        "sugoroku_cs224r"
       ],
       "reading": {
         "source": "react",
@@ -5171,6 +5197,10 @@
         {
           "url": "komichi.html#crossing",
           "title": "Repair Koko’s route when the footbridge opens"
+        },
+        {
+          "url": "sugoroku.html#yard",
+          "title": "Walk Michi’s wrong-address delivery and rescore a separate practice copy"
         }
       ],
       "electives": [
@@ -5204,6 +5234,10 @@
           {
             "url": "komichi.html#crossing",
             "title": "Repair Koko’s route when the footbridge opens"
+          },
+          {
+            "url": "sugoroku.html#yard",
+            "title": "Walk Michi’s wrong-address delivery and rescore a separate practice copy"
           }
         ]
       }
@@ -6651,7 +6685,11 @@
         "sun_metr_paper",
         "sun_metr_chart",
         "sun_metr_data",
-        "sun_metr_talk"
+        "sun_metr_talk",
+        "sugoroku_her",
+        "sugoroku_cs224r",
+        "sugoroku_buffer",
+        "sugoroku_video"
       ],
       "labs": [
         {
@@ -6768,6 +6806,10 @@
           "url": "sunadokei.html#observatory",
           "title": "Pin two task-horizon readings at Moonclock Curve Observatory",
           "primary": true
+        },
+        {
+          "url": "sugoroku.html#dojo",
+          "title": "Race matched couriers trained with original and hindsight goals"
         }
       ],
       "reading": {
@@ -6812,6 +6854,10 @@
           {
             "url": "sunadokei.html#observatory",
             "title": "Pin two task-horizon readings at Moonclock Curve Observatory"
+          },
+          {
+            "url": "sugoroku.html#dojo",
+            "title": "Race matched couriers trained with original and hindsight goals"
           }
         ]
       }

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#29443e" />
+    <title>Sugoroku Delivery Courtyard · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="sugoroku.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=198"></script>
+    <script defer src="school-brief.js?v=196"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html#at/sugoroku.html%23yard">‹ Bakery Lane</a
+        ><a href="pocket-map.html">Study map</a><a href="#dojo">Courier dojo</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="art">
+          <img
+            src="assets/sugoroku-courtyard.webp"
+            width="1280"
+            height="720"
+            alt="Outside a blue pottery cottage, Michi checks a delivery ticket while Koko draws their journey for a frog postmaster."
+          />
+        </div>
+        <div>
+          <p class="kicker">Town post · Hindsight experience replay</p>
+          <h1>Sugoroku Delivery Courtyard</h1>
+          <h2>Can a missed delivery teach a route?</h2>
+          <p>
+            <strong
+              >You’ll learn how an agent can practice from a trip it already
+              took.</strong
+            >
+            Lead Michi through the village, keep the guest’s receipt, and give
+            Koko a practice copy with a goal Michi reached.
+          </p>
+          <a class="primary" href="#yard">Pick up the frog’s ticket ↓</a>
+        </div>
+      </section>
+      <section id="yard" class="panel">
+        <div class="bar">
+          <div>
+            <p class="kicker">Michi’s delivery school</p>
+            <h2 id="title">The frog’s short ticket</h2>
+          </div>
+          <span id="medals">0 / 3 charms</span>
+        </div>
+        <p>
+          <strong>Learning goal</strong> ·
+          <span id="skill"
+            >Keep the original delivery score when you reuse a missed
+            trip.</span
+          >
+        </p>
+        <fieldset id="play" disabled>
+          <legend class="sr">Walk a delivery and score its replay</legend>
+          <div class="bar">
+            <label
+              >Order
+              <select id="order">
+                <option>The frog’s short ticket</option>
+              </select></label
+            ><span id="moves"></span>
+          </div>
+          <p id="guide"></p>
+          <div class="play-grid">
+            <div>
+              <div
+                id="map"
+                class="board"
+                tabindex="0"
+                role="group"
+                aria-label="Delivery courtyard. Use arrow keys or WASD, tap an adjacent square or use the direction buttons."
+              ></div>
+              <div id="dpad" class="pad">
+                <button data-a="0">↑ North</button
+                ><button data-a="1">→ East</button
+                ><button data-a="2">↓ South</button
+                ><button data-a="3">← West</button>
+              </div>
+              <p class="fine">
+                The calico is Michi. The guest’s destination has a gold flag.
+                Each direction costs one move, even if a hedge blocks the way.
+              </p>
+            </div>
+            <div class="ticket">
+              <p class="kicker">Guest’s original ticket</p>
+              <h3 id="address">Hillside shrine</h3>
+              <p id="location" aria-live="polite"></p>
+              <ol id="trail" aria-label="Recorded moves"></ol>
+              <p id="sealed" class="saved" hidden></p>
+              <button id="restart" type="button">Walk this order again</button>
+            </div>
+          </div>
+          <section id="check-receipt" class="desk" hidden>
+            <h3>File the guest’s receipt</h3>
+            <p>
+              Compare the promised address with Michi’s route. What should Koko
+              record?
+            </p>
+            <div class="actions">
+              <button data-outcome="1">Delivered</button
+              ><button data-outcome="0">Missed delivery</button>
+            </div>
+          </section>
+          <section id="copy" class="desk" hidden>
+            <p class="kicker">Koko’s practice notebook</p>
+            <h3>Give a recorded move another goal</h3>
+            <p id="instruction"></p>
+            <div class="selectors">
+              <label
+                >Recorded move
+                <select id="move-index"></select></label
+              ><label
+                >Practice destination
+                <select id="practice-goal"></select
+              ></label>
+            </div>
+            <p id="move-info"></p>
+            <p>
+              <strong
+                >What reward does this move earn for the practice goal?</strong
+              >
+            </p>
+            <div class="actions">
+              <button data-score="0">0 · Still travelling</button
+              ><button data-score="1">1 · Reached it</button>
+            </div>
+          </section>
+          <section id="apprentice" class="desk" hidden>
+            <h3>Teach the apprentice with your footsteps</h3>
+            <p>
+              Both notebooks start blank. One trains on your original station
+              order. The other also practices reaching later squares from your
+              walk. Send both apprentices from the blue cottage to the red
+              mailbox.
+            </p>
+            <button id="train">
+              Train both notebooks and send the couriers
+            </button>
+            <div id="personal-results" aria-live="polite"></div>
+          </section>
+          <p id="note" class="note" role="status">
+            Read the ticket and walk the route.
+          </p>
+          <div class="actions">
+            <button id="next" class="primary" hidden>
+              Take the next ticket →</button
+            ><a id="postcard" download="michi-courtyard-trip.json" hidden
+              >Download my two tickets</a
+            >
+          </div>
+        </fieldset>
+        <noscript
+          ><p>
+            From the post office, walk south twice to the ink shop. The guest
+            asked for the shrine, so the delivery missed. On a practice copy of
+            move two, choose the ink shop. The move ends there and earns one for
+            that practice goal.
+          </p></noscript
+        >
+      </section>
+      <section class="panel">
+        <h2>One walk, two questions</h2>
+        <ol class="flow">
+          <li><b>Set the goal</b><span>The frog asks for the shrine.</span></li>
+          <li>
+            <b>Observe the trip</b
+            ><span>Two moves take Michi to the ink shop.</span>
+          </li>
+          <li>
+            <b>Score the order</b><span>The shrine delivery earns zero.</span>
+          </li>
+          <li>
+            <b>Practice a copy</b
+            ><span
+              >The last move reaches the ink shop. With that goal it earns
+              one.</span
+            >
+          </li>
+        </ol>
+        <p>
+          An agent that learns to move parcels among bins can reuse a trip to
+          the blue bin as training data for a blue-bin goal. The customer’s
+          order for the red bin still needs work. The reward must be
+          recomputable from what happened, and changing the practice goal must
+          leave the recorded movement possible.
+        </p>
+      </section>
+      <section id="dojo" class="panel">
+        <div class="bar">
+          <div>
+            <p class="kicker">Expert · Goal-conditioned learning</p>
+            <h2>Race the two notebooks</h2>
+          </div>
+          <span id="race-medals">0 / 2 ribbons</span>
+        </div>
+        <p>
+          <strong>Learning goal</strong> · Test whether hindsight replay
+          improves a specific delivery. Both couriers trained on the same
+          original walks with the same number of updates. Koko’s notebook
+          changes the training goal on some replayed moves.
+        </p>
+        <fieldset id="lab" disabled>
+          <legend class="sr">Choose a courier experiment</legend>
+          <div class="selectors">
+            <label
+              >Training walks
+              <select id="episodes">
+                <option>20</option>
+                <option selected>60</option>
+                <option>120</option>
+              </select></label
+            ><label
+              >Training seed
+              <select id="seed"></select></label
+            ><label
+              >Starting square
+              <select id="from"></select></label
+            ><label
+              >Guest’s destination
+              <select id="to"></select
+            ></label>
+          </div>
+          <div
+            id="race-board"
+            class="board small"
+            role="img"
+            aria-label="Two apprentice couriers on the delivery map"
+          ></div>
+          <p class="fine">
+            Michi, the calico, uses original goals. Koko, the charcoal tabby,
+            also practices future goals. Each courier has six moves.
+          </p>
+          <div class="actions">
+            <button id="single">Take one move</button
+            ><button id="all">Run to the bell</button
+            ><button id="reset-race">Rewind</button>
+          </div>
+          <p id="race-status" class="note" role="status"></p>
+          <ol id="race-log" aria-label="Race decisions"></ol>
+          <div class="desk">
+            <h3>Postmaster’s two challenges</h3>
+            <p>
+              Load a route, watch both couriers, then file the result. Both
+              challenges use the same two trained policies.
+            </p>
+            <div class="actions">
+              <button data-race="bakery">Race to the plum bakery</button
+              ><button data-race="station">Race from the stone steps</button>
+            </div>
+            <p id="challenge"></p>
+            <div class="actions">
+              <button data-pick="original">Michi finishes alone</button
+              ><button data-pick="future">Koko finishes alone</button
+              ><button data-pick="both">Both finish</button
+              ><button data-pick="neither">Neither finishes</button>
+            </div>
+            <p id="race-reply" role="status"></p>
+          </div>
+        </fieldset>
+        <h3>How often did each notebook finish?</h3>
+        <p id="stats"></p>
+        <div
+          id="chart"
+          class="chart"
+          aria-label="Completion by training budget"
+        ></div>
+        <details>
+          <summary>How the experiment works</summary>
+          <p>
+            A state is a courtyard square. A goal is the requested destination.
+            The table stores a value for each state, goal and move. A learner
+            updates a value toward the next square’s best value, discounted by
+            0.9. Reaching the goal gives a terminal reward of one. Neither agent
+            receives a distance hint.
+          </p>
+          <p>
+            For each of eight seeds, both learners sample the same transitions
+            and take four updates per recorded move in total. On 75% of replay
+            draws, Koko uses a goal achieved at the end of this move or later in
+            the same episode. The evaluation starts both couriers on each of 236
+            distinct start–goal pairs whose shortest path fits within six moves.
+            Ties choose north, then east, south and west. These results describe
+            this small deterministic town.
+          </p>
+        </details>
+      </section>
+      <section class="panel">
+        <h2>Study the idea outside town</h2>
+        <p>
+          Find the future-goal sampling strategy in the original paper, then
+          follow the worked goal-conditioned update in Stanford’s course.
+          <a href="https://arxiv.org/abs/1707.01495"
+            >Andrychowicz and colleagues · Hindsight Experience Replay</a
+          >
+          ·
+          <a
+            href="https://cs224r.stanford.edu/slides/12_cs224r_mtrl_gcrl_2026.pdf"
+            >Stanford CS224R · Multi-task and goal-conditioned RL</a
+          >.
+        </p>
+        <p>
+          Watch a robotics example and compare the replay buffer’s achieved and
+          desired goals with Michi’s two tickets.
+          <a href="https://openai.com/index/ingredients-for-robotics-research/"
+            >OpenAI’s robotics article and video</a
+          >
+          ·
+          <a
+            href="https://stable-baselines3.readthedocs.io/en/master/modules/her.html"
+            >Stable Baselines3 HER documentation</a
+          >.
+        </p>
+        <p>
+          <a href="examples/sugoroku-workshop.zip" download
+            >Download the trainer and all 48 policies</a
+          >
+          ·
+          <a href="field-note-198.html"
+            >Read the frog postmaster’s field letter</a
+          >
+          ·
+          <a href="walk.html#first-agent-parts">Meet the parts of an agent</a>.
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+    <script id="training" type="application/json">
+      __TRAINING__
+    </script>
+    <script type="module" src="sugoroku.mjs"></script>
+  </body>
+</html>

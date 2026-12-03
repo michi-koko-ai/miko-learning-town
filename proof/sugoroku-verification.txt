@@ -1,0 +1,19 @@
+Episode 198 · The postcard from the wrong house
+
+Reproducible training and build
+python3 -B dist/examples/sugoroku/paired_walks.py /tmp/courtyard.json
+Replayed 20, 60 and 120 original walks at eight seeds and compared original-goal and future-goal training for each. The output matched the bundled training.json byte for byte.
+node proof/sugoroku-engine.mjs
+PASS all 48 exported policies evaluated on 236 eligible start–goal pairs, both opposite race winners at seed 3, 1,244 updates per learner on the 60-walk ticket, alternate-goal constraints, original score preservation, and 53 eligible apprentice walks.
+The race is a controlled comparison on a small deterministic map with fixed tie-breaking. A training result here measures a table of moves on that map.
+python3 -B build.py
+PASS 27 changed site files reproduced across repeated builds. All five workshop ZIP members passed their CRC test and matched the runnable sources byte for byte.
+ruff check dist/examples/sugoroku and git diff --check passed.
+
+Local browser acceptance
+node proof/sugoroku.cjs with TOWN_URL pointing to the locally served build
+PASS at 1120, 375 and 320 pixels. On Bakery Lane, a reopened two-coin receipt led to an offer and a three-coin receipt led to asking Koko. Training on the station walk changed the path for a new mailbox request. Removing the runtime or changing the price cleared the old results.
+PASS walking from the actual street door, tapping adjacent tiles, keyboard moves, blocked hedges, three deliveries, true and false reward predictions, both trained routes, saved charms, both race ribbons, one-step and automatic races, reset and course return. The downloaded postcard passed a separate Python replay. Changing its recorded delivery result was detected.
+PASS illustrated case with JavaScript disabled and in-session charms with persistent storage blocked.
+PASS suzunari, sunadokei, crumb, yume, satchel, satchel-entry, school, first-look, pocket-opening, breakfast-order, first-walk, kakehashi-start and lesson-purpose. The school check covered the four tiers, thirteen units and 78 core stops. The door check visited 372 lesson destinations.
+Reviewed actual desktop and phone screenshots and a frame from the 1120 × 812, 28.56-second gameplay recording.

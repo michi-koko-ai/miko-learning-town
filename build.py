@@ -230,7 +230,11 @@ bell_records = json.loads((DIST / 'examples/suzunari/traces.json').read_text())
 bell_room = (ROOT / 'src/suzunari/room.template.html').read_text()
 (DIST / 'suzunari.html').write_text(bell_room.replace('__RECEIPTS__', json.dumps(bell_records, ensure_ascii=False).replace('<', r'\u003c')))
 
-for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon', 'irodori', 'kakehashi', 'yume', 'sunadokei', 'suzunari'):
+yard_records = json.loads((DIST / 'examples/sugoroku/training.json').read_text())
+yard_room = (ROOT / 'src/sugoroku/room.template.html').read_text()
+(DIST / 'sugoroku.html').write_text(yard_room.replace('__TRAINING__', json.dumps(yard_records, separators=(',', ':')).replace('<', r'\u003c')))
+
+for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon', 'irodori', 'kakehashi', 'yume', 'sunadokei', 'suzunari', 'sugoroku'):
     with zipfile.ZipFile(DIST / 'examples' / (workshop + '-workshop.zip'), 'w') as archive:
         workshop_root = DIST / 'examples' / workshop
         for source in sorted(workshop_root.rglob('*')):

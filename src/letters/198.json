@@ -1,0 +1,21 @@
+{
+  "example": "The guest wanted the shrine. Michi takes two steps and ends at the ink shop.",
+  "stages": [
+    {
+      "label": "Keep the order",
+      "detail": "The requested shrine delivery still scores zero."
+    },
+    {
+      "label": "Record a move",
+      "detail": "From Tea Lane, south took Michi to the ink shop."
+    },
+    {
+      "label": "Relabel one copy",
+      "detail": "Choose the ink shop as the practice goal for that move. Its recomputed reward is one."
+    },
+    {
+      "label": "Test a new goal",
+      "detail": "Ask the trained courier for a route to a place the original guest never requested."
+    }
+  ]
+}

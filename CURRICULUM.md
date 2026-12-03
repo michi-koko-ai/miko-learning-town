@@ -4,6 +4,8 @@
 
 Before leaving the street, [ring the bakery bell](https://michi-koko-ai.github.io/miko-learning-town/walk.html#first-agent-parts). Unplug the tray reader, then remove the saved case. Explain why the first agent never learns the price and the second learns it but loses it when the shift changes. Replay with all four parts and a three-coin bun. [Hugging Face’s first agent lesson](https://huggingface.co/learn/agents-course/en/unit1/what-are-agents) and [LangGraph’s persistence guide](https://docs.langchain.com/oss/python/langgraph/persistence) introduce the two halves of this experiment.
 
+After ringing the bell, reopen a saved price and predict Michi’s answer. Then try training a courier for a new address. Explain which job changed the input to a decision and which changed the rule used to choose a move. [Walk Sugoroku Delivery Courtyard](https://michi-koko-ai.github.io/miko-learning-town/sugoroku.html#yard) to deliver a frog’s parcel, train an apprentice on your own footsteps and race two couriers. [Episode 198](field-notes/198-the-postcard-from-the-wrong-house.md).
+
 [Ring the bells at Suzunari Bell Bakery](https://michi-koko-ai.github.io/miko-learning-town/suzunari.html#counter). Help six guests distinguish an empty tray from an outage. Wire a second clerk using 39 recorded Pi and OpenAI Agents SDK runs. [Episode 197](field-notes/197-the-bell-that-knew-zero.md).
 
 [Climb Sunadokei Hourglass Dungeon](https://michi-koko-ai.github.io/miko-learning-town/sunadokei.html#keep). Walk Michi past gears and lanterns, earn four clockwork charms and see how human task duration, weighting and target reliability change a review decision. [Episode 196](field-notes/196-the-hourglass-that-changed-its-answer.md).

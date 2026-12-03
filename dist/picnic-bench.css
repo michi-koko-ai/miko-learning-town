@@ -580,3 +580,6 @@
 #first-agent-trace li { padding:.14rem 0 .14rem .2rem; }
 #first-agent-trace li::marker { color:#345441; font-weight:bold; }
 #first-agent-result { font-weight:650; }
+#two-notebooks { padding:.75rem; margin-top:.6rem; border:1px dashed #a18b66; border-radius:.55rem; background:#f9f1db; }
+#two-notebooks button { display:block; border:1px solid #48614c; color:#294c37; background:#fffcf5; border-radius:.4rem; padding:.45rem .65rem; margin:.55rem 0; font:inherit; cursor:pointer; }
+#two-notebooks p[role="status"]:not(:empty) { padding:.4rem .65rem; border-left:3px solid #547157; background:#fffdf4; }
