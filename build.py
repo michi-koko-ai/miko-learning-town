@@ -248,7 +248,19 @@ ribbon_exhibits = {name: json.loads((DIST / 'examples/azukari' / (name + '.json'
 ribbon_room = (ROOT / 'src/azukari/room.template.html').read_text()
 (DIST / 'azukari.html').write_text(ribbon_room.replace('__RIBBON_DATA__', json.dumps(ribbon_exhibits, ensure_ascii=False).replace('<', r'\u003c')))
 
-for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon', 'irodori', 'kakehashi', 'yume', 'sunadokei', 'suzunari', 'sugoroku', 'ensoku', 'hajimari', 'fude', 'suimon', 'mawari', 'azukari'):
+parlor_root = DIST / 'examples/tebukuro'
+rush = json.loads((parlor_root / 'pi.json').read_text())
+inspector_wire = {}
+for schedule, guest in [('KMkm', 'K'), ('MKmk', 'M')]:
+    shift = next(s for s in rush['shifts'] if s['schedule'] == schedule and s['binding'] == 'desk-board')
+    inspector_wire[schedule] = next(msg for msg in shift['wire'][guest][1]['messages'] if msg['role'] == 'tool')
+parlor_data = dict(bench=json.loads((parlor_root / 'bench.json').read_text()), openai=json.loads((parlor_root / 'requests.json').read_text()), pi=dict(
+    shifts=[{k: s[k] for k in ('schedule', 'binding', 'events', 'delivered')} for s in rush['shifts']],
+    inspectorWire=inspector_wire))
+parlor_room = (ROOT / 'src/tebukuro/room.template.html').read_text()
+(DIST / 'tebukuro.html').write_text(parlor_room.replace('__TEBUKURO_DATA__', json.dumps(parlor_data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')))
+
+for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon', 'irodori', 'kakehashi', 'yume', 'sunadokei', 'suzunari', 'sugoroku', 'ensoku', 'hajimari', 'fude', 'suimon', 'mawari', 'azukari', 'tebukuro'):
     with zipfile.ZipFile(DIST / 'examples' / (workshop + '-workshop.zip'), 'w') as archive:
         workshop_root = DIST / 'examples' / workshop
         for source in sorted(workshop_root.rglob('*')):

@@ -1,0 +1,21 @@
+{
+  "example": "Koko and Michi both ask for their mittens. The night clerk keeps each name tag on its own order.",
+  "stages": [
+    {
+      "label": "Ask",
+      "detail": "Both plain first requests contain the same guest question, clerk instruction and tool schema."
+    },
+    {
+      "label": "Propose",
+      "detail": "The model supplies the mittens compartment. The harness dispatches a call to read_drawer."
+    },
+    {
+      "label": "Bind",
+      "detail": "Koko’s local tag points to ribbon-17. Michi’s points to ribbon-42. Keep the tag with the matching job across a wait."
+    },
+    {
+      "label": "Return",
+      "detail": "Koko’s tool returns plum wool and Michi’s returns sesame cotton. The next model request includes that result."
+    }
+  ]
+}

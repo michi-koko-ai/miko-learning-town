@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#293e55" />
+    <title>Tebukuro Mitten Station · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="tebukuro.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=205"></script>
+    <script defer src="school-brief.js?v=196"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Town navigation">
+        <a href="walk.html#at/tebukuro.html%23parlor"
+          ><img src="assets/paw.png" width="23" height="23" alt="" /> Bakery
+          Lane</a
+        ><a href="#sort">Stamp desk</a><a href="#rush">Last train</a
+        ><a href="#satchel">Satchel</a>
+      </nav>
+    </header>
+    <main>
+      <section id="parlor">
+        <p class="district">Snow Station · First shift</p>
+        <h1>Tebukuro Mitten Station</h1>
+        <p class="intro">
+          “Which mittens are mine?” Koko and Michi ask the same question. The
+          owner’s drawer number is on the clerk’s name tag. Can you return both
+          pairs before the train comes?
+        </p>
+        <div class="front">
+          <div>
+            <div
+              id="platform"
+              class="scene"
+              tabindex="-1"
+              aria-busy="true"
+              aria-label="Snow station. Use left and right arrows to walk. Press Enter to work at a station."
+            >
+              <img
+                src="assets/tebukuro-station.webp"
+                width="1200"
+                height="800"
+                alt="A snow-covered station has a tag press, two carved mitten lockers and a brass clock over the dispatch desk."
+              /><span class="cat michi" aria-hidden="true"></span
+              ><span class="cat koko" aria-hidden="true"></span
+              ><span id="mitten-token" aria-hidden="true" hidden></span
+              ><span id="where">Tag press</span>
+            </div>
+            <div class="stops">
+              <button data-stop="0" disabled>Tag press</button
+              ><button data-stop="1" disabled>Stamp desk</button
+              ><button data-stop="2" disabled>Platform clock</button>
+            </div>
+            <p class="sub" id="walking" role="status">Opening the station…</p>
+          </div>
+          <div>
+            <p class="district">First job · Who provides a tool’s arguments?</p>
+            <h2 id="desk-title" tabindex="-1">Return the mittens</h2>
+            <p>
+              <b>Learn to trace one tool call.</b> The model chooses a
+              compartment. The running app gives the tool the guest’s assigned
+              shelf. Open the drawer and use its receipt to answer.
+            </p>
+            <div class="stops" aria-label="Guest at the desk">
+              <button data-guest="0" disabled>Koko</button
+              ><button data-guest="1" disabled>Michi</button>
+            </div>
+            <label
+              >Clerk’s instruction<select id="mode" disabled>
+                <option value="0">Plain instruction</option>
+                <option value="1">Add the guest’s name</option>
+              </select></label
+            >
+            <p class="slip">
+              <b>Model’s first view</b><br /><span id="instruction"
+                >Help the guest find their mittens.</span
+              ><br /><span id="speech">Guest → Which mittens are mine?</span>
+            </p>
+            <p class="sub" id="badge"></p>
+            <div class="buttons">
+              <button id="look" disabled>Ring the drawer tool</button
+              ><button data-mittens="plum wool" disabled>
+                Deliver plum wool</button
+              ><button data-mittens="sesame cotton" disabled>
+                Deliver sesame cotton
+              </button>
+            </div>
+            <p id="order-result" role="status"></p>
+          </div>
+        </div>
+        <noscript
+          ><p>
+            Worked order · The model asks for the mittens compartment. Koko’s
+            app supplies shelf ribbon-17. The tool returns plum wool. Michi’s
+            app supplies ribbon-42 and returns sesame cotton. Both plain first
+            model requests contained the same words. Enable JavaScript to walk
+            and deliver the mittens.
+          </p></noscript
+        >
+      </section>
+      <section id="sort">
+        <p class="district">Middle platform · Harness workshop</p>
+        <h2 id="stamp-title" tabindex="-1">Stamp the four windows</h2>
+        <p>
+          The snow sprite scattered the delivery slips. File each slip at the
+          window where its information belongs in this run.
+        </p>
+        <div class="slip">
+          <small id="slip-count">Slip 1 of 4</small>
+          <p id="loose">The model receives the guest’s question.</p>
+        </div>
+        <div class="stops" id="windows"></div>
+        <p id="stamp-result" role="status"></p>
+        <button id="advance" hidden>Pick up the next slip →</button>
+        <details id="evidence">
+          <summary>Unfold the recorded OpenAI Agents SDK request</summary>
+          <p>
+            Change the guest or instruction above. This diagram displays the
+            request bodies produced by the real SDK and the separate tool read
+            in the local fixture.
+          </p>
+          <ol class="flow">
+            <li>
+              <b>1 · First model input</b>
+              <pre id="wire-before"></pre>
+            </li>
+            <li>
+              <b>2 · Model’s proposed call</b>
+              <pre id="wire-call"></pre>
+            </li>
+            <li>
+              <b>3 · Tool’s local view</b>
+              <pre id="wire-tool"></pre>
+            </li>
+            <li>
+              <b>4 · Next model input</b>
+              <pre id="wire-after"></pre>
+            </li>
+          </ol>
+        </details>
+      </section>
+      <section id="loom">
+        <p class="district">Toolmaker’s bench · A fresh guest order</p>
+        <h2>Build Yuki’s claim tool</h2>
+        <p>
+          Yuki wants cloud mittens now and a maple scarf on her next visit. Her
+          app knows her assigned shelf, snow-31. The caller knows only the
+          public platform label and the item she asks for. Design one tool that
+          can return both orders.
+        </p>
+        <div class="buttons">
+          <label
+            >Who supplies the shelf?<select id="shelf-bind" disabled>
+              <option value="call">Caller names a shelf</option>
+              <option value="tag">Use the app’s guest tag</option>
+            </select></label
+          ><label
+            >Who supplies the compartment?<select id="part-bind" disabled>
+              <option value="fixed">Always open mittens</option>
+              <option value="order">Caller chooses the item</option>
+            </select></label
+          >
+        </div>
+        <p><strong>Tool signature</strong></p>
+        <pre id="signature"></pre>
+        <p id="visible-fields"></p>
+        <button id="bench-run" disabled>Try Yuki’s two orders</button>
+        <ol id="bench-rows"></ol>
+        <p id="bench-result" role="status"></p>
+        <p class="sub">
+          Each configuration uses the SDK’s generated schema and two actual
+          local tool invocations with fixed caller arguments. Open the workshop
+          to reproduce them.
+        </p>
+      </section>
+      <section id="rush">
+        <p class="district">Night shift · Concurrent agent runs</p>
+        <h2 id="clock-title" tabindex="-1">Race the last train</h2>
+        <p>
+          At rush hour both guests can check in before either drawer opens.
+          Choose where the clerk keeps the name tag, then ring the four bells in
+          your own order. A pair of Pi agents really ran each possible shift.
+        </p>
+        <label
+          >Where do the tools read the tag?<select id="binding" disabled>
+            <option value="desk-board">One shared desk board</option>
+            <option value="per-order">One tag tied to each order</option>
+          </select></label
+        >
+        <ol id="bells" class="bells" aria-label="Four dispatch beats">
+          <li>1 · Ready</li>
+          <li>2 · Ready</li>
+          <li>3 · Ready</li>
+          <li>4 · Ready</li>
+        </ol>
+        <div class="control-grid">
+          <button data-beat="K" disabled>Check in Koko</button
+          ><button data-beat="M" disabled>Check in Michi</button
+          ><button data-beat="k" disabled>Open Koko’s drawer</button
+          ><button data-beat="m" disabled>Open Michi’s drawer</button>
+        </div>
+        <p class="slip" id="beat-result" role="status">
+          Send both guests to the platform, then open their drawers.
+        </p>
+        <div class="buttons">
+          <button id="reset-shift" disabled>Clear the timetable</button
+          ><button id="replay" disabled>
+            Replay these bells with the other setup
+          </button>
+        </div>
+        <p id="score" role="status"></p>
+        <details>
+          <summary>Read the station’s twelve real shifts</summary>
+          <p>
+            Each row is one legal order of check-ins and drawer reads. A
+            check-in always comes before that guest’s read. The count is
+            successful deliveries out of two.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Bell order</th>
+                <th>Shared board</th>
+                <th>Per-order tag</th>
+              </tr>
+            </thead>
+            <tbody id="all-shifts"></tbody>
+          </table>
+          <p>
+            Across this six-schedule exercise, the shared desk delivered eight
+            of twelve pairs correctly. Tying a tag to the order delivered all
+            twelve. Production hit rates depend on the actual traffic.
+          </p>
+        </details>
+      </section>
+      <section id="sprite">
+        <p class="district">Night inspector · Find the first wrong handoff</p>
+        <h2>The snow sprite’s claim slip</h2>
+        <p>
+          Koko checks in, Michi checks in, then Koko’s tool runs. The model
+          still requested the mittens compartment. Find the earliest wrong value
+          in Koko’s trace.
+        </p>
+        <div id="inspector" class="track">
+          <img
+            src="assets/foe-moth.webp"
+            width="62"
+            height="62"
+            alt="A little paper-winged snow sprite holds a claim slip."
+          />
+          <div>
+            <p class="slip" id="inspect-slip">
+              The desk uses its shared board.
+            </p>
+            <div class="buttons" id="inspect-choices"></div>
+          </div>
+        </div>
+        <p id="inspect-result" role="status"></p>
+        <details>
+          <summary>Open Pi’s wire and event receipts for this shift</summary>
+          <p>
+            The local tool result event can carry details that the interface
+            reads. Check the provider’s actual HTTP message to see which text
+            reached the model in this harness.
+          </p>
+          <div class="receipt-pair">
+            <div>
+              <b>Pi tool event</b>
+              <pre id="pi-event"></pre>
+            </div>
+            <div>
+              <b>Provider request</b>
+              <pre id="pi-wire"></pre>
+            </div>
+          </div>
+        </details>
+      </section>
+      <section id="satchel">
+        <h2>Station satchel</h2>
+        <p id="prizes" role="status">Five empty spaces.</p>
+        <p>
+          <a href="examples/tebukuro-workshop.zip" download
+            >Download the three runnable station experiments</a
+          >
+          · <a href="field-note-205.html">Read the station letter</a>
+        </p>
+        <details>
+          <summary>Study the shift</summary>
+          <ul>
+            <li>
+              Draw how a tool call becomes an observation.
+              <a
+                href="https://huggingface.co/learn/agents-course/en/unit1/tools"
+                >Hugging Face Agents Course</a
+              >
+              · <a href="https://arxiv.org/abs/2302.04761">Toolformer paper</a>
+            </li>
+            <li>
+              Follow application context into a function tool and inspect the
+              response the tool returns.
+              <a href="https://openai.github.io/openai-agents-python/context/"
+                >OpenAI Agents SDK context guide</a
+              >
+              ·
+              <a
+                href="https://www.anthropic.com/research/writing-tools-for-agents"
+                >Anthropic on tool response design</a
+              >
+            </li>
+            <li>
+              Trace Pi’s agent loop and provider adapter.
+              <a
+                href="https://mariozechner.at/posts/2025-11-30-pi-coding-agent/"
+                >Mario Zechner’s build notes</a
+              >
+              ·
+              <a
+                href="https://github.com/earendil-works/pi/tree/main/packages/agent"
+                >Pi agent-core source</a
+              >
+            </li>
+            <li>
+              Follow a longer agent build and identify where the app supplies
+              tools and state.
+              <a href="https://www.youtube.com/watch?v=tK32trvj_b4"
+                >OpenAI Build Hour on the Agents SDK</a
+              >
+            </li>
+          </ul>
+        </details>
+      </section>
+    </main>
+    <script type="application/json" id="exhibits">
+      __TEBUKURO_DATA__
+    </script>
+    <script type="module" src="tebukuro.mjs"></script>
+  </body>
+</html>

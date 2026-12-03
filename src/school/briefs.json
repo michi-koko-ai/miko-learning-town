@@ -3537,5 +3537,23 @@
     "problem": "The runtime has Koko’s flavor, but the next clerk’s instruction never mentions plum.",
     "mechanism": "Read actual model inputs, predict local index results, catch the ribbon moth and open a second graph thread.",
     "example": "A plain instruction omitted plum. Selecting the stored guest flavor inserted plum before the model adapter received its request."
+  },
+  "tebukuro.html#parlor": {
+    "name": "Tebukuro Mitten Station",
+    "area": "Tebukuro Mitten Station",
+    "level": 0,
+    "goal": "Trace the information a model supplies and the information the running app gives a tool.",
+    "problem": "Two guests ask the same question. The model chooses mittens in both runs. Which drawer belongs to each guest?",
+    "mechanism": "Switch name tags, ring a tool, deliver two pairs and stamp the four windows of the actual request.",
+    "example": "The two plain first model requests were identical. Koko’s local tag led to plum wool. Michi’s led to sesame cotton."
+  },
+  "tebukuro.html#rush": {
+    "name": "Tebukuro Last Train",
+    "area": "Tebukuro Mitten Station",
+    "level": 3,
+    "goal": "Keep each tool call bound to its own guest when two agent runs overlap.",
+    "problem": "Both guests check in before Koko is served. The last guest’s tag is now on a shared board.",
+    "mechanism": "Ring four bells, replay the same schedule under two policies and locate the earliest wrong read.",
+    "example": "Koko checks in, Michi checks in, then Koko’s clerk opens a drawer. A shared board gives her Michi’s mittens. A per-order tag restores plum wool."
   }
 }

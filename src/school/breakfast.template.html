@@ -135,6 +135,9 @@ __CRUMB_CASE__
           </ol>
           <p id="preview-turn" role="status">Read plum tray → 2 buns at 2 coins → tell Koko she can afford one.</p>
         </div>
+        <details id="who-chooses"><summary>Build the call · Who supplies each part?</summary>
+          <p>Koko asks for plum. The model can propose <code>readTray(plum)</code>. The bakery app already knows which shop counter is serving her. It supplies that counter to the tool when it runs.</p><p>Guest's order → model picks plum → harness checks the read → tool opens this counter's tray → runtime returns today’s price. Change the counter and the same call can read a different tray.</p><a href="walk.html#at/tebukuro.html%23parlor">Try two different guests at the name-tag parlor →</a>
+        </details>
         <details id="usual-order"><summary>Tomorrow’s order · Will the next clerk remember Koko?</summary>
           <p>The first runtime kept the receipt for this order. Koko now wants the bakery to remember plum next time. File the flavor under her guest identity so a new order can load it.</p><p>Guest says “plum” → save Koko’s preference → open her next order → select plum for the model input. Michi has a separate guest record.</p><p><a href="azukari.html#hall">Hang Koko’s guest ribbon →</a></p>
         </details>

@@ -3899,6 +3899,24 @@
       "type": "course",
       "url": "https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph",
       "learn": "Build a helper that can select a guest preference on a later visit."
+    },
+    "tebukuro_context": {
+      "title": "OpenAI · Agents SDK context management",
+      "type": "documentation",
+      "url": "https://openai.github.io/openai-agents-python/context/",
+      "learn": "Trace local run data and choose when to include a value in model input."
+    },
+    "tebukuro_pi": {
+      "title": "Mario Zechner · Building Pi",
+      "type": "engineering post",
+      "url": "https://mariozechner.at/posts/2025-11-30-pi-coding-agent/",
+      "learn": "Locate the tool loop and the provider interface."
+    },
+    "tebukuro_hour": {
+      "title": "OpenAI Build Hour · Agents SDK",
+      "type": "talk",
+      "url": "https://www.youtube.com/watch?v=tK32trvj_b4",
+      "learn": "Follow a model-led loop and identify which pieces the application supplies."
     }
   },
   "units": [
@@ -4336,7 +4354,9 @@
         "kumade_course",
         "kitsunebi_pi",
         "shiori_observe",
-        "fude_fs"
+        "fude_fs",
+        "tebukuro_context",
+        "tebukuro_hour"
       ],
       "reading": {
         "source": "anthropic_tools",
@@ -4425,6 +4445,11 @@
         {
           "url": "fude.html#press-house",
           "title": "Deliver a saved or open invitation from the correct source"
+        },
+        {
+          "url": "tebukuro.html#parlor",
+          "title": "Return the two guests’ mittens",
+          "primary": true
         }
       ],
       "question": "How can a proposed tool call become one authorized action?",
@@ -4746,7 +4771,8 @@
         "haji_blog",
         "haji_post",
         "fude_sdk",
-        "mawari_chat"
+        "mawari_chat",
+        "tebukuro_pi"
       ],
       "labs": [
         {
@@ -4869,6 +4895,10 @@
           "url": "mawari.html#ride",
           "title": "Catch an old tool receipt before the next model turn",
           "primary": false
+        },
+        {
+          "url": "tebukuro.html#parlor",
+          "title": "Stamp the four windows of a tool call"
         }
       ],
       "reading": {
@@ -6360,7 +6390,9 @@
         "katanuki_paper",
         "katanuki_class",
         "katanuki_checker",
-        "azukari_store"
+        "azukari_store",
+        "tebukuro_context",
+        "tebukuro_pi"
       ],
       "labs": [
         {
@@ -6486,6 +6518,11 @@
         {
           "url": "azukari.html#hall",
           "title": "Compare the two backends after reopening the shop"
+        },
+        {
+          "url": "tebukuro.html#rush",
+          "title": "Race two agent runs to the last train",
+          "primary": true
         }
       ],
       "reading": {

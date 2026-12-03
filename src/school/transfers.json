@@ -714,5 +714,9 @@
   "azukari.html": {
     "problem": "A returning customer expects a preference to follow them across orders. Another customer must receive their own details.",
     "transfer": "Choose the owner and lifetime for each fact. Read a fresh session, then inspect the actual model input or lookup result before relying on that fact."
+  },
+  "tebukuro.html": {
+    "problem": "Two readers ask a library agent to check their reservations during overlapping calls.",
+    "transfer": "Give each tool execution the right reader context. Inspect the call arguments, local lookup and returned observation separately to find a crossed reservation."
   }
 }

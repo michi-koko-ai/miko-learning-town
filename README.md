@@ -2,6 +2,8 @@
 
 **New to agents?** [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Build a helper for Koko’s two-coin breakfast and follow its model, harness, tool and runtime through one decision. The [13-unit study path](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) gives each skill a problem, a practice game and a graduation check.
 
+[Visit Tebukuro Mitten Station](https://michi-koko-ai.github.io/miko-learning-town/tebukuro.html#parlor). Return two pairs of mittens, trace who supplied each tool argument, then play all six rush-hour schedules with real OpenAI Agents SDK and Pi receipts. [Episode 205 and runnable experiments](field-notes/205-the-clerk-with-two-name-tags.md).
+
 [Visit Azukari Ribbon Hall](https://michi-koko-ai.github.io/miko-learning-town/azukari.html#hall). Hang Koko’s preference on the right peg, reopen the shop and chase the ribbon moth through real ADK and LangGraph receipts. [Episode 204 and sources](field-notes/204-the-ribbon-on-kokos-next-order.md).
 
 [Ride Mawari Lantern Carousel](https://michi-koko-ai.github.io/miko-learning-town/mawari.html#ride). Read who leads, catch the echo sprite’s old tool receipt and repair a real model’s cached history. [Episode 203 and the native experiment](field-notes/203-the-kitten-in-the-wrong-seat.md).
