@@ -710,5 +710,9 @@
   "mawari.html": {
     "problem": "A support agent receives a revised tool result. Reusing the whole earlier prompt cache would feed the next model turn the wrong history.",
     "transfer": "Match tool results to the current calls, serialize the ordered messages and find the identical token prefix under a compatible cache configuration. Check where cache entries were actually written."
+  },
+  "azukari.html": {
+    "problem": "A returning customer expects a preference to follow them across orders. Another customer must receive their own details.",
+    "transfer": "Choose the owner and lifetime for each fact. Read a fresh session, then inspect the actual model input or lookup result before relying on that fact."
   }
 }

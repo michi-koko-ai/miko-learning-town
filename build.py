@@ -244,7 +244,11 @@ lantern_records = json.loads((DIST / 'examples/hajimari/captures.json').read_tex
 lantern_school = (ROOT / 'src/hajimari/room.template.html').read_text()
 (DIST / 'hajimari.html').write_text(lantern_school.replace('__HAJI_DATA__', json.dumps(lantern_records, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')))
 
-for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon', 'irodori', 'kakehashi', 'yume', 'sunadokei', 'suzunari', 'sugoroku', 'ensoku', 'hajimari', 'fude', 'suimon', 'mawari'):
+ribbon_exhibits = {name: json.loads((DIST / 'examples/azukari' / (name + '.json')).read_text()) for name in ('rooms', 'prompts', 'search', 'graph')}
+ribbon_room = (ROOT / 'src/azukari/room.template.html').read_text()
+(DIST / 'azukari.html').write_text(ribbon_room.replace('__RIBBON_DATA__', json.dumps(ribbon_exhibits, ensure_ascii=False).replace('<', r'\u003c')))
+
+for workshop in ('kitsunebi', 'katanuki', 'teruteru', 'hoshizora', 'ehon', 'irodori', 'kakehashi', 'yume', 'sunadokei', 'suzunari', 'sugoroku', 'ensoku', 'hajimari', 'fude', 'suimon', 'mawari', 'azukari'):
     with zipfile.ZipFile(DIST / 'examples' / (workshop + '-workshop.zip'), 'w') as archive:
         workshop_root = DIST / 'examples' / workshop
         for source in sorted(workshop_root.rglob('*')):

@@ -3519,5 +3519,23 @@
     "problem": "A shorter prefix matches, but the keeper wrote a checkpoint after the changing gate. What can the next request actually read?",
     "mechanism": "Compare three native cache repairs, inspect two serialized ferry conversations and match two explicit cache endpoints.",
     "example": "The ferry inputs share 111 tokens before Willow changes to Cedar. With four tokens per full block, 27 complete blocks fit."
+  },
+  "azukari.html#hall": {
+    "name": "Azukari Ribbon Hall",
+    "area": "Azukari Ribbon Hall",
+    "level": 0,
+    "goal": "Choose who can see a stored fact and how long an agent should keep it.",
+    "problem": "Koko wants the next clerk to remember plum. Michi needs her own order.",
+    "mechanism": "Hang four ribbons, reopen two session services and deliver a receipt to a different order.",
+    "example": "A new order for Koko recovered plum in the reopened SQLite bakery. Michi saw only the shared closing hour."
+  },
+  "azukari.html#memory": {
+    "name": "Ribbon Hall Night Ledger",
+    "area": "Azukari Ribbon Hall",
+    "level": 2,
+    "goal": "Trace a stored fact through retrieval and selection into the next model request.",
+    "problem": "The runtime has Koko’s flavor, but the next clerk’s instruction never mentions plum.",
+    "mechanism": "Read actual model inputs, predict local index results, catch the ribbon moth and open a second graph thread.",
+    "example": "A plain instruction omitted plum. Selecting the stored guest flavor inserted plum before the model adapter received its request."
   }
 }

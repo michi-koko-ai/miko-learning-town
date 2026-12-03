@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#344d48" />
+    <title>Azukari Ribbon Hall · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="azukari.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=204"></script>
+    <script defer src="school-brief.js?v=196"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Town navigation">
+        <a href="walk.html#at/azukari.html%23hall"
+          ><img src="assets/paw.png" width="24" height="24" alt="" /> Bakery
+          Lane</a
+        ><a href="#memory">Memory workshop</a><a href="#shelf">Bookshelf</a>
+      </nav>
+    </header>
+    <main>
+      <section id="hall" class="hall" aria-labelledby="title">
+        <p class="place">Station district · Bakery Lane</p>
+        <h1 id="title">Azukari Ribbon Hall</h1>
+        <p class="lead">
+          Koko likes plum buns. Michi likes sesame. Help the bakery remember
+          each guest’s usual order when a new clerk opens the shop.
+        </p>
+        <div class="shop-grid">
+          <div>
+            <div
+              class="scene"
+              id="room"
+              tabindex="-1"
+              aria-busy="true"
+              aria-label="Ribbon shop. Walk with the left and right arrows. Press Enter at a station."
+            >
+              <img
+                src="assets/azukari-hall.webp"
+                alt="A sunlit wooden ribbon shop with a peg board, a brass bell and a ledger beside the parcels."
+                width="1200"
+                height="800"
+              />
+              <span
+                id="michi-sprite"
+                class="cat michi"
+                aria-hidden="true"
+              ></span
+              ><span id="koko-sprite" class="cat koko" aria-hidden="true"></span
+              ><span id="place-sign">Ribbon pegs</span
+              ><span id="ribbon-fly" aria-hidden="true">🎀</span>
+            </div>
+            <div class="stations" aria-label="Walk to a station">
+              <button type="button" data-station="0" disabled>
+                Ribbon pegs</button
+              ><button type="button" data-station="1" disabled>
+                Shift bell</button
+              ><button type="button" data-station="2" disabled>
+                Night ledger
+              </button>
+            </div>
+            <p class="help" id="arrival" role="status">
+              Opening the ribbon shop…
+            </p>
+          </div>
+          <div class="counter" id="counter">
+            <p class="place">First shift · Memory scope</p>
+            <h2 tabindex="-1" id="peg-title">Hang the guest’s ribbon</h2>
+            <p>
+              <strong>What you’ll learn</strong> · Decide who may use each fact
+              and how long the agent should keep it.
+            </p>
+            <div class="paper">
+              <small id="ticket-number">Guest ticket 1 of 4</small>
+              <p id="guest">
+                Remember Koko’s favorite flavor for her next order.
+              </p>
+            </div>
+            <div class="pegs" id="pegs" aria-label="Choose a ribbon peg"></div>
+            <p id="result" role="status"></p>
+            <button type="button" id="next" hidden>
+              Take another ribbon →
+            </button>
+          </div>
+        </div>
+        <noscript
+          ><p>
+            Worked order · Hang “plum” on Koko’s guest peg. When the baker files
+            the event, another order in this shop can load Koko’s flavor.
+            Michi’s account has its own peg. Enable JavaScript to move the cats
+            and play the shift.
+          </p></noscript
+        >
+      </section>
+      <section id="bell">
+        <p class="place">At the brass bell · Agent runtime</p>
+        <h2 id="bell-title" tabindex="-1">Who can still read the ribbon?</h2>
+        <p>
+          Ring the bell to change the guest, start a new order, or reopen the
+          shop. Each receipt comes from Google ADK’s session services.
+        </p>
+        <div class="selectors">
+          <label
+            >Session service<select id="service">
+              <option value="memory">In memory</option>
+              <option value="sqlite">SQLite on disk</option>
+            </select></label
+          ><label
+            >Read at<select id="moment">
+              <option value="afterCommit">After filing the event</option>
+              <option value="afterPartial">After a partial event</option>
+              <option value="afterRestart">After reopening the service</option>
+            </select></label
+          ><label
+            >Guest<select id="view">
+              <option value="same-order">Koko · original order</option>
+              <option value="new-order">Koko · different order</option>
+              <option value="other-guest">Michi · this shop</option>
+              <option value="other-house">Koko · different shop</option>
+            </select></label
+          >
+        </div>
+        <p id="read" class="paper" role="status"></p>
+        <p>
+          Koko returns after a restart with a fresh order. Deliver a receipt
+          that still has plum and leaves her old parcel behind.
+        </p>
+        <button id="deliver" disabled>Deliver this receipt</button>
+        <p id="delivery" role="status"></p>
+        <details>
+          <summary>Check the working copy during the original turn</summary>
+          <p id="active"></p>
+          <p>
+            The temporary chalk mark is visible during the invocation. A fresh
+            session read after the event omits it.
+          </p>
+        </details>
+      </section>
+      <section id="memory">
+        <p class="place">Night ledger · Context and retrieval</p>
+        <h2 tabindex="-1" id="night-title">Catch the ribbon moth</h2>
+        <p>
+          The moth hides one step between the filing cabinet and the model.
+          Deliver the right order by figuring out where the ribbon went.
+        </p>
+        <ol class="ribbon-flow" aria-label="Worked path from guest to model">
+          <li>Guest says <b>“plum”</b></li>
+          <li>Runtime files <b>Koko’s ribbon</b></li>
+          <li>New order <b>loads her state</b></li>
+          <li>Instruction selects <b>plum for input</b></li>
+        </ol>
+        <div class="lab-grid">
+          <article>
+            <h3>Read the clerk’s input</h3>
+            <p>
+              Choose the instruction. The text below is the request a real ADK
+              Runner handed to a local recording adapter.
+            </p>
+            <label
+              >Instruction<select id="prompt">
+                <option value="0">Plain · plum stored</option>
+                <option value="1">Insert preference · plum stored</option>
+                <option value="2">Insert preference · no flavor stored</option>
+              </select></label
+            >
+            <pre id="request"></pre>
+            <p id="why"></p>
+          </article>
+          <article>
+            <h3>Search for the silver thimble</h3>
+            <p>
+              Koko mentioned a thimble. Predict whether searching her indexed
+              conversation returns the words she said.
+            </p>
+            <label
+              >Search<select id="query">
+                <option value="stateOnly">
+                  Plum · only a state change filed
+                </option>
+                <option value="beforeIndex">
+                  Thimble · before indexing the words
+                </option>
+                <option value="afterIndex">
+                  Thimble · after indexing the words
+                </option>
+                <option value="repeatIndex">
+                  Thimble · after indexing twice
+                </option>
+                <option value="differentGuest">
+                  Thimble · different guest
+                </option>
+                <option value="differentHouse">Thimble · different shop</option>
+                <option value="stateWordAfterIndex">
+                  Plum · after indexing the thimble
+                </option>
+              </select></label
+            >
+            <div class="stations">
+              <button data-predict="yes" disabled>A memory matches</button
+              ><button data-predict="no" disabled>No match</button>
+            </div>
+            <p id="found" role="status"></p>
+          </article>
+        </div>
+        <div class="moth-case">
+          <div class="moth-track" aria-hidden="true">
+            <span>♢</span><span>♢</span><span>♢</span
+            ><img
+              id="moth-friend"
+              src="assets/foe-moth.webp"
+              alt=""
+              width="64"
+              height="64"
+            />
+          </div>
+          <h3>Return the moth’s three missing ribbons</h3>
+          <p class="paper" id="moth-case">
+            The learner’s first clue appears when the shop opens.
+          </p>
+          <div class="stations" id="moth-options"></div>
+          <p id="moth-result" role="status"></p>
+          <button type="button" id="moth-next" hidden>
+            Follow its trail →
+          </button>
+        </div>
+      </section>
+      <section id="graph">
+        <p class="place">Guest workshop · LangGraph</p>
+        <h2>Hand the next clerk a fresh order</h2>
+        <p>
+          Yesterday’s ribbon box belongs to Koko’s first order. Deliver her plum
+          preference to a second order and leave the old parcel behind.
+        </p>
+        <fieldset id="graph-tickets">
+          <legend>Give the clerk one ticket</legend>
+          <button value="1" disabled>Resume her first order</button>
+          <button value="2" disabled>Open a new order</button>
+          <button value="3" disabled>
+            Open a new order and read Koko’s profile
+          </button>
+        </fieldset>
+        <p id="graph-feedback" role="status"></p>
+        <details>
+          <summary>Read six visits recorded by LangGraph</summary>
+          <ol id="visits"></ol>
+          <p>
+            An order uses a thread ID to select its checkpoint. Our graph
+            chooses a store namespace using the shop and guest identifiers. The
+            clerk reads that shelf when the ticket calls for it.
+          </p>
+        </details>
+      </section>
+      <section id="shelf">
+        <h2>Your ribbon box</h2>
+        <p id="prizes" role="status">
+          Guest rosette · bell charm · moon ribbon · plum seal
+        </p>
+        <p>
+          <a href="examples/azukari-workshop.zip" download
+            >Download the four runnable recorders and their receipts</a
+          >
+          · <a href="field-note-204.html">Read Koko’s field letter</a>
+        </p>
+        <details>
+          <summary>Study this shift</summary>
+          <p>
+            Build the second desk using the store and profile lessons in
+            <a href="https://academy.langchain.com/courses/intro-to-langgraph"
+              >LangChain Academy Module 5</a
+            >. Follow one end-to-end implementation in the team’s
+            <a href="https://www.youtube.com/watch?v=-xkduCeudgY"
+              >Long-Term Memory Agent Template video</a
+            >.
+          </p>
+          <ul>
+            <li>
+              Draw the bakery's action and observation loop.
+              <a
+                href="https://huggingface.co/learn/agents-course/en/unit1/what-are-agents"
+                >Hugging Face Agents Course</a
+              >
+            </li>
+            <li>
+              Match the four pegs to their lifetimes and trace the separate
+              index and search calls.
+              <a href="https://adk.dev/sessions/state/">Google ADK state</a> ·
+              <a href="https://adk.dev/sessions/memory/">ADK memory</a>
+            </li>
+            <li>
+              Design a second clerk with a separate checkpoint and profile
+              store.
+              <a
+                href="https://docs.langchain.com/oss/python/langgraph/persistence"
+                >LangGraph persistence</a
+              >
+              ·
+              <a
+                href="https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph"
+                >DeepLearning.AI memory course</a
+              >
+            </li>
+            <li>
+              Identify the retrieval and action-selection steps.
+              <a href="https://arxiv.org/abs/2309.02427">CoALA paper</a>
+            </li>
+          </ul>
+        </details>
+      </section>
+    </main>
+    <script type="application/json" id="exhibits">
+      __RIBBON_DATA__
+    </script>
+    <script type="module" src="azukari.mjs"></script>
+  </body>
+</html>

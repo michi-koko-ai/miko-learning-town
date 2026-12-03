@@ -3881,6 +3881,24 @@
       "type": "engineering post",
       "url": "https://lmsys.org/blog/2024-01-17-sglang/",
       "learn": "Compare shared prefix reuse in prompt trees with caching a whole response."
+    },
+    "azukari_state": {
+      "title": "Google ADK · State",
+      "type": "documentation",
+      "url": "https://adk.dev/sessions/state/",
+      "learn": "Map a note to a session, app, user or temporary scope."
+    },
+    "azukari_store": {
+      "title": "LangGraph · Persistence",
+      "type": "engineering guide",
+      "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "learn": "Follow a thread checkpoint and an explicit cross-thread store read."
+    },
+    "azukari_course": {
+      "title": "DeepLearning.AI · Long-Term Agentic Memory With LangGraph",
+      "type": "course",
+      "url": "https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph",
+      "learn": "Build a helper that can select a guest preference on a later visit."
     }
   },
   "units": [
@@ -3997,7 +4015,8 @@
         "haji_course",
         "haji_video",
         "suimon_weights",
-        "mawari_chat"
+        "mawari_chat",
+        "azukari_state"
       ],
       "labs": [
         {
@@ -4158,6 +4177,11 @@
         {
           "url": "mawari.html#ride",
           "title": "Seat the cats and assemble the current agent turn",
+          "primary": true
+        },
+        {
+          "url": "azukari.html#hall",
+          "title": "Choose a peg for each guest’s ribbon",
           "primary": true
         }
       ],
@@ -5049,7 +5073,10 @@
         "teru_memory_course",
         "yume_paper",
         "yume_letta",
-        "yume_talk"
+        "yume_talk",
+        "azukari_state",
+        "azukari_store",
+        "azukari_course"
       ],
       "labs": [
         {
@@ -5176,6 +5203,11 @@
         {
           "url": "yume.html#station",
           "title": "Prepare a timetable before the first guest arrives at Yume Night Station",
+          "primary": true
+        },
+        {
+          "url": "azukari.html#memory",
+          "title": "Catch the ribbon missing from a model request",
           "primary": true
         }
       ],
@@ -6327,7 +6359,8 @@
         "kitsunebi_pi",
         "katanuki_paper",
         "katanuki_class",
-        "katanuki_checker"
+        "katanuki_checker",
+        "azukari_store"
       ],
       "labs": [
         {
@@ -6449,6 +6482,10 @@
         {
           "url": "bunko.html#canal",
           "title": "Resume a pickup case beside a delayed replica"
+        },
+        {
+          "url": "azukari.html#hall",
+          "title": "Compare the two backends after reopening the shop"
         }
       ],
       "reading": {

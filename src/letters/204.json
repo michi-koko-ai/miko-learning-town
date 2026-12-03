@@ -1,0 +1,21 @@
+{
+  "example": "Koko returns for her usual bun. Her new order needs plum and has no use for yesterday’s parcel.",
+  "stages": [
+    {
+      "label": "File",
+      "detail": "Attach Koko’s plum ribbon to this guest in the bakery. File the ribbon box only on her original order."
+    },
+    {
+      "label": "Reload",
+      "detail": "After reopening the SQLite shop, read a new order for the same guest. It sees plum and the shop hour."
+    },
+    {
+      "label": "Select",
+      "detail": "Put the chosen stored flavor into the next model instruction. A plain instruction did not include plum."
+    },
+    {
+      "label": "Verify",
+      "detail": "Read Michi’s session in the same shop. The receipt contains the shared closing hour and no personal flavor."
+    }
+  ]
+}

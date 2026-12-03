@@ -1,0 +1,20 @@
+{
+  "adk": "2.15.1",
+  "queries": {
+    "stateOnly": [],
+    "beforeIndex": [],
+    "afterIndex": [
+      [
+        "Pack the silver thimble."
+      ]
+    ],
+    "repeatIndex": [
+      [
+        "Pack the silver thimble."
+      ]
+    ],
+    "differentGuest": [],
+    "differentHouse": [],
+    "stateWordAfterIndex": []
+  }
+}

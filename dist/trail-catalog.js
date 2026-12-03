@@ -370,6 +370,10 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Azukari Ribbon Hall', 'State scope, guest identity and session durability', 'Azukari Ribbon Hall', 0,
+      ['Foundations','Memory'], 'azukari.html#hall', () => ['guest-rosette','bell-charm'].every(k => raw('miko.azukari.' + k) === true));
+    add('Ribbon Hall Night Ledger', 'Prompt selection, indexed memory and thread checkpoints', 'Azukari Ribbon Hall', 2,
+      ['Memory','Harnesses'], 'azukari.html#memory', () => ['moon-ribbon','plum-seal'].every(k => raw('miko.azukari.' + k) === true));
     add('Mawari Lantern Carousel', 'Ordered context, tool receipts and relative position', 'Mawari Lantern Carousel', 0,
       ['Foundations','Harnesses'], 'mawari.html#ride', () => ['ribbon','feather','bun','blue'].every(k => raw('miko.mawari.' + k) === true));
     add('Carousel Cache Workshop', 'Shared token prefixes, cache trimming and explicit checkpoints', 'Mawari Lantern Carousel', 3,

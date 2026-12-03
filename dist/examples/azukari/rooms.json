@@ -1,0 +1,104 @@
+{
+  "adk": "2.15.1",
+  "sqlalchemy": "2.1.9",
+  "aiosqlite": "0.22.1",
+  "writes": {
+    "parcel": "ribbon box",
+    "user:flavor": "plum",
+    "app:closing_bell": "six bells",
+    "temp:chalk": "peg seven"
+  },
+  "memory": {
+    "afterPartial": {
+      "same-order": {},
+      "new-order": {},
+      "other-guest": {},
+      "other-house": {}
+    },
+    "activeTurn": {
+      "parcel": "ribbon box",
+      "user:flavor": "plum",
+      "app:closing_bell": "six bells",
+      "temp:chalk": "peg seven"
+    },
+    "afterCommit": {
+      "same-order": {
+        "parcel": "ribbon box",
+        "user:flavor": "plum",
+        "app:closing_bell": "six bells"
+      },
+      "new-order": {
+        "user:flavor": "plum",
+        "app:closing_bell": "six bells"
+      },
+      "other-guest": {
+        "app:closing_bell": "six bells"
+      },
+      "other-house": {}
+    },
+    "storedEventDeltas": [
+      {
+        "parcel": "ribbon box",
+        "user:flavor": "plum",
+        "app:closing_bell": "six bells"
+      }
+    ],
+    "afterRestart": {
+      "same-order": null,
+      "new-order": null,
+      "other-guest": null,
+      "other-house": null
+    }
+  },
+  "sqlite": {
+    "afterPartial": {
+      "same-order": {},
+      "new-order": {},
+      "other-guest": {},
+      "other-house": {}
+    },
+    "activeTurn": {
+      "parcel": "ribbon box",
+      "user:flavor": "plum",
+      "app:closing_bell": "six bells",
+      "temp:chalk": "peg seven"
+    },
+    "afterCommit": {
+      "same-order": {
+        "parcel": "ribbon box",
+        "user:flavor": "plum",
+        "app:closing_bell": "six bells"
+      },
+      "new-order": {
+        "user:flavor": "plum",
+        "app:closing_bell": "six bells"
+      },
+      "other-guest": {
+        "app:closing_bell": "six bells"
+      },
+      "other-house": {}
+    },
+    "storedEventDeltas": [
+      {
+        "parcel": "ribbon box",
+        "user:flavor": "plum",
+        "app:closing_bell": "six bells"
+      }
+    ],
+    "afterRestart": {
+      "same-order": {
+        "parcel": "ribbon box",
+        "user:flavor": "plum",
+        "app:closing_bell": "six bells"
+      },
+      "new-order": {
+        "user:flavor": "plum",
+        "app:closing_bell": "six bells"
+      },
+      "other-guest": {
+        "app:closing_bell": "six bells"
+      },
+      "other-house": {}
+    }
+  }
+}

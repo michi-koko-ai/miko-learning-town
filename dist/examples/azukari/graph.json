@@ -1,0 +1,54 @@
+{
+  "langgraph": "1.2.24",
+  "langgraph-checkpoint": "4.3.2",
+  "visits": [
+    {
+      "thread": "first-order",
+      "shop": "bakery",
+      "guest": "koko",
+      "looked_up_profile": true,
+      "checkpoint_parcel": "ribbon box",
+      "note_for_clerk": "ribbon box · plum"
+    },
+    {
+      "thread": "first-order",
+      "shop": "bakery",
+      "guest": "koko",
+      "looked_up_profile": false,
+      "checkpoint_parcel": "ribbon box",
+      "note_for_clerk": "ribbon box"
+    },
+    {
+      "thread": "second-order",
+      "shop": "bakery",
+      "guest": "koko",
+      "looked_up_profile": false,
+      "checkpoint_parcel": null,
+      "note_for_clerk": "no parcel on file"
+    },
+    {
+      "thread": "second-order",
+      "shop": "bakery",
+      "guest": "koko",
+      "looked_up_profile": true,
+      "checkpoint_parcel": null,
+      "note_for_clerk": "no parcel on file · plum"
+    },
+    {
+      "thread": "third-order",
+      "shop": "bakery",
+      "guest": "michi",
+      "looked_up_profile": true,
+      "checkpoint_parcel": null,
+      "note_for_clerk": "no parcel on file · no flavor on file"
+    },
+    {
+      "thread": "ferry-order",
+      "shop": "ferry",
+      "guest": "koko",
+      "looked_up_profile": true,
+      "checkpoint_parcel": null,
+      "note_for_clerk": "no parcel on file · no flavor on file"
+    }
+  ]
+}
