@@ -297,8 +297,30 @@ const capture = !process.argv.includes("--live");
       .locator("#helper-reply")
       .filter({ hasText: "The plum bun costs 3 coins." })
       .waitFor();
+    const slow = await browser.newPage();
+    let release;
+    const gate = new Promise((resolve) => {
+      release = resolve;
+    });
+    await slow.route("**/examples/hajimari/lantern.mjs", async (route) => {
+      await gate;
+      await route.continue();
+    });
+    await slow.goto(base + "breakfast-order.html#three-helpers");
+    await slow.locator('[data-way="alone"]').press("Enter");
+    await slow
+      .locator("#helper-reply")
+      .filter({ hasText: "Opening Koko" })
+      .waitFor();
+    await slow.locator('[data-way="agent"]').press("Enter");
+    release();
+    await slow
+      .locator("#helper-reply")
+      .filter({ hasText: "The sesame bun costs 3 coins." })
+      .waitFor();
+    await slow.close();
     console.log(
-      "PASS static worked example, storage-blocked climb and retry after a failed recording request.",
+      "PASS static worked example, storage-blocked climb, retry after a failed recording request and instant helper selection with a delayed module.",
     );
   } finally {
     await browser.close();

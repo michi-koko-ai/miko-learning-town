@@ -18,6 +18,10 @@ def pack(value):
 def build_school(script_tags, trail):
     # Attach the first apron handlers during HTML parsing, even on a slow module request.
     breakfast = (SRC / "breakfast.template.html").read_text().replace("__CRUMB_CASE__", (SRC / "crumb.template.html").read_text())
+    helpers = (ROOT / "src/hajimari/first-helpers.js").read_text()
+    # Older cached lesson pages load this URL as a module.
+    (DIST / "hajimari-opening.mjs").write_text(helpers)
+    breakfast = breakfast.replace("__HELPERS_SCRIPT__", helpers)
     apron = (DIST / "bakery-blueprint.mjs").read_text()
     (DIST / "breakfast-order.html").write_text(breakfast.replace("__APRON_SCRIPT__", apron))
     # The builder view quotes the public, runnable file. A moved snippet must
