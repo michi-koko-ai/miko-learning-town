@@ -1,0 +1,52 @@
+{
+  "adk": "2.15.1",
+  "records": [
+    {
+      "stored": {
+        "app:closing_bell": "six bells",
+        "user:flavor": "plum"
+      },
+      "template": "Help the guest pack.",
+      "instruction": "Help the guest pack.\n\nYou are an agent. Your internal name is \"cloakroom_clerk\".",
+      "messages": [
+        {
+          "role": "user",
+          "parts": [
+            "What should I pack?"
+          ]
+        }
+      ]
+    },
+    {
+      "stored": {
+        "app:closing_bell": "six bells",
+        "user:flavor": "plum"
+      },
+      "template": "Help the guest pack. Recorded flavor [{user:flavor?}]. Closing bell [{app:closing_bell}].",
+      "instruction": "Help the guest pack. Recorded flavor [plum]. Closing bell [six bells].\n\nYou are an agent. Your internal name is \"cloakroom_clerk\".",
+      "messages": [
+        {
+          "role": "user",
+          "parts": [
+            "What should I pack?"
+          ]
+        }
+      ]
+    },
+    {
+      "stored": {
+        "app:closing_bell": "six bells"
+      },
+      "template": "Help the guest pack. Recorded flavor [{user:flavor?}]. Closing bell [{app:closing_bell}].",
+      "instruction": "Help the guest pack. Recorded flavor []. Closing bell [six bells].\n\nYou are an agent. Your internal name is \"cloakroom_clerk\".",
+      "messages": [
+        {
+          "role": "user",
+          "parts": [
+            "What should I pack?"
+          ]
+        }
+      ]
+    }
+  ]
+}
