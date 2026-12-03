@@ -81,6 +81,8 @@ const capture = !process.argv.includes("--live");
         "#helper-options details[open] .helper-reply",
         "read_tray(plum)",
       );
+      // The disclosures work during parsing. Measure layout after the sheet loads.
+      await p.waitForLoadState("load");
       await fit();
       await shot("helpers", "#three-helpers");
       await hit('#three-helpers a[href*="hajimari"]');
