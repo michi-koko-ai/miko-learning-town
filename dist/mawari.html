@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Mawari Lantern Carousel · Miko Learning Town</title>
     <meta name="theme-color" content="#462c40" />
+    <noscript
+      ><style>
+        #boarding-status {
+          display: none;
+        }
+      </style></noscript
+    >
     <link rel="icon" href="assets/paw.png" />
     <link rel="stylesheet" href="mawari.css" />
     <link rel="stylesheet" href="school-brief.css" />
@@ -32,7 +39,8 @@
             <div
               id="square"
               class="scene"
-              tabindex="0"
+              tabindex="-1"
+              aria-busy="true"
               aria-label="Carousel square. Use left or right to walk between the booth, seats and organ. Press Enter to work there."
             >
               <img
@@ -58,10 +66,19 @@
               ><span class="seat-tag seat-back">Back seat</span
               ><b id="place">Ticket booth</b>
             </div>
+            <p class="progress" id="boarding-status" role="status">
+              Opening the carousel controls…
+            </p>
+            <noscript
+              ><p>
+                JavaScript powers the ride. Open the worked examples and the
+                research letter to follow the same cases.
+              </p></noscript
+            >
             <nav class="stops" aria-label="Walk around the square">
-              <button data-stop="0">Ticket booth</button
-              ><button data-stop="1">Boat seats</button
-              ><button data-stop="2">Music organ</button>
+              <button data-startup disabled data-stop="0">Ticket booth</button
+              ><button data-startup disabled data-stop="1">Boat seats</button
+              ><button data-startup disabled data-stop="2">Music organ</button>
             </nav>
             <p id="passport" class="progress" aria-live="polite">
               Collect the parade ribbon, conductor’s bell, wren feather and
@@ -76,11 +93,16 @@
             </p>
             <p class="paper" id="order">Michi follows Koko.</p>
             <div class="choices">
-              <button data-cat="Michi">Michi in front</button
-              ><button data-cat="Koko">Koko in front</button>
+              <button data-startup disabled data-cat="Michi">
+                Michi in front</button
+              ><button data-startup disabled data-cat="Koko">
+                Koko in front
+              </button>
             </div>
             <p id="seat-result" role="status"></p>
-            <button id="next" hidden>Take the next ticket →</button>
+            <button data-startup disabled id="next" hidden>
+              Take the next ticket →
+            </button>
             <details>
               <summary>Why this matters for agents</summary>
               <p>
@@ -113,7 +135,9 @@
         <ol id="history" aria-label="Your agent trace"></ol>
         <div class="choices" id="slips"></div>
         <p id="trace-result" role="status"></p>
-        <button id="change-job" hidden>Take the ferry order →</button>
+        <button data-startup disabled id="change-job" hidden>
+          Take the ferry order →
+        </button>
         <details>
           <summary>See a worked agent loop</summary>
           <p>
@@ -148,10 +172,12 @@
           First chord · Turn both arrows to face west.
         </p>
         <div class="choices">
-          <button id="turn-q">Turn query ↻</button
-          ><button id="turn-k">Turn key ↻</button
-          ><button id="both">Turn both ↻</button
-          ><button id="ring" class="gold">Play this chord ♪</button>
+          <button data-startup disabled id="turn-q">Turn query ↻</button
+          ><button data-startup disabled id="turn-k">Turn key ↻</button
+          ><button data-startup disabled id="both">Turn both ↻</button
+          ><button data-startup disabled id="ring" class="gold">
+            Play this chord ♪
+          </button>
         </div>
         <p id="chord-result" role="status"></p>
         <a id="studio-pass" href="#studio" hidden
@@ -188,7 +214,9 @@
           Decide how many tokens at its beginning can be reused for the new
           request. Each ticket uses the same model and runtime settings.
         </p>
-        <button id="load">Open the model recordings</button>
+        <button data-startup disabled id="load">
+          Open the model recordings
+        </button>
         <div id="records" hidden>
           <label for="record">Recorded parade order</label
           ><select id="record"></select>
@@ -200,7 +228,7 @@
             type="number"
             min="0"
             step="1"
-          /><button id="check">Trim and run</button>
+          /><button data-startup disabled id="check">Trim and run</button>
           <p id="receipt" role="status"></p>
           <div id="measured" hidden></div>
           <h3>Read a real harness input</h3>
@@ -227,7 +255,9 @@
             type="number"
             min="0"
             step="1"
-          /><button id="file">File the ferry ticket</button>
+          /><button data-startup disabled id="file">
+            File the ferry ticket
+          </button>
           <p id="file-result" role="status"></p>
         </div>
         <noscript
@@ -262,7 +292,7 @@
           <option value="gate">The Cedar gate reply</option>
           <option value="menu">The tool menu</option>
         </select>
-        <button id="redeem">Try the two requests</button>
+        <button data-startup disabled id="redeem">Try the two requests</button>
         <p id="checkpoint-result" role="status"></p>
         <p>
           This exercise assumes a warm, eligible menu, matching settings and one
@@ -315,6 +345,6 @@
         </p>
       </footer>
     </main>
-    <script type="module" src="mawari.mjs"></script>
+    <script type="module" src="mawari.mjs?v=2"></script>
   </body>
 </html>

@@ -224,3 +224,11 @@ passport();
 dials();
 startConductor(award, rewards);
 openWorkshop(award, rewards);
+
+// Offer the street controls together after all game handlers are installed.
+for (const control of document.querySelectorAll("[data-startup]"))
+  control.disabled = false;
+el("square").tabIndex = 0;
+el("square").setAttribute("aria-busy", "false");
+const boardingStatus = el("boarding-status");
+if (boardingStatus) boardingStatus.hidden = true;

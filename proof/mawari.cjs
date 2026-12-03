@@ -76,6 +76,7 @@ const capture = !process.argv.includes("--live");
         await p.locator(".brief-nav a").first().getAttribute("href"),
         /route-01/,
       );
+      await p.locator('#square[aria-busy="false"]').waitFor();
       await p.locator("#square").focus();
       await p.keyboard.press("ArrowRight");
       await see("#place", "Boat seats");
@@ -219,6 +220,26 @@ const capture = !process.argv.includes("--live");
         "bakery, two town doors, walking, three tickets, both receipt histories, three organ chords, three native cache trims, template, four checkpoint choices, four saved prizes, return and download.",
       );
     }
+    const delayed = await browser.newContext();
+    const slow = await delayed.newPage();
+    let release;
+    const gate = new Promise((resolve) => {
+      release = resolve;
+    });
+    await slow.route("**/mawari.mjs*", async (route) => {
+      await gate;
+      await route.continue();
+    });
+    await slow.goto(base + "mawari.html", { waitUntil: "commit" });
+    await slow.locator("#boarding-status").waitFor();
+    assert.ok(await slow.locator("[data-cat]").first().isDisabled());
+    assert.equal(await slow.locator("#square").getAttribute("tabindex"), "-1");
+    release();
+    await slow.locator('#square[aria-busy="false"]').waitFor();
+    await slow.locator("#square").press("ArrowRight");
+    assert.equal(await slow.locator("#place").innerText(), "Boat seats");
+    assert.ok(await slow.locator("#boarding-status").isHidden());
+    await delayed.close();
     const nojs = await browser.newContext({ javaScriptEnabled: false });
     const a = await nojs.newPage();
     await a.goto(base + "breakfast-order.html#first-call-ticket");
@@ -246,7 +267,7 @@ const capture = !process.argv.includes("--live");
     assert.match(await b.locator("#receipt").innerText(), /ticket stamped/);
     await unavailable.close();
     console.log(
-      "PASS no-script bakery, storage-free session and recording retry.",
+      "PASS delayed controls and first keyboard move, no-script bakery, storage-free session and recording retry.",
     );
   } finally {
     await browser.close();
