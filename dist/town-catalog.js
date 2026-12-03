@@ -5472,6 +5472,10 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Mawari Lantern Carousel', 'Ordered context, tool receipts and relative position', 'Mawari Lantern Carousel', 0,
+      ['Foundations','Harnesses'], 'mawari.html#ride', () => ['ribbon','feather','bun','blue'].every(k => raw('miko.mawari.' + k) === true));
+    add('Carousel Cache Workshop', 'Shared token prefixes, cache trimming and explicit checkpoints', 'Mawari Lantern Carousel', 3,
+      ['Serving','Harnesses'], 'mawari.html#studio', () => ['ferry','checkpoint','cache-0','cache-1','cache-2'].every(k => raw('miko.mawari.' + k) === true));
     add('Suimon Firefly Locks', 'Attention, live observations and causal context', 'Suimon Firefly Locks', 0,
       ['Foundations','Serving'], 'suimon.html#locks', () => [0,1,2].every(i => raw('miko.suimon.terrace.' + i) === true));
     add('Firefly Model Observatory', 'Grouped-query attention, KV storage and suffix masks', 'Suimon Firefly Locks', 3,

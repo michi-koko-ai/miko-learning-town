@@ -706,5 +706,9 @@
   "suimon.html": {
     "problem": "A support model can mix the tracking details already in its context. The current parcel position still requires a lookup.",
     "transfer": "Trace the model’s available inputs before asking for a new observation. When serving long runs, count shared K/V tensors and align each appended token with its full sequence position."
+  },
+  "mawari.html": {
+    "problem": "A support agent receives a revised tool result. Reusing the whole earlier prompt cache would feed the next model turn the wrong history.",
+    "transfer": "Match tool results to the current calls, serialize the ordered messages and find the identical token prefix under a compatible cache configuration. Check where cache entries were actually written."
   }
 }

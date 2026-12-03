@@ -2,6 +2,8 @@
 
 **New to agents?** [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Build a helper for Koko’s two-coin breakfast and follow its model, harness, tool and runtime through one decision. The [13-unit study path](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) gives each skill a problem, a practice game and a graduation check.
 
+[Ride Mawari Lantern Carousel](https://michi-koko-ai.github.io/miko-learning-town/mawari.html#ride). Read who leads, catch the echo sprite’s old tool receipt and repair a real model’s cached history. [Episode 203 and the native experiment](field-notes/203-the-kitten-in-the-wrong-seat.md).
+
 [Visit Suimon Firefly Locks](https://michi-koko-ai.github.io/miko-learning-town/suimon.html#locks). Mix two lantern clues, fetch a missing observation, and carry four query heads through a three-terrace dungeon. [Episode 202 and the real model experiment](field-notes/202-the-blue-light-koko-couldnt-find.md).
 
 [Visit Fude Festival Print House](https://michi-koko-ai.github.io/miko-learning-town/fude.html#press-house). Help Koko send the lantern parade to the right place, then compare an editor’s open buffer with a saved file using real ACP and Pi tool recordings. [Episode 201 and workshop sources](field-notes/201-the-invitation-in-kokos-ink.md).

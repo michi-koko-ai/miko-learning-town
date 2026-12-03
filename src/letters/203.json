@@ -1,0 +1,21 @@
+{
+  "example": "Koko asks the ferry tool for the blue gate twice. The current reply says Cedar.",
+  "stages": [
+    {
+      "label": "Assemble",
+      "detail": "The harness gives the model the ordered goal, lookup and current tool response."
+    },
+    {
+      "label": "Compare",
+      "detail": "The tokenizer gives both serialized histories the same first 111 token IDs."
+    },
+    {
+      "label": "Stop",
+      "detail": "The next token changes from Willow to Cedar. A later matching closing marker cannot extend the prefix."
+    },
+    {
+      "label": "Resume",
+      "detail": "With four tokens per complete block, 27 blocks can cover 108 tokens. Continue processing the rest of the new input."
+    }
+  ]
+}

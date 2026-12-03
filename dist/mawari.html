@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mawari Lantern Carousel · Miko Learning Town</title>
+    <meta name="theme-color" content="#462c40" />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="mawari.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=203"></script>
+    <script defer src="school-brief.js?v=196"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Town navigation">
+        <a href="walk.html#at/mawari.html%23ride">‹ Festival square</a
+        ><a href="#organ">Music organ</a><a href="#studio">Cache workshop</a>
+      </nav>
+    </header>
+    <main>
+      <section id="ride" aria-labelledby="title">
+        <p class="kicker">Bakery Lane · Festival square</p>
+        <h1 id="title">Mawari Lantern Carousel</h1>
+        <p class="lead">
+          The ticket says “Michi follows Koko.” Who rides in front? Seat the
+          cats, then change the ticket and watch them swap places.
+        </p>
+        <div class="ride-grid">
+          <div>
+            <div
+              id="square"
+              class="scene"
+              tabindex="0"
+              aria-label="Carousel square. Use left or right to walk between the booth, seats and organ. Press Enter to work there."
+            >
+              <img
+                src="assets/mawari-carousel.webp"
+                alt="A blossom-covered wooden carousel has two boat seats between a ticket booth and a brass organ."
+                width="1200"
+                height="800"
+              />
+              <span
+                class="cat Michi"
+                id="michi"
+                role="img"
+                aria-label="Michi"
+              ></span
+              ><span
+                class="cat Koko"
+                id="koko"
+                role="img"
+                aria-label="Koko"
+              ></span>
+              <span class="wren" aria-hidden="true">♪</span
+              ><span class="seat-tag seat-front">Front seat</span
+              ><span class="seat-tag seat-back">Back seat</span
+              ><b id="place">Ticket booth</b>
+            </div>
+            <nav class="stops" aria-label="Walk around the square">
+              <button data-stop="0">Ticket booth</button
+              ><button data-stop="1">Boat seats</button
+              ><button data-stop="2">Music organ</button>
+            </nav>
+            <p id="passport" class="progress" aria-live="polite">
+              Collect the parade ribbon, conductor’s bell, wren feather and
+              keeper’s stamp.
+            </p>
+          </div>
+          <article class="ticket">
+            <p class="kicker" id="ticket-count">Boarding · Ticket 1 of 3</p>
+            <h2>Seat the parade leader</h2>
+            <p>
+              The cat in front leads. Put the follower in the second boat seat.
+            </p>
+            <p class="paper" id="order">Michi follows Koko.</p>
+            <div class="choices">
+              <button data-cat="Michi">Michi in front</button
+              ><button data-cat="Koko">Koko in front</button>
+            </div>
+            <p id="seat-result" role="status"></p>
+            <button id="next" hidden>Take the next ticket →</button>
+            <details>
+              <summary>Why this matters for agents</summary>
+              <p>
+                A model takes an ordered sequence of tokens as input. An agent’s
+                harness arranges instructions, conversation turns and tool
+                results into that input. “Michi follows Koko” and “Koko follows
+                Michi” name the same cats. Word order changes the job.
+              </p>
+              <p>
+                For a ferry agent, the order of observations matters too. If the
+                gate changes from Willow to Cedar, the next turn needs the new
+                observation and the correct history.
+              </p>
+            </details>
+          </article>
+        </div>
+      </section>
+      <section id="conductor" class="card" aria-labelledby="conductor-title">
+        <p class="kicker">Conductor’s booth · Build an agent turn</p>
+        <h2 id="conductor-title">Catch the echo sprite’s old receipt</h2>
+        <p>
+          The echo sprite mixed an old reply into this ride. Build the next
+          model turn in order. Use the current call number to check which
+          receipt belongs to the guest.
+        </p>
+        <p class="paper" id="job">
+          Koko can spend two coins. Find today’s plum bun price.
+        </p>
+        <p id="needed"></p>
+        <ol id="history" aria-label="Your agent trace"></ol>
+        <div class="choices" id="slips"></div>
+        <p id="trace-result" role="status"></p>
+        <button id="change-job" hidden>Take the ferry order →</button>
+        <details>
+          <summary>See a worked agent loop</summary>
+          <p>
+            <b>Guest</b> gives a goal → <b>model</b> proposes a lookup →
+            <b>harness</b> checks and dispatches it → <b>tool</b> returns a
+            numbered receipt → <b>runtime</b> appends that observation →
+            <b>model</b> answers using the current price or gate.
+          </p>
+        </details>
+      </section>
+      <section id="organ" class="card" aria-labelledby="organ-title">
+        <p class="kicker">Second ride · Relative position</p>
+        <h2 id="organ-title">Play the clockwork wren’s song</h2>
+        <p>
+          Turn two paper arrows to play three chords. The query and key arrows
+          make a score of <b>+1</b> when they point together, <b>0</b> at right
+          angles and <b>−1</b> when opposite. A matching chord lights a feather.
+        </p>
+        <figure class="dials">
+          <div>
+            <b>Query</b
+            ><span id="q-arrow" class="dial" aria-hidden="true">➤</span
+            ><output id="q-label">East</output>
+          </div>
+          <div>
+            <b>Key</b><span id="k-arrow" class="dial" aria-hidden="true">➤</span
+            ><output id="k-label">East</output>
+          </div>
+          <figcaption id="score" aria-live="polite">Alignment +1</figcaption>
+        </figure>
+        <p class="paper" id="chord">
+          First chord · Turn both arrows to face west.
+        </p>
+        <div class="choices">
+          <button id="turn-q">Turn query ↻</button
+          ><button id="turn-k">Turn key ↻</button
+          ><button id="both">Turn both ↻</button
+          ><button id="ring" class="gold">Play this chord ♪</button>
+        </div>
+        <p id="chord-result" role="status"></p>
+        <a id="studio-pass" href="#studio" hidden
+          >Take the feather to the model workshop →</a
+        >
+        <details>
+          <summary>How the arrows relate to a Transformer</summary>
+          <p>
+            A rotary position embedding, usually called RoPE, rotates pairs of
+            query and key features using their token positions. For fixed
+            starting vectors, rotating both by the same positional offset
+            preserves their dot product in exact arithmetic. Moving just one
+            changes their relative angle and can change the score. These paper
+            arrows use one frequency and quarter turns. The model below uses
+            many frequencies.
+          </p>
+          <p>
+            <a href="https://arxiv.org/abs/2104.09864"
+              >Read the RoFormer paper</a
+            >
+            ·
+            <a
+              href="https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.fast.rope.html"
+              >Inspect the native MLX operation</a
+            >.
+          </p>
+        </details>
+      </section>
+      <section id="studio" class="card studio" aria-labelledby="studio-title">
+        <p class="kicker">Expert ride · Agent serving</p>
+        <h2 id="studio-title">Repair the keeper’s cache</h2>
+        <p>
+          The worker has kept attention keys and values from an earlier request.
+          Decide how many tokens at its beginning can be reused for the new
+          request. Each ticket uses the same model and runtime settings.
+        </p>
+        <button id="load">Open the model recordings</button>
+        <div id="records" hidden>
+          <label for="record">Recorded parade order</label
+          ><select id="record"></select>
+          <div id="prefix-rows"></div>
+          <label for="count">Number of identical starting tokens</label
+          ><input
+            id="count"
+            inputmode="numeric"
+            type="number"
+            min="0"
+            step="1"
+          /><button id="check">Trim and run</button>
+          <p id="receipt" role="status"></p>
+          <div id="measured" hidden></div>
+          <h3>Read a real harness input</h3>
+          <p>
+            Koko asks the blue ferry’s gate. The first tool reply said Willow.
+            The new reply says Cedar. The model’s chat template converted each
+            conversation into a token sequence.
+          </p>
+          <details>
+            <summary>
+              Follow the four messages and inspect the serialized input
+            </summary>
+            <ol id="turns"></ol>
+            <pre id="transcript"></pre>
+          </details>
+          <p id="ticket-clue"></p>
+          <label for="blocks"
+            >At four tokens per full cache block, how many full blocks fit
+            before the changed token?</label
+          >
+          <input
+            id="blocks"
+            inputmode="numeric"
+            type="number"
+            min="0"
+            step="1"
+          /><button id="file">File the ferry ticket</button>
+          <p id="file-result" role="status"></p>
+        </div>
+        <noscript
+          ><p>
+            The two cat orders share their first start token. Reversing the
+            names changes the following token IDs. Open the letter below to
+            follow the measured example without running the controls.
+          </p></noscript
+        >
+        <h3>Will the returning guest get a cache hit?</h3>
+        <p>
+          The clerk has space for one explicit checkpoint per request.
+          Yesterday’s tool menu and today’s menu match. Yesterday’s ticket ends
+          with Willow and today’s ends with Cedar. Choose where the clerk writes
+          on the first request and looks up on the second.
+        </p>
+        <div class="cache-line">
+          <b>Earlier request</b> <span>Same tool menu</span> →
+          <span>Gate · Willow</span>
+        </div>
+        <div class="cache-line">
+          <b>New request</b> <span>Same tool menu</span> →
+          <span>Gate · Cedar</span>
+        </div>
+        <label for="write-mark">Write a checkpoint after</label
+        ><select id="write-mark">
+          <option value="gate">The Willow gate reply</option>
+          <option value="menu">The tool menu</option>
+        </select>
+        <label for="read-mark">Look for a checkpoint after</label
+        ><select id="read-mark">
+          <option value="gate">The Cedar gate reply</option>
+          <option value="menu">The tool menu</option>
+        </select>
+        <button id="redeem">Try the two requests</button>
+        <p id="checkpoint-result" role="status"></p>
+        <p>
+          This exercise assumes a warm, eligible menu, matching settings and one
+          explicit endpoint per request. A deployed service also has
+          model-specific eligibility, cache routing and expiry. Inspect usage to
+          see whether a hit occurred.
+          <a href="https://developers.openai.com/api/docs/guides/prompt-caching"
+            >OpenAI’s prompt caching guide</a
+          >
+          ·
+          <a
+            href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+            >Anthropic’s cache control guide</a
+          >.
+        </p>
+        <details>
+          <summary>Reproduce the experiment</summary>
+          <p>
+            We ran three prompts through the pinned four-bit FunctionGemma 270M
+            checkpoint on Apple silicon. Each chart compares the largest
+            absolute difference across next-token scores. Floating-point order
+            can introduce differences between full and incremental evaluation.
+            These recordings measure the numerical effect of each history in
+            this model.
+          </p>
+          <p>
+            <a href="examples/mawari-workshop.zip" download
+              >Download the code, prompts, and recorded outputs</a
+            >
+            ·
+            <a href="https://docs.vllm.ai/en/stable/design/prefix_caching/"
+              >vLLM prefix caching</a
+            >
+            ·
+            <a href="https://lmsys.org/blog/2024-01-17-sglang/"
+              >SGLang's RadixAttention engineering post</a
+            >.
+          </p>
+        </details>
+      </section>
+      <footer>
+        <p>
+          <a href="field-note-203.html"
+            >Letter 203 · The kitten in the wrong seat</a
+          >
+          · <a href="pocket-map.html">Pocket curriculum</a> ·
+          <a href="https://www.youtube.com/watch?v=fcgPYo3OtV0"
+            >Stanford CS336 inference lecture</a
+          >
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="mawari.mjs"></script>
+  </body>
+</html>

@@ -3501,5 +3501,23 @@
     "problem": "Four heads read one prompt. Which tensors need four copies, and which earlier positions can each new token see?",
     "mechanism": "Vary the prompt, token and query head in a measured FunctionGemma layer. Predict a new case to earn the keeper’s lens.",
     "example": "For 11 tokens, one shared bfloat16 KV head of width 256 uses 11,264 active bytes. Four literal copies occupy 45,056 bytes."
+  },
+  "mawari.html#ride": {
+    "name": "Mawari Lantern Carousel",
+    "area": "Mawari Lantern Carousel",
+    "level": 0,
+    "goal": "Explain why the order of words and the identity of a tool reply matter to an agent.",
+    "problem": "Two tickets name the same cats but put different cats in front. A stray receipt also answers the wrong lookup.",
+    "mechanism": "Seat the cats, assemble two four-step agent histories, and turn position dials to befriend the clockwork wren.",
+    "example": "Call 7 returned two coins. The current call 8 returned three. Koko’s two coins cannot buy the bun at the current price."
+  },
+  "mawari.html#studio": {
+    "name": "Carousel Cache Workshop",
+    "area": "Mawari Lantern Carousel",
+    "level": 3,
+    "goal": "Decide which ordered prefix a runtime can reuse after an agent’s input changes.",
+    "problem": "A shorter prefix matches, but the keeper wrote a checkpoint after the changing gate. What can the next request actually read?",
+    "mechanism": "Compare three native cache repairs, inspect two serialized ferry conversations and match two explicit cache endpoints.",
+    "example": "The ferry inputs share 111 tokens before Willow changes to Cedar. With four tokens per full block, 27 complete blocks fit."
   }
 }

@@ -135,6 +135,12 @@ __CRUMB_CASE__
           </ol>
           <p id="preview-turn" role="status">Read plum tray → 2 buns at 2 coins → tell Koko she can afford one.</p>
         </div>
+        <details id="first-call-ticket"><summary>Which tool reply belongs in the next model turn?</summary>
+          <p>Koko has two coins. Her helper asks for today’s plum price on call 8. Two receipts turn up. Pick the one the runtime should attach to this lookup.</p>
+          <details name="call-ticket"><summary>Call 7 · two coins</summary><p>This receipt belongs to the previous lookup. It would make Michi promise a bun she cannot buy.</p></details>
+          <details name="call-ticket"><summary>Call 8 · three coins</summary><p>Model requests today’s price → harness runs call 8 → tool returns three coins → runtime appends that receipt → Michi asks Koko about another bun.</p></details>
+          <p><a href="walk.html#at/mawari.html%23ride">Catch the echo sprite at Mawari Lantern Carousel →</a></p>
+        </details>
         <details id="first-model-clue"><summary>Can the model find today’s price in yesterday’s note?</summary>
           <p>Koko can spend two coins. Her note says a plum bun cost two coins yesterday. Read the slips in order and decide what Michi can safely say.</p>
           <details name="clue-slip"><summary>Read yesterday’s note</summary><p>Yesterday → 2 coins. The model can use that clue. Today’s price is still missing.</p></details>

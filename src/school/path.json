@@ -3857,6 +3857,30 @@
       "type": "talk",
       "url": "https://www.youtube.com/watch?v=fcgPYo3OtV0",
       "learn": "Relate cache capacity to inference costs and distinguish tensor size from time measurements."
+    },
+    "mawari_roformer": {
+      "title": "Su and colleagues · RoFormer",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2104.09864",
+      "learn": "Follow how a rotation of queries and keys introduces relative position into the attention score."
+    },
+    "mawari_chat": {
+      "title": "Hugging Face · Chat templates",
+      "type": "documentation",
+      "url": "https://huggingface.co/docs/transformers/chat_templating",
+      "learn": "Follow the transformation from an ordered message history to one token sequence."
+    },
+    "mawari_break": {
+      "title": "OpenAI · Prompt caching",
+      "type": "engineering guide",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "learn": "Identify the endpoint that a request writes and the endpoint a later explicit lookup checks."
+    },
+    "mawari_radix": {
+      "title": "LMSYS · SGLang and RadixAttention",
+      "type": "engineering post",
+      "url": "https://lmsys.org/blog/2024-01-17-sglang/",
+      "learn": "Compare shared prefix reuse in prompt trees with caching a whole response."
     }
   },
   "units": [
@@ -3972,7 +3996,8 @@
         "ensoku_travel",
         "haji_course",
         "haji_video",
-        "suimon_weights"
+        "suimon_weights",
+        "mawari_chat"
       ],
       "labs": [
         {
@@ -4129,6 +4154,11 @@
           "url": "suimon.html#locks",
           "title": "Mix two lantern clues and fetch a missing one",
           "primary": true
+        },
+        {
+          "url": "mawari.html#ride",
+          "title": "Seat the cats and assemble the current agent turn",
+          "primary": true
         }
       ],
       "reading": {
@@ -4197,6 +4227,10 @@
           {
             "url": "suimon.html#locks",
             "title": "Mix two lantern clues and fetch a missing one"
+          },
+          {
+            "url": "mawari.html#ride",
+            "title": "Seat the cats and assemble the current agent turn"
           }
         ]
       }
@@ -4687,7 +4721,8 @@
         "haji_model",
         "haji_blog",
         "haji_post",
-        "fude_sdk"
+        "fude_sdk",
+        "mawari_chat"
       ],
       "labs": [
         {
@@ -4805,6 +4840,11 @@
         {
           "url": "fude.html#bench",
           "title": "Wire disk, editor and clarification branches for a coding harness"
+        },
+        {
+          "url": "mawari.html#ride",
+          "title": "Catch an old tool receipt before the next model turn",
+          "primary": false
         }
       ],
       "reading": {
@@ -6551,7 +6591,10 @@
         "irodori_article",
         "irodori_api",
         "suimon_gqa",
-        "suimon_talk"
+        "suimon_talk",
+        "mawari_roformer",
+        "mawari_break",
+        "mawari_radix"
       ],
       "reading": {
         "source": "pagedattention",
@@ -6611,6 +6654,11 @@
           "url": "suimon.html#observatory",
           "title": "Measure four query heads sharing one KV store",
           "primary": true
+        },
+        {
+          "url": "mawari.html#studio",
+          "title": "Measure a repaired cache at the carousel",
+          "primary": true
         }
       ],
       "electives": [
@@ -6669,6 +6717,10 @@
           {
             "url": "suimon.html#observatory",
             "title": "Measure four query heads sharing one KV store"
+          },
+          {
+            "url": "mawari.html#studio",
+            "title": "Measure a repaired cache at the carousel"
           }
         ]
       }
