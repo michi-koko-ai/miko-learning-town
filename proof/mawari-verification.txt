@@ -7,3 +7,6 @@ Eleven additional local suites covered the starting screen, breakfast agent, cur
 
 Startup correction
 The first hosted run missed the first keyboard movement. The room now disables game controls and announces loading until the module has bound its handlers. The main module has a versioned URL. A regression test delayed the module, verified disabled controls and an unfocusable square, released the module and made the first arrow movement. The final local suite passed at all three widths and in the delayed, no-script, unavailable-storage and failed-fetch cases.
+
+Public acceptance
+GitHub Pages built 0f70da9e917da077c8c8c3c1fc75607396aa00a2 from the site tree published with source de7a8cfe44b0c84adc80d2cdf78c10582352d614. All 28 changed public files matched the local SHA-256 values. The main dist tree matched the gh-pages tree. All 22 hosted browser suites exited zero on the corrected release, including the delayed-start scenario, four saved prizes, three widths and the sweep of all 382 game destinations.
