@@ -5472,6 +5472,10 @@ const TownTrail = (() => {
       ['Planning', 'Evaluation'], 'kagaribi.html#steps', () => raw('miko-kagaribi-v1/stamp/steps') === true);
     add('Kasuri Loom House', 'Low-rank model adaptation and shared adapter serving', 'Kasuri Loom House', 3,
       ['Serving', 'Evaluation'], 'kasuri.html#loom', () => raw('miko-kasuri-v1/stamp/loom') === true);
+    add('Ensoku Picnic Pass', 'Plan a trip under hard limits and rank feasible outings', 'Ensoku Picnic Pass', 0,
+      ['Foundations','Planning'], 'ensoku.html#platform', () => ['picnic','express','bell'].every(id => raw('miko.ensoku.v1.' + id) === true));
+    add('Tanuki Inspector’s Desk', 'Search coverage, feasibility and optimality', 'Ensoku Picnic Pass', 3,
+      ['Planning','Evaluation'], 'ensoku.html#office', () => ['gap','hidden','proof'].every(id => raw('miko.ensoku.v1.' + id) === true));
     add('Sugoroku Delivery Courtyard', 'Goal-conditioned learning from recorded deliveries', 'Sugoroku Delivery Courtyard', 1,
       ['Planning','Memory'], 'sugoroku.html#yard', () => ['ink','bridge','apprentice'].every(id => raw('miko.sugoroku.v1.' + id) === true));
     add('Frog Postmaster’s Courier Dojo', 'Hindsight replay, matched training budgets and per-route evaluation', 'Sugoroku Delivery Courtyard', 3,

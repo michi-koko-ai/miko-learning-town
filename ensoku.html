@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#264f45" />
+    <title>Ensoku Picnic Pass · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="ensoku.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=199"></script>
+    <script defer src="school-brief.js?v=196"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html#at/ensoku.html%23platform">‹ Bakery Lane</a
+        ><a href="pocket-map.html">Study map</a
+        ><a href="#office">Inspector’s desk</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <img
+          src="assets/ensoku-station.webp"
+          alt="Michi counts Koko’s coins beside a picnic box while the tanuki conductor rings the station bell."
+        />
+        <div>
+          <p class="eyebrow">Bakery Lane · Agent planning</p>
+          <h1>Ensoku Picnic Pass</h1>
+          <h2>Can Koko have her favorite picnic and still catch the train?</h2>
+          <p>
+            <strong
+              >You’ll learn to build a plan that meets a guest’s limits.</strong
+            >
+            Walk Michi between three stalls. Pack an outing, test it at the bell
+            gate, then change it when Koko’s deadline moves.
+          </p>
+          <a class="go" href="#platform">Meet the conductor →</a>
+        </div>
+      </section>
+      <section class="panel" id="platform">
+        <div class="row">
+          <div>
+            <p class="eyebrow">Koko’s field trip</p>
+            <h2 id="order-name">Koko’s first outing</h2>
+          </div>
+          <span class="count" id="charms">0 / 3 station charms</span>
+        </div>
+        <p class="learn-goal">
+          <strong>Learning goal</strong> ·
+          <span id="skill"
+            >Choose a plan that fits both limits, then compare Koko’s
+            preferences.</span
+          >
+        </p>
+        <blockquote id="guest">
+          “I have six coins and eight bells. Pick a train, lunch and
+          destination.”
+        </blockquote>
+        <noscript
+          ><p>
+            Worked ticket · Local train, plum picnic and observatory cost 1 + 2
+            + 2 = 5 coins and take 4 + 1 + 3 = 8 bells. That fits and earns 10
+            hearts. A five-bell deadline changes the answer to express, plum
+            picnic and garden. Enable JavaScript to walk and compare your own
+            tickets.
+          </p></noscript
+        >
+        <fieldset id="controls" disabled>
+          <legend class="sr">Explore the platform</legend>
+          <div class="row">
+            <label
+              >Guest order
+              <select id="order">
+                <option>Koko’s first outing</option>
+              </select></label
+            ><span id="limits" class="count"></span>
+          </div>
+          <div
+            class="scene"
+            id="scene"
+            tabindex="0"
+            role="group"
+            aria-label="Station platform. Walk with left and right arrows or A and D. Enter or E reads a stall or checks the gate. You can also use the four platform signs."
+          >
+            <img
+              class="keeper"
+              src="assets/foe-tanuki.webp"
+              alt="The leaf-capped bell tanuki holds a ticket beside the gate."
+            />
+            <span class="sprite buddy" aria-hidden="true"></span
+            ><span class="sprite" aria-hidden="true"></span>
+            <div id="signs" class="signs"></div>
+          </div>
+          <div class="row controls">
+            <button id="west">← Walk left</button
+            ><button id="use" class="go">Read this stall</button
+            ><button id="east">Walk right →</button>
+          </div>
+          <div class="gamecols">
+            <section class="counter">
+              <p class="eyebrow" id="position">Rail booth</p>
+              <h3 id="counter-name">Read the timetable</h3>
+              <div id="stock"></div>
+              <div id="gate-tools" hidden>
+                <button id="verify" class="go">Check my outing</button
+                ><button id="ask">Ask Koko to change a limit</button>
+              </div>
+            </section>
+            <section class="ticket">
+              <p class="eyebrow">Michi’s proposed ticket</p>
+              <ol id="tray"></ol>
+              <p id="totals"></p>
+              <details>
+                <summary>Ask the conductor for a hint</summary>
+                <p id="hint"></p>
+              </details>
+            </section>
+          </div>
+          <p class="reply" id="reply" role="status">
+            Walk to a stall, read its menu and choose an option.
+          </p>
+          <div id="math" class="sums"></div>
+          <ul
+            id="collection"
+            aria-label="Charms on Koko’s picnic bag"
+            hidden
+          ></ul>
+          <button id="next" class="go" hidden>Read Koko’s next order →</button>
+        </fieldset>
+      </section>
+      <section class="panel">
+        <p class="eyebrow">Build the agent</p>
+        <h2>Where does the next move come from?</h2>
+        <p>
+          Here you choose moves for Michi. In a language-model agent the model
+          can propose the same call. Follow the four jobs each time you read a
+          stall.
+        </p>
+        <ol class="flow" aria-label="Live agent flow">
+          <li>
+            <b>1 · Model proposes</b
+            ><span id="f0">Choose a stall to read.</span>
+          </li>
+          <li>
+            <b>2 · Harness checks</b
+            ><span id="f1">Check the tool name and stall number.</span>
+          </li>
+          <li>
+            <b>3 · Tool returns</b><span id="f2">Read that stall’s menu.</span>
+          </li>
+          <li>
+            <b>4 · Runtime keeps</b
+            ><span id="f3"
+              >Keep Koko’s goal and observations for her next turn.</span
+            >
+          </li>
+        </ol>
+        <p>
+          <b>Outside town</b> · A meeting agent can read everyone’s
+          availability, discard times outside working hours, and rank the
+          remaining slots by preference. A new deadline makes it check the plan
+          again.
+        </p>
+      </section>
+      <section id="office" class="panel">
+        <div class="row">
+          <div>
+            <p class="eyebrow">Expert · Search coverage</p>
+            <h2>The tanuki inspector’s desk</h2>
+          </div>
+          <span id="ribbons" class="count">0 / 3 inspector ribbons</span>
+        </div>
+        <p>
+          <strong>Learning goal</strong> · Decide what a solver can prove when a
+          tool returns only part of its menu. Give both clerks the same coins
+          and deadline. Read the first clerk’s evidence before opening the
+          sealed full-menu result.
+        </p>
+        <fieldset id="lab" disabled>
+          <legend class="sr">Compare two planners</legend>
+          <label
+            >Inspector challenge
+            <select id="case">
+              <option value="gap">A better picnic behind the first page</option>
+              <option value="hidden">
+                A train missing from the first page
+              </option>
+              <option value="proof">A genuinely impossible departure</option>
+            </select></label
+          >
+          <div class="settings">
+            <label
+              >Coin limit
+              <select id="budget"></select></label
+            ><label
+              >Bell limit
+              <select id="deadline"></select></label
+            ><label
+              >Rows read per stall
+              <select id="depth"></select
+            ></label>
+          </div>
+          <div class="strip" id="pages"></div>
+          <section class="ticket">
+            <h3>First clerk’s report</h3>
+            <p id="answer"></p>
+          </section>
+          <p><strong>Which claim can this clerk support?</strong></p>
+          <div class="claims">
+            <button data-claim="partial-best">Best among the rows read</button
+            ><button data-claim="partial-empty">
+              No match among the rows read</button
+            ><button data-claim="full-best">Best over the full menu</button
+            ><button data-claim="full-empty">Nothing fits the full menu</button>
+          </div>
+          <p id="scope-feedback" role="status"></p>
+          <div id="audit" class="sums"></div>
+        </fieldset>
+        <section class="clerk-bench" aria-labelledby="clerk-title">
+          <p class="eyebrow">Build a planning agent</p>
+          <h3 id="clerk-title">Wire a clerk for Koko’s three orders</h3>
+          <p>
+            Decide what the clerk can read and how it chooses a ticket. Its
+            harness checks every proposed outing against Koko’s current limits.
+            Earn the conductor’s pin by finding a best outing for each possible
+            trip and asking Koko about the impossible one.
+          </p>
+          <fieldset id="wiring" disabled>
+            <legend class="sr">Clerk wiring</legend>
+            <div class="settings">
+              <label
+                >Menu tool
+                <select id="clerk-depth">
+                  <option value="1">Return the first row per stall</option>
+                  <option value="3">Return all rows</option>
+                </select></label
+              >
+              <label
+                >Proposal rule
+                <select id="strategy">
+                  <option value="first">Take the first feasible outing</option>
+                  <option value="favorite">Pick the most hearts</option>
+                  <option value="rank">
+                    Check limits, then rank hearts
+                  </option>
+                </select></label
+              >
+            </div>
+            <button id="run-clerk" class="go">
+              Test this clerk on all three orders
+            </button>
+            <p id="clerk-pin"></p>
+            <div id="clerk-log" aria-live="polite"></div>
+          </fieldset>
+        </section>
+        <p>
+          <a href="examples/ensoku-workshop.zip" download
+            >Download the planner and 189 solver results</a
+          >
+          ·
+          <a href="field-note-199.html">Read Koko’s field letter and sources</a>
+        </p>
+      </section>
+    </main>
+    <script type="application/json" id="picnic-data">
+      {"solver":"OR-Tools 9.14.6206","tickets":[{"budget":2,"deadline":3,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":3,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":3,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":4,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":4,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":4,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":5,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":5,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":5,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":6,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":6,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":6,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":7,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":7,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":7,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":8,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":8,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":8,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":9,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":9,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":2,"deadline":9,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":3,"deadline":3,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":3,"deadline":3,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":3,"deadline":3,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":3,"deadline":4,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":3,"deadline":4,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":3,"deadline":4,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":3,"deadline":5,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":3,"deadline":5,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":3,"deadline":5,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":3,"deadline":6,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":3,"deadline":6,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":3,"deadline":6,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":3,"deadline":7,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":3,"deadline":7,"depth":2,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":3,"deadline":7,"depth":3,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":3,"deadline":8,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":3,"deadline":8,"depth":2,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":3,"deadline":8,"depth":3,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":3,"deadline":9,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":3,"deadline":9,"depth":2,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":3,"deadline":9,"depth":3,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":4,"deadline":3,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":4,"deadline":3,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":4,"deadline":3,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":4,"deadline":4,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":4,"deadline":4,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":4,"deadline":4,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":4,"deadline":5,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":4,"deadline":5,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":4,"deadline":5,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":4,"deadline":6,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":4,"deadline":6,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":4,"deadline":6,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":4,"deadline":7,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":4,"deadline":7,"depth":2,"best":6,"witness":[0,1,0],"feasible":2,"ties":1},{"budget":4,"deadline":7,"depth":3,"best":6,"witness":[0,1,0],"feasible":2,"ties":1},{"budget":4,"deadline":8,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":4,"deadline":8,"depth":2,"best":7,"witness":[0,0,1],"feasible":3,"ties":1},{"budget":4,"deadline":8,"depth":3,"best":7,"witness":[0,0,1],"feasible":3,"ties":1},{"budget":4,"deadline":9,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":4,"deadline":9,"depth":2,"best":7,"witness":[0,0,1],"feasible":3,"ties":1},{"budget":4,"deadline":9,"depth":3,"best":7,"witness":[0,0,1],"feasible":3,"ties":1},{"budget":5,"deadline":3,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":5,"deadline":3,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":5,"deadline":3,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":5,"deadline":4,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":5,"deadline":4,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":5,"deadline":4,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":5,"deadline":5,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":5,"deadline":5,"depth":2,"best":3,"witness":[1,0,0],"feasible":1,"ties":1},{"budget":5,"deadline":5,"depth":3,"best":3,"witness":[1,0,0],"feasible":1,"ties":1},{"budget":5,"deadline":6,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":5,"deadline":6,"depth":2,"best":3,"witness":[1,0,0],"feasible":1,"ties":1},{"budget":5,"deadline":6,"depth":3,"best":5,"witness":[0,0,2],"feasible":2,"ties":1},{"budget":5,"deadline":7,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":5,"deadline":7,"depth":2,"best":6,"witness":[0,1,0],"feasible":3,"ties":1},{"budget":5,"deadline":7,"depth":3,"best":6,"witness":[0,1,0],"feasible":5,"ties":2},{"budget":5,"deadline":8,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":5,"deadline":8,"depth":2,"best":10,"witness":[0,1,1],"feasible":5,"ties":1},{"budget":5,"deadline":8,"depth":3,"best":10,"witness":[0,1,1],"feasible":7,"ties":1},{"budget":5,"deadline":9,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":5,"deadline":9,"depth":2,"best":10,"witness":[0,1,1],"feasible":5,"ties":1},{"budget":5,"deadline":9,"depth":3,"best":10,"witness":[0,1,1],"feasible":7,"ties":1},{"budget":6,"deadline":3,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":6,"deadline":3,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":6,"deadline":3,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":6,"deadline":4,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":6,"deadline":4,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":6,"deadline":4,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":6,"deadline":5,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":6,"deadline":5,"depth":2,"best":6,"witness":[1,1,0],"feasible":2,"ties":1},{"budget":6,"deadline":5,"depth":3,"best":6,"witness":[1,1,0],"feasible":2,"ties":1},{"budget":6,"deadline":6,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":6,"deadline":6,"depth":2,"best":7,"witness":[1,0,1],"feasible":3,"ties":1},{"budget":6,"deadline":6,"depth":3,"best":8,"witness":[0,1,2],"feasible":5,"ties":1},{"budget":6,"deadline":7,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":6,"deadline":7,"depth":2,"best":7,"witness":[1,0,1],"feasible":5,"ties":1},{"budget":6,"deadline":7,"depth":3,"best":9,"witness":[2,1,0],"feasible":10,"ties":1},{"budget":6,"deadline":8,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":6,"deadline":8,"depth":2,"best":10,"witness":[0,1,1],"feasible":7,"ties":1},{"budget":6,"deadline":8,"depth":3,"best":10,"witness":[0,1,1],"feasible":13,"ties":2},{"budget":6,"deadline":9,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":6,"deadline":9,"depth":2,"best":10,"witness":[0,1,1],"feasible":7,"ties":1},{"budget":6,"deadline":9,"depth":3,"best":10,"witness":[0,1,1],"feasible":13,"ties":2},{"budget":7,"deadline":3,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":7,"deadline":3,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":7,"deadline":3,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":7,"deadline":4,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":7,"deadline":4,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":7,"deadline":4,"depth":3,"best":5,"witness":[1,0,2],"feasible":1,"ties":1},{"budget":7,"deadline":5,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":7,"deadline":5,"depth":2,"best":6,"witness":[1,1,0],"feasible":2,"ties":1},{"budget":7,"deadline":5,"depth":3,"best":6,"witness":[1,1,0],"feasible":3,"ties":1},{"budget":7,"deadline":6,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":7,"deadline":6,"depth":2,"best":10,"witness":[1,1,1],"feasible":4,"ties":1},{"budget":7,"deadline":6,"depth":3,"best":10,"witness":[1,1,1],"feasible":8,"ties":1},{"budget":7,"deadline":7,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":7,"deadline":7,"depth":2,"best":10,"witness":[1,1,1],"feasible":6,"ties":1},{"budget":7,"deadline":7,"depth":3,"best":10,"witness":[1,1,1],"feasible":13,"ties":1},{"budget":7,"deadline":8,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":7,"deadline":8,"depth":2,"best":10,"witness":[1,1,1],"feasible":8,"ties":2},{"budget":7,"deadline":8,"depth":3,"best":13,"witness":[2,1,1],"feasible":18,"ties":1},{"budget":7,"deadline":9,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":7,"deadline":9,"depth":2,"best":10,"witness":[1,1,1],"feasible":8,"ties":2},{"budget":7,"deadline":9,"depth":3,"best":13,"witness":[2,1,1],"feasible":18,"ties":1},{"budget":8,"deadline":3,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":8,"deadline":3,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":8,"deadline":3,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":8,"deadline":4,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":8,"deadline":4,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":8,"deadline":4,"depth":3,"best":8,"witness":[1,1,2],"feasible":2,"ties":1},{"budget":8,"deadline":5,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":8,"deadline":5,"depth":2,"best":6,"witness":[1,1,0],"feasible":2,"ties":1},{"budget":8,"deadline":5,"depth":3,"best":8,"witness":[1,2,0],"feasible":5,"ties":2},{"budget":8,"deadline":6,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":8,"deadline":6,"depth":2,"best":10,"witness":[1,1,1],"feasible":4,"ties":1},{"budget":8,"deadline":6,"depth":3,"best":11,"witness":[2,1,2],"feasible":12,"ties":1},{"budget":8,"deadline":7,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":8,"deadline":7,"depth":2,"best":10,"witness":[1,1,1],"feasible":6,"ties":1},{"budget":8,"deadline":7,"depth":3,"best":11,"witness":[2,1,2],"feasible":18,"ties":2},{"budget":8,"deadline":8,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":8,"deadline":8,"depth":2,"best":10,"witness":[1,1,1],"feasible":8,"ties":2},{"budget":8,"deadline":8,"depth":3,"best":13,"witness":[2,1,1],"feasible":23,"ties":1},{"budget":8,"deadline":9,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":8,"deadline":9,"depth":2,"best":10,"witness":[1,1,1],"feasible":8,"ties":2},{"budget":8,"deadline":9,"depth":3,"best":13,"witness":[2,1,1],"feasible":23,"ties":1},{"budget":9,"deadline":3,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":9,"deadline":3,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":9,"deadline":3,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":9,"deadline":4,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":9,"deadline":4,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":9,"deadline":4,"depth":3,"best":8,"witness":[1,1,2],"feasible":2,"ties":1},{"budget":9,"deadline":5,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":9,"deadline":5,"depth":2,"best":6,"witness":[1,1,0],"feasible":2,"ties":1},{"budget":9,"deadline":5,"depth":3,"best":8,"witness":[1,1,2],"feasible":5,"ties":2},{"budget":9,"deadline":6,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":9,"deadline":6,"depth":2,"best":10,"witness":[1,1,1],"feasible":4,"ties":1},{"budget":9,"deadline":6,"depth":3,"best":12,"witness":[1,2,1],"feasible":13,"ties":1},{"budget":9,"deadline":7,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":9,"deadline":7,"depth":2,"best":10,"witness":[1,1,1],"feasible":6,"ties":1},{"budget":9,"deadline":7,"depth":3,"best":12,"witness":[1,2,1],"feasible":19,"ties":1},{"budget":9,"deadline":8,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":9,"deadline":8,"depth":2,"best":10,"witness":[1,1,1],"feasible":8,"ties":2},{"budget":9,"deadline":8,"depth":3,"best":15,"witness":[2,2,1],"feasible":25,"ties":1},{"budget":9,"deadline":9,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":9,"deadline":9,"depth":2,"best":10,"witness":[1,1,1],"feasible":8,"ties":2},{"budget":9,"deadline":9,"depth":3,"best":15,"witness":[2,2,1],"feasible":25,"ties":1},{"budget":10,"deadline":3,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":10,"deadline":3,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":10,"deadline":3,"depth":3,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":10,"deadline":4,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":10,"deadline":4,"depth":2,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":10,"deadline":4,"depth":3,"best":10,"witness":[1,2,2],"feasible":3,"ties":1},{"budget":10,"deadline":5,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":10,"deadline":5,"depth":2,"best":6,"witness":[1,1,0],"feasible":2,"ties":1},{"budget":10,"deadline":5,"depth":3,"best":10,"witness":[1,2,2],"feasible":6,"ties":1},{"budget":10,"deadline":6,"depth":1,"best":null,"witness":null,"feasible":0,"ties":0},{"budget":10,"deadline":6,"depth":2,"best":10,"witness":[1,1,1],"feasible":4,"ties":1},{"budget":10,"deadline":6,"depth":3,"best":13,"witness":[2,2,2],"feasible":15,"ties":1},{"budget":10,"deadline":7,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":10,"deadline":7,"depth":2,"best":10,"witness":[1,1,1],"feasible":6,"ties":1},{"budget":10,"deadline":7,"depth":3,"best":13,"witness":[2,2,2],"feasible":21,"ties":1},{"budget":10,"deadline":8,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":10,"deadline":8,"depth":2,"best":10,"witness":[1,1,1],"feasible":8,"ties":2},{"budget":10,"deadline":8,"depth":3,"best":15,"witness":[2,2,1],"feasible":27,"ties":1},{"budget":10,"deadline":9,"depth":1,"best":3,"witness":[0,0,0],"feasible":1,"ties":1},{"budget":10,"deadline":9,"depth":2,"best":10,"witness":[1,1,1],"feasible":8,"ties":2},{"budget":10,"deadline":9,"depth":3,"best":15,"witness":[2,2,1],"feasible":27,"ties":1}],"menu":[[{"name":"Local train","coins":1,"bells":4,"hearts":1},{"name":"Express train","coins":3,"bells":2,"hearts":1},{"name":"Scenic train","coins":3,"bells":4,"hearts":4}],[{"name":"Rice parcel","coins":1,"bells":1,"hearts":1},{"name":"Plum picnic","coins":2,"bells":1,"hearts":4},{"name":"Star bento","coins":4,"bells":1,"hearts":6}],[{"name":"Garden","coins":1,"bells":2,"hearts":1},{"name":"Observatory","coins":2,"bells":3,"hearts":5},{"name":"Pier","coins":3,"bells":1,"hearts":3}]]}
+    </script>
+    <script type="module" src="ensoku.mjs"></script>
+  </body>
+</html>
