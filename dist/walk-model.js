@@ -232,6 +232,8 @@ const WalkTown = (() => {
     'kagami.html#bridge': 'Does Michi count lanterns or just name the first float?',
     'konpeito.html#shop': 'Will the same executable recipe fill every guest’s tray on a second order?',
     'terakoya.html#house': 'Who proposes a move, checks the ticket, reads the rack or saves the clue?',
+    'fude.html#press-house': 'Which copy of the parade invitation did the guest ask Michi to read?',
+    'fude.html#bench': 'Did the editor return the open draft or did the agent read from disk?',
     'hajimari.html#school': 'Which part knows today’s plum price, and which part can still mix up the bun?',
     'hajimari.html#studio': 'How much of the final reply does a real tool receipt support?',
     'ensoku.html#platform': 'Can Koko afford her favorite picnic and still catch the train?',

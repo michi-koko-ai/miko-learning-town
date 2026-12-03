@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="breakfast-order.css?v=200c" />
     <script type="module" src="bakery-jobs.mjs"></script><script type="module" src="breakfast-order.mjs?v=195"></script>
     <link rel="stylesheet" href="school-brief.css" />
-    <script defer src="school-guides.js?v=200"></script>
+    <script defer src="school-guides.js?v=201"></script>
     <script defer src="school-brief.js?v=142"></script>
     <script defer src="course-ticket.js"></script>
   <script defer src="first-walk-passport.js"></script></head>
@@ -220,6 +220,12 @@
           </ol>
           <p id="preview-turn" role="status">Read plum tray → 2 buns at 2 coins → tell Koko she can afford one.</p>
         </div>
+        <details id="first-source"><summary>What if the tool reads the wrong copy?</summary>
+          <p>Koko writes “meet at Koi Pond” on a parade invitation. The saved file still says Willow Bridge. Both copies have the same file name.</p>
+          <details name="edition-demo"><summary>The archivist asks what was published</summary><p>Read the saved file → Willow Bridge → quote the published invitation.</p></details>
+          <details name="edition-demo"><summary>Koko asks where her open draft sends the lantern makers</summary><p>Read the editor’s buffer → Koi Pond → quote the draft. If the editor offers no reader, ask Koko to share it.</p></details>
+          <p><a href="walk.html#at/fude.html%23press-house">Take this order to Fude Festival Print House →</a></p>
+        </details>
         <details><summary>What makes this an agent?</summary>
           <p>Its goal is to help Koko buy breakfast. A model learns patterns from examples and can suggest a move. The surrounding program gives it instructions, tools and their results. If the bun costs three coins, the next move might be to look for a cheaper one. A receipt or a turn limit ends the job. A price display needs only a lookup. A helper that can find another shop or ask the guest uses each observation to choose its next action. The bakery uses scripted model decisions so you can replay the same orders.</p>
           <p>A model has learned patterns during training. During a turn it uses what you give it, including the tool result. The same application can implement both the harness and the runtime. Here you can point to the code that checks a proposed lookup and the code that keeps Koko’s order for the next turn. <a href="https://huggingface.co/learn/agents-course/en/unit1/what-are-agents">Hugging Face’s first agent lesson</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic’s examples of workflows and agents</a>.</p>

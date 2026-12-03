@@ -1,0 +1,21 @@
+{
+  "example": "Koko asks about her open parade invitation. The archive and easel disagree.",
+  "stages": [
+    {
+      "label": "Negotiate",
+      "detail": "The editor advertises a client file reader in initialize."
+    },
+    {
+      "label": "Request",
+      "detail": "The agent sends fs/read_text_file to the editor for parade.txt."
+    },
+    {
+      "label": "Return",
+      "detail": "The editor’s response carries the same ID in the opposite direction and names Koi Pond."
+    },
+    {
+      "label": "Report",
+      "detail": "An agent message update relays Koi Pond to Koko. A later edit may change the next reading."
+    }
+  ]
+}

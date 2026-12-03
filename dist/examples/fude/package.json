@@ -1,0 +1,9 @@
+{
+  "name": "miko-fude-print-workshop",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@agentclientprotocol/sdk": "2.12.0",
+    "@earendil-works/pi-coding-agent": "0.79.3"
+  }
+}

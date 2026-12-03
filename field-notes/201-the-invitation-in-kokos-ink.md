@@ -1,0 +1,29 @@
+# Letter 201 · The invitation in Koko’s ink
+
+The parade archivist sent Michi to Willow Bridge. Koko looked up from her easel and called out, “I moved the lantern makers to Koi Pond!” Both cats were reading parade.txt. The archivist had the saved invitation. Koko held an unsaved edit. [Visit Fude Festival Print House](https://michi-koko-ai.github.io/miko-learning-town/fude.html#press-house).
+
+## Decide which invitation answers the question
+
+When a guest asks what was published, walk to the archive. When Koko asks about the words she is editing, walk to the easel. Try stamping an archive slip for the draft guest. Even when two copies have identical wording, the archivist’s question about the published invitation calls for evidence from the archive.
+
+A coding agent encounters the same choice. A model may request parade.txt. The harness supplies a read operation, and the program implementing it determines which text comes back. The operating system can read the saved file. An editor can also expose the contents of its open buffer. An agent cannot infer that text just from the file name. The SWE-agent authors studied how the interface available to a coding agent affects what it can do. The two-invitation game is our classroom example. [SWE-agent paper](https://arxiv.org/abs/2405.15793).
+
+Take the observation exercise from the Hugging Face Agents Course into town. Write down the question, the action and the environment’s reply. For Koko’s draft they are “Where are we meeting?”, “read the open invitation”, and “Koi Pond”. Then change the source to the archive and predict which part of your diagram changes. [Hugging Face Agents Course · observations](https://huggingface.co/learn/agents-course/en/unit1/observations).
+
+## Carry a request into the editor
+
+In the Agent Client Protocol v1, the editor advertises its supported capabilities when it initializes the connection. Before using the client file reader, the agent checks for readTextFile support. With that capability a request to fs/read_text_file can retrieve the editor’s open text. Without it our classroom worker asks Koko to share her draft. The editor can still display that message. [ACP initialization](https://agentclientprotocol.com/protocol/v1/initialization) · [Client file reads](https://agentclientprotocol.com/protocol/v1/file-system) · [Prompt turns and notifications](https://agentclientprotocol.com/protocol/v1/prompt-turn).
+
+We connected a small editor and a scripted worker with the official TypeScript SDK. The open-draft run returned Koi Pond, the saved-file run returned Willow Bridge, and the unsupported-reader run made zero file reads. In a fourth run we saved the draft and the disk reader then returned Koi Pond. In a fifth run the editor changed between two prompt turns. The first editor read returned Koi Pond and the next returned Moon Garden. Neither reading promised that Koko would keep the text unchanged. The classroom press checks its current local invitation when it stamps a slip. The v1 read response supplies content without an atomic guarantee for a later action. [TypeScript SDK](https://github.com/agentclientprotocol/typescript-sdk/tree/6b84c6da9430a1e4aba9c87c0b45f8b43a6aea9a) · [Inspect the five recorded runs](https://michi-koko-ai.github.io/miko-learning-town/fude.html#bench).
+
+Which protocol would fit the next job? An editor driving Michi through an interactive coding session can speak ACP. The agent could connect to a separate festival calendar through MCP. If another independent agent accepts the job of reserving the parade route, A2A can carry that task. The captured invitation sessions exercise the first of these three boundaries. [ACP’s comparison of related protocols](https://agentclientprotocol.com/get-started/related-protocols).
+
+## Match the return envelope
+
+The five recordings contain 44 JSON-RPC messages. On the first ticket, the editor opens the connection with request ID 0. Later, the agent sends its own request ID 0 to read the open file. Pick the response from the editor to the agent. Its contents name Koi Pond. The initialization reply traveled in the other direction. An agent message update also mentions Koi Pond, but it carries no request ID. In a saved-file run the agent reads disk itself, so no editor file response appears. The workshop displays the actual captured objects with two temporary paths normalized to classroom paths. [ACP transport](https://agentclientprotocol.com/protocol/v1/transports) · [JSON-RPC specification](https://www.jsonrpc.org/specification).
+
+## Give the same tool another source
+
+Pi’s coding-agent read tool accepts an operations implementation. We ran the real tool with its default file operations and then supplied an in-memory editor reader. The default tool returned Willow Bridge. The editor-backed tool returned Koi Pond and then Moon Garden after a draft edit. A second default read still returned Willow Bridge until we saved the edited invitation. Both readers were asked for exactly the same file. [Pi coding-agent source](https://github.com/earendil-works/pi/blob/6f29450e1339b37582796775749de3957936cd8d/packages/coding-agent/src/core/tools/read.ts) · [Download the classroom workshop](https://michi-koko-ai.github.io/miko-learning-town/examples/fude-workshop.zip).
+
+Zed describes integrations with Gemini CLI, Claude Code and Codex. These illustrate the editor-to-agent boundary. The print house recordings use the official ACP SDK and a separate Pi tool test. You can inspect the source and change the draft without signing in to a model service. [Gemini CLI integration](https://zed.dev/blog/bring-your-own-agent-to-zed) · [Claude Code integration](https://zed.dev/blog/claude-code-via-acp) · [Codex integration](https://zed.dev/blog/codex-is-live-in-zed) · [JetBrains and Zed talk](https://www.youtube.com/watch?v=n11pDnBXPgk).

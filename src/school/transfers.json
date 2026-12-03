@@ -698,5 +698,9 @@
   "hajimari.html": {
     "problem": "A support agent reads the right parcel record but describes the wrong customer or pickup location in its reply.",
     "transfer": "Bind each allowed lookup to its arguments, carry the observation into the next turn and compare each customer-facing claim with that case before answering."
+  },
+  "fude.html": {
+    "problem": "An engineer asks a coding assistant about an unsaved change. A default filesystem read can still see the old text.",
+    "transfer": "Identify the requested edition, check the editor’s read capability, and track the returned observation. If the buffer is unavailable, ask for the text. Refresh evidence after an edit."
   }
 }

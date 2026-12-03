@@ -3465,5 +3465,23 @@
     "problem": "A price-only check accepts a sentence that names the wrong product. Which other claims need evidence?",
     "mechanism": "Compare matched local model recordings, inspect the call and receipt, then configure a checker against seven annotated replies.",
     "example": "With the four-coin plum tray in stock, the bounded model still says the sesame bun costs two coins and is sold out."
+  },
+  "fude.html#press-house": {
+    "name": "Fude Festival Print House",
+    "area": "Fude Festival Print House",
+    "level": 0,
+    "goal": "Choose the source a tool must read to answer the guest’s actual question.",
+    "problem": "Koko’s invitation has the same file name on her desk and in the archive. Why does the parade go to two different places?",
+    "mechanism": "Walk Michi to the archive or the wet-ink easel, collect its reading and check that edition at the press before stamping.",
+    "example": "The saved parade invitation says Willow Bridge. Koko’s open editor draft says Koi Pond. An archivist and a lantern maker need different slips."
+  },
+  "fude.html#bench": {
+    "name": "Festival Editor Workshop",
+    "area": "Fude Festival Print House",
+    "level": 3,
+    "goal": "Trace which reader supplies the evidence in an editor-integrated coding agent.",
+    "problem": "An agent returns a file path and a plausible destination. Did it observe the editor’s open draft or the last save?",
+    "mechanism": "Inspect the SDK recording, match the agent’s file request with the editor’s response, then wire the read policy for five guests.",
+    "example": "In one session both peers send request ID 0. Only the editor-to-agent response to fs/read_text_file returns the unsaved invitation."
   }
 }
