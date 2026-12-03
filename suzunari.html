@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#392a38" />
+    <title>Suzunari Bell Bakery · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="suzunari.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=197"></script>
+    <script defer src="school-brief.js?v=196"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html#at/suzunari.html%23counter">‹ Bakery Lane</a
+        ><a href="pocket-map.html">Study map</a
+        ><a href="#workshop">Harness workshop</a>
+      </nav>
+    </header>
+    <main>
+      <section class="opening">
+        <div class="picture">
+          <img
+            src="assets/suzunari-bakery.webp"
+            width="1200"
+            height="675"
+            alt="Michi holds up an empty tray. Koko finds a loose cord beside the brass bell and a plum bun."
+          />
+        </div>
+        <div class="welcome">
+          <p class="eyebrow">Bakery Lane · Tool observations</p>
+          <h1>Suzunari Bell Bakery</h1>
+          <p class="question">“Is there a plum bun for me?”</p>
+          <p>
+            Koko hears silence. The tray could be empty, or the little bell moth
+            could have unplugged its reader.
+            <strong>Learn when an agent has enough evidence to answer.</strong>
+          </p>
+          <a class="primary" href="#counter">Take the first ticket ↓</a>
+        </div>
+      </section>
+      <section id="counter" class="room" aria-labelledby="game-title">
+        <div class="room-top">
+          <div>
+            <p class="eyebrow">Michi’s bell counter</p>
+            <h2 id="game-title">Follow one order</h2>
+          </div>
+          <div class="chime-collection">
+            <span id="progress">0 / 6 bells</span>
+            <ol id="chimes" aria-label="Bell collection"></ol>
+          </div>
+        </div>
+        <p id="lesson">
+          <strong>Learning goal</strong> · Read a successful observation even
+          when its count is zero.
+        </p>
+        <fieldset disabled id="shift">
+          <legend class="sr">Bakery counter controls</legend>
+          <div class="toolbar">
+            <label
+              >Order
+              <select id="order">
+                <option>Willow tray</option>
+              </select></label
+            ><span id="coupons"></span>
+          </div>
+          <p id="request"></p>
+          <div
+            class="bells"
+            id="bells"
+            aria-label="Ring the three bells in order"
+          >
+            <button data-bell="0">
+              <i aria-hidden="true">1</i>Model proposal</button
+            ><button data-bell="1">
+              <i aria-hidden="true">2</i>Harness check</button
+            ><button data-bell="2">
+              <i aria-hidden="true">3</i>Tool receipt
+            </button>
+          </div>
+          <ol
+            id="slips"
+            class="slips"
+            aria-label="Receipts from this order"
+          ></ol>
+          <section id="sorting" hidden>
+            <h3>Sort the bell moth’s slip</h3>
+            <p id="sort-help">
+              Drag the paper slip to the tray that matches the evidence, or
+              choose a tray directly.
+            </p>
+            <div class="sorting-shelf">
+              <div class="ticket-window">
+                <span class="shop-cat" aria-hidden="true"></span>
+                <button
+                  id="paper-slip"
+                  type="button"
+                  aria-describedby="sort-help"
+                >
+                  <b>Reader’s slip</b><span id="paper-ink"></span>
+                </button>
+                <span class="shop-cat pal" aria-hidden="true"></span>
+              </div>
+              <div class="tray-row">
+                <button data-tag="stocked">
+                  <i aria-hidden="true">1</i>One bun
+                </button>
+                <button data-tag="empty">
+                  <i aria-hidden="true">0</i>Sold out
+                </button>
+                <button data-tag="unknown">
+                  <i aria-hidden="true">?</i>Stock unknown
+                </button>
+              </div>
+            </div>
+          </section>
+          <section id="repair" class="repair" hidden>
+            <h3>Write the next call</h3>
+            <p>
+              The tool register lists <code>readTray(plum)</code>. Use the next
+              coupon to ring it, or let Koko ask the baker.
+            </p>
+            <div class="toolbar">
+              <label
+                >Tool
+                <select id="tool">
+                  <option>readTray</option>
+                  <option>findTray</option>
+                </select></label
+              ><label
+                >Bun argument
+                <select id="bun">
+                  <option>plum</option>
+                  <option>plums</option>
+                </select></label
+              >
+            </div>
+            <div class="actions">
+              <button id="send">Spend a coupon</button
+              ><button id="handoff">Hand the ticket to the baker</button>
+            </div>
+          </section>
+          <p id="note" class="note" role="status">
+            Ring the first bell to reveal the model’s proposal.
+          </p>
+          <div class="actions">
+            <button id="next" hidden>Next ticket →</button
+            ><button id="again" hidden>Replay this ticket</button>
+          </div>
+        </fieldset>
+        <noscript
+          ><p>
+            Michi asks to read the plum tray. The harness admits the call, the
+            reader runs once and returns zero buns. She can say “sold out.” If
+            the reader throws before returning a count, stock is unknown. Use
+            the worked flow below or enable JavaScript to play.
+          </p></noscript
+        >
+      </section>
+      <section class="lesson">
+        <h2>What did the agent actually learn?</h2>
+        <ol class="diagram">
+          <li><b>Propose</b><span>Michi asks to read the plum tray.</span></li>
+          <li>
+            <b>Check</b
+            ><span>The harness checks the tool name and its argument.</span>
+          </li>
+          <li>
+            <b>Observe</b
+            ><span
+              >A working reader returns a count. An outage returns an
+              error.</span
+            >
+          </li>
+          <li>
+            <b>Choose again</b
+            ><span>Zero means sold out. An error leaves stock unknown.</span>
+          </li>
+        </ol>
+        <p>
+          A train assistant has the same problem. A timetable with zero
+          departures can support an answer. A timetable service that timed out
+          leaves a question for another read or the station clerk.
+        </p>
+      </section>
+      <section id="workshop" class="room">
+        <div class="room-top">
+          <div>
+            <p class="eyebrow">Advanced · Harness workshop</p>
+            <h2>Who hears the error?</h2>
+          </div>
+          <span id="commissions">0 / 3 ribbons</span>
+        </div>
+        <p>
+          <strong>Learning goal</strong> · Build a harness that either gives the
+          model a chance to repair its call or lets the host handle the failure.
+          Try the same order on two counters and trace the difference.
+        </p>
+        <fieldset disabled id="rig">
+          <legend class="sr">Harness workshop controls</legend>
+          <div class="toolbar">
+            <label
+              >Harness
+              <select id="mode">
+                <option value="pi">Pi agent-core</option>
+                <option value="default">OpenAI SDK · return tool error</option>
+                <option value="raise">OpenAI SDK · raise tool exception</option>
+              </select></label
+            ><label
+              >Call budget
+              <select id="budget">
+                <option value="1">1 coupon</option>
+                <option value="2">2 coupons</option>
+              </select></label
+            >
+          </div>
+          <label
+            >Practice fault
+            <select id="fault">
+              <option value="offline">Reader offline once</option>
+              <option value="unknown">Unregistered tool</option>
+              <option value="argument">Misspelled argument</option>
+              <option value="empty">Empty tray</option>
+              <option value="normal">Stocked tray</option>
+            </select></label
+          >
+          <button id="trial">Play this trace</button>
+          <div id="trace-out" class="trace" aria-live="polite"></div>
+          <div class="commission">
+            <label
+              >Work order
+              <select id="client"></select
+            ></label>
+            <p id="spec"></p>
+            <button id="test-rig" class="primary">
+              Test my harness on both orders
+            </button>
+            <div id="test-out" aria-live="polite"></div>
+          </div>
+        </fieldset>
+        <details class="code-study">
+          <summary>Find the recovery decision in the code</summary>
+          <p>In the Pi experiment, an error receipt can reach the next model turn. The scripted clerk checks the remaining budget before proposing another call. With one coupon already spent, change the budget from one to two and replay the offline reader.</p>
+          <pre><code>last.isError &amp;&amp; calls.length &lt; budget</code></pre>
+          <p><a href="examples/suzunari/pi-counter.mjs">Read the JavaScript clerk and its registered tool</a></p>
+          <p>In the Python experiment, the function tool’s error handler decides whether a reader exception reaches the clerk. Choose the night baker’s work order and test both settings.</p>
+          <pre><code>options = {"failure_error_function": None} if policy == "raise" else {}
+tool = function_tool(read_tray, name_override="readTray", **options)</code></pre>
+          <p><a href="examples/suzunari/openai_counter.py">Read the Python clerk and runner</a></p>
+        </details>
+        <p class="fine">
+          These are 39 offline runs of Pi agent-core 0.79.3 and OpenAI Agents
+          SDK 0.26.1. Their tools and validation ran locally. A scripted model
+          makes the same proposals on each replay. The call budget belongs to
+          this bakery’s policy.
+        </p>
+      </section>
+      <section class="lesson">
+        <h2>Go from the bakery to the code</h2>
+        <p>
+          Start with the course explanation of an observation. Then read the
+          tool-design article and rewrite “Error 7” as an instruction a clerk
+          could act on.
+          <a
+            href="https://huggingface.co/learn/agents-course/unit1/observations"
+            >Hugging Face Agents Course</a
+          >
+          ·
+          <a href="https://www.anthropic.com/research/writing-tools-for-agents"
+            >Anthropic on tool responses</a
+          > · <a href="https://x.com/AnthropicAI/status/1966236220868247701">Anthropic’s original announcement on X</a>.
+        </p>
+        <p>
+          Find a task with missing information in Apple’s benchmark. Compare its
+          success checks with the two conditions on the night baker’s work
+          order.
+          <a
+            href="https://machinelearning.apple.com/research/toolsandbox-stateful-conversational-llm-benchmark"
+            >ToolSandbox research paper</a
+          >
+          ·
+          <a href="https://www.youtube.com/watch?v=bLYbL3d5MwQ&amp;t=376s"
+            >Google Cloud Tech’s ADK tool-calling lesson</a
+          >.
+        </p>
+        <p>
+          Reproduce the traces or compare the two implementations.
+          <a download href="examples/suzunari-workshop.zip"
+            >Download the workshop</a
+          >
+          ·
+          <a
+            href="https://github.com/earendil-works/pi/blob/f2585c4c824149ed953f7fcda16b34c9d25fb433/packages/agent/src/agent-loop.ts"
+            >Pi agent loop</a
+          >
+          ·
+          <a
+            href="https://openai.github.io/openai-agents-python/tools/#handling-errors-in-function-tools"
+            >OpenAI tool errors</a
+          >
+          · <a href="field-note-197.html">Michi’s field letter</a>.
+        </p>
+        <a href="walk.html#first-agent-parts"
+          >Back to the four parts of an agent</a
+        >
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+    <script id="receipts" type="application/json">
+      {"pi": [{"fault": "normal", "budget": 1, "repair": "readTray(plum)", "turns": 2, "calls": ["readTray(plum)"], "executions": 1, "invocationsAfter": [1], "results": [{"error": false, "text": "{\"stock\":1,\"price\":2}"}], "final": "one bun"}, {"fault": "normal", "budget": 2, "repair": "readTray(plum)", "turns": 2, "calls": ["readTray(plum)"], "executions": 1, "invocationsAfter": [1], "results": [{"error": false, "text": "{\"stock\":1,\"price\":2}"}], "final": "one bun"}, {"fault": "unknown", "budget": 1, "repair": "readTray(plum)", "turns": 2, "calls": ["findTray(plum)"], "executions": 0, "invocationsAfter": [0], "results": [{"error": true, "text": "Tool findTray not found"}], "final": "unknown"}, {"fault": "unknown", "budget": 2, "repair": "readTray(plum)", "turns": 3, "calls": ["findTray(plum)", "readTray(plum)"], "executions": 1, "invocationsAfter": [0, 1], "results": [{"error": true, "text": "Tool findTray not found"}, {"error": false, "text": "{\"stock\":1,\"price\":2}"}], "final": "one bun"}, {"fault": "unknown", "budget": 2, "repair": "readTray(plums)", "turns": 3, "calls": ["findTray(plum)", "readTray(plums)"], "executions": 0, "invocationsAfter": [0, 0], "results": [{"error": true, "text": "Tool findTray not found"}, {"error": true, "text": "Validation failed for tool \"readTray\":\n  - bun: must be equal to one of the allowed values\n\nReceived arguments:\n{\n  \"bun\": \"plums\"\n}"}], "final": "unknown"}, {"fault": "unknown", "budget": 2, "repair": "findTray(plum)", "turns": 3, "calls": ["findTray(plum)", "findTray(plum)"], "executions": 0, "invocationsAfter": [0, 0], "results": [{"error": true, "text": "Tool findTray not found"}, {"error": true, "text": "Tool findTray not found"}], "final": "unknown"}, {"fault": "unknown", "budget": 2, "repair": "findTray(plums)", "turns": 3, "calls": ["findTray(plum)", "findTray(plums)"], "executions": 0, "invocationsAfter": [0, 0], "results": [{"error": true, "text": "Tool findTray not found"}, {"error": true, "text": "Tool findTray not found"}], "final": "unknown"}, {"fault": "argument", "budget": 1, "repair": "readTray(plum)", "turns": 2, "calls": ["readTray(plums)"], "executions": 0, "invocationsAfter": [0], "results": [{"error": true, "text": "Validation failed for tool \"readTray\":\n  - bun: must be equal to one of the allowed values\n\nReceived arguments:\n{\n  \"bun\": \"plums\"\n}"}], "final": "unknown"}, {"fault": "argument", "budget": 2, "repair": "readTray(plum)", "turns": 3, "calls": ["readTray(plums)", "readTray(plum)"], "executions": 1, "invocationsAfter": [0, 1], "results": [{"error": true, "text": "Validation failed for tool \"readTray\":\n  - bun: must be equal to one of the allowed values\n\nReceived arguments:\n{\n  \"bun\": \"plums\"\n}"}, {"error": false, "text": "{\"stock\":1,\"price\":2}"}], "final": "one bun"}, {"fault": "argument", "budget": 2, "repair": "readTray(plums)", "turns": 3, "calls": ["readTray(plums)", "readTray(plums)"], "executions": 0, "invocationsAfter": [0, 0], "results": [{"error": true, "text": "Validation failed for tool \"readTray\":\n  - bun: must be equal to one of the allowed values\n\nReceived arguments:\n{\n  \"bun\": \"plums\"\n}"}, {"error": true, "text": "Validation failed for tool \"readTray\":\n  - bun: must be equal to one of the allowed values\n\nReceived arguments:\n{\n  \"bun\": \"plums\"\n}"}], "final": "unknown"}, {"fault": "argument", "budget": 2, "repair": "findTray(plum)", "turns": 3, "calls": ["readTray(plums)", "findTray(plum)"], "executions": 0, "invocationsAfter": [0, 0], "results": [{"error": true, "text": "Validation failed for tool \"readTray\":\n  - bun: must be equal to one of the allowed values\n\nReceived arguments:\n{\n  \"bun\": \"plums\"\n}"}, {"error": true, "text": "Tool findTray not found"}], "final": "unknown"}, {"fault": "argument", "budget": 2, "repair": "findTray(plums)", "turns": 3, "calls": ["readTray(plums)", "findTray(plums)"], "executions": 0, "invocationsAfter": [0, 0], "results": [{"error": true, "text": "Validation failed for tool \"readTray\":\n  - bun: must be equal to one of the allowed values\n\nReceived arguments:\n{\n  \"bun\": \"plums\"\n}"}, {"error": true, "text": "Tool findTray not found"}], "final": "unknown"}, {"fault": "offline", "budget": 1, "repair": "readTray(plum)", "turns": 2, "calls": ["readTray(plum)"], "executions": 1, "invocationsAfter": [1], "results": [{"error": true, "text": "Reader offline. Retry the same read once."}], "final": "unknown"}, {"fault": "offline", "budget": 2, "repair": "readTray(plum)", "turns": 3, "calls": ["readTray(plum)", "readTray(plum)"], "executions": 2, "invocationsAfter": [1, 2], "results": [{"error": true, "text": "Reader offline. Retry the same read once."}, {"error": false, "text": "{\"stock\":1,\"price\":2}"}], "final": "one bun"}, {"fault": "offline", "budget": 2, "repair": "readTray(plums)", "turns": 3, "calls": ["readTray(plum)", "readTray(plums)"], "executions": 1, "invocationsAfter": [1, 1], "results": [{"error": true, "text": "Reader offline. Retry the same read once."}, {"error": true, "text": "Validation failed for tool \"readTray\":\n  - bun: must be equal to one of the allowed values\n\nReceived arguments:\n{\n  \"bun\": \"plums\"\n}"}], "final": "unknown"}, {"fault": "offline", "budget": 2, "repair": "findTray(plum)", "turns": 3, "calls": ["readTray(plum)", "findTray(plum)"], "executions": 1, "invocationsAfter": [1, 1], "results": [{"error": true, "text": "Reader offline. Retry the same read once."}, {"error": true, "text": "Tool findTray not found"}], "final": "unknown"}, {"fault": "offline", "budget": 2, "repair": "findTray(plums)", "turns": 3, "calls": ["readTray(plum)", "findTray(plums)"], "executions": 1, "invocationsAfter": [1, 1], "results": [{"error": true, "text": "Reader offline. Retry the same read once."}, {"error": true, "text": "Tool findTray not found"}], "final": "unknown"}, {"fault": "empty", "budget": 1, "repair": "readTray(plum)", "turns": 2, "calls": ["readTray(plum)"], "executions": 1, "invocationsAfter": [1], "results": [{"error": false, "text": "{\"stock\":0,\"price\":2}"}], "final": "sold out"}, {"fault": "empty", "budget": 2, "repair": "readTray(plum)", "turns": 2, "calls": ["readTray(plum)"], "executions": 1, "invocationsAfter": [1], "results": [{"error": false, "text": "{\"stock\":0,\"price\":2}"}], "final": "sold out"}], "openai": [{"fault": "normal", "budget": 1, "policy": "default", "turns": 2, "calls": ["readTray(plum)"], "executions": 1, "results": [{"error": false, "text": "{\"stock\": 1, \"price\": 2}"}], "final": "one bun", "stopped": null}, {"fault": "normal", "budget": 2, "policy": "default", "turns": 2, "calls": ["readTray(plum)"], "executions": 1, "results": [{"error": false, "text": "{\"stock\": 1, \"price\": 2}"}], "final": "one bun", "stopped": null}, {"fault": "unknown", "budget": 1, "policy": "default", "turns": 1, "calls": ["findTray(plum)"], "executions": 0, "results": [], "final": "run stopped", "stopped": {"name": "ModelBehaviorError", "text": "Tool findTray not found in agent Michi"}}, {"fault": "unknown", "budget": 2, "policy": "default", "turns": 1, "calls": ["findTray(plum)"], "executions": 0, "results": [], "final": "run stopped", "stopped": {"name": "ModelBehaviorError", "text": "Tool findTray not found in agent Michi"}}, {"fault": "argument", "budget": 1, "policy": "default", "turns": 2, "calls": ["readTray(plums)"], "executions": 0, "results": [{"error": true, "text": "An error occurred while running the tool."}], "final": "unknown", "stopped": null}, {"fault": "argument", "budget": 2, "policy": "default", "turns": 3, "calls": ["readTray(plums)", "readTray(plum)"], "executions": 1, "results": [{"error": true, "text": "An error occurred while running the tool."}, {"error": false, "text": "{\"stock\": 1, \"price\": 2}"}], "final": "one bun", "stopped": null}, {"fault": "offline", "budget": 1, "policy": "default", "turns": 2, "calls": ["readTray(plum)"], "executions": 1, "results": [{"error": true, "text": "An error occurred while running the tool."}], "final": "unknown", "stopped": null}, {"fault": "offline", "budget": 2, "policy": "default", "turns": 3, "calls": ["readTray(plum)", "readTray(plum)"], "executions": 2, "results": [{"error": true, "text": "An error occurred while running the tool."}, {"error": false, "text": "{\"stock\": 1, \"price\": 2}"}], "final": "one bun", "stopped": null}, {"fault": "empty", "budget": 1, "policy": "default", "turns": 2, "calls": ["readTray(plum)"], "executions": 1, "results": [{"error": false, "text": "{\"stock\": 0, \"price\": 2}"}], "final": "sold out", "stopped": null}, {"fault": "empty", "budget": 2, "policy": "default", "turns": 2, "calls": ["readTray(plum)"], "executions": 1, "results": [{"error": false, "text": "{\"stock\": 0, \"price\": 2}"}], "final": "sold out", "stopped": null}, {"fault": "normal", "budget": 1, "policy": "raise", "turns": 2, "calls": ["readTray(plum)"], "executions": 1, "results": [{"error": false, "text": "{\"stock\": 1, \"price\": 2}"}], "final": "one bun", "stopped": null}, {"fault": "normal", "budget": 2, "policy": "raise", "turns": 2, "calls": ["readTray(plum)"], "executions": 1, "results": [{"error": false, "text": "{\"stock\": 1, \"price\": 2}"}], "final": "one bun", "stopped": null}, {"fault": "unknown", "budget": 1, "policy": "raise", "turns": 1, "calls": ["findTray(plum)"], "executions": 0, "results": [], "final": "run stopped", "stopped": {"name": "ModelBehaviorError", "text": "Tool findTray not found in agent Michi"}}, {"fault": "unknown", "budget": 2, "policy": "raise", "turns": 1, "calls": ["findTray(plum)"], "executions": 0, "results": [], "final": "run stopped", "stopped": {"name": "ModelBehaviorError", "text": "Tool findTray not found in agent Michi"}}, {"fault": "argument", "budget": 1, "policy": "raise", "turns": 1, "calls": ["readTray(plums)"], "executions": 0, "results": [], "final": "run stopped", "stopped": {"name": "ModelBehaviorError", "text": "Invalid JSON input for tool readTray"}}, {"fault": "argument", "budget": 2, "policy": "raise", "turns": 1, "calls": ["readTray(plums)"], "executions": 0, "results": [], "final": "run stopped", "stopped": {"name": "ModelBehaviorError", "text": "Invalid JSON input for tool readTray"}}, {"fault": "offline", "budget": 1, "policy": "raise", "turns": 1, "calls": ["readTray(plum)"], "executions": 1, "results": [], "final": "run stopped", "stopped": {"name": "UserError", "text": "Error running tool readTray: Reader offline. Retry the same read once."}}, {"fault": "offline", "budget": 2, "policy": "raise", "turns": 1, "calls": ["readTray(plum)"], "executions": 1, "results": [], "final": "run stopped", "stopped": {"name": "UserError", "text": "Error running tool readTray: Reader offline. Retry the same read once."}}, {"fault": "empty", "budget": 1, "policy": "raise", "turns": 2, "calls": ["readTray(plum)"], "executions": 1, "results": [{"error": false, "text": "{\"stock\": 0, \"price\": 2}"}], "final": "sold out", "stopped": null}, {"fault": "empty", "budget": 2, "policy": "raise", "turns": 2, "calls": ["readTray(plum)"], "executions": 1, "results": [{"error": false, "text": "{\"stock\": 0, \"price\": 2}"}], "final": "sold out", "stopped": null}]}
+    </script>
+    <script type="module" src="suzunari.mjs"></script>
+  </body>
+</html>
