@@ -63,8 +63,12 @@ async function play(browser, phone) {
     await press(p.locator("#lane-study summary"));
     const levels = p.locator("#lane-study li");
     assert.equal(await levels.count(), 4);
-    for (let i = 0; i < 4; i++)
-      assert.equal(await levels.nth(i).locator("a").count(), 2);
+    const practices = ["first-turn.html#register", "starlit.html#booth", "relay.html#race", "moonvault.html#door"];
+    for (const [i, practice] of practices.entries()) {
+      const level = levels.nth(i);
+      assert.equal(await level.locator('a[href="' + practice + '"]').count(), 1);
+      assert.ok(await level.locator('a[href^="https://"]').count() >= 1);
+    }
     await shot("first-journey", "#lane-study");
     await press(p.locator("#lane-study summary"));
     if (phone) {

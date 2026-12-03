@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Suimon Firefly Locks · Miko Learning Town</title>
+    <meta name="theme-color" content="#143a42" />
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="suimon.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=202"></script>
+    <script defer src="school-brief.js?v=196"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Town navigation">
+        <a href="walk.html#at/suimon.html%23locks">‹ Back to town</a
+        ><a href="pocket-map.html#expert">Study path</a
+        ><a href="#observatory">Model lab ↓</a>
+      </nav>
+    </header>
+    <main>
+      <section id="locks" aria-labelledby="lock-title">
+        <p class="kicker">Firefly Canal · Model foundations</p>
+        <h1 id="lock-title">Suimon Firefly Locks</h1>
+        <p class="lead">
+          “The boat needs a blue light,” says Koko. “Can your model find one in
+          the clues it already has?”
+        </p>
+        <div
+          class="scene"
+          id="waterside"
+          tabindex="0"
+          aria-label="Three terraces. Use the left and right arrows to visit an unlocked terrace."
+        >
+          <img
+            class="backdrop"
+            src="assets/suimon-locks.webp"
+            width="1200"
+            height="800"
+            alt="Lanterns light a wooden dock. Two turquoise waterwheels lead up stone stairs to a moonlit bridge."
+          />
+          <span
+            class="sprite koko"
+            role="img"
+            aria-label="Koko at the dock"
+          ></span>
+          <span
+            class="sprite michi"
+            id="michi"
+            role="img"
+            aria-label="Michi at the dock"
+          ></span>
+          <span id="moon-moth" aria-hidden="true">🦋</span>
+          <div class="fireflies" aria-hidden="true">✧　·　✦</div>
+          <div class="map-name" id="location">Lantern dock</div>
+        </div>
+        <nav class="stops" aria-label="Walk the terraces">
+          <button data-floor="0" aria-current="step">1 · Lantern dock</button
+          ><button data-floor="1" disabled>2 · Waterwheels</button
+          ><button data-floor="2" disabled>3 · Moon gate</button>
+        </nav>
+        <p id="seals" class="seals" aria-live="polite">
+          Light the three terraces to earn the firefly charm.
+        </p>
+        <article id="order" class="card">
+          <p class="kicker" id="grade">First terrace · Attention</p>
+          <h2 id="task" tabindex="-1">Load Michi’s lantern boat</h2>
+          <p id="purpose">
+            Learn how a model weighs stored clues. Two jars hold colors. The
+            query tells you how much to draw from each jar.
+          </p>
+          <div id="board">
+            <p>
+              For example, three scoops from an amber jar and one from a blue
+              jar yield three amber lights and one blue light.
+            </p>
+          </div>
+          <div id="actions"></div>
+          <p class="feedback" id="feedback" role="status"></p>
+          <noscript
+            >Turn on JavaScript to move the boats and collect seals. The worked
+            example above and the research letter below are also readable on
+            their own.</noscript
+          >
+        </article>
+      </section>
+      <section id="observatory" class="lab" aria-labelledby="lab-heading">
+        <p class="kicker">Expert workshop · Measured model internals</p>
+        <h2 id="lab-heading" tabindex="-1">
+          Look inside one real attention layer
+        </h2>
+        <p>
+          Four query heads read one shared key/value head in FunctionGemma. Pick
+          a token, then change the query head. Which earlier token receives the
+          largest share?
+        </p>
+        <div id="capture">
+          <button id="load" type="button">Open the recorded layer</button>
+        </div>
+        <details>
+          <summary>What did we measure?</summary>
+          <p>
+            We ran three short prompts through the first attention layer of the
+            four-bit FunctionGemma 270M checkpoint in MLX. The charts replay a
+            float32 softmax computed from the recorded experiment’s projected
+            queries and keys. Each bar is a mixing weight at this layer. Later
+            layers and the output projection also contribute to the model’s
+            answer.
+          </p>
+          <p>
+            We repeated the same trained keys and values four times and compared
+            the result with the native shared computation. The table shows
+            active bfloat16 key and value storage for one layer. Serving
+            latency, allocator overhead and total GPU memory require their own
+            measurements.
+          </p>
+          <p>
+            <a href="examples/suimon-workshop.zip" download
+              >Download the experiment, inputs and recordings</a
+            >
+          </p>
+        </details>
+      </section>
+      <section class="shelf">
+        <h2>Study with the cats</h2>
+        <p>
+          <b>Start here.</b> Follow Koko’s breakfast order to see where a
+          model’s proposal becomes a tool call. The harness checks the call, the
+          tool reads the live tray, and the runtime carries the reply into the
+          next model turn.
+          <a href="breakfast-order.html?study=route-01#counter"
+            >Build the breakfast agent</a
+          >.
+        </p>
+        <p>
+          <b>Read, then try.</b> In the Transformer course, study which tokens a
+          decoder can see. Compare your moon gate with the diagram for two new
+          queries and five keys.
+          <a href="https://huggingface.co/learn/llm-course/en/chapter1/6"
+            >Hugging Face LLM Course</a
+          >
+          ·
+          <a
+            href="https://github.com/Dao-AILab/flash-attention#21-change-behavior-of-causal-flag"
+            >FlashAttention alignment example</a
+          >.
+        </p>
+        <p>
+          <b>Go further.</b> Find which dimensions the authors share and what
+          they measure about quality and speed.
+          <a href="https://aclanthology.org/2023.emnlp-main.298/"
+            >Grouped-query attention paper</a
+          >
+          ·
+          <a href="https://arxiv.org/abs/1911.02150"
+            >Multi-query attention paper</a
+          >
+          ·
+          <a href="https://www.youtube.com/watch?v=fcgPYo3OtV0"
+            >Stanford CS336 inference lecture</a
+          >
+          ·
+          <a href="field-note-202.html"
+            >Letter 202 · The blue light Koko couldn’t find</a
+          >.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="suimon.mjs"></script>
+  </body>
+</html>

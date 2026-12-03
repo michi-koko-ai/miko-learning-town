@@ -2,6 +2,8 @@
 
 **New to agents?** [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Build a helper for Koko’s two-coin breakfast and follow its model, harness, tool and runtime through one decision. The [13-unit study path](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) gives each skill a problem, a practice game and a graduation check.
 
+[Visit Suimon Firefly Locks](https://michi-koko-ai.github.io/miko-learning-town/suimon.html#locks). Mix two lantern clues, fetch a missing observation, and carry four query heads through a three-terrace dungeon. [Episode 202 and the real model experiment](field-notes/202-the-blue-light-koko-couldnt-find.md).
+
 [Visit Fude Festival Print House](https://michi-koko-ai.github.io/miko-learning-town/fude.html#press-house). Help Koko send the lantern parade to the right place, then compare an editor’s open buffer with a saved file using real ACP and Pi tool recordings. [Episode 201 and workshop sources](field-notes/201-the-invitation-in-kokos-ink.md).
 
 [Climb Hajimari Lantern School](https://michi-koko-ai.github.io/miko-learning-town/hajimari.html#school). Follow a real model’s plum-tray call and catch the wrong bun in its final answer. The first bakery lesson also lets you [try three helpers on the same question](https://michi-koko-ai.github.io/miko-learning-town/breakfast-order.html#three-helpers). [Episode 200 and the recordings](field-notes/200-the-lantern-that-said-sesame.md).

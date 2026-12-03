@@ -3483,5 +3483,23 @@
     "problem": "An agent returns a file path and a plausible destination. Did it observe the editor’s open draft or the last save?",
     "mechanism": "Inspect the SDK recording, match the agent’s file request with the editor’s response, then wire the read policy for five guests.",
     "example": "In one session both peers send request ID 0. Only the editor-to-agent response to fs/read_text_file returns the unsaved invitation."
+  },
+  "suimon.html#locks": {
+    "name": "Suimon Firefly Locks",
+    "area": "Suimon Firefly Locks",
+    "level": 0,
+    "goal": "Predict which clues a model can combine and when its agent needs a live observation.",
+    "problem": "Koko asks for blue, but both stored lantern jars are amber. What action could supply a new color?",
+    "mechanism": "Load three boats using the query weights, call the keeper, then climb the waterwheels and open a causal gate.",
+    "example": "Three quarters of an amber jar and one quarter of a blue jar put three amber lights and one blue light on a four-light boat."
+  },
+  "suimon.html#observatory": {
+    "name": "Firefly Model Observatory",
+    "area": "Suimon Firefly Locks",
+    "level": 3,
+    "goal": "Trace distinct query heads through one shared KV head and predict the active storage and causal limits.",
+    "problem": "Four heads read one prompt. Which tensors need four copies, and which earlier positions can each new token see?",
+    "mechanism": "Vary the prompt, token and query head in a measured FunctionGemma layer. Predict a new case to earn the keeper’s lens.",
+    "example": "For 11 tokens, one shared bfloat16 KV head of width 256 uses 11,264 active bytes. Four literal copies occupy 45,056 bytes."
   }
 }

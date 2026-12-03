@@ -1,0 +1,21 @@
+{
+  "example": "Koko needs blue, yet both lantern jars contain amber.",
+  "stages": [
+    {
+      "label": "Query",
+      "detail": "Koko’s query puts a quarter of its weight on the first clue and three quarters on the second."
+    },
+    {
+      "label": "Mix",
+      "detail": "If both values are amber, all four lights are amber."
+    },
+    {
+      "label": "Observe",
+      "detail": "The harness runs a dock lookup. The keeper returns a fresh blue value."
+    },
+    {
+      "label": "Mix again",
+      "detail": "With amber in the first jar and blue in the second, the same query produces one amber and three blue lights."
+    }
+  ]
+}

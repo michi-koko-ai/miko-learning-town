@@ -3839,6 +3839,24 @@
       "type": "protocol documentation",
       "url": "https://agentclientprotocol.com/get-started/related-protocols",
       "learn": "Identify the interactive editor session, tool-service boundary and independent agent handoff in one project."
+    },
+    "suimon_weights": {
+      "title": "Hugging Face LLM Course · Transformer architectures",
+      "type": "course",
+      "url": "https://huggingface.co/learn/llm-course/en/chapter1/6",
+      "learn": "Distinguish the causal reach of a decoder from the broader reach of an encoder."
+    },
+    "suimon_gqa": {
+      "title": "Ainslie et al. · Grouped-query attention",
+      "type": "paper",
+      "url": "https://aclanthology.org/2023.emnlp-main.298/",
+      "learn": "Trace multiple learned query heads to a smaller set of shared key/value heads."
+    },
+    "suimon_talk": {
+      "title": "Stanford CS336 · Inference lecture",
+      "type": "talk",
+      "url": "https://www.youtube.com/watch?v=fcgPYo3OtV0",
+      "learn": "Relate cache capacity to inference costs and distinguish tensor size from time measurements."
     }
   },
   "units": [
@@ -3953,7 +3971,8 @@
         "ensoku_cs188",
         "ensoku_travel",
         "haji_course",
-        "haji_video"
+        "haji_video",
+        "suimon_weights"
       ],
       "labs": [
         {
@@ -4105,6 +4124,11 @@
         {
           "url": "hajimari.html#school",
           "title": "Carry a real model proposal through the four lantern floors"
+        },
+        {
+          "url": "suimon.html#locks",
+          "title": "Mix two lantern clues and fetch a missing one",
+          "primary": true
         }
       ],
       "reading": {
@@ -4169,6 +4193,10 @@
           {
             "url": "hajimari.html#school",
             "title": "Carry a real model proposal through the four lantern floors"
+          },
+          {
+            "url": "suimon.html#locks",
+            "title": "Mix two lantern clues and fetch a missing one"
           }
         ]
       }
@@ -6521,7 +6549,9 @@
         "irodori_paper",
         "irodori_course",
         "irodori_article",
-        "irodori_api"
+        "irodori_api",
+        "suimon_gqa",
+        "suimon_talk"
       ],
       "reading": {
         "source": "pagedattention",
@@ -6576,6 +6606,11 @@
           "url": "irodori.html#orders",
           "title": "Test the cost of an image search at the evening desk",
           "primary": false
+        },
+        {
+          "url": "suimon.html#observatory",
+          "title": "Measure four query heads sharing one KV store",
+          "primary": true
         }
       ],
       "electives": [
@@ -6630,6 +6665,10 @@
           {
             "url": "irodori.html#orders",
             "title": "Test the cost of an image search at the evening desk"
+          },
+          {
+            "url": "suimon.html#observatory",
+            "title": "Measure four query heads sharing one KV store"
           }
         ]
       }

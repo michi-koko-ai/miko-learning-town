@@ -702,5 +702,9 @@
   "fude.html": {
     "problem": "An engineer asks a coding assistant about an unsaved change. A default filesystem read can still see the old text.",
     "transfer": "Identify the requested edition, check the editor’s read capability, and track the returned observation. If the buffer is unavailable, ask for the text. Refresh evidence after an edit."
+  },
+  "suimon.html": {
+    "problem": "A support model can mix the tracking details already in its context. The current parcel position still requires a lookup.",
+    "transfer": "Trace the model’s available inputs before asking for a new observation. When serving long runs, count shared K/V tensors and align each appended token with its full sequence position."
   }
 }
