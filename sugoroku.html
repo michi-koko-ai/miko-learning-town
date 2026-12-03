@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#29443e" />
+    <title>Sugoroku Delivery Courtyard · Miko Learning Town</title>
+    <link rel="icon" href="assets/paw.png" />
+    <link rel="stylesheet" href="sugoroku.css" />
+    <link rel="stylesheet" href="school-brief.css" />
+    <script defer src="school-guides.js?v=198"></script>
+    <script defer src="school-brief.js?v=196"></script>
+    <script defer src="course-ticket.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="walk.html#at/sugoroku.html%23yard">‹ Bakery Lane</a
+        ><a href="pocket-map.html">Study map</a><a href="#dojo">Courier dojo</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="art">
+          <img
+            src="assets/sugoroku-courtyard.webp"
+            width="1280"
+            height="720"
+            alt="Outside a blue pottery cottage, Michi checks a delivery ticket while Koko draws their journey for a frog postmaster."
+          />
+        </div>
+        <div>
+          <p class="kicker">Town post · Hindsight experience replay</p>
+          <h1>Sugoroku Delivery Courtyard</h1>
+          <h2>Can a missed delivery teach a route?</h2>
+          <p>
+            <strong
+              >You’ll learn how an agent can practice from a trip it already
+              took.</strong
+            >
+            Lead Michi through the village, keep the guest’s receipt, and give
+            Koko a practice copy with a goal Michi reached.
+          </p>
+          <a class="primary" href="#yard">Pick up the frog’s ticket ↓</a>
+        </div>
+      </section>
+      <section id="yard" class="panel">
+        <div class="bar">
+          <div>
+            <p class="kicker">Michi’s delivery school</p>
+            <h2 id="title">The frog’s short ticket</h2>
+          </div>
+          <span id="medals">0 / 3 charms</span>
+        </div>
+        <p>
+          <strong>Learning goal</strong> ·
+          <span id="skill"
+            >Keep the original delivery score when you reuse a missed
+            trip.</span
+          >
+        </p>
+        <fieldset id="play" disabled>
+          <legend class="sr">Walk a delivery and score its replay</legend>
+          <div class="bar">
+            <label
+              >Order
+              <select id="order">
+                <option>The frog’s short ticket</option>
+              </select></label
+            ><span id="moves"></span>
+          </div>
+          <p id="guide"></p>
+          <div class="play-grid">
+            <div>
+              <div
+                id="map"
+                class="board"
+                tabindex="0"
+                role="group"
+                aria-label="Delivery courtyard. Use arrow keys or WASD, tap an adjacent square or use the direction buttons."
+              ></div>
+              <div id="dpad" class="pad">
+                <button data-a="0">↑ North</button
+                ><button data-a="1">→ East</button
+                ><button data-a="2">↓ South</button
+                ><button data-a="3">← West</button>
+              </div>
+              <p class="fine">
+                The calico is Michi. The guest’s destination has a gold flag.
+                Each direction costs one move, even if a hedge blocks the way.
+              </p>
+            </div>
+            <div class="ticket">
+              <p class="kicker">Guest’s original ticket</p>
+              <h3 id="address">Hillside shrine</h3>
+              <p id="location" aria-live="polite"></p>
+              <ol id="trail" aria-label="Recorded moves"></ol>
+              <p id="sealed" class="saved" hidden></p>
+              <button id="restart" type="button">Walk this order again</button>
+            </div>
+          </div>
+          <section id="check-receipt" class="desk" hidden>
+            <h3>File the guest’s receipt</h3>
+            <p>
+              Compare the promised address with Michi’s route. What should Koko
+              record?
+            </p>
+            <div class="actions">
+              <button data-outcome="1">Delivered</button
+              ><button data-outcome="0">Missed delivery</button>
+            </div>
+          </section>
+          <section id="copy" class="desk" hidden>
+            <p class="kicker">Koko’s practice notebook</p>
+            <h3>Give a recorded move another goal</h3>
+            <p id="instruction"></p>
+            <div class="selectors">
+              <label
+                >Recorded move
+                <select id="move-index"></select></label
+              ><label
+                >Practice destination
+                <select id="practice-goal"></select
+              ></label>
+            </div>
+            <p id="move-info"></p>
+            <p>
+              <strong
+                >What reward does this move earn for the practice goal?</strong
+              >
+            </p>
+            <div class="actions">
+              <button data-score="0">0 · Still travelling</button
+              ><button data-score="1">1 · Reached it</button>
+            </div>
+          </section>
+          <section id="apprentice" class="desk" hidden>
+            <h3>Teach the apprentice with your footsteps</h3>
+            <p>
+              Both notebooks start blank. One trains on your original station
+              order. The other also practices reaching later squares from your
+              walk. Send both apprentices from the blue cottage to the red
+              mailbox.
+            </p>
+            <button id="train">
+              Train both notebooks and send the couriers
+            </button>
+            <div id="personal-results" aria-live="polite"></div>
+          </section>
+          <p id="note" class="note" role="status">
+            Read the ticket and walk the route.
+          </p>
+          <div class="actions">
+            <button id="next" class="primary" hidden>
+              Take the next ticket →</button
+            ><a id="postcard" download="michi-courtyard-trip.json" hidden
+              >Download my two tickets</a
+            >
+          </div>
+        </fieldset>
+        <noscript
+          ><p>
+            From the post office, walk south twice to the ink shop. The guest
+            asked for the shrine, so the delivery missed. On a practice copy of
+            move two, choose the ink shop. The move ends there and earns one for
+            that practice goal.
+          </p></noscript
+        >
+      </section>
+      <section class="panel">
+        <h2>One walk, two questions</h2>
+        <ol class="flow">
+          <li><b>Set the goal</b><span>The frog asks for the shrine.</span></li>
+          <li>
+            <b>Observe the trip</b
+            ><span>Two moves take Michi to the ink shop.</span>
+          </li>
+          <li>
+            <b>Score the order</b><span>The shrine delivery earns zero.</span>
+          </li>
+          <li>
+            <b>Practice a copy</b
+            ><span
+              >The last move reaches the ink shop. With that goal it earns
+              one.</span
+            >
+          </li>
+        </ol>
+        <p>
+          An agent that learns to move parcels among bins can reuse a trip to
+          the blue bin as training data for a blue-bin goal. The customer’s
+          order for the red bin still needs work. The reward must be
+          recomputable from what happened, and changing the practice goal must
+          leave the recorded movement possible.
+        </p>
+      </section>
+      <section id="dojo" class="panel">
+        <div class="bar">
+          <div>
+            <p class="kicker">Expert · Goal-conditioned learning</p>
+            <h2>Race the two notebooks</h2>
+          </div>
+          <span id="race-medals">0 / 2 ribbons</span>
+        </div>
+        <p>
+          <strong>Learning goal</strong> · Test whether hindsight replay
+          improves a specific delivery. Both couriers trained on the same
+          original walks with the same number of updates. Koko’s notebook
+          changes the training goal on some replayed moves.
+        </p>
+        <fieldset id="lab" disabled>
+          <legend class="sr">Choose a courier experiment</legend>
+          <div class="selectors">
+            <label
+              >Training walks
+              <select id="episodes">
+                <option>20</option>
+                <option selected>60</option>
+                <option>120</option>
+              </select></label
+            ><label
+              >Training seed
+              <select id="seed"></select></label
+            ><label
+              >Starting square
+              <select id="from"></select></label
+            ><label
+              >Guest’s destination
+              <select id="to"></select
+            ></label>
+          </div>
+          <div
+            id="race-board"
+            class="board small"
+            role="img"
+            aria-label="Two apprentice couriers on the delivery map"
+          ></div>
+          <p class="fine">
+            Michi, the calico, uses original goals. Koko, the charcoal tabby,
+            also practices future goals. Each courier has six moves.
+          </p>
+          <div class="actions">
+            <button id="single">Take one move</button
+            ><button id="all">Run to the bell</button
+            ><button id="reset-race">Rewind</button>
+          </div>
+          <p id="race-status" class="note" role="status"></p>
+          <ol id="race-log" aria-label="Race decisions"></ol>
+          <div class="desk">
+            <h3>Postmaster’s two challenges</h3>
+            <p>
+              Load a route, watch both couriers, then file the result. Both
+              challenges use the same two trained policies.
+            </p>
+            <div class="actions">
+              <button data-race="bakery">Race to the plum bakery</button
+              ><button data-race="station">Race from the stone steps</button>
+            </div>
+            <p id="challenge"></p>
+            <div class="actions">
+              <button data-pick="original">Michi finishes alone</button
+              ><button data-pick="future">Koko finishes alone</button
+              ><button data-pick="both">Both finish</button
+              ><button data-pick="neither">Neither finishes</button>
+            </div>
+            <p id="race-reply" role="status"></p>
+          </div>
+        </fieldset>
+        <h3>How often did each notebook finish?</h3>
+        <p id="stats"></p>
+        <div
+          id="chart"
+          class="chart"
+          aria-label="Completion by training budget"
+        ></div>
+        <details>
+          <summary>How the experiment works</summary>
+          <p>
+            A state is a courtyard square. A goal is the requested destination.
+            The table stores a value for each state, goal and move. A learner
+            updates a value toward the next square’s best value, discounted by
+            0.9. Reaching the goal gives a terminal reward of one. Neither agent
+            receives a distance hint.
+          </p>
+          <p>
+            For each of eight seeds, both learners sample the same transitions
+            and take four updates per recorded move in total. On 75% of replay
+            draws, Koko uses a goal achieved at the end of this move or later in
+            the same episode. The evaluation starts both couriers on each of 236
+            distinct start–goal pairs whose shortest path fits within six moves.
+            Ties choose north, then east, south and west. These results describe
+            this small deterministic town.
+          </p>
+        </details>
+      </section>
+      <section class="panel">
+        <h2>Study the idea outside town</h2>
+        <p>
+          Find the future-goal sampling strategy in the original paper, then
+          follow the worked goal-conditioned update in Stanford’s course.
+          <a href="https://arxiv.org/abs/1707.01495"
+            >Andrychowicz and colleagues · Hindsight Experience Replay</a
+          >
+          ·
+          <a
+            href="https://cs224r.stanford.edu/slides/12_cs224r_mtrl_gcrl_2026.pdf"
+            >Stanford CS224R · Multi-task and goal-conditioned RL</a
+          >.
+        </p>
+        <p>
+          Watch a robotics example and compare the replay buffer’s achieved and
+          desired goals with Michi’s two tickets.
+          <a href="https://openai.com/index/ingredients-for-robotics-research/"
+            >OpenAI’s robotics article and video</a
+          >
+          ·
+          <a
+            href="https://stable-baselines3.readthedocs.io/en/master/modules/her.html"
+            >Stable Baselines3 HER documentation</a
+          >.
+        </p>
+        <p>
+          <a href="examples/sugoroku-workshop.zip" download
+            >Download the trainer and all 48 policies</a
+          >
+          ·
+          <a href="field-note-198.html"
+            >Read the frog postmaster’s field letter</a
+          >
+          ·
+          <a href="walk.html#first-agent-parts">Meet the parts of an agent</a>.
+        </p>
+      </section>
+      <div data-lesson-guide></div>
+    </main>
+    <script id="training" type="application/json">
+      {"map":["....#",".#...","...#.","#...."],"cells":[0,1,2,3,5,7,8,9,10,11,12,14,16,17,18,19],"records":[{"episodes":20,"seed":0,"updates":452,"original":{"wins":21,"eligible":236,"actions":"0000000000000000000000000000000000000000000000000010000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"},"future":{"wins":72,"eligible":236,"actions":"0330000000000000123000000000000000000000000000000010000300000000230030000000000000220230000000000122010300000000000201110000000000002000200000000000000010300000000002000110000000000012000300000000000012003330000000000200103000000000000200030000000000020011"}},{"episodes":20,"seed":1,"updates":460,"original":{"wins":22,"eligible":236,"actions":"0000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000033000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"},"future":{"wins":68,"eligible":236,"actions":"3300000000000000123000000000000011300030000000001110000000000000200010000000000000000330000000000112010000001000000000000000000020002000330000000000020000300000000000000110100000000002000000000000000002003000000000000020123000000002012211230000000200020011"}},{"episodes":20,"seed":2,"updates":456,"original":{"wins":18,"eligible":236,"actions":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000200002001000000000000000000"},"future":{"wins":64,"eligible":236,"actions":"3000000000000000123000000000000011000000000000000110010300000000230030000300000000200000000000000012010000000000000001100000000000002000333000000000000000300000002002000010000000000012000300000000000000002300000000000020120000000000002001230000000000000002"}},{"episodes":20,"seed":3,"updates":404,"original":{"wins":21,"eligible":236,"actions":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030003000000000010000000000000000000000000000000000000000000000002000000000000000000003300000000000000000000000000000000"},"future":{"wins":71,"eligible":236,"actions":"0330000000000000023000000000000001000000000000000010010300000000000000000000000000220130000000000012012300000000000000000000000000002000333000000000020010300000002302301110000000000002000300000000020012302333000000000000123300000000000200030000000000000000"}},{"episodes":20,"seed":4,"updates":460,"original":{"wins":18,"eligible":236,"actions":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001200020000"},"future":{"wins":62,"eligible":236,"actions":"3000000000000000120000000000000001030000000000000010000000000000200000000000000000200330010000000000012000000000000200100000000020002200233000000000000010300000000002001120000000000002000100000000000002303300000000000220120000000000000211030000001200020000"}},{"episodes":20,"seed":5,"updates":460,"original":{"wins":16,"eligible":236,"actions":"0000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"},"future":{"wins":52,"eligible":236,"actions":"3300000000000000120000000000000000030000000000000013000000000000230030000000000000000200000000000000002300000000000000110000001000002000330000000000220010300000012002000010000000000000000000000000000000003330002002000020023000000000000201230000000000020002"}},{"episodes":20,"seed":6,"updates":404,"original":{"wins":25,"eligible":236,"actions":"0000000000000000000000000000000000030000000000000000000000000000000000000000000000000000110000000000000000000000000000000000000020002000000000000000000010000000000000000000000000000000000000000000000000000300000000000000000000000000000200030000000000000000"},"future":{"wins":57,"eligible":236,"actions":"0330000000000000120000000000000000230000000000000011000000000000200000000000000000230000110000000002000000000000000000000000000020002000330000000023020010300300000002001110000000000000000000000000000002202300000000000000120000000000000000030000000000020001"}},{"episodes":20,"seed":7,"updates":452,"original":{"wins":19,"eligible":236,"actions":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000300000000000200100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"},"future":{"wins":65,"eligible":236,"actions":"0000000000000000000000000000000001030000000000000110010000000000000000000000000001200300110010000002010300000000000201110000000000000000230000000000000010300030000002000110103300000012000000000000000002302330000000000230123000000000000001030000000200020012"}},{"episodes":60,"seed":0,"updates":1308,"original":{"wins":48,"eligible":236,"actions":"0000000000000000003300000000103300000000000000000010000300000000000000000000000000200000000000000000010000000000000000000000000000000000033000000000000000000000000000000000000000000000000001100000000000000000012002000020000000000000120011000000000000000000"},"future":{"wins":95,"eligible":236,"actions":"3333000000000000123000000000000001030000000000000011000300000000230010000000000001230330110000300012010300000000001201100000000000002000330000000000200010300300002002000110103000000012000300100000000012203300000002000120123300000000120211030000000000020011"}},{"episodes":60,"seed":1,"updates":1336,"original":{"wins":29,"eligible":236,"actions":"0000000000000000003000000000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000200033000000000000000000000000000000000000000000000000000000000000000200300000000000020000000000000000000000000000000000110"},"future":{"wins":102,"eligible":236,"actions":"3300000000000000103300000000000001330000000000001111010000000000233310000000000000230333000000000112012300000000000001100000000020002200333000002000220010300000000002000110100000000012000100000000000002202330000002000122123300000000000211230000000202221112"}},{"episodes":60,"seed":2,"updates":1348,"original":{"wins":45,"eligible":236,"actions":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000002302031100001001120112000000000000000000000000000000000000100000120233002001000000000200020000"},"future":{"wins":119,"eligible":236,"actions":"3330000000000000103300000000000001030030000000001110010300000000233010000300000001220333010000000022012300000010001201100000001020002000333000002000200010300000002302301110003300120012000100100000000012202300000000000022123300000200002201230000000200020011"}},{"episodes":60,"seed":3,"updates":1244,"original":{"wins":49,"eligible":236,"actions":"0000000000000000000000000000000000030003000000000010000000000000000000000000000000000030000000000000000000000000001200100000000000000000030003000000200010000000000000000000000000000000000000000002021202320333000000000002003300000000000011000000000000000000"},"future":{"wins":121,"eligible":236,"actions":"0330000000000000123300000000000001030033000000001110010300000000230010000000000000220130000000000022012300000000001200100000000020002000333000000002223310300330002202331100003000020012000100100000021212222333000000001220123300000000120211230000000200020011"}},{"episodes":60,"seed":4,"updates":1368,"original":{"wins":38,"eligible":236,"actions":"0333000000000000000000000000000000030000000000000000000000000000230000000000000000000000000000001112000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001200020000"},"future":{"wins":115,"eligible":236,"actions":"0330000000000000103000300000000011030030000000001111000000000000230020000300000000230330000000001122012301000000000001100000000020002200333000002000223013300000002302300110000000000012002301100000000012302330000000000220123000000002120211030000001201220112"}},{"episodes":60,"seed":5,"updates":1336,"original":{"wins":43,"eligible":236,"actions":"0000000000000000003000000000000000030000000000000000000000000000002302330330000001230003000000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002103300000000000000000000000000000000"},"future":{"wins":105,"eligible":236,"actions":"0333000000000000123300000000000011030003000000001111000300000000200012000330000001230300000000000122012300000000000001110000001000002000230003000000200010300330012002000010000000000012000101100000000002203300000002000020123300000000000211230000000200020012"}},{"episodes":60,"seed":6,"updates":1288,"original":{"wins":44,"eligible":236,"actions":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000002000110000000000000000000000000000000000000020002000000000002300200010000000000000000000100000000112000000100000000000000300000000000230100000000000000201030000011200020000"},"future":{"wins":115,"eligible":236,"actions":"0333000000000000103300000000000000030003000000001111000300000000200030000000000011232030110000000022012300000000002301100000000000002000333003000020020010300000000002001110100000000112000100100002023302302300000002000220123300000000022211230000001200020111"}},{"episodes":60,"seed":7,"updates":1352,"original":{"wins":38,"eligible":236,"actions":"0000000000000000100000000000000000000000000000000000000300000000000000000000000011200000000000000000000300000000000200100000000000000000000000000000000000000000002302330000000000000000000000000000000002000000000000000000000000000000000000000000000000000000"},"future":{"wins":112,"eligible":236,"actions":"3330000000000000103301000000000001030000000000000010000300000030200010000330000011200330110000300122012300000000000201110000000020002000233003300000200010300030000002331110103300000012000100102300200012302330000000000220123300000000000211030000001200020011"}},{"episodes":120,"seed":0,"updates":2620,"original":{"wins":75,"eligible":236,"actions":"0300000000000000003300001200103000030033110010001110000300020033000000000000000000200000000000000020010000000000000000000000000000000000000000000000021200320333230020001100000000020012002011100000000000000000002002000020000000000000020011000000000000020000"},"future":{"wins":144,"eligible":236,"actions":"3333000000000000123300300300000011030033010000000111000300000000233010000000000011230333010010300022012300000010001201100000000000002000333000000120220010300333002022301112103300020112002301102000200212323333000002000222123300000002012211030000001200020011"}},{"episodes":120,"seed":1,"updates":2596,"original":{"wins":64,"eligible":236,"actions":"0300000000000000003000000000000000030000000000000000000000000000233300300000000000000033000010000000000300000000000000000000000000020233033000000000000010000000200020001100000000000000000000000000000000200300000000000020000000000000023011000000000002201110"},"future":{"wins":147,"eligible":236,"actions":"3333000000000000123300330000000011030003000000001110010000000000233010300330033001220333000000001112012300001030002201100000000020002200233000002020220010300330112202301110103000220112000300002000223012202330000002000120123000000002012211230000000002221112"}},{"episodes":120,"seed":2,"updates":2748,"original":{"wins":60,"eligible":236,"actions":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000300300002302331100001011222112110000300000200012000000000000000000100000000230002001001112011200020000"},"future":{"wins":144,"eligible":236,"actions":"3330000000000000103000000000000011030000000000000111000300000000233030000330030001220333110000330122012300000010000201100000001023332030233000302000200010300330012302331110003301120112000101100000200012222333000002000122123300002000120211230002021200220111"}},{"episodes":120,"seed":3,"updates":2584,"original":{"wins":76,"eligible":236,"actions":"0012023303300000000000000000000000030003000000001110000000000000000000000000000000000033000000000000000000000000111200100000001000000000030003000000200010000000000002301100000000000000000000100012021202220333012301120002103300000000000011000000000000000000"},"future":{"wins":149,"eligible":236,"actions":"0333020003300000123300000000000011030003000000001110000300000000230010000330000000220333010010000112012301001000111201100000001020002200333003002000223310300330002202331110003300000012000300100000020212222333012302301222123300000002020211230000000200020012"}},{"episodes":120,"seed":4,"updates":2708,"original":{"wins":65,"eligible":236,"actions":"0333000000000000000000000000000011030000000000000000010000000000200000000000000000000000000000000112000000000000112001100000000000000000000000000000000010000300230020001100000000000200002001100000000000000000000000000120000000000000000200030000001200020000"},"future":{"wins":144,"eligible":236,"actions":"0330000000000000103300000100000011030000020010001110010000000000233030000300000011220333110000001112012300000000012201100000000020002000333003000000223010300300212322301110000000000112002101100000200012302300002002300120123000020012012211230000021211220112"}},{"episodes":120,"seed":5,"updates":2716,"original":{"wins":52,"eligible":236,"actions":"0000000000000000003020331100100000030000000000000000000000000000000002000330000001230033000000100120010300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000103300000000000000000000000000000000"},"future":{"wins":141,"eligible":236,"actions":"0333000003000000103300000000000011030003000000101111000300000010230212330330000001230333110000000022012300000000011201100000001020002000233200330023220010300000002302300110100000000012000100100020023002203300002002001222123300000000022211230000001200020012"}},{"episodes":120,"seed":6,"updates":2600,"original":{"wins":56,"eligible":236,"actions":"0000000000000000000000000000000000030100000000000000010000000000000000000000000000002033110003000000000300000000000000000000000020002000000000002300200010000000000000000000100000000112000000100000000000000300000000020232103300000000000211030000000000020000"},"future":{"wins":133,"eligible":236,"actions":"0333000003300000103300000330100011030003010000000011010300000000200030000330030001232333110000000022012300000000000001100000001020002000333003002300220010300300012002331110000000000112000100100000023012202330000000000222123300000002022211230000000200020111"}},{"episodes":120,"seed":7,"updates":2724,"original":{"wins":66,"eligible":236,"actions":"0000000000000000100002330330103000000033000000000000010301000033000000000000000011200000000000000012000300000000000200100000000000000000000000000000000010000000112002330000000000000000000000000000200012000000000000000120000000000000000000000000000000000000"},"future":{"wins":147,"eligible":236,"actions":"3333000000000000123301000000000011030033000000000010010300000000230010000330000011220333010000331122012301000000001201110000003020002200233000302012223010300030000222331110103300020112000300100000200012322333012002000220123300000002000211030000000200020111"}}]}
+    </script>
+    <script type="module" src="sugoroku.mjs"></script>
+  </body>
+</html>

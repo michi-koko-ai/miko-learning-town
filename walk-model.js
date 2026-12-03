@@ -232,6 +232,8 @@ const WalkTown = (() => {
     'kagami.html#bridge': 'Does Michi count lanterns or just name the first float?',
     'konpeito.html#shop': 'Will the same executable recipe fill every guest’s tray on a second order?',
     'terakoya.html#house': 'Who proposes a move, checks the ticket, reads the rack or saves the clue?',
+    'sugoroku.html#yard': 'What can Michi learn from a delivery to the wrong house?',
+    'sugoroku.html#dojo': 'Do both couriers that practiced on the same walks reach the guest?',
     'suzunari.html#counter': 'Did Michi count an empty tray, or did the reader fail?',
     'suzunari.html#workshop': 'Does the model get another turn after its tool fails?',
     'sunadokei.html#keep': 'Which clock measures the length of Koko’s task?',
