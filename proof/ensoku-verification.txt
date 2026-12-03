@@ -15,3 +15,10 @@ PASS partial and complete menu reports, three inspector ribbons, custom limits, 
 PASS 14 local regression suites: sugoroku, suzunari, sunadokei, crumb, yume, satchel, satchel-entry, school, first-look, pocket-opening, breakfast-order, first-walk, kakehashi-start and lesson-purpose. The latter visited 374 lesson destinations.
 Reviewed actual phone and desktop screenshots and a frame from the final 1120 × 812, 17.68-second video. The instructor’s station scene and the playable four-stall platform are original generated art.
 Yu Su's TravelPlanner announcement was read through its publisher embed. Course attribution for the planning talk comes from the Berkeley syllabus. The paper results are independent of the station's authored measurements.
+
+Public acceptance, 2026-12-02
+Source 6f803dcea73a6f11dfa0673172a0afa0e4569c40
+GitHub Pages build 9af89c4b7b4159d04cf44446456b8fe86c6c904b reported built.
+PASS SHA-256 for all 27 changed hosted site files matched the tested build.
+PASS all 15 public browser suites. Ensoku passed the town entrance, all three guest orders, the inspector reports, three clerk policies, earned pin, saved progress, narrow mobile controls, no-script fallback, storage-blocked reward, downloadable workshop and course return.
+PASS 374 public lesson destinations with their study links, worked examples and return tickets. The separate school playthrough also passed the 13-unit curriculum and its 78 core stops.
