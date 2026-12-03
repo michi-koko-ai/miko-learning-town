@@ -20,5 +20,6 @@ Public acceptance, 2026-12-02
 Source 6f803dcea73a6f11dfa0673172a0afa0e4569c40
 GitHub Pages build 9af89c4b7b4159d04cf44446456b8fe86c6c904b reported built.
 PASS SHA-256 for all 27 changed hosted site files matched the tested build.
-PASS all 15 public browser suites. Ensoku passed the town entrance, all three guest orders, the inspector reports, three clerk policies, earned pin, saved progress, narrow mobile controls, no-script fallback, storage-blocked reward, downloadable workshop and course return.
+The initial parallel public run passed 14 of 15 suites. Ensoku passed the town entrance, all three guest orders, the inspector reports, three clerk policies, earned pin, saved progress, narrow mobile controls, no-script fallback, storage-blocked reward, downloadable workshop and course return. Sugoroku stopped at its hero image when Chromium reported EncodingError during decode. The downloaded public image matched the committed file byte for byte (SHA-256 c48138171dbc5325a1e842d9c65d7bd8ea89fb657eb717977abfcc94bcd9564c) and decoded successfully with libwebp.
 PASS 374 public lesson destinations with their study links, worked examples and return tickets. The separate school playthrough also passed the 13-unit curriculum and its 78 core stops.
+An isolated public Sugoroku rerun passed at 1120, 375 and 320 pixels, including actual image decoding, game completion, reward persistence, static play and blocked storage. All 15 suites now have passing public runs on the same Pages revision. The cause of the first Chromium decoding error was not established.
