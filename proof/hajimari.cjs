@@ -75,9 +75,12 @@ const capture = !process.argv.includes("--live");
         ["agent", "The sesame bun costs 3 coins."],
       ]) {
         await hit('[data-way="' + way + '"]');
-        await see("#helper-reply", reply);
+        await see("#helper-options details[open] .helper-reply", reply);
       }
-      await see("#helper-reply", "read_tray(plum)");
+      await see(
+        "#helper-options details[open] .helper-reply",
+        "read_tray(plum)",
+      );
       await fit();
       await shot("helpers", "#three-helpers");
       await hit('#three-helpers a[href*="hajimari"]');
@@ -281,46 +284,30 @@ const capture = !process.argv.includes("--live");
     await priv.locator("#light").click();
     await priv.locator("#climb").click();
     await priv.locator("#stage").filter({ hasText: "Floor 2" }).waitFor();
-    await priv.route(
-      "**/examples/hajimari/captures.json",
-      (route) => route.abort(),
-      { times: 1 },
+    await priv.close();
+    const cold = await browser.newContext({ javaScriptEnabled: false });
+    const early = await cold.newPage();
+    await early.goto(
+      base + "breakfast-order.html?study=route-01#three-helpers",
     );
-    await priv.goto(base + "breakfast-order.html#three-helpers");
-    await priv.locator('[data-way="agent"]').click();
-    await priv
-      .locator("#helper-reply")
-      .filter({ hasText: "try again" })
-      .waitFor();
-    await priv.locator('[data-way="workflow"]').click();
-    await priv
-      .locator("#helper-reply")
-      .filter({ hasText: "The plum bun costs 3 coins." })
-      .waitFor();
-    const slow = await browser.newPage();
-    let release;
-    const gate = new Promise((resolve) => {
-      release = resolve;
-    });
-    await slow.route("**/examples/hajimari/lantern.mjs", async (route) => {
-      await gate;
-      await route.continue();
-    });
-    await slow.goto(base + "breakfast-order.html#three-helpers");
-    await slow.locator('[data-way="alone"]').press("Enter");
-    await slow
-      .locator("#helper-reply")
-      .filter({ hasText: "Opening Koko" })
-      .waitFor();
-    await slow.locator('[data-way="agent"]').press("Enter");
-    release();
-    await slow
-      .locator("#helper-reply")
-      .filter({ hasText: "The sesame bun costs 3 coins." })
-      .waitFor();
-    await slow.close();
+    for (const [way, reply] of [
+      ["alone", "No tool read"],
+      ["workflow", "The plum bun costs 3 coins."],
+      ["agent", "The sesame bun costs 3 coins."],
+    ]) {
+      await early.locator('[data-way="' + way + '"]').press("Enter");
+      await early
+        .locator("#helper-options details[open]")
+        .filter({ hasText: reply })
+        .waitFor();
+      assert.equal(
+        await early.locator("#helper-options details[open]").count(),
+        1,
+      );
+    }
+    await cold.close();
     console.log(
-      "PASS static worked example, storage-blocked climb, retry after a failed recording request and instant helper selection with a delayed module.",
+      "PASS static worked example, storage-blocked climb and all three first-order choices with scripts disabled.",
     );
   } finally {
     await browser.close();

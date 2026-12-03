@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#204c43" />
     <title>Koko’s breakfast order · Miko Learning Town</title>
     <link rel="icon" href="assets/paw.png" />
-    <link rel="stylesheet" href="breakfast-order.css?v=200" />
+    <link rel="stylesheet" href="breakfast-order.css?v=200c" />
     <script type="module" src="bakery-jobs.mjs"></script><script type="module" src="breakfast-order.mjs?v=195"></script>
     <link rel="stylesheet" href="school-brief.css" />
     <script defer src="school-guides.js?v=200"></script>
@@ -94,17 +94,23 @@
         <p class="eyebrow">One question · Three ways to answer</p>
         <h2 id="helpers-title">Which helper can tell Koko today’s price?</h2>
         <p>Koko asks, “What is the current price of a plum bun?” Compare a model replying from its prompt, code following a fixed recipe, and a model choosing its next action. Watch who reads the tray and who writes the reply.</p>
-        <fieldset id="helper-options" disabled><legend>Give the same order to a helper</legend>
-          <button type="button" data-way="alone" aria-pressed="false">Ask the model alone</button>
-          <button type="button" data-way="workflow" aria-pressed="false">Run a fixed lookup</button>
-          <button type="button" data-way="agent" aria-pressed="false">Let the agent choose</button>
-        </fieldset>
-        <div id="helper-reply" role="status"></div>
-        <p>The two model paths replay a small local model. The fixed recipe reads the bakery table in your browser.</p>
+        <div id="helper-options">
+          <details name="koko-helper"><summary data-way="alone">Ask the model alone</summary>
+            <div class="helper-reply"><p><strong>Action</strong> · One model turn.</p><p><strong>Evidence</strong> · No tool read.</p>
+              <p><strong>Reply</strong> · __ALONE_REPLY__</p><p><strong>What to learn</strong> · Without a tray read, this model has no fresh price.</p></div>
+          </details>
+          <details name="koko-helper"><summary data-way="workflow">Run a fixed lookup</summary>
+            <div class="helper-reply"><p><strong>Action</strong> · Code always reads the specified tray for this structured order.</p><p><strong>Evidence</strong> · __TRAY_EVIDENCE__</p>
+              <p><strong>Reply</strong> · __FIXED_REPLY__</p><p><strong>What to learn</strong> · When the next step is known in advance, a single programmed lookup can finish the job.</p></div>
+          </details>
+          <details name="koko-helper"><summary data-way="agent">Let the agent choose</summary>
+            <div class="helper-reply"><p><strong>Action</strong> · The recorded model proposed a tray lookup. The harness accepted it.</p><p><strong>Evidence</strong> · __TRAY_EVIDENCE__</p>
+              <p><strong>Reply</strong> · __AGENT_REPLY__</p><p><strong>What to learn</strong> · The model chose the right tool, then changed plum to sesame. Check the reply against the receipt.</p></div>
+          </details>
+        </div>
+        <p>Both model replies come from a local model recording. In the lantern school you can change the tray price and run the checks yourself.</p>
         <a href="hajimari.html?study=route-01#school">Climb the four floors of this agent with Michi →</a>
-        <noscript><p>The fixed lookup finds plum at three coins. The model-directed helper read the same tray, then called the bun sesame. Check the item as well as the price.</p></noscript>
       </section>
-      <script>__HELPERS_SCRIPT__</script>
 __CRUMB_CASE__
       <section class="counter-intro" id="jobs" aria-labelledby="job-heading"><p class="eyebrow">Bakery Lane · Choose the helper</p><h2 id="job-heading">When do I need an agent?</h2><p>Try three bakery jobs. Pick the simplest helper that can do each job and see who chooses the next step.</p>
         <fieldset id="job-game" disabled><legend id="job-count">Order 1 of 3</legend><h3 id="job-problem" tabindex="-1">Koko wants yesterday’s ingredients rewritten for a menu.</h3><div id="job-options" class="blueprint-choices"><button data-fit="model">One model response</button><button data-fit="workflow">Run a fixed workflow</button><button data-fit="agent">Give an agent tools</button></div><p id="job-result" role="status"></p><label id="job-variant" hidden>Change the evidence on Koko’s ticket <select id="job-ticket"></select></label><ol id="job-flow" class="counter-recipe" aria-label="How this job runs"></ol><button id="job-next" hidden>Take the next order</button></fieldset><p><a href="https://huggingface.co/learn/agents-course/en/unit1/what-are-agents">Study agents and tools at Hugging Face</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Read Anthropic on choosing workflows and agents</a></p></section>
