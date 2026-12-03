@@ -17,3 +17,10 @@ PASS walking from the actual street door, tapping adjacent tiles, keyboard moves
 PASS illustrated case with JavaScript disabled and in-session charms with persistent storage blocked.
 PASS suzunari, sunadokei, crumb, yume, satchel, satchel-entry, school, first-look, pocket-opening, breakfast-order, first-walk, kakehashi-start and lesson-purpose. The school check covered the four tiers, thirteen units and 78 core stops. The door check visited 372 lesson destinations.
 Reviewed actual desktop and phone screenshots and a frame from the 1120 × 812, 28.56-second gameplay recording.
+
+Public acceptance, 2026-12-02
+Source 9efc8541815e7367e5384935f215bc970926455e
+GitHub Pages 082e9a71f00ef89001f918da3e1f2860b13be96c reported built.
+PASS SHA-256 for all 27 changed hosted site files matched the local build.
+PASS all 14 public browser suites. The new playthrough verified the two first-visit bakery experiments, three delivery orders and both couriers on the public site at 1120, 375 and 320 pixels. The no-script and storage-blocked paths passed.
+PASS all 372 public lesson destinations and their course links, examples and return tickets. The 13-unit course, four study tiers and 78 core stops passed the separate hosted school check.
