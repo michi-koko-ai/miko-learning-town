@@ -507,7 +507,7 @@ if (filedOrder && resume(filedOrder, progress.activeCase)) {
   render();
 } else if (badge) {
   phase = "badge";
-  note = "Your bakery bell is saved on this device.";
+  note = "You earned the bakery bell.";
   render();
 } else if (stamps.size === orders.length) {
   phase = "jobs";

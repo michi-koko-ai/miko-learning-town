@@ -381,7 +381,7 @@ function draw(focus = false) {
     '</div><p id="feedback" role="status"></p><small>' +
     state.earned.length +
     '/4 acts stamped' +
-    (storageOK ? ' on this device' : ' · browser storage unavailable') +
+    (storageOK ? ' for this visit' : ' · browser storage unavailable') +
     '</small>';
   $('feedback').textContent = message;
   $('encore').hidden = !stamp;

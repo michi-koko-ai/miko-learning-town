@@ -360,7 +360,7 @@ function teach() {
         : "Finish the sign, the three wired tests and all three scout cases to earn the Soda Sensei marble.") +
       "</p>";
   s +=
-    '<section class="receipt"><h3>Write Koko a field card</h3><label for="ramune-note">In your own words, explain who chose the icebox on each shift. What evidence would make you stop a real parcel search?</label><textarea id="ramune-note" maxlength="1800" placeholder="On the wired shift… On the scout shift… I would stop when…"></textarea><p class="tiny">Your words are saved on this device. You can compare them with the example and keep a copy.</p><div class="actions">' +
+    '<section class="receipt"><h3>Write Koko a field card</h3><label for="ramune-note">In your own words, explain who chose the icebox on each shift. What evidence would make you stop a real parcel search?</label><textarea id="ramune-note" maxlength="1800" placeholder="On the wired shift… On the scout shift… I would stop when…"></textarea><p class="tiny">Your draft lasts only for this visit. You can compare them with the example and keep a copy.</p><div class="actions">' +
     btn(
       "fold",
       state.fold ? "Fold the example" : "Compare with Michi’s example",

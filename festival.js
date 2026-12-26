@@ -44,7 +44,7 @@ window.festivalReplay = (() => {
     let tick=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const started=performance.now();
     function draw(now){
-      if(!target.isConnected||!target.closest('dialog[open]')){release();return;}
+      if(!target.isConnected||!target.closest('#game-dialog:not([hidden])')){release();return;}
       tick=reduced?3:Math.min(3,Math.floor((now-started)/580));
       engines[2].visible=tick+1>=readyAt;
       groups.forEach((g,i)=>{g.visible=i<history[tick];g.position.y=reduced?-.15:-.15+Math.sin(now/130+i)*.045;});
@@ -52,8 +52,8 @@ window.festivalReplay = (() => {
       renderer.render(scene,camera);
       if(tick<3)animation=requestAnimationFrame(draw);
     }
-    observer=new MutationObserver(()=>{if(!target.isConnected||!target.closest('dialog[open]'))release();});
-    observer.observe(document.getElementById('game-dialog'),{attributes:true,childList:true,subtree:true,attributeFilter:['open']});
+    observer=new MutationObserver(()=>{if(!target.isConnected||!target.closest('#game-dialog:not([hidden])'))release();});
+    observer.observe(document.getElementById('game-dialog'),{attributes:true,childList:true,subtree:true,attributeFilter:['hidden']});
     draw(performance.now());
   }
   return replay;

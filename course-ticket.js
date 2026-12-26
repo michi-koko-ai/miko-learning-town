@@ -9,12 +9,14 @@
   const fromCommission = ['support', 'research', 'coding'].includes(commission);
   const street=query.get('street');
   const fromStreet=typeof street==='string' && /^[a-z]+(?:-[a-z]+)*\.html#[a-z0-9/-]+$/i.test(street);
-  if (!fromCourse && !fromTram && !fromStreet && !fromCommission) return;
-  const bar = document.querySelector('header nav, .mast nav, footer');
+  const isle = query.get('isle');
+  const fromIsle = /^(?:(?:list-)?(?:start|memory|tools|plan|eval|serving)|cross-[0-5]|log|search)$/.test(isle);
+  if (!fromIsle && !fromCourse && !fromTram && !fromStreet && !fromCommission) return;
+  const bar = document.querySelector('header nav, .mast nav, footer') || (fromIsle && document.querySelector('nav'));
   if (!bar) return;
   const back = document.createElement('a');
-  back.href = fromCourse ? 'journey.html#course-' + course : fromTram ? 'tram.html#ride/' + tram : fromStreet ? 'walk.html#at/' + encodeURIComponent(street) : 'school.html#commission/' + commission;
-  back.textContent = fromCourse ? 'My course' : fromTram ? 'Return to tram' : fromStreet ? 'Back to my street' : 'Back to my commission';
+  back.href = fromIsle ? 'islands.html#map' : fromCourse ? 'journey.html#course-' + course : fromTram ? 'tram.html#ride/' + tram : fromStreet ? 'walk.html#at/' + encodeURIComponent(street) : 'school.html#commission/' + commission;
+  back.textContent = fromIsle ? '返回主海图' : fromCourse ? 'My course' : fromTram ? 'Return to tram' : fromStreet ? 'Back to my street' : 'Back to my commission';
   function placeTicket() {
     const dialog = document.querySelector('dialog[open]');
     const target = dialog?.querySelector('.dialog-head') || dialog || bar;
