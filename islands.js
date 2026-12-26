@@ -633,7 +633,7 @@
     } else if (offline && url.startsWith('index.html#play/')) {
       frame.srcdoc = JSON.parse(offline.textContent).replace('__INITIAL_QUEST__', url.split('#')[1]);
     } else {
-      const source = url.replace('index.html#play/', 'index.html?atlas=1#play/');
+      const source = url.replace('index.html#play/', 'index.html?atlas=1&v=5#play/');
       frame.src = preview ? new URL(source, preview).href : source;
     }
     activity.replaceChildren(frame);
