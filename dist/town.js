@@ -9,9 +9,9 @@ const exampleFor = key => window.MikoFlow.html(data.examples?.[key]);
 const inQuestExample = key => '<details class="example-fold" open><summary>Worked example &amp; visual flow</summary>'+exampleFor(key)+'<button class="example-back">Back to the move</button></details>';
 document.addEventListener('click',event=>{
  if(event.target.closest('.example-jump')){
-   const panel=document.querySelector('dialog .example-fold');if(panel){panel.open=true;panel.querySelector('summary').focus();panel.scrollIntoView({block:'nearest'});}
+   const panel=document.querySelector('#game-dialog .example-fold');if(panel){panel.open=true;panel.querySelector('summary').focus();panel.scrollIntoView({block:'nearest'});}
  }
- if(event.target.closest('.example-back')){const target=document.querySelector('dialog .option:not(:disabled),dialog .tile:not(:disabled),dialog #dial,dialog #fresh,dialog #next-round');target?.focus();}
+ if(event.target.closest('.example-back')){const target=document.querySelector('#game-dialog .option:not(:disabled),#game-dialog .tile:not(:disabled),#game-dialog #dial,#game-dialog #fresh,#game-dialog #next-round');target?.focus();}
 });
 const districts = [
  {name:'Pawprint School',level:'Beginner',topic:'Agent foundations',x:27,y:41,buildingY:30,icon:'flag',color:'#ffcf84'},
@@ -87,7 +87,17 @@ const getNext=()=>quests.find(q=>!done(q.id))||festival;
 const byDistrict=i=>data.quests.filter(q=>q.district===i);
 const art=(d,scale=380)=>'background-image:url(assets/town.webp);background-size:'+scale+'% auto;background-position:'+((d.x*scale/100-50)/(scale/100-1))+'% '+d.buildingY+'%';
 let tab='map', active=null, selection=[], solved=false, currentRound=0, selectedDistrict=0, zoom=1, focusedMap=false;
-const dialog=$('#game-dialog');
+const questPage=$('#game-dialog');
+function showQuestPage(visible){
+ questPage.hidden=!visible;
+ $('#main').hidden=visible;
+ document.body.classList.toggle('on-quest',visible);
+}
+function returnToChart(){
+ if(window.parent!==window && (document.body.dataset.initialQuest || new URLSearchParams(location.search).has('atlas'))){
+   window.parent.postMessage('miko:return-to-chart','*');
+ }else location.href='islands.html#map';
+}
 const levels=['Beginner','Intermediate','Advanced','Expert'];
 function updateHud(){
  const num=saved.done.length,points=xp(),level=1+Math.floor(points/120),next=getNext(),d=districts[next.district];
@@ -117,7 +127,7 @@ function journal(){
 $('#level-filter').onchange=journal;$('#status-filter').onchange=journal;
 function fieldGuide(){
  const term=$('#guide-search').value.toLowerCase().trim();
- const sourceLink=([title,url])=>'<a class="source" href="'+escape(url)+'" target="_blank" rel="noopener">'+escape(title)+' ↗</a>';
+ const sourceLink=([title,url])=>'<a class="source" href="'+escape(url)+'" rel="noopener">'+escape(title)+' ↗</a>';
  const books=data.readings.filter(r=>[r.title,r.category,r.body,...r.sources.flat()].join(' ').toLowerCase().includes(term))
  .map(r=>'<details class="reading"><summary>'+escape(r.title)+'</summary><span class="tiny">'+escape(r.category)+'</span><p>'+escape(r.body)+'</p>'+exampleFor(data.quests.find(q=>q.title===r.title)?.id||r.title)+r.sources.map(s=>'<div>'+sourceLink(s)+'</div>').join('')+'</details>');
  const links=data.sources.filter(([title,url])=>(title+' '+url).toLowerCase().includes(term));
@@ -125,21 +135,20 @@ function fieldGuide(){
  $('#guide-results').innerHTML=books.join('')||'<p class="reading">No matching concepts. Try agent, context, or GPU.</p>';
 }
 $('#guide-search').oninput=fieldGuide;
-function showDialog(kind,html){
+function renderQuestPage(kind,html){
  $('#dialog-kind').textContent=kind;$('#dialog-body').innerHTML='<div class="dialog-inner">'+html+'</div>';
- if(!dialog.open)dialog.showModal();
- dialog.scrollTop=0;
+ showQuestPage(true);
+ window.scrollTo(0,0);
  const heading=$('#dialog-title');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
 }
 function openDistrict(i){
  const d=districts[i];selectedDistrict=i;active=null;window.townTravel?.(d.x/100,d.y/100);
  const items=byDistrict(i);
- showDialog(d.level+' · District', '<div class="banner" style="'+art(d,270)+'"></div><div class="tiny" style="color:'+d.color+'">'+d.topic+'</div><h2 id="dialog-title">'+d.name+'</h2><p class="dialog-story">Choose a quest. Earn the district stamp by completing all four.</p>'+items.map(questLink).join('')+(i===5?questLink(festival):''));
+ renderQuestPage(d.level+' · District', '<div class="banner" style="'+art(d,270)+'"></div><div class="tiny" style="color:'+d.color+'">'+d.topic+'</div><h2 id="dialog-title">'+d.name+'</h2><p class="dialog-story">Choose a quest. Earn the district stamp by completing all four.</p>'+items.map(questLink).join('')+(i===5?questLink(festival):''));
 }
-function goPlay(id){if(location.hash==='#play/'+id)startQuest(id);else location.hash='play/'+id;}
+function goPlay(id){if(document.body.dataset.initialQuest){startQuest(id);return;}if(location.hash==='#play/'+id)startQuest(id);else location.hash='play/'+id;}
 function goDistrict(i){if(location.hash==='#district/'+i)openDistrict(i);else location.hash='district/'+i;}
-const close=()=>{location.hash=tab;};
-$('#close-dialog').onclick=close;dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}});
+$('#close-dialog').onclick=returnToChart;
 document.addEventListener('click',e=>{const district=e.target.closest('[data-district]'),q=e.target.closest('[data-quest]');if(district)goDistrict(Number(district.dataset.district));if(q)goPlay(q.dataset.quest);});
 function zoomMap(){
  const plane=$('#plane');plane.style.transformOrigin=focusedMap?districts[selectedDistrict].x+'% '+districts[selectedDistrict].y+'%':'50% 50%';
@@ -157,6 +166,7 @@ $('#map-window').onkeydown=e=>{
 };
 function startQuest(id){
  active=findQuest(id);if(!active)return;
+ try{localStorage.setItem('miko.islands.resume.v1','index.html#play/'+id);}catch{}
  currentRound=done(id)?0:(saved.steps[id]||0);selection=[];solved=false;
  const d=districts[active.district];window.townTravel?.(d.x/100,d.y/100);
  if(id==='festival')renderFestival();else renderRound();
@@ -189,7 +199,7 @@ function renderRound(){
  }else if(r.kind==='mistbell'){
   controls='<section id="mistbell" class="mist-tower" aria-label="Mistbell Tower"></section>';
  }
- showDialog(districts[q.district].name+' · '+districts[q.district].level,'<div class="tiny">'+escape(q.concept)+'</div><h2 id="dialog-title">'+escape(q.title)+'</h2>'+ (q.id==='q01'?ferryBoard(currentRound):'')+'<div class="cat-speech"><b>Quest briefing</b> · '+escape(q.story)+'</div><div class="round-head"><small>Move '+(currentRound+1)+' of '+count+'</small><button class="example-jump">Example &amp; flow</button><span class="round-dots">'+dots+'</span></div><h3 class="round-prompt">'+escape(r.prompt)+'</h3>'+controls+'<div id="feedback" aria-live="polite"></div><div id="advance"></div>'+inQuestExample(q.id));
+ renderQuestPage(districts[q.district].name+' · '+districts[q.district].level,'<div class="tiny">'+escape(q.concept)+'</div><h2 id="dialog-title">'+escape(q.title)+'</h2>'+ (q.id==='q01'?ferryBoard(currentRound):'')+'<div class="cat-speech"><b>Quest briefing</b> · '+escape(q.story)+'</div><div class="round-head"><small>Move '+(currentRound+1)+' of '+count+'</small><button class="example-jump">Example &amp; flow</button><span class="round-dots">'+dots+'</span></div><h3 class="round-prompt">'+escape(r.prompt)+'</h3>'+controls+'<div id="feedback" aria-live="polite"></div><div id="advance"></div>'+inQuestExample(q.id));
  if(r.kind==='satchel')window.FuroshikiCounter.mount($('#bento-counter'),r.order,grade);
  if(r.kind==='mistbell')window.MistbellTower.mount($('#mistbell'),r.floor,grade);
  if(r.kind==='choice')$$('[data-option]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.option);grade(i===r.correct,r.options[i].feedback);});
@@ -228,7 +238,7 @@ function grade(ok,message){
 function credit(id){if(!done(id))saved.done.push(id);delete saved.steps[id];save();updateHud();journal();}
 function finish(){
  const q=active,stamp=byDistrict(q.district).every(item=>done(item.id)),next=getNext();
- showDialog('Quest complete','<div class="finish"><div class="reward-icon">'+glyph('star')+'</div><div class="tiny">'+(q.id==='festival'?'Festival badge · 100 XP':'Quest badge · 40 XP')+'</div><h2 id="dialog-title">'+escape(q.title)+'</h2><p>'+escape(q.takeaway)+'</p>'+(stamp?'<p class="hint">District stamp earned · '+districts[q.district].name+'</p>':'')+'<a class="source" href="'+escape(q.source.url)+'" target="_blank" rel="noopener">'+escape(q.source.title)+' ↗</a><div class="dialog-actions">'+(saved.done.length<25?'<button class="primary" data-quest="'+next.id+'">Play next quest</button>':'')+'<button class="secondary" id="return-map">Return to map</button></div></div>');
+ renderQuestPage('Quest complete','<div class="finish"><div class="reward-icon">'+glyph('star')+'</div><div class="tiny">'+(q.id==='festival'?'Festival badge · 100 XP':'Quest badge · 40 XP')+'</div><h2 id="dialog-title">'+escape(q.title)+'</h2><p>'+escape(q.takeaway)+'</p>'+(stamp?'<p class="hint">District stamp earned · '+districts[q.district].name+'</p>':'')+'<a class="source" href="'+escape(q.source.url)+'" rel="noopener">'+escape(q.source.title)+' ↗</a><div class="dialog-actions">'+(saved.done.length<25?'<button class="primary" data-quest="'+next.id+'">Play next quest</button>':'')+'<button class="secondary" id="return-map">Return to map</button></div></div>');
  if(q.id==='q02'){
   const practice=document.createElement('a');
   practice.className='source';practice.id='ramune-practice';
@@ -238,7 +248,7 @@ function finish(){
  }
  if(q.id==='q05'){
   const link=document.createElement('a');
-  const target=new URL('nafuda.html#booth',location.href);
+  const target=new URL('nafuda.html#booth',document.baseURI);
   const entry=new URLSearchParams(location.search);
   if(entry.get('study')==='route-02')target.searchParams.set('study','route-02');
   for(const key of ['course','tram','commission'])if(entry.get(key))target.searchParams.set(key,entry.get(key));
@@ -263,18 +273,18 @@ function finish(){
  const harborLink=document.createElement('a');harborLink.href='harbor.html#sail/'+linked;
  harborLink.className='source';harborLink.textContent='Play a related harness mission in Lantern Harbor';
  $('.finish').appendChild(harborLink);
- $('#return-map').onclick=()=>location.hash='map';chime(true);
+ $('#return-map').onclick=returnToChart;chime(true);
 }
 function route(){
- const [page,id]=location.hash.slice(1).split('/');
+ const [page,id]=(location.hash.slice(1)||document.body.dataset.initialQuest||'').split('/');
  if(page==='play'&&findQuest(id)){startQuest(id);return;}
  if(page==='district'&&id!==undefined&&/^[0-5]$/.test(id)){openDistrict(Number(id));return;}
- active=null;if(dialog.open)dialog.close();tab=['map','quests','guide'].includes(page)?page:'map';
+ active=null;showQuestPage(false);tab=['map','quests','guide'].includes(page)?page:'map';
  ['map','quests','guide'].forEach(t=>{$('#'+t+'-view').hidden=t!==tab;const link=$('[data-nav="'+t+'"]');if(t===tab)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
  journal();if(tab==='guide')fieldGuide();window.scrollTo(0,0);
 }
 function renderFestival(){
- showDialog('Festival square · Expert','<div class="tiny">Live systems simulation</div><h2 id="dialog-title">The Lantern Festival</h2><p class="dialog-story">'+festival.story+'</p><div class="cat-speech"><b>Michi</b> · We need 19 of 20 correct itineraries, zero new duplicate seats, and at most two waiting after four ticks.</div><div class="sim"><label>Timetable retrieval<select id="fresh"><option value="0">Rank all notices by similarity</option><option value="1">Filter by pier and effective date, then rank</option></select></label><label>Lost booking acknowledgement<select id="receipt"><option value="0">Retry with a fresh reservation ID</option><option value="1">Retry with the same ID and office deduplication</option></select></label><label>Engine room<select id="engines"><option value="0">Keep two ready engines</option><option value="1">Order a third now · ready at tick 3</option><option value="2">Order a third at tick 2 · ready at tick 4</option></select></label></div><p class="hint">Each engine serves three passengers per tick. Eight arrive each tick. The line starts empty.</p><button class="primary" id="run-festival">Run four ticks</button><div id="sim-result" aria-live="polite"></div>'+inQuestExample('festival'));
+ renderQuestPage('Festival square · Expert','<div class="tiny">Live systems simulation</div><h2 id="dialog-title">The Lantern Festival</h2><p class="dialog-story">'+festival.story+'</p><div class="cat-speech"><b>Michi</b> · We need 19 of 20 correct itineraries, zero new duplicate seats, and at most two waiting after four ticks.</div><div class="sim"><label>Timetable retrieval<select id="fresh"><option value="0">Rank all notices by similarity</option><option value="1">Filter by pier and effective date, then rank</option></select></label><label>Lost booking acknowledgement<select id="receipt"><option value="0">Retry with a fresh reservation ID</option><option value="1">Retry with the same ID and office deduplication</option></select></label><label>Engine room<select id="engines"><option value="0">Keep two ready engines</option><option value="1">Order a third now · ready at tick 3</option><option value="2">Order a third at tick 2 · ready at tick 4</option></select></label></div><p class="hint">Each engine serves three passengers per tick. Eight arrive each tick. The line starts empty.</p><button class="primary" id="run-festival">Run four ticks</button><div id="sim-result" aria-live="polite"></div>'+inQuestExample('festival'));
  let simulationWon=false;
  $('#run-festival').onclick=()=>{
   const fresh=Number($('#fresh').value),receipt=Number($('#receipt').value),engines=Number($('#engines').value);
@@ -287,7 +297,7 @@ function renderFestival(){
  };
 }
 function festivalDebrief(){
- showDialog('Festival square · Final diagnosis','<div class="tiny">Trace review</div><h2 id="dialog-title">One passenger, wrong pier</h2><p class="cat-speech"><b>Koko</b> · The trace shows the correct timetable passage reached the model. The announcement sends the passenger to a different pier.</p><h3 class="round-prompt">Which step should we investigate?</h3><div class="answer-grid"><button class="option" data-final="0">Double the number of GPU engines</button><button class="option" data-final="1">Inspect answer grounding and add this case to the evals</button><button class="option" data-final="2">Retry the existing booking with a new ID</button></div><div id="final-feedback" aria-live="polite"></div>');
+ renderQuestPage('Festival square · Final diagnosis','<div class="tiny">Trace review</div><h2 id="dialog-title">One passenger, wrong pier</h2><p class="cat-speech"><b>Koko</b> · The trace shows the correct timetable passage reached the model. The announcement sends the passenger to a different pier.</p><h3 class="round-prompt">Which step should we investigate?</h3><div class="answer-grid"><button class="option" data-final="0">Double the number of GPU engines</button><button class="option" data-final="1">Inspect answer grounding and add this case to the evals</button><button class="option" data-final="2">Retry the existing booking with a new ID</button></div><div id="final-feedback" aria-live="polite"></div>');
  $$('[data-final]').forEach(b=>b.onclick=()=>{if(b.dataset.final==='1'){credit('festival');finish();}else{$('#final-feedback').className='feedback';$('#final-feedback').textContent='The supporting passage already arrived. Follow the trace from that passage to the generated pier name.';}});
 }
 updateHud();zoomMap();journal();fieldGuide();route();window.addEventListener('hashchange',route);

@@ -815,7 +815,7 @@ function studioAct(a) {
       silence();
       $("#instrument").textContent = "First ticket delivered again";
     }
-    studioMessage = "Saved on this device.";
+    studioMessage = "Recorded for this visit.";
   } catch (e) {
     studioMessage = e.message;
   }

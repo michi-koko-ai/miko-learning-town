@@ -140,7 +140,7 @@
       last = '';
       return;
     }
-    const dialog = document.querySelector('dialog[open]');
+    const dialog = document.querySelector('dialog[open], #game-dialog:not([hidden])');
     const main = document.querySelector('main'),
       head = dialog?.querySelector('.dialog-head');
     if (dialog) {
@@ -196,6 +196,6 @@
   }
   render();
   window.addEventListener('hashchange', () => requestAnimationFrame(render));
-  for (const dialog of document.querySelectorAll('dialog'))
-    new MutationObserver(render).observe(dialog, { attributes: true, attributeFilter: ['open'] });
+  for (const dialog of document.querySelectorAll('dialog, #game-dialog'))
+    new MutationObserver(render).observe(dialog, { attributes: true, attributeFilter: ['open', 'hidden'] });
 })();

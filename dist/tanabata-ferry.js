@@ -1,4 +1,4 @@
-/* Transfer the workshop's operation-key lesson to a live, browser-local ticket desk. */
+/* Transfer the workshop's operation-key lesson to a temporary ticket desk. */
 (() => {
   const jobs = [
     {
@@ -30,52 +30,18 @@
     },
   ];
   const storage = 'miko-tanabata-ferry-v1';
-  let dbPromise;
-  function openShop() {
-    if (!dbPromise) {
-      dbPromise = new Promise((resolve, reject) => {
-        const request = indexedDB.open('miko-tanabata-training-ferry', 1);
-        request.onupgradeneeded = () =>
-          request.result.createObjectStore('tickets', { keyPath: ['job', 'key'] });
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-      }).catch((err) => {
-        dbPromise = undefined;
-        throw err;
-      });
-    }
-    return dbPromise;
-  }
+  // A fresh in-memory ledger for every exercise. No durable ticket records.
   async function tryBooking(job, key) {
-    const db = await openShop(),
-      visitor = jobs[job];
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction('tickets', 'readwrite'),
-        shop = tx.objectStore('tickets');
-      // Each attempt starts with the same one-sale fixture. The transaction also isolates tabs.
-      shop.delete([job, 'booking-8']);
-      shop.put({ job, key: 'booking-7', guest: 'Michi', route: 'East', receipt: 'F-1' });
-      const lookup = shop.get([job, key]);
-      let outcome, rows;
-      lookup.onsuccess = () => {
-        const prior = lookup.result;
-        if (!prior) {
-          shop.add({ job, key, guest: visitor.guest, route: visitor.route, receipt: 'F-2' });
-          outcome = 'new';
-        } else {
-          outcome =
-            prior.guest === visitor.guest && prior.route === visitor.route
-              ? 'existing'
-              : 'conflict';
-        }
-        const query = shop.getAll(IDBKeyRange.bound([job, 'booking-7'], [job, 'booking-8']));
-        query.onsuccess = () => {
-          rows = query.result;
-        };
-      };
-      tx.oncomplete = () => resolve({ outcome, rows });
-      tx.onabort = () => reject(tx.error || new Error('Ticket transaction was interrupted'));
-    });
+    const visitor = jobs[job];
+    const paid = { job, key: 'booking-7', guest: 'Michi', route: 'East', receipt: 'F-1' };
+    const ledger = new Map([[paid.key, paid]]);
+    const prior = ledger.get(key);
+    if (!prior) {
+      ledger.set(key, { job, key, guest: visitor.guest, route: visitor.route, receipt: 'F-2' });
+    }
+    const outcome = !prior ? 'new'
+      : prior.guest === visitor.guest && prior.route === visitor.route ? 'existing' : 'conflict';
+    return { outcome, rows: [...ledger.values()] };
   }
   class WishFerry extends HTMLElement {
     connectedCallback() {
@@ -111,7 +77,7 @@
           } catch {
             this.result = {
               error:
-                'The local ticket database could not open or commit. Reopen this game in a browser with site storage enabled and retry the ticket.',
+                'The practice ledger could not process the ticket. Please retry.',
             };
           } finally {
             this.busy = false;
@@ -132,8 +98,8 @@
         conflict: 'Refused the changed booking',
       };
       this.innerHTML =
-        '<p class="kicker">Apply the idea · Live browser database</p><h2>Midnight ferry ticket desk</h2>' +
-        '<p>You control the key on a booking request. Each attempt starts with one paid ticket. The desk writes and reads an IndexedDB ledger in this browser.</p>' +
+        '<p class="kicker">Apply the idea · In-memory ledger</p><h2>Midnight ferry ticket desk</h2>' +
+        '<p>You control the key on a booking request. Each attempt starts with one paid ticket. The practice ledger resets after each attempt.</p>' +
         '<div class="actions">' +
         jobs
           .map(

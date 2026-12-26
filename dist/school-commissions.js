@@ -336,7 +336,7 @@ const SchoolCommissions = (() => {
         '</div><p class="desk-feedback" role="status">' +
         esc(feedback) +
         '</p><small class="desk-runtime"><b>Runtime</b> Keeps the open ticket and your stamps ' +
-        (canSave ? "in this browser. " : "for this visit. ") +
+        (canSave ? "for this visit. " : "for this visit. ") +
         state.stamps.filter(Boolean).length +
         " of 2 " +
         job.label.toLowerCase() +

@@ -507,7 +507,7 @@
       h(
         msg ||
           (s.won
-            ? 'Your apron pin is saved on this device.'
+            ? 'You earned the apron pin.'
             : 'Michi is ready for your next move.'),
       ) +
       '</p>';

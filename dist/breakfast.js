@@ -160,7 +160,7 @@
           return [
             'Reward',
             'Koko’s breakfast pin',
-            'You traced a proposal into a checked tool call, watched the next action change with the evidence, and recovered an interrupted order. Your pin is saved on this device.',
+            'You traced a proposal into a checked tool call, watched the next action change with the evidence, and recovered an interrupted order. You earned a pin.',
             [['replay', 'Play both mornings again']],
           ];
         if (otherDone)

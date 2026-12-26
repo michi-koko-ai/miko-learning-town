@@ -12,6 +12,11 @@ const TownTrail = (() => {
     const has = (xs, k) => Array.isArray(xs) && xs.includes(k);
     const add = (title, topic, area, level, tags, url, done) =>
       entries.push({ title, topic, area, level, tags, url, done });
+    add('注意力灯塔 · Attention', '位置编码、QKV、单头与多头、自注意力、交叉注意力及 KV Cache', '推理岛', 0,
+      ['Serving'], 'attention.html', () => {
+        const passed = raw('miko.lamp.attention.v1');
+        return Array.isArray(passed) && Array.from({length:13}, (_,i) => i+1).every(i => passed.includes(i));
+      });
     const district = ['Foundations', 'Harnesses', 'Memory', 'Harnesses', 'Evaluation', 'Serving'];
     quests.forEach((q) =>
       add(

@@ -898,7 +898,7 @@
             : twinsBooth()) +
       '<p class="booth-note" role="status">' +
       clean(
-        reply || (s.won ? 'The ticket is saved on this device.' : 'The projection bench is ready.'),
+        reply || (s.won ? 'Ticket collected.' : 'The projection bench is ready.'),
       ) +
       '</p>';
     if (focus) panel.querySelector(focus)?.focus({ preventScroll: true });

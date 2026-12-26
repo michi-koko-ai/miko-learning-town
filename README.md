@@ -1,6 +1,23 @@
 # Miko Learning Town
 
-**New to agents?** [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/). Build a helper for Koko’s two-coin breakfast and follow its model, harness, tool and runtime through one decision. The [13-unit study path](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) gives each skill a problem, a practice game and a graduation check.
+## 推理岛 · 注意力灯塔
+
+Open [Inference Island](dist/island-serving.html) and choose 注意力灯塔. The same lesson is available at [Attention](dist/islands.html#play/attention.html) and in the portable map. Complete 12 checkpoints plus a three-part mission for one stamp. The lesson uses fixed teaching weights and runs offline except for linked readings. Edit src/attention, run python3 build.py and python3 tools/portable_islands.py, then run node tests/attention.cjs with happy-dom 20.11.12 installed.
+
+## Miko 学习群岛
+
+Open [the archipelago](dist/islands.html) to explore the six islands with Michi and Koko. Click a gold marker to play a challenge connecting both islands. The ship opens the full itinerary. The compass explains the controls. Each island, route, search, log and game opens in the same tab. Select 返回主海图 at any point to return to the chart. Browser back and forward restore the previous page and search filters. The original streets are still available at [Bakery Lane](dist/walk.html).
+
+Open [GitHub Pages](https://michi-koko-ai.github.io/miko-learning-town/) for the current map. Each island has its own URL, for example [推理岛](https://michi-koko-ai.github.io/miko-learning-town/island-serving.html). The original town and direct quest URLs stay available.
+
+The legacy browser passport is read-only. Guest play keeps new progress in memory for the life of the page. Only an authenticated cloud host can supply a durable save adapter. The save indicator changes to 已保存到云端 only after the adapter acknowledges the pending writes. Never commit personal saves or service credentials. Run `node tests/passport.cjs` for the closed-page recovery, stale-response and failed-write tests with a simulated store. The map counts each catalog URL once, even when several islands share a game.
+
+- Run `python3 build.py` to regenerate the HTML and the shared catalog. Serve `dist/` over HTTP or HTTPS so that the existing games can load ES modules.
+- Edit `src/journey/islands.template.html`, `dist/islands.js` and `dist/islands.css` for the map. The landscape and portrait artwork have separate coordinates.
+- Run `python3 tools/portable_islands.py` for a single-file preview. It embeds the map, warmups, searchable catalog and 25 core quests plus the Attention lab. Other games require the existing site and appear beneath the same navigation. The preview tracks warmup stars separately from the hosted passport.
+- Run `node tests/islands.cjs` with `happy-dom` 20.11.12 available. This exercises navigation, coverage, progress, return tickets and the original ferry quest in a simulated DOM. It does not verify visual layout.
+
+**New to agents?** [Start on Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/walk.html). Build a helper for Koko’s two-coin breakfast and follow its model, harness, tool and runtime through one decision. The [13-unit study path](https://michi-koko-ai.github.io/miko-learning-town/pocket-map.html) gives each skill a problem, a practice game and a graduation check.
 
 [Visit Tebukuro Mitten Station](https://michi-koko-ai.github.io/miko-learning-town/tebukuro.html#parlor). Return two pairs of mittens, trace who supplied each tool argument, then play all six rush-hour schedules with real OpenAI Agents SDK and Pi receipts. [Episode 205 and runnable experiments](field-notes/205-the-clerk-with-two-name-tags.md).
 

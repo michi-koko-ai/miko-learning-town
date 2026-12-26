@@ -698,7 +698,7 @@ function drawNight() {
       .join("") +
     "</ol></details>" +
     (knot
-      ? '<p class="stamp">✦ Copper Queue Knot saved on this device.</p>'
+      ? '<p class="stamp">✦ Copper Queue Knot earned.</p>'
       : "");
 }
 el("night-body").onclick = (e) => {

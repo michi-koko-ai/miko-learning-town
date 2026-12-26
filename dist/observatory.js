@@ -468,7 +468,7 @@
     desk.innerHTML =
       body +
       '<p class="keeper" role="status">' +
-      h(message || (state.won ? 'Chart saved on this device.' : TraceBook[mode].goal)) +
+      h(message || (state.won ? 'Chart complete.' : TraceBook[mode].goal)) +
       '</p>';
     if (mode === 'clock' && !state.won) scrub();
     if (focus) desk.querySelector(focus)?.focus({ preventScroll: true });

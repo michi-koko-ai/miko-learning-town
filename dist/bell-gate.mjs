@@ -238,7 +238,7 @@ function draw(focus = false) {
     </div>
     <div class="bell-book">
       <b>The agent loop</b><ol class="bell-flow">${steps}</ol>${casebook}
-      <small>${stored ? 'Saved in this browser. ' : ''}This practice model follows a script. The tool reads records in this game.
+      <small>${stored ? 'Recorded for this visit. ' : ''}This practice model follows a script. The tool reads records in this game.
         <a href="bell-search.mjs" download>Download the JavaScript behind the case</a>
       </small>
     </div>`;

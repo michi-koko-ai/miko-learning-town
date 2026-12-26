@@ -328,13 +328,45 @@ ink = json.loads((ROOT / 'src/ink/results.json').read_text())
 (DIST / 'ink-scores.js').write_text('/* Recorded token losses from the pinned SmolLM2 base model. */\nconst InkScores = ' +
     json.dumps(ink, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c') +
     ';\nif(typeof module!=="undefined" && module.exports)module.exports=InkScores;\n')
+# Keep the hosted lesson and the portable chart on the same model and content.
+attention = ROOT / "src" / "attention"
+lesson = (attention / "template.html").read_text()
+for token, name in [("__STYLE__", "style.css"), ("__MODEL__", "model.js"), ("__LESSON__", "lesson.js")]:
+    lesson = lesson.replace(token, (attention / name).read_text())
+(DIST / "attention.html").write_text(lesson)
+
 # A town entrance needs every route. Fetch the shared catalog in one request.
 catalog = '\n;\n'.join((DIST / (name + '.js')).read_text() for name in catalog_scripts)
 (DIST / 'town-catalog.js').write_text(catalog)
 revision = hashlib.sha256(catalog.encode()).hexdigest()[:12]
 script_tags = f'<script defer src="town-catalog.js?v={revision}"></script>'
-for page in ('journey', 'tram', 'walk'):
+for page in ('journey', 'tram', 'walk', 'islands'):
     source = (ROOT / 'src' / 'journey' / (page+'.template.html')).read_text()
     (DIST / (page+'.html')).write_text(source.replace('__CATALOG_SCRIPTS__', script_tags).replace(
         '__TRAIL_DATA__', json.dumps(trail, ensure_ascii=False).replace('<', r'\u003c')))
 runpy.run_path(str(ROOT / 'src/school/build_school.py'))['build_school'](script_tags, trail)
+
+# Give every island a document URL. Only the chart needs the map artwork.
+chart = (DIST / 'islands.html').read_text()
+shell = chart[:chart.index('<main id="atlas"')] + chart[chart.index('<main id="destination"'):]
+shell = shell.replace('<main id="destination" hidden>', '<main id="destination">')
+shell = shell.replace('id="home-label">群岛海图', 'id="home-label">返回主海图')
+shell = shell.replace('data-home class="current"', 'data-home')
+for port, label in {
+    'start': '启航岛', 'memory': '记忆岛', 'tools': '工具岛',
+    'serving': '推理岛', 'eval': '评测岛', 'plan': '协作岛',
+}.items():
+    doc = shell.replace('<body>', f'<body class="reading" data-island="{port}">')
+    doc = doc.replace('<title>Miko 学习群岛 · Miko Learning Town</title>',
+                      f'<title>{label} · Miko 学习群岛</title>')
+    (DIST / f'island-{port}.html').write_text(doc)
+
+# Run before the first game script, including inline scripts in older levels.
+# Field notes only contain reading material and do not use the passport.
+passport = '<script src="passport.js"></script>'
+for path in sorted(DIST.glob('*.html')):
+    if path.name.startswith('field-note-'):
+        continue
+    html_page = path.read_text()
+    if '<script' in html_page and passport not in html_page:
+        path.write_text(html_page.replace('<script', passport + '\n<script', 1))
