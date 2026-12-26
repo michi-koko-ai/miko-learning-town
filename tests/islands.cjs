@@ -114,12 +114,12 @@ for (const [width, height] of [
   assert.equal(all('.port.earned').length, 0); // previous guest pages were closed
   go('[data-open=search]');
   go('a[data-game="index.html#play/q01"]');
-  assert.equal(q('iframe').src, 'https://miko.test/index.html?atlas=1#play/q01');
+  assert.equal(q('iframe').src, 'https://miko.test/index.html?atlas=1&v=5#play/q01');
   assert.equal(q('#home-label').textContent, '返回主海图');
   home();
   win.dispatchEvent(new win.Event('pageshow'));
   go('#crew');
-  assert.equal(q('iframe').src,'https://miko.test/index.html?atlas=1#play/q01');
+  assert.equal(q('iframe').src,'https://miko.test/index.html?atlas=1&v=5#play/q01');
   home();
   win.close();
   console.log('All', total, 'unique quests accounted for');
