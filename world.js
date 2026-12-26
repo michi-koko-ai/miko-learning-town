@@ -63,7 +63,7 @@
     glow.scale.set(pulse,pulse*(map.clientWidth/Math.max(1,map.clientHeight)),1);
     glints.forEach((g,i)=>g.material.opacity=reduced.matches?.4:Math.max(.02,Math.sin(time/500+i)*.8));
     renderer.render(scene,camera);
-    if (!reduced.matches && !document.hidden && !map.closest('[hidden]') && !document.querySelector('dialog[open]')) frame=requestAnimationFrame(draw);
+    if (!reduced.matches && !document.hidden && !map.closest('[hidden]')) frame=requestAnimationFrame(draw);
   }
   function wake() {if(!frame) frame=requestAnimationFrame(draw);}
   window.townTravel=(x,y)=>{
@@ -78,7 +78,10 @@
     renderer.setSize(map.clientWidth,map.clientHeight,false);wake();
   }
   new ResizeObserver(resize).observe(map);
-  new MutationObserver(wake).observe(document.querySelector('dialog'),{attributes:true,attributeFilter:['open']});
+  const visibility = new MutationObserver(resize);
+  for (const section of document.querySelectorAll('#main, #map-view')) {
+    visibility.observe(section, {attributes:true, attributeFilter:['hidden']});
+  }
   reduced.addEventListener('change',wake);document.addEventListener('visibilitychange',wake);
   renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();map.dataset.renderer='illustrated';cancelAnimationFrame(frame);});
   renderer.domElement.addEventListener('webglcontextrestored',()=>{map.dataset.renderer='three';frame=0;resize();});
