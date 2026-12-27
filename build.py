@@ -348,6 +348,12 @@ runpy.run_path(str(ROOT / 'src/school/build_school.py'))['build_school'](script_
 
 # Give every island a document URL. Only the chart needs the map artwork.
 chart = (DIST / 'islands.html').read_text()
+courses = {key: json.loads((ROOT / 'src' / 'courses' / (key + '.json')).read_text())
+           for key in ('start', 'memory', 'tools', 'serving', 'eval', 'plan')}
+directory = {key: [[l['zh'], l['en']] for l in book['levels']] for key, book in courses.items()}
+encoded = json.dumps(directory, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+chart = chart.replace('</body>', f'<script type="application/json" id="course-index">{encoded}</script>\n</body>')
+(DIST / 'islands.html').write_text(chart)
 shell = chart[:chart.index('<main id="atlas"')] + chart[chart.index('<main id="destination"'):]
 shell = shell.replace('<main id="destination" hidden>', '<main id="destination">')
 shell = shell.replace('id="home-label">群岛海图', 'id="home-label">返回主海图')
@@ -359,6 +365,16 @@ for port, label in {
     doc = shell.replace('<body>', f'<body class="reading" data-island="{port}">')
     doc = doc.replace('<title>Miko 学习群岛 · Miko Learning Town</title>',
                       f'<title>{label} · Miko 学习群岛</title>')
+    course = courses[port]
+    if course['id'] != port or len(course['levels']) != 6:
+        raise ValueError(f'Expected six levels for {port}')
+    packet = json.dumps(course, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    assets = ('<link rel="stylesheet" href="academy.css?v=1">\n'
+              '<link rel="stylesheet" href="simulators.css?v=1">\n'
+              '<script defer src="simulators.js?v=1"></script>\n'
+              '<script defer src="academy.js?v=1"></script>\n')
+    doc = doc.replace('<script defer src="islands.js', assets + '<script defer src="islands.js')
+    doc = doc.replace('</body>', f'<script type="application/json" id="course-data">{packet}</script>\n</body>')
     (DIST / f'island-{port}.html').write_text(doc)
 
 # Run before the first game script, including inline scripts in older levels.

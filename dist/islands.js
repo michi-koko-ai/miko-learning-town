@@ -337,6 +337,7 @@
   const page = $('article'),
     activity = $('#activity'),
     atlas = $('#atlas');
+  const academy = window.MikoAcademy;
   const homeTitle = document.title;
   let current = null;
   const storeKey = 'miko.islands.log.v1';
@@ -449,11 +450,12 @@
       )
       .join('');
     return (
-      intro +
+      (academy ? academy.dock(land, land.games.length) : intro) +
       (land.id === 'serving' ? launch(byURL.get('attention.html'),
         (byURL.get('attention.html').done() ? '✓ 已通关 · ' : '') + '注意力灯塔 · Attention',
         '从位置与 Q、K、V 到多头注意力和 KV 缓存　·　12 站实验 + 终局',
         'depart lamp-entry') : '') +
+      (academy ? '<h2 class="voy-extra">港口练习与相邻岛屿</h2>' : '') +
       '<div class="study"><section class="lesson">' +
       quiz +
       launch(byURL.get(land.lead), '进入关卡 · ' + land.title, byURL.get(land.lead).title) +
@@ -491,9 +493,25 @@
       list(games)
     );
   }
+  const courseIndex = JSON.parse($('#course-index')?.textContent || '{}');
+  function directory(term = '', island) {
+    if (preview) return '';
+    const parts = islands.filter(land => !island || land.id === island).map(land => {
+      const items = (courseIndex[land.id] || []).map(([zh, en], i) => {
+        const terms = (land.name + ' ' + land.topic + ' ' + zh + ' ' + en).toLowerCase();
+        if (!term.split(/\s+/).every(t => terms.includes(t))) return '';
+        const href = (entry === land.id ? '' : destinationURL(land.id)) + '#course/' + (i+1);
+        return '<a href="' + clean(href) + '"><span>0' + (i+1) + '</span> ' + clean(zh) +
+          '<small>' + clean(en) + '</small></a>';
+      }).join('');
+      return items ? '<section><h3>' + land.name + '</h3><div>' + items + '</div></section>' : '';
+    }).join('');
+    return parts ? '<div class="lesson-directory">' + parts + '</div>' : '';
+  }
   function routesPage() {
     return (
       head('学习航线', '猫爪号 · VOYAGES') +
+      (preview ? '' : '<h2>六岛主线 · 36 关</h2><p>每座岛从 01 开始。第 1 层认识原理，第 2 层动手拆解，第 3 层接受工程挑战。</p>' + directory() + '<h2>跨岛任务</h2>') +
       '<p>跟着 Michi 和 Koko 环岛一周。每条航线都有一项需要两座岛知识的任务，也可以任选一段起航。</p>' +
       routes
         .map(
@@ -522,7 +540,7 @@
       '</select><select ' +
       (preview ? 'hidden' : '') +
       ' aria-label="进度"><option value="">全部</option><option value="0">未通关</option><option value="1">已通关</option></select></div>' +
-      '<div class="mark" id="total"  aria-live="polite"></div><section id="results"></section>'
+      '<div id="course-matches"></div><div class="mark" id="total"  aria-live="polite"></div><section id="results"></section>'
     );
   }
   function filter() {
@@ -535,10 +553,13 @@
         (status.value === '' || !!g.done() === Boolean(+status.value)) &&
         term.split(/\s+/).every((t) => allText.get(g).includes(t)),
     );
-    $('#total').textContent = games.length + ' / ' + source.length + ' 关';
+    const matches = term && !rank.value && !status.value
+      ? directory(term, current.startsWith('list-') ? current.slice(5) : '') : '';
+    $('#course-matches').innerHTML = matches ? '<h2>主线课程</h2>' + matches : '';
+    $('#total').textContent = (matches ? '拓展练习 · ' : '') + games.length + ' / ' + source.length + ' 关';
     $('#results').innerHTML = games.length
       ? list(games)
-      : '<p>没有找到相关关卡。试试岛名、英文术语，或调整筛选条件。</p>';
+      : matches ? '' : '<p>没有找到相关关卡。试试岛名、英文术语，或调整筛选条件。</p>';
   }
   function log() {
     const games = recent().map((u) => byURL.get(u));
@@ -571,6 +592,7 @@
     return (
       head('航海日志', '我的护照 · PASSPORT') +
       summary +
+      (academy?.journal() || '') +
       '<b>已通关 ' +
       count(catalog) +
       ' / ' +
@@ -639,15 +661,19 @@
     activity.replaceChildren(frame);
   }
   function showPage(key, restore = false) {
-    const land = islands.find((l) => l.id === key);
+    const course = academy?.parse(key);
+    const land = islands.find((l) => l.id === (key === 'dock' ? entry : key));
     const cross = routes.find((_, i) => key === 'cross-' + i);
     const subset = islands.find((l) => 'list-' + l.id === key);
     const render = { routes: routesPage, log, help, search: () => browser() };
     const game = gameKeys.get(key);
     const resource = Object.hasOwn(resources, key) ? resources[key] : null;
     const playing = Boolean(game || resource);
-    if (!land && !cross && !subset && !playing && !Object.hasOwn(render, key)) key = 'map';
+    if (!course && !land && !cross && !subset && !playing && !Object.hasOwn(render, key)) key = 'map';
     if (key === current && !restore) return;
+    academy?.leave();
+    page.classList.toggle('voy-atlas', !!academy && !!land);
+    page.classList.toggle('voy-play', !!course);
     current = key;
     const home = key === 'map';
     if (home && !atlas) {
@@ -679,6 +705,10 @@
       const [title, url] = game ? [game.title, game.url] : resource;
       document.title = title + ' · Miko 学习群岛';
       loadActivity(title, url);
+    } else if (course) {
+      academy.render(page, course, navigate);
+      document.title = $('#heading').textContent + ' · ' + homeTitle;
+      $('#heading').focus({ preventScroll: true });
     } else {
       page.innerHTML = land
         ? islandPage(land)
@@ -688,7 +718,7 @@
             ? browser(subset)
             : render[key]();
       document.title = $('#heading').textContent + ' · Miko 学习群岛';
-      if ($('input')) {
+      if (page.querySelector('#results')) {
         const fields = page.querySelectorAll('input,select');
         const saved = history.state?.filters;
         if (restore && saved) fields.forEach((field, i) => (field.value = saved[i] || ''));
@@ -699,6 +729,7 @@
     window.scrollTo(0, restore ? history.state?.scroll || 0 : 0);
   }
   function navigate(key) {
+    if (academy && key === entry) key = 'dock';
     if (documents && (isIsland(key) || (key === 'map' && entry !== 'map'))) {
       location.assign(destinationURL(key));
       return;
@@ -791,7 +822,7 @@
       }
     }
   });
-  page.addEventListener('input', filter);
+  page.addEventListener('input', () => { if (page.querySelector('#results')) filter(); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && current !== 'map') navigate('map');
     if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.target.closest('input,select,textarea')) {
