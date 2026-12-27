@@ -381,8 +381,8 @@ for port, label in {
               '<script defer src="academy.js?v=3"></script>\n')
     if port == 'memory':
         assets = assets.replace('<script defer src="academy.js?v=3"></script>',
-                                '<link rel="stylesheet" href="memory-lab.css?v=1">\n'
-                                '<script defer src="memory-lab.js?v=1"></script>\n'
+                                '<link rel="stylesheet" href="memory-lab.css?v=2">\n'
+                                '<script defer src="memory-lab.js?v=2"></script>\n'
                                 '<script defer src="academy.js?v=4"></script>')
     doc = doc.replace('<script defer src="islands.js', assets + '<script defer src="islands.js')
     doc = doc.replace('</body>', f'<script type="application/json" id="course-data">{packet}</script>\n</body>')

@@ -15,7 +15,7 @@ const chapters=[
  ['research','研究档案','Research notebook','哪些设计经得起对照实验？','沿时间线找出每项设计要解决的难题，再切换实验设置，看看什么条件下收益会消失。'],
  ['challenge','独立挑战','Transfer test','换个任务，你能设计记忆吗？','这次没有周报。请帮 Michi 和 Koko 为跨岛送货助手设计一套记忆规则。每道题都要面对一个具体的失误。']
 ];
-const initial=()=>({mode:0,route:0,step:0,inspect:-1,kind:4,axis:1,store:1,day:2,known:1,guard:1,top:1,write:0,phase:0,gap:0,merge:-1,system:0,policy:0,live:0,report:false,era:6,study:0,trial:0,item:0,answer:-1,passed:0});
+const initial=()=>({mode:0,route:1,step:0,inspect:-1,kind:4,axis:1,store:1,day:2,known:1,guard:1,top:1,write:0,phase:0,gap:0,merge:-1,system:0,policy:0,live:0,report:false,era:6,study:0,trial:0,item:0,answer:-1,passed:0});
 const s=initial();
 const n2=n=>String(n).padStart(2,'0');
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -48,10 +48,18 @@ function intro(){
  ${guide('Michi','如果我问的是“上周为什么用英文”，你还会把那条过期的记录丢掉吗？')}
  ${title('从一次调用开始','Agent Memory（智能体记忆）是一套让过去的经历影响后续决策的机制。系统要决定留下什么、何时取回、交给模型多少，以及何时更正。')}
  <div class="ml-split">${note('同一会话 · 接着做','助手查了日历，还没写完周报。程序把工具结果和草稿装进下一轮请求，模型就能继续。消息太长时，系统还得挑选或压缩。')}${note('换个会话 · 带什么走','草稿进度留在原线程，项目的语言偏好可以另存。新线程按授权取回这条偏好，再放进本轮上下文。只把它写进库里，模型仍然看不见。')}</div>
- ${title('全景图 · 三条路径怎样接在一起？','绿色是当前任务，琥珀色是可跨会话使用的记录，紫色是可以延后执行的整理工作。图中是可组合的参考设计。')}
+ ${title('全景图 · 三层系统怎样接在一起？','绿色是当前任务，琥珀色是可跨会话使用的记录，紫色是可以延后执行的整理工作。图中是可组合的参考设计。')}
  ${architecture(true)}${lens()}${source('s5','s4','memKinds','anatomy')}`;
 }
 
+
+const payload=[
+ ['session=S3 · project=A','messages=[request]','missing=report.language','ask("请确认周报语言")'],
+ ['S3 · 02/09 · weekly_report','scope=(user, A)','candidates=[E39, E12]','use=E12 · expired=E39','context=[request, E12:zh]','call #7 → calendar.read','range=this_week · allowed','result #7 · guests=[]','append(result #7)','draft.lang=zh · guests=[]','status=ready_for_review','record(S3, draft_created)','write=skip · no_new_rule'],
+ ['S2 · 02/05 · exception','scope=A · lang=en · this_week','intent=temporary_override','confirm("仅本周有效")','event=E39 · source=user','valid=[02/02, 02/09)','E12:zh + E39:en','index[A] ← [E12, E39]'],
+ ['sources=[E12, E39, E40]','snapshot=v1 + delta','E40 → E39 · duplicate','v2 · E39.until=02/09','checks=[date, scope] · pass','active_version=v2','index[A] → v2'],
+ ['S4 · 02/10 · lang=ja','project=A · from=02/10','intent=change_default','confirm("从今天起")','event=E51 · source=user','close(E12, 02/10)','E51:ja · from=02/10','default[A] → E51']
+];
 
 // The coordinates are shared by the SVG and native buttons. The compact view keeps
 // the same topology, replacing secondary node captions with the detail panel.
@@ -121,7 +129,7 @@ function architecture(inline=false){
  <div aria-live="polite"><div class="ml-caption">${s.inspect>=0?'组件拆解':name+'　'+n2(step+1)+' / '+n2(steps.length)}</div>
  <h3>${zh} <small>${en}</small></h3>
  ${s.inspect>=0?`<p><b>${q}</b></p><p>${desc}</p>${trail([['示例输入',inp],['示例输出',out]])}${note('少了它',miss,'warn')}`:
- `<p class="ml-current">${event}</p><p><b>${q}</b> ${desc}</p>${btn('component',node,'查看输入、输出与缺失后果 →',null,'ml-text')}`}</div></div></div>
+ `<p class="ml-current">${event}</p><div class="ml-payload"><small>本步数据 · 教学样例</small><code>${esc(payload[r][step])}</code></div><p><b>${q}</b> ${desc}</p>${btn('component',node,'查看输入、输出与缺失后果 →',null,'ml-text')}`}</div></div></div>
  ${inline?'':`<div class="ml-ticks" aria-label="跳至某一步">${steps.map(([n],j)=>btn('seek',j,`${n2(j+1)} ${components[n][0]}`,step===j&&s.inspect<0)).join('')}</div>`}`;
 }
 function structure(){
@@ -165,7 +173,7 @@ const cross=[
  ['下次怎么判断？','先查当次要求','再验项目与有效期','最后用默认或追问','把任务结果记作通用操作步骤，换到别的项目就会错。']
 ];
 function taxonomy(){
- const k=s.kind,[cn,en,question,info,write,read]=atlas.kinds[k];
+ const k=s.kind,[cn,en,question,info,write,read]=atlas.kinds[k].map(line=>line.replaceAll('S8','S2').replaceAll('S9','S3').replaceAll('上周二 A 项目收到英文邀请','上周四 A 项目收到英文邀请'));
  const [ask,a,b,c,err]=cross[k];
  return `<div class="ml-tax">
  <div class="ml-branches">${[['可见范围与生命周期','哪些材料能进入这一次请求？',[0,1,2,3]],['保存的内容','我需要事实、经历，还是做法？',[4,5,6]]].map(([name,question,ids])=>`<section><h3>${name}</h3><p>${question}</p>${ids.map(j=>btn('kind',j,`<b>${atlas.kinds[j][0]}</b><small>${atlas.kinds[j][1]}</small>`,j===k)).join('')}</section>`).join('')}</div>
@@ -396,6 +404,10 @@ function render(page,course){
   const opened=[...stage.querySelectorAll('details')].map(d=>d.open);
   stage.innerHTML=views[j]();
   stage.querySelectorAll('details').forEach((el,n)=>el.open=!!opened[n]);
+  if(j===7){
+   const badge=page.querySelector('.ml-nav a[aria-current="page"]');
+   if(badge)badge.innerHTML='<small>08</small> 独立挑战'+(s.item===6?' ✓':'');
+  }
   if(!button)return;
   const {ml,k}=button.dataset;
   let dest=stage.querySelector(`[data-ml="${ml}"][data-k="${k}"]`);
@@ -405,7 +417,7 @@ function render(page,course){
    dest.focus({preventScroll:true});
    if(ml==='advance'||ml==='retry'){
     const heading=page.querySelector('#heading');heading.scrollIntoView({block:'start'});
-   }else if(ml!=='phase'&&Math.abs(dest.getBoundingClientRect().top-y)>8){
+   }else if(ml!=='phase'&&ml!=='component'&&Math.abs(dest.getBoundingClientRect().top-y)>8){
     window.scrollBy(0,dest.getBoundingClientRect().top-y);
    }
   }
