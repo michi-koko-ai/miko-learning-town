@@ -155,7 +155,7 @@ function refLine(keys){
 }
 function conceptExtra(l,s,i){
  const dest=(island,n,title)=>`<a class="tx-jump" href="${island===id?'':'island-'+island+'.html'}#course/${n}">${esc(title)} ↗</a>`;
- if(id==='memory')return `<div class="tx-jumps"><a class="tx-jump" href="${link(i,4)}">记忆类型与层级图 →</a><a class="tx-jump" href="${link(i,5)}">Nightly Dreaming 实验 →</a></div>`;
+ if(id==='memory')return `<div class="tx-jumps"><a class="tx-jump" href="${window.MikoMemory?'#course/'+(i+1)+'/types':link(i,4)}">记忆类型与层级图 →</a><a class="tx-jump" href="${link(i,5)}">Nightly Dreaming 实验 →</a></div>`;
  if(id==='tools'&&(i===0||i===2)||id==='start'&&i===0){
    return `<section class="tx-connect"><h2>这三个概念怎样配合？</h2>
      <p>智能体循环负责决定是否还要继续。模型发出函数调用，说明需要什么动作和参数。工具既可以是应用里的本地函数，也可以由客户端通过 MCP 找到远端服务。</p>
@@ -164,6 +164,7 @@ function conceptExtra(l,s,i){
  return '';
 }
 function memNav(i,tab){
+ if(window.MikoMemory)return window.MikoMemory.entry(i,tab===-1);
  return `<div class="tx-jumps tx-mapnav">${[[4,'记忆全景'],[5,'夜间整理与厂商对照']].map(([n,title])=>`<a href="${link(i,n)}" class="tx-jump"${tab===n?' aria-current="page"':''}>${title} ${tab===n?'●':'↗'}</a>`).join('')}</div>`;
 }
 function options(items,action,current){
@@ -325,6 +326,7 @@ function counter(){
  badge.parentElement.title=name+'主线进度 · 查看航海日志';
 }
 function render(page,course,navigate){
+ if(course[1]==='lab'){cleanup=window.MikoMemory.render(page,course);return;}
  const [i,tab]=course,l=levels[i],s=levelsState[i];
  const deep=tab>3;
  const tech=tab===5?atlas.dream:l.tech, state=tab===5?s.night:s;
@@ -332,7 +334,7 @@ function render(page,course,navigate){
  page.innerHTML=`<div class="va-shell">
  <aside class="va-toc"><a href="#dock" class="va-back">‹　${name} · 主线航程</a>${picture('va-mini')}${progress()}${chain(i,true)}<div class="va-footnote">仅记录本页进度</div></aside>
  <div class="va-main"><div class="va-meta"><a href="#dock">${name}</a>　 /　${tiers[Math.floor(i/2)]}　 /　第 ${no(i+1)} 关</div>
- <h1 tabindex="-1" id="heading">${tab===4?'记忆全景':tab===5?'夜间记忆整理':esc(l.zh)}</h1><div class="va-sub">${tab===4?'Agent Memory':tab===5?'Nightly Dreaming':esc(l.en)}</div>
+ <h1 tabindex="-1" id="heading">${tab===4?'记忆分层与召回':tab===5?'个人 Wiki 夜间同步':esc(l.zh)}</h1><div class="va-sub">${tab===4?'Agent Memory':tab===5?'Nightly Dreaming':esc(l.en)}</div>
  ${tab===1?`<div class="va-speech"><span role="img" aria-label="Michi 和 Koko"></span><p>${esc(l.mission)}</p></div>`:''}
  ${id==='memory'&&tab!==1?memNav(i,tab):''}
  <div class="va-tabs">${tabs.map((title,n)=>`<a href="${link(i,n)}" ${tab===n?'aria-current="page"':''}><span>${no(n+1)}</span> ${n===3&&s.done?'✓ ':''}${title}</a>`).join('')}</div>
@@ -526,6 +528,8 @@ window.MikoAcademy={
  dock,render,counter,leave:()=>cleanup(),
  journal:()=>`<a class="va-log" href="#dock">${name} · 主线 ${score()}/6　查看本页航程 ›</a>`,
  parse:key=>{
+   const study=window.MikoMemory?.parse(key);
+   if(study)return study;
    const parts=/^course\/([1-6])(?:\/(learn|flow|practice|check|memory|dream))?$/.exec(key);
    if(!parts)return null;
    const view=paths.indexOf(parts[2]||'learn');
