@@ -511,7 +511,7 @@
   function routesPage() {
     return (
       head('学习航线', '猫爪号 · VOYAGES') +
-      (preview ? '' : '<h2>六岛主线 · 36 关</h2><p>每座岛从 01 开始。第 1 层认识原理，第 2 层动手拆解，第 3 层接受工程挑战。</p>' + directory() + '<h2>跨岛任务</h2>') +
+      (preview ? '' : '<h2>六岛主线 · 36 关</h2><p>每座岛从 01 开始。第 1 层认识原理，第 2 层动手拆解，第 3 层接受工程挑战。</p>' + directory() + '<a class="link" href="https://github.com/michi-koko-ai/miko-learning-town/blob/main/COURSES.md">查看学习指南与各关原始资料 ↗</a><h2>跨岛任务</h2>') +
       '<p>跟着 Michi 和 Koko 环岛一周。每条航线都有一项需要两座岛知识的任务，也可以任选一段起航。</p>' +
       routes
         .map(
@@ -735,7 +735,7 @@
       return;
     }
     if (key !== current) {
-      const filters = Array.from(page.querySelectorAll('input,select'), (el) => el.value);
+      const filters = Array.from(page.querySelectorAll('.filters input,.filters select'), (el) => el.value);
       try {
         history.replaceState({ filters, scroll: window.scrollY }, '');
         history.pushState(null, '', '#' + key);
@@ -749,6 +749,7 @@
     $('#score').innerHTML = preview
       ? stars.size + '<small>/ 6</small>'
       : count(catalog) + '<small>/ ' + catalog.length + '</small>';
+    if (academy) academy.counter();
     if (preview) $('#stamps').setAttribute('aria-label', '查看航海星');
     document
       .querySelectorAll('.port')
@@ -797,7 +798,7 @@
       } catch {}
     }
     if ('answer' in data) {
-      const land = islands.find((l) => l.id === current);
+      const land = islands.find((l) => l.id === (current === 'dock' ? entry : current));
       const right = +data.answer === land.correct;
       page.querySelectorAll('.answer').forEach((b) => b.setAttribute('aria-pressed', b === target));
       target.classList.toggle('right', right);

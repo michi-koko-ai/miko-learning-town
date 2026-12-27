@@ -369,10 +369,10 @@ for port, label in {
     if course['id'] != port or len(course['levels']) != 6:
         raise ValueError(f'Expected six levels for {port}')
     packet = json.dumps(course, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
-    assets = ('<link rel="stylesheet" href="academy.css?v=1">\n'
+    assets = ('<link rel="stylesheet" href="academy.css?v=2">\n'
               '<link rel="stylesheet" href="simulators.css?v=1">\n'
-              '<script defer src="simulators.js?v=1"></script>\n'
-              '<script defer src="academy.js?v=1"></script>\n')
+              '<script defer src="simulators.js?v=2"></script>\n'
+              '<script defer src="academy.js?v=2"></script>\n')
     doc = doc.replace('<script defer src="islands.js', assets + '<script defer src="islands.js')
     doc = doc.replace('</body>', f'<script type="application/json" id="course-data">{packet}</script>\n</body>')
     (DIST / f'island-{port}.html').write_text(doc)

@@ -30,10 +30,17 @@ for(const id of courses)for(const w of [390,1440]){
  click('.va-primary');
  for(const [i,l] of data.levels.entries()){
    assert.equal(q('#heading').textContent,l.zh,id+':'+i);
+   if(i===0){
+     assert.equal(all('.va-net button').length,6);
+     for(let j=0;j<6;j++){
+       go('part',j);assert(q('.va-sketch .va-event p').textContent);
+       assert.equal(q('.va-net [aria-pressed=true]').dataset.n,String(j));
+     }
+   }
    assert.equal(l.history.length,3);assert(l.cases.length>=2);
    assert(l.flow.length>=4 && l.flow.length<=5);
    assert.equal(l.quiz.length,2);assert.equal(l.lab.choices.length,3);
-   for(let j=0;j<3;j++){go('age',j);assert(q('.va-event').textContent.includes(l.history[j][1]));}
+   for(let j=0;j<3;j++){go('age',j);assert(q('.va-years + .va-event').textContent.includes(l.history[j][1]));}
    for(const a of all('article a.va-source'))assert.match(a.href,/^https:\/\//);
    click('.va-end .va-primary');
    for(const [j,row] of l.flow.entries()){
@@ -41,23 +48,59 @@ for(const id of courses)for(const w of [390,1440]){
    }
    if(id==='start'&&i===0)for(let j=0;j<5;j++){go('framework',j);assert(q('.va-miniflow').children.length>4);}
    assert(q('.msl-root'));
+   const sim=q('.msl-root');
+   click('.va-controls button:last-child');
+   assert.equal(q('.va-readout code').textContent,l.flow[0][2]);
+   click('.va-controls button:last-child');
+   assert.equal(q('.va-readout code').textContent,l.flow[1][2]);
+   assert.equal(q('.msl-root'),sim);
+   if(id==='tools'&&i===5){
+     const choose=(key,n)=>click('[data-msl-key="'+key+'"][data-msl-option="'+n+'"]');
+     choose('expired',1);choose('lost',1);click('[data-msl-do="reuse"]');
+     choose('expired',0);choose('lost',0);click('[data-msl-do="reuse"]');
+     const ledger=q('.msl-board').textContent;
+     assert.equal(ledger.match(/T43/g).length,2);
+     assert(ledger.includes('36 贝壳'));
+     click('[data-msl-do="reset"]');
+   }
    for(const el of all('.va-simulator input[type=range]')){
      el.value=el.max;el.dispatchEvent(new win.Event('input',{bubbles:true}));
    }
    assert(!/undefined|NaN|Infinity/.test(q('.va-simulator').textContent));
    click('.va-end .va-primary');
+   const [dest,number,question,title]=l.bridge;
+   assert(book.includes(dest)&&dest!==id);
+   const other=JSON.parse(fs.readFileSync('src/courses/'+dest+'.json'));
+   assert.equal(other.levels[number-1].zh,title);
+   assert(q('.va-bridge').textContent.includes(question));
+   assert.equal(q('.va-bridge').getAttribute('href'),'island-'+dest+'.html#course/'+number);
+   const [task,program,choices,right,why]=l.snippet;
+   assert(task&&why&&choices.length===3);
+   assert.equal(program.split('___').length,2);
+   go('snippet',(right+1)%3);assert(!q('.va-code-note .va-good'));
+   go('snippet',right);assert(q('.va-code-note .va-good'));
+   assert.equal(q('.va-code pre').textContent,program.replace('___',choices[right]));
    go('sort',1);assert(q('.va-hint').textContent.includes('线索'));
    for(const j of l.flow.keys())go('sort',j);
    assert(q('.va-hint').textContent.includes('✓'));
    click('.va-end .va-primary');
    for(const answer of [l.lab.answer,...l.quiz.map(x=>x[2])]){
      assert(Number.isInteger(answer)&&answer>=0&&answer<=2);
-     go('choose',(answer+1)%3);assert(q('.va-wrong'));assert(!q('[data-va=proceed]'));
+     const positions=()=>all('.va-answers button').map(btn=>+btn.dataset.n);
+     const order=positions();
+     assert.deepEqual([...order].sort(),[0,1,2]);
+     go('choose',(answer+1)%3);
+     assert.deepEqual(positions(),order);assert(q('.va-wrong'));assert(!q('[data-va=proceed]'));
      go('choose',answer);assert(q('.va-good'));go('proceed');
    }
    if(i===5){
      assert(!q('.va-victory'));go('submit');assert(q('.va-eval p'));
-     if(w===390)go('branch');
+     if(w===390){
+       q('[data-entry]').value='33';go('branch');
+       assert(q('[data-va="branch"]').textContent.includes('确认'));
+       assert.equal(q('[data-entry]').value,'33');go('branch');
+       assert.equal(q('[data-entry]').value,'');
+     }
      const correct={
        start:[[0,1,'R38'],[0,1,'R39']],memory:[[75,1,50],[50,0,50]],tools:[[2,3,27],[2,4,36]],
        serving:[[60,30,60,150],[70,30,60,160]],eval:[[18,'B',1],[18,'C',1]],plan:[['BD',6,5,2],['BC',8,6,2]]
@@ -65,7 +108,9 @@ for(const id of courses)for(const w of [390,1440]){
      all('[data-entry]').forEach((el,j)=>el.value=String(correct[j]));
      go('submit');
    }
-   assert(q('.va-victory'));assert.equal(all('.va-compact .va-done').length,i+1);
+   assert(q('.va-victory'));
+   assert(q('#score').textContent.startsWith((i+1)+'/ 6'));
+   assert.equal(all('.va-compact .va-done').length,i+1);
    assert.equal(q('[data-home]').getAttribute('href'),'islands.html');
    if(i<5)click('.va-victory .va-primary');
    count++;
@@ -73,6 +118,14 @@ for(const id of courses)for(const w of [390,1440]){
  assert(q('.va-victory').textContent.includes('全关通过'));
  click('.va-victory [href="#dock"]');
  assert.equal(all('.va-done').length,6);
+ click('button[data-answer="0"]');
+ assert(q('#feedback').textContent.length>0);
+ click('[data-open="routes"]');
+ assert.equal(all('.lesson-directory a').length,36);
+ click('[data-open="search"]');
+ q('input').value='Agent Loop';
+ q('input').dispatchEvent(new win.Event('input',{bubbles:true}));
+ assert(q('#course-matches a').textContent.includes('智能体循环'));
  click('[data-open="log"]');assert(q('.va-log').textContent.includes('6/6'));
  click('.va-log');click('[data-open^="list-"]');
  assert(all('#results a').length>0);
