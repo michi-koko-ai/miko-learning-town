@@ -15,8 +15,23 @@
 
 ## 专题入口
 
-- [记忆全景](https://michi-koko-ai.github.io/miko-learning-town/island-memory.html#course/1/memory)把可见范围、生命周期和信息内容分开，拆解原始事件、记忆笔记、索引、预载与召回。
-- [Nightly Dreaming](https://michi-koko-ai.github.io/miko-learning-town/island-memory.html#course/1/dream)可分别运行来源齐全和权限不足两条路径。对照 [Gemini Agent 的个人 Wiki](https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/self-maintaining-wiki)、[Google Memory Bank](https://docs.cloud.google.com/gemini/platform/scale/memory-bank)、[Anthropic 的记忆分层研究](https://www.anthropic.com/research/components-of-agent-memory)与 [OpenAI 的 ChatGPT 记忆系统](https://openai.com/index/chatgpt-memory-dreaming/)。
+### Agent Memory · 智能体记忆
+
+跟着 Michi 和 Koko 处理同一个跨会话请求。先亲手复现失误，逐步修复，最后切换到没见过的港口调度任务。下列八站可独立访问，不改变记忆岛六关主线的印章数。
+
+- [失忆实验](https://michi-koko-ai.github.io/miko-learning-town/island-memory.html#course/1/memory)　同一个请求，比较不带历史、只用最近记录和保留适用范围
+- [全景架构](https://michi-koko-ai.github.io/miko-learning-town/island-memory.html#course/1/architecture)　在一张 16 组件的图上切换五条路径，拆解在线调用、写入和后台更新
+- [记忆类型](https://michi-koko-ai.github.io/miko-learning-town/island-memory.html#course/1/types)　情景、语义、程序性记忆与工作状态、会话范围如何交叉
+- [读写实验](https://michi-koko-ai.github.io/miko-learning-town/island-memory.html#course/1/retrieve)　明确写入意图，独立调节生效日期、获知时间、筛选条件和预算
+- [夜间整理](https://michi-koko-ai.github.io/miko-learning-town/island-memory.html#course/1/dream)　审核两组证据下的新旧版本，比较五种实现与研究
+- [策略改进](https://michi-koko-ai.github.io/miko-learning-town/island-memory.html#course/1/evolve)　对照三种规则，回放五个用例，尝试采用和回退
+- [研究档案](https://michi-koko-ai.github.io/miko-learning-town/island-memory.html#course/1/research)　十三个历史节点、四组对照实验和原始资料
+- [独立挑战](https://michi-koko-ai.github.io/miko-learning-town/island-memory.html#course/1/challenge)　在新的港口任务中检查理解
+
+图中给出一种可组合的工程设计。周报与港口记录均为教学样本。实测数据在研究档案中按研究、指标和任务分组。参考 [CoALA](https://arxiv.org/abs/2309.02427)、[LongMemEval 表 4](https://arxiv.org/html/2410.10813v2)、[ReasoningBank 图 7](https://arxiv.org/html/2509.25140v1)、[Anthropic 的记忆研究](https://www.anthropic.com/research/components-of-agent-memory)、[ChatGPT Dreaming](https://openai.com/index/chatgpt-memory-dreaming/)、[Google Cloud 的个人 Wiki](https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/self-maintaining-wiki)和 [Google Memory Bank](https://docs.cloud.google.com/gemini/platform/scale/memory-bank)。
+
+### 其他专题
+
 - [工具调用](https://michi-koko-ai.github.io/miko-learning-town/island-tools.html#course/1)与 [MCP](https://michi-koko-ai.github.io/miko-learning-town/island-tools.html#course/3)分别解释模型和应用之间的调用约定、客户端和服务端之间的协议。MCP 交互演示固定在 2025-11-25 版，另列 2026-07-28 版差异。
 
 ## 调查范围与读法

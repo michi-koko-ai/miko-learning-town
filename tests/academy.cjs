@@ -48,9 +48,24 @@ for(const id of courses)for(const w of [390,1440]){
      go('detail');assert(q('.tx-info dt'));go('resume');
    }
    if(id==='memory'&&i===0){
-     click('[href="#course/1/memory"]');go('knowledge',1);go('layer',4);
+     const ml=(key,k=0)=>click('[data-ml="'+key+'"][data-k="'+k+'"]');
+     const jump=name=>click('[href="#course/1/'+name+'"]');
+     jump('memory');ml('mode',2);assert(q('.ml-intro').textContent.includes('正确沿用'));
+     jump('architecture');assert.equal(all('.ml-node').length,16);
+     for(let n=0;n<16;n++){ml('component',n);assert(q('.ml-inspect').textContent.includes('少了它'))}
+     for(let j=0;j<5;j++){ml('route',j);const steps=all('.ml-ticks button').length;
+       for(let k=0;k<steps;k++){ml('seek',k);assert(q('.ml-current'))}
+     }
+     jump('types');ml('kind',5);ml('axis',2);assert(q('.ml-matrix').textContent.includes('再次可见'));
+     jump('retrieve');ml('guard',0);assert(q('.ml-table + .ml-note').textContent.includes('用错例外'));
+     ml('guard',1);ml('day',0);ml('known',0);assert(q('.ml-table + .ml-note').textContent.includes('当时'));
+     jump('dream');ml('gap',1);ml('phase',5);ml('merge',2);assert(q('.ml-note.good'));
+     jump('evolve');ml('policy',2);ml('test');ml('adopt');assert(q('.ml-live').textContent.includes('按条件'));
+     ml('rollback');jump('research');ml('study',2);ml('trial',2);assert(q('.ml-bar').textContent.includes('0.481'));
+     jump('challenge');for(const correct of [1,0,2,1,2,0]){ml('answer',correct);ml('advance')}
+     assert(q('.ml-win'));jump('types');jump('records');go('knowledge',1);go('layer',4);
      assert(q('.tx-stack button[aria-pressed=true]').textContent.includes('下次召回'));
-     click('[href="#course/1/dream"]');go('route',1);go('next');go('system',2);
+     jump('dream');jump('wiki');go('route',1);go('next');go('system',2);
      assert(q('.tx-choice').textContent.includes('Nightly Dreaming'));
      click('.va-tabs a');
    }
