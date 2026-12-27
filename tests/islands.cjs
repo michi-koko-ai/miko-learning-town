@@ -50,6 +50,17 @@ for (const [width, height] of [
   assert.equal(all('.port').length, 6);
   assert.equal(all('.cross').length, 6);
   assert.equal(all('.lane').length, 6);
+  const coast = q('.coast');
+  assert.equal(coast.parentElement.getAttribute('href'), 'island-serving.html');
+  assert.ok(coast.getAttribute('d').startsWith(width > height ? 'M655' : 'M505'));
+  assert.equal(all('.lane-hit').length, 6);
+  for (const [i, path] of all('.lane-hit').entries()) {
+    assert.equal(path.getAttribute('d'), all('.lane')[i].getAttribute('d'));
+    path.dispatchEvent(new win.MouseEvent('click', { bubbles: true, cancelable: true }));
+    assert.equal(win.location.hash, '#cross-' + i);
+    assert.equal(q('h1').textContent, all('.cross')[i].getAttribute('aria-label'));
+    home();
+  }
   const crosses = all('.cross').map((b) =>
     ['--x', '--y'].map((k) => parseFloat(b.style.getPropertyValue(k))),
   );
