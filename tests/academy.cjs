@@ -30,12 +30,29 @@ for(const id of courses)for(const w of [390,1440]){
  click('.va-primary');
  for(const [i,l] of data.levels.entries()){
    assert.equal(q('#heading').textContent,l.zh,id+':'+i);
-   if(i===0){
+   {
      assert.equal(all('.va-net button').length,6);
      for(let j=0;j<6;j++){
        go('part',j);assert(q('.va-sketch .va-event p').textContent);
        assert.equal(q('.va-net [aria-pressed=true]').dataset.n,String(j));
      }
+   }
+   for(const [r,[,steps]] of l.tech.runs.entries()){
+     go('route',r);
+     for(const [at,[node,,trace]] of steps.entries()){
+       if(at)go('next');
+       assert.equal(q('.tx-info code').textContent,trace);
+       assert.equal(q('.va-net [aria-pressed=true]').dataset.n,String(node));
+     }
+     go('previous');go('seek',0);
+     go('detail');assert(q('.tx-info dt'));go('resume');
+   }
+   if(id==='memory'&&i===0){
+     click('[href="#course/1/memory"]');go('knowledge',1);go('layer',4);
+     assert(q('.tx-stack button[aria-pressed=true]').textContent.includes('下次召回'));
+     click('[href="#course/1/dream"]');go('route',1);go('next');go('system',2);
+     assert(q('.tx-choice').textContent.includes('Nightly Dreaming'));
+     click('.va-tabs a');
    }
    assert.equal(l.history.length,3);assert(l.cases.length>=2);
    assert(l.flow.length>=4 && l.flow.length<=5);

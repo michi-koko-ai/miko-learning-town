@@ -350,7 +350,13 @@ runpy.run_path(str(ROOT / 'src/school/build_school.py'))['build_school'](script_
 chart = (DIST / 'islands.html').read_text()
 courses = {key: json.loads((ROOT / 'src' / 'courses' / (key + '.json')).read_text())
            for key in ('start', 'memory', 'tools', 'serving', 'eval', 'plan')}
-directory = {key: [[l['zh'], l['en']] for l in book['levels']] for key, book in courses.items()}
+def catalogue_entry(lesson):
+    nodes = lesson['tech']['nodes']
+    aliases = ' '.join([lesson['story']] + [n[0] + ' ' + n[1] for n in nodes])
+    return [lesson['zh'], lesson['en'], aliases]
+
+
+directory = {key: [catalogue_entry(l) for l in book['levels']] for key, book in courses.items()}
 encoded = json.dumps(directory, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
 chart = chart.replace('</body>', f'<script type="application/json" id="course-index">{encoded}</script>\n</body>')
 (DIST / 'islands.html').write_text(chart)
@@ -369,10 +375,10 @@ for port, label in {
     if course['id'] != port or len(course['levels']) != 6:
         raise ValueError(f'Expected six levels for {port}')
     packet = json.dumps(course, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
-    assets = ('<link rel="stylesheet" href="academy.css?v=2">\n'
+    assets = ('<link rel="stylesheet" href="academy.css?v=3">\n'
               '<link rel="stylesheet" href="simulators.css?v=1">\n'
               '<script defer src="simulators.js?v=2"></script>\n'
-              '<script defer src="academy.js?v=2"></script>\n')
+              '<script defer src="academy.js?v=3"></script>\n')
     doc = doc.replace('<script defer src="islands.js', assets + '<script defer src="islands.js')
     doc = doc.replace('</body>', f'<script type="application/json" id="course-data">{packet}</script>\n</body>')
     (DIST / f'island-{port}.html').write_text(doc)

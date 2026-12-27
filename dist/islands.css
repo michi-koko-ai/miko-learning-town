@@ -1103,3 +1103,6 @@ body.reading #destination { overflow-x: clip; }
   .crew-lead { grid-template-columns: 1fr; gap: 24px; margin-bottom: 24px; }
   .crew-lead p { margin-bottom: 12px; }
 }
+
+.crew-study {display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;margin:16px 0;padding:10px 0;border-block:1px solid var(--rule)}
+.crew-study a {font-weight:650;color:#0b665c;padding:9px 0;text-decoration:underline;text-underline-offset:4px}
