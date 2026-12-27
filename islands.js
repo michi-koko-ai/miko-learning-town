@@ -497,8 +497,8 @@
   function directory(term = '', island) {
     if (preview) return '';
     const parts = islands.filter(land => !island || land.id === island).map(land => {
-      const items = (courseIndex[land.id] || []).map(([zh, en], i) => {
-        const terms = (land.name + ' ' + land.topic + ' ' + zh + ' ' + en).toLowerCase();
+      const items = (courseIndex[land.id] || []).map(([zh, en, aliases], i) => {
+        const terms = (land.name + ' ' + land.topic + ' ' + zh + ' ' + en + ' ' + (aliases || '')).toLowerCase();
         if (!term.split(/\s+/).every(t => terms.includes(t))) return '';
         const href = (entry === land.id ? '' : destinationURL(land.id)) + '#course/' + (i+1);
         return '<a href="' + clean(href) + '"><span>0' + (i+1) + '</span> ' + clean(zh) +
@@ -512,6 +512,12 @@
     return '<div class="crew-lead"><img src="assets/' + art + '.webp" width="1536" height="1024" alt="' +
       alt + '"><div>' + copy + '</div></div>';
   }
+  function memoryLinks(term = '') {
+    if (preview || !/^(?:$|.*(?:记忆|夜间|梦|memory|dream|gemini|episodic|procedural|短期|长期|情景|语义|程序性).*)$/i.test(term)) return '';
+    const base = entry === 'memory' ? '' : destinationURL('memory');
+    return '<div class="crew-study"><b>记忆岛专题</b><a href="' + base + '#course/1/memory">记忆全景 ↗</a>' +
+      '<a href="' + base + '#course/1/dream">Nightly Dreaming · 夜间整理 ↗</a></div>';
+  }
   function routesPage() {
     return (
       head('学习航线', '猫爪号 · VOYAGES') +
@@ -522,7 +528,7 @@
         '<p>小纸船亮了，渡船的钟却没响。跟 Michi 去查船期，帮 Koko 找出哪张回执拿错了。</p>' +
         '<p>每座岛分三层，先看懂原理，再动手推演，最后独立完成工程挑战。</p>' +
         '<a class="crew-start" href="' + destinationURL('start') + '">跟纸船去启航岛 ' + arrow + '</a>'
-      ) + directory() + '<a class="link" href="https://github.com/michi-koko-ai/miko-learning-town/blob/main/COURSES.md">查看学习指南与各关原始资料 ↗</a><h2>跨岛任务</h2>') +
+      ) + memoryLinks() + directory() + '<a class="link" href="https://github.com/michi-koko-ai/miko-learning-town/blob/main/COURSES.md">查看学习指南与各关原始资料 ↗</a><h2>跨岛任务</h2>') +
       '<p>跟着 Michi 和 Koko 环岛一周。每条航线都有一项需要两座岛知识的任务，也可以任选一段起航。</p>' +
       routes
         .map(
@@ -566,7 +572,7 @@
     );
     const matches = term && !rank.value && !status.value
       ? directory(term, current.startsWith('list-') ? current.slice(5) : '') : '';
-    $('#course-matches').innerHTML = matches ? '<h2>主线课程</h2>' + matches : '';
+    $('#course-matches').innerHTML = memoryLinks(term) + (matches ? '<h2>主线课程</h2>' + matches : '');
     $('#total').textContent = (matches ? '拓展练习 · ' : '') + games.length + ' / ' + source.length + ' 关';
     $('#results').innerHTML = games.length
       ? list(games)
