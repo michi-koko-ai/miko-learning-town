@@ -42,7 +42,7 @@ def core_quests():
 
 
 page = read("islands.html").replace('<script src="passport.js"></script>', '').replace("<body>", f'<body data-preview="{TOWN}">')
-page = page.replace('<link rel="stylesheet" href="islands.css">', '<style>' + read("islands.css") + '</style>')
+page = re.sub(r'<link rel="stylesheet" href="islands\.css(?:\?[^"]*)?">', lambda _: '<style>' + read("islands.css") + '</style>', page)
 page = re.sub(r'<script defer src="(?:town-catalog|islands)\.js[^"]*"></script>', '', page)
 code = '\n;\n'.join(read(file) for file in ('passport.js', 'town-catalog.js', 'islands.js'))
 assert '</script' not in code.lower()

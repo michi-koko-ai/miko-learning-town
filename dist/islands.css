@@ -1064,3 +1064,42 @@ body.reading #destination { overflow-x: clip; }
 .lesson-directory a span { font:700 14px monospace; color:#a54a29; }
 .lesson-directory a small { display:block; padding-top:3px; color:#48646d; overflow-wrap:anywhere; }
 @media(max-width:720px) { .lesson-directory section>div {grid-template-columns:repeat(2,minmax(0,1fr))} .lesson-directory a {font-size:15px;padding:10px;} }
+
+/* Portraits on the guide and route pages retain the full 3:2 composition. */
+.crew-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: center;
+  margin: 0 0 30px;
+}
+.crew-lead img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px 20px 20px 5px;
+  box-shadow: 0 3px #dbae65, 0 10px 24px #70401915;
+}
+.crew-lead h2 {
+  font: 750 clamp(22px, 2vw, 28px)/1.25 var(--serif);
+  margin: 0 0 8px;
+}
+.crew-lead h2 span { font: 650 14px/1.5 system-ui, sans-serif; }
+.crew-lead .navigator { color: #a53735; }
+.crew-lead .watchkeeper { color: #11675c; }
+.crew-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 8px 19px;
+  border-radius: 22px;
+  background: #125b6c;
+  color: #fffdf2;
+  font-weight: 700;
+}
+.crew-start:hover { background: #097486; }
+@media (max-width: 700px) {
+  .crew-lead { grid-template-columns: 1fr; gap: 24px; margin-bottom: 24px; }
+  .crew-lead p { margin-bottom: 12px; }
+}
