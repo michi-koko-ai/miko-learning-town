@@ -1047,11 +1047,27 @@ body.reading #destination { overflow-x: clip; }
 
 .save-label { color: #87501a; font-size: 13px; font-weight: 650; white-space: nowrap; }
 @media (max-width: 1180px) {
-  .save-label {
-    position: absolute; right: 12px; top: calc(100% + 6px); font-size: 12px;
-    padding: 3px 9px; border-radius: 20px; background: var(--paper);
-    box-shadow: 0 1px 4px #15395124;
+  /* Keep status inside the sticky masthead as lesson text scrolls past. */
+  header .utilities {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-items: center;
+    row-gap: 0;
   }
+  .save-label {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    line-height: 21px;
+    min-width: 100%;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) and (max-width: 1180px) {
+  .save-label { font-size: 11px; line-height: 17px; }
+  .utilities :is(.round, #stamps) { height: 30px; }
+}
+@media (max-width: 350px) {
+  header .utilities { column-gap: 4px; }
+  .brand strong { font-size: 16px; }
 }
 
 /* The 36-part syllabus stays separate from the legacy exercise counter. */
