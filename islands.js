@@ -508,10 +508,21 @@
     }).join('');
     return parts ? '<div class="lesson-directory">' + parts + '</div>' : '';
   }
+  function crewLead(art, alt, copy) {
+    return '<div class="crew-lead"><img src="assets/' + art + '.webp" width="1536" height="1024" alt="' +
+      alt + '"><div>' + copy + '</div></div>';
+  }
   function routesPage() {
     return (
       head('学习航线', '猫爪号 · VOYAGES') +
-      (preview ? '' : '<h2>六岛主线 · 36 关</h2><p>每座岛从 01 开始。第 1 层认识原理，第 2 层动手拆解，第 3 层接受工程挑战。</p>' + directory() + '<a class="link" href="https://github.com/michi-koko-ai/miko-learning-town/blob/main/COURSES.md">查看学习指南与各关原始资料 ↗</a><h2>跨岛任务</h2>') +
+      (preview ? '' : crewLead(
+        'paper-boat',
+        'Michi 伸出白爪，和 Koko 一起看海图上发光的小纸船',
+        '<h2>六岛主线 · 36 关</h2>' +
+        '<p>小纸船亮了，渡船的钟却没响。跟 Michi 去查船期，帮 Koko 找出哪张回执拿错了。</p>' +
+        '<p>每座岛分三层，先看懂原理，再动手推演，最后独立完成工程挑战。</p>' +
+        '<a class="crew-start" href="' + destinationURL('start') + '">跟纸船去启航岛 ' + arrow + '</a>'
+      ) + directory() + '<a class="link" href="https://github.com/michi-koko-ai/miko-learning-town/blob/main/COURSES.md">查看学习指南与各关原始资料 ↗</a><h2>跨岛任务</h2>') +
       '<p>跟着 Michi 和 Koko 环岛一周。每条航线都有一项需要两座岛知识的任务，也可以任选一段起航。</p>' +
       routes
         .map(
@@ -632,9 +643,18 @@
   function help() {
     return (
       head('航海指南', 'Michi &amp; Koko · GUIDE') +
-      '<h2>选一座岛</h2><p>点岛上的地标或挂牌，先跟两位领航员做一道热身题。进入正式关卡，完成任务后收集印章。</p>' +
+      (preview ? '' : crewLead(
+        'michi-koko',
+        '白底三花 Michi 把爪子搭在指南针上，深棕虎斑 Koko 靠着她看向你',
+        '<h2 class="navigator">Michi <span>领航员</span></h2>' +
+        '<p>「出发前，先猜猜下一步会发生什么。猜错了也没事，我把航线画在这里啦！」</p>' +
+        '<h2 class="watchkeeper">Koko <span>瞭望员</span></h2>' +
+        '<p>「我来找线索。咦，这张票的时间对了，码头怎么不对？再看一眼回执吧。」</p>' +
+        '<a class="crew-start" href="#routes">和我们一起选航线 ' + arrow + '</a>'
+      )) +
+      '<h2>选一座岛</h2><p>点海图上的地标或岛名，直接进入岛屿。每岛有六关，可以从第一关开始，也可以挑感兴趣的主题。</p>' +
       '<h2>沿航线学习</h2><p>点虚线上的金色菱形，查看两座岛的共同任务。点海中央的猫爪号，能看到全部六条航线。</p>' +
-      '<h2>找到学过的内容</h2><p>点击「返回主海图」随时返航。按 / 搜索关卡，按 Esc 返回海图。航海日志可以查看最近关卡和通关印章。</p>' +
+      '<h2>回到海图</h2><p>点击「返回主海图」或按 Esc 返航。按 / 搜索关卡。新课程的印章只在当前岛屿页面有效，离岛或刷新后会重置。</p>' +
       '<a class="action" href="#town">去原版小镇散步 →</a>'
     );
   }
