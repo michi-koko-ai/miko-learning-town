@@ -185,6 +185,21 @@ nav :is(button, a).current:after {
 #ports > * {
   pointer-events: auto;
 }
+.coast {
+  fill: transparent;
+  pointer-events: fill;
+}
+
+/* The whole curve, including the gaps between dashes, is a touch target. */
+.lane-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 28;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: stroke;
+}
+
 .lane {
   stroke: #fff5c4;
   stroke-width: 3.4;
@@ -229,8 +244,12 @@ nav :is(button, a).current:after {
   height: clamp(110px, 21vh, 300px);
   border-radius: 50%;
 }
+.port[data-open='serving']:before {
+  content: none;
+}
+
 .port .sign {
-  pointer-events: none;
+  pointer-events: auto;
   position: relative;
   display: flex;
   align-items: center;

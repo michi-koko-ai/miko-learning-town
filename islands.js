@@ -299,9 +299,21 @@
         );
       })
       .join('');
-    lanes.innerHTML = routes
-      .map((r) => '<path class="lane" d="' + (portrait.matches ? r.tall : r.wide) + '"/>')
-      .join('');
+    // Trace the snow island in chart coordinates. Its peak and shoreline extend
+    // beyond the label's ellipse. Draw routes above it, below the HTML signs.
+    const coast = portrait.matches
+      ? 'M505 740 L535 685 L650 615 L689 631 L793 552 L898 595 L940 660 L1000 706 V790 L957 828 L580 805 Z'
+      : 'M655 715 L698 610 L748 585 L802 468 L824 501 L872 400 L929 466 L1000 570 V830 L904 795 L731 780 Z';
+    lanes.innerHTML =
+      '<a tabindex="-1" data-open="serving" href="' + clean(destinationURL('serving')) +
+      '"><path class="coast" d="' + coast + '"/></a>' +
+      routes.map((r, i) => {
+        const d = portrait.matches ? r.tall : r.wide;
+        return '<a tabindex="-1" href="#cross-' + i + '"><path class="lane" d="' + d +
+          '"/><path class="lane-hit" d="' + d + '"/></a>';
+      }).join('');
+    const lines = lanes.querySelectorAll('.lane');
+    const hits = lanes.querySelectorAll('.lane-hit');
     routes.forEach((r, i) => {
       // Midpoint of the quadratic or cubic curve, in the same 1000-unit viewBox.
       const coords = (portrait.matches ? r.tall : r.wide).match(/\d+/g).map(Number);
@@ -324,14 +336,23 @@
     [...ports.children].forEach((button, i) => {
       const light = (on) => {
         routes.forEach((r, k) => {
-          const adjacent = i < 6 ? [r.a, r.b].includes(islands[i]) : k === i - 6;
-          lanes.children[k].classList.toggle('active', on && adjacent);
-          if (adjacent && i >= 6)
-            for (const j of [k, (k + 1) % 6]) ports.children[j].classList.toggle('lit', on);
+          const adjacent = i < islands.length ? [r.a, r.b].includes(islands[i]) : k === i - islands.length;
+          lines[k].classList.toggle('active', on && adjacent);
+          if (adjacent && i >= islands.length)
+            for (const j of [k, (k + 1) % islands.length]) ports.children[j].classList.toggle('lit', on);
         });
       };
-      for (const e of ['pointerenter', 'focus']) button.addEventListener(e, () => light(true));
-      for (const e of ['pointerleave', 'blur']) button.addEventListener(e, () => light(false));
+      const shape = button.dataset.open === 'serving'
+        ? lanes.querySelector('.coast')
+        : hits[i - islands.length];
+      for (const el of [button, shape].filter(Boolean)) {
+        for (const e of ['pointerenter', 'focus']) el.addEventListener(e, () => light(true));
+        for (const e of ['pointerleave', 'blur']) el.addEventListener(e, () => light(false));
+      }
+      if (button.dataset.open === 'serving') {
+        shape.addEventListener('pointerenter', () => button.classList.add('lit'));
+        shape.addEventListener('pointerleave', () => button.classList.remove('lit'));
+      }
     });
   }
   const page = $('article'),
@@ -659,7 +680,7 @@
         '<a class="crew-start" href="#routes">和我们一起选航线 ' + arrow + '</a>'
       )) +
       '<h2>选一座岛</h2><p>点海图上的地标或岛名，直接进入岛屿。每岛有六关，可以从第一关开始，也可以挑感兴趣的主题。</p>' +
-      '<h2>沿航线学习</h2><p>点虚线上的金色菱形，查看两座岛的共同任务。点海中央的猫爪号，能看到全部六条航线。</p>' +
+      '<h2>沿航线学习</h2><p>点虚线或金色菱形，查看两座岛的共同任务。点海中央的猫爪号，能看到全部六条航线。</p>' +
       '<h2>回到海图</h2><p>点击「返回主海图」或按 Esc 返航。按 / 搜索关卡。新课程的印章只在当前岛屿页面有效，离岛或刷新后会重置。</p>' +
       '<a class="action" href="#town">去原版小镇散步 →</a>'
     );
