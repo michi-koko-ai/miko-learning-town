@@ -115,7 +115,7 @@
         if (action === 'pause') s.paused = true;
         if (action === 'reuse' || action === 'new') {
           const key = action === 'reuse' ? 'K7' : 'K' + (7 + calls.length);
-          const previous = !s.expired && calls.find(c => c.key === key);
+          const previous = !s.expired && calls.findLast(c => c.key === key);
           const ticket = previous ? previous.ticket : 'T' + (42 + calls.filter(c => c.added).length);
           calls.push({key, ticket, added: previous ? 0 : 18, lost: !!s.lost});
         }
@@ -203,7 +203,7 @@
         <div class="msl-note">横轴为尝试次数 k。假设同一任务各次独立且成功率相同。实线为 1 − (1 − p)ᵏ，虚线为 pᵏ。</div>`;
       if (!p || p === 1) return [board, '两条曲线重合', '当单次结果完全确定时，改变尝试次数不会改变通过率。把 p 调到 80% 再试。'];
       if (k === 1) return [board, '只试一次，两者相等', '再多试一次，至少成功一次的机会增加，但要求两次都成功会更难。'];
-      return [board, '重试提高了命中机会', `能筛出一个正确方案时看 pass@${k}。如果连续 ${k} 次都得正确出票，就看更低的 pass^${k}。`];
+      return [board, '重试提高了命中机会', `至少一次成功的概率是 ${percent(some(k),false)}。如果连续 ${k} 次都得正确出票，成功率降到 ${percent(all(k),false)}。`];
     }
   };
 
@@ -297,6 +297,7 @@
       if (!btn || !panel.contains(btn) || btn.disabled) return;
       if (btn.dataset.mslKey) state[btn.dataset.mslKey] = Number(btn.dataset.mslOption);
       update(btn.dataset.mslDo);
+      if(btn.disabled)panel.querySelector('[data-msl-do="reset"]').focus({preventScroll:true});
     });
     panel.addEventListener('input', e => {
       const el = e.target;

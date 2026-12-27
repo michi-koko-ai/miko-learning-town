@@ -195,3 +195,24 @@ body.reading:has(article.voy-atlas,article.voy-play){background:#f9f4e8;backgrou
 .va-bridge strong{color:var(--va);font-size:14px}
 .va-bridge small{color:#495a63}
 .va-bridge:hover strong{text-decoration:underline;text-underline-offset:4px}
+.va-code{margin:32px 0;padding-top:25px;border-top:1px solid var(--line)}
+.va-code h2{margin-top:8px}
+.va-code pre{padding:18px;background:#17394c;color:#f5faff;font-size:clamp(13px,1.3vw,16px);line-height:1.8;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.va-code code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.va-code mark{color:#112d42;background:#ffda86;border-radius:4px;padding:1px 3px}
+.va-code .va-chips button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.va-code-note{margin-top:12px;font-size:15px;color:#426071}
+.voy-play :is(a,button,input,summary),.voy-atlas :is(a,button){scroll-margin-block:105px 88px}
+@media(max-width:560px){.va-code pre{padding:14px 10px}.va-code .va-chips{gap:6px}.va-code button{font-size:14px}}
+.va-sketch{padding:1px 0 0;margin:16px 0}
+.va-sketch small{font-size:15px;color:#4c6978}
+.va-net{position:relative;max-width:600px;height:clamp(210px,27vw,270px);margin:10px auto 0}
+.va-net svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.va-net button{display:grid;position:absolute;width:26%;height:26.67%;align-content:center;border-radius:12px;border:1px solid #86afb0;color:#174e5a;background:#eff7f5;line-height:1.55;font-weight:750;transform:translate(-50%,-50%);padding:0}
+.va-net button span{display:block;font:500 14px/1.35 Georgia,serif}
+.va-net button[aria-pressed=true]{color:white;background:var(--deep);border-color:var(--deep);box-shadow:0 3px 0 var(--tint)}
+.va-net button[aria-pressed=true] span{color:#ffdc89}
+.va-net button:hover{border-color:var(--va)}
+.va-sketch .va-event{margin:10px 0}
+@media(max-width:600px){.va-net button{font-size:clamp(12px,3.5vw,15px)}.va-net button span{font-size:clamp(10px,2.9vw,13px)}}
+.va-content h2[tabindex]{scroll-margin-top:112px}
