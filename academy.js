@@ -8,8 +8,10 @@ const islandNames=['启航岛','记忆岛','工具岛','推理岛','评测岛','
 const order=islands.indexOf(id), name=islandNames[order];
 const tiers=['认识原理','动手拆解','工程挑战'];
 const medals=['领航钟','回忆卷轴','黄铜齿轮','冰晶灯','星图仪','枫叶船'];
-const tabs=['原理图','案例推演','动手实践','闯关'];
-const paths=['learn','flow','practice','check','memory','dream'];
+const voyage=window.MikoVoyage;
+const noteId=i=>id+'.'+(i+1);
+const tabs=['原理图','案例推演','动手实践','闯关',...(voyage?['深读']:[])];
+const paths=['learn','flow','practice','check','memory','dream','insight'];
 const special={start:0,memory:1,tools:5,serving:3,eval:4,plan:3};
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const no=n=>String(n).padStart(2,'0');
@@ -41,13 +43,15 @@ function dock(land, legacyCount){
  const n=levelsState.findIndex(s=>!s.done);
  return `<div class="va-scene">
  ${picture()}<div class="va-intro"><div class="va-over">航海课堂　 /　ISLAND ${no(order+1)}</div>
- <h1 tabindex="-1" id="heading">${name}</h1><div class="va-en">${esc(land.en)}</div><p>${esc(tagline)}</p>
+ <h1 tabindex="-1" id="heading">${name}</h1><div class="va-en">${esc(land.en)}</div><p>${voyage?voyage.portSummary(id):esc(tagline)}</p>
  <div class="va-buttons">${jump(n<0?0:n,0,n<0?'重温第 1 关':`${score()?'继续':'进入'}第 ${n+1} 关`)}
  ${id==='serving'?`<a href="#play/attention.html" class="va-inline">注意力灯塔 · 13 站</a>`:`<button data-open="list-${id}" class="va-inline">${legacyCount} 个拓展练习</button>`}</div>
  </div></div>
+ ${id==='start' && voyage?'<div class="v-dock-intro"><a class="v-link" href="#first">第一次来？先和双猫查船期 →</a><a class="v-link" href="#system">看一条请求的完整架构 →</a></div>':''}
  ${id==='memory'?memNav(0,-1):''}
  <div class="va-headline"><h2>主线航程</h2>${progress()}<small>本页进度，刷新或离岛后重置</small></div>
  ${chain(n)}
+ ${voyage?voyage.dock(id):''}
  ${n<0?`<div class="va-pass">✓ ${name}全关通过，已获得「${medals[order]}」</div>`:''}
  <div class="va-footnote">可以从任意一关出发。通过情境挑战和两道测验，点亮一个航标。第 6 关还要独立完成一张交班表。</div>`;
 }
@@ -139,14 +143,15 @@ function sketch(t,s){
 function intro(l,s,i){
  const t=l.tech,[date,detail,key]=l.history[s.age];
  return `<section class="va-section tx-learn">
- <p class="tx-def">${esc(t.definition)}</p>
+ ${voyage?voyage.opening(noteId(i),l,s.guess):`<p class="tx-def">${esc(t.definition)}</p>`}
  ${sketch(t,s)}
  <div class="tx-why"><b>读图要点</b><p>${esc(t.boundary)}</p></div>
  ${conceptExtra(l,s,i)}
  <div class="tx-cites">图解依据 ${t.refs.map(k=>ref(k,true)).join(' ')}</div>
  <div class="va-title"><h2>沿时间线看变化</h2><span>选择年份切换</span></div>
  <div class="va-years">${l.history.map(([d],j)=>`<button data-va="age" data-n="${j}" aria-pressed="${j===s.age}"><span>${esc(d)}</span><i></i></button>`).join('')}</div>
- <div class="va-event" aria-live="polite"><p>${esc(detail)}</p>${ref(key,true)}</div></section>`;
+ <div class="va-event" aria-live="polite"><p>${esc(detail)}</p>${ref(key,true)}</div>
+ ${voyage?voyage.ideaLink(noteId(i)):''}</section>`;
 }
 
 
@@ -295,7 +300,8 @@ function check(l,s,i){
   return `<section class="va-victory">${reward()}<div class="va-over">通关印章　${score()} / 6</div>
   <h2>${all?name+'全关通过！':'第 '+(i+1)+' 关完成！'}</h2><p>${all?'获得「'+medals[order]+'」。带着这项本领去下一座岛。':`Michi 在航海日志里盖上了「${esc(l.zh)}」的爪印。`}</p>
   ${all?`<a class="va-primary" href="island-${islands[(order+1)%6]}.html">下一站 · ${islandNames[(order+1)%6]}</a>`:jump(n,0,`下一关 · ${esc(levels[n].zh)}`)}
-  <div class="va-buttons"><button class="va-inline" data-va="replay">再挑战一次</button><a class="va-inline" href="#dock">回到${name}</a></div><small>本次航程有效，刷新或离岛后重置</small></section>`;
+  <div class="va-buttons"><button class="va-inline" data-va="replay">再挑战一次</button><a class="va-inline" href="#dock">回到${name}</a></div><small>本次航程有效，刷新或离岛后重置</small></section>
+  ${voyage?voyage.ideaLink(noteId(i))+voyage.onward(noteId(i)):''}`;
  }
  const j=s.stage;
  const [prompt,choices,right,explain]=j?l.quiz[j-1]:[l.lab.prompt,l.lab.choices.map(c=>c[0]),l.lab.answer,''];
@@ -322,26 +328,27 @@ function counter(){
  const badge=document.getElementById('score');
  if(!badge)return;
  badge.innerHTML=score()+'<small>/ 6</small>';
- badge.parentElement.setAttribute('aria-label','查看航海日志，'+name+'主线已通过 '+score()+' 关');
+ badge.parentElement.setAttribute('aria-label',score()+' / 6，'+name+'主线进度，查看航海日志');
  badge.parentElement.title=name+'主线进度 · 查看航海日志';
 }
 function render(page,course,navigate){
  if(course[1]==='lab'){cleanup=window.MikoMemory.render(page,course);return;}
  const [i,tab]=course,l=levels[i],s=levelsState[i];
- const deep=tab>3;
+ const deep=tab===4||tab===5;
  const tech=tab===5?atlas.dream:l.tech, state=tab===5?s.night:s;
  let timer;
  page.innerHTML=`<div class="va-shell">
  <aside class="va-toc"><a href="#dock" class="va-back">‹　${name} · 主线航程</a>${picture('va-mini')}${progress()}${chain(i,true)}<div class="va-footnote">仅记录本页进度</div></aside>
- <div class="va-main"><div class="va-meta"><a href="#dock">${name}</a>　 /　${tiers[Math.floor(i/2)]}　 /　第 ${no(i+1)} 关</div>
+ <div class="va-main"><div class="va-meta">${voyage?voyage.locationBar(noteId(i)):''}<a href="#dock">${name}</a>　 /　${tiers[Math.floor(i/2)]}　 /　第 ${no(i+1)} 关</div>
  <h1 tabindex="-1" id="heading">${tab===4?'记忆分层与召回':tab===5?'个人 Wiki 夜间同步':esc(l.zh)}</h1><div class="va-sub">${tab===4?'Agent Memory':tab===5?'Nightly Dreaming':esc(l.en)}</div>
  ${tab===1?`<div class="va-speech"><span role="img" aria-label="Michi 和 Koko"></span><p>${esc(l.mission)}</p></div>`:''}
  ${id==='memory'&&tab!==1?memNav(i,tab):''}
- <div class="va-tabs">${tabs.map((title,n)=>`<a href="${link(i,n)}" ${tab===n?'aria-current="page"':''}><span>${no(n+1)}</span> ${n===3&&s.done?'✓ ':''}${title}</a>`).join('')}</div>
+ <div class="va-tabs">${tabs.map((title,n)=>`<a href="${link(i,n===4?6:n)}" ${tab===(n===4?6:n)?'aria-current="page"':''}><span>${no(n+1)}</span> ${n===3&&s.done?'✓ ':''}${title}</a>`).join('')}</div>
  <div class="va-content"></div>
  ${tab>=3?'':`<div class="va-end">${tab?`<a class="va-inline" href="${link(i,tab-1)}">上一步</a>`:'<a class="va-inline" href="#dock">查看航程</a>'}${jump(i,tab+1,['跟双猫走一遍案例','动手实战','开始闯关'][tab])}</div>`}
  ${deep?'':sourcesFor(l)}
  ${tab===2||tab===3&&s.done?routeTo(l):''}
+ ${tab===0&&voyage?voyage.onward(noteId(i)):''}
  <div class="va-travel"><a href="#dock">返回${name}</a><a href="islands.html">返回主海图</a></div>
  </div></div>`;
  const stage=page.querySelector('.va-content');
@@ -349,7 +356,8 @@ function render(page,course,navigate){
    const oldSim=stage.querySelector('.va-simulator');
    const expanded=oldSim?.parentElement.tagName==='DETAILS'&&oldSim.parentElement.open;
    const dy=target?.getBoundingClientRect().top;
-   stage.innerHTML=[intro,diagram,practice,check,memoryMap,dreaming][tab](l,s,i);
+   stage.innerHTML=tab===6?voyage.deeper(noteId(i)):[intro,diagram,practice,check,memoryMap,dreaming][tab](l,s,i);
+   if(tab===6 && window.MikoEvidence)window.MikoEvidence.measure(stage);
    const active=stage.querySelector('.va-simulator');
    if(active && oldSim){
     if(expanded && active.parentElement.tagName==='DETAILS') active.parentElement.open=true;
@@ -457,6 +465,7 @@ function render(page,course,navigate){
       moveGraph(va,k,button,running);return;
     case 'knowledge':s.kind=k+4;break;
     case 'kind':case 'layer':case 'system':case 'mq0':case 'mq1':case 'mq2':s[va]=k;break;
+    case 'predict':s.guess=k;break;
     case 'advance':s.layer=((s.layer||0)+1)%5;break;
     case 'age':s.age=k;break;
     case 'node':
@@ -513,6 +522,7 @@ function render(page,course,navigate){
     default:return;
    }
    paint(button);
+   if(va==='predict')stage.querySelector('.v-feedback')?.scrollIntoView({block:'nearest'});
    if(va==='choose')stage.querySelector('[data-va="proceed"]')?.focus({preventScroll:true});
    if(va==='proceed'||va==='replay'||va==='branch'){
      const title=stage.querySelector('h2');
@@ -530,10 +540,10 @@ window.MikoAcademy={
  parse:key=>{
    const study=window.MikoMemory?.parse(key);
    if(study)return study;
-   const parts=/^course\/([1-6])(?:\/(learn|flow|practice|check|memory|dream))?$/.exec(key);
+   const parts=/^course\/([1-6])(?:\/(learn|flow|practice|check|memory|dream|insight))?$/.exec(key);
    if(!parts)return null;
    const view=paths.indexOf(parts[2]||'learn');
-   return view>3&&!atlas?null:[Number(parts[1])-1,view];
+   return ((view===4||view===5)&&!atlas)||(view===6&&!voyage)?null:[Number(parts[1])-1,view];
  }
 };
 })();

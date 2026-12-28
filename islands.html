@@ -5,16 +5,26 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#fff8e8">
   <title>Miko 学习群岛 · Miko Learning Town</title>
-  <meta name="description" content="和 Michi、Koko 一起航行，在六座知识岛学习 AI 智能体、记忆、工具、规划、推理与评测。">
+  <meta name="description" content="从查一班船开始，和 Michi、Koko 一起学 AI 智能体。零基础到专家，六座岛、互动架构、专题实验与毕业项目。">
   <link rel="icon" href="assets/paw.png">
   <link rel="stylesheet" href="islands.css?v=10">
   <script src="passport.js"></script>
 <script defer src="town-catalog.js?v=1963523e90e0"></script>
-  <script defer src="islands.js?v=10"></script>
+  <link rel="stylesheet" href="voyage/ui.css?v=064aeaef75bc">
+  <link rel="stylesheet" href="voyage/labs.css?v=5c8d70840722">
+  <link rel="stylesheet" href="voyage/paired.css?v=9591ce34ab3f">
+  <script defer src="voyage/book.js?v=15960414e335"></script>
+  <script defer src="voyage/project-model.js?v=75945a9e8a53"></script>
+  <script defer src="voyage/labs.js?v=4b116246a19e"></script>
+  <script defer src="voyage/evidence.js?v=d0a366723d15"></script>
+  <script defer src="voyage/workshop.js?v=e1f56f0d15a8"></script>
+  <script defer src="voyage/paired.js?v=1013bffcd762"></script>
+  <script defer src="voyage/ui.js?v=bbd4655bc645"></script>
+  <script defer src="islands.js?v=11"></script>
 </head>
 <body>
   <header>
-    <a class="brand" href="islands.html" aria-label="Miko 学习群岛首页">
+    <a class="brand" href="islands.html" title="回到学习群岛首页">
       <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
         <path d="M31 6v36M31 7l17 3-17 5" fill="#e36144"/>
         <path d="M26 13 7 39l19-3Z" fill="#77c9c4"/>
@@ -22,7 +32,7 @@
         <path d="M6 43q25 3 52-1l-9 10H17Z" fill="#24536b"/>
         <path d="M3 54q5 5 12 0 8 5 16 0 8 5 16 0 7 5 13 0M20 60q6 3 11 0 6 3 13 0" stroke="#218899"/>
       </svg>
-      <div><strong>Miko 学习群岛</strong><small>MIKO LEARNING TOWN</small></div>
+      <div><strong>Miko 学习群岛</strong><small>AI AGENT ACADEMY</small></div>
     </a>
     <nav aria-label="主导航">
       <a data-home class="current" href="islands.html"><i data-icon="map"></i><span id="home-label">群岛海图</span></a>
@@ -36,6 +46,7 @@
     </div>
   </header>
   <main id="atlas" tabindex="-1" aria-label="知识群岛互动海图">
+    <div class="v-sea">
     <picture>
       <source media="(max-aspect-ratio: 1/1)" srcset="assets/sea-chart-mobile.webp">
       <img class="sea" src="assets/sea-chart.webp" alt="猫爪号穿过碧蓝海面，周围是灯塔、樱花书院、齿轮工坊、冰山、天文台与枫林古城。" fetchpriority="high">
@@ -59,6 +70,7 @@
         <text x="55" y="12" text-anchor="middle" fill="#fff7d9" font-size="14" font-weight="bold">N</text>
       </svg>
     </button>
+    </div>
   </main>
   <main id="destination" hidden>
     <article aria-labelledby="heading"></article>

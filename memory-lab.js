@@ -353,7 +353,7 @@ function research(){
  ${detail('按主题查看研究来源和开源实现',[
  ['认知分类与智能体架构',['tulving','skill','soar','react','reflexion','s15','coala','s16','amem','reason']],
  ['存储、检索与生命周期',['s4','memKinds','s5','s18','s22','scope','revisions','ggen','time','anctx']],
- ['后台整理与真实产品',['anatomy','dreams','auto','chatgpt','wikiDemo','wikiRepo','wikiPass','gcloud','sleep','idle']],
+ ['后台整理与真实产品',['anatomy','dreams','auto','chatgpt','wikiSetup','wikiRepo','wikiPass','gcloud','sleep','idle']],
  ['评估与复现',['s24','s27','s26','lme','s28']]
  ].map(([name,keys])=>`<h3>${name}</h3>${source(...keys)}`).join(''))}`;
 }
