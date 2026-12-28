@@ -23,8 +23,8 @@
       "https://www.anthropic.com/research/multi-agent-research-system"
     ],
     "path": [
-      "Kelley 与 Walker · Critical-Path Planning and Scheduling 原文",
-      "https://mosaicprojects.com.au/PDF/PM-History_Critical_Path_Planning_%26_Scheduling_Kelley_and_Walker_1959.pdf"
+      "Kelley 与 Walker · Critical-Path Planning and Scheduling（1959，论文记录）",
+      "https://doi.org/10.1145/1460299.1460318"
     ],
     "python": [
       "Python 3.9 · graphlib 与拓扑排序",
@@ -121,6 +121,10 @@
     "resume": [
       "LangGraph · 检查点与同一步内已完成节点的恢复",
       "https://docs.langchain.com/oss/python/langgraph/checkpointers"
+    ],
+    "critical": [
+      "Carnegie Mellon · 关键路径法与计算示例，10.2–10.3 节",
+      "https://www.cmu.edu/cee/projects/PMbook/10_Fundamental_Scheduling_Procedures.html#10.2%20The%20Critical%20Path%20Method"
     ]
   },
   "levels": [
@@ -399,7 +403,7 @@
       "why": "清单写在前面，未必就得先做。两次查询只依赖同一个渡口编号，可以一起发出。但汇总要等两边都到齐。把较快的一边再加速，可能一秒也省不下来。",
       "history": [
         [
-          "1959.12",
+          "1959",
           "Kelley 和 Walker 在工程排程论文中用任务之间的先后关系分析工期，介绍关键路径法。",
           "path"
         ],
@@ -498,6 +502,7 @@
       ],
       "refs": [
         "path",
+        "critical",
         "python",
         "compiler",
         "ready",
@@ -528,6 +533,7 @@
         "boundary": "图中的箭头表示前一步必须完成，播放先后只是在逐项讲解。同时开始的两路要等较慢的一路。若只有一个执行位置，即便两路互不依赖，也可能需要排队。",
         "refs": [
           "path",
+          "critical",
           "ready",
           "compiler"
         ],

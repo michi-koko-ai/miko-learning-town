@@ -42,6 +42,8 @@ def core_quests():
 
 
 page = read("islands.html").replace('<script src="passport.js"></script>', '').replace("<body>", f'<body data-preview="{TOWN}">')
+# The single-file map keeps its original offline subset. The complete curriculum ships in dist/.
+page = re.sub(r'<(?:link rel="stylesheet" href|script defer src)="voyage/[^"]+">(?:</script>)?', '', page)
 page = re.sub(r'<link rel="stylesheet" href="islands\.css(?:\?[^"]*)?">', lambda _: '<style>' + read("islands.css") + '</style>', page)
 page = re.sub(r'<script defer src="(?:town-catalog|islands)\.js[^"]*"></script>', '', page)
 code = '\n;\n'.join(read(file) for file in ('passport.js', 'town-catalog.js', 'islands.js'))

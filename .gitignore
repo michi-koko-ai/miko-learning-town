@@ -3,3 +3,5 @@ node_modules/
 __pycache__/
 proof/demo.webm
 proof/harbor.webm
+/output/pdf/
+/Miko-Islands.html

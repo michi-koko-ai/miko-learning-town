@@ -1,12 +1,16 @@
 (() => {
   'use strict';
   const preview = document.body.dataset.preview;
+  const voyage = !preview && window.MikoVoyage;
+  let leaveVoyage = () => {};
   const $ = (selector) => document.querySelector(selector);
   const icons = {
     map: 'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16M15 5v16',
     route:
       'M8 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0h9a3 3 0 0 0 0-6H7a3 3 0 1 1 0-6h8 M21 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0z',
     book: 'M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M16 4v7l2-2 2 2V5',
+    layers: 'M2 7l10-5 10 5-10 5L2 7z M2 12l10 5 10-5 M2 17l10 5 10-5',
+    shelf: 'M4 4h4v16H4zM8 3h4v17H8zM14 5l4-1 4 15-4 1z',
     search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0z M15 15l6 6',
     medal:
       'M7 14l-2 8 5-2 2 2 2-2 5 2-2-8 M19 9A7 7 0 1 1 5 9a7 7 0 1 1 14 0z M12 6l1 2 2 .4-1.6 1.4.4 2.2-1.8-1-1.8 1 .4-2.2L9 8.4l2-.4z',
@@ -22,6 +26,7 @@
     '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
     icons[key] +
     '"/></svg>';
+  if (voyage) voyage.decorate(icon);
   document.querySelectorAll('[data-icon]').forEach((el) => (el.innerHTML = icon(el.dataset.icon)));
   const arrow = icon('arrow');
   const ranks = ['入门', '进阶', '高级', '专家'];
@@ -284,7 +289,7 @@
           i +
           '" data-open="' +
           l.id +
-          '" aria-label="' +
+          '" title="' +
           l.name +
           ' · ' +
           l.topic +
@@ -541,8 +546,8 @@
   }
   function routesPage() {
     return (
-      head('学习航线', '猫爪号 · VOYAGES') +
-      (preview ? '' : crewLead(
+      (voyage ? '' : head('学习航线', '猫爪号 · VOYAGES')) +
+      (voyage ? '<details class="v-all"><summary>按岛屿浏览全部 36 课</summary>' + directory() + '</details><h2>跨岛任务</h2>' : preview ? '' : crewLead(
         'paper-boat',
         'Michi 伸出白爪，和 Koko 一起看海图上发光的小纸船',
         '<h2>六岛主线 · 36 关</h2>' +
@@ -593,11 +598,13 @@
     );
     const matches = term && !rank.value && !status.value
       ? directory(term, current.startsWith('list-') ? current.slice(5) : '') : '';
-    $('#course-matches').innerHTML = memoryLinks(term) + (matches ? '<h2>主线课程</h2>' + matches : '');
+    const extra = term && !rank.value && !status.value && voyage
+      ? voyage.matches(term, current.startsWith('list-') ? current.slice(5) : '') : '';
+    $('#course-matches').innerHTML = (matches ? '<h2>主线课程</h2>' + matches : '') + extra + memoryLinks(term);
     $('#total').textContent = (matches ? '拓展练习 · ' : '') + games.length + ' / ' + source.length + ' 关';
     $('#results').innerHTML = games.length
       ? list(games)
-      : matches ? '' : '<p>没有找到相关关卡。试试岛名、英文术语，或调整筛选条件。</p>';
+      : matches || extra ? '' : '<p>没有找到相关关卡。试试岛名、英文术语，或调整筛选条件。</p>';
   }
   function log() {
     const games = recent().map((u) => byURL.get(u));
@@ -709,6 +716,7 @@
   }
   function showPage(key, restore = false) {
     const course = academy?.parse(key);
+    const study = voyage && voyage.parse(key);
     const land = islands.find((l) => l.id === (key === 'dock' ? entry : key));
     const cross = routes.find((_, i) => key === 'cross-' + i);
     const subset = islands.find((l) => 'list-' + l.id === key);
@@ -716,9 +724,13 @@
     const game = gameKeys.get(key);
     const resource = Object.hasOwn(resources, key) ? resources[key] : null;
     const playing = Boolean(game || resource);
-    if (!course && !land && !cross && !subset && !playing && !Object.hasOwn(render, key)) key = 'map';
+    if (!study && !course && !land && !cross && !subset && !playing && !Object.hasOwn(render, key)) key = 'map';
     if (key === current && !restore) return;
+    leaveVoyage();
+    leaveVoyage = () => {};
     academy?.leave();
+    page.classList.toggle('v-page', !!study);
+    document.body.classList.toggle('v-studying', !!study);
     page.classList.toggle('voy-atlas', !!academy && !!land);
     page.classList.toggle('voy-play', !!course);
     current = key;
@@ -732,10 +744,10 @@
     $('#destination').classList.toggle('playing', playing);
     document.body.classList.toggle('reading', !home);
     $('#home-label').textContent = home ? '群岛海图' : '返回主海图';
-    document.querySelectorAll('nav button, nav a').forEach((b) => {
+    document.querySelectorAll('header nav button, header nav a').forEach((b) => {
       const active = b.hasAttribute('data-home')
         ? home
-        : b.dataset.open === key || (cross && b.dataset.open === 'routes');
+        : b.dataset.open === (study ? study.nav : key) || (cross && b.dataset.open === 'routes');
       b.classList.toggle('current', Boolean(active));
       if (active) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
@@ -752,6 +764,10 @@
       const [title, url] = game ? [game.title, game.url] : resource;
       document.title = title + ' · Miko 学习群岛';
       loadActivity(title, url);
+    } else if (study) {
+      leaveVoyage = voyage.render(page, study, routesPage);
+      document.title = $('#heading').textContent + ' · Miko 学习群岛';
+      $('#heading').focus({ preventScroll: true });
     } else if (course) {
       academy.render(page, course, navigate);
       document.title = $('#heading').textContent + ' · ' + homeTitle;
@@ -801,6 +817,10 @@
     document
       .querySelectorAll('.port')
       .forEach((b, i) => b.classList.toggle('earned', stars.has(islands[i].id)));
+    if (voyage && !academy) {
+      $('#stamps').setAttribute('title', '拓展练习印章 · 查看航海日志');
+      $('#stamps').setAttribute('aria-label', '练习 ' + count(catalog) + '，查看航海日志');
+    }
     if (!$('#crew')) return;
     const game = lastGame();
     if (game) {
@@ -818,6 +838,10 @@
           ? '从启航岛出发吧！'
           : '下一站，' + next.name + '！';
     $('#crew').dataset.open = last || !next ? 'log' : next.id;
+    if (voyage && !last && next && !stars.size) {
+      $('#welcome').textContent = 'AI 智能体第一课';
+      $('#crew').dataset.open = 'first';
+    }
   }
   document.addEventListener('click', (e) => {
     const target = e.target.closest('button,a');
@@ -872,7 +896,7 @@
   });
   page.addEventListener('input', () => { if (page.querySelector('#results')) filter(); });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && current !== 'map') navigate('map');
+    if (e.key === 'Escape' && current !== 'map' && !e.target.closest('input,select,textarea')) navigate('map');
     if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.target.closest('input,select,textarea')) {
       e.preventDefault();
       navigate('search');

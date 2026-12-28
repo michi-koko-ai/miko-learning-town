@@ -1,0 +1,434 @@
+{
+  "dartmouth": [
+    "McCarthy 等 · 达特茅斯夏季研究计划书（1955）",
+    "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"
+  ],
+  "shakey": [
+    "SRI · Shakey the Robot",
+    "https://www.sri.com/hoi/shakey-the-robot/"
+  ],
+  "seq": [
+    "Sutskever 等 · Sequence to Sequence Learning",
+    "https://arxiv.org/pdf/1409.3215"
+  ],
+  "orig": [
+    "Bahdanau 等 · Neural Machine Translation by Jointly Learning to Align and Translate",
+    "https://arxiv.org/pdf/1409.0473"
+  ],
+  "attention": [
+    "Vaswani 等 · Attention Is All You Need",
+    "https://arxiv.org/pdf/1706.03762"
+  ],
+  "gpt3": [
+    "Brown 等 · Language Models are Few-Shot Learners",
+    "https://arxiv.org/pdf/2005.14165"
+  ],
+  "rlhf": [
+    "Ouyang 等 · Training language models to follow instructions with human feedback",
+    "https://arxiv.org/pdf/2203.02155"
+  ],
+  "dpo": [
+    "Rafailov 等 · Direct Preference Optimization",
+    "https://arxiv.org/pdf/2305.18290"
+  ],
+  "r1": [
+    "DeepSeek-AI · DeepSeek-R1",
+    "https://arxiv.org/pdf/2501.12948"
+  ],
+  "toolformer": [
+    "Meta AI 等 · Toolformer",
+    "https://arxiv.org/pdf/2302.04761"
+  ],
+  "coala": [
+    "Sumers 等 · Cognitive Architectures for Language Agents",
+    "https://arxiv.org/pdf/2309.02427"
+  ],
+  "reasonbank": [
+    "Ouyang 等 · ReasoningBank",
+    "https://arxiv.org/pdf/2509.25140"
+  ],
+  "llava": [
+    "Liu 等 · Visual Instruction Tuning",
+    "https://arxiv.org/pdf/2304.08485"
+  ],
+  "web": [
+    "Zhou 等 · WebArena",
+    "https://arxiv.org/pdf/2307.13854"
+  ],
+  "osw": [
+    "Xie 等 · OSWorld",
+    "https://arxiv.org/pdf/2404.07972"
+  ],
+  "visual": [
+    "Koh 等 · VisualWebArena",
+    "https://arxiv.org/pdf/2401.13649"
+  ],
+  "anthskills": [
+    "Anthropic · Equipping agents for the real world with Agent Skills",
+    "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills"
+  ],
+  "skintro": [
+    "Agent Skills · 概念与目录结构",
+    "https://agentskills.io/what-are-skills"
+  ],
+  "skills": [
+    "Agent Skills · 格式规范",
+    "https://agentskills.io/specification"
+  ],
+  "oaskills": [
+    "OpenAI · Skills 指南",
+    "https://developers.openai.com/api/docs/guides/tools-skills/"
+  ],
+  "adkskill": [
+    "Google ADK · Skills for ADK agents",
+    "https://google.github.io/adk-docs/skills/"
+  ],
+  "anthbox": [
+    "Anthropic · Making Claude Code safer with sandboxing",
+    "https://www.anthropic.com/engineering/claude-code-sandboxing"
+  ],
+  "gvis": [
+    "gVisor · 隔离机制与保护边界",
+    "https://gvisor.dev/docs/architecture_guide/intro/"
+  ],
+  "adksafe": [
+    "Google ADK · Safety and Security for AI Agents",
+    "https://google.github.io/adk-docs/safety/"
+  ],
+  "oainject": [
+    "OpenAI · Understanding prompt injections",
+    "https://openai.com/index/prompt-injections/"
+  ],
+  "agentdojo": [
+    "Debenedetti 等 · AgentDojo",
+    "https://arxiv.org/pdf/2406.13352"
+  ],
+  "oacomputer": [
+    "OpenAI · Computer use",
+    "https://developers.openai.com/api/docs/guides/tools-computer-use"
+  ],
+  "anthcomputer": [
+    "Anthropic · Computer use tool",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
+  ],
+  "oaharness": [
+    "OpenAI · Harness engineering",
+    "https://openai.com/index/harness-engineering/"
+  ],
+  "antools": [
+    "Anthropic · Writing tools for agents",
+    "https://www.anthropic.com/engineering/writing-tools-for-agents"
+  ],
+  "a2ablog": [
+    "Google · A2A 发布说明",
+    "https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/"
+  ],
+  "a2av1": [
+    "A2A · v1.0 协议规范",
+    "https://a2a-protocol.org/v1.0.0/specification/"
+  ],
+  "a2a": [
+    "A2A · 协议索引",
+    "https://a2a-protocol.org/latest/specification/"
+  ],
+  "ot": [
+    "OpenTelemetry · Traces",
+    "https://opentelemetry.io/docs/concepts/signals/traces/"
+  ],
+  "traces": [
+    "OpenAI Agents SDK · Tracing",
+    "https://openai.github.io/openai-agents-python/tracing/"
+  ],
+  "maent": [
+    "Google Research · 多智能体何时有效",
+    "https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/"
+  ],
+  "tot": [
+    "Yao 等 · Tree of Thoughts",
+    "https://arxiv.org/pdf/2305.10601"
+  ],
+  "openaiRL": [
+    "OpenAI · Learning to reason with LLMs",
+    "https://openai.com/index/learning-to-reason-with-llms/"
+  ],
+  "gqa": [
+    "Ainslie 等 · GQA",
+    "https://arxiv.org/pdf/2305.13245"
+  ],
+  "paged": [
+    "Kwon 等 · PagedAttention",
+    "https://arxiv.org/pdf/2309.06180"
+  ],
+  "llama": [
+    "Meta · The Llama 3 Herd of Models",
+    "https://arxiv.org/pdf/2407.21783"
+  ],
+  "rea": [
+    "Yao 等 · ReAct（论文全文）",
+    "https://arxiv.org/pdf/2210.03629"
+  ],
+  "lost": [
+    "Liu 等 · Lost in the Middle（论文全文）",
+    "https://arxiv.org/pdf/2307.03172"
+  ],
+  "taubench": [
+    "Yao 等 · τ-bench（论文全文）",
+    "https://arxiv.org/pdf/2406.12045"
+  ],
+  "lmem": [
+    "Wu 等 · LongMemEval（论文全文）",
+    "https://arxiv.org/pdf/2410.10813"
+  ],
+  "llmjudge": [
+    "Zheng 等 · MT-Bench 与模型裁判",
+    "https://arxiv.org/pdf/2306.05685"
+  ],
+  "human": [
+    "Chen 等 · Evaluating Large Language Models Trained on Code",
+    "https://arxiv.org/pdf/2107.03374"
+  ],
+  "mast": [
+    "Cemri 等 · Why Do Multi-Agent LLM Systems Fail?",
+    "https://arxiv.org/pdf/2503.13657"
+  ],
+  "scale": [
+    "Kim 等 · Towards a Science of Scaling Agent Systems",
+    "https://arxiv.org/pdf/2512.08296"
+  ],
+  "practice": [
+    "The Learning Scientists · Retrieval Practice",
+    "https://www.learningscientists.org/blog/2016/6/23-1"
+  ],
+  "space": [
+    "The Learning Scientists · Spaced Practice",
+    "https://www.learningscientists.org/blog/2016/7/21-1"
+  ],
+  "3llm": [
+    "3Blue1Brown · 用几分钟看懂大语言模型",
+    "https://www.3blue1brown.com/lessons/mini-llm"
+  ],
+  "3transform": [
+    "3Blue1Brown · Transformer 与词嵌入",
+    "https://www.3blue1brown.com/lessons/gpt"
+  ],
+  "3attention": [
+    "3Blue1Brown · 逐步看懂注意力",
+    "https://www.3blue1brown.com/lessons/attention"
+  ],
+  "kar": [
+    "Andrej Karpathy · Neural Networks: Zero to Hero",
+    "https://karpathy.ai/zero-to-hero.html"
+  ],
+  "cs224n": [
+    "Stanford · CS224N 自然语言处理",
+    "https://web.stanford.edu/class/cs224n/"
+  ],
+  "cs336": [
+    "Stanford · CS336 2025 课程表",
+    "https://cs336.stanford.edu/spring2025/"
+  ],
+  "latest": [
+    "Stanford · CS336 课程与录像入口",
+    "https://cs336.stanford.edu/"
+  ],
+  "lecture": [
+    "Stanford CS336 · 第 10 讲 Inference 源码讲义",
+    "https://raw.githubusercontent.com/stanford-cs336/spring2025-lectures/main/lecture_10.py"
+  ],
+  "berkeley": [
+    "UC Berkeley · Large Language Model Agents",
+    "https://llmagents-learning.org/f24"
+  ],
+  "advagent": [
+    "UC Berkeley · Advanced Large Language Model Agents",
+    "https://llmagents-learning.org/sp25"
+  ],
+  "dal": [
+    "DeepLearning.AI · Andrew Ng 的 Agentic AI",
+    "https://www.deeplearning.ai/courses/agentic-ai/"
+  ],
+  "dlai": [
+    "DeepLearning.AI · Efficiently Serving LLMs",
+    "https://www.deeplearning.ai/short-courses/efficiently-serving-llms/"
+  ],
+  "dlai3": [
+    "DeepLearning.AI · Long-Term Agentic Memory",
+    "https://www.deeplearning.ai/short-courses/long-term-agentic-memory-with-langgraph/"
+  ],
+  "dlai4": [
+    "DeepLearning.AI · MCP 与 Anthropic 实作课",
+    "https://www.deeplearning.ai/short-courses/mcp-build-rich-context-ai-apps-with-anthropic/"
+  ],
+  "hface": [
+    "Hugging Face · Agents Course",
+    "https://huggingface.co/learn/agents-course/unit0/introduction"
+  ],
+  "cs336video": [
+    "Stanford Online · CS336 公开视频课",
+    "https://www.youtube.com/watch?v=JuoVZkPBiKk&list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV"
+  ],
+  "cs224video": [
+    "Stanford · CS224N 2024 录像",
+    "https://www.youtube.com/playlist?list=PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D"
+  ],
+  "karvideo": [
+    "Karpathy · 从代码搭建 GPT",
+    "https://www.youtube.com/watch?v=kCc8FmEb1nY"
+  ],
+  "tokvideo": [
+    "Karpathy · 从头构建分词器",
+    "https://youtu.be/zduSFxRajkE"
+  ],
+  "yaovideo": [
+    "UC Berkeley · 姚顺雨讲智能体简史",
+    "https://www.youtube.com/watch?v=RM6ZArd2nVc"
+  ],
+  "swevideo": [
+    "UC Berkeley · 软件开发智能体",
+    "https://www.youtube.com/live/f9L9Fkq-8K4"
+  ],
+  "safetyvideo": [
+    "UC Berkeley · Dawn Song 讲可信智能体",
+    "https://www.youtube.com/live/QAgR4uQ15rc"
+  ],
+  "reasonvideo": [
+    "UC Berkeley · Denny Zhou 讲大模型推理",
+    "https://www.youtube.com/live/QL-FS_Zcmyo"
+  ],
+  "turing": [
+    "Turing · Computing Machinery and Intelligence（1950）",
+    "https://courses.cs.umbc.edu/471/papers/turing.pdf"
+  ],
+  "tulving": [
+    "Tulving · 情景与语义记忆，作者 1987 年回顾",
+    "https://garfield.library.upenn.edu/classics1987/A1987K827400001.pdf"
+  ],
+  "soar": [
+    "Laird 等 · Chunking in Soar",
+    "https://mlanthology.org/mlj/1986/laird1986mlj-chunking/"
+  ],
+  "backprop": [
+    "Rumelhart 等 · Learning representations by back-propagating errors",
+    "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf"
+  ],
+  "qlearning": [
+    "Watkins 与 Dayan · Q-learning",
+    "https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf"
+  ],
+  "ker": [
+    "Wooldridge 与 Jennings · Intelligent Agents: Theory and Practice",
+    "https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/ker95.pdf"
+  ],
+  "alex": [
+    "Krizhevsky 等 · ImageNet Classification with Deep Convolutional Neural Networks",
+    "https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+  ],
+  "gpt": [
+    "Radford 等 · Improving Language Understanding by Generative Pre-Training",
+    "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf"
+  ],
+  "gptnote": [
+    "OpenAI · GPT 研究说明与任务设置",
+    "https://openai.com/index/language-unsupervised/"
+  ],
+  "webgpt": [
+    "Nakano 等 · WebGPT",
+    "https://arxiv.org/pdf/2112.09332"
+  ],
+  "selfconsistency": [
+    "Wang 等 · Self-Consistency Improves Chain of Thought Reasoning",
+    "https://arxiv.org/pdf/2203.11171"
+  ],
+  "autogen": [
+    "Wu 等 · AutoGen",
+    "https://arxiv.org/pdf/2308.08155"
+  ],
+  "lstmreview": [
+    "Greff 等 · LSTM 结构沿革与对照研究（回顾 1997 年工作）",
+    "https://arxiv.org/pdf/1503.04069"
+  ],
+  "binomial": [
+    "NIST · 二项分布与固定概率试验",
+    "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm"
+  ],
+  "exactbinom": [
+    "R 统计手册 · 精确二项检验与 Clopper–Pearson 区间",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/binom.test.html"
+  ],
+  "langgraph": [
+    "DeepLearning.AI · AI Agents in LangGraph",
+    "https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/"
+  ],
+  "ragcourse": [
+    "DeepLearning.AI · Building and Evaluating Advanced RAG",
+    "https://www.deeplearning.ai/short-courses/building-evaluating-advanced-rag/"
+  ],
+  "agenticrag": [
+    "DeepLearning.AI · Building Agentic RAG with LlamaIndex",
+    "https://www.deeplearning.ai/short-courses/building-agentic-rag-with-llamaindex/"
+  ],
+  "agentcourse": [
+    "DeepLearning.AI · Evaluating AI Agents",
+    "https://www.deeplearning.ai/short-courses/evaluating-ai-agents/"
+  ],
+  "lecture12": [
+    "Stanford CS336 · 第 12 讲 Evaluation 源码讲义",
+    "https://raw.githubusercontent.com/stanford-cs336/spring2025-lectures/main/lecture_12.py"
+  ],
+  "teamcourse": [
+    "DeepLearning.AI · Agentic Design Patterns with AutoGen",
+    "https://www.deeplearning.ai/short-courses/ai-agentic-design-patterns-with-autogen/"
+  ],
+  "funccourse": [
+    "DeepLearning.AI · Functions, Tools and Agents with LangChain",
+    "https://www.deeplearning.ai/short-courses/functions-tools-agents-langchain/"
+  ],
+  "autovideo": [
+    "UC Berkeley · Chi Wang 与 Jerry Liu 讲多助手与知识助手",
+    "https://www.youtube.com/live/OOdtmCMSOo4"
+  ],
+  "trainvideo": [
+    "UC Berkeley · Hanna Hajishirzi 讲开放训练方案",
+    "https://www.youtube.com/live/cMiu3A7YBks"
+  ],
+  "visionvideo": [
+    "UC Berkeley · Caiming Xiong 讲从感知到行动",
+    "https://www.youtube.com/live/n__Tim8K2IY"
+  ],
+  "planvideo": [
+    "UC Berkeley · Yu Su 讲推理、记忆与规划",
+    "https://www.youtube.com/live/zvI4UN2_i-w"
+  ],
+  "sweData": [
+    "SWE-bench Verified · 500 道题的编号与仓库",
+    "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified"
+  ],
+  "sweReview": [
+    "OpenAI · 2026 年复审与基准局限",
+    "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"
+  ],
+  "sweSummary": [
+    "SWE-agent · 提交说明",
+    "https://raw.githubusercontent.com/SWE-bench/experiments/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20250522_sweagent_claude-4-sonnet-20250514/README.md"
+  ],
+  "sweRun": [
+    "SWE-agent · 逐题结果清单",
+    "https://raw.githubusercontent.com/SWE-bench/experiments/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20250522_sweagent_claude-4-sonnet-20250514/results/results.json"
+  ],
+  "sweTotals": [
+    "SWE-agent · 分仓库汇总",
+    "https://raw.githubusercontent.com/SWE-bench/experiments/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20250522_sweagent_claude-4-sonnet-20250514/results/resolved_by_repo.json"
+  ],
+  "openSummary": [
+    "OpenHands · 提交说明",
+    "https://raw.githubusercontent.com/SWE-bench/experiments/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20250524_openhands_claude_4_sonnet/README.md"
+  ],
+  "openRun": [
+    "OpenHands · 逐题结果清单",
+    "https://raw.githubusercontent.com/SWE-bench/experiments/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20250524_openhands_claude_4_sonnet/results/results.json"
+  ],
+  "openTotals": [
+    "OpenHands · 分仓库汇总",
+    "https://raw.githubusercontent.com/SWE-bench/experiments/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20250524_openhands_claude_4_sonnet/results/resolved_by_repo.json"
+  ]
+}

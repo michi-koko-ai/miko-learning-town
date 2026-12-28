@@ -1,12 +1,82 @@
-# Miko Learning Town
+# Miko 学习群岛
+
+旧船票写着 18:00，码头牌写着 17:00。今天的东线末班船，Michi 和 Koko 该信哪一个时间？从两次查询开始，学会给 AI 智能体接工具、检查证据、管理记忆，最后判断它能否独立值班。
+
+**[进入学习群岛](https://michi-koko-ai.github.io/miko-learning-town/islands.html)**　·　[直接试第一课](https://michi-koko-ai.github.io/miko-learning-town/islands.html#first)　·　[用四题找起点](https://michi-koko-ai.github.io/miko-learning-town/islands.html#placement)　·　[完整课表与参考资料](COURSES.md)　·　[设计和内容审计](ISLANDS-AUDIT.md)
+
+[![从最后一班船开始，与 Michi 和 Koko 探索六座岛](docs/islands/chart.png)](https://michi-koko-ai.github.io/miko-learning-town/islands.html)
+
+| 想解决的问题 | 从这里开始 | 动手试一次 |
+|---|---|---|
+| 助手说自己查过了，我怎么知道？ | [零基础 · 6 站](https://michi-koko-ai.github.io/miko-learning-town/islands.html#routes) | [找出方向错误的回执](https://michi-koko-ai.github.io/miko-learning-town/islands.html#first) |
+| 模型、工具和运行框架怎么配合？ | [入门 · 10 站](https://michi-koko-ai.github.io/miko-learning-town/islands.html#routes/begin) | [沿系统图跟踪一次请求](https://michi-koko-ai.github.io/miko-learning-town/islands.html#system) |
+| 换了会话，怎样记住正确信息？ | [进阶 · 19 站](https://michi-koko-ai.github.io/miko-learning-town/islands.html#routes/build) | [检查撤回后的记忆](https://michi-koko-ai.github.io/miko-learning-town/islands.html#workshop/memory) |
+| 测试全过，足够放心交班了吗？ | [专家 · 16 站](https://michi-koko-ai.github.io/miko-learning-town/islands.html#routes/expert) | [复算 500 道公开任务](https://michi-koko-ai.github.io/miko-learning-town/islands.html#benchmark) · [做毕业评审](https://michi-koko-ai.github.io/miko-learning-town/islands.html#project) |
+
+## 在本机预览
+
+仓库的 `dist/` 包含已生成的网页和全部运行素材。在项目根目录执行下面的命令。它只监听本机。
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+用浏览器打开 [http://127.0.0.1:8000/islands.html](http://127.0.0.1:8000/islands.html)。Windows 已安装 Python 时可用 `py -3` 替代 `python3`。按 Ctrl+C 停止服务。
+
+- 课程本身无需 API 密钥或登录。联网只用于自选的站外阅读。主课使用本地教学样例，研究图表注明数据来源。页面不会自动保存本次作答。
+- [独立练习册](https://michi-koko-ai.github.io/miko-learning-town/voyage/workbook.html)可以直接用浏览器打开，内含全部插画、题目和参考思路。目录与各页页码可以点击。
+- [代码工坊](https://michi-koko-ai.github.io/miko-learning-town/islands.html#workshop/start)的 6 份 Python 参考实现和 6 份练习本都在 `dist/voyage/notebooks/`。Python 3.10 以上版本可以直接运行脚本。使用 Jupyter 时，请先补上练习本的 TODO，再运行检查。
+- [公开数据复算](https://michi-koko-ai.github.io/miko-learning-town/islands.html#benchmark)另附 [CSV](dist/voyage/paired.csv) 和 [复算脚本](dist/voyage/paired.py)。在根目录运行 `python3 dist/voyage/paired.py --repo sphinx-doc/sphinx`，或去掉最后两个参数看全部题。原始文件的核对方法见[审计说明](ISLANDS-AUDIT.md)。
+
+## 改课和构建
+
+```sh
+python3 build.py
+```
+
+构建使用 Python 3.10+ 标准库。`dist` 还存放手写的前端代码和旧版资源，构建前请保留该目录。
+
+| 要改的内容 | 维护位置 |
+|---|---|
+| 主海图和 6 座岛的公共模板 | `src/journey/islands.template.html`、`dist/islands.js`、`dist/islands.css` |
+| 36 节主课、技术图、原版关卡 | `src/courses/`、`dist/academy.js`、`dist/memory-lab.js`、`dist/simulators.js` |
+| 学习航线、定位题、引导、深读、实验与复习 | `src/voyage/`，其中 `notes/`、`studios/` 和 `practice/` 存放逐课内容 |
+| 系统全景、读图、实验和实作交互 | `dist/voyage/` 内的 `ui`、`labs`、`evidence`、`workshop`、`paired` 脚本与样式 |
+| 代码与快照数据 | `examples/voyage/`、`src/voyage/notebooks.json`、`src/voyage/paired.csv` |
+| 课表、独立练习册和下载文件 | `tools/course_guide.py`、`tools/build_workbook.py`、`src/voyage/workbook.css`、`tools/build_workshops.py` |
+
+`tools/build_voyage.py` 检查航线、术语、课程引用、练习和工作坊的对应关系。`COURSES.md`、`dist/voyage/book.js`、`workbook.html`、`paired.csv`、`paired.py` 和 `notebooks/` 的线上副本会在构建时更新。请修改源文件。
+
+## 运行检查与导出 PDF
+
+网站运行和 Python 构建都不需要 Node.js。要做浏览器回归测试或生成 PDF，请使用 Node.js 22 以上版本和 Chromium。
+
+```sh
+npm ci
+npx playwright install chromium
+npm run test:all
+npm run workbook
+```
+
+已有 Chromium 时可设 `CHROMIUM_PATH` 指向其可执行文件，跳过浏览器下载。测试使用临时本机端口。安装可选的 Python 包 `nbformat` 后会同时检查练习本结构。PDF 导出建议使用 Noto Sans CJK SC 和 Noto Serif CJK SC，导出脚本会先检查 100 页的文字与画图区。默认输出 `output/pdf/Miko-Agent-Workbook.pdf`。
+
+`npm run test:legacy` 保留了旧版单文件海图的回归检查，生成的 `Miko-Islands.html` 只包含当时的体验子集。要看本次完整课程，请按上文启动 `dist/`。
+
+## 发布范围
+
+`main` 保留源文件、构建工具、测试和文档。[GitHub Pages](https://michi-koko-ai.github.io/miko-learning-town/) 从 `gh-pages` 分支根目录提供 `dist/` 的内容。下方保留原项目说明和旧城入口。
+
+---
+
+# Miko Learning Town · 历史项目说明
 
 ## 推理岛 · 注意力灯塔
 
-Open [Inference Island](dist/island-serving.html) and choose 注意力灯塔. The same lesson is available at [Attention](dist/islands.html#play/attention.html) and in the portable map. Complete 12 checkpoints plus a three-part mission for one stamp. The lesson uses fixed teaching weights and runs offline except for linked readings. Edit src/attention, run python3 build.py and python3 tools/portable_islands.py, then run node tests/attention.cjs with happy-dom 20.11.12 installed.
+Open [Inference Island](https://michi-koko-ai.github.io/miko-learning-town/island-serving.html) and choose 注意力灯塔. The same lesson is available at [Attention](https://michi-koko-ai.github.io/miko-learning-town/islands.html#play/attention.html) and in the portable map. Complete 12 checkpoints plus a three-part mission for one stamp. The lesson uses fixed teaching weights and runs offline except for linked readings. Edit src/attention, run python3 build.py and python3 tools/portable_islands.py, then run node tests/attention.cjs with happy-dom 20.11.12 installed.
 
 ## Miko 学习群岛
 
-Open [the archipelago](dist/islands.html) to explore the six islands with Michi and Koko. Click a gold marker to play a challenge connecting both islands. The ship opens the full itinerary. The compass explains the controls. Each island, route, search, log and game opens in the same tab. Select 返回主海图 at any point to return to the chart. Browser back and forward restore the previous page and search filters. The original streets are still available at [Bakery Lane](dist/walk.html).
+Open [the archipelago](https://michi-koko-ai.github.io/miko-learning-town/islands.html) to explore the six islands with Michi and Koko. Click a gold marker to play a challenge connecting both islands. The ship opens the full itinerary. The compass explains the controls. Each island, route, search, log and game opens in the same tab. Select 返回主海图 at any point to return to the chart. Browser back and forward restore the previous page and search filters. The original streets are still available at [Bakery Lane](https://michi-koko-ai.github.io/miko-learning-town/walk.html).
 
 Open [GitHub Pages](https://michi-koko-ai.github.io/miko-learning-town/) for the current map. Each island has its own URL, for example [推理岛](https://michi-koko-ai.github.io/miko-learning-town/island-serving.html). The original town and direct quest URLs stay available.
 

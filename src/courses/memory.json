@@ -158,10 +158,6 @@
       "LangChain · Memory overview",
       "https://docs.langchain.com/oss/python/concepts/memory"
     ],
-    "wikiDemo": [
-      "Google Cloud Tech · Nightly Dreaming 06:51",
-      "https://www.youtube.com/watch?v=8NE6HdDcyVU&t=411s"
-    ],
     "wikiRepo": [
       "Google Cloud · Self-maintaining Wiki 示例",
       "https://github.com/GoogleCloudPlatform/devrel-demos/blob/main/agents/self-maintaining-wiki/README.md"
@@ -169,6 +165,10 @@
     "wikiPass": [
       "Google Cloud · wiki-dream 执行规则",
       "https://github.com/GoogleCloudPlatform/devrel-demos/blob/main/agents/self-maintaining-wiki/skills/wiki-dream/SKILL.md"
+    ],
+    "wikiSetup": [
+      "Google Cloud · 个人 Wiki 初始化步骤与权限清单",
+      "https://github.com/GoogleCloudPlatform/devrel-demos/blob/main/agents/self-maintaining-wiki/prompts/setup-wiki.md"
     ]
   },
   "levels": [
@@ -1936,7 +1936,7 @@
         "Wiki 与变更日志",
         "用户给个人 Google 文档 Wiki 配置一项技能，手动运行或设置周期。示例用每晚 23 点，读取获准访问的来源，更新任务与索引。",
         "优先级修改由用户决定，助手只提建议。没有访问权限的来源跳过并记入日志。这是一套可以检查的应用层流程，不代表所有 Gemini 账号默认执行。",
-        "wikiDemo",
+        "wikiSetup",
         "wikiRepo",
         "wikiPass"
       ],
@@ -2002,7 +2002,7 @@
       "definition": "Dreaming 指在当前对话之外，回看旧记录、找出矛盾、合并重复项，并为下一次任务整理可用线索。Nightly Dreaming 把这件事安排在夜间。下面按 Google Cloud 的个人 Wiki 示例推演，数据是教学样本。",
       "boundary": "与逐轮写笔记相比，后台能看到跨会话的矛盾，减少在线等待。但整理有成本，而且日间的新更正可能还没同步。对截止日期等时效信息，回答前仍需核对最新来源。",
       "refs": [
-        "wikiDemo",
+        "wikiSetup",
         "wikiRepo",
         "wikiPass"
       ],

@@ -1,0 +1,20 @@
+{
+  "name": "miko-learning-town",
+  "private": true,
+  "description": "Michi and Koko's AI agent learning archipelago. Node packages are used for tests and PDF export.",
+  "scripts": {
+    "build": "python3 build.py",
+    "workbook": "node tools/print_workbook.cjs",
+    "preview": "python3 -m http.server 8000 --bind 127.0.0.1 --directory dist",
+    "test": "npm run build && python3 tests/workshops.py && node tests/project.cjs && node tests/voyage.cjs",
+    "test:display": "node tests/display.cjs",
+    "test:legacy": "python3 tools/portable_islands.py && node tests/islands.cjs && node tests/academy.cjs && node tests/passport.cjs && node tests/attention.cjs",
+    "test:all": "npm test && npm run test:display && npm run test:legacy"
+  },
+  "engines": {"node": ">=22"},
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "happy-dom": "20.11.12",
+    "playwright": "1.62.1"
+  }
+}

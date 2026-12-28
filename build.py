@@ -356,6 +356,8 @@ def catalogue_entry(lesson):
     return [lesson['zh'], lesson['en'], aliases]
 
 
+voyage_assets = runpy.run_path(str(ROOT / 'tools/build_voyage.py'))['build_voyage'](courses)
+chart = chart.replace('__VOYAGE_ASSETS__', voyage_assets)
 directory = {key: [catalogue_entry(l) for l in book['levels']] for key, book in courses.items()}
 encoded = json.dumps(directory, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
 chart = chart.replace('</body>', f'<script type="application/json" id="course-index">{encoded}</script>\n</body>')
@@ -378,12 +380,12 @@ for port, label in {
     assets = ('<link rel="stylesheet" href="academy.css?v=3">\n'
               '<link rel="stylesheet" href="simulators.css?v=1">\n'
               '<script defer src="simulators.js?v=2"></script>\n'
-              '<script defer src="academy.js?v=3"></script>\n')
+              '<script defer src="academy.js?v=6"></script>\n')
     if port == 'memory':
-        assets = assets.replace('<script defer src="academy.js?v=3"></script>',
+        assets = assets.replace('<script defer src="academy.js?v=6"></script>',
                                 '<link rel="stylesheet" href="memory-lab.css?v=2">\n'
-                                '<script defer src="memory-lab.js?v=2"></script>\n'
-                                '<script defer src="academy.js?v=4"></script>')
+                                '<script defer src="memory-lab.js?v=3"></script>\n'
+                                '<script defer src="academy.js?v=6"></script>')
     doc = doc.replace('<script defer src="islands.js', assets + '<script defer src="islands.js')
     doc = doc.replace('</body>', f'<script type="application/json" id="course-data">{packet}</script>\n</body>')
     (DIST / f'island-{port}.html').write_text(doc)
