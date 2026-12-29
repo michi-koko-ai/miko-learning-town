@@ -23,7 +23,8 @@ html {scroll-padding-top:96px; overflow-wrap:anywhere}
 .samples button {color:var(--teal); font-weight:600; min-height:42px; text-decoration:underline; text-underline-offset:.22em}
 button:hover {color:var(--red)}
 #matches {font-variant-numeric:tabular-nums}
-#entries {padding-bottom:78px; min-height:65svh}
+#entries {padding-bottom:32px; min-height:65svh}
+.guide-note {margin-bottom:44px}
 #empty {color:var(--muted); text-align:center; padding:60px 0}
 .topic {margin-top:44px}
 .topic:first-of-type {margin-top:22px}

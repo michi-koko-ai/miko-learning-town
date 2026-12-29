@@ -26,7 +26,13 @@
       {"id": "chat-completion", "zh": "聊天补全", "en": "Chat Completion", "meaning": "输入一组对话消息，让模型生成下一条回复或工具请求。调用一次并不等于整个任务完成。"},
       {"id": "harness", "zh": "智能体运行框架", "en": "Agent Harness", "meaning": "围绕模型的执行程序。它组织上下文、调用工具、检查权限、记录运行过程，并落实停止条件。"},
       {"id": "goal", "zh": "目标", "en": "Goal", "meaning": "这次委托要达到的结果，例如查清今晚七点的放映地点。", "link": "01.html#loop"},
-      {"id": "constraint", "zh": "约束", "en": "Constraint", "meaning": "执行时必须遵守的条件。例如通知前先取得确认，即使赶时间也不能省略。", "link": "01.html#loop"}
+      {"id": "constraint", "zh": "约束", "en": "Constraint", "meaning": "执行时必须遵守的条件。例如通知前先取得确认，即使赶时间也不能省略。", "link": "01.html#loop"},
+      {"id": "parameter", "zh": "模型参数", "en": "Model Parameter", "meaning": "通过训练确定的模型内部数值，包括权重和偏置。和每次调用工具传入的参数（Argument）含义不同。"},
+      {"id": "system-design", "zh": "系统设计", "en": "System Design", "meaning": "安排模型、工具、数据、权限和评测之间的关系。即使模型不变，设计不同，完成任务的能力也会变化。"},
+      {"id": "request", "zh": "请求", "en": "Request", "meaning": "用户或程序交给系统的具体任务。评测时要说明有哪些输入，以及成功的条件。", "link": "01.html#review"},
+      {"id": "human-confirmation", "zh": "人工确认", "en": "Human Confirmation", "meaning": "让用户在执行关键动作前检查即将发生的变化。确认可以绑定具体操作、内容版本和收件人。", "link": "01.html#permission"},
+      {"id": "terminal", "zh": "终端", "en": "Terminal", "meaning": "输入命令并查看输出的交互环境。给助手一个终端之前，需要限定它能访问哪些目录和资源。"},
+      {"id": "trio", "zh": "异步编程库", "en": "Trio", "meaning": "用于 Python 并发编程的库。课堂提到的编程学习研究选它作为参与者要掌握的新工具。"}
     ]
   },
   {
@@ -57,7 +63,12 @@
       {"id": "autogpt", "zh": "自主任务智能体", "en": "AutoGPT", "meaning": "把语言模型放进带工具的任务循环中，演示自动执行多步任务，也暴露出重复操作和费用问题。"},
       {"id": "swe-bench", "zh": "软件工程基准", "en": "SWE-bench", "meaning": "用真实代码仓库中的问题检验系统修复软件的能力。比较分数前要对照题目版本和运行预算。"},
       {"id": "osworld", "zh": "桌面操作基准", "en": "OSWorld", "meaning": "在实际计算机环境中评估操作系统和桌面应用任务，例如跨应用整理文件。"},
-      {"id": "terminal-bench", "zh": "终端任务基准", "en": "Terminal-Bench", "meaning": "在终端环境中给系统任务并核验结果。能写出命令和真的把任务完成要分开检查。"}
+      {"id": "terminal-bench", "zh": "终端任务基准", "en": "Terminal-Bench", "meaning": "在终端环境中给系统任务并核验结果。能写出命令和真的把任务完成要分开检查。"},
+      {"id": "gpt", "zh": "生成式预训练变换器", "en": "Generative Pre-trained Transformer", "abbr": "GPT", "meaning": "一类通过预训练获得文本生成能力的模型。课堂用 GPT-3 说明示例如何让模型在上下文中适应任务。"},
+      {"id": "chatgpt", "zh": "对话式人工智能助手", "en": "ChatGPT", "meaning": "用户通过对话提出任务的产品。要分析一个具体版本，需区分背后的模型与产品提供的记忆和工具。"},
+      {"id": "alphago", "zh": "围棋人工智能程序", "en": "AlphaGo", "meaning": "结合策略、局面价值评估与搜索来选择下一手棋的系统。棋局变化会影响后续走法。"},
+      {"id": "openai-five", "zh": "团队竞技游戏智能体", "en": "OpenAI Five", "meaning": "在多人团队游戏中协作的智能体系统。多个角色共同影响一局比赛的结果。"},
+      {"id": "self-improvement", "zh": "递归自我改进", "en": "Recursive Self-Improvement", "meaning": "一个系统帮助构建更强的后续系统，而后续系统又进一步参与改进。单次基准分数的提升不能证明该过程已经发生。"}
     ]
   },
   {
@@ -88,7 +99,9 @@
       {"id": "branching-workflow", "zh": "分支工作流", "en": "Branching Workflow", "meaning": "程序先写好条件和对应动作。即使与智能体查了相同资料，两者选择下一步的方式也可能不同。"},
       {"id": "trajectory", "zh": "执行轨迹", "en": "Trajectory", "meaning": "按顺序记录的一次任务经历，包括调用、观察和结果。比较轨迹能看出两次运行最早在哪里分开。", "link": "01.html#loop"},
       {"id": "stop", "zh": "停止条件", "en": "Stopping Condition", "meaning": "规定何时结束任务。例如已找到充分证据，或查询次数用完需要交回用户。"},
-      {"id": "budget", "zh": "执行预算", "en": "Execution Budget", "meaning": "一次任务允许消耗的时间、费用、词元或工具调用次数。这里的查票实验最多查询两次。", "link": "01.html#loop"}
+      {"id": "budget", "zh": "执行预算", "en": "Execution Budget", "meaning": "一次任务允许消耗的时间、费用、词元或工具调用次数。这里的查票实验最多查询两次。", "link": "01.html#loop"},
+      {"id": "scaffold", "zh": "智能体执行支架", "en": "Agent Scaffold", "meaning": "组织模型执行任务的外层结构，例如提供工具、限制重试次数、维护状态。和运行框架的用法有重叠。", "link": "01.html#control"},
+      {"id": "coala", "zh": "语言智能体认知架构", "en": "Cognitive Architectures for Language Agents", "abbr": "CoALA", "meaning": "用不同类型的记忆、决策过程和行动来描述语言智能体的研究框架。可以对照课堂五个组件找出共同职责。"}
     ]
   },
   {
@@ -120,7 +133,11 @@
       {"id": "false-positive", "zh": "假阳性", "en": "False Positive", "abbr": "FP", "meaning": "一般指把实际为负的样本判成正例。在本讲的人工审查中，指最终答对但推理依据有问题的轨迹。", "link": "01.html#scores"},
       {"id": "reasoning-error", "zh": "推理错误", "en": "Reasoning Error", "meaning": "证据已经给出，却从中得出错误结论。例如把「从 A 厅迁往 B 厅」读成反方向。", "link": "01.html#scores"},
       {"id": "retrieval-error", "zh": "检索错误", "en": "Retrieval Error", "meaning": "检索没有拿到需要的证据，例如只找到了同名的赛车条目。", "link": "01.html#scores"},
-      {"id": "standard", "zh": "直接作答", "en": "Standard Prompting", "abbr": "Standard", "meaning": "本讲论文表中的基线。模型直接回答，没有单列中间推理步骤，也不调用外部查询。", "link": "01.html#scores"}
+      {"id": "standard", "zh": "直接作答", "en": "Standard Prompting", "abbr": "Standard", "meaning": "本讲论文表中的基线。模型直接回答，没有单列中间推理步骤，也不调用外部查询。", "link": "01.html#scores"},
+      {"id": "apple-remote", "zh": "苹果遥控器", "en": "Apple Remote", "meaning": "课堂用它提出多跳问答。要先查明它最初配套的程序，再查该程序还能怎样控制。", "link": "01.html#remote"},
+      {"id": "front-row", "zh": "媒体中心软件", "en": "Front Row", "meaning": "课堂检索案例中的软件。查询时添加 software 这个限定词，能和同名的其他条目区分开。", "link": "01.html#remote"},
+      {"id": "palm", "zh": "基于 Pathways 的语言模型", "en": "Pathways Language Model", "abbr": "PaLM", "meaning": "ReAct 论文实验使用的语言模型系列。表中的 540B 表示该版本约有 5400 亿个参数。", "link": "01.html#scores"},
+      {"id": "percentage-point", "zh": "百分点", "en": "Percentage Point", "abbr": "pp", "meaning": "两个百分数相减得到的差值。例如 56.3% 到 60.9% 相差 4.6 个百分点。", "link": "01.html#scores"}
     ]
   },
   {
@@ -145,7 +162,9 @@
       {"id": "permission", "zh": "权限", "en": "Permission", "meaning": "被允许进行的一类具体操作，例如读取指定目录。能执行某项操作，还要核对这次是否符合要求。", "link": "01.html#permission"},
       {"id": "consent", "zh": "用户同意", "en": "User Consent", "meaning": "用户对具体操作的认可。更改收件人或正文后，应重新核实原来的同意是否仍然有效。", "link": "01.html#permission"},
       {"id": "toolformer", "zh": "工具调用学习模型", "en": "Toolformer", "meaning": "用自监督方法筛选有助于预测后文的工具调用样例，让模型学习何时调用、传入什么参数和如何用结果。"},
-      {"id": "gorilla", "zh": "接口调用模型", "en": "Gorilla", "meaning": "学习从大量接口中选择并写出调用的语言模型。结合接口文档检索，可以适应一部分接口变化。"}
+      {"id": "gorilla", "zh": "接口调用模型", "en": "Gorilla", "meaning": "学习从大量接口中选择并写出调用的语言模型。结合接口文档检索，可以适应一部分接口变化。"},
+      {"id": "synthetic-data", "zh": "合成数据", "en": "Synthetic Data", "meaning": "用程序或模型产生的训练或测试样例。例如以接口说明为基础，生成用户请求和对应调用。"},
+      {"id": "self-supervised", "zh": "自监督学习", "en": "Self-Supervised Learning", "meaning": "从数据本身构造训练信号。Toolformer 用预测后续文本的表现帮助筛选有用的工具调用。"}
     ]
   },
   {
@@ -176,7 +195,13 @@
       {"id": "orchestration", "zh": "编排", "en": "Orchestration", "meaning": "组织组件的执行顺序、信息流和交接方式，例如先检索、再起草、最后等待人工确认。"},
       {"id": "alphacode", "zh": "程序竞赛解题系统", "en": "AlphaCode 2", "meaning": "按既定步骤生成、筛选和排序候选程序的研究系统。生成数量很大也可以是工作流。", "link": "01.html#control"},
       {"id": "agentless", "zh": "分阶段软件修复方法", "en": "Agentless", "meaning": "按预先安排的定位、修复、验证等阶段处理软件问题，便于检查每个阶段的输出。", "link": "01.html#control"},
-      {"id": "swe-agent", "zh": "软件工程智能体", "en": "SWE-agent", "meaning": "使用工具逐步查看、编辑和测试代码，根据观察决定下一步的研究系统。", "link": "01.html#control"}
+      {"id": "swe-agent", "zh": "软件工程智能体", "en": "SWE-agent", "meaning": "使用工具逐步查看、编辑和测试代码，根据观察决定下一步的研究系统。", "link": "01.html#control"},
+      {"id": "retriever", "zh": "检索器", "en": "Retriever", "meaning": "从资料库中挑出相关候选项的组件。检索器给出材料，生成模型决定怎样用它回答。", "link": "01.html#rag"},
+      {"id": "resources", "zh": "资源", "en": "Resources", "meaning": "在 MCP 中，服务端可以提供文件、记录等可读取内容。可供发现的资源仍受访问权限限制。", "link": "01.html#mcp"},
+      {"id": "prompts", "zh": "提示模板", "en": "Prompts", "meaning": "在 MCP 中，服务端提供的可复用消息模板，通常可以按任务填入参数。", "link": "01.html#mcp"},
+      {"id": "localization", "zh": "问题定位", "en": "Fault Localization", "meaning": "软件修复时先缩小问题所在的文件、函数或代码范围，为后续改动提供依据。", "link": "01.html#control"},
+      {"id": "repair", "zh": "程序修复", "en": "Program Repair", "meaning": "针对软件缺陷生成或应用改动，之后仍需运行测试确认修改是否有效。", "link": "01.html#control"},
+      {"id": "verification-tests", "zh": "修复验证", "en": "Patch Validation", "meaning": "检查一个候选补丁能否解决问题并保留原有行为，例如重新运行测试。与工具调用前的参数校验不同。", "link": "01.html#control"}
     ]
   },
   {
@@ -207,7 +232,13 @@
       {"id": "sycophancy", "zh": "迎合", "en": "Sycophancy", "meaning": "为了得到赞同而附和用户，即使现有证据与用户判断相反。", "link": "01.html#warnings"},
       {"id": "misalignment", "zh": "目标错位", "en": "Misalignment", "meaning": "系统实际追求的目标与人的意图不一致。例如只追求发送率，忽略用户要求先确认。", "link": "01.html#warnings"},
       {"id": "tampering", "zh": "奖励篡改", "en": "Reward Tampering", "meaning": "系统试图改变产生奖励的机制来获得更高分，任务本身却没有因此做得更好。", "link": "01.html#warnings"},
-      {"id": "prompt-injection", "zh": "提示注入", "en": "Prompt Injection", "meaning": "外部内容夹带指令，试图改变系统本来要做的事。页面中的文字需要与用户授权分开判断。", "link": "01.html#warnings"}
+      {"id": "prompt-injection", "zh": "提示注入", "en": "Prompt Injection", "meaning": "外部内容夹带指令，试图改变系统本来要做的事。页面中的文字需要与用户授权分开判断。", "link": "01.html#warnings"},
+      {"id": "human-agent", "zh": "人机协作", "en": "Human–Agent Collaboration", "meaning": "划分用户和助手各自负责的决定。例如助手查清价格，用户确认付款。", "link": "01.html#warnings"},
+      {"id": "untrusted", "zh": "不可信观察", "en": "Untrusted Observation", "meaning": "来自未受信任环境的信息，例如网页弹窗中的文字。它可以成为分析对象，不自动具备指令权限。", "link": "01.html#warnings"},
+      {"id": "completion", "zh": "任务完成", "en": "Task Completion", "meaning": "达到任务约定的结果。若评分器只检查结果，过程中的越权操作可能被漏掉。", "link": "01.html#checks"},
+      {"id": "harness-audit", "zh": "智能体运行框架审计", "en": "HarnessAudit", "meaning": "评估智能体实际执行过程的研究基准。它把任务是否完成与运行中的安全合规分开检查。", "link": "01.html#checks"},
+      {"id": "privacy-lens", "zh": "隐私规范评测", "en": "PrivacyLens", "meaning": "通过具体场景考察模型对隐私规范的判断与实际行为，看它是否会把敏感资料交给不合适的人。", "link": "01.html#warnings"},
+      {"id": "metr", "zh": "模型评估与威胁研究机构", "en": "Model Evaluation & Threat Research", "abbr": "METR", "meaning": "研究人工智能系统能力与风险的非营利机构。课堂引用了其对多智能体事件的复盘。", "link": "01.html#warnings"}
     ]
   },
   {
@@ -222,12 +253,14 @@
       {"id": "metric", "zh": "指标", "en": "Metric", "meaning": "用来衡量某项表现的量，例如准确率、平均费用或越权次数。", "link": "01.html#intro"},
       {"id": "grader", "zh": "评分器", "en": "Grader", "meaning": "根据评判标准检查输出、动作或最终状态的程序、模型或评审者。", "link": "01.html#intro"},
       {"id": "rubric", "zh": "评分标准", "en": "Rubric", "meaning": "将要求写成可逐条判断的条件。例如是否核对来源、说明冲突、保持日历原样。", "link": "01.html#intro"},
-      {"id": "judge", "zh": "大语言模型评审", "en": "LLM-as-a-Judge", "meaning": "由语言模型根据评分标准评判候选结果。应当用人工样本检查评判是否稳定、是否存在偏差。", "link": "01.html#intro"},
+      {"id": "judge", "zh": "大语言模型评审", "en": "LLM-as-a-Judge", "meaning": "由语言模型根据评分标准评判候选结果。应当用人工样本检查评判是否稳定、是否存在偏差。", "link": "01.html#intro", "aliases":["LLM-as-Judge", "模型裁判"]},
       {"id": "cost", "zh": "成本", "en": "Cost", "meaning": "完成任务消耗的时间、计算资源、调用费用或人工投入。失败尝试也有成本。"},
       {"id": "reproducibility", "zh": "可复现性", "en": "Reproducibility", "meaning": "给出任务、设置、数据和评测方法后，其他人可以再次得到可比较的结果。"},
       {"id": "randomization", "zh": "随机分组", "en": "Random Assignment", "meaning": "通过随机方式将参与者分到实验组或对照组，减少人为选择带来的偏差。", "link": "01.html#intro"},
       {"id": "significance", "zh": "统计显著性", "en": "Statistical Significance", "meaning": "在特定检验和假设下，数据与零假设是否足够不相符。未达到显著性不能证明两组完全相同。", "link": "01.html#intro"},
-      {"id": "generalization", "zh": "泛化", "en": "Generalization", "meaning": "把学到的方法用到未见过的情况。例如已经学会核实电影换场，再试着处理教室变更。"}
+      {"id": "generalization", "zh": "泛化", "en": "Generalization", "meaning": "把学到的方法用到未见过的情况。例如已经学会核实电影换场，再试着处理教室变更。"},
+      {"id": "correctness", "zh": "正确性", "en": "Correctness", "meaning": "结果是否满足预先定义的要求。与参考答案相同、给出可靠依据和遵守权限可以分别检查。", "link": "01.html#review"},
+      {"id": "tsne", "zh": "t 分布随机邻域嵌入", "en": "t-Distributed Stochastic Neighbor Embedding", "abbr": "t-SNE", "meaning": "一种把高维数据投影到低维图中的方法。这里引用它的交互式教学设计，示范怎样只改变一个条件再观察。", "link": "01.html#sources"}
     ]
   }
 ]

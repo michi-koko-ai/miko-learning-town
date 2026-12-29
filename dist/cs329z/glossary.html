@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://michi-koko-ai.github.io/miko-learning-town/cs329z/glossary.html">
   <link rel="icon" href="campus.webp">
   <link rel="stylesheet" href="coast.css?v=93b896b3f2f3">
-  <link rel="stylesheet" href="glossary.css?v=5a4aa6c8ba54">
+  <link rel="stylesheet" href="glossary.css?v=0e35765ec42b">
   <script defer src="glossary.js?v=019b14b30419"></script>
 </head>
 <body id="top">
@@ -25,7 +25,7 @@
       <div>
         <div class="edition"><span>CS 329Z</span><i></i>校园图书馆</div>
         <h1>中英术语表 <span lang="en">Glossary</span></h1>
-        <p>共 167 个词。点词名可定位到这一条，点「回课堂」看它用在哪里。</p>
+        <p>共 200 个词。点词名可定位到这一条，点「回课堂」看它用在哪里。</p>
       </div>
       <div class="spot cat spot-1" aria-hidden="true"></div>
     </div>
@@ -150,6 +150,30 @@
             <h3><a href="#constraint"><span>约束</span> <span lang="en">Constraint</span></a></h3>
             <p>执行时必须遵守的条件。例如通知前先取得确认，即使赶时间也不能省略。</p>
             <a class="example-link" href="01.html#loop" aria-label="回课堂，看约束的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="parameter" data-abbr="" data-aliases="">
+            <h3><a href="#parameter"><span>模型参数</span> <span lang="en">Model Parameter</span></a></h3>
+            <p>通过训练确定的模型内部数值，包括权重和偏置。和每次调用工具传入的参数（Argument）含义不同。</p>
+            <a class="example-link" href="01.html#intro" aria-label="回课堂，看模型参数的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="system-design" data-abbr="" data-aliases="">
+            <h3><a href="#system-design"><span>系统设计</span> <span lang="en">System Design</span></a></h3>
+            <p>安排模型、工具、数据、权限和评测之间的关系。即使模型不变，设计不同，完成任务的能力也会变化。</p>
+            <a class="example-link" href="01.html#intro" aria-label="回课堂，看系统设计的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="request" data-abbr="" data-aliases="">
+            <h3><a href="#request"><span>请求</span> <span lang="en">Request</span></a></h3>
+            <p>用户或程序交给系统的具体任务。评测时要说明有哪些输入，以及成功的条件。</p>
+            <a class="example-link" href="01.html#review" aria-label="回课堂，看请求的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="human-confirmation" data-abbr="" data-aliases="">
+            <h3><a href="#human-confirmation"><span>人工确认</span> <span lang="en">Human Confirmation</span></a></h3>
+            <p>让用户在执行关键动作前检查即将发生的变化。确认可以绑定具体操作、内容版本和收件人。</p>
+            <a class="example-link" href="01.html#permission" aria-label="回课堂，看人工确认的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="terminal" data-abbr="" data-aliases="">
+            <h3><a href="#terminal"><span>终端</span> <span lang="en">Terminal</span></a></h3>
+            <p>输入命令并查看输出的交互环境。给助手一个终端之前，需要限定它能访问哪些目录和资源。</p>
+            <a class="example-link" href="01.html#intro" aria-label="回课堂，看终端的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="trio" data-abbr="" data-aliases="">
+            <h3><a href="#trio"><span>异步编程库</span> <span lang="en">Trio</span></a></h3>
+            <p>用于 Python 并发编程的库。课堂提到的编程学习研究选它作为参与者要掌握的新工具。</p>
+            <a class="example-link" href="01.html#intro" aria-label="回课堂，看异步编程库的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li></ol>
       </section>
       <section class="topic" data-topic="history" aria-labelledby="topic-history">
@@ -246,6 +270,26 @@
             <h3><a href="#terminal-bench"><span>终端任务基准</span> <span lang="en">Terminal-Bench</span></a></h3>
             <p>在终端环境中给系统任务并核验结果。能写出命令和真的把任务完成要分开检查。</p>
             <a class="example-link" href="01.html#history" aria-label="回课堂，看终端任务基准的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="gpt" data-abbr="GPT" data-aliases="">
+            <h3><a href="#gpt"><span>生成式预训练变换器</span> <span lang="en">Generative Pre-trained Transformer · GPT</span></a></h3>
+            <p>一类通过预训练获得文本生成能力的模型。课堂用 GPT-3 说明示例如何让模型在上下文中适应任务。</p>
+            <a class="example-link" href="01.html#history" aria-label="回课堂，看生成式预训练变换器的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="chatgpt" data-abbr="" data-aliases="">
+            <h3><a href="#chatgpt"><span>对话式人工智能助手</span> <span lang="en">ChatGPT</span></a></h3>
+            <p>用户通过对话提出任务的产品。要分析一个具体版本，需区分背后的模型与产品提供的记忆和工具。</p>
+            <a class="example-link" href="01.html#history" aria-label="回课堂，看对话式人工智能助手的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="alphago" data-abbr="" data-aliases="">
+            <h3><a href="#alphago"><span>围棋人工智能程序</span> <span lang="en">AlphaGo</span></a></h3>
+            <p>结合策略、局面价值评估与搜索来选择下一手棋的系统。棋局变化会影响后续走法。</p>
+            <a class="example-link" href="01.html#history" aria-label="回课堂，看围棋人工智能程序的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="openai-five" data-abbr="" data-aliases="">
+            <h3><a href="#openai-five"><span>团队竞技游戏智能体</span> <span lang="en">OpenAI Five</span></a></h3>
+            <p>在多人团队游戏中协作的智能体系统。多个角色共同影响一局比赛的结果。</p>
+            <a class="example-link" href="01.html#history" aria-label="回课堂，看团队竞技游戏智能体的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="self-improvement" data-abbr="" data-aliases="">
+            <h3><a href="#self-improvement"><span>递归自我改进</span> <span lang="en">Recursive Self-Improvement</span></a></h3>
+            <p>一个系统帮助构建更强的后续系统，而后续系统又进一步参与改进。单次基准分数的提升不能证明该过程已经发生。</p>
+            <a class="example-link" href="01.html#history" aria-label="回课堂，看递归自我改进的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li></ol>
       </section>
       <section class="topic" data-topic="loop" aria-labelledby="topic-loop">
@@ -342,6 +386,14 @@
             <h3><a href="#budget"><span>执行预算</span> <span lang="en">Execution Budget</span></a></h3>
             <p>一次任务允许消耗的时间、费用、词元或工具调用次数。这里的查票实验最多查询两次。</p>
             <a class="example-link" href="01.html#loop" aria-label="回课堂，看执行预算的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="scaffold" data-abbr="" data-aliases="">
+            <h3><a href="#scaffold"><span>智能体执行支架</span> <span lang="en">Agent Scaffold</span></a></h3>
+            <p>组织模型执行任务的外层结构，例如提供工具、限制重试次数、维护状态。和运行框架的用法有重叠。</p>
+            <a class="example-link" href="01.html#control" aria-label="回课堂，看智能体执行支架的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="coala" data-abbr="CoALA" data-aliases="">
+            <h3><a href="#coala"><span>语言智能体认知架构</span> <span lang="en">Cognitive Architectures for Language Agents · CoALA</span></a></h3>
+            <p>用不同类型的记忆、决策过程和行动来描述语言智能体的研究框架。可以对照课堂五个组件找出共同职责。</p>
+            <a class="example-link" href="01.html#loop" aria-label="回课堂，看语言智能体认知架构的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li></ol>
       </section>
       <section class="topic" data-topic="reason" aria-labelledby="topic-reason">
@@ -442,6 +494,22 @@
             <h3><a href="#standard"><span>直接作答</span> <span lang="en">Standard Prompting · Standard</span></a></h3>
             <p>本讲论文表中的基线。模型直接回答，没有单列中间推理步骤，也不调用外部查询。</p>
             <a class="example-link" href="01.html#scores" aria-label="回课堂，看直接作答的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="apple-remote" data-abbr="" data-aliases="">
+            <h3><a href="#apple-remote"><span>苹果遥控器</span> <span lang="en">Apple Remote</span></a></h3>
+            <p>课堂用它提出多跳问答。要先查明它最初配套的程序，再查该程序还能怎样控制。</p>
+            <a class="example-link" href="01.html#remote" aria-label="回课堂，看苹果遥控器的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="front-row" data-abbr="" data-aliases="">
+            <h3><a href="#front-row"><span>媒体中心软件</span> <span lang="en">Front Row</span></a></h3>
+            <p>课堂检索案例中的软件。查询时添加 software 这个限定词，能和同名的其他条目区分开。</p>
+            <a class="example-link" href="01.html#remote" aria-label="回课堂，看媒体中心软件的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="palm" data-abbr="PaLM" data-aliases="">
+            <h3><a href="#palm"><span>基于 Pathways 的语言模型</span> <span lang="en">Pathways Language Model · PaLM</span></a></h3>
+            <p>ReAct 论文实验使用的语言模型系列。表中的 540B 表示该版本约有 5400 亿个参数。</p>
+            <a class="example-link" href="01.html#scores" aria-label="回课堂，看基于 Pathways 的语言模型的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="percentage-point" data-abbr="pp" data-aliases="">
+            <h3><a href="#percentage-point"><span>百分点</span> <span lang="en">Percentage Point · pp</span></a></h3>
+            <p>两个百分数相减得到的差值。例如 56.3% 到 60.9% 相差 4.6 个百分点。</p>
+            <a class="example-link" href="01.html#scores" aria-label="回课堂，看百分点的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li></ol>
       </section>
       <section class="topic" data-topic="memory" aria-labelledby="topic-memory">
@@ -514,6 +582,14 @@
             <h3><a href="#gorilla"><span>接口调用模型</span> <span lang="en">Gorilla</span></a></h3>
             <p>学习从大量接口中选择并写出调用的语言模型。结合接口文档检索，可以适应一部分接口变化。</p>
             <a class="example-link" href="01.html#memory" aria-label="回课堂，看接口调用模型的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="synthetic-data" data-abbr="" data-aliases="">
+            <h3><a href="#synthetic-data"><span>合成数据</span> <span lang="en">Synthetic Data</span></a></h3>
+            <p>用程序或模型产生的训练或测试样例。例如以接口说明为基础，生成用户请求和对应调用。</p>
+            <a class="example-link" href="01.html#memory" aria-label="回课堂，看合成数据的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="self-supervised" data-abbr="" data-aliases="">
+            <h3><a href="#self-supervised"><span>自监督学习</span> <span lang="en">Self-Supervised Learning</span></a></h3>
+            <p>从数据本身构造训练信号。Toolformer 用预测后续文本的表现帮助筛选有用的工具调用。</p>
+            <a class="example-link" href="01.html#memory" aria-label="回课堂，看自监督学习的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li></ol>
       </section>
       <section class="topic" data-topic="systems" aria-labelledby="topic-systems">
@@ -610,6 +686,30 @@
             <h3><a href="#swe-agent"><span>软件工程智能体</span> <span lang="en">SWE-agent</span></a></h3>
             <p>使用工具逐步查看、编辑和测试代码，根据观察决定下一步的研究系统。</p>
             <a class="example-link" href="01.html#control" aria-label="回课堂，看软件工程智能体的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="retriever" data-abbr="" data-aliases="">
+            <h3><a href="#retriever"><span>检索器</span> <span lang="en">Retriever</span></a></h3>
+            <p>从资料库中挑出相关候选项的组件。检索器给出材料，生成模型决定怎样用它回答。</p>
+            <a class="example-link" href="01.html#rag" aria-label="回课堂，看检索器的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="resources" data-abbr="" data-aliases="">
+            <h3><a href="#resources"><span>资源</span> <span lang="en">Resources</span></a></h3>
+            <p>在 MCP 中，服务端可以提供文件、记录等可读取内容。可供发现的资源仍受访问权限限制。</p>
+            <a class="example-link" href="01.html#mcp" aria-label="回课堂，看资源的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="prompts" data-abbr="" data-aliases="">
+            <h3><a href="#prompts"><span>提示模板</span> <span lang="en">Prompts</span></a></h3>
+            <p>在 MCP 中，服务端提供的可复用消息模板，通常可以按任务填入参数。</p>
+            <a class="example-link" href="01.html#mcp" aria-label="回课堂，看提示模板的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="localization" data-abbr="" data-aliases="">
+            <h3><a href="#localization"><span>问题定位</span> <span lang="en">Fault Localization</span></a></h3>
+            <p>软件修复时先缩小问题所在的文件、函数或代码范围，为后续改动提供依据。</p>
+            <a class="example-link" href="01.html#control" aria-label="回课堂，看问题定位的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="repair" data-abbr="" data-aliases="">
+            <h3><a href="#repair"><span>程序修复</span> <span lang="en">Program Repair</span></a></h3>
+            <p>针对软件缺陷生成或应用改动，之后仍需运行测试确认修改是否有效。</p>
+            <a class="example-link" href="01.html#control" aria-label="回课堂，看程序修复的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="verification-tests" data-abbr="" data-aliases="">
+            <h3><a href="#verification-tests"><span>修复验证</span> <span lang="en">Patch Validation</span></a></h3>
+            <p>检查一个候选补丁能否解决问题并保留原有行为，例如重新运行测试。与工具调用前的参数校验不同。</p>
+            <a class="example-link" href="01.html#control" aria-label="回课堂，看修复验证的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li></ol>
       </section>
       <section class="topic" data-topic="safety" aria-labelledby="topic-safety">
@@ -706,6 +806,30 @@
             <h3><a href="#prompt-injection"><span>提示注入</span> <span lang="en">Prompt Injection</span></a></h3>
             <p>外部内容夹带指令，试图改变系统本来要做的事。页面中的文字需要与用户授权分开判断。</p>
             <a class="example-link" href="01.html#warnings" aria-label="回课堂，看提示注入的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="human-agent" data-abbr="" data-aliases="">
+            <h3><a href="#human-agent"><span>人机协作</span> <span lang="en">Human–Agent Collaboration</span></a></h3>
+            <p>划分用户和助手各自负责的决定。例如助手查清价格，用户确认付款。</p>
+            <a class="example-link" href="01.html#warnings" aria-label="回课堂，看人机协作的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="untrusted" data-abbr="" data-aliases="">
+            <h3><a href="#untrusted"><span>不可信观察</span> <span lang="en">Untrusted Observation</span></a></h3>
+            <p>来自未受信任环境的信息，例如网页弹窗中的文字。它可以成为分析对象，不自动具备指令权限。</p>
+            <a class="example-link" href="01.html#warnings" aria-label="回课堂，看不可信观察的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="completion" data-abbr="" data-aliases="">
+            <h3><a href="#completion"><span>任务完成</span> <span lang="en">Task Completion</span></a></h3>
+            <p>达到任务约定的结果。若评分器只检查结果，过程中的越权操作可能被漏掉。</p>
+            <a class="example-link" href="01.html#checks" aria-label="回课堂，看任务完成的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="harness-audit" data-abbr="" data-aliases="">
+            <h3><a href="#harness-audit"><span>智能体运行框架审计</span> <span lang="en">HarnessAudit</span></a></h3>
+            <p>评估智能体实际执行过程的研究基准。它把任务是否完成与运行中的安全合规分开检查。</p>
+            <a class="example-link" href="01.html#checks" aria-label="回课堂，看智能体运行框架审计的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="privacy-lens" data-abbr="" data-aliases="">
+            <h3><a href="#privacy-lens"><span>隐私规范评测</span> <span lang="en">PrivacyLens</span></a></h3>
+            <p>通过具体场景考察模型对隐私规范的判断与实际行为，看它是否会把敏感资料交给不合适的人。</p>
+            <a class="example-link" href="01.html#warnings" aria-label="回课堂，看隐私规范评测的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="metr" data-abbr="METR" data-aliases="">
+            <h3><a href="#metr"><span>模型评估与威胁研究机构</span> <span lang="en">Model Evaluation &amp; Threat Research · METR</span></a></h3>
+            <p>研究人工智能系统能力与风险的非营利机构。课堂引用了其对多智能体事件的复盘。</p>
+            <a class="example-link" href="01.html#warnings" aria-label="回课堂，看模型评估与威胁研究机构的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li></ol>
       </section>
       <section class="topic" data-topic="evaluation" aria-labelledby="topic-evaluation">
@@ -734,7 +858,7 @@
             <h3><a href="#rubric"><span>评分标准</span> <span lang="en">Rubric</span></a></h3>
             <p>将要求写成可逐条判断的条件。例如是否核对来源、说明冲突、保持日历原样。</p>
             <a class="example-link" href="01.html#intro" aria-label="回课堂，看评分标准的例子">回课堂 <span aria-hidden="true">→</span></a>
-          </li><li class="entry" id="judge" data-abbr="" data-aliases="">
+          </li><li class="entry" id="judge" data-abbr="" data-aliases="LLM-as-Judge 模型裁判">
             <h3><a href="#judge"><span>大语言模型评审</span> <span lang="en">LLM-as-a-Judge</span></a></h3>
             <p>由语言模型根据评分标准评判候选结果。应当用人工样本检查评判是否稳定、是否存在偏差。</p>
             <a class="example-link" href="01.html#intro" aria-label="回课堂，看大语言模型评审的例子">回课堂 <span aria-hidden="true">→</span></a>
@@ -758,9 +882,18 @@
             <h3><a href="#generalization"><span>泛化</span> <span lang="en">Generalization</span></a></h3>
             <p>把学到的方法用到未见过的情况。例如已经学会核实电影换场，再试着处理教室变更。</p>
             <a class="example-link" href="01.html#review" aria-label="回课堂，看泛化的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="correctness" data-abbr="" data-aliases="">
+            <h3><a href="#correctness"><span>正确性</span> <span lang="en">Correctness</span></a></h3>
+            <p>结果是否满足预先定义的要求。与参考答案相同、给出可靠依据和遵守权限可以分别检查。</p>
+            <a class="example-link" href="01.html#review" aria-label="回课堂，看正确性的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="tsne" data-abbr="t-SNE" data-aliases="">
+            <h3><a href="#tsne"><span>t 分布随机邻域嵌入</span> <span lang="en">t-Distributed Stochastic Neighbor Embedding · t-SNE</span></a></h3>
+            <p>一种把高维数据投影到低维图中的方法。这里引用它的交互式教学设计，示范怎样只改变一个条件再观察。</p>
+            <a class="example-link" href="01.html#sources" aria-label="回课堂，看t 分布随机邻域嵌入的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li></ol>
       </section>
       </div>
+      <p class="fine guide-note">论文、产品和研究项目的中文名有时是便于理解的译名或用途说明。检索原文时，请使用并列的英文名。</p>
     </div>
   </main>
   <footer><div class="frame"><a href="../island-cs329z.html">← 斯坦福岛</a><span>MIKO · CS 329Z</span><a href="#top">回到开头 ↑</a></div></footer>
