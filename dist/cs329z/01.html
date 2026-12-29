@@ -16,12 +16,12 @@
   <link rel="icon" href="campus.webp">
   <link rel="preload" as="font" href="brush.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="coast.css?v=b9caa5226d38">
-  <link rel="stylesheet" href="lesson.css?v=f89ddca3051e">
+  <link rel="stylesheet" href="lesson.css?v=aca22232c9e3">
   <link rel="stylesheet" href="experiments.css?v=a15b758bdb54">
   <script defer src="lesson.js?v=a703f32251b5"></script>
   <script defer src="experiments.js?v=2d0dab5aa572"></script>
   <script defer src="review.js?v=ac94ba8a7b7f"></script>
-  <script defer src="share.js?v=62f993fb9719"></script>
+  <script defer src="share.js?v=b416901590ed"></script>
 </head>
 <body id="top">
 <a class="skip" href="#intro">跳到课程正文</a>
@@ -32,6 +32,7 @@
     <div class="lecture-links">
       <a href="../island-cs329z.html#schedule">课程表</a>
       <a href="#sources">原课与参考</a>
+      <a class="talk-link" href="01-talk.html">五分钟分享</a>
       <a href="#review" class="map-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 18-7-6 18-4-7-8-4Zm8 4L21 3"/></svg>复习与分享</a>
     </div>
   </div>
@@ -446,7 +447,10 @@
         <div><b>评测</b><p>怎么知道做对了？<br>例如核验地点、越权次数和成本。</p></div>
       </div>
       <h3 id="control">多次调用模型，就算智能体吗？</h3>
-      <p>这节课用控制权区分两端。<b>工作流</b>由程序预先安排步骤，可以有循环和条件分支。<b>语言模型智能体</b>能根据中间结果动态选择工具、调整步骤或停止。真实产品常把两者嵌套，外层程序仍能限制权限、次数和预算。</p>
+      <div class="ticket-stop">
+        <img width="1536" height="1024" src="notice.webp" loading="lazy" alt="在电车站，Michi 和 Koko 发现新张贴的换场告示。">
+        <p>这节课用控制权区分两端。<b>工作流</b>由程序预先安排步骤，可以有循环和条件分支。<b>语言模型智能体</b>能根据中间结果动态选择工具、调整步骤或停止。真实产品常把两者嵌套，外层程序仍能限制权限、次数和预算。</p>
+      </div>
       <details class="fold"><summary>同样写代码，三种系统把控制权放在不同地方</summary>
         <div><p>AlphaCode 2 为一道题最多生成约一百万个候选，再筛选、打分。规模很大，步骤依然由程序规定。<a href="https://arxiv.org/abs/2407.01489">Agentless</a> 按定位、修复、验证等阶段处理软件问题。</p>
         <p><a href="https://arxiv.org/abs/2405.15793">SWE-agent</a> 则让模型在界面里逐步查看文件、编辑和执行，根据返回结果决定接下来的操作。可拿来检验的区别是，遇到一条意外报错时，谁决定再看哪一份文件？</p>
@@ -656,10 +660,12 @@
         <div class="edition"><span>POSTCARD</span><i></i>第一讲</div>
         <h2 id="share-title">寄一张放映会明信片</h2>
         <p>把这次换场讲给朋友听。图片上的二维码通往第一讲，文字链接可以从你挑的那一节开始。</p>
+        <a class="talk-route" href="01-talk.html"><span aria-hidden="true">▷</span> 五分钟投屏分享 <small>8 幕 · 附讲述提示</small></a>
         <div class="live-only composer">
           <label>让朋友从哪里开始
             <select id="send-start">
               <option value="">第一讲开头</option>
+              <option value="talk">五分钟投屏分享</option>
               <option value="run">地图上当前这一步</option>
               <optgroup label="课堂导读">
                 <option value="intro">01 · 课程主线</option>

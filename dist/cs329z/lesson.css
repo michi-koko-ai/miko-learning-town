@@ -430,3 +430,15 @@ code {font-size:.94em; padding:2px 6px; background:var(--soft); border-radius:5p
   .guide-small button {gap:5px}
   .route-links .under {font-size:13px}
 }
+
+.ticket-stop {display:grid; grid-template-columns:43% 1fr; align-items:center; gap:5%; margin:22px 0}
+.ticket-stop img {border-radius:12px}
+.talk-route {display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px 13px; color:var(--teal);
+  min-height:44px; margin-top:16px; font-weight:650; text-decoration:none}
+.talk-route:hover {text-decoration:underline}
+.talk-route small {color:var(--muted); font-weight:500}
+.talk-route span {font-size:23px; line-height:1}
+@media (max-width:780px) {
+  .ticket-stop {grid-template-columns:1fr; gap:15px}
+  .lecture-links .talk-link {display:none}
+}

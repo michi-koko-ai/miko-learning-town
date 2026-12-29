@@ -112,6 +112,8 @@ def build_cs329z():
     stops = json.loads((SRC / 'schedule.json').read_text())
     stations, classes = timetable(stops)
     render('01.html', ASSETS / '01.html', lecture_fields())
+    render('01-talk.html', ASSETS / '01-talk.html',
+           dict(QR=(SRC / 'qr-01.svg').read_text().strip(), PDF=HANDOUT.format(1)))
     render('island.html', DIST / 'island-cs329z.html',
            dict(STATIONS=stations, CLASSES=classes, FIRST='cs329z/01.html', FILM=FILM))
 

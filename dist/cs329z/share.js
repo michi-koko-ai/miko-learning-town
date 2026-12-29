@@ -9,6 +9,7 @@
   const native = $('#send-native'), preview = $('#share-preview');
   const title = '什么是智能体系统？｜Miko 斯坦福岛 · CS 329Z 第一讲';
   const questions = {
+    talk:'用五分钟走进斯坦福岛。八幕放映、五次提问，一起猜猜智能体的下一步。',
     intro:'让助手帮忙查放映场地。你会怎样判断它真的学会了核对信息？',
     history:'强化学习和语言模型都能用到反馈。大模型到底改变了什么？',
     loop:'同一封旧请柬，三种不同的控制方式。新公告来了，谁决定再查一次？',
@@ -29,7 +30,7 @@
     const destination = picker.value;
     const run = destination === 'run';
     const hash = run ? $('#campus').dataset.run : destination;
-    address.value = base + (hash ? '#' + hash : '');
+    address.value = destination === 'talk' ? new URL('01-talk.html', base).href : base + (hash ? '#' + hash : '');
     const label = id => $(id).selectedOptions[0].textContent;
     const scenario = label('#policy') + ' · ' + label('#world') + ' · 第 ' + $('#step-id').textContent.split(' ')[0] + ' 步';
     preview.textContent = run ? '一起来看「' + scenario + '」。这一步拿到了什么证据，接下来应该做什么？' :
