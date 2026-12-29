@@ -1,0 +1,113 @@
+/* Both languages stay on the page, even before opening the explanation. */
+.reading .term, .reading .term:visited {font-weight:600; color:var(--teal);
+  text-decoration:underline dotted #60988e; text-underline-offset:.22em; text-decoration-thickness:1px}
+.reading .term .term-en {color:#315b63; font-weight:450; margin-right:.1em}
+.reading .term:hover,.reading .term:hover .term-en {color:var(--rust); text-decoration:underline}
+.term-en {font:500 .91em/1.5 var(--sans); color:inherit; letter-spacing:0; overflow-wrap:anywhere}
+.reading p .term-en::before,.reading li .term-en::before,.reading dd .term-en::before {content:"("}
+.reading p .term-en::after,.reading li .term-en::after,.reading dd .term-en::after {content:")"}
+.memory-shelf dt .term-en,.checks dt .term-en,.concept .kicker .term-en {display:block; margin-top:2px; font:italic 19px/1.4 var(--latin)}
+.checks dt .term-en {font-size:18px}
+.reading .kicker .term {letter-spacing:.02em; font-size:16px}
+.reading dt .term,.reading .kicker a.term {text-decoration:underline dotted #60988e}
+.wiring b em {font:italic 18px/1.45 var(--latin)}
+#checks {text-wrap:balance}
+.reading dt .term:hover,.reading .kicker a.term:hover {text-decoration:underline}
+.reading .term-intro {font-size:15px; line-height:1.9; margin:0 0 24px; padding:14px 18px; background:#ebf1e5; border-left:3px solid var(--teal)}
+.chapter-top .edition {flex-wrap:wrap; letter-spacing:.06em; gap:5px 10px}
+.chapter-top .edition small {color:var(--teal); font:italic 17px/1.45 var(--latin); letter-spacing:0}
+.reading .checks dt {font:700 19px/1.55 var(--serif)}
+.reading .checks dt .term,.memory-shelf dt .term {display:block; padding-block:3px}
+.reading .checks dd {align-self:center}
+#checks,#robustness,#warnings {scroll-margin-block-start:18px}
+#robustness:target {background:#fff1d4; box-shadow:0 0 0 10px #fff1d4}
+#round-info {letter-spacing:.05em}
+#sections .index-link {color:var(--teal)}
+#term-sheet {width:min(91vw,475px); max-height:85svh; color:var(--ink); background:var(--paper); padding:24px 30px 29px; border:1px solid var(--line); border-radius:20px; box-shadow:0 18px 68px #0c34435c}
+#term-sheet::backdrop {background:#102b3bb3}
+#term-sheet form {display:flex; color:var(--rust); align-items:center; justify-content:space-between; margin-bottom:12px}
+#term-sheet form span {font:700 14px var(--sans); letter-spacing:.06em}
+#term-sheet button {color:var(--teal); font:600 15px var(--sans); min-height:40px; padding:0 8px}
+#term-sheet h2 {font:700 27px/1.45 var(--serif)}
+#term-sheet .term-en {display:block; margin:4px 0 16px; font-size:19px; color:var(--teal)}
+#term-sheet p {font-size:17px; line-height:1.85; border-top:1px dashed var(--line); padding:15px 0 20px}
+#term-sheet a {color:var(--teal); font-weight:600; font-size:15px}
+html:has(#term-sheet[open]) {overflow:hidden}
+@media(max-width:1050px) {
+  .guide-inner {width:96%}
+  #sections a {gap:4px}
+}
+@media(max-width:990px) {
+  .guide-inner {width:92%}
+  .guide.expanded #sections .index-link {display:none}
+}
+@media(max-width:680px) {
+  .chapter-top .edition small {font-size:16px}
+  .memory-shelf dt .term-en,.checks dt .term-en {font-size:17px}
+  .reading .term-intro {font-size:14px}
+}
+@media(max-width:375px) {
+  #term-sheet {padding:16px 20px 22px}
+  #term-sheet .term-en {font-size:17px}
+  #term-sheet p {font-size:16px}
+  .guide-small {gap:9px}
+  .guide-small button {font-size:13px}
+}
+@media print {
+  .reading .term {color:inherit; text-decoration:none}
+  #term-sheet {display:none}
+}
+
+/* Each chapter can be entered through its own link, away from the cover. */
+#sections a.chapter-jump {
+  display:grid; grid-template-columns:auto auto; align-content:center; justify-content:center;
+  line-height:1.35; gap:2px 6px; text-align:center
+}
+#sections a.chapter-jump b {font-weight:inherit}
+#sections a.chapter-jump span {justify-self:end}
+#sections a.chapter-jump small, #open-guide small {
+  display:block; grid-column:1/-1; font:italic 14px/1.2 var(--latin); color:var(--teal)
+}
+#sections a.chapter-jump[aria-current] small, #sections a.chapter-jump:hover small {color:inherit}
+#sections a.chapter-jump[aria-current]::after {bottom:4px}
+#open-guide span {line-height:1.5; text-align:left}
+#open-guide small {font-size:13px}
+@media(min-width:991px) {
+  #sections {gap:8px}
+  #sections a {flex:none}
+  #sections a.chapter-jump b {justify-self:start}
+}
+@media(min-width:991px) and (max-width:1179px) {
+  #sections a.chapter-jump small {font-size:12px}
+  #sections a {font-size:14px}
+}
+@media(max-width:990px) {
+  #sections a.chapter-jump {padding-block:6px}
+}
+@media(max-width:375px) {
+  #sections a.chapter-jump small, #open-guide small {font-size:12px}
+}
+@media(max-width:425px) {
+  #send-start {font-size:14px; font-weight:500; padding-inline:7px}
+}
+
+/* Keep the exact term in sight when returning from the glossary. */
+.term:target, .term-zh:target, .term-zh:target + .term-en {
+  color:#623618; background:#ffe6ac; border-radius:4px; box-shadow:0 0 0 3px #ffe6ac;
+  box-decoration-break:clone; -webkit-box-decoration-break:clone
+}
+.term:target .term-en {color:inherit}
+@media(max-width:660px) {
+  .reading p .term:target, .reading li .term:target {display:inline-block; max-width:100%; vertical-align:baseline}
+}
+
+miko-term-copy {display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; grid-column:1/-1; font-size:14px}
+.entry miko-term-copy {margin-top:-8px}
+#term-sheet miko-term-copy {margin-top:14px}
+miko-term-copy button,#term-sheet miko-term-copy button {font-size:15px; min-height:44px; border:1px solid #719a8f;
+  padding:5px 18px; border-radius:24px; background:var(--sheet); color:var(--teal); font-weight:650}
+miko-term-copy button:hover,#term-sheet miko-term-copy button:hover {background:var(--teal); color:white}
+miko-term-copy textarea {width:100%; min-width:0; font:16px/1.5 var(--sans); color:var(--ink); padding:10px;
+  border:1px solid #719a8f; border-radius:8px; resize:vertical}
+@media(max-width:820px) {.entry miko-term-copy {margin-top:6px}}
+@media print {miko-term-copy {display:none}}

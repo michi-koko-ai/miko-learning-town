@@ -98,8 +98,48 @@ aside a:hover {color:white}
 .night small {color:#fff1c4}
 .qr {display:block; width:14.7cqw; margin-top:1cqw}
 .qr svg {display:block; width:100%; border-radius:.6cqw}
+/* Put the language pair on the slide itself, including the printable view. */
+.scene .term-en,.scene h2 em,.numbers p span {font:italic 1em/1.24 var(--latin); letter-spacing:0}
+.scene h2 em {font-size:.8em; color:var(--teal); margin-left:.3em; display:inline-block}
+aside .term-en {color:#bee9e1}
+aside .term-en::before {content:"("}
+aside .term-en::after {content:")"}
+.scene .instructions {font-size:2.15cqw; line-height:1.55; color:var(--ink); padding-left:1.5cqw; border-left:.25cqw solid #d48245}
+.instructions b {display:block; font:650 1.75cqw/1.45 var(--sans)}
+.instructions b+b {margin-top:1.1cqw}
+.instructions .term-en {margin-left:.1em}
+#s2 .lines,.evidence .lines {gap:1.62cqw; font-size:2.11cqw}
+.scene .talk-map small {font:400 1.39cqw/1.22 var(--latin); color:#fffaed; white-space:normal; text-wrap:balance}
+.talk-map span {text-align:center; min-width:20%}
+.talk-map span:first-of-type {max-width:37%}
+.duo,.method-pair {display:flex; align-items:center; gap:1.7cqw; color:var(--teal); line-height:1.5}
+.duo {font-size:2.04cqw}
+.duo b,.method-pair b {display:block}
+.duo .term-en,.method-pair .term-en {display:block; font-size:.91em}
+.duo i,.method-pair i {font:normal 2.5cqw/1.2 var(--latin); color:#a23e28}
+.method-pair {font-size:2.15cqw; gap:3.3cqw; margin-top:1.35cqw}
+.method-pair .term-en {font-size:.9em}
+.results {padding-top:3.7cqw}
+.numbers {gap:3cqw}
+.numbers h3 {padding:.8cqw 0 1cqw}
+.numbers h3 small {font:normal 1.65cqw/1.35 var(--latin)}
+.numbers p {font-size:1.82cqw}
+.numbers p span {font-size:1.04em}
+.numbers strong {font-size:5.8cqw}
+.compare-foot .spot {--size:15cqw; margin-top:-5.55cqw}
+.likelihood {padding:3.6cqw 5.5cqw 6.2cqw}
+.likelihood .lines {gap:1.35cqw}
+.prob-label {font-size:1.88cqw; color:var(--teal); font-weight:600}
+.likelihood .spot {--size:16cqw}
+.likelihood .answer p+p {margin-top:1.5cqw}
+.night .last-word {color:#ffdf9d; font-weight:700; text-decoration:underline dotted; font-size:2.5cqw}
+.night .last-word:hover {color:white}
+.night .term-en {margin-left:.1em}
+.night .lines {gap:1.55cqw}
+.night .qr {margin-top:.3cqw}
 @media screen {
   body:not(.present) #controls,body:not(.present) .talk-tools button {display:none}
+  .present article {scroll-margin-block-start:var(--toolbar)}
   .present article:not(.show),.present:not(.hints) aside,.present .pause:not(.open) .answer,.present .pause.open .turn {display:none}
   .present .pause:not(.open) .turn {display:block}
   .present.hints #screen {width:min(96%,calc((100svh - 240px) * 16 / 9),1650px)}
@@ -138,7 +178,23 @@ aside a:hover {color:white}
   .turn {font-size:17px; min-height:44px}
   .answer,.results>div>p {font-size:inherit}
   .anatomy {align-items:start}
-  .anatomy br {display:none}
+  .anatomy .lines p:not(.lesson) br {display:none}
+  .compare-foot small>span {display:block}
+  .scene .instructions {font-size:clamp(17px,4.5cqw,26px); border-width:3px; padding-left:14px}
+  .instructions b {font-size:clamp(15px,4cqw,21px)}
+  .instructions b+b {margin-top:10px}
+  #s2 .lines,.evidence .lines {font-size:inherit; gap:16px}
+  .scene h2 em {margin-left:0}
+  .anatomy h2 em {display:block; margin-top:5px}
+  .scene .talk-map small {font-size:clamp(11px,3.2cqw,16px)}
+  .duo,.method-pair,.scene .prob-label {font-size:clamp(16px,4.2cqw,22px)}
+  .duo,.method-pair {gap:4vw}
+  .duo i,.method-pair i {font-size:20px}
+  .method-pair {margin-top:18px; flex-wrap:wrap}
+  .method-pair .term-en,.duo .term-en {font-size:1em}
+  .numbers h3 small {font-size:17px}
+  .numbers p span {font-size:16px}
+  .night .last-word {font-size:clamp(20px,5cqw,25px)}
   .talk-map span {font-size:clamp(12px,3.3cqw,19px); padding:2px 8px; border-radius:6px}
   .numbers {grid-template-columns:auto; min-height:0; gap:24px}
   .numbers h3 {padding:14px 0 7px}
@@ -156,6 +212,12 @@ aside a:hover {color:white}
   .night::before {display:none}
   .night .lines {padding:2cqw 7cqw 8cqw; align-items:center; text-align:center; gap:14px}
   .qr {width:147px}
+}
+@media screen and (max-width:560px) and (orientation:portrait) {
+  .method-pair {display:grid; gap:5px; align-items:center; grid-template-columns:1fr}
+  .method-pair i {transform:rotate(90deg); width:1.2em}
+  .numbers .pause p,.numbers p {font-size:15px}
+  .talk-map span:first-of-type {max-width:34%}
 }
 @media print {
   @page {size:1280px 720px; margin:0}

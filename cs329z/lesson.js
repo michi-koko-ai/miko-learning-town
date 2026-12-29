@@ -4,7 +4,7 @@
   const $ = selector => document.querySelector(selector);
   const guide = $('.guide');
   const menu = $('#open-guide');
-  const links = [...document.querySelectorAll('#sections a')];
+  const links = [...document.querySelectorAll('#sections a[href^="#"]')];
   const parts = links.map(link => $(link.hash));
   const track = $('.ink-track');
   const mobile = matchMedia('(max-width: 990px)');
@@ -40,8 +40,14 @@
       if (i === index) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
-    menu.querySelector('span').textContent = index < 0 ? '第一讲目录' :
-      (index < 7 ? '0' + (index + 1) + '　' : '') + links[index].lastChild.textContent;
+    const label = menu.querySelector('span');
+    const chapter = links[index];
+    if (chapter?.classList.contains('chapter-jump')) {
+      label.textContent = chapter.querySelector('span').textContent + '　' + chapter.querySelector('b').textContent;
+      label.append(chapter.querySelector('small').cloneNode(true));
+    } else {
+      label.textContent = chapter?.textContent || '第一讲目录';
+    }
   }
   function queueMeasure() {
     if (!frame) frame = requestAnimationFrame(readPosition);
@@ -120,6 +126,7 @@
   }
   for (const pin of pins) {
     const id = pin.dataset.place;
+    places[id][0] += ' · ' + pin.querySelector('small').textContent;
     pin.style.left = places[id][1] + '%';
     pin.style.top = places[id][2] + '%';
     pin.addEventListener('click', () => explain(id));

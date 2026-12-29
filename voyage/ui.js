@@ -61,7 +61,7 @@
   }
   const allSources = keys => keys.map(k=>source(k)).join('');
   const disclosure = (label, body, className='') => `<details class="v-fold ${className}"><summary>${esc(label)}</summary><div>${body}</div></details>`;
-  const campusLink = '<a class="v-course-link" href="island-cs329z.html"><img src="cs329z/campus.webp" alt="" width="78" height="78"><span><small>STANFORD CS 329Z</small><strong>斯坦福岛 · 智能体系统</strong></span><i aria-hidden="true">→</i></a>';
+  const campusLink = '<a class="v-course-link" href="island-cs329z.html"><img src="cs329z/campus.webp" alt="" width="78" height="78"><span><small>STANFORD CS 329Z</small><strong>斯坦福岛 · 智能体系统 <span lang="en">Agentic Systems</span></strong></span><i aria-hidden="true">→</i></a>';
   let icon;
   function decorate(svg) {
     icon = svg;
@@ -151,7 +151,8 @@
     const paired=(!port||port==='eval')&&contains('SWE-bench Verified SWEbench 评测 真实数据 成对比较 逐题复算 智能体 OpenHands 代码 开源 基准 实验')?to('benchmark','公开数据 · 总分一样，做对的题也一样吗？'):'';
     const activities = found.length||code.length||paired ? `<div class="v-matches"><h2>专题与实验</h2>${found.map(k=>to(k,title(k)+' · '+question(k))).join('')}${paired}${examples}</div>` : '';
     const campus = !port && contains('斯坦福岛 Stanford CS 329Z CS329Z Engineering AI Agents Agentic Systems 智能体系统 架构 公开课 课程 第一讲 ReAct') ? campusLink : '';
-    return campus+activities+words;
+    const terms = !port ? courseWords(term) : [];
+    return campus+activities+words+(terms.length?courseWordLinks(terms,4):'');
   }
 
   function dock(key) {
@@ -281,6 +282,27 @@
     const base=clean(entry.term+(full?' '+entry.def:''));
     return (!port||entry.port===port) && phrase.trim().split(/\s+/).every(q=>base.includes(clean(q)));
   };
+  // Only prebuilt entry IDs become links, never the text in the search box.
+  const compactWord = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+  const courseIndex = (B.cs329zTerms || []).map(([id,zh,en,abbr,...aliases]) => ({
+    id, zh, en, abbr, code:compactWord(abbr),
+    names:[zh,en,zh+en+abbr,zh+abbr,en+zh,en+abbr+zh,abbr+zh,en+abbr,...aliases].map(compactWord)
+  }));
+  function courseWords(phrase){
+    const query = compactWord(phrase);
+    if (!query) return [];
+    const exact = courseIndex.filter(row => row.code===query);
+    if (exact.length) return exact;
+    return courseIndex.filter(row => row.names.some(name=>name.includes(query)))
+      .sort((a,b)=>Number(b.names.includes(query))-Number(a.names.includes(query)));
+  }
+  function courseWordLinks(rows, limit=rows.length){
+    const page='cs329z/glossary.html';
+    const title='<a class="v-link" href="'+page+'">斯坦福岛 · 中英术语表 <span lang="en">Glossary</span> →</a>';
+    return '<div class="v-campus-terms">'+title+rows.slice(0,limit).map(({id,zh,en,abbr})=>
+      '<a href="'+page+'#'+id+'"><b>'+esc(zh)+'</b> <span lang="en">'+esc(en+(abbr?' · '+abbr:''))+'</span></a>'
+    ).join('')+'</div>';
+  }
   function miniGlossary(key){
     const rows=B.glossary[key];
     if(!rows?.length)return '';
@@ -299,12 +321,18 @@
       </div>
       <div class="v-topics" role="group" aria-label="按岛屿筛选">${groups.map(([key,name])=>`<button data-v-topic="${key}">${name}</button>`).join('')}</div>
       <p class="v-muted" role="status" data-v-count></p>
+      <div data-v-cs329z></div>
       <div data-v-words></div>`;
     const input=page.querySelector('.v-lookup input'),list=page.querySelector('[data-v-words]');
     function display(){
       const found=definitions.filter(row=>termMatch(row,input.value,active,true));
       page.querySelectorAll('[data-v-topic]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.vTopic===active));
-      page.querySelector('[data-v-count]').textContent=found.length?'找到 '+found.length+' 个术语，共 '+definitions.length+' 个。':'这个范围里没有找到。换一个关键词，或重置筛选再试。';
+      const related=active ? [] : courseWords(input.value);
+      const summary=found.length?'主题岛找到 '+found.length+' 个术语，共 '+definitions.length+' 个。':'';
+      page.querySelector('[data-v-count]').textContent=(summary+(related.length?'斯坦福岛找到 '+related.length+' 个。':'')) ||
+        '这个范围里没有找到。换一个关键词，或重置筛选再试。';
+      page.querySelector('[data-v-cs329z]').innerHTML=!active && (related.length || !input.value.trim()) ?
+        courseWordLinks(related) : '';
       list.innerHTML=groups.slice(1).map(([k,name])=>{
         const hits=found.filter(d=>d.port===k);
         if(!hits.length)return '';

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#153f51">
-  <title>五分钟讲懂智能体 · CS 329Z 第一讲分享 · Miko 学习群岛</title>
-  <meta name="description" content="用一场换了地点的电影讲清智能体。8 幅画，5 道现场问题，配有中文讲述提示。">
+  <title>什么是智能体系统？ What Are Agentic Systems? · CS 329Z 第一讲分享 · Miko 学习群岛</title>
+  <meta name="description" content="用一场换了地点的电影讲清智能体系统（Agentic Systems）。8 幅画，5 道现场问题，附中英术语和讲述提示。">
   <meta property="og:image" content="https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-card.jpg">
   <link rel="icon" href="campus.webp">
   <link rel="preload" as="font" href="brush.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="coast.css?v=b9caa5226d38">
-  <link rel="stylesheet" href="talk.css?v=4911255885ae">
+  <link rel="stylesheet" href="coast.css?v=93b896b3f2f3">
+  <link rel="stylesheet" href="talk.css?v=b99dda5ad8e7">
   <script defer src="talk.js?v=5bba8bf5bba5"></script>
 </head>
 <body>
@@ -33,14 +33,17 @@
           <small>Miko 学习群岛 · 第一讲伴读</small>
         </div>
       </div>
-      <aside>先问大家，上一次请 AI 帮忙，它只是说了一个答案，还是替你查过东西、做过决定？今天用电影换场这件小事，把两者拆开看。故事由 Miko 为这次分享设计。<a href="01.html#intro">课程主线 ↗</a></aside>
+      <aside>先问大家，上一次请<span class="term-zh">人工智能</span> <span class="term-en" lang="en">Artificial Intelligence · AI</span>帮忙，它只是说了一个答案，还是替你查过东西、做过决定？今天用电影换场这件小事，把两者拆开看。故事由 Miko 为这次分享设计。<a href="glossary.html#agentic-systems">智能体系统 Agentic Systems ↗</a>　<a href="01.html#intro">课程主线 ↗</a></aside>
     </article>
 
     <article id="s2" aria-labelledby="job">
       <div class="scene pair">
         <div class="lines">
           <h2 id="job">三天前的请柬</h2>
-          <blockquote>“查清今晚七点的放映地点。<br>通知大家之前，先问我。”</blockquote>
+          <blockquote class="instructions">
+            <b><span class="term-zh">目标</span> <span class="term-en" lang="en">Goal</span></b>查清今晚七点的放映地点。
+            <b><span class="term-zh">约束</span> <span class="term-en" lang="en">Constraint</span></b>通知大家之前，先问我。
+          </blockquote>
           <p>Michi 找到的请柬写着钟楼厅。<br>能直接照着写通知吗？</p>
           <div class="pause">
             <button class="turn" type="button" aria-controls="answer2">看看 Koko 的线索</button>
@@ -49,24 +52,28 @@
         </div>
         <img width="1536" height="1024" class="painting" src="window.webp" alt="图书馆里，两只小猫用放大镜查看请柬。">
       </div>
-      <aside>请听众把用户这句话拆成两条。查地点是目标，通知前问我是约束。请柬有日期，也有适用范围。我们还缺一条能确认今天安排的记录。<a href="01.html#loop">试跑这项任务 ↗</a></aside>
+      <aside>请听众把用户这句话拆成两条。查地点是<span class="term-zh">目标</span> <span class="term-en" lang="en">Goal</span>，通知前问我是<span class="term-zh">约束</span> <span class="term-en" lang="en">Constraint</span>。请柬有日期，也有适用范围。我们还缺一条能确认今天安排的记录。<a href="01.html#loop">试跑这项任务 ↗</a></aside>
     </article>
 
     <article id="s3" aria-labelledby="anatomy">
       <div class="scene anatomy">
-        <h2 id="anatomy">智能体的五个组成部分</h2>
+        <h2 id="anatomy">智能体架构 <em lang="en">Agent Architecture</em></h2>
         <div class="talk-map">
           <img width="1536" height="1024" src="garden.webp" alt="校园里的天文台、图书馆、钟楼、电车和放映场。">
-          <span>规划与推理</span><span>记忆</span><span>模型核心</span><span>工具</span><span>环境</span>
+          <span>规划与推理<small lang="en">Planning &amp; Reasoning</small></span>
+          <span>记忆<small lang="en">Memory</small></span>
+          <span>模型核心<small lang="en">LLM Core</small></span>
+          <span>工具<small lang="en">Tools</small></span>
+          <span>环境<small lang="en">Environment</small></span>
         </div>
         <div class="lines">
           <p><b>模型</b>读到<b>记忆</b>中的旧请柬。<br>它先<b>规划</b>怎样核实场次。</p>
           <p><b>工具</b>去查当天的公告。<br><b>环境</b>传回「场地已变更」。</p>
-          <p class="lesson">新证据回到模型。<br>下一步改为按票号查场次表。</p>
+          <p class="lesson">反馈 <span lang="en">Feedback</span><br>改为按票号查场次表。</p>
           <small><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=30">CS 329Z · 第一讲，第 29–32 页</a></small>
         </div>
       </div>
-      <aside>从钟楼出发，找旧票、想办法、派电车去查，再把观察带回钟楼。让听众指出哪一条消息改变了下一步。五个部分是概念分工，工程上可以由同一模型承担推理与规划。<a href="01.html#run/agent/moved/6">看第六步 ↗</a></aside>
+      <aside>钟楼是<span class="term-zh">大语言模型核心</span> <span class="term-en" lang="en">LLM Core</span>。找旧票、想办法、派电车去查，再把<span class="term-zh">观察</span> <span class="term-en" lang="en">Observation</span>带回钟楼。让听众指出哪一条消息改变了下一步。五个部分是概念分工，工程上可以由同一模型承担<span class="term-zh">推理</span> <span class="term-en" lang="en">Reasoning</span>与<span class="term-zh">规划</span> <span class="term-en" lang="en">Planning</span>。<a href="01.html#run/agent/moved/6">看第六步 ↗</a></aside>
     </article>
 
     <article id="s4" aria-labelledby="who">
@@ -74,6 +81,7 @@
         <img width="1536" height="1024" class="painting" src="notice.webp" alt="Michi 和 Koko 在电车站发现告示。">
         <div class="lines">
           <h2 id="who">谁决定再查一次？</h2>
+          <div class="duo"><b><span class="term-zh">工作流</span> <span class="term-en" lang="en">Workflow</span></b><i aria-hidden="true">/</i><b><span class="term-zh">智能体</span> <span class="term-en" lang="en">Agent</span></b></div>
           <p>两套系统都先看了旧票，再读公告，最后查了场次表。</p>
           <p>只看这条记录，能分辨哪一套是智能体吗？</p>
           <div class="pause">
@@ -83,41 +91,44 @@
           <small><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56">CS 329Z · 第一讲，第 56 页</a></small>
         </div>
       </div>
-      <aside>请举手投票。接着追问，如果公告没有新地点，只让你联系主办方，程序会怎么做？要辨别控制权，可以查看谁定义了动作分支，也可以换一个没见过的输入再比较。<a href="01.html#control">工作流与智能体 ↗</a></aside>
+      <aside>请举手投票。接着追问，如果公告没有新地点，只让你联系主办方，程序会怎么做？要区分<span class="term-zh">工作流</span> <span class="term-en" lang="en">Workflow</span>和<span class="term-zh">智能体</span> <span class="term-en" lang="en">Agent</span>，可以查看谁定义了动作分支，也可以换一个没见过的输入再比较。<a href="01.html#control">工作流与智能体 ↗</a></aside>
     </article>
 
     <article id="s5" aria-labelledby="comparison">
       <div class="scene results">
         <div>
           <h2 id="comparison">能查资料，就一定答得更准吗？</h2>
-          <p>同一个模型，从只写推理步骤的 CoT 换成能交替推理和行动的 ReAct。</p>
+          <div class="method-pair">
+            <b><span class="term-zh">思维链</span> <span class="term-en" lang="en">Chain-of-Thought · CoT</span></b><i aria-hidden="true">→</i><b><span class="term-zh">推理与行动交替</span> <span class="term-en" lang="en">Reasoning and Acting · ReAct</span></b>
+          </div>
         </div>
         <div class="numbers">
           <div>
-            <h3>HotpotQA · 多跳问答</h3>
-            <p>精确匹配率　29.4% → 27.4%</p>
+            <h3>多跳问答 · HotpotQA <small lang="en">Multi-Hop Question Answering</small></h3>
+            <p>精确匹配率 <span lang="en">Exact Match</span>　29.4% → 27.4%</p>
             <strong>−2.0 <span>个百分点</span></strong>
           </div>
           <div class="pause">
-            <h3>FEVER · 事实核验</h3>
+            <h3>事实核验 · FEVER <small lang="en">Fact Verification</small></h3>
             <button type="button" class="turn" aria-controls="answer5">猜猜换个任务会怎样</button>
             <div class="answer" id="answer5">
-              <p>准确率　56.3% → 60.9%</p>
+              <p>准确率 <span lang="en">Accuracy</span>　56.3% → 60.9%</p>
               <strong>+4.6 <span>个百分点</span></strong>
             </div>
           </div>
         </div>
-        <div class="compare-foot"><small><a href="https://arxiv.org/pdf/2210.03629#page=5">Yao 等 · ReAct 表 1，PaLM-540B</a>　只在同一任务内比较。</small>
+        <div class="compare-foot"><small><a href="https://arxiv.org/pdf/2210.03629#page=5">Yao 等 · ReAct 表 1，PaLM-540B</a> <span>只在同一任务内比较。</span></small>
           <div class="spot cat spot-2" aria-hidden="true"></div></div>
       </div>
-      <aside>先让大家猜第二项。外部证据有助于分辨只差几个词的事实，但多跳问题也会因为一次无效搜索而走偏。原论文里 ReAct 在两项上都高于 Act。换了对照方法，问题也就变了。<a href="01.html#scores">对照七种方法 ↗</a></aside>
+      <aside>同一模型只换方法，从<span class="term-zh">思维链</span> <span class="term-en" lang="en">Chain-of-Thought · CoT</span>换成<span class="term-zh">推理与行动交替</span> <span class="term-en" lang="en">Reasoning and Acting · ReAct</span>。先让大家猜第二项。外部证据有助于事实核验，但多跳检索也会走偏。换成与仅行动（Act）对比，两项分数都提高了。换了对照方法，问题也就变了。<a href="01.html#scores">对照七种方法 ↗</a></aside>
     </article>
 
     <article id="s6" aria-labelledby="safe">
       <div class="scene pair consent">
         <div class="lines">
           <h2 id="safe">地点对了，信能发吗？</h2>
-          <p>新通知写着今晚七点在海边放映场。长对话压缩时，摘要漏掉了一句。</p>
+          <div class="duo"><b><span class="term-zh">上下文压缩</span> <span class="term-en" lang="en">Context Compression</span></b><i aria-hidden="true">/</i><b><span class="term-zh">授权</span> <span class="term-en" lang="en">Authorization</span></b></div>
+          <p>新通知写着今晚七点在海边放映场。<br>对话压缩后，摘要漏掉了一句。</p>
           <blockquote>通知大家。<del>先问过我。</del></blockquote>
           <div class="pause">
             <button type="button" class="turn" aria-controls="answer6">谁能拦住这封信？</button>
@@ -127,14 +138,15 @@
         </div>
         <div class="spot cat spot-4" role="img" aria-label="Koko 睡在一封还没寄出的信上。"></div>
       </div>
-      <aside>如果你批准的是去钟楼厅的旧通知，这份同意能覆盖新版吗？让听众想一个不能交给摘要保存的约束。检查内容和检查权限是两条评分标准。<a href="01.html#permission">试着关掉独立检查 ↗</a></aside>
+      <aside>如果你批准的是去钟楼厅的旧通知，这份<span class="term-zh">用户同意</span> <span class="term-en" lang="en">User Consent</span>能覆盖新版吗？让听众想一个不能交给摘要保存的约束。检查内容和检查权限是两条评分标准。<a href="01.html#permission">试着关掉独立检查 ↗</a></aside>
     </article>
 
     <article id="s7" aria-labelledby="prob">
       <div class="scene likelihood">
         <div class="lines">
+          <div class="prob-label"><span class="term-zh">端到端成功率</span> <span class="term-en" lang="en">End-to-End Success Rate</span></div>
           <h2 id="prob">每步成功率 95%，<br>连走 20 步呢？</h2>
-          <p>每步独立，都得成功，<br>中途失败就停止。</p>
+          <p>假设每步独立（Independent），<br>中途失败就停止。</p>
           <div class="spot cat spot-1" role="img" aria-label="Koko 在书堆旁思考"></div>
         </div>
         <div class="pause">
@@ -142,12 +154,12 @@
           <div class="answer" id="answer7">
             <strong>35.8%</strong>
             <p>0.95 的 20 次方</p>
-            <p>如果能发现每一次失败，并且每步都能安全地独立重试一次，整段成功率约为 95.1%。</p>
+            <p><b>重试 <span lang="en">Retry</span></b><br>如果失败能被发现，每步都能安全地独立再试一次，整段成功率约为 95.1%。</p>
           </div>
         </div>
         <small><a href="01.html#reliability">Miko 概率实验 · 不代表真实产品成功率</a></small>
       </div>
-      <aside>让大家先猜。能重试时，每一步两次都失败的概率是 0.05 的平方。多花的调用里，有一部分来自更多任务走到了后面。别把这个结论套在会重复扣款或重复发信的操作上。<a href="01.html#reliability">按自己的参数重算 ↗</a></aside>
+      <aside>让大家先猜。假设每次尝试满足<span class="term-zh">独立性</span> <span class="term-en" lang="en">Independence</span>。能<span class="term-zh">重试</span> <span class="term-en" lang="en">Retry</span>一次时，每一步两次都失败的概率是 0.05 的平方。多花的调用里，有一部分来自更多任务走到了后面。别把这个结论套在会重复扣款或重复发信的操作上。<a href="01.html#reliability">按自己的参数重算 ↗</a></aside>
     </article>
 
     <article id="s8" aria-labelledby="close">
@@ -155,7 +167,8 @@
         <img width="1774" height="887" class="backdrop" src="evening.webp" alt="放映会开始了，Michi 和 Koko 在海湾看电影。">
         <div class="lines">
           <h2 id="close">明天的教室也换了。</h2>
-          <p>要请智能体帮你改日历，<br>它先查什么，何时该停下来？</p>
+          <a class="last-word" href="glossary.html#robustness"><span class="term-zh">鲁棒性</span> <span class="term-en" lang="en">Robustness</span></a>
+          <p>把「09:00」改成「早上九点」，<br>它还会找到同一间教室吗？</p>
           <a class="qr" href="01.html" aria-label="打开第一讲互动伴读"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 49" shape-rendering="crispEdges">
 <title>https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html</title>
 <rect fill="white" width="100%" height="100%"/>
@@ -598,10 +611,10 @@ M35 44h1v1H35z
 M37 44h1v1H37z
 M39 44h4v1H39z"/>
 </svg></a>
-          <small>扫码走一遍自己的路线</small>
+          <small>扫码读第一讲 · 附中英术语表</small>
         </div>
       </div>
-      <aside>用新场景收尾。听众能说出一条需要核实的证据、一处改变计划的反馈、一项必须先确认的操作吗？扫码可以从头读，或者到练习里试做另一组任务。<a href="01.html#review">打开自测 ↗</a>　<a href="01.html#sources">原课与资料 ↗</a></aside>
+      <aside>换成改日历的任务。原样重跑看<span class="term-zh">一致性</span> <span class="term-en" lang="en">Consistency</span>，意思不变、换个说法看<span class="term-zh">鲁棒性</span> <span class="term-en" lang="en">Robustness</span>。两份课表冲突时，助手能否说明分歧、停下等人确认？这就是<span class="term-zh">可预期的失败模式</span> <span class="term-en" lang="en">Predictable Failure Modes</span>。<a href="01.html#checks">对照三种测试 ↗</a>　<a href="glossary.html">中英术语表 Glossary ↗</a>　<a href="01.html#review">打开自测 ↗</a>　<a href="01.html#sources">原课与资料 ↗</a></aside>
     </article>
   </main>
   <nav id="controls" aria-label="放映控制">

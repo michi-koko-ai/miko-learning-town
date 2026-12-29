@@ -852,6 +852,13 @@ article.v-page {
 .v-course-link span {display:grid;gap:3px}
 .v-course-link small {font:700 12px/1.4 Georgia,serif;letter-spacing:.09em;color:#994124}
 .v-course-link strong {font-size:17px;line-height:1.55}
+.v-course-link strong [lang] {display:inline-block;font:italic 17px/1.4 Georgia,serif;color:var(--v-sea)}
+.v-campus-terms {display:flex;flex-wrap:wrap;gap:5px 22px;align-items:center;margin:12px 0 18px;padding:10px 16px;
+  border-left:3px solid #28796b;background:#edf5e9;border-radius:0 10px 10px 0;overflow-wrap:anywhere}
+.v-campus-terms a {color:#135f56;font-size:15px;line-height:1.6;padding-block:7px;text-decoration:none}
+.v-campus-terms a span {margin-left:3px}
+.v-campus-terms a:hover {text-decoration:underline}
+.v-campus-terms a:first-child {flex-basis:100%;font-weight:700}
 .v-course-link i {margin-left:auto;font:22px/1 Georgia,serif}
 .v-course-link:hover strong {color:#a43c20;text-decoration:underline}
 .v-side .v-course-link {padding:7px 12px 7px 7px;gap:6px}
