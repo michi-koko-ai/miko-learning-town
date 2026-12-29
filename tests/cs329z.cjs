@@ -130,6 +130,27 @@ async function guide(page, base) {
   }
   await page.goBack();
   await page.waitForSelector('#dome:visible');
+  // Follow a link from a lesson, not just an already open timetable. Native
+  // fragment scrolling must keep the other stations available on refresh.
+  for (const [w, h] of [[568, 320], [1440, 900], [390, 844]]) {
+    await size(page, w, h);
+    await page.goto(base + lecture);
+    await page.locator('a[href$="island-cs329z.html#library"]').click();
+    await page.waitForURL(base + island + '#library');
+    async function checkStop() {
+      const group = page.locator('#library');
+      await group.waitFor({state: 'visible'});
+      assert.equal(await page.getAttribute('a.station[href="#library"]', 'aria-current'), 'step');
+      assert.ok((await page.locator('.stops').boundingBox()).y >= -1, w + ' stop selector in view');
+      assert.ok((await group.boundingBox()).y < h * 0.75, w + ' timetable in view');
+    }
+    await checkStop();
+    await page.reload();
+    await checkStop();
+    await page.locator('.station[href="#dome"]').click();
+    await page.goBack();
+    await checkStop();
+  }
   await page.goto(base + island + '#lecture-19');
   await page.waitForSelector('#lecture-19:visible');
   await page.goto(base + island + '#lecture-01');

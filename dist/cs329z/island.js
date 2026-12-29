@@ -21,7 +21,13 @@
     if (index >= 0) {
       select(index);
       if (target.matches('li')) target.scrollIntoView({block: 'center'});
-      else schedule.scrollIntoView();
+      else {
+        // The browser may jump to the fragment again after the page loads.
+        // Keep the five stops in view, leaving room for the subject on short screens.
+        const offset = target.getBoundingClientRect().top - schedule.getBoundingClientRect().top;
+        target.style.scrollMarginTop = Math.round(Math.min(offset, innerHeight * .7)) + 'px';
+        target.scrollIntoView();
+      }
     } else if (!id || id === 'schedule') select(0);
   }
 
