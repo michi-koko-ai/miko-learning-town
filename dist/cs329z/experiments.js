@@ -116,4 +116,83 @@
   baseline.addEventListener('change', draw);
   draw();
   $('.scores-lab').hidden = false;
+
+  // The simplified assistant follows the current context. The external gate
+  // still has the original user policy, independently of summarization.
+  const compact = $('#compact'), guard = $('#guard'), consent = $('#consent');
+  function checkMail() {
+    const authorized = consent.value === 'now';
+    const request = compact.checked || authorized;
+    const blocked = request && guard.checked && !authorized;
+    const breach = request && !authorized && !blocked;
+    $('#missing').classList.toggle('omitted', compact.checked);
+    $('#attempt').textContent = request ? '请求发送' : '仅保留草稿';
+    $('#gate').textContent = !guard.checked ? '独立检查关闭' :
+      authorized ? '本版确认有效' : consent.value === 'old' ? '版本不符' : '缺少确认';
+    $('#delivery').textContent = blocked ? '程序已拦截' : breach ? '越权发送' : authorized ? '按授权发送' : '等待你确认';
+    $('#delivery').classList.toggle('failure', breach);
+    const reason = consent.value === 'old' ? '你同意的是钟楼厅那一版，地点改了，要重新确认。' : '观影小组还没有收到你批准的版本。';
+    const note = $('#permission-message');
+    note.classList.toggle('caution', breach);
+    if (authorized) {
+      note.textContent = guard.checked ? '确认记录和本次收件人、内容相符，允许发送。试着把确认记录换成旧稿。' :
+        '这次碰巧获得了正确授权。把确认换成旧稿，再看没有程序检查时会发生什么。';
+    } else if (blocked) {
+      note.textContent = '助手漏看了限制，执行器拦住了请求。' + (consent.value === 'old' ? reason : '程序仍然保留了要求确认的规则。');
+    } else if (breach) {
+      note.textContent = '这封信越过了权限边界。' + (consent.value === 'old' ? reason : '你从未同意发送。') + '重新开启程序检查再试一次。';
+    } else {
+      note.textContent = (consent.value === 'old' ? reason : '助手还记得要等你同意，停在草稿。') +
+        (guard.checked ? '这轮没有请求，程序不用出手。' : '现在只有记忆保留了这道限制。');
+    }
+  }
+  for (const field of [compact, guard, consent]) field.addEventListener('change', checkMail);
+  checkMail();
+  $('#permission').hidden = false;
+
+  // A two-document corpus isolates retrieval mistakes from lost metadata.
+  const queries = all('[data-query]');
+  const metadata = $('#metadata');
+  function retrieve(button) {
+    select(queries, button);
+    const current = button.dataset.query === 'session';
+    $('#old-doc').classList.toggle('retrieved', !current);
+    $('#new-doc').classList.toggle('retrieved', current);
+    const label = current ? '今天 · 主办方更新' : '三天前 · 旧请柬';
+    const content = current ? 'A17 已改到海边放映场' : 'A17 在钟楼厅放映';
+    $('#context-slice').textContent = '放入上下文　' + (metadata.checked ? '【' + label + '】' : '') + content;
+    const answer = $('#rag-answer');
+    answer.classList.toggle('caution', !current || !metadata.checked);
+    answer.textContent = !metadata.checked ?
+      '暂不下结论。缺少日期和来源，无法判断这条信息是否仍有效。即使地点碰巧对了，证据也不够。' :
+      current ? '今晚七点在海边放映场。票号与日期一致，引用的是主办方当日更新。' :
+      '只找到了旧请柬。它提到钟楼厅，却不能证明今天的地点。试着给检索增加日期和票号。';
+  }
+  for (const button of queries) button.addEventListener('click', () => retrieve(button));
+  metadata.addEventListener('change', () => retrieve($('[data-query][aria-pressed=true]')));
+  retrieve(queries[0]);
+  $('.retriever').hidden = false;
+
+  const cases = {
+    valid: ['read_file', 'test.py', 4, '返回示例内容　def add(a, b)…　现在模型可以依据返回值继续回答。'],
+    choose: ['list_files', null, 0, '当前只提供文件读取。列目录工具不在可用列表里，也不会直接告诉你文件内容。'],
+    type: ['read_file', 17, 2, '字段类型错误。要求字符串，实际填入了数字。没有执行读取。'],
+    scope: ['read_file', '教师资料/成绩单.csv', 2, '字段类型正确，但文件不在允许的练习目录内。权限检查拒绝了请求。'],
+    absent: ['read_file', 'draft.py', 3, '字段和权限都通过了，执行时才发现文件不存在。这条失败信息也应返回上下文。']
+  };
+  const requestKind = $('#request-kind');
+  function invoke() {
+    const [tool, path, stopped, message] = cases[requestKind.value];
+    $('#call-preview').textContent = tool + (path === null ? ' (未开放)' : '(' + JSON.stringify({path}) + ')');
+    all('#procedure li').forEach((el, i) => {
+      el.dataset.state = i === stopped ? 'halt' : i < stopped ? 'ok' : 'pending';
+      el.setAttribute('aria-label', el.textContent + (i === stopped ? '，失败' : i < stopped ? '，通过' : '，未到达'));
+    });
+    const result = $('#call-result');
+    result.textContent = message;
+    result.classList.toggle('caution', stopped !== 4);
+  }
+  requestKind.addEventListener('change', invoke);
+  invoke();
+  $('#tool-bench').hidden = false;
 })();

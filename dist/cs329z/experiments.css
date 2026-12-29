@@ -68,3 +68,70 @@
   .plot-axis span:last-child {padding-right:3px}
   .plot-axis span:first-child {padding-left:3px}
 }
+
+/* Memory, evidence selection and execution boundaries. */
+.mail-options {display:flex; flex-wrap:wrap; gap:6px 24px; align-items:center; margin:20px 0}
+.mail-options label,.checkline,.tool-pick {display:flex; align-items:center; gap:8px; min-height:44px; font-weight:550; font-size:15px}
+.checkline,.mail-options label {cursor:pointer}
+input[type=checkbox] {flex:none; accent-color:var(--pine); width:20px; height:20px; margin:0}
+.mail-options select,.tool-pick select {
+  border:1px solid #a8bfb6; border-radius:9px; color:var(--ink); font-size:16px;
+  min-width:0; min-height:44px; background:var(--sheet); padding:5px 10px
+}
+.mail-options label:last-child {margin-left:auto}
+.mail-flow {display:grid; grid-template-columns:1.1fr 1fr; gap:5%; align-items:center; padding:8px 0}
+.note-paper {background:#fff6da; padding:17px 24px; font-size:16px; position:relative;
+  box-shadow:0 2px 1px #d8c594; transform:rotate(-.8deg); border-radius:3px}
+.note-paper div {display:flex; align-items:center; justify-content:space-between; color:#924529;
+  font-size:14px; font-weight:650; letter-spacing:.08em; border-bottom:1px dashed #cfbc8e; padding-bottom:6px}
+.note-paper p {margin:9px 0; font-weight:550}
+.note-paper small {display:block; color:#655238; font-size:14px}
+#missing {white-space:nowrap}
+.note-paper .omitted {color:#8b3c2b; text-decoration:line-through; text-decoration-thickness:3px; text-decoration-color:#bd4828}
+.mail-status {display:grid; gap:0; margin:0}
+.mail-status div {display:flex; align-items:center; justify-content:space-between; gap:8px;
+  font-size:16px; padding:9px 0; border-bottom:1px dashed var(--line)}
+.mail-status dd {margin:0; font-weight:600}
+.mail-status .failure {color:var(--rust)}
+.retriever,#tool-bench {background:var(--sheet); border:1px solid var(--line); padding:24px;
+  border-radius:14px; margin-top:20px}
+.doc-pair {display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:23px 0 12px}
+.doc-pair div {display:grid; padding:16px 19px; border:1px solid #ccc4b3; border-radius:5px; background:#faf7ef;
+  font-size:15px; position:relative; color:var(--muted)}
+.doc-pair small {font-size:14px}
+.doc-pair b {font:600 19px/1.85 var(--serif)}
+.doc-pair .retrieved {border-color:#27796e; background:#eef7ec; box-shadow:0 0 0 1px #27796e; color:var(--ink)}
+.doc-pair .retrieved::before {content:"已选中"; position:absolute; right:12px; top:-13px;
+  padding:1px 10px; border-radius:4px; color:white; font-size:13px; background:#17685f}
+#context-slice {font-size:15px; font-weight:550; margin-top:9px; color:var(--muted)}
+.tool-pick {justify-content:space-between; flex-wrap:wrap}
+#call-preview {padding:12px 18px; margin:14px 0; background:#204757; color:#fff9d8; border-radius:10px;
+  font:15px/1.65 ui-monospace, Consolas, monospace; overflow-wrap:anywhere; white-space:pre-wrap}
+#procedure {padding:0; display:grid; grid-template-columns:repeat(4,1fr); list-style:none; gap:6px}
+#procedure li {display:flex; gap:8px; justify-content:center; align-items:center; font-size:15px; padding:10px 5px;
+  background:#f0f1ec; color:var(--muted); border-radius:6px; font-weight:600}
+#procedure li::before {content:"·"; font-size:17px; line-height:1; font-weight:bold}
+#procedure li[data-state=ok] {color:#145c50; background:#e7f4eb}
+#procedure li[data-state=ok]::before {content:"✓"}
+#procedure li[data-state=halt] {color:#883725; background:#fbe7d5}
+#procedure li[data-state=halt]::before {content:"×"}
+@media (max-width:980px) {
+  .mail-options label:last-child {margin:0}
+}
+@media (max-width:760px) {
+  .mail-flow {grid-template-columns:1fr; gap:12px}
+  .note-paper {padding:16px 20px}
+  .mail-options {margin-block:15px; flex-direction:column; align-items:stretch}
+  .mail-options label:last-child {justify-content:space-between; flex-wrap:wrap}
+  .note-paper p,.mail-status div {font-size:15px}
+  .doc-pair {grid-template-columns:1fr; gap:16px}
+  .doc-pair div {padding:11px 15px; font-size:14px}
+  .doc-pair b {font-size:17px}
+  .doc-pair small {font-size:13px}
+  .retriever,#tool-bench {padding:16px}
+  .retriever .switch button {flex:auto; font-size:14px; padding-inline:10px}
+  .tool-pick select {width:100%; max-width:100%}
+  #procedure {grid-template-columns:repeat(2,1fr)}
+  #procedure li {font-size:14px; gap:5px}
+  #call-preview {font-size:14px; padding:12px}
+}
