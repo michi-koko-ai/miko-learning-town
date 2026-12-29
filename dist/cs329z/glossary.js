@@ -7,7 +7,8 @@
   const topics = [...document.querySelectorAll('.topic')];
   const entries = [...document.querySelectorAll('.entry')].map(el => ({
     el, topic:el.closest('.topic').dataset.topic,
-    names:[...el.querySelectorAll('h3 span')].map(span => normalize(span.textContent)),
+    names:[...el.querySelectorAll('h3 span')].map(span => normalize(span.textContent))
+      .concat(el.dataset.aliases.split(' ').filter(Boolean).map(normalize)),
     code:normalize(el.dataset.abbr), id:normalize(el.id)
   }));
   $('.lookup').hidden = $('.directions').hidden = false;

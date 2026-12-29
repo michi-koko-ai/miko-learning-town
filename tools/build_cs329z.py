@@ -112,8 +112,9 @@ def glossary_fields(groups, words):
             name = escape(term['zh'])
             desc = escape(term['meaning'])
             short = escape(term.get('abbr', ''))
+            aliases = escape(' '.join(term.get('aliases', [])))
             dest = term.get('link', group['link'])
-            items.append(f'''<li class="entry" id="{slug}" data-abbr="{short}">
+            items.append(f'''<li class="entry" id="{slug}" data-abbr="{short}" data-aliases="{aliases}">
             <h3><a href="#{slug}"><span>{name}</span> <span lang="en">{english(term)}</span></a></h3>
             <p>{desc}</p>
             <a class="example-link" href="{dest}" aria-label="回课堂，看{name}的例子">回课堂 <span aria-hidden="true">→</span></a>
