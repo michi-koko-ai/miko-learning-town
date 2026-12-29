@@ -8,16 +8,20 @@
   <meta name="theme-color" content="#fffaf0">
   <meta property="og:title" content="什么是智能体系统？ · CS 329Z 第一讲">
   <meta property="og:description" content="一封旧请柬，一张新告示。跟 Michi、Koko 走一遍智能体的决策过程。">
-  <meta property="og:image" content="https://michi-koko-ai.github.io/miko-learning-town/cs329z/window.webp">
+  <meta property="og:image" content="https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-card.jpg">
+  <meta property="og:image:alt" content="Michi 和 Koko 的放映会。第一讲智能体系统四步图解。">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1440">
   <link rel="canonical" href="https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html">
   <link rel="icon" href="campus.webp">
   <link rel="preload" as="font" href="brush.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="coast.css?v=b9caa5226d38">
-  <link rel="stylesheet" href="lesson.css?v=922a316f8e1b">
+  <link rel="stylesheet" href="lesson.css?v=f89ddca3051e">
   <link rel="stylesheet" href="experiments.css?v=a15b758bdb54">
-  <script defer src="lesson.js?v=dcb4cecc98f4"></script>
+  <script defer src="lesson.js?v=a703f32251b5"></script>
   <script defer src="experiments.js?v=2d0dab5aa572"></script>
   <script defer src="review.js?v=ac94ba8a7b7f"></script>
+  <script defer src="share.js?v=62f993fb9719"></script>
 </head>
 <body id="top">
 <a class="skip" href="#intro">跳到课程正文</a>
@@ -56,7 +60,8 @@
           <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           <span>第一讲目录</span> ﹀
         </button>
-        <a href="#review">复习与分享</a>
+        <a href="#review">自测</a>
+        <a href="#share">分享</a>
       </div>
       <div id="sections">
         <a href="#intro"><span>01</span>课程主线</a>
@@ -66,7 +71,8 @@
         <a href="#memory"><span>05</span>记忆与工具</a>
         <a href="#systems"><span>06</span>复合系统</a>
         <a href="#safety"><span>07</span>可靠与安全</a>
-        <a href="#review">课后自测</a>
+        <a href="#review">自测</a>
+        <a href="#share">分享</a>
         <a href="#sources">参考</a>
       </div>
       <i aria-hidden="true" class="ink-track"></i>
@@ -82,6 +88,7 @@
         <div class="citations">
           <a href="https://youtu.be/DGI4vucR71w?si=fl2WiWECWq1pVKPr" aria-label="原课 00:00，课程主线">▷ 00:00</a>
           <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=1" aria-label="讲义 1–17 页，课程主线">讲义 1–17 页 ↗</a>
+          <a class="live-only" href="#share" data-start="intro" aria-label="分享本节 · 课程主线">分享本节</a>
         </div>
       </div>
       <div class="meet">
@@ -137,6 +144,7 @@
         <div class="citations">
           <a href="https://youtu.be/DGI4vucR71w?t=460" aria-label="原课 07:40，智能体简史">▷ 07:40</a>
           <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=18" aria-label="讲义 18–28 页，智能体简史">讲义 18–28 页 ↗</a>
+          <a class="live-only" href="#share" data-start="history" aria-label="分享本节 · 智能体简史">分享本节</a>
         </div>
       </div>
       <p class="lead">看见门关着，改走另一条路。一个不会说话的机器人也能做到。那语言模型给这个循环加了什么？</p>
@@ -174,6 +182,7 @@
         <div class="citations">
           <a href="https://youtu.be/DGI4vucR71w?t=1325" aria-label="原课 22:05，架构实验">▷ 22:05</a>
           <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=29" aria-label="讲义 29–32 页，架构实验">讲义 29–32 页 ↗</a>
+          <a class="live-only" href="#share" data-start="loop" aria-label="分享本节 · 架构实验">分享本节</a>
         </div>
       </div>
       <p class="lead">智能体接收目标，观察环境，在允许的范围内选择行动。行动带回新观察，系统更新状态，再决定继续、提问或结束。<strong>当返回值改变下一步，你就看见了反馈。</strong></p>
@@ -230,10 +239,13 @@
         <div id="place-info" aria-live="polite"></div>
         <button class="under" type="button" id="back-to-step" hidden>回到当前步</button>
       </div>
-      <details class="logbook live-only">
-        <summary>查看行动记录 <span id="total-calls"></span></summary>
-        <ol id="steps-log"></ol>
-      </details>
+      <div class="route-links live-only">
+        <details class="logbook">
+          <summary>查看行动记录 <span id="total-calls"></span></summary>
+          <ol id="steps-log"></ol>
+        </details>
+        <a class="under" href="#share" data-start="run">分享当前步骤</a>
+      </div>
       <p class="fine">本地情境模拟，动作和结果均为预设。点地图读组件说明，或换一种控制方式重跑。最多查两次，不会调用真实服务或发送通知。</p>
     </div>
     <div class="reading">
@@ -259,6 +271,7 @@
         <div class="citations">
           <a href="https://youtu.be/DGI4vucR71w?t=1699" aria-label="原课 28:19，推理与行动">▷ 28:19</a>
           <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=33" aria-label="讲义 33–44 页，推理与行动">讲义 33–44 页 ↗</a>
+          <a class="live-only" href="#share" data-start="reason" aria-label="分享本节 · 推理与行动">分享本节</a>
         </div>
       </div>
       <p class="lead">做菜时发现盐用完了。你想起酱油也有咸味，柜子又在右手边。想到替代品改变了计划，转身打开柜门才改变了外部世界。</p>
@@ -362,6 +375,7 @@
         <div class="citations">
           <a href="https://youtu.be/DGI4vucR71w?t=2592" aria-label="原课 43:12，记忆与工具">▷ 43:12</a>
           <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=45" aria-label="讲义 45–53 页，记忆与工具">讲义 45–53 页 ↗</a>
+          <a class="live-only" href="#share" data-start="memory" aria-label="分享本节 · 记忆与工具">分享本节</a>
         </div>
       </div>
       <p class="lead">十分钟前说过的「先问我」，十分钟后还能约束动作吗？</p>
@@ -422,6 +436,7 @@
         <div class="citations">
           <a href="https://youtu.be/DGI4vucR71w?t=3211" aria-label="原课 53:31，复合系统">▷ 53:31</a>
           <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=54" aria-label="讲义 54–60 页，复合系统">讲义 54–60 页 ↗</a>
+          <a class="live-only" href="#share" data-start="systems" aria-label="分享本节 · 复合系统">分享本节</a>
         </div>
       </div>
       <p class="lead">模型只占整个系统的一部分。把它与检索器、工具、执行器或其他模型组合起来，就得到了复合 AI 系统。拆设计时，先分清三层。</p>
@@ -509,6 +524,7 @@
         <div class="citations">
           <a href="https://youtu.be/DGI4vucR71w?t=3665" aria-label="原课 1:01:05，可靠与安全">▷ 1:01:05</a>
           <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=61" aria-label="讲义 61–71 页，可靠与安全">讲义 61–71 页 ↗</a>
+          <a class="live-only" href="#share" data-start="safety" aria-label="分享本节 · 可靠与安全">分享本节</a>
         </div>
       </div>
       <p class="lead">电影地点写对了，未经同意就发到了全校群。只看最后一句话，你会给它打几分？</p>
@@ -623,14 +639,65 @@
         </details>
       </div>
     </div>
-    <div class="wide closing" id="share">
+    <div class="wide closing">
       <img src="evening.webp" loading="lazy" width="1774" height="887" alt="放映会开场了。晚霞映在海上，Michi 和 Koko 靠在一起，脚下还压着出发时的纸飞机。">
       <div class="closing-copy">
         <h3>灯亮了，信还在手里。</h3>
         <p>今晚七点，海边放映场。草稿写好，等你点头。</p>
-        <div class="actions"><a class="primary" href="https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html">第一讲分享链接 ↗</a>
+        <div class="actions"><a class="primary" href="#share">带走分享卡 ↓</a>
           <a class="watch" href="../island-cs329z.html#lecture-02">下一讲 · 语言模型 →</a></div>
       </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="share" aria-labelledby="share-title">
+    <div class="wide paper-mail">
+      <div>
+        <div class="edition"><span>POSTCARD</span><i></i>第一讲</div>
+        <h2 id="share-title">寄一张放映会明信片</h2>
+        <p>把这次换场讲给朋友听。图片上的二维码通往第一讲，文字链接可以从你挑的那一节开始。</p>
+        <div class="live-only composer">
+          <label>让朋友从哪里开始
+            <select id="send-start">
+              <option value="">第一讲开头</option>
+              <option value="run">地图上当前这一步</option>
+              <optgroup label="课堂导读">
+                <option value="intro">01 · 课程主线</option>
+                <option value="history">02 · 智能体简史</option>
+                <option value="loop">03 · 架构实验</option>
+                <option value="reason">04 · 推理与行动</option>
+                <option value="memory">05 · 记忆与工具</option>
+                <option value="systems">06 · 复合系统</option>
+                <option value="safety">07 · 可靠与安全</option>
+              </optgroup>
+              <optgroup label="练习和资料">
+                <option value="remote">Apple Remote 检索</option>
+                <option value="scores">ReAct 论文图表</option>
+                <option value="permission">压缩与授权</option>
+                <option value="rag">检索增强生成</option>
+                <option value="call">工具执行</option>
+                <option value="reliability">成功率曲线</option>
+                <option value="review">课后自测</option>
+                <option value="sources">原课与参考</option>
+              </optgroup>
+            </select>
+          </label>
+          <p id="share-preview"></p>
+          <input aria-label="公开分享链接" id="share-address" readonly type="url">
+          <div class="post-actions">
+            <button type="button" class="primary" id="copy-url">复制链接</button>
+            <button type="button" class="line-btn" id="copy-message">复制文案和链接</button>
+            <button type="button" class="line-btn" id="send-native" hidden>系统分享</button>
+          </div>
+          <p id="copy-notice" role="status"></p>
+          <textarea id="manual-copy" aria-label="请手动复制以下内容" hidden readonly rows="5"></textarea>
+        </div>
+        <p class="fine">链接不会附带作答或成绩。只有「地图上当前这一步」会带上控制方式、公告状态和步骤编号。</p>
+      </div>
+      <figure>
+        <a class="preview-card" href="01-card.jpg"><img src="01-card.jpg" width="1080" height="1440" loading="lazy" alt="打开第一讲分享卡大图，海边放映会上两只猫依偎在一起，下方是四步图解和课程二维码。"></a>
+        <figcaption><a class="under" href="01-card.jpg" download="Miko-CS329Z-01.jpg">保存分享卡 ↓</a><span>1080 × 1440</span></figcaption>
+      </figure>
     </div>
   </section>
 

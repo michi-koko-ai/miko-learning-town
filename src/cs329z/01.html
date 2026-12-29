@@ -8,7 +8,10 @@
   <meta name="theme-color" content="#fffaf0">
   <meta property="og:title" content="什么是智能体系统？ · CS 329Z 第一讲">
   <meta property="og:description" content="一封旧请柬，一张新告示。跟 Michi、Koko 走一遍智能体的决策过程。">
-  <meta property="og:image" content="https://michi-koko-ai.github.io/miko-learning-town/cs329z/window.webp">
+  <meta property="og:image" content="https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-card.jpg">
+  <meta property="og:image:alt" content="Michi 和 Koko 的放映会。第一讲智能体系统四步图解。">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1440">
   <link rel="canonical" href="https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html">
   <link rel="icon" href="campus.webp">
   <link rel="preload" as="font" href="brush.woff2" type="font/woff2" crossorigin>
@@ -18,6 +21,7 @@
   <script defer src="lesson.js"></script>
   <script defer src="experiments.js"></script>
   <script defer src="review.js"></script>
+  <script defer src="share.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#intro">跳到课程正文</a>
@@ -56,11 +60,13 @@
           <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           <span>第一讲目录</span> ﹀
         </button>
-        <a href="#review">复习与分享</a>
+        <a href="#review">自测</a>
+        <a href="#share">分享</a>
       </div>
       <div id="sections">
         __CONTENTS__
-        <a href="#review">课后自测</a>
+        <a href="#review">自测</a>
+        <a href="#share">分享</a>
         <a href="#sources">参考</a>
       </div>
       <i aria-hidden="true" class="ink-track"></i>
@@ -203,10 +209,13 @@
         <div id="place-info" aria-live="polite"></div>
         <button class="under" type="button" id="back-to-step" hidden>回到当前步</button>
       </div>
-      <details class="logbook live-only">
-        <summary>查看行动记录 <span id="total-calls"></span></summary>
-        <ol id="steps-log"></ol>
-      </details>
+      <div class="route-links live-only">
+        <details class="logbook">
+          <summary>查看行动记录 <span id="total-calls"></span></summary>
+          <ol id="steps-log"></ol>
+        </details>
+        <a class="under" href="#share" data-start="run">分享当前步骤</a>
+      </div>
       <p class="fine">本地情境模拟，动作和结果均为预设。点地图读组件说明，或换一种控制方式重跑。最多查两次，不会调用真实服务或发送通知。</p>
     </div>
     <div class="reading">
@@ -568,14 +577,59 @@
         </details>
       </div>
     </div>
-    <div class="wide closing" id="share">
+    <div class="wide closing">
       <img src="evening.webp" loading="lazy" width="1774" height="887" alt="放映会开场了。晚霞映在海上，Michi 和 Koko 靠在一起，脚下还压着出发时的纸飞机。">
       <div class="closing-copy">
         <h3>灯亮了，信还在手里。</h3>
         <p>今晚七点，海边放映场。草稿写好，等你点头。</p>
-        <div class="actions"><a class="primary" href="https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html">第一讲分享链接 ↗</a>
+        <div class="actions"><a class="primary" href="#share">带走分享卡 ↓</a>
           <a class="watch" href="../island-cs329z.html#lecture-02">下一讲 · 语言模型 →</a></div>
       </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="share" aria-labelledby="share-title">
+    <div class="wide paper-mail">
+      <div>
+        <div class="edition"><span>POSTCARD</span><i></i>第一讲</div>
+        <h2 id="share-title">寄一张放映会明信片</h2>
+        <p>把这次换场讲给朋友听。图片上的二维码通往第一讲，文字链接可以从你挑的那一节开始。</p>
+        <div class="live-only composer">
+          <label>让朋友从哪里开始
+            <select id="send-start">
+              <option value="">第一讲开头</option>
+              <option value="run">地图上当前这一步</option>
+              <optgroup label="课堂导读">
+                __STARTS__
+              </optgroup>
+              <optgroup label="练习和资料">
+                <option value="remote">Apple Remote 检索</option>
+                <option value="scores">ReAct 论文图表</option>
+                <option value="permission">压缩与授权</option>
+                <option value="rag">检索增强生成</option>
+                <option value="call">工具执行</option>
+                <option value="reliability">成功率曲线</option>
+                <option value="review">课后自测</option>
+                <option value="sources">原课与参考</option>
+              </optgroup>
+            </select>
+          </label>
+          <p id="share-preview"></p>
+          <input aria-label="公开分享链接" id="share-address" readonly type="url">
+          <div class="post-actions">
+            <button type="button" class="primary" id="copy-url">复制链接</button>
+            <button type="button" class="line-btn" id="copy-message">复制文案和链接</button>
+            <button type="button" class="line-btn" id="send-native" hidden>系统分享</button>
+          </div>
+          <p id="copy-notice" role="status"></p>
+          <textarea id="manual-copy" aria-label="请手动复制以下内容" hidden readonly rows="5"></textarea>
+        </div>
+        <p class="fine">链接不会附带作答或成绩。只有「地图上当前这一步」会带上控制方式、公告状态和步骤编号。</p>
+      </div>
+      <figure>
+        <a class="preview-card" href="01-card.jpg"><img src="01-card.jpg" width="1080" height="1440" loading="lazy" alt="打开第一讲分享卡大图，海边放映会上两只猫依偎在一起，下方是四步图解和课程二维码。"></a>
+        <figcaption><a class="under" href="01-card.jpg" download="Miko-CS329Z-01.jpg">保存分享卡 ↓</a><span>1080 × 1440</span></figcaption>
+      </figure>
     </div>
   </section>
 

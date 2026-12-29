@@ -156,6 +156,9 @@
   function display(n) {
     index = n;
     const step = trace[n], last = n === trace.length - 1;
+    const run = ['run', $('#policy').value, $('#world').value, n+1].join('/');
+    $('#campus').dataset.run = run;
+    if (!restoring && /^#run\//.test(location.hash)) history.replaceState(null, '', '#' + run);
     $('#step-id').textContent = (n+1) + ' / ' + trace.length;
     $('#step-name').textContent = places[step.place][0];
     $('#step-title').textContent = step.title;
@@ -171,9 +174,9 @@
     pins.forEach(pin => pin.classList.toggle('here', pin.dataset.place === step.place));
     explain(step.place);
     route(trace[n-1]?.place, step.place);
-    const history = trace.slice(0, n + 1);
-    $('#total-calls').textContent = '已查询 ' + history.filter(s => s.call).length + ' / 2 次';
-    $('#steps-log').replaceChildren(...history.map(item => {
+    const seenSteps = trace.slice(0, n + 1);
+    $('#total-calls').textContent = '已查询 ' + seenSteps.filter(s => s.call).length + ' / 2 次';
+    $('#steps-log').replaceChildren(...seenSteps.map(item => {
       const li = document.createElement('li');
       const title = document.createElement('b');
       title.textContent = item.title;
@@ -204,7 +207,25 @@
     explain(trace[index].place);
     $('#next-step').focus({preventScroll:true});
   });
+  // A shared demonstration contains only two enumerated controls and a step.
+  let restoring = true;
+  function openRun() {
+    const run = /^#run\/(agent|fixed|rules)\/(same|moved|unknown)\/([1-9]\d?)$/.exec(location.hash);
+    if (!run) return;
+    const step = Number(run[3]) - 1;
+    if (step >= simulate(run[1], run[2]).length) return;
+    restoring = true;
+    $('#policy').value = run[1];
+    $('#world').value = run[2];
+    reset();
+    display(step);
+    restoring = false;
+    $('#campus').scrollIntoView({block:'start'});
+  }
   reset();
+  restoring = false;
   document.body.classList.add('ready');
+  window.addEventListener('hashchange', openRun);
+  window.addEventListener('load', openRun, {once:true});
   readPosition();
 })();

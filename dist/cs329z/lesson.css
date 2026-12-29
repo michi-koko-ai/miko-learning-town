@@ -370,3 +370,63 @@ code {font-size:.94em; padding:2px 6px; background:var(--soft); border-radius:5p
   .step-bar button {padding-inline:8px}
   .pins button {font-size:12px; padding-inline:7px}
 }
+
+/* Section links, addressed examples and a postcard to take away */
+.guide-small button {margin-right:auto}
+.guide-small {gap:16px}
+.guide-small a {font-weight:650}
+.guide-small a:last-child {color:var(--rust)}
+.route-links {display:flex; gap:12px; justify-content:space-between; align-items:flex-start; margin-top:10px}
+.route-links .under {font-size:14px; line-height:1.6; display:flex; align-items:center}
+.logbook {flex:1}
+.logbook summary {padding:9px 0}
+#campus {scroll-margin-top:12px}
+#share {background:var(--sheet)}
+.paper-mail {display:grid; width:min(88%,1050px); grid-template-columns:1.5fr 1fr; gap:8%; align-items:center}
+.paper-mail h2 {margin:12px 0 18px; font-size:clamp(28px,2.6vw,36px)}
+.paper-mail p {max-width:34em}
+.composer {display:grid; gap:14px; margin-top:24px}
+.composer label {display:flex; flex-wrap:wrap; gap:12px; align-items:center; font-weight:600}
+.composer select,.composer input,.composer textarea {border:1px solid #9db5aa; background:var(--paper); min-height:46px;
+  border-radius:7px; padding:7px 12px; max-width:100%; min-width:0; color:var(--ink)}
+.composer select {flex:auto}
+#share-preview {border-left:3px solid var(--gold); padding:4px 0 4px 16px; font-weight:600; color:var(--teal)}
+#share-address {font-size:14px; background:#f4f3e9; width:100%; color:var(--muted)}
+#manual-copy {resize:vertical; width:100%}
+#copy-notice {font-size:15px; font-weight:600; color:var(--rust)}
+#copy-notice:empty {display:none}
+.post-actions {display:flex; flex-wrap:wrap; gap:12px}
+.post-actions button {min-height:46px; flex:0 1 auto; padding:8px 20px; font-size:15px}
+.paper-mail .fine {margin-top:18px}
+.paper-mail figure {width:100%; max-width:344px; justify-self:center}
+.preview-card {display:block; border-radius:10px; overflow:hidden; box-shadow:0 6px 22px #59351626; border:1px solid var(--line)}
+.preview-card img {transition:transform .24s}
+.preview-card:hover img {transform:scale(1.02)}
+.paper-mail figcaption {margin-top:15px; display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:15px; color:var(--muted)}
+.paper-mail figcaption a {display:inline-flex; align-items:center}
+#quiz,#share {scroll-margin-block-start:5px}
+@media (max-width:990px) {
+  .paper-mail {gap:4%}
+  .post-actions button {padding-inline:15px}
+}
+@media (max-width:760px) {
+  .paper-mail {grid-template-columns:minmax(0,1fr); gap:32px}
+  .paper-mail .edition {justify-content:flex-start}
+  .paper-mail input,.composer label {width:100%; min-width:0}
+  .paper-mail figcaption {margin-top:9px}
+  .paper-mail .composer {grid-template-columns:minmax(0,1fr)}
+  .post-actions {gap:8px}
+  .post-actions button {padding-inline:13px; font-size:14px}
+  .route-links {flex-wrap:wrap; gap:3px 14px}
+  .logbook summary {font-size:14px; gap:8px}
+  .logbook summary span {font-size:13px}
+  .logbook {flex:1 1 auto}
+  .citations {gap:15px; flex-wrap:wrap}
+}
+@media (max-width:383px) {
+  .citations {gap:10px; font-size:13px}
+  .logbook summary span {font-size:12px}
+  .guide-small {gap:10px}
+  .guide-small button {gap:5px}
+  .route-links .under {font-size:13px}
+}

@@ -98,9 +98,13 @@ def lecture_fields():
         <div class="citations">
           <a href="{movie}" aria-label="原课 {time}，{name}">▷ {time}</a>
           <a href="{slide}" aria-label="讲义 {pages} 页，{name}">讲义 {pages} 页 ↗</a>
+          <a class="live-only" href="#share" data-start="{key}" aria-label="分享本节 · {name}">分享本节</a>
         </div>
       </div>'''
     fields['CONTENTS'] = '\n        '.join(links)
+    fields['STARTS'] = '\n                '.join(
+        f'<option value="{key}">{n:02} · {name}</option>'
+        for n, (key, name, *_) in enumerate(OUTLINE, 1))
     return fields
 
 
