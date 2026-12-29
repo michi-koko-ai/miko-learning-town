@@ -273,3 +273,6 @@ footer a {color:var(--teal); font-weight:650}
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none!important; transition:none!important; scroll-behavior:auto!important}
 }
+.builders-replay {background:var(--paper); border-top:none}
+.builders-replay .jump-lab {margin-top:16px; color:var(--teal); font-weight:600; font-size:15px}
+.builders-replay .jump-lab a {display:inline-block; padding-block:5px}

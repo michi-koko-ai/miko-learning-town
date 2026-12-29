@@ -50,7 +50,7 @@ async function checkLayout(page, name) {
     const issues = [];
     if (document.documentElement.scrollWidth > innerWidth + 1) issues.push('document overflow');
     for (const el of document.querySelectorAll(
-      'h1,h2,h3,h4,article,section,button,a,select,li,summary,.scene,.simulation'
+      'h1,h2,h3,h4,article,section,button,a,select,li,summary,.scene,.simulation,.workbench,.deck-row,.slots,.ticket-trail'
     )) {
       if (!el.clientWidth || !el.checkVisibility()) continue;
       // On phones only the visually hidden title is clipped for screen readers.
@@ -545,7 +545,7 @@ async function readingRoom(page, base) {
 }
 
 async function display(page, base) {
-  for (const target of [island, lecture, talk, glossary]) {
+  for (const target of [island, lecture, talk, glossary, 'cs329z/02.html', 'cs329z/02-talk.html']) {
     await page.goto(base + target);
     await page.evaluate(() => document.fonts.ready);
     await page.addScriptTag({path: require.resolve('axe-core/axe.min.js')});
@@ -559,7 +559,7 @@ async function display(page, base) {
     assert.deepEqual(incorrect, [], target + ' fragments');
     for (const [w, h] of sizes) {
       await size(page, w, h);
-      if (target === talk) {
+      if (target.endsWith('-talk.html')) {
         for (let i = 0; i < 8; i++) {
           await page
             .locator('.reel button')
@@ -586,7 +586,7 @@ async function display(page, base) {
       }
     }
   }
-  console.log('PASS 22 layouts per view, local targets, id uniqueness and 22 axe scans');
+  console.log('PASS 22 layouts per view, local targets, id uniqueness and 40 axe scans');
 }
 
 async function verify(browser, base) {

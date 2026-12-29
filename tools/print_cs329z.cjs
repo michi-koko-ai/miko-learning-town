@@ -6,13 +6,15 @@ const {run,root} = require('../tests/runtime.cjs');
 const path = require('node:path');
 assert(!process.env.VOYAGE_BASE, 'Print from local assets only');
 
+const lesson = process.argv[2] || '01';
+assert(/^\d\d$/.test(lesson), 'Use a two-digit lecture number');
 run(async (browser, base) => {
   const page = await browser.newPage({viewport:{width:1280,height:720},locale:'zh-CN'});
   await page.emulateMedia({media:'print'});
-  await page.goto(base + 'cs329z/01-talk.html');
+  await page.goto(base + `cs329z/${lesson}-talk.html`);
   await page.evaluate(async () => {
     const url = document.querySelector('.qr title').textContent;
-    for (const a of document.querySelectorAll('a[href^="01.html"], a[href^="glossary.html"]')) {
+    for (const a of document.querySelectorAll('a[href]')) {
       a.href = new URL(a.getAttribute('href'), url).href;
     }
     const jpeg = async img => {
@@ -41,7 +43,7 @@ run(async (browser, base) => {
   assert.equal(await page.locator('.scene:visible').count(), 8);
   const heights = await page.locator('.scene').evaluateAll(scenes => scenes.map(s => s.scrollHeight));
   assert(heights.every(h => h === 720), 'Review slide heights ' + JSON.stringify(heights));
-  const pdf = await page.pdf({path:path.join(root,'cs329z/01-talk.pdf'),
+  const pdf = await page.pdf({path:path.join(root,`cs329z/${lesson}-talk.pdf`),
     preferCSSPageSize:true, printBackground:true, tagged:true, outline:true});
   assert(!pdf.includes(Buffer.from('127.0.0.1:')), 'Local URL in PDF');
   console.log('Rendered', heights.length, 'pages,', pdf.length, 'bytes');

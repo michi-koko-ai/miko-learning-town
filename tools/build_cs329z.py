@@ -185,19 +185,40 @@ CHAPTER_EN = {
 }
 
 
-def first_lecture_outline():
+# Page numbers are PDF pages. The clock follows the original Stanford recording,
+# including the live questions (in particular the positional-embedding question).
+BUILDERS = [
+    ('intro', '预测', '下一格写什么？', '00:00', '1–23'),
+    ('attention', '注意力', '两只猫换个位置，谁拿到了票？', '16:05', '24–60'),
+    ('length', '长文本', '桌子够大，就能找到那张票吗？', '28:37', '61–91'),
+    ('training', '训练', '猜错一个词，模型怎么学？', '36:05', '92–118'),
+    ('inference', '读与写', '为什么第一格要等，后面还要等？', '52:42', '119–135'),
+    ('draft', '草稿与核对', '先猜三格，真的能快一点吗？', '57:37', '136–148'),
+    ('format', '输出格式', '每一栏都填对格式，信就能发吗？', '1:05:02', '149–159'),
+    ('context', '上下文', '只能带三张纸条，你会带哪三张？', '1:10:17', '160–176'),
+]
+BUILDER_EN = {
+    'intro': 'Next Token', 'attention': 'Attention', 'length': 'Long Context',
+    'training': 'Training', 'inference': 'Inference', 'draft': 'Speculation',
+    'format': 'Structured I/O', 'context': 'Context',
+}
+
+
+def lecture_outline(number, film, outline, labels):
     fields = {}
-    links = []
-    for n, (key, name, title, time, pages) in enumerate(OUTLINE, 1):
+    links, replay = [], []
+    for n, (key, name, title, time, pages) in enumerate(outline, 1):
         seconds = 0
         for part in time.split(':'):
             seconds = seconds * 60 + int(part)
-        movie = f"{FILM.split('?')[0]}?t={seconds}" if seconds else FILM
-        slide = f"{HANDOUT.format(1)}#page={pages.split('–')[0]}"
+        movie = f"{film.split('?')[0]}?t={seconds}" if seconds else film
+        slide = f"{HANDOUT.format(number)}#page={pages.split('–')[0]}"
+        replay.append(f'<a href="{movie}"><time>{time}</time><span>{title}'
+                      f'<small lang="en">{escape(labels[key])}</small></span></a>')
         links.append(f'<a href="#{key}" class="chapter-jump"><span>{n:02}</span><b>{name}</b>'
-                     f'<small lang="en">{escape(CHAPTER_EN[key])}</small></a>')
+                     f'<small lang="en">{escape(labels[key])}</small></a>')
         fields[key.upper()] = f'''<div class="chapter-top">
-        <div><div class="edition"><span>{n:02}</span><i></i>{name} <small lang="en">{escape(CHAPTER_EN[key])}</small></div>
+        <div><div class="edition"><span>{n:02}</span><i></i>{name} <small lang="en">{escape(labels[key])}</small></div>
           <h2 id="{key}-title">{title}</h2></div>
         <div class="citations">
           <a href="{movie}" aria-label="原课 {time}，{name}">▷ {time}</a>
@@ -205,11 +226,32 @@ def first_lecture_outline():
           <a class="live-only" href="#share" data-start="{key}" aria-label="分享本节 · {name}">分享本节</a>
         </div>
       </div>'''
+    fields['REPLAY'] = '\n        '.join(replay)
     fields['CONTENTS'] = '\n        '.join(links)
     fields['STARTS'] = '\n                '.join(
-        f'<option value="{key}">{n:02} {name} · {escape(CHAPTER_EN[key])}</option>'
-        for n, (key, name, *_) in enumerate(OUTLINE, 1))
+        f'<option value="{key}">{n:02} {name} · {escape(labels[key])}</option>'
+        for n, (key, name, *_) in enumerate(outline, 1))
     return fields
+
+
+def reading_list(groups):
+    """Keep source titles, reading prompts and corresponding slide numbers together."""
+    sections = []
+    links = set()
+    for group in groups:
+        items = []
+        for page, label, url, why in group['items']:
+            if not url.startswith('https://') or url in links or not why:
+                raise ValueError(f'Check reading {label}')
+            links.add(url)
+            source = (f'<a class="page-mark" href="{HANDOUT.format(2)}#page={page}"'
+                      f' aria-label="原讲义第 {page} 页">第 {page} 页</a>') if page else '<span class="page-mark">延伸</span>'
+            items.append(f'<li>{source}<div><a lang="en" href="{escape(url)}">{escape(label)}</a>'
+                         f'<p>{escape(why)}</p></div></li>')
+        sections.append(f'<details class="fold" id="{group["id"]}"><summary>{escape(group["title"])}'
+                        f'<small>{len(items)} 篇</small></summary><div><ol class="books">'
+                        + ''.join(items) + '</ol></div></details>')
+    return '\n        '.join(sections)
 
 
 def build_cs329z():
@@ -224,6 +266,7 @@ def build_cs329z():
     words, groups, mentions = {}, [], {}
     if (SRC / 'glossary.html').is_file():
         groups, words = read_terms()
+    replay = ''
     for key in sorted(companions):
         item = lessons[key]
         fields = dict(NUMBER=key, TITLE=escape(item['title']), EN=escape(item['en']),
@@ -232,7 +275,16 @@ def build_cs329z():
         if item['slides']:
             fields['PDF'] = HANDOUT.format(int(key))
         if key == '01':
-            fields.update(first_lecture_outline())
+            fields.update(lecture_outline(1, fields['FILM'], OUTLINE, CHAPTER_EN))
+        if key == '02':
+            fields.update(lecture_outline(2, fields['FILM'], BUILDERS, BUILDER_EN))
+            replay = fields['REPLAY']
+            for part in ('readings', 'questions'):
+                path = SRC / ('02-' + part + '.json')
+                if path.is_file():
+                    data = json.loads(path.read_text())
+                    fields[part.upper()] = (reading_list(data) if part == 'readings' else
+                                            json.dumps(data, ensure_ascii=False).replace('<', r'\u003c'))
         page = f'{key}.html'
         mentions[page] = render(page, ASSETS / page, fields, words)
         talk = f'{key}-talk.html'
@@ -244,7 +296,7 @@ def build_cs329z():
     if groups:
         render('glossary.html', ASSETS / 'glossary.html', glossary_fields(groups, words, mentions))
     render('island.html', DIST / 'island-cs329z.html',
-           dict(STATIONS=stations, CLASSES=classes, FIRST='cs329z/01.html', FILM=FILM), words)
+           dict(STATIONS=stations, CLASSES=classes, FIRST='cs329z/01.html', FILM=FILM, REPLAY=replay), words)
 
 
 if __name__ == '__main__':

@@ -91,3 +91,6 @@ button:hover {color:var(--red)}
   .entry {display:grid; grid-template-columns:32% 1fr}
   .entry p {grid-area:auto}
 }
+.bookmarks,.samples {display:flex; flex-wrap:wrap; align-items:center; gap:0 16px}
+.bookmarks a {display:inline-flex; min-height:44px; align-items:center}
+@media(max-width:420px) {.bookmarks {gap:10px}.bookmarks a {font-size:14px}}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>斯坦福岛 · 给开发者的语言模型 LLMs for Builders · 第二讲分享卡</title>
+  <link rel="stylesheet" href="../../dist/cs329z/coast.css">
+  <style>
+    @font-face {font-family:'Miko builders'; src:url(../../dist/cs329z/brush-02.woff2) format('woff2')}
+    :root {--brush:'Miko builders',var(--serif)}
+    body {width:1080px; height:1440px; background:var(--paper)}
+    .card {height:100%; display:flex; flex-direction:column}
+    .sky {height:447px; position:relative; overflow:hidden; flex:none}
+    .sky img {height:100%; width:100%; object-fit:cover; object-position:50% 77%}
+    .wave {height:47px; bottom:-3px}
+    .note {padding:14px 65px 0; flex:1; position:relative}
+    .edition {font-size:26px; gap:18px; letter-spacing:.1em}
+    .edition span {font-size:31px}
+    .edition b {margin-left:auto; letter-spacing:.015em; font:700 30px var(--serif); color:var(--teal)}
+    h1 {font:88px/1.2 var(--brush); letter-spacing:-.04em; margin:15px 0 0 -.06em}
+    .subtitle {font:italic 43px/1.19 var(--latin); color:var(--teal); margin:2px 0 10px}
+    .question {font:600 38px/1.55 var(--serif)}
+    .journey {display:flex; flex-wrap:nowrap; justify-content:space-between; align-items:center;
+      margin:19px -6px 0; color:var(--teal); text-align:center}
+    .journey div {width:218px; display:grid; justify-items:center}
+    .journey b {font:700 38px/1.4 var(--serif); margin-top:7px}
+    .journey .term-en {font:italic 29px/1.22 var(--latin); color:var(--teal); white-space:nowrap}
+    .journey small {color:var(--ink); font:32px/1.56 var(--sans); margin-top:4px}
+    .spot {width:143px}
+    .journey em {font:44px var(--latin); color:var(--red); margin-bottom:140px}
+    .ribbon {font-size:34px; font-weight:550; line-height:1.4; margin:21px auto 0; text-align:center;
+      border-radius:13px; background:#e9f1e7; padding:15px 8px}
+    .ribbon strong {color:var(--teal)}
+    .ribbon span {font:italic 34px var(--latin); margin:0 14px 0 4px; border-right:2px solid #739693; padding-right:19px}
+    .last {background:#f6ecd9; padding:24px 57px 24px 65px; display:flex; justify-content:space-between;
+      align-items:center; gap:25px; border-top:2px dashed #d8be97}
+    .last h2 {font:700 40px/1.6 var(--serif); color:var(--red)}
+    .last p {font:32px/1.5 var(--sans); margin:5px 0 8px}
+    .last small {font:26px/1.45 var(--sans); color:#52636b}
+    .last img {width:196px; height:196px; border-radius:10px; flex:none}
+  </style>
+</head>
+<body>
+  <article class="card">
+    <div class="sky">
+      <img src="../../dist/cs329z/pier.webp" width="1080" height="540" alt="Michi 和 Koko 在海边守着蓝票和一封信">
+      <svg class="wave" viewBox="0 0 1080 47" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 19 Q180 52 430 20 T830 20 Q960 42 1080 9V47H0Z"/>
+      </svg>
+    </div>
+    <div class="note">
+      <div class="edition"><span>STANFORD</span> CS 329Z <i></i> 第二讲 <b>Miko 学习群岛</b></div>
+      <h1>给开发者的语言模型</h1>
+      <p class="subtitle" lang="en">LLMs for Builders</p>
+      <p class="question">Michi 把蓝票递给 Koko。换个顺序，谁收票？</p>
+      <div class="journey">
+        <div><i class="spot spot-2"></i><b>位置</b><span class="term-en" lang="en">Position</span><small>排在第几格</small></div>
+        <em>→</em>
+        <div><i class="spot spot-1"></i><b>注意力</b><span class="term-en" lang="en">Attention</span><small>去哪找线索</small></div>
+        <em>→</em>
+        <div><i class="spot spot-4"></i><b>预填充</b><span class="term-en" lang="en">Prefill</span><small>一起读输入</small></div>
+        <em>→</em>
+        <div><i class="spot spot-3"></i><b>解码</b><span class="term-en" lang="en">Decode</span><small>接着往下写</small></div>
+      </div>
+      <p class="ribbon"><strong>推测解码 <span lang="en">Speculative Decoding</span></strong>先猜几格，一起核对。</p>
+    </div>
+    <div class="last">
+      <div>
+        <h2>要是草稿第一格就错了呢？</h2>
+        <p>跟 Koko 算一算，这回还省时间吗？</p>
+        <small>扫码读第二讲　·　附中英术语表 Glossary</small>
+      </div>
+      <img width="196" height="196" alt="扫码打开第二讲" src="qr-02.svg">
+    </div>
+  </article>
+</body>
+</html>

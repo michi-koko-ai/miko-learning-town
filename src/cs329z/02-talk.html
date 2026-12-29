@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#153f51">
+  <title>__TITLE__ · __EN__ · CS 329Z 第二讲分享 · Miko 学习群岛</title>
+  <meta name="description" content="用一张蓝色电影票，讲清位置、注意力和语言模型怎么读写。8 幕，5 道现场问题，附中英术语和讲述提示。">
+  <meta property="og:image" content="https://michi-koko-ai.github.io/miko-learning-town/cs329z/02-card.jpg">
+  <link rel="canonical" href="https://michi-koko-ai.github.io/miko-learning-town/cs329z/02-talk.html">
+  <link rel="icon" href="campus.webp">
+  <link rel="preload" as="font" href="brush-02.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="coast.css">
+  <link rel="stylesheet" href="talk.css">
+  <link rel="stylesheet" href="talk-02.css">
+  <script defer src="talk.js"></script>
+</head>
+<body>
+  <header class="talk-tools">
+    <a href="02.html#share">← 第二讲伴读</a>
+    <h1>斯坦福岛　/　五分钟分享</h1>
+    <button type="button" id="notes" aria-pressed="false">讲述提示</button>
+    <button type="button" id="print">打印</button>
+    <button type="button" id="full" hidden>全屏</button>
+  </header>
+  <main id="screen">
+    <article id="s1" aria-labelledby="topic">
+      <div class="scene title-scene">
+        <img width="1774" height="887" class="backdrop" src="pier.webp" alt="海边的露天银幕前，Michi 和 Koko 守着一张蓝票和一封信。">
+        <div class="lines">
+          <div class="issue">STANFORD　CS 329Z　/　02</div>
+          <h2 id="topic">给开发者的<br>语言模型</h2>
+          <p class="talk-en" lang="en">__EN__</p>
+          <p>两只猫，一张票。<br>信的下一格该写什么？</p>
+          <small>Miko 学习群岛 · 第二讲伴读</small>
+        </div>
+      </div>
+      <aside>先说任务。Michi 查到了电影的新地点，Koko 要起草通知。今天我们看看[[label:llm]]怎样读进一句话，给下一格打分。岛上的故事和小数字用来演示原理。<a href="02.html#intro">从第一格读起 ↗</a>　<a href="__FILM__">第二讲原课 ↗</a></aside>
+    </article>
+
+    <article id="s2" aria-labelledby="ticket">
+      <div class="scene pair exchange">
+        <div class="lines">
+          <a class="label" href="02.html#position">[[label:position]]</a>
+          <h2 id="ticket">谁拿到了蓝票？</h2>
+          <div class="swap-lines">
+            <p><b>Michi</b> 把蓝票递给 <strong>Koko</strong>。</p>
+            <p><strong>Koko</strong> 把蓝票递给 <b>Michi</b>。</p>
+          </div>
+          <p>把两句话都剪成五张纸片，<br>打乱了，还能分清吗？</p>
+          <div class="pause">
+            <button class="turn" type="button" aria-controls="answer2">把纸片放回原位</button>
+            <p class="answer" id="answer2">纸片一样，座号不同。谁排在「递给」后面，谁就收到了票。</p>
+          </div>
+        </div>
+        <img width="1536" height="1024" class="painting" src="ticket.webp" alt="三花猫 Michi 把蓝票递给了深色长毛猫 Koko。">
+      </div>
+      <aside>请两个人交换写着名字的纸片。我们把每小片叫作[[label:token]]，这里为了演示切成五格。模型可以在一串表示内容的数字上加进座号信息，也可以在匹配时用旋转来表示距离。<a href="02.html#pieces">试两种切法 ↗</a>　<a href="__PDF__#page=30">讲义第 30 页 ↗</a></aside>
+    </article>
+
+    <article id="s3" aria-labelledby="heads">
+      <div class="scene board two-eyes">
+        <div>
+          <a class="label" href="02.html#multihead">[[label:multihead]]</a>
+          <h2 id="heads">读到 Koko 时，向哪一格找线索？</h2>
+        </div>
+        <div class="diagram">
+          <div class="lens-one">甲找递票人 <span lang="en">Head A</span>　<b>82.8%</b> 给 Michi</div>
+          <svg viewBox="0 0 500 42" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M450 42C450 6 50 39 50 4"/><circle cx="50" cy="4" r="4"/>
+          </svg>
+          <div class="row-words"><b>Michi</b><b>把</b><b>蓝票</b><b>递给</b><b>Koko</b></div>
+          <svg viewBox="0 0 500 42" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M450 0C450 25 250 9 250 38"/><circle cx="250" cy="38" r="4"/>
+          </svg>
+          <div class="lens-two">乙找票 <span lang="en">Head B</span>　<b>80.9%</b> 给蓝票</div>
+        </div>
+        <div class="pause">
+          <p>把蓝票换成红票，乙还要换一条路吗？</p>
+          <button class="turn" type="button" aria-controls="answer3">看看第三格</button>
+          <p class="answer" id="answer3">还去第三格找票。这回取回来的是红色。两个头各自分配份额，再合起来用。</p>
+        </div>
+        <small><a href="02.html#lenses">动手换票色 ↗</a>　只画每个头最粗的一条线，数字来自岛上的五格实验。</small>
+      </div>
+      <aside>把[[label:attention]]想成去取纸袋。[[label:query]]像寻物条，[[label:key]]像袋上的标签，[[label:value]]才是袋里的东西。一个[[label:head]]独立决定从每个袋子里拿多少。甲、乙的分工是教学设定，真模型自己学习。<a href="02.html#math">逐格验算 ↗</a>　<a href="https://arxiv.org/pdf/1706.03762#page=4">论文第 3.2 节 ↗</a></aside>
+    </article>
+
+    <article id="s4" aria-labelledby="first">
+      <div class="scene board typing">
+        <div>
+          <a class="label" href="02.html#inference">[[label:inference]]</a>
+          <h2 id="first">为什么读能一起读，写要一格格写？</h2>
+        </div>
+        <div class="type-row">
+          <h3>[[label:prefill]]</h3>
+          <div class="tiles"><b>A17</b><b>今晚</b><b>七点</b><b>在</b><i>→</i><strong>海边</strong></div>
+          <p>四格输入都已知，同一层可以一起算。从最后一格的分数选出「海边」。</p>
+        </div>
+        <div class="type-row">
+          <h3>[[label:decode]]</h3>
+          <div class="tiles"><span>前四格的记录</span><b>海边</b><i>→</i><strong>放映场</strong></div>
+          <p>「海边」刚刚才选出来。把它送回去，才能接着选「放映场」。</p>
+        </div>
+        <small><a href="02.html#prefill">跟打字机走四步 ↗</a>　一起算的时候，每格仍然只能读自己和左边。</small>
+      </div>
+      <aside>把手搭在「海边」上。第一轮处理的是已有的四格。从最后一个位置的预测选出「海边」，此时它还没有作为输入算过。揭开手，把它作为下一轮的输入。这个例子假定我们已经核对了场次。<a href="__FILM__?t=3162">原课 52:42 ↗</a></aside>
+    </article>
+
+    <article id="s5" aria-labelledby="reuse">
+      <div class="scene board ledger">
+        <div>
+          <a class="label" href="02.html#prefill">[[label:kv-cache]]</a>
+          <h2 id="reuse">写四格，要把旧纸片重读几遍？</h2>
+          <p>四格输入，接着写「海边 / 放映场 / 见 / 。」。</p>
+        </div>
+        <div class="sums">
+          <div><b>每次从头算</b><p>4 ＋ 5 ＋ 6 ＋ 7</p><strong>22 格</strong></div>
+          <div><b>把旧记录留下</b><p>4 ＋ 1 ＋ 1 ＋ 1</p><strong>7 格</strong></div>
+        </div>
+        <div class="pause">
+          <p>只新算了 7 格，就一定能快三倍吗？</p>
+          <button class="turn" type="button" aria-controls="answer5">看看还要做什么</button>
+          <p class="answer" id="answer5">旧格的键和值省下了重算，可每次还要读它们。记录越多，占的地方越大。</p>
+        </div>
+        <small><a href="02.html#waiting">试着改等待时间 ↗</a>　格数只统计新计算键和值的位置，句号选出后就停。</small>
+      </div>
+      <aside>请大家数四轮。第一轮读四格输入。第二轮只新算「海边」，后面两轮分别新算「放映场」和「见」。[[label:key]]是标签，[[label:value]]是内容，留下两者就能再查。还得花时间读取它们、处理新格子。<a href="02.html#prefill">把缓存关掉再试 ↗</a></aside>
+    </article>
+
+    <article id="s6" aria-labelledby="proof">
+      <div class="scene pair evidence proof">
+        <img width="1536" height="1024" class="painting" src="reel.webp" alt="Michi 起草，Koko 在第三张钟楼图前停了下来。">
+        <div class="lines">
+          <a class="label" href="02.html#speculative">[[label:speculative]]</a>
+          <h2 id="proof">能多写几格再核对吗？</h2>
+          <p>Michi 先猜「今晚」后面的三格。<br>Koko 一起检查这份草稿。</p>
+          <div class="guess"><b>七点</b><b>在</b><del>钟楼</del></div>
+          <p>前两格猜对了，第三格要改。<br>这一轮能定下几格？</p>
+          <div class="pause">
+            <button type="button" class="turn" aria-controls="answer6">揭开第三格</button>
+            <p class="answer" id="answer6">三格。收下「七点 / 在」，改成「海边」。后面要沿着新地点继续写。</p>
+          </div>
+        </div>
+      </div>
+      <aside>用[[label:greedy]]讲一轮。[[label:draft-model]]先试写，[[label:target-model]]可以同时给出每个位置的判断。若第一格就错，只定下一格，起草反而可能更慢。随机抽样还要按两边的概率接受或补抽。<a href="02.html#speculative">换一份草稿 ↗</a>　<a href="02.html#bench-results">看论文计时 ↗</a></aside>
+    </article>
+
+    <article id="s7" aria-labelledby="check">
+      <div class="scene board letter">
+        <div>
+          <a class="label" href="02.html#context">[[label:context-engineering]]</a>
+          <h2 id="check">「今晚七点，钟楼厅见。」能发吗？</h2>
+        </div>
+        <div class="clippings">
+          <div><b>持票人</b><p>蓝票 A17<br>今晚 19:00</p></div>
+          <div><b>当日场次表</b><p>A17 改到海边<br>B08 仍在钟楼</p></div>
+          <div><b>委托原话</b><p>先给我看。<br>等我确认再发。</p></div>
+        </div>
+        <div class="pause">
+          <p>「钟楼厅」符合表格要求。你还会检查哪两件事？</p>
+          <button class="turn" type="button" aria-controls="answer7">把三张纸条放在一起</button>
+          <p class="answer" id="answer7">核对票号和新地点，再查发送权限。把草稿改成「海边放映场」，交给用户确认。</p>
+        </div>
+        <small><a href="02.html#pack">从六张纸条中挑三张 ↗</a>　<a href="02.html#constraints">试试格式、证据和权限三道检查 ↗</a></small>
+      </div>
+      <aside>把中间那张拿走。哪怕模型每次都给出同一个地点，也不代表它有了今天的场次表。再把第三张拿走。查不到同意发送的记录，程序仍应停下。<a href="01.html#run/agent/moved/6">回第一讲查换场公告 ↗</a></aside>
+    </article>
+
+    <article id="s8" aria-labelledby="close">
+      <div class="scene night">
+        <img width="1774" height="887" class="backdrop" src="evening.webp" alt="电影在海边开场了。两只猫坐在一起看银幕。">
+        <div class="lines">
+          <h2 id="close">明天，换你来写。</h2>
+          <a class="last-word" href="glossary.html#context">[[label:context]]</a>
+          <p>朋友只说「还是老地方」。<br>你会先找哪一张纸条？</p>
+          <a class="qr" href="02.html" aria-label="打开第二讲互动伴读">__QR__</a>
+          <small>扫码读第二讲 · 附中英术语表</small>
+        </div>
+      </div>
+      <aside>请听众先给出一个可以核对的票号、日期或预约。想象新场次表藏在上千页资料里，如何把要用的那一页找出来？这就是下一讲的问题。<a href="02.html#review">打开自测 ↗</a>　<a href="02.html#sources">原课和论文 ↗</a>　<a href="glossary.html">中英术语表 Glossary ↗</a></aside>
+    </article>
+  </main>
+  <nav id="controls" aria-label="放映控制">
+    <button type="button" id="prev">← 上一幕</button>
+    <span id="count" aria-live="polite"></span>
+    <div class="reel" aria-label="选择一幕"></div>
+    <button type="button" id="next">下一幕 →</button>
+  </nav>
+</body>
+</html>

@@ -3,7 +3,8 @@
 (() => {
   'use strict';
   const $ = selector => document.querySelector(selector);
-  const bank = [
+  const questions = $('#questions');
+  const bank = questions ? JSON.parse(questions.textContent) : [
     {
       name:'课程设计 · Course Design', target:'intro', cat:3,
       prompt:'想知道助手真的会核对地点，哪组测试最有说服力？',

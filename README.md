@@ -8,13 +8,19 @@
 
 ## 斯坦福岛 · Stanford CS 329Z
 
-[沿五站课表登岛](https://michi-koko-ai.github.io/miko-learning-town/island-cs329z.html)　·　[第一讲《什么是智能体系统？ What Are Agentic Systems?》](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html)　·　[中英术语表（Glossary）](https://michi-koko-ai.github.io/miko-learning-town/cs329z/glossary.html)　·　[五分钟投屏分享](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-talk.html)　·　[八页 PDF](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-talk.pdf)　·　[保存明信片](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-card.jpg)
+[沿五站课表登岛](https://michi-koko-ai.github.io/miko-learning-town/island-cs329z.html)　·　[中英术语表（Glossary）](https://michi-koko-ai.github.io/miko-learning-town/cs329z/glossary.html)
+
+**第二讲**　[给开发者的语言模型 LLMs for Builders](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02.html)　·　[五分钟投屏分享](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02-talk.html)　·　[八页 PDF](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02-talk.pdf)　·　[保存明信片](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02-card.jpg)
+
+把「Michi 把蓝票递给 Koko」里的两个名字对调，票就换了主人。打开[两个注意力头的连线图](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02.html#lenses)，把第五格换成第三格，再把蓝票换成红票。线的粗细和带回来的东西，哪一样变了？接着[看打字机怎样读写](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02.html#prefill)，试试[提早猜三格能不能省时间](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02.html#speculative)，最后从[六张纸条里挑三张](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02.html#pack)。还有[十道自测](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02.html#review)和[按讲义页码整理的论文与资料](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02.html#sources)。
+
+**第一讲**　[什么是智能体系统？ What Are Agentic Systems?](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html)　·　[五分钟投屏分享](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-talk.html)　·　[八页 PDF](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-talk.pdf)　·　[保存明信片](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-card.jpg)
 
 Michi 的旧请柬和 Koko 刚刚得到的消息对不上。试试[公告改变计划的这一步](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#run/agent/moved/6)，再切到分支工作流（Branching Workflow），看看两条路径一样时，怎样判断谁在做决定。听完原课可以直达[论文图表](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#scores)、[成功率曲线](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#reliability)和[七道自测](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#review)。
 
 把「19:00」写成「晚上七点」，助手还会找到同一场电影吗？用[同一张票做三种测试](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#checks)，区分一致性（Consistency）、鲁棒性（Robustness）和可预期的失败模式（Predictable Failure Modes）。点正文里的中英术语就能看解释，也可以搜英文、中文或缩写，直接打开[鲁棒性（Robustness）](https://michi-koko-ai.github.io/miko-learning-town/cs329z/glossary.html#robustness)这样的单个词条。点「复制中英释义」，就能带走中英文名称、释义和词条链接。
 
-这是斯坦福大学（Stanford University）2026 秋季《AI 智能体工程（Engineering AI Agents）》的独立中文伴读。环岛课表含 19 讲的官方材料入口。目前第一讲有完整的互动内容。参见[阅读地图与制作说明](docs/islands/cs329z.md)。后续课程、展稿和分享卡遵循[中英术语规范](docs/islands/cs329z.md#中英术语规范)。
+这是斯坦福大学（Stanford University）2026 秋季《AI 智能体工程（Engineering AI Agents）》的独立中文伴读。环岛课表含 19 讲的官方材料入口。第一讲和第二讲已有完整的互动伴读。参见[阅读地图与制作说明](docs/islands/cs329z.md)。后续课程、展稿和分享卡遵循[中英术语规范](docs/islands/cs329z.md#中英术语规范)。
 
 ## 按问题找学习航线
 
@@ -71,9 +77,11 @@ npm run test:all
 npm run workbook
 npm run cs329z:card
 npm run cs329z:pdf
+npm run cs329z:card -- 02
+npm run cs329z:pdf -- 02
 ```
 
-已有 Chromium 时可设 `CHROMIUM_PATH` 指向其可执行文件，跳过浏览器下载。测试使用临时本机端口。两个 `cs329z` 命令分别从可编辑版式导出明信片和八页讲稿，成品放在 `dist/cs329z/`。安装可选的 Python 包 `nbformat` 后会同时检查练习本结构。PDF 导出建议使用 Noto Sans CJK SC 和 Noto Serif CJK SC，导出脚本会先检查 100 页的文字与画图区。默认输出 `output/pdf/Miko-Agent-Workbook.pdf`。
+已有 Chromium 时可设 `CHROMIUM_PATH` 指向其可执行文件，跳过浏览器下载。测试使用临时本机端口。`cs329z:card` 和 `cs329z:pdf` 分别从可编辑版式导出明信片和八页讲稿。默认导出第一讲，加 `-- 02` 导出第二讲，成品放在 `dist/cs329z/`。安装可选的 Python 包 `nbformat` 后会同时检查练习本结构。PDF 导出建议使用 Noto Sans CJK SC 和 Noto Serif CJK SC，导出脚本会先检查 100 页的文字与画图区。默认输出 `output/pdf/Miko-Agent-Workbook.pdf`。
 
 `npm run test:legacy` 保留了旧版单文件海图的回归检查，生成的 `Miko-Islands.html` 只包含当时的体验子集。要看本次完整课程，请按上文启动 `dist/`。
 

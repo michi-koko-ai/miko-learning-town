@@ -262,5 +262,149 @@
       {"id": "correctness", "zh": "正确性", "en": "Correctness", "meaning": "结果是否满足预先定义的要求。与参考答案相同、给出可靠依据和遵守权限可以分别检查。"},
       {"id": "tsne", "zh": "t 分布随机邻域嵌入", "en": "t-Distributed Stochastic Neighbor Embedding", "abbr": "t-SNE", "meaning": "一种把高维数据投影到低维图中的方法。这里引用它的交互式教学设计，示范怎样只改变一个条件再观察。"}
     ]
+  },
+  {
+    "id": "prediction",
+    "zh": "预测与采样",
+    "en": "Prediction & Sampling",
+    "link": "02.html#intro",
+    "terms": [
+      {"id": "tokenizer", "zh": "分词器", "en": "Tokenizer", "meaning": "按一套规则把文字切成小块，给每块一个编号。换一本词表，「蓝票」可能占一格，也可能占好几格。", "aliases": ["分词", "Tokenization"]},
+      {"id": "vocabulary", "zh": "词表", "en": "Vocabulary", "meaning": "这台模型能直接读写的所有词元及其编号。能拼出一个新词，不代表它在词表里独占一格。"},
+      {"id": "autoregression", "zh": "自回归生成", "en": "Autoregressive Generation", "meaning": "先接一格，把接出来的也算进前文，再接下一格。「在」后面写了「海边」，下一次就能看见「在海边」。", "aliases": ["自回归", "Autoregression"]},
+      {"id": "conditional", "zh": "条件概率", "en": "Conditional Probability", "meaning": "已知一条线索后，某件事有多大可能发生。看到「今晚在」和看到「海边放映场」时，接上「见」的机会可以不同。"},
+      {"id": "generative", "zh": "生成式模型", "en": "Generative Model", "meaning": "学习数据可能怎样出现。语言模型可以按学到的概率一格格写出一段新话。"},
+      {"id": "discriminative", "zh": "判别式模型", "en": "Discriminative Model", "meaning": "给定输入，判断它属于哪一类。例如只判断一封信是邀请还是取消通知。"},
+      {"id": "logits", "zh": "原始分数", "en": "Logits", "meaning": "模型给候选词元打的分，可以是负数，还没换算成概率。分数相差多少比数值本身更重要。", "aliases": ["logit", "对数几率"]},
+      {"id": "softmax", "zh": "归一化指数函数", "en": "Softmax", "meaning": "把每个分数先取指数，再除以这些指数的总和。得分高的份额大，所有份额加起来是 1。", "aliases": ["软最大值"]},
+      {"id": "temperature", "zh": "温度", "en": "Temperature", "abbr": "T", "meaning": "抽签前用它去除原始分数。正温度越低，分数差距越明显。温度不能给模型补上缺少的事实。"},
+      {"id": "greedy", "zh": "贪心解码", "en": "Greedy Decoding", "meaning": "每次只拿当前分数最高的词元。省去抽签，但第一格最可能的选择未必能接出概率最高的一整句。", "aliases": ["贪婪解码", "Greedy Search"]},
+      {"id": "top-k", "zh": "前 k 项采样", "en": "Top-k Sampling", "meaning": "把候选按概率排队，只给前 k 名抽签机会。保留下来的候选重新分完全部概率。", "aliases": ["topk"]},
+      {"id": "top-p", "zh": "核采样", "en": "Nucleus Sampling", "abbr": "Top-p", "meaning": "从最有可能的候选开始加，第一次达到或超过指定概率 p 就停。留下的个数随分布而变。", "aliases": ["topp"]},
+      {"id": "beam", "zh": "束搜索", "en": "Beam Search", "meaning": "同时留几条写到一半的句子。各自再接一格，比较整条路径的得分，再筛到原来的条数。", "aliases": ["集束搜索"]}
+    ]
+  },
+  {
+    "id": "attention",
+    "zh": "位置与注意力",
+    "en": "Position & Attention",
+    "link": "02.html#attention",
+    "terms": [
+      {"id": "transformer", "zh": "变换器", "en": "Transformer", "meaning": "用注意力让不同位置交换信息，再让每个位置加工自己的结果。许多层接起来，可以从前文预测下一格。", "aliases": ["Transformer架构"]},
+      {"id": "decoder-only", "zh": "仅解码器架构", "en": "Decoder-only Transformer", "meaning": "一类从左往右续写的变换器。每个位置可以利用自己和左边的内容来预测下一格。", "aliases": ["仅解码器", "纯解码器"]},
+      {"id": "vector", "zh": "向量", "en": "Vector", "meaning": "按固定顺序排好的一串数。例如用两格数分别记猫和票的线索，交换两格会改变含义。"},
+      {"id": "position", "zh": "位置", "en": "Position", "meaning": "一个词元在队伍里的座次。这里为了好数从 1 开始排，程序也常从 0 开始。Michi 可以站在第一格，也可以站在第五格。", "aliases": ["位置索引"]},
+      {"id": "positional", "zh": "位置编码", "en": "Positional Encoding", "meaning": "给模型提供次序或距离的办法。可以把座号对应的一串数加进词向量，也可以让查询和键随位置旋转。", "aliases": ["位置嵌入", "Positional Embedding"]},
+      {"id": "rope", "zh": "旋转位置编码", "en": "Rotary Position Embedding", "abbr": "RoPE", "meaning": "把查询和键里的数两两配对，按位置转动。两支指针一起转同样的角度，夹角不变，这样就能利用相对距离。", "aliases": ["旋转位置嵌入"]},
+      {"id": "attention", "zh": "注意力", "en": "Attention", "meaning": "让当前位置从能看到的各格取回不同比例的信息。每格占多少，由查询和键的匹配分数决定。", "aliases": ["注意力机制"]},
+      {"id": "self-attention", "zh": "自注意力", "en": "Self-Attention", "meaning": "查询、键和值都来自同一段输入。比如一句话里最后的名字，可以从前面的「蓝票」读到信息。", "aliases": ["自注意力机制"]},
+      {"id": "causal-mask", "zh": "因果遮罩", "en": "Causal Mask", "meaning": "为每个位置遮住右边还没发生的内容。训练时就算整句话摆在桌上，预测下一格也不能先看到答案。", "aliases": ["因果掩码", "因果掩蔽", "Causal Attention Mask"]},
+      {"id": "query", "zh": "查询", "en": "Query", "abbr": "Q", "meaning": "当前位置用来找线索的一串数。拿它和能看到的各个键比一比，就知道每格该读多少。", "aliases": ["查询向量"]},
+      {"id": "key", "zh": "键", "en": "Key", "abbr": "K", "meaning": "每个位置拿来和查询比对的一串数，像纸袋外的标签。", "aliases": ["键向量"]},
+      {"id": "value", "zh": "值", "en": "Value", "abbr": "V", "meaning": "每个位置实际贡献的内容，像纸袋里装的纸条。乘上各自的份额再相加，就得到这个头读出的结果。", "aliases": ["值向量"]},
+      {"id": "dot-product", "zh": "点积", "en": "Dot Product", "meaning": "两串同样长的数，对应位置相乘，再把乘积加起来。例如 [1, 2] 和 [3, 4] 得到 1×3＋2×4＝11。", "aliases": ["内积"]},
+      {"id": "attn-weight", "zh": "注意力权重", "en": "Attention Weight", "meaning": "当前这次读取时，每一格分到的份额。换一个查询，份额就可能变。训练学到的投影参数在这次读取中保持不变。", "aliases": ["注意力分数"]},
+      {"id": "head", "zh": "注意力头", "en": "Attention Head", "meaning": "注意力层里一条独立计算的通道。它从各格取信息，输出一串数。真实的头可以同时用到许多线索。", "aliases": ["head", "头", "单头注意力", "Single-Head Attention"]},
+      {"id": "multihead", "zh": "多头注意力", "en": "Multi-Head Attention", "meaning": "让几组注意力并行读同一段内容。把每个头的结果并排接起来，再用学到的参数混合。", "aliases": ["multihead", "MHA", "多头自注意力"]},
+      {"id": "projection", "zh": "线性投影", "en": "Linear Projection", "meaning": "用一张学到的数字表，按不同配方混合原来那串数。不同配方可以从同一格得到查询、键和值。", "aliases": ["投影矩阵"]},
+      {"id": "concat", "zh": "拼接", "en": "Concatenation", "meaning": "按顺序把几段结果排在一起。[2, 1] 和 [5] 拼起来是 [2, 1, 5]，各头的信息暂时各占自己的格子。", "aliases": ["Concat"]},
+      {"id": "layer-norm", "zh": "层归一化", "en": "Layer Normalization", "meaning": "在同一个位置里调整一串数的中心和尺度，让后面的计算更稳定。", "aliases": ["LayerNorm"]},
+      {"id": "residual", "zh": "残差连接", "en": "Residual Connection", "meaning": "把原来那串数直接加到这一小步算出的改动上，让信息可以沿着原路往后传。", "aliases": ["跳跃连接"]},
+      {"id": "ffn", "zh": "前馈网络", "en": "Feed-Forward Network", "abbr": "FFN", "meaning": "让每个位置用同一套规则分别加工自己的数字。注意力负责跨位置取信息，这一步在各格内部运算。"},
+      {"id": "lm-head", "zh": "语言模型输出头", "en": "Language Modeling Head", "meaning": "最后把一个位置的一串数换成词表里每个候选的分数，让系统能选下一格。和注意力层里负责读信息的头用途不同。", "aliases": ["LM Head", "输出头"]}
+    ]
+  },
+  {
+    "id": "long-text",
+    "zh": "长文本与记忆",
+    "en": "Long Context",
+    "link": "02.html#length",
+    "terms": [
+      {"id": "ngram", "zh": "连续词组模型", "en": "N-gram Language Model", "meaning": "只看紧挨着的前几块文字，按见过的次数估计下一块。比如只记得「七点在」，更早的票号就派不上用场了。", "aliases": ["N 元语言模型", "N-gram", "n元语法"]},
+      {"id": "rnn", "zh": "循环神经网络", "en": "Recurrent Neural Network", "abbr": "RNN", "meaning": "读一格，就把这一格和上次的记录混合成一份新记录，再往下传。像接力传话，后一个人要等前一个人。"},
+      {"id": "lstm", "zh": "长短期记忆网络", "en": "Long Short-Term Memory", "abbr": "LSTM", "meaning": "一类带有记忆状态的循环网络。常见版本学会控制保留哪些旧信息、写入哪些新信息、每次读出多少。"},
+      {"id": "recurrence", "zh": "循环计算", "en": "Recurrence", "meaning": "读完一格，把更新后的记录交给下一格。后一格要等前一格算好才能接手。", "aliases": ["递归连接", "循环神经网络", "RNN"]},
+      {"id": "full-attention", "zh": "全注意力", "en": "Full Attention", "meaning": "在允许的范围里逐对比较位置。对因果模型来说，最后一格可以直接看前面所有格和自己。", "aliases": ["全局注意力", "Full Softmax Attention", "Global Attention"]},
+      {"id": "linear-attention", "zh": "线性注意力", "en": "Linear Attention", "meaning": "一类能把过去的键和值合并成固定大小记录的方法。固定向量尺寸时，处理整段的计算量可以跟长度成正比。", "aliases": ["线性自注意力"]},
+      {"id": "hybrid", "zh": "混合注意力", "en": "Hybrid Attention", "meaning": "让一部分层维护压缩记录，另一部分层保留逐格查找的能力。需要多少资源取决于实际组合。", "aliases": ["混合架构"]},
+      {"id": "effective-length", "zh": "有效上下文长度", "en": "Effective Context Length", "meaning": "按特定任务和及格线测得，模型还能可靠使用多长的材料。换试题或标准，这个长度也会变化。"}
+    ]
+  },
+  {
+    "id": "learn",
+    "zh": "训练信号",
+    "en": "Training Signals",
+    "link": "02.html#training",
+    "terms": [
+      {"id": "loss", "zh": "损失", "en": "Loss", "meaning": "训练时用来衡量预测离目标有多远的一个数。这里把正确下一格的概率看得越低，损失越大。"},
+      {"id": "cross-entropy", "zh": "交叉熵损失", "en": "Cross-Entropy Loss", "meaning": "给定唯一正确的下一格时，取模型给这格概率的负对数。算整段时通常再对要学习的各格取平均。", "aliases": ["交叉熵"]},
+      {"id": "midtraining", "zh": "中期训练", "en": "Midtraining", "meaning": "在通用预训练和专门调教之间，改变练习材料的配比，例如增加长文章和代码。各团队的分法可能不同。", "aliases": ["中训练", "Mid-training"]},
+      {"id": "posttraining", "zh": "后训练", "en": "Post-training", "meaning": "在已有基础上，用示范、偏好或可检查的结果，继续训练模型按要求做事。", "aliases": ["后期训练", "Posttraining"]},
+      {"id": "sft", "zh": "监督微调", "en": "Supervised Fine-Tuning", "abbr": "SFT", "meaning": "给模型看成对的请求和理想回答，让它练习怎样作答。比如通知里要带上票号，还要先请人确认。", "aliases": ["指令微调", "Instruction Fine-Tuning"]},
+      {"id": "rlhf", "zh": "基于人类反馈的强化学习", "en": "Reinforcement Learning from Human Feedback", "abbr": "RLHF", "meaning": "用人对回答的评价或比较形成奖励信号，再让模型学着提高奖励。喜欢一封信的文风和核对过地址是两件事。", "aliases": ["人类反馈强化学习"]},
+      {"id": "rlvr", "zh": "可验证奖励强化学习", "en": "Reinforcement Learning with Verifiable Rewards", "abbr": "RLVR", "meaning": "用能自动核对的结果给奖励。例如检查程序有没有通过测试。漏掉的检查项也可能被模型钻空子。", "aliases": ["基于可验证奖励的强化学习"]},
+      {"id": "verifier", "zh": "验证器", "en": "Verifier", "meaning": "按规则或外部证据检查一个候选答案。只核对票号的程序发现不了地址写错。", "aliases": ["校验器"]}
+    ]
+  },
+  {
+    "id": "serving",
+    "zh": "读入与生成",
+    "en": "Prefill & Decode",
+    "link": "02.html#inference",
+    "terms": [
+      {"id": "prefill", "zh": "预填充", "en": "Prefill", "meaning": "把已经知道的输入送进模型。各格可以在同一层并行计算，通常顺便存下键和值。最后一格的输出就能用来挑第一个新词元。", "aliases": ["预填充阶段", "预处理", "Pre-fill"]},
+      {"id": "decode", "zh": "解码", "en": "Decode", "meaning": "在生成阶段，把刚写出的词元送回模型，得到下一个词元的分数。广义的解码还包括怎样从分数中选词。", "aliases": ["Decoding", "解码阶段"]},
+      {"id": "gqa", "zh": "分组查询注意力", "en": "Grouped-Query Attention", "abbr": "GQA", "meaning": "把查询头分组。同组的头共用一套键和值，每个头仍能提出不同查询、分配不同份额。这样要存的键和值就少了。"},
+      {"id": "kv-cache", "zh": "键值缓存", "en": "Key-Value Cache", "abbr": "KV Cache", "meaning": "保留各层已经算过的键和值。下次只给新格算新的键和值，仍要读取旧记录。段落越长，普通全注意力要存的内容越多。", "aliases": ["KV缓存", "KVCache", "K V Cache"]},
+      {"id": "forward", "zh": "前向计算", "en": "Forward Pass", "meaning": "把输入从模型第一层算到最后一层，得到分数等结果。一次前向计算可以同时处理多个已知位置。", "aliases": ["前向传播", "前向传递"]},
+      {"id": "gpu", "zh": "图形处理器", "en": "Graphics Processing Unit", "abbr": "GPU", "meaning": "能同时做很多相似运算的芯片，好比一排能一起开工的算盘。", "aliases": ["显卡"]},
+      {"id": "compute-bound", "zh": "计算受限", "en": "Compute-Bound", "meaning": "所需的数拿到了，运算还没做完。增加每秒能做的计算量可能更有用。", "aliases": ["算力瓶颈"]},
+      {"id": "memory-bound", "zh": "内存带宽受限", "en": "Memory-Bandwidth-Bound", "meaning": "运算单元要等数据送来。每秒能搬多少数据会限制速度。", "aliases": ["显存带宽受限", "Memory-bound", "带宽瓶颈"]},
+      {"id": "roofline", "zh": "屋顶线模型", "en": "Roofline Model", "meaning": "比较两道上限。芯片每秒能做多少运算，以及每秒搬来的数据够做多少运算。较低的一道限制可达到的速度。", "aliases": ["Roofline Performance Model"]},
+      {"id": "ttft", "zh": "首词元延迟", "en": "Time to First Token", "abbr": "TTFT", "meaning": "从发出请求到收到第一个输出词元所等的时间。排队、网络和处理输入都可能算在内。", "aliases": ["首字延迟", "首token延迟"]},
+      {"id": "tpot", "zh": "每输出词元耗时", "en": "Time per Output Token", "abbr": "TPOT", "meaning": "这里把首个词元之后的等待时间，除以后续词元的个数。四格输出之间有三个间隔。", "aliases": ["每词元耗时"]},
+      {"id": "prefix-cache", "zh": "前缀缓存", "en": "Prefix Caching", "meaning": "在兼容的模型和请求设置下，复用开头完全相同的一段计算。中间改了一个词，通常只能沿用它前面的部分。", "aliases": ["前缀复用"]}
+    ]
+  },
+  {
+    "id": "speculation",
+    "zh": "草稿与核对",
+    "en": "Draft & Verify",
+    "link": "02.html#draft",
+    "terms": [
+      {"id": "speculative", "zh": "推测解码", "en": "Speculative Decoding", "meaning": "让便宜的起草过程先猜几格，再让目标模型一起核对。连续猜中得够多，节省的时间才可能抵过起草和核对的开销。", "aliases": ["Speculative Decode", "投机解码", "猜测解码", "推测式解码"]},
+      {"id": "draft-model", "zh": "草稿模型", "en": "Draft Model", "meaning": "先快速试写几格的模型。越便宜、与目标模型的预测越合拍，越有机会节省时间。", "aliases": ["小模型", "起草模型"]},
+      {"id": "target-model", "zh": "目标模型", "en": "Target Model", "meaning": "决定采用哪些候选的模型。它可以同时检查给出的多格草稿。能复现它的选择，不代表这些选择符合事实。", "aliases": ["大模型"]},
+      {"id": "spec-sampling", "zh": "推测采样", "en": "Speculative Sampling", "meaning": "带随机性时，按目标和草稿的概率决定是否接受。拒绝后从校正过的分布补一个词，目的是保留目标分布。", "aliases": ["投机采样"]},
+      {"id": "test-time", "zh": "推理时扩展", "en": "Test-Time Scaling", "meaning": "回答这一题时多用计算，例如多写几步或多试几次再核验。收益取决于题目和筛选方法。", "aliases": ["Inference Time Scaling", "测试时扩展", "推理时计算"]},
+      {"id": "repeat-sampling", "zh": "重复采样", "en": "Repeated Sampling", "meaning": "同一道题生成多个候选，再用验证器或投票选择。候选里有正确答案，和最后能选出它，需要分别统计。"}
+    ]
+  },
+  {
+    "id": "outputs",
+    "zh": "结构化输出",
+    "en": "Structured Output",
+    "link": "02.html#format",
+    "terms": [
+      {"id": "structured", "zh": "结构化输入输出", "en": "Structured Input and Output", "abbr": "Structured I/O", "meaning": "事先约定程序要提供和收回哪些字段，方便两边读懂彼此。例如返回票号、地点和要做的动作。", "aliases": ["结构化输出", "Structured Outputs"]},
+      {"id": "json", "zh": "JSON 数据格式", "en": "JavaScript Object Notation", "abbr": "JSON", "meaning": "用带引号的字段名和对应的值来装信息。程序可以直接取出地点，不用从一段客套话里猜。"},
+      {"id": "constrained", "zh": "约束解码", "en": "Constrained Decoding", "meaning": "每写一格前，排除所有会让结果不符合规则的候选。能约束格式和允许的取值，仍需另查事实与权限。", "aliases": ["受限解码"]},
+      {"id": "fsm", "zh": "有限状态机", "en": "Finite State Machine", "abbr": "FSM", "meaning": "把当前进度记成有限个状态，规定各状态能走到哪里。例如填完地点只能接逗号，再填动作。", "aliases": ["有限状态自动机"]},
+      {"id": "signature", "zh": "签名", "en": "Signature", "meaning": "这里表示一项任务的输入和输出约定。例如给一句话，要求返回地点和场次。", "aliases": ["DSPy Signature"]},
+      {"id": "classifier", "zh": "分类器", "en": "Classifier", "meaning": "把输入分到预先约定的类别。例如把通知分成「待核实」或「可起草」。", "aliases": ["分类头", "Classification Head"]}
+    ]
+  },
+  {
+    "id": "context-design",
+    "zh": "上下文工程",
+    "en": "Context Engineering",
+    "link": "02.html#context",
+    "terms": [
+      {"id": "context-engineering", "zh": "上下文工程", "en": "Context Engineering", "meaning": "决定这一步该给模型看哪些指令、记录和新证据，怎么排、何时取回、哪些可以省去，再用任务检验选择。"},
+      {"id": "system-prompt", "zh": "系统提示", "en": "System Prompt", "meaning": "在应用中为模型设置任务规则的高优先级说明。例如提醒助手先查票再写草稿。真正执行动作时还要检查权限。", "aliases": ["系统提示词"]},
+      {"id": "context-rot", "zh": "上下文退化", "en": "Context Rot", "meaning": "材料变长或干扰增加后，即使重要信息还在窗口里，模型也可能更难正确利用它。", "aliases": ["上下文腐烂", "上下文腐化"]},
+      {"id": "compaction", "zh": "上下文精简", "en": "Compaction", "meaning": "对过长记录做摘要或重组，腾出后续空间。例如保留当前票号、证据来源和未完成的确认，把旧票全文留在外面。", "aliases": ["上下文压缩"]},
+      {"id": "rlm", "zh": "递归语言模型", "en": "Recursive Language Model", "abbr": "RLM", "meaning": "把长文放在可查询的外部环境里，让模型写程序定位片段、按需再调用模型处理子问题，最后合并结果。", "aliases": ["Recursive Language Models"]}
+    ]
   }
 ]

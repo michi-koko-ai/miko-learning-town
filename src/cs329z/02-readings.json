@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sampling-books", "title": "把文字切开，再选下一格",
+    "items": [
+      [23, "Hugging Face · Tokenizers", "https://huggingface.co/learn/llm-course/en/chapter2/4", "试着用不同分词器处理同一句话，数数有几块。"],
+      [23, "Deep Generative Models · Introduction", "https://deepgenerativemodels.github.io/notes/introduction/", "回看生成与分类的区别，再找条件概率连乘的理由。"],
+      [23, "Hugging Face · Decoding Strategies in Large Language Models", "https://huggingface.co/blog/mlabonne/decoding-strategies", "把贪心、束搜索和随机采样放在同一道续写题上比较。"],
+      [20, "How to Decode the Temperature Parameter in LLMs", "https://towardsdatascience.com/decoding-the-temperature-parameter-in-llms/", "先看分数除以温度，再观察归一化后的形状。"],
+      [21, "Beam Search: Navigating Possibilities with Controlled Exploration", "https://medium.com/@chawthirisan/beam-search-navigating-possibilities-with-controlled-exploration-dde901e9baa7", "讲义配图出处。若 Medium 要求验证，可以读下面的生成策略文档。"],
+      [0, "Transformers · Generation Strategies", "https://huggingface.co/docs/transformers/en/generation_strategies", "查每种选词方法的工作方式和示例。"],
+      [0, "Neural Machine Translation of Rare Words with Subword Units", "https://arxiv.org/abs/1508.07909", "词表放不下所有生词时，怎样让小块拼回大词？"],
+      [0, "The Curious Case of Neural Text Degeneration", "https://arxiv.org/abs/1904.09751", "为什么有时要按累计概率来决定保留多少个候选？"]
+    ]
+  },
+  {
+    "id": "architecture-books", "title": "读懂注意力、位置和长文本",
+    "items": [
+      [0, "Jurafsky & Martin · N-gram Language Models", "https://web.stanford.edu/~jurafsky/slp3/3.pdf", "对照讲义第 25 页，看看只记住最近几格，怎样用出现次数来接话。"],
+      [0, "Bengio et al. · A Neural Probabilistic Language Model", "https://www.jmlr.org/papers/v3/bengio03a.html", "第 25 页的 2003 年例子。把相似的词放到相近的位置，罕见组合能借到什么线索？"],
+      [0, "Mikolov et al. · Recurrent Neural Network Based Language Model", "https://www.isca-archive.org/interspeech_2010/mikolov10_interspeech.html", "第 25 页的循环网络。找出这一步交给下一步的记录。"],
+      [0, "Hochreiter & Schmidhuber · Long Short-Term Memory", "https://www.researchgate.net/publication/13853244_Long_Short-Term_Memory", "回到 1997 年的论文。开头和结尾隔得太远，训练时会遇到什么困难？"],
+      [0, "Christopher Olah · Understanding LSTM Networks", "https://colah.github.io/posts/2015-08-Understanding-LSTMs/", "把长短期记忆网络里的开关画出来，观察旧记录怎样留下来。"],
+      [26, "Songlin Yang · DeltaNet Explained (Part III)", "https://sustcsonglin.github.io/blog/2024/deltanet-3/", "对着第 63、86、88 和 89 页一起读，看记忆状态怎样更新。"],
+      [0, "RoFormer: Enhanced Transformer with Rotary Position Embedding", "https://arxiv.org/abs/2104.09864", "把钟面实验对应到第 3 节，找出两个位置的差是怎样进入点积的。"],
+      [0, "Layer Normalization", "https://arxiv.org/abs/1607.06450", "弄清为什么可以在同一格内部调整数值尺度。"],
+      [0, "Deep Residual Learning for Image Recognition", "https://arxiv.org/abs/1512.03385", "回到图像识别的例子，看保留原输入的捷径有什么作用。"],
+      [84, "RULER: What's the Real Context Size of Your Long-Context Language Models?", "https://arxiv.org/abs/2404.06654", "注意表 3 的 13 项任务、参照线和版本。它与课堂第 84 页的架构比较图用途不同。"],
+      [90, "Kimi K3: Open Frontier Intelligence", "https://arxiv.org/abs/2607.24653", "看哪些层用全局信息、哪些层维护压缩状态。第 144 页还谈到训练时的预算。"]
+    ]
+  },
+  {
+    "id": "training-books", "title": "模型读过哪些材料，又怎样学会答题？",
+    "items": [
+      [103, "DataComp-LM: In search of the next generation of training sets for language models", "https://arxiv.org/abs/2406.11794", "比较数据筛选办法时，作者怎样控制训练条件？"],
+      [104, "Nemotron-CC-Math: A 133 Billion-Token-Scale High Quality Math Pretraining Dataset", "https://arxiv.org/abs/2508.15096", "想想一条数学公式被网页抽取程序破坏后，模型会读到什么。"],
+      [106, "The Pile: An 800GB Dataset of Diverse Text for Language Modeling", "https://arxiv.org/abs/2101.00027", "先看数据来源清单。一本书、论坛和代码提供哪些不同的练习？"],
+      [107, "Olmix: A Framework for Data Mixing Throughout LM Development", "https://arxiv.org/abs/2602.12237", "研究者怎样决定每类材料在训练中占多大份额？"],
+      [109, "Open Athena · Curating 25 Trillion Tokens for LLM Pre-Training", "https://openathena.ai/blog/marin-data-pipeline-overview/#3-learn-the-data-mixture", "沿着数据处理过程找出过滤、去重和混合的位置。"],
+      [110, "The Finetuner's Fallacy: When to Pretrain with Your Finetuning Data", "https://arxiv.org/abs/2603.16177", "专门领域的数据在什么时候加入？注意对照实验中重复使用的次数。"],
+      [111, "Midtraining Bridges Pretraining and Posttraining Distributions", "https://arxiv.org/abs/2510.14865", "从通用文章到问答示范，中间的训练分布怎样改变？"],
+      [113, "Scaling Instruction-Finetuned Language Models", "https://arxiv.org/abs/2210.11416", "指令示范的任务种类和数量怎样影响新任务？"],
+      [114, "Training language models to follow instructions with human feedback", "https://arxiv.org/abs/2203.02155", "把示范、偏好比较和根据奖励训练这三步分清楚。"],
+      [116, "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models", "https://arxiv.org/abs/2402.03300", "讲义借用这篇的训练示意。另想一个能自动检查答案的数学题。"],
+      [117, "SWE-smith: Scaling Data for Software Engineering Agents", "https://arxiv.org/abs/2504.21798", "第 117–118 页的软件工程例子。怎样把一次可复现的代码故障变成练习？"]
+    ]
+  },
+  {
+    "id": "inference-books", "title": "首格等待、缓存和推测解码",
+    "items": [
+      [121, "NVIDIA · Reviewing the Origins of GPU Computing", "https://developer.nvidia.com/blog/cuda-refresher-reviewing-the-origins-of-gpu-computing/", "从大量可以同时做的相似运算，理解为什么整行能一起读。"],
+      [122, "NERSC · Roofline Performance Model", "https://docs.nersc.gov/tools/performance/roofline/", "第 122、134–135 页。比较运算上限与数据搬运上限。"],
+      [123, "Hugging Face · Prefill and Decode for Concurrent Requests", "https://huggingface.co/blog/tngtech/llm-performance-prefill-decode-concurrent-requests", "先在图里指认第一个输出词元，再看多条请求一起运行时的瓶颈。"],
+      [0, "Transformers · Cache Strategies", "https://huggingface.co/docs/transformers/en/kv_cache", "查不同键值缓存方案怎样交换速度和空间。"],
+      [0, "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints", "https://arxiv.org/abs/2305.13245", "对着图 2 数一数，几个查询共用一组键和值？试着用这个数算缓存空间。"],
+      [0, "Efficient Memory Management for Large Language Model Serving with PagedAttention", "https://arxiv.org/abs/2309.06180", "多个人同时请求时，怎样安放长短不一的键值记录？"],
+      [136, "Speed Up LLM Inference with Speculative Decoding", "https://medium.com/@genai.works/speed-up-llm-inference-with-speculative-decoding-1fc79701e9d6", "起草图的灵感来源。若 Medium 要求验证，下面两篇论文都给出了完整算法。"],
+      [137, "Accelerating Large Language Model Decoding with Speculative Sampling", "https://arxiv.org/abs/2302.01318", "表 1 比每词元时间，图 1 改草稿长度。两处的测量条件要分别看。"],
+      [0, "Fast Inference from Transformers via Speculative Decoding", "https://arxiv.org/abs/2211.17192", "对照算法 1，检查拒绝一个词后，为什么需要重新分配概率。"]
+    ]
+  },
+  {
+    "id": "reasoning-books", "title": "多花一些计算，什么时候有用？",
+    "items": [
+      [139, "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models", "https://arxiv.org/abs/2201.11903", "看中间解题步骤怎样影响回答。作答过程仍需核验。"],
+      [140, "Sebastian Raschka · Controlling Reasoning Effort in LLMs", "https://magazine.sebastianraschka.com/p/controlling-reasoning-effort-in-llms", "对照外套先涨后降的算术题，看看控制推理开销有哪些做法。"],
+      [142, "OpenAI · Introducing GPT-6 Sol and Luna", "https://openai.com/index/introducing-gpt-6-sol-and-luna/", "课堂使用的产品示例。看图时先读清任务和成本单位。"],
+      [143, "OpenAI · Introducing gpt-oss", "https://openai.com/index/introducing-gpt-oss/", "查推理开销设置，区分模型的可选设置和固定保证。"],
+      [144, "Thinking Machines · Introducing Inkling", "https://thinkingmachines.ai/news/introducing-inkling/", "读作者如何把答对题和花费的词元数放进训练目标。"],
+      [145, "Large Language Monkeys: Scaling Inference Compute with Repeated Sampling", "https://arxiv.org/abs/2407.21787", "评测允许多次尝试时，能找到一个正确答案还需要什么条件？"],
+      [147, "Self-Consistency Improves Chain of Thought Reasoning in Language Models", "https://arxiv.org/abs/2203.11171", "看多条解题路径的最终答案怎样投票。"]
+    ]
+  },
+  {
+    "id": "agent-books", "title": "给工具填表，给下一轮留下证据",
+    "items": [
+      [152, "BAIR · The Shift from Models to Compound AI Systems", "https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/", "哪一步需要模型判断，哪一步可以交给程序？"],
+      [153, "SGLang: Efficient Execution of Structured Language Model Programs", "https://arxiv.org/abs/2312.07104", "看规则怎样限制下一格的可选内容。对照第 154 页的状态机。"],
+      [155, "DSPy · Signatures and Modules", "https://dspy.ai/current/", "按第 156 页拆分输入字段和输出字段。"],
+      [0, "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines", "https://arxiv.org/abs/2310.03714", "延伸到 DSPy 原论文，了解任务声明如何成为程序的一部分。"],
+      [157, "Jay Alammar · A Visual Guide to Using BERT for the First Time", "https://jalammar.github.io/a-visual-guide-to-using-bert-for-the-first-time/", "图解分类器怎样把句子表示映射到类别。"],
+      [158, "Contrastive Language Models", "https://contrastive-lm.notion.site/", "课堂讨论的一种做法。把状态与可选动作匹配，动作清单可以变化。"],
+      [159, "Toolformer: Language Models Can Teach Themselves to Use Tools", "https://arxiv.org/abs/2302.04761", "看模型怎样学会在合适位置插入工具调用。对照第 170 页的评测问题。"],
+      [0, "JSON · Introducing JSON", "https://www.json.org/json-en.html", "直接查看字段、字符串、对象和数组的写法。"],
+      [163, "Oolong: Evaluating Long Context Reasoning and Aggregation Capabilities", "https://arxiv.org/abs/2511.02817", "对应第 163–165 页。需要汇总整段材料时，为什么找到一句话还不够？"],
+      [166, "Arena · HarnessTax", "https://arena.ai/blog/coding-agents-harness-tax", "同一模型外面换一套工具和运行程序，结果会怎样变？"],
+      [167, "NVIDIA · Build a Retrieval-Augmented Generation Agent", "https://developer.nvidia.com/blog/build-a-rag-agent-with-nvidia-nemotron/", "第三讲预习。先从资料中取出相关段落，再交给模型。"],
+      [171, "The Rundown AI · Threads", "https://www.threads.com/@therundownai", "讲义所列配图账号。上下文精简的方法见本页上方的课程指定阅读。"],
+      [172, "Recursive Language Models", "https://arxiv.org/abs/2512.24601", "看外部环境怎样存放一整份长材料，模型怎样拆成较小的问题。"],
+      [173, "Alex L. Zhang · Recursive Language Models", "https://alexzhang13.github.io/blog/2025/rlm/", "作者的例子和图解。先核对图中的任务、输入规模和比较对象。"]
+    ]
+  }
+]

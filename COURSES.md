@@ -10,9 +10,16 @@
 
 [斯坦福岛](https://michi-koko-ai.github.io/miko-learning-town/island-cs329z.html)按 Stanford 2026 秋季 CS 329Z 的授课顺序，列出 19 讲的视频与公开讲义。第一讲[《什么是智能体系统？ What Are Agentic Systems?》](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html)分七节。用一张旧请柬追踪[智能体怎样换一种查法](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#loop)，然后对照[原论文结果](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#scores)，试试[丢掉确认要求后的两种后果](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#permission)。
 
+第二讲[《给开发者的语言模型 LLMs for Builders》](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02.html)接着写这封通知。先[对调两只猫，试试多头注意力](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02.html#lenses)。再[单步回放预填充与解码](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02.html#prefill)，看看为什么四格输入接四格输出，只要存七格。给[推测解码](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02.html#speculative)换一份草稿，再[选三张纸条](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02.html#pack)交给 Koko。
+
 [中英术语表（Glossary）](https://michi-koko-ai.github.io/miko-learning-town/cs329z/glossary.html)里可以搜中文、英文或缩写。例如，先查[鲁棒性（Robustness）](https://michi-koko-ai.github.io/miko-learning-town/cs329z/glossary.html#robustness)，再看[同一张票的三种测试](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#checks)。原样重跑和换个说法，分别在检验什么？
 
-刚看完课，可以先做[七道自测](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#review)。要讲给朋友听，用[五分钟投屏版](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-talk.html)边提问边揭晓，或带走[八页讲稿](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-talk.pdf)和[带二维码的分享卡](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-card.jpg)。[学习资料与设计依据](docs/islands/cs329z.md)附原课回看入口。
+| 复习 | 自测 | 五分钟投屏 | 带走 | 回到原课 |
+| --- | --- | --- | --- | --- |
+| 第一讲 | [七道题](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#review) | [谁改了计划？](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-talk.html) | [讲稿](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-talk.pdf) · [明信片](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-card.jpg) | [资料](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#sources) |
+| 第二讲 | [十道题](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02.html#review) | [谁拿到了蓝票？](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02-talk.html) | [讲稿](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02-talk.pdf) · [明信片](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02-card.jpg) | [资料](https://michi-koko-ai.github.io/miko-learning-town/cs329z/02.html#sources) |
+
+[阅读地图与设计依据](docs/islands/cs329z.md)附两讲的视频时间点、讲义页码与论文选读。
 
 ## 从一个问题开始
 

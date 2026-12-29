@@ -61,7 +61,7 @@
   }
   const allSources = keys => keys.map(k=>source(k)).join('');
   const disclosure = (label, body, className='') => `<details class="v-fold ${className}"><summary>${esc(label)}</summary><div>${body}</div></details>`;
-  const campusLink = '<a class="v-course-link" href="island-cs329z.html"><img src="cs329z/campus.webp" alt="" width="78" height="78"><span><small>STANFORD CS 329Z</small><strong>斯坦福岛 · 智能体系统 <span lang="en">Agentic Systems</span></strong></span><i aria-hidden="true">→</i></a>';
+  const campusLink = '<a class="v-course-link" href="island-cs329z.html"><img src="cs329z/campus.webp" alt="" width="78" height="78"><span><small>STANFORD CS 329Z</small><strong>斯坦福岛 · AI 智能体工程 <span lang="en">Engineering AI Agents</span></strong></span><i aria-hidden="true">→</i></a>';
   let icon;
   function decorate(svg) {
     icon = svg;
@@ -151,8 +151,10 @@
     const paired=(!port||port==='eval')&&contains('SWE-bench Verified SWEbench 评测 真实数据 成对比较 逐题复算 智能体 OpenHands 代码 开源 基准 实验')?to('benchmark','公开数据 · 总分一样，做对的题也一样吗？'):'';
     const activities = found.length||code.length||paired ? `<div class="v-matches"><h2>专题与实验</h2>${found.map(k=>to(k,title(k)+' · '+question(k))).join('')}${paired}${examples}</div>` : '';
     const campus = !port && contains('斯坦福岛 Stanford CS 329Z CS329Z Engineering AI Agents Agentic Systems 智能体系统 架构 公开课 课程 第一讲 ReAct') ? campusLink : '';
+    const builders = !port && term.trim() && contains('斯坦福岛 Stanford CS 329Z CS329Z 02 第二讲 第二课 Lecture 2 给开发者的语言模型 LLMs for Builders 大语言模型 注意力 多头注意力 Attention Multi-head Position 位置编码 模型推断 Inference 预填充 Prefill KV Cache 解码 Decode Decoding 推测解码 Speculative Decoding 上下文工程 Context Engineering') ?
+      '<a class="v-course-link" href="cs329z/02.html"><img src="cs329z/ticket.webp" alt="" width="78" height="52"><span><small>CS 329Z　第二讲</small><strong>给开发者的语言模型 <span lang="en">LLMs for Builders</span></strong></span><i aria-hidden="true">→</i></a>' : '';
     const terms = !port ? courseWords(term) : [];
-    return campus+activities+words+(terms.length?courseWordLinks(terms,4):'');
+    return campus+builders+activities+words+(terms.length?courseWordLinks(terms,4):'');
   }
 
   function dock(key) {

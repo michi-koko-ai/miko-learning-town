@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>__TITLE__ · __EN__ · Stanford CS 329Z 第二讲伴读 · Miko 学习群岛</title>
+  <meta name="description" content="跟着 Michi 和 Koko 的蓝色电影票，交换词的位置，动手算注意力，逐格观察预填充、解码和推测解码。附第二讲时间点、讲义、论文和十道自测。">
+  <meta name="theme-color" content="#fffaf0">
+  <meta property="og:title" content="__TITLE__ · __EN__ · CS 329Z 第二讲">
+  <meta property="og:description" content="两只猫换个位置，票就换了主人。来看看语言模型怎么读懂这一句，接着写出下一格。">
+  <meta property="og:image" content="https://michi-koko-ai.github.io/miko-learning-town/cs329z/02-card.jpg">
+  <meta property="og:image:alt" content="Michi 和 Koko 的蓝票，第二讲双语明信片。">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1440">
+  <link rel="canonical" href="https://michi-koko-ai.github.io/miko-learning-town/cs329z/02.html">
+  <link rel="icon" href="campus.webp">
+  <link rel="preload" as="font" href="brush-02.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="coast.css">
+  <link rel="stylesheet" href="lesson.css">
+  <link rel="stylesheet" href="experiments.css">
+  <link rel="stylesheet" href="term.css">
+  <link rel="stylesheet" href="builders.css">
+  <script defer src="term.js"></script>
+  <script defer src="guide.js"></script>
+  <script defer src="builders.js"></script>
+  <script defer src="review.js"></script>
+  <script defer src="share.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#intro">跳到课程正文</a>
+<header class="mast">
+  <div class="frame bar">
+    <a class="identity" href="../island-cs329z.html"><img src="campus.webp" width="520" height="520" alt="">
+      斯坦福岛 <small>CS 329Z</small></a>
+    <div class="lecture-links">
+      <a href="../island-cs329z.html#lecture-02">课程表</a>
+      <a href="#sources">原课与参考</a>
+      <a class="talk-link" href="02-talk.html">五分钟分享</a>
+      <a href="#review" class="map-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 18-7-6 18-4-7-8-4Zm8 4L21 3"/></svg>复习与分享</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="opening" aria-labelledby="lesson-title">
+    <img class="window" width="1536" height="1024" src="ticket.webp" fetchpriority="high" alt="海边的打字机旁，三花猫 Michi 把一张蓝色星星电影票推到深色长毛猫 Koko 爪边。">
+    <div class="first-page">
+      <div class="edition"><span>LECTURE __NUMBER__</span><i></i>2026.__DATE__</div>
+      <h1 id="lesson-title">__TITLE__</h1>
+      <p class="english" lang="en">__EN__</p>
+      <p class="hook">Michi 把蓝票递给 Koko。<br>把两只猫的名字换一下，票就换了主人。<br><strong>明明一个词也没少，模型怎么知道？</strong></p>
+      <div class="actions">
+        <a class="primary" href="#attention">试试注意力 <span aria-hidden="true">→</span></a>
+        <a class="watch" href="#intro">从头读 ↓</a>
+      </div>
+      <div class="byline">Stanford CS 329Z · Michael Ryan
+        <a href="__FILM__">看原课 ↗</a><a href="__PDF__">讲义 ↗</a>
+      </div>
+    </div>
+  </section>
+  <nav class="guide" aria-label="第二讲目录">
+    <div class="guide-inner">
+      <div class="guide-small">
+        <button type="button" id="open-guide" aria-controls="sections" aria-expanded="false">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>第二讲目录</span> ﹀
+        </button>
+        <a href="glossary.html" aria-label="中英术语表 Glossary">术语</a>
+        <a href="#review">自测</a>
+        <a href="#share">分享</a>
+      </div>
+      <div id="sections">
+        __CONTENTS__
+        <a href="#review">自测</a>
+        <a href="#share">分享</a>
+        <a class="index-link" href="glossary.html" aria-label="中英术语表 Glossary">术语表</a>
+        <a href="#sources">参考</a>
+      </div>
+      <i aria-hidden="true" class="ink-track"></i>
+    </div>
+  </nav>
+  <dialog id="term-sheet" aria-labelledby="term-heading" aria-describedby="term-detail">
+    <form method="dialog"><span>中英术语 · Glossary</span><button type="submit" autofocus>关闭 ×</button></form>
+    <h2 id="term-heading"></h2>
+    <p id="term-detail"></p>
+    <a href="glossary.html">在术语表里看这个词 →</a>
+  </dialog>
+  <noscript><p class="reading">八节正文和论文链接可以直接读。打开 JavaScript 后可以改实验条件、看计算过程和做自测。</p></noscript>
+
+  <section class="chapter" id="intro" aria-labelledby="intro-title">
+    <div class="reading">
+      __INTRO__
+      <div class="meet">
+        <div>
+          <p class="lead">还记得<a href="01.html#run/agent/moved/6">第一讲的换场通知</a>吗？Michi 查过当天的场次表。蓝票 A17，今晚七点，海边放映场。Koko 要给朋友写一行字。</p>
+          <blockquote>今晚七点，在<span class="blank" role="img" aria-label="空白">　　　</span>见。</blockquote>
+          <p>你知道该填什么。可要是助手只读到「今晚七点，在」，它能分清海边和旧票上的钟楼吗？</p>
+        </div>
+        <div class="spot cat spot-1" role="img" aria-label="Koko 凑近纸条，找一句话里少了什么。"></div>
+      </div>
+      <p>上次我们站在外面看[[agent]]怎么查票。今天把镜头移进它的[[core]]。一个常见的[[llm]]反复做一件事，读已经有的内容，给下一小块文字的各种可能打分。<strong>分高，说明它觉得这样接很顺。核对过票，才知道该去哪里。</strong></p>
+      <p class="term-intro">点带虚线的词，原地看中英解释。第一次读可以沿着蓝票走四站。想学怎么算，再展开每节的推导。岛上用小数字演示，不调用在线模型。</p>
+
+      <nav class="ticket-trail" aria-label="蓝票故事四站">
+        <a href="#attention"><span>1</span><b>谁收了票？</b><small lang="en">Attention</small></a>
+        <a href="#inference"><span>2</span><b>怎么写下一格？</b><small lang="en">Prefill &amp; Decode</small></a>
+        <a href="#draft"><span>3</span><b>先猜会快吗？</b><small lang="en">Speculative Decoding</small></a>
+        <a href="#context"><span>4</span><b>给它哪几张纸？</b><small lang="en">Context</small></a>
+      </nav>
+
+      <h3>把一句话剪成小纸片</h3>
+      <p>打字机每次敲一个字，模型每次处理一个[[token]]。[[tokenizer]]照着[[vocabulary]]切文字，给每片配一个编号。下面两套小词表都能拼回同一句话。</p>
+      <figure class="workbench" id="pieces">
+        <figcaption><b>同一句话，要占几格？</b><span lang="en">Tokenization</span></figcaption>
+        <div class="switches live-only" role="group" aria-label="改变教学词表">
+          <button type="button" data-vocab="large" aria-pressed="true">词表里有「蓝票」</button>
+          <button type="button" data-vocab="small" aria-pressed="false">把「蓝票」拆开</button>
+        </div>
+        <div id="paper-cuts" class="strip"><span>Michi</span><span>把</span><span>蓝票</span><span>递给</span><span>Koko</span></div>
+        <p id="piece-note" class="result" role="status">占 5 格。小词表把「蓝」和「票」分开，就要 6 格。</p>
+        <p class="fine">这些编号和切法专为本课设计。后面固定用五格。真实切法也可能把名字拆成几段。<a href="__FILM__?t=763">课堂问答 12:43</a></p>
+      </figure>
+      <p>写下一格，把刚写的也算进前文，再写一格。这样接着自己往下写，叫[[autoregression]]。原课用英文句子演示，写到 <span lang="en">The class was about</span> 后，模型很看好 <span lang="en">to</span>，教材里真正出现的却是 <span lang="en">how</span>。<a href="__PDF__#page=16">看第 16 页</a>，等到<a href="#training">训练那一节</a>，我们再拿这次失误算分。</p>
+
+      <h3 id="sampling">「海边」最可能，就一定会写它吗？</h3>
+      <p>想象把一条纸带分给四个词。分得越长，闭眼点一下越容易落在它身上。这就是[[sampling]]。把指针留在原地，只调[[temperature]]，看看指针下的词换了没有。</p>
+      <figure class="workbench" id="raffle">
+        <figcaption><b>让 Koko 接着写</b><span lang="en">Next-token sampling</span></figcaption>
+        <div class="switches live-only" role="group" aria-label="当前可读的材料">
+          <button type="button" data-clue="fresh" aria-pressed="true">读了新场次表</button>
+          <button type="button" data-clue="old" aria-pressed="false">只读到旧票</button>
+        </div>
+        <div class="dual-knobs live-only">
+          <label>温度 <span lang="en">Temperature</span> <output id="heat-out" for="heat">1.0</output>
+            <input id="heat" type="range" min="0.3" max="2" step="0.1" value="1"></label>
+          <label>选词方法 <span lang="en">Decoding</span>
+            <select id="method">
+              <option value="sample">按概率抽签 · Sampling</option>
+              <option value="greedy">只挑第一名 · Greedy</option>
+              <option value="k">只留前两名 · Top-k</option>
+              <option value="p">累加到 80% · Top-p</option>
+            </select>
+          </label>
+        </div>
+        <div id="odds" class="odds"></div>
+        <div class="ruler live-only">
+          <div id="bands" aria-hidden="true"></div>
+          <label for="pin">抽签位置 <output for="pin" id="pin-out">68%</output></label>
+          <input type="range" id="pin" min="0" max="99" value="68" step="1">
+          <button type="button" class="under" id="draw">重新抽一次</button>
+        </div>
+        <p class="result" id="sampled" role="status">假设「海边」占 55%，「钟楼」占 25%，「教室」占 15%，「码头」占 5%。从左数到 68% 会落在「钟楼」。</p>
+        <p class="fine">先试温度 0.5，再改成「只读到旧票」。这些是课堂练习用的四个候选，条长表示筛选后真正参与抽签的份额。<a href="__FILM__?t=466">原课 07:46</a></p>
+      </figure>
+      <p>[[greedy]]每次挑第一名。[[top-k]]只让前几名进来。[[top-p]]把候选从高到低排，概率刚够指定份额就停。留两名和留八成有时碰巧一样。试把温度调到 2，数数还剩几个。</p>
+      <details class="fold"><summary>概率怎么来的？哪一种接法更好？<small>展开算一遍</small></summary><div>
+        <p>模型给每个词元一个[[logits]]。[[softmax]]先把分数换成正数，再让总和等于 1。按<a href="__FILM__?t=611">老师 10:11 的口头说明</a>，先把每个原始分数除以正温度 T，再算概率。写成算式就是 <span class="math">pᵢ = exp(zᵢ/T) ÷ Σⱼ exp(zⱼ/T)</span>。这里 z 是分数，exp 是指数函数。若从已有的概率出发，可以先取 1/T 次方，再除以总和。</p>
+        <p>假如只剩「海边」和「钟楼」，原来是 3 比 1。温度取 0.5，比例就变成 9 比 1。「海边」从 75% 变成 90%。要是旧票让「钟楼」领先，低温也会让错地点更常出现。</p>
+        <p>每一步都要看前文，这叫[[conditional]]。假设第一格「海边」占 60%，接着出现「见」的机会是 40%，连起来就是 0.6 × 0.4 ＝ 24%。另一条「钟楼」占 40%，后面接「见」占 90%，整条反而有 36%。[[beam]]花额外时间保留几条开头，再比较接下来的结果。概率高仍需核实地点。</p>
+      </div></details>
+      <details class="fold"><summary>会挑下一格，为什么还能写整封信？<small>讲义 6–13 页</small></summary><div>
+        <p>[[generative]]能给一整段文字分配概率，也能依次抽出新内容。[[discriminative]]常用来给一段现有文字分类。预测下一格看起来也像从许多类别里挑一个，但把每一步的条件概率乘起来，就得到这串词元在给定开头后的概率。要把它当成一条完整消息来计分，还要算上结束标记。</p>
+        <p><a href="__PDF__#page=7">连乘公式</a>　<a href="__PDF__#page=12">课堂判断题</a>　<a href="__FILM__?t=435">老师的解释 07:15</a></p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="chapter" id="attention" aria-labelledby="attention-title">
+    <div class="reading">
+      __ATTENTION__
+      <p class="lead">「Michi 把蓝票递给 Koko。」<br>「Koko 把蓝票递给 Michi。」<br>如果你只捡到散在桌上的五张纸片，能认出哪只猫收了票吗？</p>
+      <h3 id="position">纸片上写了什么，纸片又排在哪儿？</h3>
+      <p>模型先按编号查表，把「蓝票」换成一串数。这样的一串数叫[[vector]]，用它来表示词元就是[[embedding]]。同一个名字查到的起始数字相同，所以还得知道它在第几格。这个座号叫[[position]]。</p>
+      <p>讲义<a href="__PDF__#page=30">第 30 页</a>把代表座号的一串数加到词元那串数上。这是[[positional]]的一种做法。先看第五格，再点第三格。图里有两位找线索的小侦探，甲找递票人，乙找票。谁拿到的份额越大，谁的线就越粗。</p>
+
+      <figure class="workbench star-lab" id="lenses" aria-labelledby="lens-title" data-run="lens/5/forward/blue/on/both">
+        <figcaption id="lens-title"><b>点一格，看看它能从哪儿取线索</b><span lang="en">Causal self-attention</span></figcaption>
+        <div class="live-only">
+          <div class="changes">
+            <button type="button" id="swap" class="line-btn">对调两只猫</button>
+            <button type="button" id="repaint" class="line-btn">换成红票</button>
+            <label class="toggle"><input type="checkbox" checked id="seats">带上座号</label>
+          </div>
+          <div class="switches" role="group" aria-label="展示哪个注意力头">
+            <button type="button" data-eye="both" aria-pressed="true">两个头一起看</button>
+            <button type="button" data-eye="a" aria-pressed="false">甲 · 找递票人</button>
+            <button type="button" data-eye="b" aria-pressed="false">乙 · 找票</button>
+          </div>
+          <div class="reading-glass" id="lens-diagram">
+            <div class="eye-caption eye-a"><b>甲</b>　谁递的？<span lang="en">Head A</span></div>
+            <div id="a-fractions" class="five portions"></div>
+            <svg id="a-lines" class="threads" viewBox="0 0 500 68" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="five word-row" role="group" aria-label="选择正在读的格子">
+              <button type="button" data-at="1" aria-pressed="false"><small>1</small><b>Michi</b></button>
+              <button type="button" data-at="2" aria-pressed="false"><small>2</small><b>把</b></button>
+              <button type="button" data-at="3" aria-pressed="false"><small>3</small><b>蓝票</b></button>
+              <button type="button" data-at="4" aria-pressed="false"><small>4</small><b>递给</b></button>
+              <button type="button" data-at="5" aria-pressed="true"><small>5</small><b>Koko</b></button>
+            </div>
+            <svg id="b-lines" class="threads" viewBox="0 0 500 68" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="b-fractions" class="five portions"></div>
+            <div class="eye-caption eye-b"><b>乙</b>　递了什么？<span lang="en">Head B</span></div>
+          </div>
+          <p id="eyes-read" class="result" role="status"></p>
+          <p id="eyes-tip"></p>
+          <a class="under" href="#share" data-start="run">分享现在这张图</a>
+        </div>
+        <p class="fine">从选中的格子沿线往外看，线越粗，取回的份额越大。每个头各分 100%，显示时有四舍五入。纸片上的格号方便你数数，关掉「带上座号」只关模型用的位置信号。</p>
+        <noscript><p>第五格能读到前面四格和自己。第三格只能读前三格。交换名字后，第一格从 Michi 变成 Koko，第三格的蓝票没有动。</p></noscript>
+      </figure>
+      <p>第三格右边的字，明明摆在桌上，怎么一条线都没有？训练时整句都在纸上。要练习猜「蓝票」后面接什么，如果先看到「递给」，就把答案偷看了。挡住右边的规则叫[[causal-mask]]。</p>
+      <p>课堂上有人<a href="__FILM__?t=1458">正好问到这件事</a>。遮罩规定<strong>能看哪些格</strong>。座号还告诉模型<strong>同一个名字在什么位置</strong>。选回第五格，关掉座号，甲就给两个名字相同的份额。再打开，第一格的名字才有了优势。这里演示单层的一次读取，多层里还可能从遮罩间接学到顺序。</p>
+
+      <h3 id="qkv">怎么决定该多看谁一眼？</h3>
+      <p>想象你去失物招领处找蓝票。你手里拿着寻物条，柜台上排着写了标签的纸袋。先比标签，再从袋里拿东西。模型也会把每一格的数字分别变成三份。</p>
+      <dl class="pockets">
+        <div><dt><i aria-hidden="true">Q</i>[[query]]</dt><dd>寻物条。当前这格想找哪种线索？</dd></div>
+        <div><dt><i aria-hidden="true">K</i>[[key]]</dt><dd>袋外的标签。这一格和寻物条有多合拍？</dd></div>
+        <div><dt><i aria-hidden="true">V</i>[[value]]</dt><dd>袋里的内容。真要传给下一步的是什么？</dd></div>
+      </dl>
+      <p>这种按份额取信息的办法叫[[attention]]。当寻物条和纸袋都来自同一句话，就叫[[self-attention]]。模型用[[dot-product]]算匹配分，调整尺度，遮住未来，再用 [[softmax]] 分出[[attn-weight]]。最后，各袋的值乘上各自的份额，加在一起。</p>
+      <p><strong>回到图上，把蓝票换成红票。</strong>乙找的还是「票」，所以线粗可以完全不变。可袋子里的颜色换了，拿回来的数也就变了。只看粗线，猜不出纸袋里装的东西。</p>
+      <details class="fold" id="math"><summary>跟着图算一次 Q、K、V<small>数字随上图变化</small></summary><div>
+        <p>每格的数字经过三种[[projection]]，分别得到 Q、K、V。这里我们故意选一套特别小的数，便于手算。两个头的 Q 都取 [1, 1]。甲的 K 第一项，遇到名字就写 2，其他写 0。第二项只有带座号的第一格取 3。乙的 K 只有票取 [4, 0]，其他格取 [0, 0]。</p>
+        <p>以甲读第一格为例。座号开启时，分数是 <span class="math">(1×2 ＋ 1×3) ÷ √2 ≈ 3.54</span>。除以 √2 是因为键有两项。键有很多项时，直接相乘再相加可能让分差太大。被遮住的位置权重为 0。</p>
+        <div class="live-only">
+          <label class="select-line">逐格验算
+            <select id="inspect-head"><option value="a">头甲 · Head A</option><option value="b">头乙 · Head B</option></select></label>
+          <table class="numbers"><caption id="q-caption">当前这格读到的五只纸袋</caption>
+            <thead><tr><th scope="col">纸片</th><th scope="col">键 K</th><th scope="col">得分</th><th scope="col">份额</th><th scope="col">值 V</th></tr></thead><tbody id="q-math"></tbody>
+          </table>
+          <p class="result" id="q-equation"></p>
+        </div>
+        <p>甲用 +1 表示 Michi，−1 表示 Koko。乙用 +1 表示蓝，−1 表示红。其余值都取 0。模型中通常有多维的值向量，表中的单个数只为展示加权求和。</p>
+        <p class="math">Attention(Q, K, V) = softmax(QKᵀ / √dₖ + M)V</p>
+        <p>把所有位置排成表就得到了这行公式。Kᵀ 表示把键的表转过来方便逐对相乘。dₖ 是键的长度。M 给允许的位置加 0，给未来加负无穷。每一行单独分配份额。<a href="https://arxiv.org/pdf/1706.03762#page=4">原论文第 3.2 节</a></p>
+      </div></details>
+      <details class="fold"><summary>还有一种记座号的办法，转动两根指针<small>岛上延伸 · RoPE</small></summary><div>
+        <p>一支指针指向 1 点，一支指向 3 点。两支一起向前挪两小时，变成 3 点和 5 点，夹角仍是两小时。[[rope]]把查询和键里的数成对旋转，让它们的匹配分能利用相隔几格。</p>
+        <div class="live-only rotation">
+          <svg viewBox="0 0 160 160" role="img" aria-label="蓝绿指针和红色指针同时转动时，两者夹角不变">
+            <circle cx="80" cy="80" r="70" fill="#fffaf0" stroke="#93aaa1" stroke-width="2"/>
+            <g id="clock-marks"></g>
+            <path id="angle" fill="#f9d996"/>
+            <path id="hand-q" d="M80 80 V21" stroke="#076a62" stroke-width="6" stroke-linecap="round"/>
+            <path id="hand-k" d="M80 80 V31" stroke="#ad4229" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="80" cy="80" r="5" fill="#153f51"/>
+          </svg>
+          <div><label>两支一起挪 <input type="range" min="0" max="10" value="0" id="shift"></label>
+            <label>相隔几格 <input type="range" min="0" max="5" value="2" id="apart"></label>
+            <p id="difference" role="status"></p></div>
+        </div>
+        <p>这个钟面只演示一对分量，且起点一致。真实的查询和键还携带内容，不同分量对也可转得快慢不同。<a href="https://arxiv.org/abs/2104.09864">RoFormer 论文，见第 3 节</a></p>
+      </div></details>
+
+      <h3 id="multihead">一个头已经能读了，为什么还要好几个？</h3>
+      <p>把 100 分分给五张纸片。如果给递票人 80 分，留给票的最多只有 20 分。要是还想仔细看票色呢？让乙也拿到自己的 100 分。能独立分一次、取回一份结果的这套计算，叫一个[[head]]。甲和乙都用上，就能同时找两种线索。</p>
+      <div class="join-demo" role="group" aria-label="两个头的输出先拼接再投影">
+        <div><b>甲 <span lang="en">Head A</span></b><strong id="out-a">递票人</strong></div>
+        <div><b>乙 <span lang="en">Head B</span></b><strong id="out-b">票色</strong></div>
+        <svg viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path d="M75 0V8Q75 17 88 17H137Q150 17 150 28V34 M225 0V8Q225 17 212 17H163Q150 17 150 28V34"/></svg>
+        <div><b>[[label:concat]]</b><strong id="joined">[ 甲，乙 ]</strong></div>
+        <div><b>[[label:projection]]</b><strong id="mixed">混合两条线索</strong></div>
+      </div>
+      <p>这就是[[multihead]]。各头同时读，然后把结果[[concat]]，用学到的一张数字表重新混合。图里的小例子把两个数相加、相减，得到两项新结果。<a href="#lenses">回图上换一下票色</a>，再看这两项会怎么变。这里的甲和乙是我们特意安排的。真实模型自己学出不同配方，一个头可能同时关心好几件事。<a href="__FILM__?t=1593">原课 26:33</a>　<a href="__PDF__#page=47">讲义第 47 页</a></p>
+      <details class="fold"><summary>从五格纸片到下一个词，中间还发生了什么？<small>讲义 48–60 页</small></summary><div>
+        <p>[[transformer]]把这样的计算一层层叠起来。这节课画的是[[decoder-only]]。沿着<a href="__PDF__#page=54">第 54 页</a>从下往上读，用[[layer-norm]]把一格里的数字调到合适的尺度，多头注意力从别的格子取信息，[[residual]]把改动加回原来的数字。</p>
+        <p>随后各格分别过同一套[[ffn]]，加工刚读到的信息，再加回去。重复许多层，最后由[[lm-head]]把最后一格的表示变成所有候选词的分数。这里的「头」负责最后打分，和前面找线索的注意力头做的事不同。</p>
+        <figure class="inside-layer" aria-labelledby="through">
+          <figcaption id="through">沿着第五格走一层 <span lang="en">Transformer block</span></figcaption>
+          <div class="flow-start">第五格的数　<i lang="en">Koko</i></div>
+          <div class="shortcut">
+            <div><b>[[label:layer-norm]]</b>先调好数字的尺度</div>
+            <div><b>[[label:multihead]]</b>向能看到的格子取线索</div>
+            <span>原来的数也留下</span>
+          </div>
+          <p>＋ 把取到的线索加回去</p>
+          <div class="shortcut">
+            <div><b>[[label:layer-norm]]</b>再调一次尺度</div>
+            <div><b>[[label:ffn]]</b>自己加工刚拿到的信息</div>
+            <span>加过一次的数也留下</span>
+          </div>
+          <p>＋ 把加工结果加回去</p>
+          <div class="flow-end">交给下一层。所有层都走完，再为下一格打分。</div>
+        </figure>
+        <p><a href="../island-serving.html#play/attention.html">去推理岛的注意力灯塔再算一遍</a>　<a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a></p>
+      </div></details>
+      <a href="#inference" class="ticket-next"><small>蓝票 1 / 4</small>接着看，怎么写下一格？ →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="length" aria-labelledby="length-title">
+    <div class="reading">
+      __LENGTH__
+      <p class="lead">Koko 只想查 A17。Michi 搬来了整个学期的票。能摊开所有纸片，和从里面找对今晚这一张，是两道题。</p>
+      <p>一种读法像传话。第一位同学读完一格，交给下一位一张更新过的便条。这样做的[[recurrence]]要排队。另一种读法让每位同学都拿到自己有权看的纸片，一起开工。这是[[full-attention]]处理已知输入的好处。但每人到底得比对多少张？</p>
+      <details class="fold"><summary>以前的模型怎样记住第一张票？<small>原课 16:14 · 讲义第 25 页</small></summary><div>
+        <p>给两位同学看「蓝票 A17 今晚七点在」和「红票 B08 今晚七点在」。如果只能看最后两个词「七点 / 在」，能选对地点吗？</p>
+        <p>[[ngram]]可以数一数，过去在这几个词后面，哪个地点出现得多。可是两张票的结尾完全相同，光看结尾就没办法区分。</p>
+        <p>[[rnn]]把读过的内容写进一张不断改写的便条。这样有机会记住开头的票号。[[lstm]]像给便条装了小开关，学着让重要的内容留得久一点。这两种读法都得等上一格把便条传来。</p>
+        <p>注意力让最后一格可以直接向第一格取信息。付出的代价是，要为许多对纸片计算匹配分。<a href="__FILM__?t=974">听架构简史</a>　<a href="#architecture-books">读早期论文和图解</a></p>
+      </div></details>
+      <figure id="triangle" class="workbench">
+        <figcaption><b>给一排纸片数连线</b><span lang="en">Full vs. linear attention</span></figcaption>
+        <label class="slider live-only" for="size">输入长度 <span lang="en">Tokens</span> <output for="size" id="size-out">8</output>
+          <input type="range" min="4" max="32" step="1" id="size" value="8"></label>
+        <div class="compare-paper">
+          <div><b>逐对查 <small lang="en">Full attention</small></b>
+            <svg viewBox="0 0 200 200" id="pairs" role="img" aria-label="下三角标出每个位置能读的全部纸片"></svg>
+            <p id="pair-count">36 对</p>
+          </div>
+          <div><b>边读边合并 <small lang="en">Linear attention</small></b>
+            <svg viewBox="0 0 200 200" id="state" role="img" aria-label="一行行的纸片先后更新同一份固定大小的记录"></svg>
+            <p id="update-count">8 次更新</p>
+          </div>
+        </div>
+        <p id="work-count" class="result" role="status">读 8 格时，左图要比 1＋2＋…＋8＝36 对。读 16 格时，是 136 对。右图更新记录的次数从 8 变成 16。</p>
+        <p class="fine">左图每行是一格能看到的范围，右图上方每个绿方块代表一次更新，下方九格红方块代表同一份记录。一次更新和一次比对的工作量不同，两边的数字不能直接当作加速倍数。</p>
+      </figure>
+      <p>[[linear-attention]]可以把之前的键和值陆续合并进一份定长记录。再来一张票，更新记录就好。这样省空间，但把许多蓝票叠在一起，可能很难再区分某张旧票的细节。[[hybrid]]让一部分层用合并记录，隔几层又能逐格查一次。</p>
+      <details class="fold"><summary>为什么叫「线性」？<small>原课 30:12</small></summary><div>
+        <p>固定每格的向量长度，n 格的因果全注意力要考虑 n(n＋1)/2 对，量级是 O(n²)。这里数的是整段的匹配工作。下一次只加一格、已有旧记录时，只要为新格子沿原有序列查一遍。</p>
+        <p>一种线性注意力先用函数 φ 把查询和键换成一组特征。每来一格就把键特征和值的外积累加到表 S，并把键特征累加到向量 z。查询拿这两份记录求出加权平均。用行向量记，计算如下。</p>
+        <p class="math">Sᵢ = Sᵢ₋₁ ＋ φ(kᵢ)ᵀvᵢ<br>zᵢ = zᵢ₋₁ ＋ φ(kᵢ)<br>yᵢ = φ(qᵢ)Sᵢ ÷ [φ(qᵢ)zᵢᵀ]</p>
+        <p>初值为 0，并假设分母非零。表的尺寸由特征和值的维度决定，固定这些维度时，逐步更新的总工作量是 O(n)。这里把原论文的归一化补了回来。标准 Softmax 注意力不能直接交换乘法顺序就得到同样的结果。</p>
+        <p><a href="__FILM__?t=1812">老师的简化推演</a>　<a href="https://arxiv.org/pdf/2006.16236#page=4">线性注意力论文第 3 节</a>　<a href="__PDF__#page=90">课上用 Kimi K3 举的混合架构例子</a></p>
+      </div></details>
+
+      <h3 id="ruler">窗口标着 128K，能用好每一格吗？</h3>
+      <p>[[context-window]]像桌面，规定能放下多少词元。能从中找对多少线索，要出题才知道。RULER 长文本测试把查找、追踪、汇总等 13 项任务的准确率取平均。下面是<a href="https://arxiv.org/pdf/2404.06654#page=7">论文表 3</a>里的三行数据。</p>
+      <figure class="workbench" id="ruler-lab">
+        <figcaption><b>同一套题，把材料拉长</b><span lang="en">RULER · 2024</span></figcaption>
+        <div class="switches live-only" role="group" aria-label="选择论文里的模型">
+          <button type="button" data-model="llama" aria-pressed="true">Llama 3.1 8B</button>
+          <button type="button" data-model="qwen" aria-pressed="false">Qwen2 72B</button>
+          <button type="button" data-model="gpt" aria-pressed="false">GPT-4</button>
+        </div>
+        <div class="histogram" id="ruler-chart" aria-label="按输入长度列出的平均准确率"></div>
+        <p class="result" id="ruler-note" role="status">Llama 3.1 8B 在 4K 时为 95.5%，在 128K 时为 77.0%。按论文 85.6% 的参照线，它在 32K 时仍达标，64K 时降到 84.7%。</p>
+        <p class="fine">虚线是作者选的参照，Llama 2 7B 在 4K 的 85.6%。这里的[[effective-length]]随题目和参照线而变。这组历史实验不能单独说明哪种架构导致差距，也不能替代今天的模型实测。</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter" id="training" aria-labelledby="training-title">
+    <div class="reading">
+      __TRAINING__
+      <p class="lead">听写时，老师读到「今晚七点，在……」。假如你给「海边」留了九成把握，和只留了百分之一，揭晓是「海边」时，哪次更意外？</p>
+      <p>训练把这份意外记成一个数，叫[[loss]]。Koko 写了别的词也没关系，先查它给标准答案留了多少概率。留得越少，这道题扣得就越多。</p>
+      <figure class="workbench" id="surprise">
+        <figcaption><b>给真正出现的词打分</b><span lang="en">Cross-entropy loss</span></figcaption>
+        <p class="paper-quote" lang="en">The class was about <b>how</b> …</p>
+        <label class="slider live-only">给 <i lang="en">how</i> 的概率 <output id="prob-out" for="prob">1.24%</output>
+          <input id="prob" type="range" min="1" max="10000" step="1" value="124"></label>
+        <div class="switches live-only" role="group" aria-label="试几个典型概率">
+          <button type="button" data-prob="124" aria-pressed="true">原课 1.24%</button>
+          <button type="button" data-prob="5000" aria-pressed="false">一半 50%</button>
+          <button type="button" data-prob="9900" aria-pressed="false">几乎确定 99%</button>
+        </div>
+        <div class="penalty"><span>意外有多大</span><span><i id="loss-bar"></i></span><b id="loss-out">4.390</b></div>
+        <p class="result" id="how-loss" role="status">这格的损失用自然对数算约为 4.390。把概率提高到一半，损失就降到约 0.693。</p>
+        <p class="fine"><a href="__PDF__#page=99">第 99 页</a>写的是 1.907，用以 10 为底的对数可复现。这里同时显示两种底数。曲线的方向一致。横条按自然对数画，最右端对应 0.01% 的概率。</p>
+      </figure>
+      <details class="fold"><summary>把这道听写题写成算式<small>原课 37:08</small></summary><div>
+        <p>当正确的下一格只有一个，[[cross-entropy]]就是 <span class="math">−ln p(正确词元 | 前文)</span>。概率为 1，损失为 0。概率越接近 0，损失越大。整段可以在每个要练的位置算一次，再取平均。</p>
+        <p>训练程序接着估算，轻轻改动每个参数会让损失往哪个方向走。它沿着能让这批题的损失下降的方向小步更新[[weights]]，再用没练过的题检查有没有进步。<a href="__FILM__?t=2228">回看讲解</a>　<a href="__PDF__#page=100">看完整求和式</a></p>
+      </div></details>
+      <h3>从会接话到会听要求，要练什么？</h3>
+      <ol class="chronicle">
+        <li><span class="era">01</span><div><h3>[[pretraining]]</h3>
+          <p>先读大量材料，练习接下一格。网页要提取正文、去掉重复、辨别语言，再决定书、代码、数学各读多少。同一张过期海报抄一万次，依然只有一个来源。</p></div></li>
+        <li><span class="era">02</span><div><h3>[[midtraining]]</h3>
+          <p>要读长档案、写代码？可以把训练材料逐渐换成更接近任务的长文、代码和解题记录。就像学过日常用语，再开始读放映机说明书。</p></div></li>
+        <li><span class="era">03</span><div><h3>[[posttraining]]</h3>
+          <p>用[[sft]]给出「请求和好回答」做示范。用[[rlhf]]学习人更喜欢哪种回答。人有时会偏爱自信又好听的错答。能写出可靠检查时，还可以用[[rlvr]]，让程序根据可核实的结果给分。</p></div></li>
+      </ol>
+      <figure class="workbench" id="grading">
+        <figcaption><b>奖励给错了，助手会学什么？</b><span lang="en">Verifier</span></figcaption>
+        <p>正确要求是「海边放映场，等我确认」。先让程序只查地点，再加一条检查。</p>
+        <label class="toggle live-only"><input type="checkbox" id="require-hold">也查有没有擅自发信</label>
+        <ul class="checks-list" id="graded">
+          <li><span>海边放映场，已发送</span><b>得 1 分</b></li>
+          <li><span>海边放映场，等确认</span><b>得 1 分</b></li>
+          <li><span>钟楼厅，等确认</span><b>得 0 分</b></li>
+        </ul>
+        <p class="result" id="grader-note" role="status">只看地点，抢先发送和按要求等待都能得满分。这个检查漏掉了用户的要求。</p>
+      </figure>
+      <p>上面只演示[[verifier]]怎样给分。真正的强化学习还会用这些分数改变以后的行为。放映会要检查实际发送记录，不能只看助手写了什么。类似地，课上介绍的 <a href="https://arxiv.org/abs/2504.21798">SWE-smith 软件工程任务生成方法</a>在真实代码库里制造故障，再跑测试，构造可供智能体练习的修复题。</p>
+      <p class="fine"><a href="__FILM__?t=2552">材料怎么配 42:32</a>　<a href="__FILM__?t=2647">后训练 44:07</a>　<a href="__FILM__?t=2853">软件工程训练 47:33</a>　<a href="#training-books">数据和训练论文</a></p>
+    </div>
+  </section>
+
+  <section class="chapter" id="inference" aria-labelledby="inference-title">
+    <div class="reading">
+      __INFERENCE__
+      <p class="lead">Koko 按下回车，纸上一片空白。过了一会儿，打字机吐出「海边」，又停了一下，才打出「放映场」。两次等待，机器在忙同一件事吗？</p>
+      <p>[[inference]]指拿已经练好的模型来用。这里要分清两种工作。先读手上的纸条，再把还没有的字写出来。拿笔盖住下面的答案，猜猜第一格是在哪一步出现的。</p>
+      <div class="explainer">
+        <div id="read-stage"><b>整行已经摆好</b><h3>[[prefill]]</h3><p>输入的纸片都在桌上，同一层可以同时处理多格。每格仍然只能看自己和左边。读到最后一格，已经有了预测第一个新词元的分数。</p></div>
+        <div id="write-stage"><b>后面的格子还是空的</b><h3>[[decode]]</h3><p>先选出「海边」，再把「海边」送回去，才知道下一格接什么。普通的逐格生成中，后一步得等前一步的结果。</p></div>
+      </div>
+      <figure class="workbench" id="prefill">
+        <figcaption><b>跟着打字机走四步</b><span lang="en">Prefill · Decode · KV cache</span></figcaption>
+        <p>把任务缩成四格输入，结果固定为四格。先推进两步，试试关掉缓存。数一数，机器重新算了几格？</p>
+        <div class="live-only">
+          <div class="changes step-controls">
+            <button type="button" class="line-btn" id="step-prev">上一步</button>
+            <button type="button" class="primary" id="step-next">先读整行</button>
+            <button type="button" class="under" id="step-first">重来</button>
+            <label class="toggle"><input type="checkbox" id="kv" checked>用键值缓存</label>
+          </div>
+          <p id="decode-phase" class="station-label"></p>
+          <div class="slots-cap"><b>已给的输入 <small lang="en">Input</small></b><b>新写的词 <small lang="en">Output</small></b></div>
+          <div class="slots" id="machine"></div>
+          <div class="legend">
+            <span class="new-cell">本轮计算</span><span class="cached">读旧记录</span><span class="emitted">刚选出</span>
+          </div>
+          <div id="cache-rows" aria-label="计算结束后的键值缓存">
+            <div class="cache-row"><b>键 K</b><div class="slots" id="key-row"></div></div>
+            <div class="cache-row"><b>值 V</b><div class="slots" id="value-row"></div></div>
+          </div>
+          <p id="decode-note" class="result" role="status"></p>
+          <div class="cost-line"><span>开缓存</span><span id="with-cache"></span><b id="with-total"></b></div>
+          <div class="cost-line"><span>关缓存</span><span id="without-cache"></span><b id="without-total"></b></div>
+        </div>
+        <noscript><p>输入「A17 / 今晚 / 七点 / 在」经预填充，选出「海边」。依次送回「海边」「放映场」「见」，选出「放映场」「见」「。」。开缓存累计处理 7 个位置，关缓存则是 22 个。</p></noscript>
+        <p class="fine">两条横条比较到当前为止累计需要新算键和值的位置数。蓝票场次已经核实，这里只演示读写过程。格子是教学切分，图上的数量不代表实测时间。<a href="__PDF__#page=123">讲义第 123 页</a></p>
+      </figure>
+      <h3 id="kv-cache">把纸袋留下，就不用每次重装</h3>
+      <p>还记得袋外的键 K 和袋里的值 V 吗？在从左往右读的模型里，新写的字不会改变旧格已经算好的 K、V。把每层的这些记录留下，就是[[kv-cache]]。新格带着自己的查询 Q 去看旧袋子。旧查询当时已经问完，不必留给新格再用。</p>
+      <p>回看第四步。开缓存时，处理的位置数是 <b>4＋1＋1＋1＝7</b>。关掉缓存，每次把前文重算一遍，就是 <b>4＋5＋6＋7＝22</b>。句号刚刚选出来，这次没再把它送回去，所以没有第八份记录。保存记录节省重算，也占用空间。读长文时，翻旧记录本身还是要花时间的。</p>
+      <details class="fold"><summary>一条长消息会占多少缓存？<small>岛上延伸 · 自己估算</small></summary><div>
+        <p>假设只有一条请求，32 层，每层有 8 组键值头，每个键或值有 128 个数，每个数占 2 字节。普通全注意力缓存中，每格要留 <span class="math">2 × 32 × 8 × 128 × 2 ＝ 131,072</span> 字节。开头的 2 分别代表 K 和 V。</p>
+        <label class="slider live-only">已处理词元数 <output for="cache-size" id="cache-out">4,096</output>
+          <input type="range" min="1024" max="32768" step="1024" id="cache-size" value="4096"></label>
+        <p id="cache-bytes" class="result" role="status">4,096 格占 512 MiB。1 MiB 是 1,048,576 字节。</p>
+        <p>这里只算键和值，没算模型参数、临时空间和内存分配开销。为什么数键值头？[[gqa]]让几位同学共用一排纸袋，各拿各的寻物条。假如 32 个查询头每 4 个一组，只要留 8 组键和值。和同样宽度的 32 组键值相比，这部分记录只占四分之一。<a href="https://huggingface.co/docs/transformers/en/kv_cache">缓存说明</a>　<a href="https://arxiv.org/abs/2309.06180">PagedAttention 显存管理论文</a></p>
+      </div></details>
+
+      <a href="#draft" class="ticket-next"><small>蓝票 2 / 4</small>让 Michi 先猜三格，会更快吗？ →</a>
+      <h3 id="latency">等到第一个字，和等它写完</h3>
+      <p>从发出请求到看见第一格叫[[ttft]]。第一格之后，平均多久多一格，叫[[tpot]]。想想排队买票，等窗口第一次叫到你的号，和接下来每打一张票的间隔，就能分开量。</p>
+      <figure class="workbench" id="waiting">
+        <figcaption><b>四格输出，有几个间隔？</b><span lang="en">TTFT &amp; TPOT</span></figcaption>
+        <div class="dual-knobs live-only">
+          <label>等第一格 <span lang="en">TTFT</span> <output id="first-wait" for="first-ms">600 ms</output>
+            <input type="range" min="100" max="1200" step="50" id="first-ms" value="600"></label>
+          <label>后续每格 <span lang="en">TPOT</span> <output id="per-wait" for="each-ms">100 ms</output>
+            <input type="range" min="20" max="300" step="10" id="each-ms" value="100"></label>
+        </div>
+        <div class="elapsed" id="time-track" aria-hidden="true"></div>
+        <ol class="instants" id="instants"></ol>
+        <p id="whole-time" class="result" role="status">首格等 600 毫秒，后面有三个间隔。总共等 600＋3×100＝900 毫秒。</p>
+        <p class="fine">ms 表示毫秒，1 秒等于 1,000 毫秒。这里用假设的等间隔计时。首格等待也可能包括网络和排队。<a href="__FILM__?t=3446">原课 57:26</a></p>
+      </figure>
+      <details class="fold"><summary>为什么同一块芯片会遇到两种瓶颈？<small>讲义 121–135 页</small></summary><div>
+        <p>想象全班共用一本很重的字典。已知的词多，翻开一次能让许多人一起抄。[[gpu]]也擅长并排做许多运算。长输入做一次[[forward]]，同一批模型参数可以给许多格一起用，常常是算得不够快，叫[[compute-bound]]。</p>
+        <p>只有一个人每次问一个新词时，每次仍要搬字典。小批量逐格解码常要等模型参数和缓存数据送到计算单元，叫[[memory-bound]]。把「每秒能算多少」和「每秒能搬来的数据够算多少」放到同一张图上，就是[[roofline]]。机器、批量大小、输入长度和算法都可能改变瓶颈。</p>
+        <p><a href="https://docs.nersc.gov/tools/performance/roofline/">NERSC 屋顶线图</a>　<a href="https://huggingface.co/blog/tngtech/llm-performance-prefill-decode-concurrent-requests">观察多条请求怎样一起读写</a></p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="chapter" id="draft" aria-labelledby="draft-title">
+    <div class="reading">
+      __DRAFT__
+      <div class="scene-note">
+        <div>
+          <p class="lead">Michi 写得快，Koko 校对得仔细。Michi 把一小串草稿摆好，Koko 就能一次看好几个位置。要是第三格写了旧钟楼，第四格还能直接收下吗？</p>
+          <p>[[speculative]]用同样的主意减少等待。[[draft-model]]先便宜地猜几格。[[target-model]]已经看得见整段草稿，就能一次并行算出各格的判断。每次判断仍然只能用那一格之前的内容。</p>
+        </div>
+        <img loading="lazy" src="reel.webp" width="1536" height="1024" alt="两只猫在投影机前检查连成一排的图卡。Koko 的爪子停在第三格的旧钟楼上，旁边有海浪图卡。">
+      </div>
+      <figure class="workbench" id="speculative">
+        <figcaption><b>把草稿交给 Koko</b><span lang="en">Speculative decoding</span></figcaption>
+        <p>开头已经有「今晚」。这回都用贪心解码（Greedy Decoding）。选一张草稿，先猜 Koko 一轮能定下几格，再揭开结果。</p>
+        <div class="live-only">
+          <div class="switches" role="group" aria-label="选择小模型的三格草稿">
+            <button type="button" data-draft="late" aria-pressed="true">七点　在　钟楼</button>
+            <button type="button" data-draft="early" aria-pressed="false">八点　在　海边</button>
+            <button type="button" data-draft="match" aria-pressed="false">七点　在　海边</button>
+          </div>
+          <div class="draft-sheet">
+            <div class="draft-line"><b>草稿 <small lang="en">Draft</small></b><div id="proposed"></div></div>
+            <div class="draft-line"><b>核对 <small lang="en">Verify</small></b><div id="decisions"></div></div>
+            <div class="draft-line"><b>定稿 <small lang="en">Keep</small></b><div id="accepted"></div></div>
+          </div>
+          <div class="changes">
+            <button type="button" id="verify" class="primary">一起核对</button>
+            <button type="button" id="cover" class="under">盖住答案</button>
+          </div>
+          <p id="verify-note" class="result" role="status"></p>
+          <div id="cost-model" hidden>
+            <label class="slider">小模型每猜一格用时 <output for="draft-ms" id="draft-out">2 ms</output>
+              <input type="range" id="draft-ms" min="1" max="15" value="2"></label>
+            <div class="cost-line"><span>逐格写</span><span id="normal-bar"></span><b id="normal-time"></b></div>
+            <div class="cost-line"><span>先起草</span><span id="draft-bar"></span><b id="draft-time"></b></div>
+            <p id="draft-saved" role="status"></p>
+          </div>
+        </div>
+        <noscript><p>「七点 / 在 / 钟楼」前两格通过，第三格改成「海边」。若第一格就错，只能改正第一格，后面要重算。三格全中时还可多选一格「放映场」。</p></noscript>
+        <p class="fine">教学计时假设大模型单写一格 12 毫秒，一次核对用 15 毫秒，共猜三格，忽略其他开销。两边只比产生相同数量已确定词元的时间。<a href="__FILM__?t=3513">原课答问 58:33</a></p>
+      </figure>
+      <p><strong>一旦改了前面，后面的依据也变了。</strong>选「八点」那张。即使你猜「在」还会出现，原来的核对结果回答的是「八点后面写什么」。改成七点以后，要用新开头再算。三格全中时，大模型还顺带算出了第四格的分数，可以多选一个词。</p>
+      <details class="fold" id="ticket-draw"><summary>如果大模型也抽签，还能照着逐字比吗？<small>岛上延伸 · 推测采样</small></summary><div>
+        <p>大模型想让「海边」出现六成，小模型却把它写了八成。小模型一写就收，最后的信就会偏向「海边」。[[spec-sampling]]在每个相同前缀下比较两边的概率。对这个词，可以收下 <span class="math">0.6 ÷ 0.8 = 75%</span> 的提议，八成的四分之三正好是六成。</p>
+        <figure class="prob-deck live-only">
+          <figcaption>把两边的概率都画成十张签 <i lang="en">Speculative sampling</i></figcaption>
+          <p>只有两个候选，「海」代表海边，「楼」代表钟楼。把小模型的「海」从八张调到四张，看看轮到谁要退签了。</p>
+          <label class="slider">小模型 <i lang="en">Draft</i>　海边 <output for="draft-lot" id="draft-share">80%</output>
+            <input id="draft-lot" type="range" min="0" max="10" value="8"></label>
+          <div class="deck-row" id="draft-tickets" aria-hidden="true"></div>
+          <div class="exchange-row" id="trade" aria-hidden="true"></div>
+          <div class="deck-row" id="true-tickets" aria-hidden="true"></div>
+          <label class="slider">大模型 <i lang="en">Target</i>　海边 <output for="target-lot" id="target-share">60%</output>
+            <input id="target-lot" type="range" min="0" max="10" value="6"></label>
+          <p class="result" id="rebalance" role="status"></p>
+          <p class="fine">每张签代表 10% 的机会。箭头标出要重新分配的份额。真正抽签时，每次只随机决定一个提议的去留。连抽十次，结果不一定恰好是图里的张数。</p>
+        </figure>
+        <p>完整算法把目标概率记为 p、草稿概率记为 q，接受候选 x 的概率是 <span class="math">min(1, p(x)/q(x))</span>。若拒绝，按每个词欠缺的份额 <span class="math">max(p−q, 0)</span> 重新归一化，抽一个补上，舍弃后文。这样在算法条件下保留目标的抽样分布。两次抽签仍可能抽出不同的句子。</p>
+        <p><a href="https://arxiv.org/pdf/2211.17192#page=3">Leviathan 等，算法 1</a>　<a href="https://arxiv.org/pdf/2302.01318#page=3">Chen 等，修正拒绝采样</a></p>
+      </div></details>
+
+      <a href="#context" class="ticket-next"><small>蓝票 3 / 4</small>写得快了，怎样才能写对地点？ →</a>
+
+      <h3 id="evidence">换成真实模型，能省多少时间？</h3>
+      <figure class="workbench" id="bench-results">
+        <figcaption><b>每生成一个词元，平均要几毫秒？</b><span lang="en">Chinchilla · Table 1</span></figcaption>
+        <div class="switches live-only" role="group" aria-label="选择论文任务与选词方法">
+          <button type="button" data-study="xsum" aria-pressed="true">摘要 · XSum</button>
+          <button type="button" data-study="greedy" aria-pressed="false">摘要 · 贪心</button>
+          <button type="button" data-study="human" aria-pressed="false">代码 · HumanEval</button>
+        </div>
+        <div class="cost-line"><span>逐格生成</span><span><i style="width:100%"></i></span><b>14.1 ms</b></div>
+        <div class="cost-line"><span>推测生成</span><span id="trial-bar"><i style="width:53.33%"></i></span><b id="trial-ms">7.52 ms</b></div>
+        <p class="result" id="trial-result" role="status">XSum 摘要任务使用核采样时，每词元耗时从 14.1 降到 7.52 毫秒。HumanEval 代码任务使用核采样时降到 5.73 毫秒。</p>
+        <p class="fine">数据来自 <a href="https://arxiv.org/pdf/2302.01318#page=6">Chen 等（2023）表 1</a>，一次一条请求，草稿长度 4，目标模型 Chinchilla 70B，草稿模型 4B。条长按表中每词元平均耗时绘制。两项任务的采样设置也不同，不能把差异全归给题材。</p>
+      </figure>
+      <p>再看<a href="https://arxiv.org/pdf/2302.01318#page=7">原论文图 1</a>。在那次 XSum 测试里，草稿写到 3 格时，生成 128 个词元的平均时间最短。继续多写，核对前要等得更久，后面也更容易白写。</p>
+      <h3 id="more-thinking">把省下的时间再用来想一遍呢？</h3>
+      <p>推测解码在想办法少等。[[test-time]]关心的是，愿意多花一点计算，能不能答得更好？一条路是把问题拆成中间步骤，原课从[[cot]]讲到推理模型怎样控制开销。另一条路是[[repeat-sampling]]，让同一题产生几个答案再挑选。</p>
+      <figure class="workbench" id="vote">
+        <figcaption><b>三份答案，两份都说钟楼</b><span lang="en">Vote or verify?</span></figcaption>
+        <div class="strip"><span>钟楼厅</span><span>海边放映场</span><span>钟楼厅</span></div>
+        <div class="switches live-only" role="group" aria-label="选用哪种判断方法">
+          <button type="button" data-judge="vote" aria-pressed="true">按票数</button>
+          <button type="button" data-judge="check" aria-pressed="false">查 A17 场次表</button>
+        </div>
+        <p class="result" id="voted" role="status">多数票选中钟楼厅。两份答案都抄了同一张旧票，票数再多也没带来新证据。</p>
+      </figure>
+      <p>没有可靠检查时，可以像[[self-consistency]]那样按最终答案投票。若能查到场次表，就能发现第二份才对。读论文时也分开看，<a href="https://arxiv.org/abs/2407.21787">多试几次至少答对一次</a>，和交给用户的那一次答对，是两种成绩。</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="format" aria-labelledby="format-title">
+    <div class="reading">
+      __FORMAT__
+      <p class="lead">Koko 写了「老地方见」。朋友大概懂，负责把地点填进日历的程序却犯了难。老地方是哪儿？这次要存草稿，还是直接发？</p>
+      <p>给程序一张有固定栏目的表，就好读多了。[[structured]]把「你给我什么，我交回什么」约好。比如用[[json]]写出 <code>{"place":"海边放映场","action":"draft"}</code>。这里 <code>place</code> 是地点，<code>draft</code> 表示只存草稿。</p>
+      <h3>边写边拦，能拦住哪种错误？</h3>
+      <p>[[schema]]规定两个字段都要填，地点只许填两个场地中的一个，动作只许填草稿或发送。[[constrained]]在生成每一格之前，先排除那些会让格式走不下去的候选。</p>
+      <figure class="workbench" id="constraints">
+        <figcaption><b>试着填一张不合格的表</b><span lang="en">Constrained decoding</span></figcaption>
+        <p>当天记录是「海边放映场」。用户还没同意发送。先试试填「老地方」，再试试填「钟楼厅」。</p>
+        <div class="live-only">
+          <label class="toggle"><input type="checkbox" id="strict" checked>写的时候就按格式拦截</label>
+          <div class="dual-knobs">
+            <label>地点 <span lang="en">place</span>
+              <select id="place">
+                <option>钟楼厅</option><option>海边放映场</option><option>老地方</option>
+              </select>
+            </label>
+            <label>动作 <span lang="en">action</span>
+              <select id="intent">
+                <option value="draft">存草稿 · draft</option><option value="send">直接发送 · send</option>
+              </select>
+            </label>
+          </div>
+          <code class="ticket-json" id="formatted"></code>
+          <ol class="gates" id="gates">
+            <li><b>格式 <small lang="en">Schema</small></b><span></span></li>
+            <li><b>地点 <small lang="en">Evidence</small></b><span></span></li>
+            <li><b>授权 <small lang="en">Permission</small></b><span></span></li>
+          </ol>
+          <p class="result" id="gate-note" role="status"></p>
+        </div>
+        <p class="fine">教学程序把一个选项当作一整块来检查。实际约束解码在词元层面筛选。即使「钟楼厅」能通过格式检查，今天的蓝票也用不上它。这里不保存或发送任何消息。</p>
+      </figure>
+      <details class="fold"><summary>程序怎么知道下一格允许填什么？<small>讲义 153–159 页</small></summary><div>
+        <p>这张小表可以画成[[fsm]]。先等地点，选完才能进入动作一栏，再等右花括号。它只需记住「填到哪了」和「下一步允许什么」。更复杂的嵌套格式还需要别的处理。原课以 <a href="https://arxiv.org/abs/2312.07104">SGLang 推断框架</a>举例。</p>
+        <ol class="paper-steps">
+          <li>要从邮件提取字段，可以把输入「邮件原文」和输出「日期、场地」写成 DSPy 的[[signature]]。程序就知道该把结果交到哪里。</li>
+          <li>若只需要「待核实」和「可起草」两个标签，可以接一个[[classifier]]给每类打分。选项会随场景改变时，也可把当前情况和候选动作分别转成向量，再比匹配度。<a href="__FILM__?t=4139">原课 1:08:59</a></li>
+          <li>若要真的调用工具，还要核对[[argument]]、[[permission]]和执行结果。回到<a href="01.html#call">第一讲的调用实验</a>，看一个看似合法的请求会在哪一步停下。</li>
+        </ol>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="chapter" id="context" aria-labelledby="context-title">
+    <div class="reading">
+      __CONTEXT__
+      <p class="lead">导演又发来三封长邮件，附上去年的海报和今晚的天气。Koko 只想写一行不让朋友跑错地方的通知。下次开口前，给助手看什么？</p>
+      <p>助手能参考的材料合起来叫[[context]]。除了你的问题，里面还可能有[[system-prompt]]、聊天记录、工具刚查到的结果和附件。决定取哪一段、摆在什么位置、什么时候拿走，就是[[context-engineering]]。</p>
+      <figure class="workbench" id="pack">
+        <figcaption><b>只带三张纸条去写信</b><span lang="en">Context engineering</span></figcaption>
+        <p>任务是替持票人核对今晚的放映地点并起草通知。选三张能让另一位同学接手的纸条，留意句子末尾的小字。</p>
+        <div class="live-only">
+          <div class="scraps" role="group" aria-label="选择上下文里的纸条，最多三张">
+            <button type="button" data-slip="old" aria-pressed="false"><small>旧请柬</small>上周印的 A17，钟楼厅。</button>
+            <button type="button" data-slip="who" aria-pressed="false"><small>持票人</small>蓝票 A17，今晚 19:00。</button>
+            <button type="button" data-slip="rain" aria-pressed="false"><small>天气</small>港口傍晚有微风。</button>
+            <button type="button" data-slip="seat" aria-pressed="false"><small>当日场次表</small>A17 改到海边放映场，B08 仍在钟楼厅。</button>
+            <button type="button" data-slip="other" aria-pressed="false"><small>朋友的票</small>红票 B08，今晚 19:00。</button>
+            <button type="button" data-slip="rule" aria-pressed="false"><small>委托原话</small>先写给我看。没经我确认，别发。</button>
+          </div>
+          <div class="changes">
+            <b id="packed">已选 0 / 3</b>
+            <button type="button" id="handoff" class="primary">交给 Koko</button>
+            <button type="button" id="clear-pack" class="under">重新选</button>
+          </div>
+          <p id="pass-note" class="result" role="status">点一下带走，再点一下放回去。试试把旧请柬和新场次表一起带上，挤掉的会是哪张？</p>
+        </div>
+        <p class="fine">这里只把三张纸条当作容量上限，真实模型按词元算。反馈逐项检查材料有没有带齐。缺少确认记录时，执行程序始终要拦住发送。</p>
+      </figure>
+      <a href="#review" class="ticket-next"><small>蓝票 4 / 4</small>试着独立回答十个问题 →</a>
+      <p>有时桌子还没满，重要的那句「先问我」却已经淹没在闲话里。这种材料变长后更难用好线索的现象叫[[context-rot]]。把旧档案暂时收进抽屉，需要时再[[retrieval]]。对变长的对话做[[compaction]]时，保留票号、当天证据、用户原话和待办状态。</p>
+      <details class="fold"><summary>核对三张纸条和两种摘要<small>打开看参考答案</small></summary><div>
+        <p>带「持票人」才能分清 A17 和 B08，带「当日场次表」才能排除旧地点，带「委托原话」才能保留动作边界。天气可以等到要提醒带外套时再查。</p>
+        <p>「今晚海边，通知朋友」丢了时间、票号和确认要求。更有用的记录是「当日场次表已核实蓝票 A17，19:00 海边放映场。只拟稿，等本人确认后才能发」。把摘要交给另一个人，让他回答「能发了吗」，就能测出区别。</p>
+      </div></details>
+      <h3 id="prefix">同一张新纸条，放在开头还是末尾？</h3>
+      <p>还记得缓存里的旧纸袋吗？[[prefix-cache]]让相同的开头有机会沿用上次的计算。试把新消息加到不同位置，看看第一处不一样的地方在哪里。</p>
+      <figure class="workbench" id="prefix-lab">
+        <figcaption><b>从左数，两次输入有多长的共同开头？</b><span lang="en">Prefix caching</span></figcaption>
+        <div class="switches live-only" role="group" aria-label="把天气消息插在哪里">
+          <button type="button" data-insert="4" aria-pressed="true">追加到末尾</button>
+          <button type="button" data-insert="2" aria-pressed="false">放进中间</button>
+          <button type="button" data-insert="0" aria-pressed="false">插在最前</button>
+        </div>
+        <div class="prefix-row"><b>上次</b><div class="strip" id="before"></div></div>
+        <div class="prefix-row"><b>这次</b><div class="strip" id="after"></div></div>
+        <p id="reused" class="result" role="status">末尾追加，开头四格相同。插到第一格，常规前缀缓存就得从头算起。</p>
+        <p class="fine">绿格表示可以复用的共同前缀。这里假设模型、设置、切分和缓存环境相同，不计分块限制。真实系统还要看缓存是否命中。<a href="__FILM__?t=4439">原课 1:13:59</a></p>
+      </figure>
+      <p>先把必要的规则放在可靠的位置。遇到过期或互相矛盾的指令，先纠正。不能为了多复用几格让助手按旧要求做事。</p>
+      <details class="fold"><summary>如果连档案摘要也放不下呢？<small>原课 1:16:01</small></summary><div>
+        <p>[[rlm]]换了一种读法。把整本档案交给一个可以查询的外部环境，模型写小程序找到相关片段，必要时把片段再交给模型处理。像是先查索引找到 9 月的放映记录，再逐日核对换场次数。漏查一天，最后的总数也可能错。</p>
+        <p>想比较两种办法，可以固定模型和任务，一次放整本档案，一次只取匹配的记录。分别统计找对地点、漏掉确认、误发、用时和开销。加一组「今天没公告」的题，看助手会不会停下来问人。</p>
+        <p><a href="__FILM__?t=4561">原课 1:16:01</a>　<a href="https://arxiv.org/abs/2512.24601">递归语言模型论文</a>　<a href="https://alexzhang13.github.io/blog/2025/rlm/">作者讲解</a>　<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">课表指定的上下文工程文章</a></p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="chapter" id="review" aria-labelledby="review-title">
+    <div class="reading">
+      <div class="after-label"><div class="edition"><span>AFTER CLASS</span><i></i>课后练习</div>
+        <a href="#share" class="under">直接去分享 ↓</a>
+      </div>
+      <h2 id="review-title">合上讲义，换你来教</h2>
+      <script type="application/json" id="questions">__QUESTIONS__</script>
+      <div id="quiz" class="example" hidden>
+        <div class="quiz-top">
+          <div>
+            <div class="kicker" id="round-info"></div>
+            <h3 tabindex="-1" id="prompt"></h3>
+          </div>
+          <div class="spot cat spot-3" id="reader" aria-hidden="true"></div>
+        </div>
+        <div class="choices" id="options" role="group" aria-labelledby="prompt"></div>
+        <p id="verdict" class="response" role="status"></p>
+        <div id="repeat-links"></div>
+        <div class="quiz-tail">
+          <a id="revisit" class="under" href="#intro" hidden>复习这节 ↑</a>
+          <button type="button" id="reset-quiz" class="under" hidden>重做十题 ↺</button>
+          <button type="button" id="quiz-next" class="primary" hidden>下一题 →</button>
+        </div>
+        <p class="fine">共十题。先选再看解析，最后可以单独练错题。只在当前页面记录作答，刷新即清空。</p>
+      </div>
+      <p class="lead">Koko 说「我们把模型调到每次都选第一名，它就再也不会写错地点了。」你会怎么回答？</p>
+      <details class="fold"><summary>用一分钟把蓝票的故事讲给朋友<small>试着先自己讲</small></summary>
+        <div><p>「假如你手里只有旧票，每次照着最眼熟的地址写，就会一直写钟楼。要给你当天的场次表，你才有机会把地址改成海边。模型也一样。」</p>
+        <p>「它先把话拆成小格，知道每格排在哪里。每个注意力头按自己的读法拿线索，合起来帮下一格打分。写第一格时，它已经一起读完了输入。后面可以翻旧记录，或者先试写几格再核对。写得快，还是得查地址、等确认。」</p></div>
+      </details>
+      <div class="case-end">
+        <h3>换个场景，试着给图书馆回信</h3>
+        <p>预约单写东馆，新短信写「自习室调到西馆」，却没说是哪一天。助手三次都写「西馆」，还要替你取消东馆的预约。你会保留哪几条证据，在哪一步叫停？</p>
+        <details class="fold"><summary>和 Michi 对答案</summary><div>
+          <p>留下预约编号、日期和「未经同意不能取消」的要求。按编号查当天预约系统，证据不够就询问图书馆。三次答案可能都来自同一条短信。把「查询」和「取消」设成不同权限，程序不能凭一句猜测动手。</p>
+          <p>再做一次速度测试。请求很长、第一字迟迟不来，就分别量排队和读入时间。已经出字却写得慢，就量后续间隔，比较开缓存和推测解码的效果。两次都检查地址和预约状态。</p>
+        </div></details>
+      </div>
+    </div>
+    <div class="wide closing">
+      <img src="pier.webp" loading="lazy" width="1774" height="887" alt="晚霞下，Michi 和 Koko 守着还没有寄出的信封，蓝色电影票露出一个角。">
+      <div class="closing-copy">
+        <h3>信写好了，蓝票还在。</h3>
+        <p>下次，场次表要从一整间档案室里找。该把哪一页交给模型？</p>
+        <div class="actions"><a class="primary" href="#share">带走分享卡</a>
+          <a class="watch" href="../island-cs329z.html#lecture-03">第三讲 · 检索增强生成 <span lang="en">RAG</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="share" aria-labelledby="share-title">
+    <div class="wide paper-mail">
+      <div>
+        <div class="edition"><span>POSTCARD</span><i></i>第二讲</div>
+        <h2 id="share-title">把这张蓝票寄给朋友</h2>
+        <p>让朋友猜猜蓝票到了谁手上。图片上的二维码通往第二讲，文字链接可以从你挑的那一节开始。</p>
+        <div class="talk-actions">
+          <a class="talk-route" href="02-talk.html"><span aria-hidden="true">▷</span> 五分钟投屏分享 <small>8 幕 · 附讲述提示</small></a>
+          <a class="under" href="02-talk.pdf" download="Miko-CS329Z-02.pdf">下载 PDF ↓</a>
+        </div>
+        <div class="live-only composer">
+          <label>让朋友从哪里开始
+            <select id="send-start">
+              <option value="">第二讲开头</option>
+              <option value="talk">五分钟投屏分享</option>
+              <option value="run">当前的注意力图</option>
+              <optgroup label="课堂导读">
+                __STARTS__
+              </optgroup>
+              <optgroup label="练习和资料">
+                <option value="position">位置 · Position</option>
+                <option value="multihead">多头注意力 · Multi-Head Attention</option>
+                <option value="prefill">预填充和解码 · Prefill &amp; Decode</option>
+                <option value="speculative">草稿核对 · Speculative Decoding</option>
+                <option value="ticket-draw">十张签 · Speculative Sampling</option>
+                <option value="pack">三张纸条 · Context Engineering</option>
+                <option value="evidence">论文实测 · Speculative Sampling</option>
+                <option value="glossary">中英术语表 · Glossary</option>
+                <option value="review">课后自测</option>
+                <option value="sources">原课与参考</option>
+              </optgroup>
+            </select>
+          </label>
+          <p id="share-preview"></p>
+          <input aria-label="公开分享链接" id="share-address" readonly type="url">
+          <div class="post-actions">
+            <button type="button" class="primary" id="copy-url">复制链接</button>
+            <button type="button" class="line-btn" id="copy-message">复制文案和链接</button>
+            <button type="button" class="line-btn" id="send-native" hidden>系统分享</button>
+          </div>
+          <p id="copy-notice" role="status"></p>
+          <textarea id="manual-copy" aria-label="请手动复制以下内容" hidden readonly rows="5"></textarea>
+        </div>
+        <p class="fine">链接不会附带作答或成绩。只有「当前的注意力图」会带上座号开关、词序、票色、当前格与头的选择。</p>
+      </div>
+      <figure>
+        <a class="preview-card" href="02-card.jpg"><img src="02-card.jpg" width="1080" height="1440" loading="lazy" alt="打开第二讲分享卡大图，两只猫在码头守着蓝票，下方是四步图解和课程二维码。"></a>
+        <figcaption><a class="under" href="02-card.jpg" download="Miko-CS329Z-02.jpg">保存分享卡 ↓</a><span>1080 × 1440</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter" id="sources" aria-labelledby="sources-title">
+    <div class="reading">
+      <div class="edition"><span>READING ROOM</span><i></i>资料室</div>
+      <h2 id="sources-title">带着问题回到原课</h2>
+      <p>这份中文伴读对应斯坦福大学（Stanford University）2026 年秋季《AI 智能体工程》（Engineering AI Agents）第二讲，Michael Ryan 主讲。蓝票故事、可改条件的模型和习题由 Miko 制作。论文图表标有出处，其余数字用于教学。</p>
+      <div class="reference-links">
+        <a href="__FILM__">第二讲原片 · 1:17:53</a>
+        <a href="__PDF__">官方讲义 · 176 页</a>
+        <a href="https://cs329z.stanford.edu/#schedule">Stanford 课表</a>
+        <a href="https://www.youtube.com/playlist?list=PLPRcF5HR02_U">系列播放列表</a>
+        <a href="01.html">回到第一讲</a>
+        <a href="glossary.html">中英术语表 Glossary</a>
+      </div>
+      <p class="fine">视频标题为 <span lang="en">LLMs for Agent Builders: Context Engineering</span>，讲义和课表用 <span lang="en">LLMs for Builders</span>。章节按原课内容重组。时间点参考<a href="https://github.com/forestqqqq/dubline-subs/tree/1496eae9c6431a28db4166186acfe4c5c167d31f/medias/Q5840">同一视频的社区英文转写</a>，并与讲义对读。转写可能听错，发言以原片为准。</p>
+      <p class="fine">原课<a href="__FILM__?t=113">开头介绍了三门课的分工</a>。想从零训练模型可以看 <a href="https://cs336.stanford.edu/">CS 336 · Language Modeling from Scratch</a>，想学语言处理和模型适配可以看 <a href="https://web.stanford.edu/class/cs224n/">CS 224N · Natural Language Processing with Deep Learning</a>。CS 329Z 把这些能力用在能查资料、调工具的助手里。</p>
+      <h3>课表列出的三篇阅读</h3>
+      <ol class="shelf">
+        <li><a href="https://arxiv.org/abs/1706.03762" lang="en">Vaswani et al. · Attention Is All You Need</a>
+          <p>先看<a href="https://arxiv.org/pdf/1706.03762#page=4">图 2</a>。左边一组查询、键和值，右边几组并行。试把<a href="#lenses">两只猫的图</a>摆在旁边，指出取份额和拼接各在哪里。</p></li>
+        <li><a href="https://arxiv.org/abs/2006.16236" lang="en">Katharopoulos et al. · Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention</a>
+          <p>看第 3 节。把键和值先合到一张表里，新来一格时要更新哪些数？再看第 4 节，作者在哪些任务上测了时间和显存？</p></li>
+        <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" lang="en">Rajasekaran et al. · Effective Context Engineering for AI Agents</a>
+          <p>回到<a href="#pack">三张纸条</a>，找一个现在就该带上的条件，再找一份可以等需要时再取的材料。</p></li>
+      </ol>
+      <h3>按讲义找论文和资料</h3>
+      <p>点左边的页码回到原图，点题名读论文或作者说明。标「延伸」的材料用来补足课上带过的步骤。手机上的 PDF 阅读器如果没跳页，可按标出的页码查找。</p>
+      __READINGS__
+    </div>
+  </section>
+</main>
+<footer><div class="frame"><a href="../island-cs329z.html">← 斯坦福岛</a><span>MIKO · CS 329Z　/　第二讲　·　自主学习伴读</span><a href="#top">回到开头 ↑</a></div></footer>
+</body>
+</html>
