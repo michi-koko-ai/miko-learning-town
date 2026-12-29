@@ -1,0 +1,70 @@
+/* Shared controls in the annotated lecture. */
+.choices {display:grid; gap:9px; justify-items:stretch; margin-top:15px}
+.choices button,.switch button,.chart-head select {
+  font-size:16px; min-height:46px; line-height:1.55; font-weight:550; color:var(--ink);
+  background:var(--sheet); border-radius:10px; border:1px solid #b4c4bf; padding:9px 14px
+}
+.choices button {text-align:left; display:flex; align-items:center; justify-content:space-between; gap:12px}
+.choices button::after {content:"→"; font:20px/1 var(--latin); color:var(--teal)}
+.choices button:hover,.switch button:hover {background:#fff4df; border-color:#c08446}
+.switch {display:flex; gap:5px; flex-wrap:wrap}
+.switch button[aria-pressed=true] {background:#16665d; color:white; border-color:#16665d}
+.response {font-size:16px; line-height:1.85; padding:14px 20px; background:#e8f3e9; border-radius:10px;
+  color:#145957; font-weight:550; margin-top:18px}
+.response.caution {background:#fff0da; color:#843a28}
+.response:empty {display:none}
+.investigate {display:grid; grid-template-columns:minmax(0,1fr) 29%; align-items:center; gap:6%; margin:17px 0}
+#question-clue {margin:6px 0 0; font-weight:600}
+#search-result {min-height:85px}
+#search-log {font-size:15px; margin-top:15px; padding-left:27px}
+#search-log:empty {margin:0}
+#search-again {font-size:15px; margin-top:5px}
+.word-lab .fine {margin-top:0}
+#scores .fold+.fold {margin-top:0}
+.chart-head {display:flex; justify-content:space-between; align-items:center; margin:24px 0 18px; flex-wrap:wrap; gap:16px}
+.chart-head label {display:flex; font-weight:550; font-size:15px; align-items:center; gap:12px}
+.chart-head select {background:var(--paper)}
+.plot {--first:155px; --last:58px; --g:14px; font-size:16px; font-variant-numeric:tabular-nums}
+#plot-title {font-weight:650; margin-bottom:14px}
+.columns {position:relative}
+.columns::before {content:""; position:absolute; inset:0 calc(var(--last) + var(--g)) 0 calc(var(--first) + var(--g));
+  background:linear-gradient(to right,#dadfd6 1px,transparent 1px) left / 25% 100%;
+  border-right:1px solid #dadfd6; pointer-events:none}
+.score {display:grid; grid-template-columns:var(--first) 1fr var(--last); align-items:center; gap:var(--g);
+  font-size:16px; min-height:40px; color:var(--muted)}
+.score b {font-size:15px; justify-self:end}
+.score i {position:relative; background:#758f8a; height:13px; border-radius:0 5px 5px 0;
+  width:var(--value); transition:width .36s ease,background .3s}
+.score.compared {color:var(--pine); font-weight:700}
+.score.compared i {background:var(--pine)}
+.score[data-id=react] {color:var(--rust); font-weight:700}
+.score[data-id=react] i {background:#c64e2b}
+.plot-axis {display:flex; position:relative; margin:4px calc(var(--last) + var(--g)) 0 calc(var(--first) + var(--g));
+  justify-content:space-between; font:15px/1.5 var(--latin); color:var(--muted)}
+.plot-axis span {position:relative; width:30px; text-align:center; margin-inline:-15px}
+@media (max-width:760px) {
+  .investigate {display:block}
+  .investigate {position:relative}
+  .investigate .cat {position:absolute; width:73px; right:0; top:-3px}
+  #question-clue {padding-right:82px; min-height:53px}
+  .investigate .choices {margin-top:9px}
+  .choices button,.switch button {font-size:15px; padding:9px 13px}
+  .response {font-size:15px; padding:12px 15px}
+  .plot {--first:124px; --last:48px; --g:9px}
+  .score,.score b {font-size:14px}
+  .chart-head {gap:10px}
+}
+@media (max-width:520px) {
+  .chart-head label {display:grid; gap:6px; width:100%}
+  .chart-head select {width:100%; max-width:100%}
+  .chart-head .switch {width:100%}
+  .chart-head .switch button {flex:1}
+  .plot {--first:0px; --last:0px; --g:0px}
+  .score {grid-template-columns:1fr auto; margin-bottom:11px; padding:0; row-gap:5px}
+  .score i {grid-row:2; grid-column:1/-1; height:10px; border-radius:4px}
+  .columns::before {display:none}
+  .score::before {content:""; width:100%; background:#e8ece7; height:10px; border-radius:4px; grid-row:2; grid-column:1/-1}
+  .plot-axis {margin:0 9px; font-size:13px}
+  .plot-axis span:last-child {padding-right:3px}
+  .plot-axis span:first-child {padding-left:3px}
+}

@@ -14,7 +14,9 @@
   <link rel="preload" as="font" href="brush.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="coast.css?v=b9caa5226d38">
   <link rel="stylesheet" href="lesson.css?v=922a316f8e1b">
+  <link rel="stylesheet" href="experiments.css?v=9847c806fc80">
   <script defer src="lesson.js?v=dcb4cecc98f4"></script>
+  <script defer src="experiments.js?v=0859780f0f4b"></script>
 </head>
 <body id="top">
 <a class="skip" href="#intro">跳到课程正文</a>
@@ -263,7 +265,20 @@
       <div class="example" id="remote">
         <span class="kicker">课堂重演 · 讲义 35–36 页</span>
         <h3>除了 Apple Remote，还有什么能控制它最初配套的程序？</h3>
-        <p>先说出一个你觉得可能的答案。然后试着找出问题里需要查证的两个事实。</p>
+        <div class="word-lab" hidden>
+          <div class="investigate">
+            <div>
+              <p id="question-step" class="kicker"></p>
+              <p id="question-clue"></p>
+              <div id="search-options" class="choices" role="group" aria-labelledby="question-clue"></div>
+            </div>
+            <div class="spot cat spot-2" aria-hidden="true"></div>
+          </div>
+          <div id="search-result" class="response" role="status"></div>
+          <ol id="search-log" aria-label="已经取得的证据"></ol>
+          <button type="button" id="search-again" class="under">重新检索 ↺</button>
+          <p class="fine">根据课堂例子改编，全程使用本地资料。</p>
+        </div>
         <details class="fold"><summary>揭开课堂上的三次检索</summary>
           <div><ol class="paper-steps">
             <li><b>查 Apple Remote。</b>最初配套的程序是 Front Row。若凭印象把起点设成 Apple TV，后面每一步都可能很流畅，最终却答偏了。</li>
@@ -293,7 +308,41 @@
       <div id="scores" class="paper-lab">
         <span class="kicker">读论文 · 回看第 37 页</span>
         <h3>能查资料，就一定答得更好吗？</h3>
-        <p>ReAct 论文用 PaLM-540B 做了两个实验。对比 CoT，ReAct 在 HotpotQA 多跳问答低了 2.0 个百分点，在 FEVER 事实核验却高了 4.6 个百分点。先说明比的是哪两种方法，再判断优势。</p>
+        <p>先押一个答案。ReAct 相比 CoT 的优势，在换一个任务后还成立吗？</p>
+        <div class="scores-lab" hidden>
+          <div class="chart-head">
+            <div class="switch" role="group" aria-label="选择评测任务">
+              <button type="button" data-bench="0" aria-pressed="true">HotpotQA</button>
+              <button type="button" data-bench="1" aria-pressed="false">FEVER</button>
+            </div>
+            <label>用 ReAct 对比
+              <select id="baseline" aria-label="用 ReAct 对比的方法">
+                <option value="cot">CoT</option><option value="act">Act</option><option value="standard">Standard</option>
+                <option value="sc">CoT-SC</option><option value="screact">CoT-SC → ReAct</option><option value="reactsc">ReAct → CoT-SC</option>
+              </select>
+            </label>
+          </div>
+          <div class="plot" role="group" aria-labelledby="plot-title">
+            <p id="plot-title"></p>
+            <div class="columns">
+              <div class="score" data-id="standard" data-scores="28.7,57.1"><span>Standard</span><i></i><b></b></div>
+              <div class="score" data-id="cot" data-scores="29.4,56.3"><span>CoT</span><i></i><b></b></div>
+              <div class="score" data-id="sc" data-scores="33.4,60.4"><span>CoT-SC</span><i></i><b></b></div>
+              <div class="score" data-id="act" data-scores="25.7,58.9"><span>Act</span><i></i><b></b></div>
+              <div class="score" data-id="react" data-scores="27.4,60.9"><span>ReAct</span><i></i><b></b></div>
+              <div class="score" data-id="screact" data-scores="34.2,64.6"><span>CoT-SC → ReAct</span><i></i><b></b></div>
+              <div class="score" data-id="reactsc" data-scores="35.1,62.0"><span>ReAct → CoT-SC</span><i></i><b></b></div>
+            </div>
+            <div class="plot-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+          </div>
+          <p class="response" id="score-note" role="status"></p>
+          <p class="fine">PaLM-540B · 原论文表 1 中的提示方法。横轴 0–100%。两套任务、两种指标，只在同一任务内作比较。</p>
+        </div>
+        <details class="fold"><summary>换任务后，为什么会翻转？<small>成本与组合策略</small></summary>
+          <div><p>对比 CoT，ReAct 在 HotpotQA 多跳问答低了 2.0 个百分点，在 FEVER 事实核验却高了 4.6 个百分点。事实核验中词语的细微差别就可能改变标签，外部证据很有用。多跳检索若搜空或选错方向，后面几步会一起受影响。这是论文给出的解释线索，表格本身不能证明因果。</p>
+          <p>换成对比 Act，ReAct 在这两项都高。两组比较问的是不同的问题。前者比较加入行动与观察，后者看加入显式推理能否帮助行动。</p>
+          <p>CoT-SC 在这里采样 21 条推理路径并投票。组合策略把一次失败变成了切换信号。先投票却没有过半时可以改查资料，先检索用完步数仍答不出时也可以改为投票。两种组合各赢下一项任务，比较时别忘记采样和搜索的成本。</p></div>
+        </details>
         <details class="fold"><summary>课堂问答 · 「幻觉为零」的分母是谁？<small>36:52</small></summary>
           <div><p>作者为 HotpotQA 的两种方法各抽了 50 条成功、50 条失败轨迹，一共 200 条。表 2 里，ReAct 失败样本中有 0% 被归为幻觉，CoT 的相应比例为 56%。<strong>零来自这批被人工检查的失败样本。</strong></p>
           <p>ReAct 的失败中还有推理错误、检索错误和题目标注歧义。答对的一组里，ReAct 有 6%、CoT 有 14% 的路径被判为假阳性。只看终点会把靠错误理由猜对也算进去。</p>
