@@ -43,7 +43,7 @@ function checkView() {
     if(nav.right>utility.left+1)problems.add('Nav / utility overlap');
   }
   if(logo.right>utility.left+1)problems.add('Logo / utility overlap');
-  for(const el of all('header a,header button,#ports a,#ports button,#crew,.ship,.compass,.v-welcome a'))bounds(el,true);
+  for(const el of all('header a,header button,#ports a,#ports button,#crew,.ship,.compass,.v-welcome a,.v-campus'))bounds(el,true);
   for(const el of all('article,article button,article a,article h1,article h2,article table,.vl-tabwrap'))bounds(el,false);
   return [...problems];
 }
