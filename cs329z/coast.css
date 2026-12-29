@@ -1,0 +1,267 @@
+/* Shared paper, ink, type and controls for the course and its companions. */
+@font-face {
+  font-family: 'Miko brush';
+  src: url(brush.woff2) format('woff2');
+  font-display: swap;
+}
+:root {
+  --ink: #153f51;
+  --teal: #096763;
+  --red: #ae3f2a;
+  --gold: #d39238;
+  --paper: #fffbf2;
+  --sheet: #fffefa;
+  --line: #d9d0ba;
+  --muted: #536872;
+  --serif: 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', STSong, serif;
+  --sans: 'PingFang SC', 'Microsoft Yahei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  --latin: Georgia, 'Times New Roman', serif;
+  --brush: 'Miko brush', var(--serif);
+  color: var(--ink);
+  font: 16px/1.8 var(--sans);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+* {box-sizing: border-box}
+[hidden] {display:none!important}
+body, h1, h2, h3, h4, p, li, ol, figure, blockquote {margin:0}
+a {color:inherit; text-underline-offset:.24em; text-decoration-thickness:1px}
+a:hover {color:var(--red)}
+button, input, select, textarea {font:inherit; color:inherit}
+button, select, summary {cursor:pointer}
+button {border:0; background:none; padding:0}
+button:disabled {cursor:default}
+img {display:block; max-width:100%; height:auto}
+:focus-visible {outline:3px solid #006797; outline-offset:4px; border-radius:4px}
+::selection {color:#153f51; background:#ffd7a6}
+.skip {position:fixed; top:-120px; left:12px; padding:10px 20px; border-radius:12px; z-index:20; background:#fff}
+.skip:focus {top:12px}
+.frame {width:min(88%, 1200px); margin-inline:auto}
+.mast {background:#fffaf0; border-bottom:1px solid #d8c6a8; position:relative; z-index:4}
+.bar, .identity, .bar nav, .map-link, .actions, .watch, .edition, .primary, .ruling, footer .frame {
+  display:flex; align-items:center
+}
+.bar {width:min(92%,1460px); min-height:70px; justify-content:space-between; gap:24px}
+.identity {font:bold 22px/1.4 var(--serif); gap:10px; white-space:nowrap}
+.identity svg {width:41px}
+.bar a, .primary, .watch, .station, .materials a, .accent, .replay a, .after a, footer a {text-decoration:none}
+.bar nav {font-size:15px; gap:clamp(20px,3.2vw,52px); font-weight:650; margin-right:5%}
+.bar nav a {display:flex; align-items:center; min-height:52px; position:relative}
+.bar nav a[aria-current] {color:var(--red)}
+.bar nav a[aria-current]::after {
+  content:""; position:absolute; height:3px; background:var(--red); border-radius:50%;
+  left:7%; right:7%; bottom:5px; transform:rotate(-2deg)
+}
+.map-link {
+  gap:7px; font-size:14px; font-weight:650; color:var(--teal); padding:6px 17px; border-radius:30px;
+  min-height:42px; border:1px solid #88aba3; white-space:nowrap
+}
+.map-link:hover {background:#eff7eb; color:var(--ink)}
+.map-link svg, .glyph {width:19px; height:19px; stroke:currentColor; stroke-linejoin:round;
+  stroke-linecap:round; fill:none; stroke-width:1.8}
+.edition {gap:13px; font-size:13px; font-weight:700; letter-spacing:.14em; color:var(--red)}
+.edition i {display:inline-block; width:29px; height:1px; background:currentColor; opacity:.7}
+.edition span {font:700 16px/1 var(--latin); letter-spacing:.085em}
+.primary {
+  background:#b94129; color:white; border:1px solid #ad3b23; box-shadow:0 3px #833825, 0 6px 14px #682e1c1a;
+  font-weight:700; font-size:16px; min-height:50px; padding:10px 23px; border-radius:32px; gap:23px;
+  justify-content:center; transition:transform .18s,background .18s
+}
+.primary span {font:24px/1 var(--latin)}
+.primary:hover {color:white; transform:translateY(-2px); background:#a03623}
+.primary:active {transform:translateY(2px); box-shadow:0 1px #833825}
+h2 {font:bold clamp(25px,2.2vw,36px)/1.5 var(--serif); letter-spacing:.02em}
+h3 {font:bold 22px/1.5 var(--serif)}
+.fine {color:var(--muted); font-size:14px; line-height:1.9}
+.fine a {color:var(--teal)}
+footer {border-top:1px solid var(--line); color:var(--muted); font-size:14px}
+footer .frame {min-height:86px; padding-block:18px; justify-content:space-between; gap:12px; flex-wrap:wrap}
+footer a {color:var(--teal); font-weight:650}
+
+/* The bay is painted to bleed into the paper on the left. */
+.arrival {
+  position:relative; display:grid; align-items:center; overflow:hidden;
+  min-height:clamp(488px,43.5vw,820px); isolation:isolate; background:#fdf4e6
+}
+.panorama {position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:65% 51%}
+.arrival::before {content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(100deg, #fff7e845 14%, #fff7e855 28%, transparent 48%)}
+.wave {position:absolute; width:100%; left:0; bottom:-1px; height:clamp(24px,3.2vw,60px); fill:var(--paper); pointer-events:none}
+.introduction {padding:44px 0 70px; width:min(86%,1550px)}
+.introduction h1 {
+  display:flex; align-items:center; gap:18px; margin:clamp(9px,1vw,21px) 0 3px -.04em;
+  color:#123f51; font:400 clamp(75px,6.8vw,132px)/1.1 var(--brush); letter-spacing:-.055em
+}
+.paw-stamp {width:.4em; transform:rotate(9deg); margin:.15em 0 0 -.02em; color:#c7513a}
+.english {font:italic clamp(26px,2.42vw,45px)/1.3 var(--latin); letter-spacing:.01em; color:#136467}
+.invitation {font-weight:500; line-height:1.95; margin:clamp(18px,1.9vw,32px) 0; font-size:clamp(16px,1.24vw,23px)}
+.actions {gap:clamp(19px,1.9vw,34px); padding-top:4px}
+.actions .primary {font-size:clamp(16px,1.17vw,21px); min-height:54px; padding-inline:26px; gap:27px}
+.watch {font-size:clamp(15px,1.11vw,19px); gap:8px; font-weight:650; min-height:46px}
+.watch svg {width:29px; height:29px}
+
+/* A five-stop line. The illustrated places and the text are a single tap target. */
+.timetable {padding-block:clamp(22px,3vw,48px) clamp(54px,6vw,90px)}
+.ruling {gap:17px}
+.ruling span {font:600 14px/1.5 var(--sans); letter-spacing:.06em; color:var(--muted)}
+.accent, .after a {margin-left:auto; font-weight:650; font-size:15px; color:var(--teal); padding:8px 0}
+.stops {
+  position:relative; display:grid; grid-template-columns:repeat(5,1fr);
+  --size:clamp(96px,10.2vw,160px); margin:15px 0 34px; isolation:isolate; background:var(--paper)
+}
+.stops::before, .stops::after {
+  content:""; position:absolute; top:calc(var(--size) + 10px); left:10%; right:10%;
+  border-top:2px dashed #849993; z-index:-1
+}
+.stops::after {border:none; height:3px; border-radius:4px; background:#c0452b; width:calc(var(--stop,0) * 20%); transition:width .38s ease}
+.station {display:flex; flex-direction:column; align-items:center; gap:0; color:var(--ink)}
+.spot {
+  width:var(--size,112px); mask-image:linear-gradient(transparent,black 7%,black 96%,transparent); aspect-ratio:1; display:block; background-image:url(stops.webp);
+  background-size:300% 200%; background-position:var(--x,0) var(--y,0); mix-blend-mode:multiply; transition:transform .25s
+}
+.spot-1, .spot-4 {--x:50%}
+.spot-2, .spot-5 {--x:100%}
+.spot-3, .spot-4, .spot-5 {--y:100%}
+.station i {
+  width:15px; height:15px; border-radius:50%; background:var(--paper); margin:4px 0 10px;
+  border:3px solid #527a78; box-shadow:0 0 0 4px var(--paper)
+}
+.station b {font-size:17px}
+.station small {font:15px/1.6 var(--latin); font-variant-numeric:tabular-nums; color:var(--muted); letter-spacing:.04em}
+.station[aria-current] {color:var(--red)}
+.station[aria-current] i {background:var(--red); border-color:#fff9e8; box-shadow:0 0 0 3px var(--red),0 0 0 7px #ffedd6}
+.station:hover .spot,.station:focus-visible .spot,.station[aria-current] .spot {transform:translateY(-4px)}
+.classes {
+  background:var(--sheet); border:1px solid #e1d5be; border-radius:18px;
+  box-shadow:0 5px 0 #efe5d3; overflow:clip
+}
+.group-title,.after {display:flex; align-items:center; gap:20px; background:#edf3e9; padding:18px 32px}
+.group-title h3 {color:var(--teal)}
+.group-title p {font-size:15px}
+.group ol {list-style:none; padding:0 32px}
+.group li {padding:24px 0; display:grid; grid-template-columns:64px 1fr auto; align-items:center; gap:22px}
+.group li:target {background:#fff2d8}
+.group li + li {border-top:1px dashed var(--line)}
+.date {text-align:center; display:grid; gap:7px; font-family:var(--latin)}
+.date b {font-size:36px; line-height:1; color:var(--red); font-weight:normal}
+.date small {font-size:14px; color:var(--muted); letter-spacing:.08em}
+.subject h4 {font-size:19px; line-height:1.5}
+.subject span {font:16px/1.45 var(--latin); color:var(--muted)}
+.subject p {margin-top:3px; font-size:15px}
+.materials {display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.materials a,.after a {font-weight:650; font-size:15px; padding:8px 11px; color:var(--teal)}
+.materials a:hover,.accent:hover,.after a:hover {text-decoration:underline}
+.materials .study {background:#ffeadb; border-radius:25px; padding-inline:19px; color:#963820}
+.materials .study:hover {background:#ffdfc8; text-decoration:none}
+.after {background:none; font-weight:650; padding:12px 4px}
+.listen {background:#f6efdf; border-block:1px solid #e9dfc9; padding:clamp(40px,6vw,80px) 0}
+.side {display:grid; grid-template-columns:.84fr 1fr; align-items:center; gap:10%}
+.side h2 {margin:12px 0 20px}
+.side p {line-height:2}
+.side .primary {margin-top:24px; width:fit-content}
+.replay h3 {display:flex; justify-content:space-between; align-items:center; margin-bottom:10px}
+.replay small {font:16px/1.6 var(--latin); color:var(--muted)}
+.replay a {display:flex; align-items:center; font-weight:550; padding:12px 0; border-bottom:1px dashed #cfc1a8}
+.replay a::after {content:'↗'; margin-left:auto; color:var(--teal)}
+.replay time {font:16px/1.5 var(--latin); font-variant-numeric:tabular-nums; color:var(--red); min-width:74px}
+.sources {padding:clamp(44px,5vw,80px) 0}
+.sources h2 {margin-bottom:10px}
+.reference-links {display:flex; flex-wrap:wrap; gap:3px 26px; margin:15px 0 22px}
+.reference-links a {color:var(--teal); font-weight:600; display:inline-flex; align-items:center; min-height:44px}
+
+@media (min-width:1850px) {
+  .panorama {object-position:70% 51%}
+  .arrival::before {background:linear-gradient(90deg,#fff7e87a 26%,transparent 52%)}
+}
+@media (max-width:1050px) {
+  .bar nav {margin:0; gap:23px}
+  .introduction {width:90%; padding-block:34px 46px}
+  .introduction h1 {font-size:7.9vw}
+  .arrival {min-height:clamp(382px,48vw,488px)}
+  .arrival::before {background:linear-gradient(90deg,#fff7e8ed 10%,#fff7e8be 32%,transparent 56%)}
+  .actions .primary {gap:13px; padding-inline:20px}
+  .materials {max-width:166px}
+  .group li {grid-template-columns:54px 1fr auto}
+  .side {gap:6%}
+}
+@media (max-width:800px) {
+  .bar {min-height:64px; gap:14px}
+  .identity {font-size:18px}
+  .identity svg {width:34px}
+  .bar nav {gap:16px; font-size:14px}
+  .map-link {padding-inline:10px}
+  .panorama {object-position:68% center}
+  .invitation {font-size:15px; margin:12px 0}
+  .english {font-size:24px}
+  .introduction .edition {font-size:11px}
+  .actions .primary {min-height:46px; font-size:14px}
+  .actions {gap:15px}
+  .watch {font-size:14px}
+  .group-title {flex-wrap:wrap; gap:4px 16px; padding:15px 23px}
+  .group ol {padding:0 20px}
+  .group li {gap:15px}
+  .side {grid-template-columns:1fr; gap:42px}
+}
+@media (max-width:700px) {
+  .bar {min-height:56px; gap:10px}
+  .identity {gap:6px; font-size:17px}
+  .map-link {border:0; padding:5px 0; font-size:13px}
+  .bar nav {gap:14px; font-size:13px}
+  .bar nav a:first-child,.bar nav a:nth-child(3) {display:none}
+  .arrival {display:block; min-height:0; background:var(--paper)}
+  .panorama {position:relative; width:100%; height:clamp(248px,75vw,408px); object-position:right 55%}
+  .arrival::before {display:none}
+  .wave {top:calc(clamp(248px,75vw,408px) - 26px); height:27px}
+  .introduction {position:relative; z-index:1; padding:12px 0 32px; text-align:center}
+  .introduction h1 {font-size:clamp(52px,14.5vw,76px); margin:9px 0 4px; justify-content:center; gap:10px}
+  .english {font-size:clamp(22px,5.8vw,28px)}
+  .invitation {font-size:15px; line-height:1.8; text-wrap:balance; margin:14px 0 17px}
+  .edition {font-size:12px; justify-content:center; gap:10px}
+  .edition span {font-size:14px}
+  .actions {justify-content:center; gap:24px}
+  .actions .primary {min-height:48px; font-size:15px; padding-inline:21px}
+  .watch {font-size:14px; gap:6px}
+  .watch svg {width:25px}
+  .frame {width:90%}
+  .timetable {border-top:1px dashed var(--line); padding:25px 0 34px}
+  .ruling {gap:9px; flex-wrap:wrap}
+  .ruling h2 {font-size:22px}
+  .ruling span {font-size:12px}
+  .accent {font-size:12px}
+  .stops {--size:17.9vw; margin:15px 0 24px}
+  .station b {font-size:15px}
+  .station small {font-size:13px}
+  .station i {margin-bottom:7px}
+  .group-title {padding:16px 18px}
+  .group-title h3 {font-size:20px}
+  .group-title p {font-size:14px}
+  .group li {grid-template-columns:36px 1fr; gap:7px 14px; align-items:start; padding:17px 0 14px}
+  .group ol {padding:0 15px}
+  .date b {font-size:28px}
+  .date small {font-size:12px}
+  .subject h4 {font-size:17px}
+  .subject span {font-size:15px}
+  .subject p {font-size:14px}
+  .materials {grid-column:2; max-width:none; gap:3px 14px}
+  .materials a,.materials .study,.after a {padding:8px 0; font-size:14px}
+  .materials .study {background:transparent}
+  .after {font-size:14px; gap:6px; padding-block:15px 8px}
+  .fine {font-size:13px}
+  .side .edition {justify-content:flex-start}
+  .replay h3 {flex-wrap:wrap; gap:10px}
+  .replay time {min-width:65px}
+  .replay a {font-size:14px}
+  .reference-links {gap:0 18px}
+  .reference-links a {font-size:14px}
+  footer .frame span {order:3; width:100%; font-size:12px}
+}
+@media (max-width:430px) {
+  .bar {width:93%}
+  .bar nav a:last-child {display:none}
+  .bar nav a {font-size:13px}
+  .bar .map-link svg {display:none}
+  .ruling span {display:none}
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important; transition:none!important; scroll-behavior:auto!important}
+}

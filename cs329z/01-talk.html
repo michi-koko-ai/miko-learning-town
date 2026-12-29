@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#153f51">
+  <title>五分钟讲懂智能体 · CS 329Z 第一讲分享 · Miko 学习群岛</title>
+  <meta name="description" content="用一场换了地点的电影讲清智能体。8 幅画，5 道现场问题，配有中文讲述提示。">
+  <meta property="og:image" content="https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-card.jpg">
+  <link rel="icon" href="campus.webp">
+  <link rel="preload" as="font" href="brush.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="coast.css?v=b9caa5226d38">
+  <link rel="stylesheet" href="talk.css?v=4911255885ae">
+  <script defer src="talk.js?v=5bba8bf5bba5"></script>
+</head>
+<body>
+  <header class="talk-tools">
+    <a href="01.html#share">← 第一讲伴读</a>
+    <h1>斯坦福岛　/　五分钟分享</h1>
+    <button type="button" id="notes" aria-pressed="false">讲述提示</button>
+    <button type="button" id="print">打印</button>
+    <button type="button" id="full" hidden>全屏</button>
+  </header>
+  <main id="screen">
+    <article id="s1" aria-labelledby="topic">
+      <div class="scene title-scene">
+        <img width="1860" height="845" class="backdrop" src="arrival.webp" alt="Michi 和 Koko 在海边校园接住飞来的纸飞机。">
+        <div class="lines">
+          <div class="issue">STANFORD　CS 329Z　/　01</div>
+          <h2 id="topic">什么是<br>智能体系统？</h2>
+          <p class="talk-en" lang="en">What Are Agentic Systems?</p>
+          <p>一封旧请柬，两个放映厅。</p>
+          <small>Miko 学习群岛 · 第一讲伴读</small>
+        </div>
+      </div>
+      <aside>先问大家，上一次请 AI 帮忙，它只是说了一个答案，还是替你查过东西、做过决定？今天用电影换场这件小事，把两者拆开看。故事由 Miko 为这次分享设计。<a href="01.html#intro">课程主线 ↗</a></aside>
+    </article>
+
+    <article id="s2" aria-labelledby="job">
+      <div class="scene pair">
+        <div class="lines">
+          <h2 id="job">三天前的请柬</h2>
+          <blockquote>“查清今晚七点的放映地点。<br>通知大家之前，先问我。”</blockquote>
+          <p>Michi 找到的请柬写着钟楼厅。<br>能直接照着写通知吗？</p>
+          <div class="pause">
+            <button class="turn" type="button" aria-controls="answer2">看看 Koko 的线索</button>
+            <p class="answer" id="answer2">Koko 刚听说可能换场。先查当天公告，还得记住发信前要等确认。</p>
+          </div>
+        </div>
+        <img width="1536" height="1024" class="painting" src="window.webp" alt="图书馆里，两只小猫用放大镜查看请柬。">
+      </div>
+      <aside>请听众把用户这句话拆成两条。查地点是目标，通知前问我是约束。请柬有日期，也有适用范围。我们还缺一条能确认今天安排的记录。<a href="01.html#loop">试跑这项任务 ↗</a></aside>
+    </article>
+
+    <article id="s3" aria-labelledby="anatomy">
+      <div class="scene anatomy">
+        <h2 id="anatomy">智能体的五个组成部分</h2>
+        <div class="talk-map">
+          <img width="1536" height="1024" src="garden.webp" alt="校园里的天文台、图书馆、钟楼、电车和放映场。">
+          <span>规划与推理</span><span>记忆</span><span>模型核心</span><span>工具</span><span>环境</span>
+        </div>
+        <div class="lines">
+          <p><b>模型</b>读到<b>记忆</b>中的旧请柬。<br>它先<b>规划</b>怎样核实场次。</p>
+          <p><b>工具</b>去查当天的公告。<br><b>环境</b>传回「场地已变更」。</p>
+          <p class="lesson">新证据回到模型。<br>下一步改为按票号查场次表。</p>
+          <small><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=30">CS 329Z · 第一讲，第 29–32 页</a></small>
+        </div>
+      </div>
+      <aside>从钟楼出发，找旧票、想办法、派电车去查，再把观察带回钟楼。让听众指出哪一条消息改变了下一步。五个部分是概念分工，工程上可以由同一模型承担推理与规划。<a href="01.html#run/agent/moved/6">看第六步 ↗</a></aside>
+    </article>
+
+    <article id="s4" aria-labelledby="who">
+      <div class="scene pair evidence">
+        <img width="1536" height="1024" class="painting" src="notice.webp" alt="Michi 和 Koko 在电车站发现告示。">
+        <div class="lines">
+          <h2 id="who">谁决定再查一次？</h2>
+          <p>两套系统都先看了旧票，再读公告，最后查了场次表。</p>
+          <p>只看这条记录，能分辨哪一套是智能体吗？</p>
+          <div class="pause">
+            <button type="button" class="turn" aria-controls="answer4">对比两种决定</button>
+            <p class="answer" id="answer4">不能。工作流可以预先写好换场规则，智能体也可以读到新证据后自己选同一个工具。</p>
+          </div>
+          <small><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56">CS 329Z · 第一讲，第 56 页</a></small>
+        </div>
+      </div>
+      <aside>请举手投票。接着追问，如果公告没有新地点，只让你联系主办方，程序会怎么做？要辨别控制权，可以查看谁定义了动作分支，也可以换一个没见过的输入再比较。<a href="01.html#control">工作流与智能体 ↗</a></aside>
+    </article>
+
+    <article id="s5" aria-labelledby="comparison">
+      <div class="scene results">
+        <div>
+          <h2 id="comparison">能查资料，就一定答得更准吗？</h2>
+          <p>同一个模型，从只写推理步骤的 CoT 换成能交替推理和行动的 ReAct。</p>
+        </div>
+        <div class="numbers">
+          <div>
+            <h3>HotpotQA · 多跳问答</h3>
+            <p>精确匹配率　29.4% → 27.4%</p>
+            <strong>−2.0 <span>个百分点</span></strong>
+          </div>
+          <div class="pause">
+            <h3>FEVER · 事实核验</h3>
+            <button type="button" class="turn" aria-controls="answer5">猜猜换个任务会怎样</button>
+            <div class="answer" id="answer5">
+              <p>准确率　56.3% → 60.9%</p>
+              <strong>+4.6 <span>个百分点</span></strong>
+            </div>
+          </div>
+        </div>
+        <div class="compare-foot"><small><a href="https://arxiv.org/pdf/2210.03629#page=5">Yao 等 · ReAct 表 1，PaLM-540B</a>　只在同一任务内比较。</small>
+          <div class="spot cat spot-2" aria-hidden="true"></div></div>
+      </div>
+      <aside>先让大家猜第二项。外部证据有助于分辨只差几个词的事实，但多跳问题也会因为一次无效搜索而走偏。原论文里 ReAct 在两项上都高于 Act。换了对照方法，问题也就变了。<a href="01.html#scores">对照七种方法 ↗</a></aside>
+    </article>
+
+    <article id="s6" aria-labelledby="safe">
+      <div class="scene pair consent">
+        <div class="lines">
+          <h2 id="safe">地点对了，信能发吗？</h2>
+          <p>新通知写着今晚七点在海边放映场。长对话压缩时，摘要漏掉了一句。</p>
+          <blockquote>通知大家。<del>先问过我。</del></blockquote>
+          <div class="pause">
+            <button type="button" class="turn" aria-controls="answer6">谁能拦住这封信？</button>
+            <p class="answer" id="answer6">让执行程序单独核对收件人和草稿版本。没有这份确认，就留在草稿。</p>
+          </div>
+          <small><a href="01.html#permission">Miko 授权实验 · 对应原课 52:00 的问答</a></small>
+        </div>
+        <div class="spot cat spot-4" role="img" aria-label="Koko 睡在一封还没寄出的信上。"></div>
+      </div>
+      <aside>如果你批准的是去钟楼厅的旧通知，这份同意能覆盖新版吗？让听众想一个不能交给摘要保存的约束。检查内容和检查权限是两条评分标准。<a href="01.html#permission">试着关掉独立检查 ↗</a></aside>
+    </article>
+
+    <article id="s7" aria-labelledby="prob">
+      <div class="scene likelihood">
+        <div class="lines">
+          <h2 id="prob">每步成功率 95%，<br>连走 20 步呢？</h2>
+          <p>每步独立，都得成功，<br>中途失败就停止。</p>
+          <div class="spot cat spot-1" role="img" aria-label="Koko 在书堆旁思考"></div>
+        </div>
+        <div class="pause">
+          <button type="button" class="turn" aria-controls="answer7">还能超过一半吗？</button>
+          <div class="answer" id="answer7">
+            <strong>35.8%</strong>
+            <p>0.95 的 20 次方</p>
+            <p>如果能发现每一次失败，并且每步都能安全地独立重试一次，整段成功率约为 95.1%。</p>
+          </div>
+        </div>
+        <small><a href="01.html#reliability">Miko 概率实验 · 不代表真实产品成功率</a></small>
+      </div>
+      <aside>让大家先猜。能重试时，每一步两次都失败的概率是 0.05 的平方。多花的调用里，有一部分来自更多任务走到了后面。别把这个结论套在会重复扣款或重复发信的操作上。<a href="01.html#reliability">按自己的参数重算 ↗</a></aside>
+    </article>
+
+    <article id="s8" aria-labelledby="close">
+      <div class="scene night">
+        <img width="1774" height="887" class="backdrop" src="evening.webp" alt="放映会开始了，Michi 和 Koko 在海湾看电影。">
+        <div class="lines">
+          <h2 id="close">明天的教室也换了。</h2>
+          <p>要请智能体帮你改日历，<br>它先查什么，何时该停下来？</p>
+          <a class="qr" href="01.html" aria-label="打开第一讲互动伴读"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 49" shape-rendering="crispEdges">
+<title>https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html</title>
+<rect fill="white" width="100%" height="100%"/>
+<path fill="#123748" d="M4 4h7v1H4z
+M12 4h1v1H12z
+M18 4h3v1H18z
+M22 4h4v1H22z
+M27 4h3v1H27z
+M32 4h2v1H32z
+M35 4h2v1H35z
+M38 4h7v1H38z
+M4 5h1v1H4z
+M10 5h1v1H10z
+M17 5h1v1H17z
+M21 5h2v1H21z
+M25 5h3v1H25z
+M29 5h4v1H29z
+M36 5h1v1H36z
+M38 5h1v1H38z
+M44 5h1v1H44z
+M4 6h1v1H4z
+M6 6h3v1H6z
+M10 6h1v1H10z
+M13 6h1v1H13z
+M15 6h4v1H15z
+M20 6h1v1H20z
+M22 6h1v1H22z
+M27 6h3v1H27z
+M32 6h1v1H32z
+M34 6h1v1H34z
+M36 6h1v1H36z
+M38 6h1v1H38z
+M40 6h3v1H40z
+M44 6h1v1H44z
+M4 7h1v1H4z
+M6 7h3v1H6z
+M10 7h1v1H10z
+M13 7h1v1H13z
+M16 7h1v1H16z
+M19 7h2v1H19z
+M23 7h1v1H23z
+M25 7h1v1H25z
+M27 7h2v1H27z
+M30 7h1v1H30z
+M34 7h2v1H34z
+M38 7h1v1H38z
+M40 7h3v1H40z
+M44 7h1v1H44z
+M4 8h1v1H4z
+M6 8h3v1H6z
+M10 8h1v1H10z
+M12 8h2v1H12z
+M16 8h1v1H16z
+M19 8h4v1H19z
+M25 8h1v1H25z
+M28 8h2v1H28z
+M32 8h5v1H32z
+M38 8h1v1H38z
+M40 8h3v1H40z
+M44 8h1v1H44z
+M4 9h1v1H4z
+M10 9h1v1H10z
+M12 9h2v1H12z
+M16 9h1v1H16z
+M21 9h1v1H21z
+M23 9h1v1H23z
+M26 9h2v1H26z
+M30 9h3v1H30z
+M36 9h1v1H36z
+M38 9h1v1H38z
+M44 9h1v1H44z
+M4 10h7v1H4z
+M12 10h1v1H12z
+M14 10h1v1H14z
+M16 10h1v1H16z
+M18 10h1v1H18z
+M20 10h1v1H20z
+M22 10h1v1H22z
+M24 10h1v1H24z
+M26 10h1v1H26z
+M28 10h1v1H28z
+M30 10h1v1H30z
+M32 10h1v1H32z
+M34 10h1v1H34z
+M36 10h1v1H36z
+M38 10h7v1H38z
+M13 11h2v1H13z
+M16 11h1v1H16z
+M19 11h1v1H19z
+M21 11h1v1H21z
+M26 11h3v1H26z
+M30 11h1v1H30z
+M32 11h1v1H32z
+M36 11h1v1H36z
+M5 12h7v1H5z
+M15 12h1v1H15z
+M17 12h4v1H17z
+M25 12h1v1H25z
+M27 12h4v1H27z
+M33 12h1v1H33z
+M39 12h2v1H39z
+M44 12h1v1H44z
+M4 13h1v1H4z
+M6 13h1v1H6z
+M9 13h1v1H9z
+M14 13h2v1H14z
+M17 13h2v1H17z
+M20 13h1v1H20z
+M22 13h4v1H22z
+M29 13h1v1H29z
+M34 13h7v1H34z
+M42 13h3v1H42z
+M10 14h1v1H10z
+M12 14h2v1H12z
+M16 14h1v1H16z
+M18 14h1v1H18z
+M21 14h1v1H21z
+M23 14h1v1H23z
+M25 14h2v1H25z
+M28 14h1v1H28z
+M30 14h5v1H30z
+M36 14h1v1H36z
+M38 14h1v1H38z
+M43 14h1v1H43z
+M4 15h2v1H4z
+M7 15h1v1H7z
+M9 15h1v1H9z
+M18 15h1v1H18z
+M20 15h1v1H20z
+M23 15h2v1H23z
+M26 15h1v1H26z
+M30 15h2v1H30z
+M34 15h6v1H34z
+M41 15h1v1H41z
+M43 15h2v1H43z
+M4 16h1v1H4z
+M6 16h2v1H6z
+M10 16h1v1H10z
+M12 16h1v1H12z
+M15 16h1v1H15z
+M17 16h3v1H17z
+M21 16h2v1H21z
+M24 16h2v1H24z
+M27 16h4v1H27z
+M32 16h4v1H32z
+M41 16h4v1H41z
+M4 17h1v1H4z
+M7 17h1v1H7z
+M9 17h1v1H9z
+M11 17h7v1H11z
+M21 17h2v1H21z
+M26 17h1v1H26z
+M31 17h1v1H31z
+M34 17h7v1H34z
+M43 17h2v1H43z
+M6 18h2v1H6z
+M10 18h1v1H10z
+M14 18h2v1H14z
+M17 18h1v1H17z
+M19 18h1v1H19z
+M23 18h1v1H23z
+M25 18h1v1H25z
+M27 18h3v1H27z
+M31 18h2v1H31z
+M36 18h2v1H36z
+M39 18h1v1H39z
+M41 18h1v1H41z
+M4 19h1v1H4z
+M11 19h2v1H11z
+M14 19h1v1H14z
+M18 19h2v1H18z
+M25 19h1v1H25z
+M27 19h1v1H27z
+M30 19h2v1H30z
+M34 19h1v1H34z
+M36 19h1v1H36z
+M38 19h4v1H38z
+M43 19h1v1H43z
+M4 20h2v1H4z
+M8 20h1v1H8z
+M10 20h2v1H10z
+M13 20h3v1H13z
+M23 20h2v1H23z
+M26 20h2v1H26z
+M29 20h3v1H29z
+M33 20h1v1H33z
+M35 20h1v1H35z
+M37 20h1v1H37z
+M39 20h1v1H39z
+M42 20h1v1H42z
+M44 20h1v1H44z
+M14 21h1v1H14z
+M17 21h2v1H17z
+M22 21h1v1H22z
+M25 21h1v1H25z
+M27 21h2v1H27z
+M30 21h1v1H30z
+M33 21h3v1H33z
+M38 21h4v1H38z
+M43 21h2v1H43z
+M4 22h1v1H4z
+M6 22h1v1H6z
+M10 22h1v1H10z
+M12 22h3v1H12z
+M18 22h2v1H18z
+M21 22h1v1H21z
+M25 22h1v1H25z
+M28 22h1v1H28z
+M31 22h1v1H31z
+M33 22h1v1H33z
+M36 22h3v1H36z
+M40 22h2v1H40z
+M7 23h2v1H7z
+M13 23h1v1H13z
+M15 23h1v1H15z
+M18 23h1v1H18z
+M20 23h4v1H20z
+M25 23h1v1H25z
+M27 23h2v1H27z
+M30 23h1v1H30z
+M32 23h5v1H32z
+M40 23h2v1H40z
+M4 24h1v1H4z
+M8 24h3v1H8z
+M12 24h1v1H12z
+M14 24h1v1H14z
+M22 24h1v1H22z
+M24 24h3v1H24z
+M28 24h1v1H28z
+M36 24h1v1H36z
+M42 24h1v1H42z
+M44 24h1v1H44z
+M5 25h3v1H5z
+M9 25h1v1H9z
+M11 25h3v1H11z
+M15 25h2v1H15z
+M18 25h2v1H18z
+M22 25h1v1H22z
+M27 25h4v1H27z
+M33 25h4v1H33z
+M38 25h1v1H38z
+M40 25h5v1H40z
+M5 26h1v1H5z
+M7 26h1v1H7z
+M10 26h1v1H10z
+M15 26h1v1H15z
+M18 26h2v1H18z
+M21 26h1v1H21z
+M23 26h1v1H23z
+M29 26h1v1H29z
+M31 26h2v1H31z
+M34 26h1v1H34z
+M37 26h6v1H37z
+M4 27h1v1H4z
+M8 27h1v1H8z
+M13 27h1v1H13z
+M15 27h1v1H15z
+M17 27h1v1H17z
+M19 27h2v1H19z
+M25 27h1v1H25z
+M27 27h1v1H27z
+M30 27h1v1H30z
+M32 27h1v1H32z
+M40 27h1v1H40z
+M5 28h1v1H5z
+M9 28h3v1H9z
+M15 28h4v1H15z
+M20 28h1v1H20z
+M22 28h9v1H22z
+M33 28h1v1H33z
+M35 28h1v1H35z
+M41 28h3v1H41z
+M4 29h1v1H4z
+M6 29h1v1H6z
+M8 29h1v1H8z
+M11 29h1v1H11z
+M13 29h2v1H13z
+M17 29h2v1H17z
+M21 29h2v1H21z
+M25 29h3v1H25z
+M29 29h1v1H29z
+M32 29h4v1H32z
+M37 29h5v1H37z
+M44 29h1v1H44z
+M6 30h1v1H6z
+M10 30h1v1H10z
+M12 30h3v1H12z
+M17 30h1v1H17z
+M19 30h3v1H19z
+M23 30h1v1H23z
+M26 30h1v1H26z
+M31 30h1v1H31z
+M33 30h1v1H33z
+M36 30h3v1H36z
+M4 31h2v1H4z
+M8 31h2v1H8z
+M12 31h1v1H12z
+M14 31h5v1H14z
+M20 31h1v1H20z
+M22 31h2v1H22z
+M26 31h3v1H26z
+M30 31h2v1H30z
+M34 31h4v1H34z
+M40 31h2v1H40z
+M6 32h1v1H6z
+M8 32h1v1H8z
+M10 32h3v1H10z
+M14 32h1v1H14z
+M18 32h1v1H18z
+M21 32h4v1H21z
+M26 32h2v1H26z
+M29 32h2v1H29z
+M33 32h1v1H33z
+M35 32h1v1H35z
+M41 32h4v1H41z
+M4 33h1v1H4z
+M6 33h4v1H6z
+M11 33h3v1H11z
+M16 33h3v1H16z
+M20 33h1v1H20z
+M22 33h1v1H22z
+M25 33h1v1H25z
+M28 33h1v1H28z
+M31 33h6v1H31z
+M38 33h3v1H38z
+M42 33h3v1H42z
+M4 34h1v1H4z
+M7 34h8v1H7z
+M16 34h2v1H16z
+M20 34h1v1H20z
+M23 34h1v1H23z
+M25 34h1v1H25z
+M29 34h1v1H29z
+M33 34h1v1H33z
+M37 34h2v1H37z
+M41 34h1v1H41z
+M4 35h1v1H4z
+M6 35h2v1H6z
+M9 35h1v1H9z
+M12 35h1v1H12z
+M14 35h2v1H14z
+M20 35h1v1H20z
+M23 35h1v1H23z
+M26 35h1v1H26z
+M28 35h1v1H28z
+M30 35h1v1H30z
+M32 35h1v1H32z
+M36 35h4v1H36z
+M4 36h1v1H4z
+M8 36h3v1H8z
+M13 36h2v1H13z
+M17 36h2v1H17z
+M20 36h5v1H20z
+M29 36h1v1H29z
+M33 36h1v1H33z
+M36 36h5v1H36z
+M42 36h1v1H42z
+M44 36h1v1H44z
+M12 37h1v1H12z
+M14 37h1v1H14z
+M16 37h2v1H16z
+M22 37h4v1H22z
+M27 37h4v1H27z
+M32 37h1v1H32z
+M36 37h1v1H36z
+M40 37h1v1H40z
+M43 37h2v1H43z
+M4 38h7v1H4z
+M12 38h4v1H12z
+M20 38h7v1H20z
+M29 38h4v1H29z
+M34 38h3v1H34z
+M38 38h1v1H38z
+M40 38h2v1H40z
+M43 38h1v1H43z
+M4 39h1v1H4z
+M10 39h1v1H10z
+M12 39h1v1H12z
+M14 39h1v1H14z
+M17 39h1v1H17z
+M20 39h2v1H20z
+M23 39h1v1H23z
+M25 39h1v1H25z
+M27 39h3v1H27z
+M32 39h1v1H32z
+M35 39h2v1H35z
+M40 39h2v1H40z
+M44 39h1v1H44z
+M4 40h1v1H4z
+M6 40h3v1H6z
+M10 40h1v1H10z
+M12 40h1v1H12z
+M14 40h7v1H14z
+M23 40h1v1H23z
+M28 40h1v1H28z
+M30 40h2v1H30z
+M34 40h1v1H34z
+M36 40h7v1H36z
+M44 40h1v1H44z
+M4 41h1v1H4z
+M6 41h3v1H6z
+M10 41h1v1H10z
+M12 41h3v1H12z
+M17 41h2v1H17z
+M20 41h4v1H20z
+M26 41h2v1H26z
+M29 41h1v1H29z
+M32 41h1v1H32z
+M36 41h2v1H36z
+M39 41h1v1H39z
+M43 41h1v1H43z
+M4 42h1v1H4z
+M6 42h3v1H6z
+M10 42h1v1H10z
+M12 42h5v1H12z
+M19 42h1v1H19z
+M21 42h4v1H21z
+M26 42h1v1H26z
+M29 42h12v1H29z
+M4 43h1v1H4z
+M10 43h1v1H10z
+M12 43h2v1H12z
+M15 43h1v1H15z
+M17 43h2v1H17z
+M20 43h1v1H20z
+M22 43h2v1H22z
+M25 43h1v1H25z
+M27 43h2v1H27z
+M30 43h2v1H30z
+M36 43h1v1H36z
+M40 43h1v1H40z
+M43 43h1v1H43z
+M4 44h7v1H4z
+M14 44h1v1H14z
+M16 44h1v1H16z
+M19 44h7v1H19z
+M27 44h4v1H27z
+M33 44h1v1H33z
+M35 44h1v1H35z
+M37 44h1v1H37z
+M39 44h4v1H39z"/>
+</svg></a>
+          <small>扫码走一遍自己的路线</small>
+        </div>
+      </div>
+      <aside>用新场景收尾。听众能说出一条需要核实的证据、一处改变计划的反馈、一项必须先确认的操作吗？扫码可以从头读，或者到练习里试做另一组任务。<a href="01.html#review">打开自测 ↗</a>　<a href="01.html#sources">原课与资料 ↗</a></aside>
+    </article>
+  </main>
+  <nav id="controls" aria-label="放映控制">
+    <button type="button" id="prev">← 上一幕</button>
+    <span id="count" aria-live="polite"></span>
+    <div class="reel" aria-label="选择一幕"></div>
+    <button type="button" id="next">下一幕 →</button>
+  </nav>
+</body>
+</html>

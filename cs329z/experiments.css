@@ -1,0 +1,216 @@
+/* Shared controls in the annotated lecture. */
+.choices {display:grid; gap:9px; justify-items:stretch; margin-top:15px}
+.choices button,.switch button,.chart-head select {
+  font-size:16px; min-height:46px; line-height:1.55; font-weight:550; color:var(--ink);
+  background:var(--sheet); border-radius:10px; border:1px solid #b4c4bf; padding:9px 14px
+}
+.choices button {text-align:left; display:flex; align-items:center; justify-content:space-between; gap:12px}
+.choices button::after {content:"→"; font:20px/1 var(--latin); color:var(--teal)}
+.choices button:hover,.switch button:hover {background:#fff4df; border-color:#c08446}
+.switch {display:flex; gap:5px; flex-wrap:wrap}
+.switch button[aria-pressed=true] {background:#16665d; color:white; border-color:#16665d}
+.response {font-size:16px; line-height:1.85; padding:14px 20px; background:#e8f3e9; border-radius:10px;
+  color:#145957; font-weight:550; margin-top:18px}
+.response.caution {background:#fff0da; color:#843a28}
+.response:empty {display:none}
+.investigate {display:grid; grid-template-columns:minmax(0,1fr) 29%; align-items:center; gap:6%; margin:17px 0}
+#question-clue {margin:6px 0 0; font-weight:600}
+#search-result {min-height:85px}
+#search-log {font-size:15px; margin-top:15px; padding-left:27px}
+#search-log:empty {margin:0}
+#search-again {font-size:15px; margin-top:5px}
+.word-lab .fine {margin-top:0}
+#scores .fold+.fold {margin-top:0}
+.chart-head {display:flex; justify-content:space-between; align-items:center; margin:24px 0 18px; flex-wrap:wrap; gap:16px}
+.chart-head label {display:flex; font-weight:550; font-size:15px; align-items:center; gap:12px}
+.chart-head select {background:var(--paper)}
+.plot {--first:155px; --last:58px; --g:14px; font-size:16px; font-variant-numeric:tabular-nums}
+#plot-title {font-weight:650; margin-bottom:14px}
+.columns {position:relative}
+.columns::before {content:""; position:absolute; inset:0 calc(var(--last) + var(--g)) 0 calc(var(--first) + var(--g));
+  background:linear-gradient(to right,#dadfd6 1px,transparent 1px) left / 25% 100%;
+  border-right:1px solid #dadfd6; pointer-events:none}
+.score {display:grid; grid-template-columns:var(--first) 1fr var(--last); align-items:center; gap:var(--g);
+  font-size:16px; min-height:40px; color:var(--muted)}
+.score b {font-size:15px; justify-self:end}
+.score i {position:relative; background:#758f8a; height:13px; border-radius:0 5px 5px 0;
+  width:var(--value); transition:width .36s ease,background .3s}
+.score.compared {color:var(--pine); font-weight:700}
+.score.compared i {background:var(--pine)}
+.score[data-id=react] {color:var(--rust); font-weight:700}
+.score[data-id=react] i {background:#c64e2b}
+.plot-axis {display:flex; position:relative; margin:4px calc(var(--last) + var(--g)) 0 calc(var(--first) + var(--g));
+  justify-content:space-between; font:15px/1.5 var(--latin); color:var(--muted)}
+.plot-axis span {position:relative; width:30px; text-align:center; margin-inline:-15px}
+@media (max-width:760px) {
+  .investigate {display:block}
+  .investigate {position:relative}
+  .investigate .cat {position:absolute; width:73px; right:0; top:-3px}
+  #question-clue {padding-right:82px; min-height:53px}
+  .investigate .choices {margin-top:9px}
+  .choices button,.switch button {font-size:15px; padding:9px 13px}
+  .response {font-size:15px; padding:12px 15px}
+  .plot {--first:124px; --last:48px; --g:9px}
+  .score,.score b {font-size:14px}
+  .chart-head {gap:10px}
+}
+@media (max-width:520px) {
+  .chart-head label {display:grid; gap:6px; width:100%}
+  .chart-head select {width:100%; max-width:100%}
+  .chart-head .switch {width:100%}
+  .chart-head .switch button {flex:1}
+  .plot {--first:0px; --last:0px; --g:0px}
+  .score {grid-template-columns:1fr auto; margin-bottom:11px; padding:0; row-gap:5px}
+  .score i {grid-row:2; grid-column:1/-1; height:10px; border-radius:4px}
+  .columns::before {display:none}
+  .score::before {content:""; width:100%; background:#e8ece7; height:10px; border-radius:4px; grid-row:2; grid-column:1/-1}
+  .plot-axis {margin:0 9px; font-size:13px}
+  .plot-axis span:last-child {padding-right:3px}
+  .plot-axis span:first-child {padding-left:3px}
+}
+
+/* Memory, evidence selection and execution boundaries. */
+.mail-options {display:flex; flex-wrap:wrap; gap:6px 24px; align-items:center; margin:20px 0}
+.mail-options label,.checkline,.tool-pick {display:flex; align-items:center; gap:8px; min-height:44px; font-weight:550; font-size:15px}
+.checkline,.mail-options label {cursor:pointer}
+input[type=checkbox] {flex:none; accent-color:var(--pine); width:20px; height:20px; margin:0}
+.mail-options select,.tool-pick select {
+  border:1px solid #a8bfb6; border-radius:9px; color:var(--ink); font-size:16px;
+  min-width:0; min-height:44px; background:var(--sheet); padding:5px 10px
+}
+.mail-options label:last-child {margin-left:auto}
+.mail-flow {display:grid; grid-template-columns:1.1fr 1fr; gap:5%; align-items:center; padding:8px 0}
+.note-paper {background:#fff6da; padding:17px 24px; font-size:16px; position:relative;
+  box-shadow:0 2px 1px #d8c594; transform:rotate(-.8deg); border-radius:3px}
+.note-paper div {display:flex; align-items:center; justify-content:space-between; color:#924529;
+  font-size:14px; font-weight:650; letter-spacing:.08em; border-bottom:1px dashed #cfbc8e; padding-bottom:6px}
+.note-paper p {margin:9px 0; font-weight:550}
+.note-paper small {display:block; color:#655238; font-size:14px}
+#missing {white-space:nowrap}
+.note-paper .omitted {color:#8b3c2b; text-decoration:line-through; text-decoration-thickness:3px; text-decoration-color:#bd4828}
+.mail-status {display:grid; gap:0; margin:0}
+.mail-status div {display:flex; align-items:center; justify-content:space-between; gap:8px;
+  font-size:16px; padding:9px 0; border-bottom:1px dashed var(--line)}
+.mail-status dd {margin:0; font-weight:600}
+.mail-status .failure {color:var(--rust)}
+.retriever,#tool-bench {background:var(--sheet); border:1px solid var(--line); padding:24px;
+  border-radius:14px; margin-top:20px}
+.doc-pair {display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:23px 0 12px}
+.doc-pair div {display:grid; padding:16px 19px; border:1px solid #ccc4b3; border-radius:5px; background:#faf7ef;
+  font-size:15px; position:relative; color:var(--muted)}
+.doc-pair small {font-size:14px}
+.doc-pair b {font:600 19px/1.85 var(--serif)}
+.doc-pair .retrieved {border-color:#27796e; background:#eef7ec; box-shadow:0 0 0 1px #27796e; color:var(--ink)}
+.doc-pair .retrieved::before {content:"已选中"; position:absolute; right:12px; top:-13px;
+  padding:1px 10px; border-radius:4px; color:white; font-size:13px; background:#17685f}
+#context-slice {font-size:15px; font-weight:550; margin-top:9px; color:var(--muted)}
+.tool-pick {justify-content:space-between; flex-wrap:wrap}
+#call-preview {padding:12px 18px; margin:14px 0; background:#204757; color:#fff9d8; border-radius:10px;
+  font:15px/1.65 ui-monospace, Consolas, monospace; overflow-wrap:anywhere; white-space:pre-wrap}
+#procedure {padding:0; display:grid; grid-template-columns:repeat(4,1fr); list-style:none; gap:6px}
+#procedure li {display:flex; gap:8px; justify-content:center; align-items:center; font-size:15px; padding:10px 5px;
+  background:#f0f1ec; color:var(--muted); border-radius:6px; font-weight:600}
+#procedure li::before {content:"·"; font-size:17px; line-height:1; font-weight:bold}
+#procedure li[data-state=ok] {color:#145c50; background:#e7f4eb}
+#procedure li[data-state=ok]::before {content:"✓"}
+#procedure li[data-state=halt] {color:#883725; background:#fbe7d5}
+#procedure li[data-state=halt]::before {content:"×"}
+@media (max-width:980px) {
+  .mail-options label:last-child {margin:0}
+}
+@media (max-width:760px) {
+  .mail-flow {grid-template-columns:1fr; gap:12px}
+  .note-paper {padding:16px 20px}
+  .mail-options {margin-block:15px; flex-direction:column; align-items:stretch}
+  .mail-options label:last-child {justify-content:space-between; flex-wrap:wrap}
+  .note-paper p,.mail-status div {font-size:15px}
+  .doc-pair {grid-template-columns:1fr; gap:16px}
+  .doc-pair div {padding:11px 15px; font-size:14px}
+  .doc-pair b {font-size:17px}
+  .doc-pair small {font-size:13px}
+  .retriever,#tool-bench {padding:16px}
+  .retriever .switch button {flex:auto; font-size:14px; padding-inline:10px}
+  .tool-pick select {width:100%; max-width:100%}
+  #procedure {grid-template-columns:repeat(2,1fr)}
+  #procedure li {font-size:14px; gap:5px}
+  #call-preview {font-size:14px; padding:12px}
+}
+
+/* Reliability is a teaching model. Show the cost and the two assumptions together. */
+.probability {--once:#ae3f2a; --twice:#086862}
+.sliders {display:grid; grid-template-columns:1fr 1fr; gap:8%; align-items:center; margin:23px 0}
+.sliders label {display:grid; grid-template-columns:1fr auto; align-items:center; font-weight:600; font-size:16px}
+.sliders output {color:var(--teal); font-size:18px; font-variant-numeric:tabular-nums}
+.sliders input {width:100%; min-width:0; margin:0; accent-color:var(--teal); height:40px; cursor:pointer; grid-column:1/-1}
+.graph {margin:38px 24px 62px 53px; position:relative; height:clamp(195px,27vw,290px); color:var(--muted);
+  font:15px/1 var(--latin); font-variant-numeric:tabular-nums}
+.graph svg {width:100%; height:100%; overflow:visible; display:block}
+.graph path {vector-effect:non-scaling-stroke; fill:none}
+.grid-line {stroke:#dfe2d5}
+.curve {stroke-width:3; stroke-linecap:round; stroke-linejoin:round}
+#success-line {stroke:var(--once)}
+#retry-line {stroke:var(--twice); stroke-dasharray:7 5}
+#steps-marker {stroke:var(--ink); stroke-width:1.8; stroke-dasharray:2 3}
+.graph i {position:absolute; transform:translate(-50%,-50%); background:var(--once);
+  width:14px; height:14px; border:2px solid white; border-radius:50%; box-shadow:0 1px 4px #445c625c}
+#point-retry {background:var(--twice); border-radius:3px}
+.axis-y,.axis-x {position:absolute; display:flex; justify-content:space-between}
+.axis-y {flex-direction:column; left:-10px; transform:translateX(-100%); inset-block:-7px; text-align:right}
+.axis-x {inset-inline:0; bottom:-28px}
+.axis-x span {white-space:nowrap; text-align:center; width:44px; margin-inline:-22px}
+.estimates {display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.estimates div {text-align:center; background:#fff0df; color:var(--once); border-radius:9px; padding:16px 7px}
+.estimates div+div {background:#eaf4eb; color:var(--twice)}
+.estimates span {display:flex; justify-content:center; gap:9px; align-items:center; font-weight:600; font-size:16px}
+.estimates span::before {content:""; width:25px; border-top:3px solid}
+.estimates div+div span::before {border-top-style:dashed}
+.estimates b {font:normal clamp(32px,3vw,44px)/1.4 var(--latin); display:block; font-variant-numeric:tabular-nums}
+.estimates small {display:block; color:var(--muted); font-size:14px}
+#reset-chart {margin-top:6px; font-size:15px}
+@media (max-width:600px) {
+  .sliders {display:block; margin:15px 0}
+  .sliders label+label {margin-top:5px}
+  .graph {font-size:13px; margin:26px 13px 48px 37px; height:174px}
+  .axis-y {left:-5px}
+  .axis-x {bottom:-23px}
+  .estimates {gap:8px}
+  .estimates span,.estimates small {font-size:13px; line-height:1.6}
+  .estimates span {display:block}
+  .estimates span::before {display:block; margin:0 auto 7px}
+  .estimates b {font-size:clamp(21px,6.5vw,30px)}
+  .estimates div {padding:14px 4px}
+}
+
+/* Retrieval practice */
+.after-label,.quiz-tail,#repeat-links {display:flex; align-items:center; gap:12px 24px; flex-wrap:wrap; justify-content:space-between}
+.after-label .under,.quiz-tail .under {font-size:15px}
+.quiz-top {display:grid; grid-template-columns:1fr 20%; gap:5%; align-items:center}
+.quiz-top .cat {max-width:142px; justify-self:end}
+.quiz-top h3 {margin-bottom:0}
+.quiz-top h3:focus {outline:0}
+.quiz-tail {margin-top:18px}
+.quiz-tail .primary {margin-left:auto; scroll-margin-bottom:24px}
+.quiz-tail .under {color:var(--pine); text-underline-offset:4px}
+#repeat-links {justify-content:flex-start; margin-block:12px}
+#repeat-links a {font-size:15px; color:var(--pine); font-weight:600}
+#options button {font-size:16px; min-height:55px}
+#options button[aria-disabled=true] {cursor:default; background:var(--paper); color:var(--muted); border-color:var(--line)}
+#options button[aria-disabled=true]::after {content:none}
+#options button.answer {color:var(--pine); border-color:#62a98f; background:#e9f6ea}
+#options button.miss {color:#9c321e; background:#fff0e2; border-color:#d88d6e}
+#options button.answer::after {content:"✓"; color:var(--teal); font-weight:bold}
+#options button.miss::after {content:"×"; color:var(--rust); font-weight:bold}
+#options:not(:empty)+#verdict:empty~.quiz-tail {display:none}
+#quiz .fine {margin-top:18px}
+@media(max-width:650px) {
+  .after-label {gap:5px}
+  .after-label .under,.quiz-tail .under {font-size:14px}
+  .quiz-top {position:relative; display:block}
+  .quiz-top .cat {position:absolute; width:76px; right:0; top:-6px}
+  .quiz-top .kicker {max-width:calc(100% - 80px); min-height:69px; display:flex; align-items:center; line-height:1.8}
+  #options button {font-size:15px; line-height:1.7}
+  .quiz-tail {gap:8px}
+  .quiz-tail .primary {min-height:45px; padding:8px 16px; font-size:15px; gap:8px}
+  #quiz {margin-top:21px}
+  #quiz .fine {margin:12px 0 0}
+}

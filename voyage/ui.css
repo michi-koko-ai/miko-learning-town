@@ -827,3 +827,52 @@ article.v-page {
   .vr-bound .vr-inputs {grid-template-columns:repeat(2,minmax(0,1fr))}
   .vr-bound label:first-child {grid-column:1/-1}
 }
+
+/* The course island floats above the water routes, outside the six port challenges. */
+.v-campus {
+  position:absolute; top:1%; left:31%; transform:translateX(-50%); z-index:1;
+  width:clamp(86px,min(14%,18svh),194px); display:grid; justify-items:center;
+  text-align:center; text-decoration:none; color:#fff9df; font:700 clamp(13px,1.14vw,20px)/1.2 var(--v-font);
+}
+.v-campus img {width:100%;height:auto;filter:drop-shadow(0 5px 4px #123e5c55);transition:transform .22s}
+.v-campus span {
+  margin-top:-23%; position:relative; padding:.36em 1em .42em; background:#873229;
+  border:2px solid #ffdc89; border-radius:1.8em; outline:1px solid #713421; white-space:nowrap;
+  box-shadow:0 3px 0 #642b21,0 5px 6px #19375264;
+}
+.v-campus small {display:block;font-size:.77em;letter-spacing:.08em;margin-top:2px}
+.v-campus:hover img,.v-campus:focus-visible img {transform:translateY(-4px)}
+.v-campus:hover span,.v-campus:focus-visible span {background:#ac3d29;color:#fff}
+.v-enabled .v-course-link {
+  display:flex;align-items:center;gap:14px;min-height:78px;padding:0 20px 0 12px;
+  margin:12px 0 18px;border:1px solid #dec7a0;border-radius:15px;
+  background:linear-gradient(100deg,#e5f3ef,#fff9e9 48%,#ffead9);color:var(--v-text);
+}
+.v-course-link img {display:block;width:72px;height:auto}
+.v-course-link span {display:grid;gap:3px}
+.v-course-link small {font:700 12px/1.4 Georgia,serif;letter-spacing:.09em;color:#994124}
+.v-course-link strong {font-size:17px;line-height:1.55}
+.v-course-link i {margin-left:auto;font:22px/1 Georgia,serif}
+.v-course-link:hover strong {color:#a43c20;text-decoration:underline}
+.v-side .v-course-link {padding:7px 12px 7px 7px;gap:6px}
+.v-side .v-course-link img {width:55px}
+.v-side .v-course-link strong {font-size:14px}
+@media (max-aspect-ratio:1/1) {
+  .v-campus {left:50%;top:.5%;width:min(28vw,16svh);font-size:clamp(12px,3.2vw,17px)}
+}
+@media (max-height:720px) and (max-aspect-ratio:1/1) {
+  .v-campus img {max-width:12.2svh}
+}
+@media (max-height:530px) and (min-aspect-ratio:1001/1000) {
+  .v-campus {font-size:11px;width:65px;left:min(31%,calc(36.25% - 58px))}
+  .v-campus img {max-width:15svh}
+  .v-campus span {padding:.3em .7em}
+}
+@media (max-width:640px) {
+  .v-enabled .v-course-link {padding:6px 12px;gap:9px}
+  .v-course-link img {width:59px}
+  .v-course-link strong {font-size:15px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .v-campus img {transition:none}
+}

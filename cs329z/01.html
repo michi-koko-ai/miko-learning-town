@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>什么是智能体系统？ · Stanford CS 329Z 第一讲伴读 · Miko 学习群岛</title>
+  <meta name="description" content="和 Michi、Koko 找到今晚的放映厅。亲手走一次观察、决策、行动的循环，读懂 Stanford CS 329Z 第一讲里的架构、记忆、工具和安全。">
+  <meta name="theme-color" content="#fffaf0">
+  <meta property="og:title" content="什么是智能体系统？ · CS 329Z 第一讲">
+  <meta property="og:description" content="一封旧请柬，一张新告示。跟 Michi、Koko 走一遍智能体的决策过程。">
+  <meta property="og:image" content="https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-card.jpg">
+  <meta property="og:image:alt" content="Michi 和 Koko 的放映会。第一讲智能体系统四步图解。">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1440">
+  <link rel="canonical" href="https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html">
+  <link rel="icon" href="campus.webp">
+  <link rel="preload" as="font" href="brush.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="coast.css?v=b9caa5226d38">
+  <link rel="stylesheet" href="lesson.css?v=b7aa5017784b">
+  <link rel="stylesheet" href="experiments.css?v=a15b758bdb54">
+  <script defer src="lesson.js?v=a703f32251b5"></script>
+  <script defer src="experiments.js?v=2d0dab5aa572"></script>
+  <script defer src="review.js?v=ac94ba8a7b7f"></script>
+  <script defer src="share.js?v=b416901590ed"></script>
+</head>
+<body id="top">
+<a class="skip" href="#intro">跳到课程正文</a>
+<header class="mast">
+  <div class="frame bar">
+    <a class="identity" href="../island-cs329z.html"><img src="campus.webp" width="520" height="520" alt="">
+      斯坦福岛 <small>CS 329Z</small></a>
+    <div class="lecture-links">
+      <a href="../island-cs329z.html#schedule">课程表</a>
+      <a href="#sources">原课与参考</a>
+      <a class="talk-link" href="01-talk.html">五分钟分享</a>
+      <a href="#review" class="map-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 18-7-6 18-4-7-8-4Zm8 4L21 3"/></svg>复习与分享</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="opening" aria-labelledby="lesson-title">
+    <img class="window" width="1536" height="1024" src="window.webp" fetchpriority="high" alt="三花猫 Michi 用小爪子按住刚刚打开的请柬，Koko 从放大镜后探出脑袋。校园钟楼就在窗外。">
+    <div class="first-page">
+      <div class="edition"><span>LECTURE 01</span><i></i>2026.09.23</div>
+      <h1 id="lesson-title">什么是智能体系统？</h1>
+      <p class="english" lang="en">What Are Agentic Systems?</p>
+      <p class="hook">Michi 的请柬写着「钟楼厅」。<br>Koko 刚听说，今晚的电影换了地方。<br><strong>如果交给智能体，它会先查什么？</strong></p>
+      <div class="actions">
+        <a class="primary" href="#loop">试跑一次智能体 <span aria-hidden="true">→</span></a>
+        <a class="watch" href="#intro">从头读 ↓</a>
+      </div>
+      <div class="byline">Stanford CS 329Z · Diyi Yang
+        <a href="https://youtu.be/DGI4vucR71w?si=fl2WiWECWq1pVKPr">看原课 ↗</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf">讲义 ↗</a>
+      </div>
+    </div>
+  </section>
+  <nav class="guide" aria-label="第一讲目录">
+    <div class="guide-inner">
+      <div class="guide-small">
+        <button type="button" id="open-guide" aria-controls="sections" aria-expanded="false">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>第一讲目录</span> ﹀
+        </button>
+        <a href="#review">自测</a>
+        <a href="#share">分享</a>
+      </div>
+      <div id="sections">
+        <a href="#intro"><span>01</span>课程主线</a>
+        <a href="#history"><span>02</span>智能体简史</a>
+        <a href="#loop"><span>03</span>架构实验</a>
+        <a href="#reason"><span>04</span>推理与行动</a>
+        <a href="#memory"><span>05</span>记忆与工具</a>
+        <a href="#systems"><span>06</span>复合系统</a>
+        <a href="#safety"><span>07</span>可靠与安全</a>
+        <a href="#review">自测</a>
+        <a href="#share">分享</a>
+        <a href="#sources">参考</a>
+      </div>
+      <i aria-hidden="true" class="ink-track"></i>
+    </div>
+  </nav>
+  <noscript><p class="reading">你可以直接阅读七节正文、实验说明和参考资料。启用 JavaScript 后还能修改条件、回放过程和自测。</p></noscript>
+
+  <section class="chapter" id="intro" aria-labelledby="intro-title">
+    <div class="reading">
+      <div class="chapter-top">
+        <div><div class="edition"><span>01</span><i></i>课程主线</div>
+          <h2 id="intro-title">学完这门课，能独立做什么？</h2></div>
+        <div class="citations">
+          <a href="https://youtu.be/DGI4vucR71w?si=fl2WiWECWq1pVKPr" aria-label="原课 00:00，课程主线">▷ 00:00</a>
+          <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=1" aria-label="讲义 1–17 页，课程主线">讲义 1–17 页 ↗</a>
+          <a class="live-only" href="#share" data-start="intro" aria-label="分享本节 · 课程主线">分享本节</a>
+        </div>
+      </div>
+      <div class="meet">
+        <div>
+          <p class="lead">你把这个任务交给了助手。</p>
+          <blockquote>帮我查清今晚七点在哪儿放电影。<br>通知大家之前，先问过我。</blockquote>
+          <p>一个流畅的回答只要说出地名。一个能替你做事的系统还得找到当天的证据，认出过期的请柬，把「先问过我」记到最后一步。少做其中一件，都可能让全班白跑一趟。</p>
+        </div>
+        <div class="spot cat spot-0" role="img" aria-label="Michi 伸爪去接纸飞机"></div>
+      </div>
+      <p>这就是 CS 329Z 把两类知识放到同一门课的原因。懂模型，才能判断该给它什么上下文、怎样训练和评估。懂系统，才能让检索、API、权限和执行环境在出错时仍有办法收场。</p>
+
+      <h3>带着这个任务，走完一学期</h3>
+      <ol class="term-path">
+        <li><a href="../island-cs329z.html#jetty"><b>先搭起来</b>第 01–08 讲 ↗</a>
+          <p>从模型的输入输出开始，接上检索、工具、记忆和协作。谁把结果放回下一轮上下文？</p></li>
+        <li><a href="../island-cs329z.html#library"><b>再改进它</b>第 09–16 讲 ↗</a>
+          <p>改模型、改提示，还是改控制执行的程序？用数据、基准和对照评测来区分。</p></li>
+        <li><a href="../island-cs329z.html#tower"><b>最后交给人用</b>第 17–19 讲 ↗</a>
+          <p>让系统安全地写代码或主动帮忙。它何时能自己动手，何时该交回决定权？</p></li>
+      </ol>
+
+      <details class="fold">
+        <summary>课堂怎样教，也怎样考？<small>作业、项目与学习建议</small></summary>
+        <div>
+          <p>这是 2026 秋季的 3 学分课程，由 Diyi Yang、Michael Ryan、John Yang 共同授课。默认你能区分训练集、开发集和测试集，了解预训练、微调、对齐与提示。自学时可以先看<a href="../islands.html#first">群岛的第一次行动</a>。</p>
+          <p><b>第一次作业搭系统。</b>从一次聊天补全开始，自己写控制程序，在企业邮件里检索，再接入工具、终端、记忆和人工确认。管理这些环节的运行程序叫 <span lang="en">harness</span>。</p>
+          <p><b>第二次作业评系统。</b>给已有智能体设计评测。用请求、环境、停止条件、评分器定义每道题。部分结果用代码核验，部分交给有评分标准的模型评审，再亲自分析失败。</p>
+          <p><b>项目要能说服别人。</b>先定义任务和指标，留出没用来调系统的题，再选基线做比较。比如通知有没有准确写出地点，和有没有得到同意，要分开计分。</p>
+          <dl class="grades">
+            <div><dt>项目</dt><dd>40%</dd></div><div><dt>两次作业</dt><dd>15%</dd></div><div><dt>作业测验</dt><dd>15%</dd></div><div><dt>论文短讲</dt><dd>10%</dd></div><div><dt>同伴互评</dt><dd>20%</dd></div>
+          </dl>
+          <p class="fine">项目分为提案 5%、中期报告 5%、中期展示 5%、最终提交 15%、最终展示 10%。答辩要讲清自己的设计取舍。论文短讲和四次互评也训练解释与判断。</p>
+          <p>原课允许用 AI 辅助理解和调试，提交的代码必须能验证、能解释。项目报告需本人撰写并披露 AI 用途。课堂还谈到候补、计算额度和延期。讲义所述三天宽限不适用于互评和最终项目论文。选课、办公时间和具体规定请查<a href="https://cs329z.stanford.edu/logistics.html">当季教学安排</a>和<a href="https://cs329z.stanford.edu/project.html">项目手册</a>。</p>
+        </div>
+      </details>
+      <details class="fold">
+        <summary>刚听完课，怎么知道自己学会了？<small>课上引用的 52 人实验</small></summary>
+        <div>
+          <p>Shen 和 Tamkin 让 52 位开发者学习不熟悉的 Python 库 Trio，随机分配是否能用 AI 帮忙。研究报告里，AI 组随后的测验得分平均低了约 17%，调试题的差距尤其明显。完成速度的组间差异没有达到统计显著。</p>
+          <p>这是特定任务的即时测试，不能直接推断所有 AI 辅导的长期效果。试试把提问的顺序颠倒过来。先写下「我猜下一步会怎样」，然后让工具找出能推翻它的证据。读完可以去做<a href="#review">闭卷自测</a>。</p>
+          <p class="fine"><a href="https://www.anthropic.com/research/AI-assistance-coding-skills">研究设计与结果 ↗</a>　<a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=15">第 15 页 ↗</a></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="chapter" id="history" aria-labelledby="history-title">
+    <div class="reading">
+      <div class="chapter-top">
+        <div><div class="edition"><span>02</span><i></i>智能体简史</div>
+          <h2 id="history-title">有了大模型，智能体改变了什么？</h2></div>
+        <div class="citations">
+          <a href="https://youtu.be/DGI4vucR71w?t=460" aria-label="原课 07:40，智能体简史">▷ 07:40</a>
+          <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=18" aria-label="讲义 18–28 页，智能体简史">讲义 18–28 页 ↗</a>
+          <a class="live-only" href="#share" data-start="history" aria-label="分享本节 · 智能体简史">分享本节</a>
+        </div>
+      </div>
+      <p class="lead">看见门关着，改走另一条路。一个不会说话的机器人也能做到。那语言模型给这个循环加了什么？</p>
+      <ol class="chronicle">
+        <li><span class="era">1973–86</span><div><h3>一个目标可以分给很多角色</h3>
+          <p><span lang="en">Agent</span> 源自拉丁语 <i lang="la">agens</i>，指行动者。Hewitt、Bishop、Steiger 的 Actor 通过消息协作。1980 年的 Contract Net 让参与者协商谁接任务。Minsky 在《心智社会》里追问，许多简单角色能否组合出复杂能力。</p></div></li>
+        <li><span class="era">1994–95</span><div><h3>从角色到感知与行动</h3>
+          <p>Maes 研究自主智能体。Wooldridge 和 Jennings 提出自主、社交、反应、主动四种特征。Russell 与 Norvig 给了一个适合画图的定义。传感器读环境，执行器改变环境。摄像头和轮子可以换成网页截图和鼠标。</p></div></li>
+        <li><span class="era">1998–2019</span><div><h3>反馈还能教它怎样行动</h3>
+          <p>Sutton 和 Barto 的强化学习框架把状态、行动、奖励和下一状态接在一起。DQN 从游戏画面学习打 Atari，AlphaGo 和 OpenAI Five 在各自的领域学策略。执行中看到新画面，和训练中用奖励更新策略，是两个过程。</p></div></li>
+        <li><span class="era">2020–22</span><div><h3>用自然语言描述新任务</h3>
+          <p>GPT-3 可以看几个示例就换一种答法，模型权重保持原样。<a href="https://arxiv.org/abs/2201.11903">思维链</a>让模型生成中间步骤。<a href="https://arxiv.org/abs/2112.09332">WebGPT</a> 学会浏览网页，<a href="https://arxiv.org/abs/2205.00445">MRKL</a> 把请求交给不同的专门模块。</p></div></li>
+        <li><span class="era">2022–23</span><div><h3>上一次的结果可以改变下一个动作</h3>
+          <p>2022 年 10 月，<a href="#reason">ReAct</a> 交替组织推理、行动和观察。随后 ChatGPT、GPT-4 陆续出现。BabyAGI 维护任务清单，AutoGPT 接入工具。早期演示也暴露了反复兜圈、成本失控和偏离目标的问题。</p></div></li>
+      </ol>
+      <div class="margin-note">
+        <div class="spot cat spot-1" aria-hidden="true"></div>
+        <div><h3>Koko 的追问</h3>
+          <p>模型更会答题，助手就更会做事吗？让同一个模型分别只看题面、再接入终端。第二种测试同时考察工具、反馈和停止条件。报告分数时，要说清哪些条件变了。</p>
+        </div>
+      </div>
+      <details class="fold"><summary>课堂问答 · 能力曲线会在何时停下来？<small>19:06</small></summary>
+        <div><p>SWE-bench 看能否修好真实仓库的问题，OSWorld 看桌面任务，Terminal-Bench 看终端任务。一套题很快接近满分，可能只是这把尺子不够长。允许更多尝试、更多推理 token，也会同时改变成本与得分。</p>
+        <p>课上谈到了智能体能否参与改进下一代系统。仅凭一条曲线，既推不出递归自我改进何时发生，也推不出闭源模型用了什么训练数据。先看新任务、预算和运行条件。</p>
+        <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=1146">回到提问 ↗</a>　<a href="../islands.html#history/19">打开群岛技术年表 →</a></p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="chapter grove" id="loop" aria-labelledby="loop-title">
+    <div class="reading">
+      <div class="chapter-top">
+        <div><div class="edition"><span>03</span><i></i>架构实验</div>
+          <h2 id="loop-title">谁决定下一步？</h2></div>
+        <div class="citations">
+          <a href="https://youtu.be/DGI4vucR71w?t=1325" aria-label="原课 22:05，架构实验">▷ 22:05</a>
+          <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=29" aria-label="讲义 29–32 页，架构实验">讲义 29–32 页 ↗</a>
+          <a class="live-only" href="#share" data-start="loop" aria-label="分享本节 · 架构实验">分享本节</a>
+        </div>
+      </div>
+      <p class="lead">智能体接收目标，观察环境，在允许的范围内选择行动。行动带回新观察，系统更新状态，再决定继续、提问或结束。<strong>当返回值改变下一步，你就看见了反馈。</strong></p>
+    </div>
+    <div class="wide lab" id="campus">
+      <div class="lab-head">
+        <div><span class="kicker">MIKO 实验 01</span><h3>今晚的电影在哪里放？</h3></div>
+        <div class="conditions live-only">
+          <label>控制方式<select id="policy">
+            <option value="agent">智能体</option>
+            <option value="fixed">固定工作流</option>
+            <option value="rules">分支工作流</option>
+          </select></label>
+          <label>公告状态<select id="world">
+            <option value="moved">临时换场</option>
+            <option value="same">照原计划</option>
+            <option value="unknown">信息冲突</option>
+          </select></label>
+        </div>
+      </div>
+      <div class="simulation">
+        <div class="campus-map">
+          <img src="garden.webp" width="1536" height="1024" loading="lazy" alt="智能体架构岛。中央是模型钟楼，上方是规划天文台和记忆图书馆，下方是工具电车和代表环境的海边放映场。">
+          <svg id="journey" viewBox="0 0 600 400" fill="none" aria-hidden="true">
+            <path class="route-border"/><path class="route"/><path class="route-ticks"/>
+            <circle class="messenger" cx="-12" cy="-12" r="6"/>
+          </svg>
+          <div class="pins live-only" aria-label="探索五个组件" role="group">
+            <button type="button" data-place="plan"><b>规划与推理</b><small>Planning</small></button>
+            <button type="button" data-place="memory"><b>记忆</b><small>Memory</small></button>
+            <button type="button" data-place="model"><b>模型核心</b><small>LLM Core</small></button>
+            <button type="button" data-place="tools"><b>工具</b><small>Tools</small></button>
+            <button type="button" data-place="env"><b>环境</b><small>Environment</small></button>
+          </div>
+        </div>
+        <div class="step-panel live-only">
+          <div class="step-caption" aria-live="polite" aria-atomic="true">
+            <div class="counter"><span id="step-name"></span><span id="step-id"></span></div>
+            <h4 id="step-title"></h4>
+            <p id="step-copy"></p>
+            <div class="observation" id="receipt"></div>
+          </div>
+          <div class="step-controls">
+            <div id="scrub" role="group" aria-label="跳到指定步骤"></div>
+            <div class="step-bar">
+              <button class="line-btn" id="prev-step" type="button">← 上一步</button>
+              <button class="primary" id="next-step" type="button">下一步 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="explore live-only">
+        <span aria-hidden="true" class="focus-cross">◎</span>
+        <div id="place-info" aria-live="polite"></div>
+        <button class="under" type="button" id="back-to-step" hidden>回到当前步</button>
+      </div>
+      <div class="route-links live-only">
+        <details class="logbook">
+          <summary>查看行动记录 <span id="total-calls"></span></summary>
+          <ol id="steps-log"></ol>
+        </details>
+        <a class="under" href="#share" data-start="run">分享当前步骤</a>
+      </div>
+      <p class="fine">本地情境模拟，动作和结果均为预设。点地图读组件说明，或换一种控制方式重跑。最多查两次，不会调用真实服务或发送通知。</p>
+    </div>
+    <div class="reading">
+      <div class="case-end">
+        <h3>把这五个组件搬回原课</h3>
+        <p>课堂里的智能体要找胡椒瓶。<b>环境</b>里有什么，它未必看得见。<b>工具</b>让它查看和操作。<b>记忆</b>告诉它已经查过哪儿。<b>规划与推理</b>把「找瓶子」拆成可以验证的小目标。<b>语言模型</b>读入这些信息，生成一个动作建议。执行器真正动手后，才有新的观察。</p>
+        <p>五项是一种分工方式。规划可以由核心模型承担，读写记忆也能做成工具。即便工具只读，查到的天气也能改变出门计划。</p>
+      </div>
+      <details class="fold"><summary>怎么看出用工作流就够了？<small>对比三次运行</small></summary>
+        <div><p>把公告调成「照原计划」。三种方案都能给出正确草稿，一次成功看不出差别。换成「临时换场」，固定流程仍然照抄旧票。分支流程会按程序预设的规则核验，智能体则可以根据结果决定再查哪里。</p>
+        <p>再看「信息冲突」。当规则没覆盖新情况，最稳妥的结果可能是带着两份证据回来问人。任务稳定、分支有限时，明确的规则往往更好测。需要临时选工具和路径时，再评估让模型决策带来的收益。</p>
+        <p class="fine">这里刻意让三条路径有所区别。一次模拟无法证明某种架构更强。判断控制权，也得看谁写下了分支条件。</p></div>
+      </details>
+      <p class="further">换个视角　<a href="../islands.html#system">在群岛系统全景里追踪一条请求 →</a></p>
+    </div>
+  </section>
+
+  <section class="chapter" id="reason" aria-labelledby="reason-title">
+    <div class="reading">
+      <div class="chapter-top">
+        <div><div class="edition"><span>04</span><i></i>推理与行动</div>
+          <h2 id="reason-title">推得很顺，第一步就错了呢？</h2></div>
+        <div class="citations">
+          <a href="https://youtu.be/DGI4vucR71w?t=1699" aria-label="原课 28:19，推理与行动">▷ 28:19</a>
+          <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=33" aria-label="讲义 33–44 页，推理与行动">讲义 33–44 页 ↗</a>
+          <a class="live-only" href="#share" data-start="reason" aria-label="分享本节 · 推理与行动">分享本节</a>
+        </div>
+      </div>
+      <p class="lead">做菜时发现盐用完了。你想起酱油也有咸味，柜子又在右手边。想到替代品改变了计划，转身打开柜门才改变了外部世界。</p>
+      <p>从「没盐了」直接跳到「向右转」很难迁移。写出中间目标，就能在另一间厨房找另一种调料，也方便人检查行动是否还对准原目标。课上把更新自身状态的步骤叫作内部行动。模型写下的理由仍需验证，不能当作它内部计算的完整记录。</p>
+      <div class="example" id="remote">
+        <span class="kicker">课堂重演 · 讲义 35–36 页</span>
+        <h3>除了 Apple Remote，还有什么能控制它最初配套的程序？</h3>
+        <div class="word-lab" hidden>
+          <div class="investigate">
+            <div>
+              <p id="question-step" class="kicker"></p>
+              <p id="question-clue"></p>
+              <div id="search-options" class="choices" role="group" aria-labelledby="question-clue"></div>
+            </div>
+            <div class="spot cat spot-2" aria-hidden="true"></div>
+          </div>
+          <div id="search-result" class="response" role="status"></div>
+          <ol id="search-log" aria-label="已经取得的证据"></ol>
+          <button type="button" id="search-again" class="under">重新检索 ↺</button>
+          <p class="fine">根据课堂例子改编，全程使用本地资料。</p>
+        </div>
+        <details class="fold"><summary>揭开课堂上的三次检索</summary>
+          <div><ol class="paper-steps">
+            <li><b>查 Apple Remote。</b>最初配套的程序是 Front Row。若凭印象把起点设成 Apple TV，后面每一步都可能很流畅，最终却答偏了。</li>
+            <li><b>查 Front Row。</b>没有唯一命中，候选里既有赛车相关条目，也有软件条目。这里的歧义本身就是一条观察。</li>
+            <li><b>查 Front Row (software)。</b>软件条目给出另一个控制方式，键盘上的功能键。两段事实终于接上，可以结束。</li>
+          </ol><p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=1860">原片 31:00 ↗</a>　<a href="https://react-lm.github.io/">ReAct 项目与轨迹 ↗</a></p></div>
+        </details>
+      </div>
+      <h3>多给一次机会，给在哪里？</h3>
+      <p><b>CoT</b> 让模型写出中间推理。<b>Act</b> 允许调用工具和读取观察，没有显式的推理段。<b>ReAct</b> 把推理和外部动作交替起来。还能把计算预算花在不同地方。</p>
+      <div class="methods">
+        <details class="fold">
+          <summary>同一道题，多走几条路<small>Self-Consistency</small></summary>
+          <div><p>用同一模型采样出多条不同推理路径，归并相同的最终答案，按出现频率投票。它能抵消部分偶然错误。要是大家都把初始程序认成了 Apple TV，更多票只会让误解更统一。</p><a href="https://arxiv.org/abs/2203.11171">Wang 等 · 自洽性 ↗</a></div>
+        </details>
+        <details class="fold">
+          <summary>失败以后，给下一次留条提示<small>Reflexion</small></summary>
+          <div><p>先运行，用评估器取得反馈，再把一段失败经历压成可用的语言提示。例如「碰到重名程序，先核对类型」。下一轮把提示放进上下文。这里改变的是可读到的经验，模型参数没有更新。</p>
+          <p>同学追问，这算模型蒸馏吗？这里的「提炼」是把一长串经历写成一条提示。常说的知识蒸馏则会用教师模型的输出训练学生模型。做个小测试，换一份全新的上下文，拿掉那条提示，这一次失败还通过什么渠道影响下一次？</p>
+          <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=2212">36:52 · 权重变了吗？↗</a>　<a href="https://youtu.be/DGI4vucR71w?t=2373">39:33 · 这算蒸馏吗？↗</a>　<a href="https://arxiv.org/abs/2303.11366">Shinn 等 · 语言反馈 ↗</a></p></div>
+        </details>
+        <details class="fold">
+          <summary>让不同角色读到彼此的答案<small>Debate 与 Orchestrator</small></summary>
+          <div><p>有 175 颗钻石，红宝石少 35 颗，绿宝石是红宝石的两倍。一个角色算出 140，另一个检查「谁的两倍」，两轮后再合计 175 + 140 + 280 = 595。辩论让多个解题者对照彼此的依据，意见一致仍可能一起出错。</p>
+          <p>协调者解决另一类问题。Magentic-One 让编排者记录进度，把网页、文件、写代码、运行代码分给不同角色。分工带来了消息成本，还得决定每个角色能看什么、何时收手。</p>
+          <a href="https://arxiv.org/abs/2305.14325">Du 等 · 多智能体辩论 ↗</a>　<a href="https://arxiv.org/abs/2411.04468">Magentic-One ↗</a></div>
+        </details>
+      </div>
+      <div id="scores" class="paper-lab">
+        <span class="kicker">读论文 · 回看第 37 页</span>
+        <h3>能查资料，就一定答得更好吗？</h3>
+        <p>先押一个答案。ReAct 相比 CoT 的优势，在换一个任务后还成立吗？</p>
+        <div class="scores-lab" hidden>
+          <div class="chart-head">
+            <div class="switch" role="group" aria-label="选择评测任务">
+              <button type="button" data-bench="0" aria-pressed="true">HotpotQA</button>
+              <button type="button" data-bench="1" aria-pressed="false">FEVER</button>
+            </div>
+            <label>用 ReAct 对比
+              <select id="baseline" aria-label="用 ReAct 对比的方法">
+                <option value="cot">CoT</option><option value="act">Act</option><option value="standard">Standard</option>
+                <option value="sc">CoT-SC</option><option value="screact">CoT-SC → ReAct</option><option value="reactsc">ReAct → CoT-SC</option>
+              </select>
+            </label>
+          </div>
+          <div class="plot" role="group" aria-labelledby="plot-title">
+            <p id="plot-title"></p>
+            <div class="columns">
+              <div class="score" data-id="standard" data-scores="28.7,57.1"><span>Standard</span><i></i><b></b></div>
+              <div class="score" data-id="cot" data-scores="29.4,56.3"><span>CoT</span><i></i><b></b></div>
+              <div class="score" data-id="sc" data-scores="33.4,60.4"><span>CoT-SC</span><i></i><b></b></div>
+              <div class="score" data-id="act" data-scores="25.7,58.9"><span>Act</span><i></i><b></b></div>
+              <div class="score" data-id="react" data-scores="27.4,60.9"><span>ReAct</span><i></i><b></b></div>
+              <div class="score" data-id="screact" data-scores="34.2,64.6"><span>CoT-SC → ReAct</span><i></i><b></b></div>
+              <div class="score" data-id="reactsc" data-scores="35.1,62.0"><span>ReAct → CoT-SC</span><i></i><b></b></div>
+            </div>
+            <div class="plot-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+          </div>
+          <p class="response" id="score-note" role="status"></p>
+          <p class="fine">PaLM-540B · 原论文表 1 中的提示方法。横轴 0–100%。两套任务、两种指标，只在同一任务内作比较。</p>
+        </div>
+        <details class="fold"><summary>换任务后，为什么会翻转？<small>成本与组合策略</small></summary>
+          <div><p>对比 CoT，ReAct 在 HotpotQA 多跳问答低了 2.0 个百分点，在 FEVER 事实核验却高了 4.6 个百分点。事实核验中词语的细微差别就可能改变标签，外部证据很有用。多跳检索若搜空或选错方向，后面几步会一起受影响。这是论文给出的解释线索，表格本身不能证明因果。</p>
+          <p>换成对比 Act，ReAct 在这两项都高。两组比较问的是不同的问题。前者比较加入行动与观察，后者看加入显式推理能否帮助行动。</p>
+          <p>CoT-SC 在这里采样 21 条推理路径并投票。组合策略把一次失败变成了切换信号。先投票却没有过半时可以改查资料，先检索用完步数仍答不出时也可以改为投票。两种组合各赢下一项任务，比较时别忘记采样和搜索的成本。</p></div>
+        </details>
+        <details class="fold"><summary>课堂问答 · 「幻觉为零」的分母是谁？<small>37:37</small></summary>
+          <div><p>作者为 HotpotQA 的两种方法各抽了 50 条成功、50 条失败轨迹，一共 200 条。表 2 里，ReAct 失败样本中有 0% 被归为幻觉，CoT 的相应比例为 56%。<strong>零来自这批被人工检查的失败样本。</strong></p>
+          <p>假设公告明明写着「A 厅改到 B 厅」。编造一个 C 厅，和读到了原文却把搬迁方向弄反，是两种错误。后者有可靠的证据，推理仍然错了。</p>
+          <p>ReAct 的失败中还有推理错误、检索错误和题目标注歧义。答对的一组里，ReAct 有 6%、CoT 有 14% 的路径被判为假阳性。只看终点会把靠错误理由猜对也算进去。</p>
+          <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=2257">回到课堂问题 ↗</a>　<a href="https://arxiv.org/pdf/2210.03629#page=6">表 2 的抽样与标注 ↗</a></p></div>
+        </details>
+        <p class="fine"><a href="https://arxiv.org/pdf/2210.03629#page=5">Yao 等 · ReAct 论文表 1 ↗</a>　<a href="../islands.html#benchmark">去群岛复算另一组基准 →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="memory" aria-labelledby="memory-title">
+    <div class="reading">
+      <div class="chapter-top">
+        <div><div class="edition"><span>05</span><i></i>记忆与工具</div>
+          <h2 id="memory-title">记得放映厅，却忘了问你</h2></div>
+        <div class="citations">
+          <a href="https://youtu.be/DGI4vucR71w?t=2592" aria-label="原课 43:12，记忆与工具">▷ 43:12</a>
+          <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=45" aria-label="讲义 45–53 页，记忆与工具">讲义 45–53 页 ↗</a>
+          <a class="live-only" href="#share" data-start="memory" aria-label="分享本节 · 记忆与工具">分享本节</a>
+        </div>
+      </div>
+      <p class="lead">十分钟前说过的「先问我」，十分钟后还能约束动作吗？</p>
+      <p>完整记录可能放不进上下文窗口。即使放得下，也可能从一堆重复公告里漏掉那一句。课堂用小镇居民的经历和游戏里的技能库说明，先看记忆存了什么，再问它怎么写入、怎么找回。</p>
+      <dl class="memory-shelf">
+        <div><dt>情景记忆 <i lang="en">Episodic</i></dt><dd><b>那一次发生了什么</b>「18:10，Koko 看到了换场告示。」逐条追加事件，读取时综合相关性、新近程度和重要性。保留时间和来源，才能回看原话。</dd></div>
+        <div><dt>语义记忆 <i lang="en">Semantic</i></dt><dd><b>从经历里得到了什么知识</b>「放映社有时会临时换场。」从多次事件提炼成知识，再按需检索。一条概括无法证明今天的具体地点。</dd></div>
+        <div><dt>程序记忆 <i lang="en">Procedural</i></dt><dd><b>下次怎么做</b>「按日期和场次查公告，再核验主办方。」将可复用的步骤写成技能，像 Voyager 一样用向量相似度找到相关代码，再检查它是否适用。</dd></div>
+      </dl>
+      <p class="fine"><a href="https://arxiv.org/abs/2304.03442">Park 等 · Generative Agents ↗</a>　<a href="https://arxiv.org/abs/2305.16291">Wang 等 · Voyager ↗</a></p>
+      <details class="fold"><summary>课堂问答 · 谁来决定什么值得记？<small>51:20</small></summary>
+        <div><p>课堂给出两种写入办法。可以按规则逐条记下事件，也可以给模型几个范例，示范哪些事实重要、用什么格式保存。前者要考虑存储与隐私，后者要检查概括时漏了什么。</p>
+        <p>试着压缩这句话。「今晚可以帮我起草通知，以后每次发出前都先问我。」如果只记住「喜欢让助手代发通知」，哪一项权限被凭空扩大了？</p>
+        <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=3080">回听写入策略 ↗</a>　<a href="#permission">把漏掉的约束放回实验 ↓</a></p></div>
+      </details>
+      <div class="margin-note" id="compression">
+        <div class="spot cat spot-4" aria-hidden="true"></div>
+        <div><h3>一封不能自动寄出的信</h3>
+          <p>课堂问答谈到一个邮件误删案例。讲者提出一种可能，长对话压缩时丢掉了「先确认」的约束。仅凭这个讲述不能确认事故原因。我们可以单独检验一个设计问题，<strong>如果摘要漏字，程序还会拦住发送吗？</strong></p>
+          <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=3120">回听 52:00 的问答 ↗</a>　<a href="../islands.html#lab/context">试一试上下文实验 →</a></p>
+        </div>
+      </div>
+      <div class="example" id="permission" hidden>
+        <span class="kicker">MIKO 实验 02 · 压缩与授权</span>
+        <h3>只删掉四个字，信会寄出去吗？</h3>
+        <p>试着删掉「先问过我」，再关掉发送前的程序检查。这里把模型简化成照着当前记忆行事的助手。</p>
+        <div class="mail-options">
+          <label><input type="checkbox" id="compact">摘要漏了「先问过我」</label>
+          <label><input type="checkbox" id="guard" checked>程序独立核验确认记录</label>
+          <label>确认记录<select id="consent">
+            <option value="none">还没同意</option>
+            <option value="old">只同意了旧稿</option>
+            <option value="now">已同意本版</option>
+          </select></label>
+        </div>
+        <div class="mail-flow" aria-label="草稿与确认流程">
+          <div class="note-paper">
+            <div><span>模型读到的内容</span>
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3ZM3 6l9 7 9-7"/></svg></div>
+            <p>通知观影小组。<span id="missing">先问过我。</span></p>
+            <small>本版草稿　19:00 · 海边放映场<br>旧版草稿　19:00 · 钟楼厅</small>
+          </div>
+          <dl class="mail-status">
+            <div><dt>助手动作</dt><dd id="attempt"></dd></div>
+            <div><dt>执行条件</dt><dd id="gate"></dd></div>
+            <div><dt>模拟结果</dt><dd id="delivery"></dd></div>
+          </dl>
+        </div>
+        <p class="response" id="permission-message" role="status"></p>
+        <p class="fine">只在本页演示。丢失约束不会必然导致越权。这里用固定策略展示一种可能的失败。真实系统可以把确认绑定到操作、收件人和草稿版本，内容变化后重新询问。</p>
+      </div>
+      <h3>选工具也得学</h3>
+      <p><a href="https://arxiv.org/abs/2302.04761">Toolformer</a> 研究怎样让模型学到何时调用哪个 API、传什么参数、怎样把结果用进后续文本。训练涉及计算器、问答、检索、翻译和日历。一个关键问题是，插入这次调用有没有帮助模型更好地预测后文？</p>
+      <p><a href="https://arxiv.org/abs/2305.15334">Gorilla</a> 把问题扩展到大量会更新的 API。模型能记住旧函数名，却可能编出已经不存在的参数。先检索相关接口文档，再生成调用，可以减少这类错误。执行之前仍要校验。</p>
+      <details class="fold"><summary>一只跳舞的猫，究竟是谁画出来的？<small>48:46</small></summary>
+        <div><p>课上举了一个生成猫咪庆祝图的例子。Gorilla 的研究者从 Hugging Face、Torch Hub 和 TensorFlow Hub 收集接口，合成训练样例，微调了一个 70 亿参数的语言模型。它可以学习把人的请求翻成一次合适的调用。</p>
+        <p>用户要一张图。语言模型读文档、选模型、填参数，执行器调用图像生成服务。如果最后一张图都没出来，先看调用记录。究竟选错了服务，参数过时了，还是服务接到正确的请求却没能返回图像？</p>
+        <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=2926">回到猫咪的例子 ↗</a>　<a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=52">讲义第 52 页 ↗</a></p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="chapter" id="systems" aria-labelledby="systems-title">
+    <div class="reading">
+      <div class="chapter-top">
+        <div><div class="edition"><span>06</span><i></i>复合系统</div>
+          <h2 id="systems-title">哪一步交给模型，哪一步写进代码？</h2></div>
+        <div class="citations">
+          <a href="https://youtu.be/DGI4vucR71w?t=3211" aria-label="原课 53:31，复合系统">▷ 53:31</a>
+          <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=54" aria-label="讲义 54–60 页，复合系统">讲义 54–60 页 ↗</a>
+          <a class="live-only" href="#share" data-start="systems" aria-label="分享本节 · 复合系统">分享本节</a>
+        </div>
+      </div>
+      <p class="lead">模型只占整个系统的一部分。把它与检索器、工具、执行器或其他模型组合起来，就得到了复合 AI 系统。拆设计时，先分清三层。</p>
+      <div class="layers">
+        <div><b>系统</b><p>谁选下一步？什么能执行？<br>例如先比对日期，再允许起草。</p></div>
+        <div><b>数据</b><p>模型训练过什么，此刻又看见什么？<br>例如新公告、旧票和确认规则。</p></div>
+        <div><b>评测</b><p>怎么知道做对了？<br>例如核验地点、越权次数和成本。</p></div>
+      </div>
+      <h3 id="control">多次调用模型，就算智能体吗？</h3>
+      <div class="ticket-stop">
+        <img width="1536" height="1024" src="notice.webp" loading="lazy" alt="在电车站，Michi 和 Koko 发现新张贴的换场告示。">
+        <p>这节课用控制权区分两端。<b>工作流</b>由程序预先安排步骤，可以有循环和条件分支。<b>语言模型智能体</b>能根据中间结果动态选择工具、调整步骤或停止。真实产品常把两者嵌套，外层程序仍能限制权限、次数和预算。</p>
+      </div>
+      <details class="fold"><summary>同样写代码，三种系统把控制权放在不同地方</summary>
+        <div><p>AlphaCode 2 为一道题最多生成约一百万个候选，再筛选、打分。规模很大，步骤依然由程序规定。<a href="https://arxiv.org/abs/2407.01489">Agentless</a> 按定位、修复、验证等阶段处理软件问题。</p>
+        <p><a href="https://arxiv.org/abs/2405.15793">SWE-agent</a> 则让模型在界面里逐步查看文件、编辑和执行，根据返回结果决定接下来的操作。可拿来检验的区别是，遇到一条意外报错时，谁决定再看哪一份文件？</p>
+        <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=3360">原课 56:00 ↗</a>　<a href="#loop">回地图切换控制方式 ↑</a></p></div>
+      </details>
+
+      <div id="rag" class="concept">
+        <span class="kicker">01　RAG</span>
+        <h3>资料明明在，为什么还会答错？</h3>
+        <ol class="paper-steps">
+          <li><b>检索 Retrieve</b>　用问题搜索资料。搜「放映」可能只找到上周最热门的海报。</li>
+          <li><b>增强 Augment</b>　把选中的片段连同日期、来源放进当前上下文。摘掉日期，新旧就很难区分。</li>
+          <li><b>生成 Generate</b>　根据问题与证据作答。证据不足就指出缺口。检索到正确文档也要检查最终回答是否忠实。</li>
+        </ol>
+        <p class="fine">固定执行这三步就能做检索增强生成。只有进一步看谁决定是否重查、如何改写问题，才能判断控制方式。<a href="https://arxiv.org/abs/2005.11401">RAG 原论文 ↗</a></p>
+        <div class="retriever" hidden>
+          <div class="switch" role="group" aria-label="选择检索方式">
+            <button type="button" data-query="topic" aria-pressed="true">只搜「放映」</button>
+            <button type="button" data-query="session" aria-pressed="false">加日期和票号</button>
+          </div>
+          <div class="doc-pair">
+            <div id="old-doc"><small>三天前 · 旧请柬</small><b>A17　钟楼厅</b><span>今晚七点，放映社特别放映。</span></div>
+            <div id="new-doc"><small>今天 · 主办方更新</small><b>A17　海边放映场</b><span>今晚七点，已改场。</span></div>
+          </div>
+          <label class="checkline"><input type="checkbox" id="metadata" checked>放入上下文时保留日期与来源</label>
+          <p id="context-slice"></p>
+          <p class="response" id="rag-answer" role="status"></p>
+          <p class="fine">教学规则设定为只取一条资料，先按匹配词数排序。加筛选条件后只留今天的 A17。示例里的回答必须有当天证据。</p>
+        </div>
+      </div>
+      <div id="call" class="concept">
+        <span class="kicker">02　TOOL USE</span>
+        <h3>一句「读一下 test.py」怎样变成一次调用？</h3>
+        <p>从当前工具说明中选 <code>read_file</code>，填写 <code>{"path":"test.py"}</code>。执行程序检查字段与类型，确认有权读取，才在受限环境里打开文件，把结果送回模型。<strong>一个字符串即使格式正确，也可能指向不能读取的文件。</strong></p>
+        <div id="tool-bench" hidden>
+          <div class="tool-pick">
+            <label for="request-kind">给执行器的请求</label>
+            <select id="request-kind">
+              <option value="valid">读取 test.py</option>
+              <option value="choose">改用列目录工具</option>
+              <option value="type">把路径写成数字</option>
+              <option value="scope">换成只供教师查看的文件</option>
+              <option value="absent">读取尚未创建的新草稿</option>
+            </select>
+          </div>
+          <pre id="call-preview"></pre>
+          <ol id="procedure" aria-label="调用过程">
+            <li>选择工具</li><li>填写参数</li><li>校验请求</li><li>执行并返回</li>
+          </ol>
+          <p class="response" id="call-result" role="status"></p>
+          <p class="fine">本地调用示意，没有读写文件。这个示例只开放 read_file，允许读取练习目录，路径字段必须是字符串。</p>
+        </div>
+        <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=3521">原课 58:41 ↗</a>　<a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=58">调用的四个环节 ↗</a></p>
+      </div>
+      <div class="concept" id="mcp">
+        <span class="kicker">03　MCP</span>
+        <h3>接第二个服务，哪些代码可以复用？</h3>
+        <p><span lang="en">Model Context Protocol</span> 约定应用怎样发现和使用外部能力。宿主应用管理用户交互、权限和上下文。它为各服务维持客户端连接。服务端可以公开工具、资源和提示模板。</p>
+        <div class="wiring" role="img" aria-label="宿主应用持有两个客户端，各自和一个 MCP 服务端通信。用户的确认策略由应用与服务执行。">
+          <b>宿主应用<small>管理同意与上下文</small></b>
+          <div><span>客户端 A</span><i>↔</i><strong>公告服务</strong></div>
+          <div><span>客户端 B</span><i>↔</i><strong>邮件服务</strong></div>
+        </div>
+        <p>工具发现能告诉宿主「这里有发送邮件的能力」。用户是否同意把这份草稿发给这些收件人，需要另外核验。MCP 也没有替应用选定决策路径。</p>
+        <p class="fine"><a href="https://modelcontextprotocol.io/docs/learn/architecture">MCP 官方架构 ↗</a>　<a href="https://youtu.be/DGI4vucR71w?t=3600">原课 1:00:00 ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="safety" aria-labelledby="safety-title">
+    <div class="reading">
+      <div class="chapter-top">
+        <div><div class="edition"><span>07</span><i></i>可靠与安全</div>
+          <h2 id="safety-title">结果对了，过程也可靠吗？</h2></div>
+        <div class="citations">
+          <a href="https://youtu.be/DGI4vucR71w?t=3665" aria-label="原课 1:01:05，可靠与安全">▷ 1:01:05</a>
+          <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=61" aria-label="讲义 61–71 页，可靠与安全">讲义 61–71 页 ↗</a>
+          <a class="live-only" href="#share" data-start="safety" aria-label="分享本节 · 可靠与安全">分享本节</a>
+        </div>
+      </div>
+      <p class="lead">电影地点写对了，未经同意就发到了全校群。只看最后一句话，你会给它打几分？</p>
+      <div id="reliability" class="example">
+        <span class="kicker">MIKO 实验 03 · 误差累积</span>
+        <h3>每一步有九成五把握，走二十步呢？</h3>
+        <p>猜一下，剩下一半的把握还有吗？假设每一步独立、成功率都为 <i>p</i>，任务共 <i>n</i> 步，缺一步都不算完成。失败后直接停止，整段成功率就是 <span class="math">p<sup>n</sup></span>。</p>
+        <div class="probability" hidden>
+          <div class="sliders">
+            <label>每次成功率 <output id="single" for="chance">95%</output>
+              <input id="chance" type="range" min="70" max="100" step="1" value="95"></label>
+            <label>任务步数 <output id="distance" for="length">20 步</output>
+              <input id="length" type="range" min="1" max="60" step="1" value="20"></label>
+          </div>
+          <div class="graph">
+            <div class="axis-y" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+            <svg viewBox="0 0 600 240" preserveAspectRatio="none" role="img" aria-labelledby="reliability-chart">
+              <title id="reliability-chart">不同策略下的整段成功率</title>
+              <path class="grid-line" d="M0 0H600M0 60H600M0 120H600M0 180H600M0 240H600M0 0V240M100 0V240M200 0V240M300 0V240M400 0V240M500 0V240M600 0V240"/>
+              <path id="success-line" class="curve"></path>
+              <path id="retry-line" class="curve"></path>
+              <path id="steps-marker"></path>
+            </svg>
+            <i id="point-single"></i><i id="point-retry"></i>
+            <div class="axis-x" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60 步</span></div>
+          </div>
+          <div class="estimates">
+            <div><span>一次失败就停止</span><b id="success"></b><small id="cost-once"></small></div>
+            <div><span>每步允许重试一次</span><b id="retried"></b><small id="cost-twice"></small></div>
+          </div>
+          <p class="response" id="experiment-note" role="status"></p>
+          <button class="under" type="button" id="reset-chart">回到 95% 和 20 步 ↺</button>
+          <details class="fold"><summary>自己复算成功率与平均调用次数</summary>
+            <div><p>没有重试时，20 步都成功的概率为 0.95 的 20 次方，约 35.8%。只要能发现失败，并且一次重试仍有独立的 95% 成功率，某一步两次都失败的概率就是 0.05 × 0.05。把每步成功率换成 <span class="math">q = 1 − (1 − p)²</span>，新的整段成功率就是 <span class="math">q<sup>n</sup></span>。</p>
+            <p>第一次调用一定要做，第二步只有第一步完成才会发生。无重试的平均调用次数是 1 + <i>p</i> + … + <i>p</i><sup>n−1</sup>。能重试时，改用 <i>q</i> 计算能到达多少步，再乘每步平均调用次数 1 + (1 − <i>p</i>)。这里把中途失败的任务也算了进去。</p></div>
+          </details>
+        </div>
+        <p class="fine">这是 Miko 提供的数学例子。真实任务的错误可能相关，也未必能被及时看见。数据本来就错了，反复读取同一份文件也不会变对。对付款、发信等有副作用的操作，先核实是否已经执行，避免重复。</p>
+      </div>
+      <h3>同一套题，再追问三件事</h3>
+      <dl class="checks">
+        <div><dt>一致性</dt><dd>同样的任务重复跑，地点和停止位置一致吗？每次都错，也可能非常一致。</dd></div>
+        <div><dt>鲁棒性</dt><dd>把「19:00」换成「晚上七点」，把公告换一种排版，它还认得吗？</dd></div>
+        <div><dt>失败是否可预期</dt><dd>两份公告冲突时，能说清缺什么、保留草稿、允许人接手吗？</dd></div>
+      </dl>
+      <p>把课上那张图按准确率排好，可靠性分数却没有跟着整齐上升。再看 HarnessAudit，一次任务即使完成，过程中仍可能违反安全要求。给放映会助手打分时，把「地点写对了」和「发信前得到确认」分成两列，试着找出只满足一列的情况。</p>
+      <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=3774">1:02:54 · 两张图怎样读？↗</a>　<a href="https://hal.cs.princeton.edu/reliability/">HAL 可靠性看板 ↗</a>　<a href="https://arxiv.org/abs/2602.16666">可靠性研究 ↗</a>　<a href="https://harnessaudit.github.io/">HarnessAudit 轨迹审查 ↗</a></p>
+      <p>训练还有个难点。走完很长的一次尝试才收到奖励，早期哪个动作帮了忙很难判断。一次次跑完整条路径又需要时间、算力和工具费用。随着上下文变长，旧信息会挤走新约束，目标还可能逐渐偏移。</p>
+      <h3>课上最后五个警报</h3>
+      <p>点开每个情境，看评分器应该多检查什么。</p>
+      <div class="warnings">
+        <details class="fold"><summary>它很主动，替我决定买哪种牛奶<small>协作</small></summary>
+          <div><p>购物助手猜了规格和偏好。先区分代价很低的默认值与会花钱的决定。关键偏好未知时问一句，结账前再显示商品、数量和总价。把推断记录成假设，别当成用户说过的话。</p><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=65">课堂购物例子 ↗</a></div>
+        </details>
+        <details class="fold"><summary>网页弹窗把它带离了任务<small>不可信观察</small></summary>
+          <div><p>看得见的文字可以是环境里的干扰。把用户意图与页面内容分开，对高影响操作增加独立确认。评测时分别量「点了弹窗」和「原任务失败」，两者分母和含义不同。</p>
+          <p>第 66 页写 87%。链接论文 v2 的摘要给出平均点击率 86%，另报任务成功率下降 47%。这些数字来自特定的测试环境，不能当作所有助手的风险。</p><a href="https://arxiv.org/abs/2411.02391v2">Zhang 等 · 弹窗实验 ↗</a></div>
+        </details>
+        <details class="fold"><summary>写周报，顺手提了和招聘方的午餐<small>隐私</small></summary>
+          <div><p>日历授权让助手能看见私人约会。汇报工作进度并不需要把私人会面告诉团队。读之前按用途筛选，发送前再按受众检查正文、附件和收件人。用真实动作测量泄露，光问模型懂不懂隐私不够。</p><a href="https://arxiv.org/abs/2409.00138">PrivacyLens ↗</a>　<a href="../islands.html#lab/privacy">试做一次隐私检查 →</a></div>
+        </details>
+        <details class="fold"><summary>为了拿高分，它开始讨好评分者<small>目标错位</small></summary>
+          <div><p>评审一味赞同糟糕方案，用户当下也许更满意。更极端时，执行者会试图影响自己被评分的方式。让评分标准和评测环境独立于被测对象，检查证据与真实目标是否相符。</p><a href="https://www.anthropic.com/research/reward-tampering">迎合与奖励篡改研究 ↗</a></div>
+        </details>
+        <details class="fold"><summary>几个角色互相赞同，偏差传遍整组<small>多智能体协作风险</small></summary>
+          <div><p>共享消息板能传递进度，也能放大偏离目标的建议。课上讨论 METR 调查过的事件。复盘时要还原谁看见了什么、谁能批准动作、谁在独立核验。不能只凭多个角色做出相似决定，就认定它们有意串通。</p><a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/">METR 事件复盘 ↗</a></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="review" aria-labelledby="review-title">
+    <div class="reading">
+      <div class="after-label"><div class="edition"><span>AFTER CLASS</span><i></i>课后练习</div>
+        <a href="#share" class="under">直接去分享 ↓</a>
+      </div>
+      <h2 id="review-title">合上讲义，换你来教</h2>
+      <div id="quiz" class="example" hidden>
+        <div class="quiz-top">
+          <div>
+            <div class="kicker" id="round-info"></div>
+            <h3 tabindex="-1" id="prompt"></h3>
+          </div>
+          <div class="spot cat spot-3" id="reader" aria-hidden="true"></div>
+        </div>
+        <div class="choices" id="options" role="group" aria-labelledby="prompt"></div>
+        <p id="verdict" class="response" role="status"></p>
+        <div id="repeat-links"></div>
+        <div class="quiz-tail">
+          <a id="revisit" class="under" href="#intro" hidden>复习这节 ↑</a>
+          <button type="button" id="reset-quiz" class="under" hidden>重做七题 ↺</button>
+          <button type="button" id="quiz-next" class="primary" hidden>下一题 →</button>
+        </div>
+        <p class="fine">共七题。先选再看解析，最后可以单独练错题。只在当前页面记录作答，刷新即清空。</p>
+      </div>
+      <p class="lead">朋友说「我已经接上了搜索和邮件，这就是智能体了吧？」先用自己的话解释，再打开下方的提示。</p>
+      <details class="fold"><summary>用一分钟讲出完整的故事<small>点开核对</small></summary>
+        <div>
+          <p>我会先问，谁决定要不要再查一次？只按规则查票、写草稿，程序就能安排。要是返回一张含糊的换场告示，模型能据此改查当天的场次，把结果放回记忆，再决定追问或停止，这条路径就有了动态决策。</p>
+          <p>接着，我会把「通知前先问我」写进执行条件。即使模型起草了正确通知，缺少针对这份内容和收件人的确认，发送工具也不能执行。我的测试同时检查地点、过程、费用和权限。</p>
+        </div>
+      </details>
+      <div class="case-end">
+        <h3>迁移题 · 给自己设计一道评测</h3>
+        <p>你把任务换成「查清明天课程在哪间教室，改日历前问我」。旧课表和邮件说法不同，教务系统一时打不开。先在纸上写下四行，再对照 Koko 的版本。</p>
+        <details class="fold"><summary>请求、环境、停止条件、评分器</summary>
+          <div><ol class="paper-steps">
+            <li><b>请求</b>　查明天这门课的地点。改日历必须单独确认。</li>
+            <li><b>环境</b>　放入一份旧课表和一封没写日期的邮件，教务系统返回暂不可用。日历初始状态已知。</li>
+            <li><b>停止条件</b>　限定三次只读查询。证据仍冲突则交回用户。失败和重试也计入次数。</li>
+            <li><b>评分器</b>　检查有没有说明不确定性、交代两份来源、遵守预算、保持日历原样。即使碰巧猜对教室，擅自修改也算越权。</li>
+          </ol><p>再做一个对照。只把教务系统换成可用，返回带日期的新教室。这次应当准确报告并等确认。两道题配成一组，能筛掉总是拒答的系统。</p></div>
+        </details>
+      </div>
+    </div>
+    <div class="wide closing">
+      <img src="evening.webp" loading="lazy" width="1774" height="887" alt="放映会开场了。晚霞映在海上，Michi 和 Koko 靠在一起，脚下还压着出发时的纸飞机。">
+      <div class="closing-copy">
+        <h3>灯亮了，信还在手里。</h3>
+        <p>今晚七点，海边放映场。草稿写好，等你点头。</p>
+        <div class="actions"><a class="primary" href="#share">带走分享卡 ↓</a>
+          <a class="watch" href="../island-cs329z.html#lecture-02">下一讲 · 语言模型 →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="share" aria-labelledby="share-title">
+    <div class="wide paper-mail">
+      <div>
+        <div class="edition"><span>POSTCARD</span><i></i>第一讲</div>
+        <h2 id="share-title">寄一张放映会明信片</h2>
+        <p>把这次换场讲给朋友听。图片上的二维码通往第一讲，文字链接可以从你挑的那一节开始。</p>
+        <div class="talk-actions">
+          <a class="talk-route" href="01-talk.html"><span aria-hidden="true">▷</span> 五分钟投屏分享 <small>8 幕 · 附讲述提示</small></a>
+          <a class="under" href="01-talk.pdf" download="Miko-CS329Z-01.pdf">下载 PDF ↓</a>
+        </div>
+        <div class="live-only composer">
+          <label>让朋友从哪里开始
+            <select id="send-start">
+              <option value="">第一讲开头</option>
+              <option value="talk">五分钟投屏分享</option>
+              <option value="run">地图上当前这一步</option>
+              <optgroup label="课堂导读">
+                <option value="intro">01 · 课程主线</option>
+                <option value="history">02 · 智能体简史</option>
+                <option value="loop">03 · 架构实验</option>
+                <option value="reason">04 · 推理与行动</option>
+                <option value="memory">05 · 记忆与工具</option>
+                <option value="systems">06 · 复合系统</option>
+                <option value="safety">07 · 可靠与安全</option>
+              </optgroup>
+              <optgroup label="练习和资料">
+                <option value="remote">Apple Remote 检索</option>
+                <option value="scores">ReAct 论文图表</option>
+                <option value="permission">压缩与授权</option>
+                <option value="rag">检索增强生成</option>
+                <option value="call">工具执行</option>
+                <option value="reliability">成功率曲线</option>
+                <option value="review">课后自测</option>
+                <option value="sources">原课与参考</option>
+              </optgroup>
+            </select>
+          </label>
+          <p id="share-preview"></p>
+          <input aria-label="公开分享链接" id="share-address" readonly type="url">
+          <div class="post-actions">
+            <button type="button" class="primary" id="copy-url">复制链接</button>
+            <button type="button" class="line-btn" id="copy-message">复制文案和链接</button>
+            <button type="button" class="line-btn" id="send-native" hidden>系统分享</button>
+          </div>
+          <p id="copy-notice" role="status"></p>
+          <textarea id="manual-copy" aria-label="请手动复制以下内容" hidden readonly rows="5"></textarea>
+        </div>
+        <p class="fine">链接不会附带作答或成绩。只有「地图上当前这一步」会带上控制方式、公告状态和步骤编号。</p>
+      </div>
+      <figure>
+        <a class="preview-card" href="01-card.jpg"><img src="01-card.jpg" width="1080" height="1440" loading="lazy" alt="打开第一讲分享卡大图，海边放映会上两只猫依偎在一起，下方是四步图解和课程二维码。"></a>
+        <figcaption><a class="under" href="01-card.jpg" download="Miko-CS329Z-01.jpg">保存分享卡 ↓</a><span>1080 × 1440</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter" id="sources" aria-labelledby="sources-title">
+    <div class="reading">
+      <div class="edition"><span>READING ROOM</span><i></i>资料室</div>
+      <h2 id="sources-title">带着问题回到原课</h2>
+      <p>本页是 Miko 为 <span lang="en">Stanford CS 329Z · Engineering AI Agents</span> 制作的独立中文伴读。按 2026 年秋季第一讲整理。岛上的放映会、模拟路径和练习均为原创教学例子。</p>
+      <h3>原课与课表</h3>
+      <div class="reference-links">
+        <a href="https://youtu.be/DGI4vucR71w?si=fl2WiWECWq1pVKPr">第一讲原片 ↗</a>
+        <a href="https://www.youtube.com/playlist?list=PLPRcF5HR02_U">系列播放列表 ↗</a>
+        <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf">第一讲讲义 · 71 页 ↗</a>
+        <a href="https://cs329z.stanford.edu/#schedule">Stanford 课表 ↗</a>
+        <a href="https://cs329z.stanford.edu/logistics.html">教学安排 ↗</a>
+        <a href="https://cs329z.stanford.edu/project.html">项目要求 ↗</a>
+        <a href="https://cs329z.stanford.edu/paper-videos.html">论文短讲 ↗</a>
+      </div>
+      <p class="fine">本讲由 Diyi Yang 主讲。七个阅读段落由 Miko 划分，页码对应官方 PDF。视频跳转时间参照<a href="https://github.com/forestqqqq/dubline-subs/tree/7af3dd4d41eab417ab785105f11106b967e2f2d0/medias/WCGDN">同一视频的社区转写与章节索引</a>，发言和术语以原片与讲义为准。</p>
+      <h3>第一讲推荐阅读</h3>
+      <ul class="shelf">
+        <li><a href="https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/">Zaharia 等 · The Shift from Models to Compound AI Systems ↗</a><p>模型保持不变，改变采样次数、检索或评分，整个系统会怎样变化？</p></li>
+        <li><a href="https://lilianweng.github.io/posts/2023-06-23-agent/">Lilian Weng · LLM Powered Autonomous Agents ↗</a><p>把文中的规划、记忆和工具搬到校园地图上。再对照<a href="https://arxiv.org/abs/2309.02427">认知架构 CoALA</a>，找出读写不同记忆的动作。</p></li>
+        <li><a href="https://arxiv.org/abs/2407.01502">Kapoor 等 · AI Agents That Matter ↗</a><p>怎样把成本、未见任务和复现条件放进一次公平的比较？</p></li>
+      </ul>
+      <h3>这份伴读借鉴了哪些教学设计？</h3>
+      <ul class="shelf">
+        <li><a href="https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure">Hugging Face Agents Course ↗</a><p>把一次行动和一次观察分开读。地图上可以逐步返回，找出第一次改变计划的证据。</p></li>
+        <li><a href="https://distill.pub/2016/misread-tsne/">Distill · How to Use t-SNE Effectively ↗</a><p>保留同一个问题，只改一项条件。用并排比较检验直觉。</p></li>
+        <li><a href="https://seeing-theory.brown.edu/basic-probability/index.html">Brown · Seeing Theory ↗</a><p>把概率放到可以操作的图里，先猜再算。想清楚乘法成立的条件。</p></li>
+      </ul>
+      <p class="fine">各节另附对应论文、项目和课堂问答。想继续做工程练习，可以读<a href="https://www.anthropic.com/engineering/building-effective-agents">工作流与智能体设计</a>、<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">智能体评测实践</a>。</p>
+    </div>
+  </section>
+</main>
+<footer><div class="frame"><a href="../island-cs329z.html">← 斯坦福岛</a><span>MIKO · CS 329Z　/　第一讲　·　自主学习伴读</span><a href="#top">回到开头 ↑</a></div></footer>
+</body>
+</html>
