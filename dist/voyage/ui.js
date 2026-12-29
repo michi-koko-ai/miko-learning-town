@@ -286,7 +286,7 @@
   const compactWord = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
   const courseIndex = (B.cs329zTerms || []).map(([id,zh,en,abbr,...aliases]) => ({
     id, zh, en, abbr, code:compactWord(abbr),
-    names:[zh,en,...aliases].map(compactWord)
+    names:[zh,en,zh+en+abbr,zh+abbr,en+zh,en+abbr+zh,abbr+zh,en+abbr,...aliases].map(compactWord)
   }));
   function courseWords(phrase){
     const query = compactWord(phrase);

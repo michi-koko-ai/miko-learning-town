@@ -105,7 +105,7 @@ async function enter(page, base) {
   await page.locator('input[placeholder="岛名、关卡或知识点"]').fill('Robustness');
   await termLink('robustness').waitFor();
   await page.goto(base + 'islands.html#glossary');
-  for (const [key, id] of [['Agentic Systems', 'agentic-systems'], ['检索增强生成','rag'], ['MCP','mcp'], ['稳健性','robustness']]) {
+  for (const [key, id] of [['Agentic Systems', 'agentic-systems'], ['检索增强生成','rag'], ['MCP','mcp'], ['检索增强生成（RAG）','rag'], ['鲁棒性（Robustness）','robustness'], ['稳健性','robustness']]) {
     await page.locator('.v-lookup input').fill(key);
     await termLink(id).waitFor();
   }
@@ -479,9 +479,10 @@ async function readingRoom(page, base) {
   )));
   const input = page.locator('#find');
   for (const [key,id] of [
-    ['鲁棒性','robustness'], ['Robustness','robustness'], ['稳健性','robustness'],
+    ['鲁棒性（Robustness）','robustness'], ['鲁棒性','robustness'], ['Robustness','robustness'], ['稳健性','robustness'],
     ['Agentic Systems','agentic-systems'], ['智能体系统','agentic-systems'],
     ['ｒａｇ','rag'], ['Retrieval Augmented Generation','rag'], ['检索增强生成','rag'],
+    ['检索增强生成（Retrieval-Augmented Generation，RAG）','rag'], ['检索增强生成（RAG）','rag'],
     ['MCP','mcp'], ['CoT','cot'], ['AI','ai']
   ]) {
     await input.fill(key);

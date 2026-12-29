@@ -5,12 +5,15 @@
   const input = $('#find'), select = $('#subject');
   const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
   const topics = [...document.querySelectorAll('.topic')];
-  const entries = [...document.querySelectorAll('.entry')].map(el => ({
-    el, topic:el.closest('.topic').dataset.topic,
-    names:[...el.querySelectorAll('h3 span')].map(span => normalize(span.textContent))
-      .concat(el.dataset.aliases.split(' ').filter(Boolean).map(normalize)),
-    code:normalize(el.dataset.abbr), id:normalize(el.id)
-  }));
+  const entries = [...document.querySelectorAll('.entry')].map(el => {
+    const [zh, en] = [...el.querySelectorAll('h3 span')].map(span => normalize(span.textContent));
+    const code = normalize(el.dataset.abbr);
+    // Also accept a pasted bilingual heading, with or without its abbreviation.
+    const long = code ? en.slice(0, -code.length) : en;
+    const names = [zh, en, zh + en, zh + code, en + zh, long + zh, code + zh,
+      ...el.dataset.aliases.split(' ').filter(Boolean).map(normalize)];
+    return {el, topic:el.closest('.topic').dataset.topic, names, code, id:normalize(el.id)};
+  });
   $('.lookup').hidden = $('.directions').hidden = false;
   function filter() {
     const q = normalize(input.value);
