@@ -7,6 +7,8 @@ const path = require('node:path');
 const island = 'island-cs329z.html';
 const lecture = 'cs329z/01.html';
 const talk = 'cs329z/01-talk.html';
+const glossary = 'cs329z/glossary.html';
+const topics = JSON.parse(fs.readFileSync(path.resolve(root, '../src/cs329z/terms.json'), 'utf8'));
 const canonical = 'https://michi-koko-ai.github.io/miko-learning-town/' + lecture;
 const original = 'https://youtu.be/DGI4vucR71w?si=fl2WiWECWq1pVKPr';
 const playlist = 'https://www.youtube.com/playlist?list=PLPRcF5HR02_U';
@@ -99,6 +101,16 @@ async function enter(page, base) {
     await page.waitForSelector('.v-course-link');
     assert.equal(await page.getAttribute('.v-course-link', 'href'), island);
   }
+  const termLink = id => page.locator('.v-campus-terms a[href="' + glossary + '#' + id + '"]');
+  await page.locator('input[placeholder="岛名、关卡或知识点"]').fill('Robustness');
+  await termLink('robustness').waitFor();
+  await page.goto(base + 'islands.html#glossary');
+  for (const [key, id] of [['Agentic Systems', 'agentic-systems'], ['检索增强生成','rag'], ['MCP','mcp'], ['稳健性','robustness']]) {
+    await page.locator('.v-lookup input').fill(key);
+    await termLink(id).waitFor();
+  }
+  await termLink('robustness').click();
+  await page.waitForURL(base + glossary + '#robustness');
   for (const place of ['#routes', '#seminar']) {
     await page.goto(base + 'islands.html' + place);
     await page.waitForSelector('.v-course-link');
@@ -366,6 +378,11 @@ async function shareChecks(p, base) {
   const [pdf] = await Promise.all([p.waitForEvent('download'), p.click('a[download$=".pdf"]')]);
   assert.equal(pdf.suggestedFilename(), 'Miko-CS329Z-01.pdf');
   assert.ok(fs.readFileSync(await pdf.path()).equals(fs.readFileSync(path.join(root, 'cs329z/01-talk.pdf'))));
+  await p.selectOption('#send-start', 'checks');
+  assert.equal(await p.inputValue('#share-address'), canonical + '#checks');
+  assert.match(await p.textContent('#share-preview'), /鲁棒性（Robustness）/);
+  await p.selectOption('#send-start', 'glossary');
+  assert.equal(await p.inputValue('#share-address'), new URL('glossary.html',canonical).href);
   await p.selectOption('#send-start', 'talk');
   assert.equal(await p.inputValue('#share-address'), new URL('01-talk.html',canonical).href);
   await p.goBack();
@@ -406,12 +423,87 @@ async function projection(p, base) {
   assert.equal(await p.locator('.scene:visible').count(), 8);
   assert.equal(await p.locator('.turn:visible').count(), 0);
   assert.equal(await p.locator('.answer:visible').count(), 5);
+  const terminology = [
+    ['智能体系统', 'What Are Agentic Systems?'],
+    ['目标', 'Goal', '约束', 'Constraint'],
+    ['智能体架构', 'Agent Architecture', '规划与推理', 'Planning & Reasoning', 'Memory', 'LLM Core', 'Tools', 'Environment'],
+    ['工作流', 'Workflow', '智能体', 'Agent'],
+    ['思维链', 'Chain-of-Thought', '推理与行动交替', 'Reasoning and Acting', 'ReAct', 'Exact Match', 'Accuracy'],
+    ['授权', 'Authorization', '上下文压缩', 'Context Compression'],
+    ['端到端成功率', 'End-to-End Success Rate', '重试', 'Retry'],
+    ['鲁棒性', 'Robustness']
+  ];
+  const scenes = await p.locator('.scene').allInnerTexts();
+  terminology.forEach((labels, i) => labels.forEach(label =>
+    assert.ok(scenes[i].replace(/\s+/g, ' ').includes(label), 'Printed slide ' + (i + 1) + ' missing ' + label)
+  ));
   await p.emulateMedia({media: 'screen'});
   console.log('PASS Talk navigation, notes, reveals, print and repeat passed');
 }
 
+async function readingRoom(page, base) {
+  await size(page, 390, 844);
+  await page.goto(base + lecture + '#checks');
+  const word = page.locator('#robustness dt a');
+  assert.equal(await word.textContent(), '鲁棒性 Robustness');
+  await word.focus();
+  const y = await page.evaluate(() => scrollY);
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('dialog[open]');
+  assert.equal(await page.textContent('#term-heading'), '鲁棒性 Robustness');
+  assert.match(await page.textContent('#term-detail'), /晚上七点/);
+  await page.addScriptTag({path: require.resolve('axe-core/axe.min.js')});
+  await scan(page, 'bilingual term dialog');
+  await page.keyboard.press('Escape');
+  assert.ok(await word.evaluate(el => document.activeElement === el));
+  assert.equal(await page.evaluate(() => scrollY), y);
+  await word.click();
+  await page.click('#term-sheet a');
+  await page.waitForURL(base + glossary + '#robustness');
+  // Reload in both orientations. Neither native scroll restoration nor the
+  // sticky search box should obscure the selected term.
+  for (const [w, h] of [[844,390], [390,844], [1440,900]]) {
+    await size(page, w, h);
+    await page.reload();
+    await page.waitForFunction(() => {
+      const r = document.querySelector('#robustness').getBoundingClientRect();
+      return r.top >= document.querySelector('.lookup').getBoundingClientRect().bottom && r.bottom < innerHeight;
+    });
+  }
+  const actual = await page.locator('.entry').evaluateAll(entries => entries.map(row => [
+    row.id, ...[...row.querySelectorAll('h3 span')].map(span => span.textContent),
+    row.querySelector('p').textContent, row.querySelector('.example-link').getAttribute('href')
+  ]));
+  assert.deepEqual(actual, topics.flatMap(g => g.terms.map(t =>
+    [t.id, t.zh, t.en + (t.abbr ? ' · ' + t.abbr : ''), t.meaning, t.link || g.link]
+  )));
+  const input = page.locator('#find');
+  for (const [key,id] of [
+    ['鲁棒性','robustness'], ['Robustness','robustness'], ['稳健性','robustness'],
+    ['Agentic Systems','agentic-systems'], ['智能体系统','agentic-systems'],
+    ['ｒａｇ','rag'], ['Retrieval Augmented Generation','rag'], ['检索增强生成','rag'],
+    ['MCP','mcp'], ['CoT','cot'], ['AI','ai']
+  ]) {
+    await input.fill(key);
+    assert.ok(await page.locator('.entry#' + id).isVisible(), key);
+    assert.equal(page.url(), base + glossary);
+  }
+  await page.selectOption('#subject', 'safety');
+  assert.ok(await page.locator('#empty').isVisible());
+  await input.fill('Robustness');
+  assert.equal(await page.locator('.entry:visible').count(), 1);
+  await page.click('#clear');
+  assert.equal(await page.locator('.entry:visible').count(), actual.length);
+  await page.getByRole('button',{name:'鲁棒性'}).click();
+  await page.click('#robustness h3 a');
+  assert.equal(page.url(), base + glossary + '#robustness');
+  await page.click('#robustness .example-link');
+  await page.waitForURL(base + lecture + '#checks');
+  console.log('PASS inline lookup, keyboard, dialog axe scan, ' + actual.length + ' bilingual entries and return links');
+}
+
 async function display(page, base) {
-  for (const target of [island, lecture, talk]) {
+  for (const target of [island, lecture, talk, glossary]) {
     await page.goto(base + target);
     await page.evaluate(() => document.fonts.ready);
     await page.addScriptTag({path: require.resolve('axe-core/axe.min.js')});
@@ -452,7 +544,7 @@ async function display(page, base) {
       }
     }
   }
-  console.log('PASS 22 layouts per view, local targets, id uniqueness and 20 axe scans');
+  console.log('PASS 22 layouts per view, local targets, id uniqueness and 22 axe scans');
 }
 
 async function verify(browser, base) {
@@ -488,6 +580,7 @@ async function verify(browser, base) {
   await playReview(page, base);
   await shareChecks(page, base);
   await projection(page, base);
+  await readingRoom(page, base);
   await display(page, base);
   const plain = await browser.newPage({javaScriptEnabled: false});
   await plain.goto(base + island);
@@ -495,6 +588,10 @@ async function verify(browser, base) {
   await plain.goto(base + lecture);
   assert.equal(await plain.locator('.chapter-top:visible').count(), 7);
   assert.ok(await plain.locator('.preview-card').isVisible());
+  await plain.click('#robustness dt a');
+  await plain.waitForURL(base + glossary + '#robustness');
+  assert.equal(await plain.locator('.lookup').isVisible(), false);
+  assert.equal(await plain.locator('.entry:visible').count(), topics.flatMap(t => t.terms).length);
   await plain.goto(base + talk);
   assert.equal(await plain.locator('.scene:visible').count(), 8);
   assert.equal(await plain.locator('.answer:visible').count(), 5);
