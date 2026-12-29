@@ -100,3 +100,14 @@ html:has(#term-sheet[open]) {overflow:hidden}
 @media(max-width:660px) {
   .reading p .term:target, .reading li .term:target {display:inline-block; max-width:100%; vertical-align:baseline}
 }
+
+miko-term-copy {display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; grid-column:1/-1; font-size:14px}
+.entry miko-term-copy {margin-top:-8px}
+#term-sheet miko-term-copy {margin-top:14px}
+miko-term-copy button,#term-sheet miko-term-copy button {font-size:15px; min-height:44px; border:1px solid #719a8f;
+  padding:5px 18px; border-radius:24px; background:var(--sheet); color:var(--teal); font-weight:650}
+miko-term-copy button:hover,#term-sheet miko-term-copy button:hover {background:var(--teal); color:white}
+miko-term-copy textarea {width:100%; min-width:0; font:16px/1.5 var(--sans); color:var(--ink); padding:10px;
+  border:1px solid #719a8f; border-radius:8px; resize:vertical}
+@media(max-width:820px) {.entry miko-term-copy {margin-top:6px}}
+@media print {miko-term-copy {display:none}}

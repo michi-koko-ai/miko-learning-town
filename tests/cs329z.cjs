@@ -464,6 +464,15 @@ async function readingRoom(page, base) {
   assert.match(await page.textContent('#term-detail'), /晚上七点/);
   await page.addScriptTag({path: require.resolve('axe-core/axe.min.js')});
   await scan(page, 'bilingual term dialog');
+  const button = page.locator('miko-term-copy button');
+  const stubClipboard = () => page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', {value:{writeText: async note => (window.note = note)}, configurable:true});
+  });
+  await stubClipboard();
+  await button.click();
+  const copied = await page.evaluate(() => window.note);
+  assert.ok(copied.startsWith('鲁棒性（Robustness）\n'));
+  assert.ok(copied.endsWith(new URL('glossary.html#robustness', canonical).href));
   await page.keyboard.press('Escape');
   assert.ok(await word.evaluate(el => document.activeElement === el));
   assert.equal(await page.evaluate(() => scrollY), y);
@@ -480,6 +489,20 @@ async function readingRoom(page, base) {
       return r.top >= document.querySelector('.lookup').getBoundingClientRect().bottom && r.bottom < innerHeight;
     });
   }
+  await stubClipboard();
+  await button.click();
+  assert.equal(await page.evaluate(() => window.note), copied);
+  await page.click('#clear');
+  assert.equal(await page.locator('.entry.selected,miko-term-copy').count(), 0);
+  await page.fill('#find','RAG');
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {value:undefined}));
+  await button.click();
+  const fallback = page.locator('miko-term-copy textarea');
+  const text = await fallback.inputValue();
+  assert.ok(text.startsWith('检索增强生成（Retrieval-Augmented Generation，RAG）'));
+  assert.ok(text.endsWith(new URL('glossary.html#rag', canonical).href));
+  assert.equal(await fallback.evaluate(el => el.selectionEnd - el.selectionStart), text.length);
+  await page.click('#clear');
   const actual = await page.locator('.entry').evaluateAll(entries => entries.map(row => [
     row.id, ...[...row.querySelectorAll('h3 span')].map(span => span.textContent),
     row.querySelector('p').textContent, row.querySelector('.example-link').getAttribute('href')

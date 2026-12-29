@@ -15,19 +15,37 @@
     return {el, topic:el.closest('.topic').dataset.topic, names, code, id:normalize(el.id)};
   });
   $('.lookup').hidden = $('.directions').hidden = false;
+  $('#entries').classList.add('enhanced');
+  const canCopy = window.customElements?.get('miko-term-copy');
+  if (canCopy) $('#copy-guide').hidden = false;
+  let matches = 0;
+  function selectEntry() {
+    // replaceState can leave a stale CSS :target after the hash is gone.
+    const pinned = entries.find(({el}) => el.id === location.hash.slice(1))?.el;
+    const single = matches === 1 && $('.entry:not([hidden])');
+    const selected = pinned || single;
+    $('.entry.selected')?.classList.remove('selected');
+    if (pinned) pinned.classList.add('selected');
+    if (!canCopy) return;
+    const prior = $('miko-term-copy');
+    if (prior && prior.parentElement === selected) return;
+    prior?.remove();
+    if (selected) selected.append(document.createElement('miko-term-copy'));
+  }
   function filter() {
     const q = normalize(input.value);
     const code = q && entries.some(entry => entry.code === q);
-    let found = 0;
+    matches = 0;
     for (const entry of entries) {
-      const matches = code ? entry.code === q :
+      const hit = code ? entry.code === q :
         !q || entry.id === q || entry.names.some(name => name.includes(q));
-      entry.el.hidden = !matches || (!!select.value && entry.topic !== select.value);
-      if (!entry.el.hidden) found++;
+      entry.el.hidden = !hit || (!!select.value && entry.topic !== select.value);
+      if (!entry.el.hidden) matches++;
     }
     for (const section of topics) section.hidden = !section.querySelector('li:not([hidden])');
-    $('#matches').textContent = found + ' / ' + entries.length + ' 条';
-    $('#empty').hidden = !!found;
+    $('#matches').textContent = matches + ' / ' + entries.length + ' 条';
+    $('#empty').hidden = !!matches;
+    selectEntry();
   }
   function search() {
     // Do not leave a link to a hidden result, or put search text in the URL.
@@ -45,12 +63,13 @@
   }
   function locate() {
     const match = entries.find(({el}) => el.id === location.hash.slice(1));
-    if (!match) return;
-    if (match.el.hidden) {
+    if (match?.el.hidden) {
       reset();
       filter();
+    } else {
+      selectEntry();
     }
-    match.el.scrollIntoView({block:'start'});
+    match?.el.scrollIntoView({block:'start'});
   }
   input.addEventListener('input', search);
   select.addEventListener('change', search);
