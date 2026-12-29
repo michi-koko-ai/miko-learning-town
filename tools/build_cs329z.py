@@ -51,7 +51,7 @@ def timetable(stops, companions):
           <span class="spot spot-{i}" aria-hidden="true"></span><i aria-hidden="true"></i>
           <b>{escape(stop['label'])}</b><small>{label}</small></a>''')
         groups.append(f'''<section class="group" id="{name}" aria-labelledby="{name}-name">
-          <div class="group-title"><h3 id="{name}-name">{escape(stop['title'])}</h3>
+          <div class="group-title"><h3 id="{name}-name">{escape(stop['title'])}<small lang="en">{escape(stop['en'])}</small></h3>
           <p>{escape(stop['question'])}</p></div><ol start="{start}">{''.join(rows)}</ol></section>''')
     if len(seen) != 19 or len(stops) != 5 or FILM.split('?')[0].split('/')[-1] != stops[0]['lectures'][0]['video']:
         raise ValueError('Check the Fall 2026 schedule and the first lecture link')

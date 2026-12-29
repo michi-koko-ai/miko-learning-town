@@ -3,6 +3,7 @@
     "id": "jetty",
     "label": "启航",
     "title": "基础与工具",
+    "en": "Foundations & Tools",
     "question": "把一个问题交给模型。它还需要知道什么，又能做什么？",
     "lectures": [
       {
@@ -17,7 +18,7 @@
         "title": "给开发者的语言模型",
         "en": "LLMs for Builders",
         "date": "09.28",
-        "question": "生成下一个词时，模型能看见多远？",
+        "question": "预测下一个词元（Token）时，模型能看见多远？",
         "video": "Vr1NzH8bT44",
         "slides": true
       },
@@ -33,7 +34,7 @@
         "title": "工具与函数调用",
         "en": "Tool Use & Function Calling",
         "date": "10.05",
-        "question": "一句请求怎样变成有类型的参数？",
+        "question": "一句请求怎样变成有类型的参数（Arguments）？",
         "video": "s0S38lz6O7M",
         "slides": true
       }
@@ -43,6 +44,7 @@
     "id": "viaduct",
     "label": "搭建",
     "title": "架构与协作",
+    "en": "Architecture & Collaboration",
     "question": "决定哪些步骤写进程序，哪些选择交给模型。",
     "lectures": [
       {
@@ -83,18 +85,19 @@
     "id": "library",
     "label": "优化",
     "title": "优化与数据",
+    "en": "Optimization & Data",
     "question": "从每次尝试中找出值得保留的经验。",
     "lectures": [
       {
         "title": "优化智能体",
         "en": "Optimization",
         "date": "10.21",
-        "question": "改上下文、换示例，还是更新模型参数？",
+        "question": "改上下文（Context）、换示例，还是更新模型参数（Parameters）？",
         "video": "e_m99aR7_3Q",
         "slides": true
       },
       {
-        "title": "特邀课 · Terminal-Bench",
+        "title": "特邀课 · 终端任务基准",
         "en": "Guest Lecture: Terminal-Bench",
         "date": "10.26",
         "question": "终端里的真实任务，怎样才能反复测？",
@@ -123,6 +126,7 @@
     "id": "dome",
     "label": "评测",
     "title": "评测与基准",
+    "en": "Evaluation & Benchmarks",
     "question": "换一批任务，检查改动是否真的有用。",
     "lectures": [
       {
@@ -150,7 +154,7 @@
         "slides": true
       },
       {
-        "title": "特邀课 · SWE-bench",
+        "title": "特邀课 · 软件工程基准",
         "en": "Guest Lecture: SWE-bench",
         "date": "11.16",
         "question": "用真实软件问题出考卷，怎样保持有效？",
@@ -163,6 +167,7 @@
     "id": "tower",
     "label": "应用",
     "title": "安全与应用",
+    "en": "Safety & Applications",
     "question": "走出实验室以前，先划清能做与该做的界线。",
     "lectures": [
       {

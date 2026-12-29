@@ -137,6 +137,8 @@ footer a {color:var(--teal); font-weight:650}
 }
 .group-title,.after {display:flex; align-items:center; gap:20px; background:#edf3e9; padding:18px 32px}
 .group-title h3 {color:var(--teal)}
+.group-title h3 small {display:block; color:var(--muted); font:16px/1.4 var(--latin)}
+.word-index span {margin-left:5px; font:italic 1.05em var(--latin); color:var(--teal)}
 .group-title p {font-size:15px}
 .group ol {list-style:none; padding:0 32px}
 .group li {padding:24px 0; display:grid; grid-template-columns:64px 1fr auto; align-items:center; gap:22px}
@@ -157,7 +159,9 @@ footer a {color:var(--teal); font-weight:650}
 .listen {background:#f6efdf; border-block:1px solid #e9dfc9; padding:clamp(40px,6vw,80px) 0}
 .side {display:grid; grid-template-columns:.84fr 1fr; align-items:center; gap:10%}
 .side h2 {margin:12px 0 20px}
+.side h2 span {display:block; font:italic .85em/1.45 var(--latin); color:var(--teal); margin-top:5px}
 .side p {line-height:2}
+.replay span small {display:block; margin-top:2px; font-size:15px}
 .side .primary {margin-top:24px; width:fit-content}
 .replay h3 {display:flex; justify-content:space-between; align-items:center; margin-bottom:10px}
 .replay small {font:16px/1.6 var(--latin); color:var(--muted)}
@@ -175,6 +179,7 @@ footer a {color:var(--teal); font-weight:650}
 }
 @media (max-width:1050px) {
   .bar nav {margin:0; gap:23px}
+  .word-index span {display:none}
   .introduction {width:90%; padding-block:34px 46px}
   .introduction h1 {font-size:7.9vw}
   .arrival {min-height:clamp(382px,48vw,488px)}
@@ -207,7 +212,7 @@ footer a {color:var(--teal); font-weight:650}
   .identity {gap:6px; font-size:17px}
   .map-link {border:0; padding:5px 0; font-size:13px}
   .bar nav {gap:14px; font-size:13px}
-  .bar nav a:first-child,.bar nav a:nth-child(3) {display:none}
+  .bar nav a:first-child,.bar nav a:nth-child(3),.bar nav a:last-child {display:none}
   .arrival {display:block; min-height:0; background:var(--paper)}
   .panorama {position:relative; width:100%; height:clamp(248px,75vw,408px); object-position:right 55%}
   .arrival::before {display:none}
@@ -261,6 +266,9 @@ footer a {color:var(--teal); font-weight:650}
   .bar nav a {font-size:13px}
   .bar .map-link svg {display:none}
   .ruling span {display:none}
+}
+@media (max-width:370px) {
+  .bar:has(.word-index) .map-link {display:none}
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none!important; transition:none!important; scroll-behavior:auto!important}

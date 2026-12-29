@@ -44,7 +44,7 @@
     });
   }
   window.addEventListener('hashchange', locate);
-  const nav = [...document.querySelectorAll('.bar nav a')];
+  const nav = [...document.querySelectorAll('.bar nav a[href^="#"]')];
   function updateLocation() {
     const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 3;
     const current = atBottom ? nav.at(-1) :
