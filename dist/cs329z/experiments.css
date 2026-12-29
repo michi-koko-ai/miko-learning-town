@@ -180,3 +180,37 @@ input[type=checkbox] {flex:none; accent-color:var(--pine); width:20px; height:20
   .estimates b {font-size:clamp(21px,6.5vw,30px)}
   .estimates div {padding:14px 4px}
 }
+
+/* Retrieval practice */
+.after-label,.quiz-tail,#repeat-links {display:flex; align-items:center; gap:12px 24px; flex-wrap:wrap; justify-content:space-between}
+.after-label .under,.quiz-tail .under {font-size:15px}
+.quiz-top {display:grid; grid-template-columns:1fr 20%; gap:5%; align-items:center}
+.quiz-top .cat {max-width:142px; justify-self:end}
+.quiz-top h3 {margin-bottom:0}
+.quiz-top h3:focus {outline:0}
+.quiz-tail {margin-top:18px}
+.quiz-tail .primary {margin-left:auto; scroll-margin-bottom:24px}
+.quiz-tail .under {color:var(--pine); text-underline-offset:4px}
+#repeat-links {justify-content:flex-start; margin-block:12px}
+#repeat-links a {font-size:15px; color:var(--pine); font-weight:600}
+#options button {font-size:16px; min-height:55px}
+#options button[aria-disabled=true] {cursor:default; background:var(--paper); color:var(--muted); border-color:var(--line)}
+#options button[aria-disabled=true]::after {content:none}
+#options button.answer {color:var(--pine); border-color:#62a98f; background:#e9f6ea}
+#options button.miss {color:#9c321e; background:#fff0e2; border-color:#d88d6e}
+#options button.answer::after {content:"✓"; color:var(--teal); font-weight:bold}
+#options button.miss::after {content:"×"; color:var(--rust); font-weight:bold}
+#options:not(:empty)+#verdict:empty~.quiz-tail {display:none}
+#quiz .fine {margin-top:18px}
+@media(max-width:650px) {
+  .after-label {gap:5px}
+  .after-label .under,.quiz-tail .under {font-size:14px}
+  .quiz-top {position:relative; display:block}
+  .quiz-top .cat {position:absolute; width:76px; right:0; top:-6px}
+  .quiz-top .kicker {max-width:calc(100% - 80px); min-height:69px; display:flex; align-items:center; line-height:1.8}
+  #options button {font-size:15px; line-height:1.7}
+  .quiz-tail {gap:8px}
+  .quiz-tail .primary {min-height:45px; padding:8px 16px; font-size:15px; gap:8px}
+  #quiz {margin-top:21px}
+  #quiz .fine {margin:12px 0 0}
+}

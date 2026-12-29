@@ -14,9 +14,10 @@
   <link rel="preload" as="font" href="brush.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="coast.css?v=b9caa5226d38">
   <link rel="stylesheet" href="lesson.css?v=922a316f8e1b">
-  <link rel="stylesheet" href="experiments.css?v=070990b86331">
+  <link rel="stylesheet" href="experiments.css?v=a15b758bdb54">
   <script defer src="lesson.js?v=dcb4cecc98f4"></script>
   <script defer src="experiments.js?v=2d0dab5aa572"></script>
+  <script defer src="review.js?v=ac94ba8a7b7f"></script>
 </head>
 <body id="top">
 <a class="skip" href="#intro">跳到课程正文</a>
@@ -580,8 +581,28 @@
 
   <section class="chapter" id="review" aria-labelledby="review-title">
     <div class="reading">
-      <div class="edition"><span>AFTER CLASS</span><i></i>课后练习</div>
+      <div class="after-label"><div class="edition"><span>AFTER CLASS</span><i></i>课后练习</div>
+        <a href="#share" class="under">直接去分享 ↓</a>
+      </div>
       <h2 id="review-title">合上讲义，换你来教</h2>
+      <div id="quiz" class="example" hidden>
+        <div class="quiz-top">
+          <div>
+            <div class="kicker" id="round-info"></div>
+            <h3 tabindex="-1" id="prompt"></h3>
+          </div>
+          <div class="spot cat spot-3" id="reader" aria-hidden="true"></div>
+        </div>
+        <div class="choices" id="options" role="group" aria-labelledby="prompt"></div>
+        <p id="verdict" class="response" role="status"></p>
+        <div id="repeat-links"></div>
+        <div class="quiz-tail">
+          <a id="revisit" class="under" href="#intro" hidden>复习这节 ↑</a>
+          <button type="button" id="reset-quiz" class="under" hidden>重做七题 ↺</button>
+          <button type="button" id="quiz-next" class="primary" hidden>下一题 →</button>
+        </div>
+        <p class="fine">共七题。先选再看解析，最后可以单独练错题。只在当前页面记录作答，刷新即清空。</p>
+      </div>
       <p class="lead">朋友说「我已经接上了搜索和邮件，这就是智能体了吧？」先用自己的话解释，再打开下方的提示。</p>
       <details class="fold"><summary>用一分钟讲出完整的故事<small>点开核对</small></summary>
         <div>
@@ -602,7 +623,7 @@
         </details>
       </div>
     </div>
-    <div class="wide closing">
+    <div class="wide closing" id="share">
       <img src="evening.webp" loading="lazy" width="1774" height="887" alt="放映会开场了。晚霞映在海上，Michi 和 Koko 靠在一起，脚下还压着出发时的纸飞机。">
       <div class="closing-copy">
         <h3>灯亮了，信还在手里。</h3>
