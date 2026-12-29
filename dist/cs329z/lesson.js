@@ -120,6 +120,7 @@
   }
   for (const pin of pins) {
     const id = pin.dataset.place;
+    places[id][0] += ' · ' + pin.querySelector('small').textContent;
     pin.style.left = places[id][1] + '%';
     pin.style.top = places[id][2] + '%';
     pin.addEventListener('click', () => explain(id));

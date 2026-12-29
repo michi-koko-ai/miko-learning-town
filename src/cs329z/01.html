@@ -168,16 +168,16 @@
   <section class="chapter grove" id="loop" aria-labelledby="loop-title">
     <div class="reading">
       __LOOP__
-      <p class="lead">智能体接收目标，观察环境，在允许的范围内选择行动。行动带回新观察，系统更新状态，再决定继续、提问或结束。<strong>当返回值改变下一步，你就看见了反馈。</strong></p>
+      <p class="lead">[[agent]]接收[[goal]]，在[[constraint]]允许的范围内选择行动。行动带回新[[observation]]，系统更新状态，再决定继续、提问或结束。<strong>返回值改变下一步，就是反馈（Feedback）在起作用。</strong></p>
     </div>
     <div class="wide lab" id="campus">
       <div class="lab-head">
         <div><span class="kicker">MIKO 实验 01</span><h3>今晚的电影在哪里放？</h3></div>
         <div class="conditions live-only">
           <label>控制方式<select id="policy">
-            <option value="agent">智能体</option>
-            <option value="fixed">固定工作流</option>
-            <option value="rules">分支工作流</option>
+            <option value="agent">智能体 · Agent</option>
+            <option value="fixed">固定工作流 · Fixed Workflow</option>
+            <option value="rules">分支工作流 · Branching Workflow</option>
           </select></label>
           <label>公告状态<select id="world">
             <option value="moved">临时换场</option>
@@ -194,11 +194,11 @@
             <circle class="messenger" cx="-12" cy="-12" r="6"/>
           </svg>
           <div class="pins live-only" aria-label="探索五个组件" role="group">
-            <button type="button" data-place="plan"><b>规划与推理</b><small>Planning</small></button>
-            <button type="button" data-place="memory"><b>记忆</b><small>Memory</small></button>
-            <button type="button" data-place="model"><b>模型核心</b><small>LLM Core</small></button>
-            <button type="button" data-place="tools"><b>工具</b><small>Tools</small></button>
-            <button type="button" data-place="env"><b>环境</b><small>Environment</small></button>
+            <button type="button" data-place="plan"><b>规划与推理</b><small lang="en">Planning &amp; Reasoning</small></button>
+            <button type="button" data-place="memory"><b>记忆</b><small lang="en">Memory</small></button>
+            <button type="button" data-place="model"><b>模型核心</b><small lang="en">LLM Core</small></button>
+            <button type="button" data-place="tools"><b>工具</b><small lang="en">Tools</small></button>
+            <button type="button" data-place="env"><b>环境</b><small lang="en">Environment</small></button>
           </div>
         </div>
         <div class="step-panel live-only">
@@ -224,7 +224,7 @@
       </div>
       <div class="route-links live-only">
         <details class="logbook">
-          <summary>查看行动记录 <span id="total-calls"></span></summary>
+          <summary>执行轨迹 <span lang="en">Trajectory</span> <span id="total-calls"></span></summary>
           <ol id="steps-log"></ol>
         </details>
         <a class="under" href="#share" data-start="run">分享当前步骤</a>
@@ -234,11 +234,12 @@
     <div class="reading">
       <div class="case-end">
         <h3>把这五个组件搬回原课</h3>
-        <p>课堂里的智能体要找胡椒瓶。<b>环境</b>里有什么，它未必看得见。<b>工具</b>让它查看和操作。<b>记忆</b>告诉它已经查过哪儿。<b>规划与推理</b>把「找瓶子」拆成可以验证的小目标。<b>语言模型</b>读入这些信息，生成一个动作建议。执行器真正动手后，才有新的观察。</p>
-        <p>五项是一种分工方式。规划可以由核心模型承担，读写记忆也能做成工具。即便工具只读，查到的天气也能改变出门计划。</p>
+        <p>从观察到行动，再让新的证据影响决策，构成一次[[agent-loop]]。</p>
+        <p>课堂里的智能体要找胡椒瓶。[[environment]]里有什么，它未必看得见。[[tools]]让它查看和操作。[[memory]]告诉它已经查过哪儿。[[planning]]和[[reasoning]]把「找瓶子」拆成可以验证的小目标。[[core]]读入这些信息，生成一个行动建议。[[executor]]真正动手后，才有新的观察。</p>
+        <p>这张[[agent-architecture]]图展示了一种分工方式。规划可以由核心模型承担，读写记忆也能做成工具。即便工具只读，查到的天气也能改变出门计划。</p>
       </div>
-      <details class="fold"><summary>怎么看出用工作流就够了？<small>对比三次运行</small></summary>
-        <div><p>把公告调成「照原计划」。三种方案都能给出正确草稿，一次成功看不出差别。换成「临时换场」，固定流程仍然照抄旧票。分支流程会按程序预设的规则核验，智能体则可以根据结果决定再查哪里。</p>
+      <details class="fold"><summary>怎么看出用工作流（Workflow）就够了？<small>对比三次运行</small></summary>
+        <div><p>把公告调成「照原计划」。三种方案都能给出正确草稿，一次成功看不出差别。换成「临时换场」，[[fixed-workflow]]仍然照抄旧票。[[branching-workflow]]会按程序预设的规则核验，智能体则可以根据结果决定再查哪里。</p>
         <p>再看「信息冲突」。当规则没覆盖新情况，最稳妥的结果可能是带着两份证据回来问人。任务稳定、分支有限时，明确的规则往往更好测。需要临时选工具和路径时，再评估让模型决策带来的收益。</p>
         <p class="fine">这里刻意让三条路径有所区别。一次模拟无法证明某种架构更强。判断控制权，也得看谁写下了分支条件。</p></div>
       </details>
@@ -250,10 +251,10 @@
     <div class="reading">
       __REASON__
       <p class="lead">做菜时发现盐用完了。你想起酱油也有咸味，柜子又在右手边。想到替代品改变了计划，转身打开柜门才改变了外部世界。</p>
-      <p>从「没盐了」直接跳到「向右转」很难迁移。写出中间目标，就能在另一间厨房找另一种调料，也方便人检查行动是否还对准原目标。课上把更新自身状态的步骤叫作内部行动。模型写下的理由仍需验证，不能当作它内部计算的完整记录。</p>
+      <p>从「没盐了」直接跳到「向右转」很难迁移。写出中间目标，就能在另一间厨房找另一种调料，也方便人检查行动是否还对准原目标。课上把更新自身状态的步骤叫作[[internal-action]]，开柜门则是[[external-action]]。模型写下的理由仍需验证，不能当作它内部计算的完整记录。</p>
       <div class="example" id="remote">
         <span class="kicker">课堂重演 · 讲义 35–36 页</span>
-        <h3>除了 Apple Remote，还有什么能控制它最初配套的程序？</h3>
+        <h3>除了苹果遥控器（Apple Remote），还有什么能控制它最初配套的程序？</h3>
         <div class="word-lab" hidden>
           <div class="investigate">
             <div>
@@ -270,36 +271,40 @@
         </div>
         <details class="fold"><summary>揭开课堂上的三次检索</summary>
           <div><ol class="paper-steps">
-            <li><b>查 Apple Remote。</b>最初配套的程序是 Front Row。若凭印象把起点设成 Apple TV，后面每一步都可能很流畅，最终却答偏了。</li>
+            <li><b>查 Apple Remote。</b>最初配套的程序是媒体中心软件 Front Row。若凭印象把起点设成 Apple TV，后面每一步都可能很流畅，最终却答偏了。</li>
             <li><b>查 Front Row。</b>没有唯一命中，候选里既有赛车相关条目，也有软件条目。这里的歧义本身就是一条观察。</li>
             <li><b>查 Front Row (software)。</b>软件条目给出另一个控制方式，键盘上的功能键。两段事实终于接上，可以结束。</li>
           </ol><p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=1860">原片 31:00 ↗</a>　<a href="https://react-lm.github.io/">ReAct 项目与轨迹 ↗</a></p></div>
         </details>
       </div>
       <h3>多给一次机会，给在哪里？</h3>
-      <p><b>CoT</b> 让模型写出中间推理。<b>Act</b> 允许调用工具和读取观察，没有显式的推理段。<b>ReAct</b> 把推理和外部动作交替起来。还能把计算预算花在不同地方。</p>
+      <p>[[cot]]让模型写出中间推理。[[act]]允许调用工具和读取观察，省去显式推理段。[[react]]让模型在收到观察后有机会重新推断。还可以把计算预算花在不同地方。</p>
       <div class="methods">
         <details class="fold">
-          <summary>同一道题，多走几条路<small>Self-Consistency</small></summary>
-          <div><p>用同一模型采样出多条不同推理路径，归并相同的最终答案，按出现频率投票。它能抵消部分偶然错误。要是大家都把初始程序认成了 Apple TV，更多票只会让误解更统一。</p><a href="https://arxiv.org/abs/2203.11171">Wang 等 · 自洽性 ↗</a></div>
+          <summary>自洽性 · 同一道题，多走几条路<small lang="en">Self-Consistency</small></summary>
+          <div><p>用同一模型[[sampling]]出多条不同推理路径，归并相同的最终答案，按出现频率投票。它能抵消部分偶然错误。要是大家都把初始程序认成了 Apple TV，更多票只会让误解更统一。</p><a href="https://arxiv.org/abs/2203.11171">Wang 等 · 自洽性 ↗</a></div>
         </details>
         <details class="fold">
-          <summary>失败以后，给下一次留条提示<small>Reflexion</small></summary>
-          <div><p>先运行，用评估器取得反馈，再把一段失败经历压成可用的语言提示。例如「碰到重名程序，先核对类型」。下一轮把提示放进上下文。这里改变的是可读到的经验，模型参数没有更新。</p>
-          <p>同学追问，这算模型蒸馏吗？这里的「提炼」是把一长串经历写成一条提示。常说的知识蒸馏则会用教师模型的输出训练学生模型。做个小测试，换一份全新的上下文，拿掉那条提示，这一次失败还通过什么渠道影响下一次？</p>
+          <summary>反思式学习 · 给下一次留条提示<small lang="en">Reflexion</small></summary>
+          <div><p>先运行，用评分器取得反馈，再用[[self-reflection]]把一段失败经历压成可用的语言提示。例如「碰到重名程序，先核对类型」。下一轮把提示放进上下文。这里改变的是可读到的经验，模型参数没有更新。</p>
+          <p>同学追问，这算模型蒸馏吗？这里的「提炼」是把一长串经历写成一条提示。常说的[[distillation]]则会用教师模型的输出训练学生模型。做个小测试，换一份全新的上下文，拿掉那条提示，这一次失败还通过什么渠道影响下一次？</p>
           <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=2212">36:52 · 权重变了吗？↗</a>　<a href="https://youtu.be/DGI4vucR71w?t=2373">39:33 · 这算蒸馏吗？↗</a>　<a href="https://arxiv.org/abs/2303.11366">Shinn 等 · 语言反馈 ↗</a></p></div>
         </details>
         <details class="fold">
-          <summary>让不同角色读到彼此的答案<small>Debate 与 Orchestrator</small></summary>
-          <div><p>有 175 颗钻石，红宝石少 35 颗，绿宝石是红宝石的两倍。一个角色算出 140，另一个检查「谁的两倍」，两轮后再合计 175 + 140 + 280 = 595。辩论让多个解题者对照彼此的依据，意见一致仍可能一起出错。</p>
-          <p>协调者解决另一类问题。Magentic-One 让编排者记录进度，把网页、文件、写代码、运行代码分给不同角色。分工带来了消息成本，还得决定每个角色能看什么、何时收手。</p>
+          <summary>多智能体辩论与协调者<small lang="en">Multi-Agent Debate &amp; Orchestrator</small></summary>
+          <div><p>有 175 颗钻石，红宝石少 35 颗，绿宝石是红宝石的两倍。一个角色算出 140，另一个检查「谁的两倍」，两轮后再合计 175 + 140 + 280 = 595。[[debate]]让多个解题者对照彼此的依据，意见一致仍可能一起出错。</p>
+          <p>[[orchestrator]]解决另一类问题。[[magentic-one]]让协调者记录进度，把网页、文件、写代码、运行代码分给不同角色。分工带来了消息成本，还得决定每个角色能看什么、何时收手。</p>
           <a href="https://arxiv.org/abs/2305.14325">Du 等 · 多智能体辩论 ↗</a>　<a href="https://arxiv.org/abs/2411.04468">Magentic-One ↗</a></div>
         </details>
       </div>
       <div id="scores" class="paper-lab">
         <span class="kicker">读论文 · 回看第 37 页</span>
         <h3>能查资料，就一定答得更好吗？</h3>
-        <p>先押一个答案。ReAct 相比 CoT 的优势，在换一个任务后还成立吗？</p>
+        <p>先猜一猜。把思维链（CoT）换成推理与行动交替（ReAct），换个任务还有同样的优势吗？</p>
+        <div class="score-key">
+          <p>[[hotpotqa]]看[[exact-match]]。[[fever]]看[[accuracy]]。</p>
+          <p>图中还包括[[standard]]、仅行动（Act）和[[cot-sc]]。箭头表示先试左边的方法，满足切换条件后再用右边的方法。</p>
+        </div>
         <div class="scores-lab" hidden>
           <div class="chart-head">
             <div class="switch" role="group" aria-label="选择评测任务">
@@ -335,9 +340,9 @@
           <p>CoT-SC 在这里采样 21 条推理路径并投票。组合策略把一次失败变成了切换信号。先投票却没有过半时可以改查资料，先检索用完步数仍答不出时也可以改为投票。两种组合各赢下一项任务，比较时别忘记采样和搜索的成本。</p></div>
         </details>
         <details class="fold"><summary>课堂问答 · 「幻觉为零」的分母是谁？<small>37:37</small></summary>
-          <div><p>作者为 HotpotQA 的两种方法各抽了 50 条成功、50 条失败轨迹，一共 200 条。表 2 里，ReAct 失败样本中有 0% 被归为幻觉，CoT 的相应比例为 56%。<strong>零来自这批被人工检查的失败样本。</strong></p>
+          <div><p>作者为 HotpotQA 的两种方法各抽了 50 条成功、50 条失败轨迹，一共 200 条。表 2 里，ReAct 失败样本中有 0% 被归为[[hallucination]]，CoT 的相应比例为 56%。<strong>零来自这批被人工检查的失败样本。</strong></p>
           <p>假设公告明明写着「A 厅改到 B 厅」。编造一个 C 厅，和读到了原文却把搬迁方向弄反，是两种错误。后者有可靠的证据，推理仍然错了。</p>
-          <p>ReAct 的失败中还有推理错误、检索错误和题目标注歧义。答对的一组里，ReAct 有 6%、CoT 有 14% 的路径被判为假阳性。只看终点会把靠错误理由猜对也算进去。</p>
+          <p>ReAct 的失败中还有[[reasoning-error]]、[[retrieval-error]]和题目标注歧义。答对的一组里，ReAct 有 6%、CoT 有 14% 的路径被判为[[false-positive]]。只看终点会把靠错误理由猜对也算进去。</p>
           <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=2257">回到课堂问题 ↗</a>　<a href="https://arxiv.org/pdf/2210.03629#page=6">表 2 的抽样与标注 ↗</a></p></div>
         </details>
         <p class="fine"><a href="https://arxiv.org/pdf/2210.03629#page=5">Yao 等 · ReAct 论文表 1 ↗</a>　<a href="../islands.html#benchmark">去群岛复算另一组基准 →</a></p>

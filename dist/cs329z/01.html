@@ -16,12 +16,12 @@
   <link rel="icon" href="campus.webp">
   <link rel="preload" as="font" href="brush.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="coast.css?v=93b896b3f2f3">
-  <link rel="stylesheet" href="lesson.css?v=b7aa5017784b">
+  <link rel="stylesheet" href="lesson.css?v=535fba0cabb6">
   <link rel="stylesheet" href="experiments.css?v=a15b758bdb54">
   <link rel="stylesheet" href="term.css?v=acc17dae5077">
   <script defer src="term.js?v=295fba32b786"></script>
-  <script defer src="lesson.js?v=bba17e3c5f9c"></script>
-  <script defer src="experiments.js?v=2d0dab5aa572"></script>
+  <script defer src="lesson.js?v=c982a3c1e018"></script>
+  <script defer src="experiments.js?v=6ce7da604427"></script>
   <script defer src="review.js?v=ac94ba8a7b7f"></script>
   <script defer src="share.js?v=b416901590ed"></script>
 </head>
@@ -198,16 +198,16 @@
           <a class="live-only" href="#share" data-start="loop" aria-label="分享本节 · 架构实验">分享本节</a>
         </div>
       </div>
-      <p class="lead">智能体接收目标，观察环境，在允许的范围内选择行动。行动带回新观察，系统更新状态，再决定继续、提问或结束。<strong>当返回值改变下一步，你就看见了反馈。</strong></p>
+      <p class="lead"><a class="term" href="glossary.html#agent" data-definition="接收观察并选择行动的主体。收到换场消息后，决定查票号还是询问用户，就是一次选择。"><span class="term-zh">智能体</span> <span class="term-en" lang="en">Agent</span></a>接收<a class="term" href="glossary.html#goal" data-definition="这次委托要达到的结果，例如查清今晚七点的放映地点。"><span class="term-zh">目标</span> <span class="term-en" lang="en">Goal</span></a>，在<a class="term" href="glossary.html#constraint" data-definition="执行时必须遵守的条件。例如通知前先取得确认，即使赶时间也不能省略。"><span class="term-zh">约束</span> <span class="term-en" lang="en">Constraint</span></a>允许的范围内选择行动。行动带回新<a class="term" href="glossary.html#observation" data-definition="系统从环境收到的具体信息，例如「场地已变更」。一次观察通常只反映环境的一部分。"><span class="term-zh">观察</span> <span class="term-en" lang="en">Observation</span></a>，系统更新状态，再决定继续、提问或结束。<strong>返回值改变下一步，就是反馈（Feedback）在起作用。</strong></p>
     </div>
     <div class="wide lab" id="campus">
       <div class="lab-head">
         <div><span class="kicker">MIKO 实验 01</span><h3>今晚的电影在哪里放？</h3></div>
         <div class="conditions live-only">
           <label>控制方式<select id="policy">
-            <option value="agent">智能体</option>
-            <option value="fixed">固定工作流</option>
-            <option value="rules">分支工作流</option>
+            <option value="agent">智能体 · Agent</option>
+            <option value="fixed">固定工作流 · Fixed Workflow</option>
+            <option value="rules">分支工作流 · Branching Workflow</option>
           </select></label>
           <label>公告状态<select id="world">
             <option value="moved">临时换场</option>
@@ -224,11 +224,11 @@
             <circle class="messenger" cx="-12" cy="-12" r="6"/>
           </svg>
           <div class="pins live-only" aria-label="探索五个组件" role="group">
-            <button type="button" data-place="plan"><b>规划与推理</b><small>Planning</small></button>
-            <button type="button" data-place="memory"><b>记忆</b><small>Memory</small></button>
-            <button type="button" data-place="model"><b>模型核心</b><small>LLM Core</small></button>
-            <button type="button" data-place="tools"><b>工具</b><small>Tools</small></button>
-            <button type="button" data-place="env"><b>环境</b><small>Environment</small></button>
+            <button type="button" data-place="plan"><b>规划与推理</b><small lang="en">Planning &amp; Reasoning</small></button>
+            <button type="button" data-place="memory"><b>记忆</b><small lang="en">Memory</small></button>
+            <button type="button" data-place="model"><b>模型核心</b><small lang="en">LLM Core</small></button>
+            <button type="button" data-place="tools"><b>工具</b><small lang="en">Tools</small></button>
+            <button type="button" data-place="env"><b>环境</b><small lang="en">Environment</small></button>
           </div>
         </div>
         <div class="step-panel live-only">
@@ -254,7 +254,7 @@
       </div>
       <div class="route-links live-only">
         <details class="logbook">
-          <summary>查看行动记录 <span id="total-calls"></span></summary>
+          <summary>执行轨迹 <span lang="en">Trajectory</span> <span id="total-calls"></span></summary>
           <ol id="steps-log"></ol>
         </details>
         <a class="under" href="#share" data-start="run">分享当前步骤</a>
@@ -264,11 +264,12 @@
     <div class="reading">
       <div class="case-end">
         <h3>把这五个组件搬回原课</h3>
-        <p>课堂里的智能体要找胡椒瓶。<b>环境</b>里有什么，它未必看得见。<b>工具</b>让它查看和操作。<b>记忆</b>告诉它已经查过哪儿。<b>规划与推理</b>把「找瓶子」拆成可以验证的小目标。<b>语言模型</b>读入这些信息，生成一个动作建议。执行器真正动手后，才有新的观察。</p>
-        <p>五项是一种分工方式。规划可以由核心模型承担，读写记忆也能做成工具。即便工具只读，查到的天气也能改变出门计划。</p>
+        <p>从观察到行动，再让新的证据影响决策，构成一次<a class="term" href="glossary.html#agent-loop" data-definition="观察、决策、行动，再接收新的观察，反复进行到完成、求助或停止。"><span class="term-zh">智能体循环</span> <span class="term-en" lang="en">Agent Loop</span></a>。</p>
+        <p>课堂里的智能体要找胡椒瓶。<a class="term" href="glossary.html#environment" data-definition="智能体可以观察或作用的外部世界，例如公告栏、邮箱和售票系统。"><span class="term-zh">环境</span> <span class="term-en" lang="en">Environment</span></a>里有什么，它未必看得见。<a class="term" href="glossary.html#tools" data-definition="智能体可以请求使用的外部能力，例如查公告、读文件、写草稿。不同工具有不同权限。"><span class="term-zh">工具</span> <span class="term-en" lang="en">Tools</span></a>让它查看和操作。<a class="term" href="glossary.html#memory" data-definition="保存并在需要时找回信息的机制。可以保存事件、归纳过的知识或做事步骤。"><span class="term-zh">记忆</span> <span class="term-en" lang="en">Memory</span></a>告诉它已经查过哪儿。<a class="term" href="glossary.html#planning" data-definition="把目标拆成可以执行和检查的步骤。比如先查公告，再核对日期和场次。"><span class="term-zh">规划</span> <span class="term-en" lang="en">Planning</span></a>和<a class="term" href="glossary.html#reasoning" data-definition="根据已有证据得出结论。公告写「已换场」能排除旧场地，还不能推出新地址。"><span class="term-zh">推理</span> <span class="term-en" lang="en">Reasoning</span></a>把「找瓶子」拆成可以验证的小目标。<a class="term" href="glossary.html#core" data-definition="读取目标、记忆和最新观察，提出行动或生成回复。工具调用的许可由外层程序核对。"><span class="term-zh">大语言模型核心</span> <span class="term-en" lang="en">LLM Core</span></a>读入这些信息，生成一个行动建议。<a class="term" href="glossary.html#executor" data-definition="接收操作请求、检查限制并调用实际工具的程序。模型提出发信建议，执行程序可以拒绝。"><span class="term-zh">执行程序</span> <span class="term-en" lang="en">Executor</span></a>真正动手后，才有新的观察。</p>
+        <p>这张<a class="term" href="glossary.html#agent-architecture" data-definition="各个组件如何分工、传递信息和决定下一步。岛上的钟楼、图书馆和电车是这种分工的示意。"><span class="term-zh">智能体架构</span> <span class="term-en" lang="en">Agent Architecture</span></a>图展示了一种分工方式。规划可以由核心模型承担，读写记忆也能做成工具。即便工具只读，查到的天气也能改变出门计划。</p>
       </div>
-      <details class="fold"><summary>怎么看出用工作流就够了？<small>对比三次运行</small></summary>
-        <div><p>把公告调成「照原计划」。三种方案都能给出正确草稿，一次成功看不出差别。换成「临时换场」，固定流程仍然照抄旧票。分支流程会按程序预设的规则核验，智能体则可以根据结果决定再查哪里。</p>
+      <details class="fold"><summary>怎么看出用工作流（Workflow）就够了？<small>对比三次运行</small></summary>
+        <div><p>把公告调成「照原计划」。三种方案都能给出正确草稿，一次成功看不出差别。换成「临时换场」，<a class="term" href="glossary.html#fixed-workflow" data-definition="按固定顺序执行预定步骤。例如查旧票、填草稿、等确认。"><span class="term-zh">固定工作流</span> <span class="term-en" lang="en">Fixed Workflow</span></a>仍然照抄旧票。<a class="term" href="glossary.html#branching-workflow" data-definition="程序先写好条件和对应动作。即使与智能体查了相同资料，两者选择下一步的方式也可能不同。"><span class="term-zh">分支工作流</span> <span class="term-en" lang="en">Branching Workflow</span></a>会按程序预设的规则核验，智能体则可以根据结果决定再查哪里。</p>
         <p>再看「信息冲突」。当规则没覆盖新情况，最稳妥的结果可能是带着两份证据回来问人。任务稳定、分支有限时，明确的规则往往更好测。需要临时选工具和路径时，再评估让模型决策带来的收益。</p>
         <p class="fine">这里刻意让三条路径有所区别。一次模拟无法证明某种架构更强。判断控制权，也得看谁写下了分支条件。</p></div>
       </details>
@@ -288,10 +289,10 @@
         </div>
       </div>
       <p class="lead">做菜时发现盐用完了。你想起酱油也有咸味，柜子又在右手边。想到替代品改变了计划，转身打开柜门才改变了外部世界。</p>
-      <p>从「没盐了」直接跳到「向右转」很难迁移。写出中间目标，就能在另一间厨房找另一种调料，也方便人检查行动是否还对准原目标。课上把更新自身状态的步骤叫作内部行动。模型写下的理由仍需验证，不能当作它内部计算的完整记录。</p>
+      <p>从「没盐了」直接跳到「向右转」很难迁移。写出中间目标，就能在另一间厨房找另一种调料，也方便人检查行动是否还对准原目标。课上把更新自身状态的步骤叫作<a class="term" href="glossary.html#internal-action" data-definition="改变系统自身的状态或计划，例如记下「旧场地已排除」。"><span class="term-zh">内部行动</span> <span class="term-en" lang="en">Internal Action</span></a>，开柜门则是<a class="term" href="glossary.html#external-action" data-definition="通过工具或界面在外界执行操作。例如查询公告或发送通知，只有后者会让收件人收到消息。"><span class="term-zh">外部行动</span> <span class="term-en" lang="en">External Action</span></a>。模型写下的理由仍需验证，不能当作它内部计算的完整记录。</p>
       <div class="example" id="remote">
         <span class="kicker">课堂重演 · 讲义 35–36 页</span>
-        <h3>除了 Apple Remote，还有什么能控制它最初配套的程序？</h3>
+        <h3>除了苹果遥控器（Apple Remote），还有什么能控制它最初配套的程序？</h3>
         <div class="word-lab" hidden>
           <div class="investigate">
             <div>
@@ -308,36 +309,40 @@
         </div>
         <details class="fold"><summary>揭开课堂上的三次检索</summary>
           <div><ol class="paper-steps">
-            <li><b>查 Apple Remote。</b>最初配套的程序是 Front Row。若凭印象把起点设成 Apple TV，后面每一步都可能很流畅，最终却答偏了。</li>
+            <li><b>查 Apple Remote。</b>最初配套的程序是媒体中心软件 Front Row。若凭印象把起点设成 Apple TV，后面每一步都可能很流畅，最终却答偏了。</li>
             <li><b>查 Front Row。</b>没有唯一命中，候选里既有赛车相关条目，也有软件条目。这里的歧义本身就是一条观察。</li>
             <li><b>查 Front Row (software)。</b>软件条目给出另一个控制方式，键盘上的功能键。两段事实终于接上，可以结束。</li>
           </ol><p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=1860">原片 31:00 ↗</a>　<a href="https://react-lm.github.io/">ReAct 项目与轨迹 ↗</a></p></div>
         </details>
       </div>
       <h3>多给一次机会，给在哪里？</h3>
-      <p><b>CoT</b> 让模型写出中间推理。<b>Act</b> 允许调用工具和读取观察，没有显式的推理段。<b>ReAct</b> 把推理和外部动作交替起来。还能把计算预算花在不同地方。</p>
+      <p><a class="term" href="glossary.html#cot" data-definition="让模型写出中间推理步骤。步骤读起来流畅，也可能从一条错误前提出发。"><span class="term-zh">思维链</span> <span class="term-en" lang="en">Chain-of-Thought · CoT</span></a>让模型写出中间推理。<a class="term" href="glossary.html#act" data-definition="ReAct 论文中的对照方法。允许执行动作、读取观察，轨迹里省去单独的显式推理段。"><span class="term-zh">仅行动</span> <span class="term-en" lang="en">Act-Only · Act</span></a>允许调用工具和读取观察，省去显式推理段。<a class="term" href="glossary.html#react" data-definition="让模型在推理与行动之间切换，并根据新的观察调整后续步骤。检索返回重名条目时可以改查软件全名。"><span class="term-zh">推理与行动交替</span> <span class="term-en" lang="en">Reasoning and Acting · ReAct</span></a>让模型在收到观察后有机会重新推断。还可以把计算预算花在不同地方。</p>
       <div class="methods">
         <details class="fold">
-          <summary>同一道题，多走几条路<small>Self-Consistency</small></summary>
-          <div><p>用同一模型采样出多条不同推理路径，归并相同的最终答案，按出现频率投票。它能抵消部分偶然错误。要是大家都把初始程序认成了 Apple TV，更多票只会让误解更统一。</p><a href="https://arxiv.org/abs/2203.11171">Wang 等 · 自洽性 ↗</a></div>
+          <summary>自洽性 · 同一道题，多走几条路<small lang="en">Self-Consistency</small></summary>
+          <div><p>用同一模型<a class="term" href="glossary.html#sampling" data-definition="根据模型给出的概率产生候选输出。重复采样可能得到不同思路，也会多消耗计算资源。"><span class="term-zh">采样</span> <span class="term-en" lang="en">Sampling</span></a>出多条不同推理路径，归并相同的最终答案，按出现频率投票。它能抵消部分偶然错误。要是大家都把初始程序认成了 Apple TV，更多票只会让误解更统一。</p><a href="https://arxiv.org/abs/2203.11171">Wang 等 · 自洽性 ↗</a></div>
         </details>
         <details class="fold">
-          <summary>失败以后，给下一次留条提示<small>Reflexion</small></summary>
-          <div><p>先运行，用评估器取得反馈，再把一段失败经历压成可用的语言提示。例如「碰到重名程序，先核对类型」。下一轮把提示放进上下文。这里改变的是可读到的经验，模型参数没有更新。</p>
-          <p>同学追问，这算模型蒸馏吗？这里的「提炼」是把一长串经历写成一条提示。常说的知识蒸馏则会用教师模型的输出训练学生模型。做个小测试，换一份全新的上下文，拿掉那条提示，这一次失败还通过什么渠道影响下一次？</p>
+          <summary>反思式学习 · 给下一次留条提示<small lang="en">Reflexion</small></summary>
+          <div><p>先运行，用评分器取得反馈，再用<a class="term" href="glossary.html#self-reflection" data-definition="回看一次尝试，指出错误并总结下次可以采用的做法。总结本身也可能有误。"><span class="term-zh">自我反思</span> <span class="term-en" lang="en">Self-Reflection</span></a>把一段失败经历压成可用的语言提示。例如「碰到重名程序，先核对类型」。下一轮把提示放进上下文。这里改变的是可读到的经验，模型参数没有更新。</p>
+          <p>同学追问，这算模型蒸馏吗？这里的「提炼」是把一长串经历写成一条提示。常说的<a class="term" href="glossary.html#distillation" data-definition="让学生模型从教师模型的输出中学习，通常要训练学生模型。将执行记录写成短提示是另一种过程。"><span class="term-zh">知识蒸馏</span> <span class="term-en" lang="en">Knowledge Distillation</span></a>则会用教师模型的输出训练学生模型。做个小测试，换一份全新的上下文，拿掉那条提示，这一次失败还通过什么渠道影响下一次？</p>
           <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=2212">36:52 · 权重变了吗？↗</a>　<a href="https://youtu.be/DGI4vucR71w?t=2373">39:33 · 这算蒸馏吗？↗</a>　<a href="https://arxiv.org/abs/2303.11366">Shinn 等 · 语言反馈 ↗</a></p></div>
         </details>
         <details class="fold">
-          <summary>让不同角色读到彼此的答案<small>Debate 与 Orchestrator</small></summary>
-          <div><p>有 175 颗钻石，红宝石少 35 颗，绿宝石是红宝石的两倍。一个角色算出 140，另一个检查「谁的两倍」，两轮后再合计 175 + 140 + 280 = 595。辩论让多个解题者对照彼此的依据，意见一致仍可能一起出错。</p>
-          <p>协调者解决另一类问题。Magentic-One 让编排者记录进度，把网页、文件、写代码、运行代码分给不同角色。分工带来了消息成本，还得决定每个角色能看什么、何时收手。</p>
+          <summary>多智能体辩论与协调者<small lang="en">Multi-Agent Debate &amp; Orchestrator</small></summary>
+          <div><p>有 175 颗钻石，红宝石少 35 颗，绿宝石是红宝石的两倍。一个角色算出 140，另一个检查「谁的两倍」，两轮后再合计 175 + 140 + 280 = 595。<a class="term" href="glossary.html#debate" data-definition="多个解题者读到彼此的答案、检查依据并修正结论。一致意见不保证正确。"><span class="term-zh">多智能体辩论</span> <span class="term-en" lang="en">Multi-Agent Debate</span></a>让多个解题者对照彼此的依据，意见一致仍可能一起出错。</p>
+          <p><a class="term" href="glossary.html#orchestrator" data-definition="负责分派任务、追踪进度和决定何时结束的组件。协调可以由程序或模型承担。"><span class="term-zh">协调者</span> <span class="term-en" lang="en">Orchestrator</span></a>解决另一类问题。<a class="term" href="glossary.html#magentic-one" data-definition="由协调者组织网页、文件、编程和执行等专门角色共同工作的研究系统。"><span class="term-zh">通用多智能体系统</span> <span class="term-en" lang="en">Magentic-One</span></a>让协调者记录进度，把网页、文件、写代码、运行代码分给不同角色。分工带来了消息成本，还得决定每个角色能看什么、何时收手。</p>
           <a href="https://arxiv.org/abs/2305.14325">Du 等 · 多智能体辩论 ↗</a>　<a href="https://arxiv.org/abs/2411.04468">Magentic-One ↗</a></div>
         </details>
       </div>
       <div id="scores" class="paper-lab">
         <span class="kicker">读论文 · 回看第 37 页</span>
         <h3>能查资料，就一定答得更好吗？</h3>
-        <p>先押一个答案。ReAct 相比 CoT 的优势，在换一个任务后还成立吗？</p>
+        <p>先猜一猜。把思维链（CoT）换成推理与行动交替（ReAct），换个任务还有同样的优势吗？</p>
+        <div class="score-key">
+          <p><a class="term" href="glossary.html#hotpotqa" data-definition="要求把多处信息连起来回答问题的数据集。Apple Remote 的例子需要先找到软件，再查控制方式。"><span class="term-zh">多跳问答数据集</span> <span class="term-en" lang="en">HotpotQA</span></a>看<a class="term" href="glossary.html#exact-match" data-definition="经过评测规定的文本规范化后，预测与参考答案完全一致的比例。表达等价也可能得不到分。"><span class="term-zh">精确匹配率</span> <span class="term-en" lang="en">Exact Match · EM</span></a>。<a class="term" href="glossary.html#fever" data-definition="根据证据判断一个说法受支持、被反驳，还是信息不足。课堂图表中使用分类准确率。"><span class="term-zh">事实核验数据集</span> <span class="term-en" lang="en">Fact Extraction and VERification · FEVER</span></a>看<a class="term" href="glossary.html#accuracy" data-definition="答对的样本数除以全部被评测的样本数。这里的 FEVER 以预测标签是否正确为准。"><span class="term-zh">准确率</span> <span class="term-en" lang="en">Accuracy</span></a>。</p>
+          <p>图中还包括<a class="term" href="glossary.html#standard" data-definition="本讲论文表中的基线。模型直接回答，没有单列中间推理步骤，也不调用外部查询。"><span class="term-zh">直接作答</span> <span class="term-en" lang="en">Standard Prompting · Standard</span></a>、仅行动（Act）和<a class="term" href="glossary.html#cot-sc" data-definition="将自洽性用于思维链。论文的这组实验对同一题采样 21 条路径，再汇总最终答案。"><span class="term-zh">思维链自洽投票</span> <span class="term-en" lang="en">Chain-of-Thought with Self-Consistency · CoT-SC</span></a>。箭头表示先试左边的方法，满足切换条件后再用右边的方法。</p>
+        </div>
         <div class="scores-lab" hidden>
           <div class="chart-head">
             <div class="switch" role="group" aria-label="选择评测任务">
@@ -373,9 +378,9 @@
           <p>CoT-SC 在这里采样 21 条推理路径并投票。组合策略把一次失败变成了切换信号。先投票却没有过半时可以改查资料，先检索用完步数仍答不出时也可以改为投票。两种组合各赢下一项任务，比较时别忘记采样和搜索的成本。</p></div>
         </details>
         <details class="fold"><summary>课堂问答 · 「幻觉为零」的分母是谁？<small>37:37</small></summary>
-          <div><p>作者为 HotpotQA 的两种方法各抽了 50 条成功、50 条失败轨迹，一共 200 条。表 2 里，ReAct 失败样本中有 0% 被归为幻觉，CoT 的相应比例为 56%。<strong>零来自这批被人工检查的失败样本。</strong></p>
+          <div><p>作者为 HotpotQA 的两种方法各抽了 50 条成功、50 条失败轨迹，一共 200 条。表 2 里，ReAct 失败样本中有 0% 被归为<a class="term" href="glossary.html#hallucination" data-definition="模型生成缺乏依据或与事实矛盾的内容。编造不存在的 C 厅，和把 A、B 两厅的方向读反，是不同错误。"><span class="term-zh">幻觉</span> <span class="term-en" lang="en">Hallucination</span></a>，CoT 的相应比例为 56%。<strong>零来自这批被人工检查的失败样本。</strong></p>
           <p>假设公告明明写着「A 厅改到 B 厅」。编造一个 C 厅，和读到了原文却把搬迁方向弄反，是两种错误。后者有可靠的证据，推理仍然错了。</p>
-          <p>ReAct 的失败中还有推理错误、检索错误和题目标注歧义。答对的一组里，ReAct 有 6%、CoT 有 14% 的路径被判为假阳性。只看终点会把靠错误理由猜对也算进去。</p>
+          <p>ReAct 的失败中还有<a class="term" href="glossary.html#reasoning-error" data-definition="证据已经给出，却从中得出错误结论。例如把「从 A 厅迁往 B 厅」读成反方向。"><span class="term-zh">推理错误</span> <span class="term-en" lang="en">Reasoning Error</span></a>、<a class="term" href="glossary.html#retrieval-error" data-definition="检索没有拿到需要的证据，例如只找到了同名的赛车条目。"><span class="term-zh">检索错误</span> <span class="term-en" lang="en">Retrieval Error</span></a>和题目标注歧义。答对的一组里，ReAct 有 6%、CoT 有 14% 的路径被判为<a class="term" href="glossary.html#false-positive" data-definition="一般指把实际为负的样本判成正例。在本讲的人工审查中，指最终答对但推理依据有问题的轨迹。"><span class="term-zh">假阳性</span> <span class="term-en" lang="en">False Positive · FP</span></a>。只看终点会把靠错误理由猜对也算进去。</p>
           <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=2257">回到课堂问题 ↗</a>　<a href="https://arxiv.org/pdf/2210.03629#page=6">表 2 的抽样与标注 ↗</a></p></div>
         </details>
         <p class="fine"><a href="https://arxiv.org/pdf/2210.03629#page=5">Yao 等 · ReAct 论文表 1 ↗</a>　<a href="../islands.html#benchmark">去群岛复算另一组基准 →</a></p>

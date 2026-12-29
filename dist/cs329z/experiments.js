@@ -98,7 +98,7 @@
   function draw() {
     select(switches, switches[task]);
     const rival = baseline.value;
-    $('#plot-title').textContent = task ? 'FEVER · 事实核验准确率' : 'HotpotQA · 多跳问答精确匹配率';
+    $('#plot-title').textContent = task ? 'FEVER · 事实核验准确率 Accuracy' : 'HotpotQA · 多跳问答精确匹配率 Exact Match';
     for (const bar of bars) {
       const id = bar.dataset.id, value = results[id][task];
       bar.style.setProperty('--value', value + '%');
