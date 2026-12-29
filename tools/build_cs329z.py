@@ -69,14 +69,47 @@ def render(source, destination, fields):
     destination.write_text(page)
 
 
+# Keep timestamps and page ranges next to the titles they describe. The seven
+# stops are our reading order. The recording has no formal chapter boundaries.
+OUTLINE = [
+    ('intro', '课程主线', '学完这门课，能独立做什么？', '00:00', '1–17'),
+    ('history', '智能体简史', '有了大模型，智能体改变了什么？', '07:40', '18–28'),
+    ('loop', '架构实验', '谁决定下一步？', '22:05', '29–32'),
+    ('reason', '推理与行动', '推得很顺，第一步就错了呢？', '28:19', '33–44'),
+    ('memory', '记忆与工具', '记得放映厅，却忘了问你', '43:12', '45–53'),
+    ('systems', '复合系统', '哪一步交给模型，哪一步写进代码？', '53:31', '54–60'),
+    ('safety', '可靠与安全', '结果对了，过程也可靠吗？', '1:01:05', '61–71'),
+]
+
+
+def lecture_fields():
+    fields = {'FILM': FILM, 'PDF': HANDOUT.format(1)}
+    links = []
+    for n, (key, name, title, time, pages) in enumerate(OUTLINE, 1):
+        seconds = 0
+        for part in time.split(':'):
+            seconds = seconds * 60 + int(part)
+        movie = f"{FILM.split('?')[0]}?t={seconds}" if seconds else FILM
+        slide = f"{HANDOUT.format(1)}#page={pages.split('–')[0]}"
+        links.append(f'<a href="#{key}"><span>{n:02}</span>{name}</a>')
+        fields[key.upper()] = f'''<div class="chapter-top">
+        <div><div class="edition"><span>{n:02}</span><i></i>{name}</div>
+          <h2 id="{key}-title">{title}</h2></div>
+        <div class="citations">
+          <a href="{movie}" aria-label="原课 {time}，{name}">▷ {time}</a>
+          <a href="{slide}" aria-label="讲义 {pages} 页，{name}">讲义 {pages} 页 ↗</a>
+        </div>
+      </div>'''
+    fields['CONTENTS'] = '\n        '.join(links)
+    return fields
+
+
 def build_cs329z():
     stops = json.loads((SRC / 'schedule.json').read_text())
     stations, classes = timetable(stops)
-    first = 'cs329z/01.html' if (SRC / '01.html').is_file() else '#listen'
+    render('01.html', ASSETS / '01.html', lecture_fields())
     render('island.html', DIST / 'island-cs329z.html',
-           dict(STATIONS=stations, CLASSES=classes, FIRST=first, FILM=FILM,
-                READ_LABEL='进入第一讲' if first != '#listen' else '观看原课',
-                READ_LINK=first if first != '#listen' else FILM))
+           dict(STATIONS=stations, CLASSES=classes, FIRST='cs329z/01.html', FILM=FILM))
 
 
 if __name__ == '__main__':
