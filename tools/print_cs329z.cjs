@@ -12,7 +12,7 @@ run(async (browser, base) => {
   await page.goto(base + 'cs329z/01-talk.html');
   await page.evaluate(async () => {
     const url = document.querySelector('.qr title').textContent;
-    for (const a of document.querySelectorAll('a[href^="01.html"]')) {
+    for (const a of document.querySelectorAll('a[href^="01.html"], a[href^="glossary.html"]')) {
       a.href = new URL(a.getAttribute('href'), url).href;
     }
     const jpeg = async img => {
