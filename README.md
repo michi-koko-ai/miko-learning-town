@@ -8,11 +8,13 @@
 
 ## 斯坦福岛 · Stanford CS 329Z
 
-[沿五站课表登岛](https://michi-koko-ai.github.io/miko-learning-town/island-cs329z.html)　·　[第一讲《什么是智能体系统？》](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html)　·　[五分钟投屏分享](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-talk.html)　·　[八页 PDF](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-talk.pdf)　·　[保存明信片](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-card.jpg)
+[沿五站课表登岛](https://michi-koko-ai.github.io/miko-learning-town/island-cs329z.html)　·　[第一讲《什么是智能体系统？ What Are Agentic Systems?》](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html)　·　[中英术语表（Glossary）](https://michi-koko-ai.github.io/miko-learning-town/cs329z/glossary.html)　·　[五分钟投屏分享](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-talk.html)　·　[八页 PDF](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-talk.pdf)　·　[保存明信片](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-card.jpg)
 
-Michi 的旧请柬和 Koko 刚刚得到的消息对不上。试试[公告改变计划的这一步](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#run/agent/moved/6)，再切到分支工作流，看看两条路径一样时，怎样判断谁在做决定。听完原课可以直达[论文图表](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#scores)、[成功率曲线](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#reliability)和[七道自测](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#review)。
+Michi 的旧请柬和 Koko 刚刚得到的消息对不上。试试[公告改变计划的这一步](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#run/agent/moved/6)，再切到分支工作流（Branching Workflow），看看两条路径一样时，怎样判断谁在做决定。听完原课可以直达[论文图表](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#scores)、[成功率曲线](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#reliability)和[七道自测](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#review)。
 
-这是 Stanford 2026 秋季《Engineering AI Agents》的独立中文伴读。环岛课表含 19 讲的官方材料入口。目前第一讲有完整的互动内容。参见[阅读地图与制作说明](docs/islands/cs329z.md)。
+把「19:00」写成「晚上七点」，助手还会找到同一场电影吗？用[同一张票做三种测试](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#checks)，区分一致性（Consistency）、鲁棒性（Robustness）和可预期的失败模式（Predictable Failure Modes）。点正文里的中英术语就能看解释，也可以搜英文、中文或缩写，直接打开[鲁棒性（Robustness）](https://michi-koko-ai.github.io/miko-learning-town/cs329z/glossary.html#robustness)这样的单个词条。
+
+这是斯坦福大学（Stanford University）2026 秋季《AI 智能体工程（Engineering AI Agents）》的独立中文伴读。环岛课表含 19 讲的官方材料入口。目前第一讲有完整的互动内容。参见[阅读地图与制作说明](docs/islands/cs329z.md)。后续课程、展稿和分享卡遵循[中英术语规范](docs/islands/cs329z.md#中英术语规范)。
 
 ## 按问题找学习航线
 
