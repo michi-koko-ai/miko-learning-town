@@ -485,7 +485,7 @@ async function readingRoom(page, base) {
     row.querySelector('p').textContent, row.querySelector('.example-link').getAttribute('href')
   ]));
   assert.deepEqual(actual, topics.flatMap(g => g.terms.map(t =>
-    [t.id, t.zh, t.en + (t.abbr ? ' · ' + t.abbr : ''), t.meaning, t.link || g.link]
+    [t.id, t.zh, t.en + (t.abbr ? ' · ' + t.abbr : ''), t.meaning, t.link || g.link.split('#')[0] + '#word-' + t.id]
   )));
   const input = page.locator('#find');
   for (const [key,id] of [
@@ -510,6 +510,14 @@ async function readingRoom(page, base) {
   assert.equal(page.url(), base + glossary + '#robustness');
   await page.click('#robustness .example-link');
   await page.waitForURL(base + lecture + '#checks');
+  await page.goto(base + glossary + '#pretraining');
+  await page.click('#pretraining .example-link');
+  await page.waitForURL(base + lecture + '#word-pretraining');
+  await page.waitForSelector('details[open] #word-pretraining:visible');
+  assert.ok(await page.locator('#word-pretraining').evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    return rect.top >= document.querySelector('.guide').offsetHeight && rect.bottom < innerHeight;
+  }));
   console.log('PASS inline lookup, keyboard, dialog axe scan, ' + actual.length + ' bilingual entries and return links');
 }
 
@@ -599,6 +607,7 @@ async function verify(browser, base) {
   await plain.goto(base + lecture);
   assert.equal(await plain.locator('.chapter-top:visible').count(), 7);
   assert.ok(await plain.locator('.preview-card').isVisible());
+  assert.ok(await plain.locator('#permission').isVisible());
   await plain.click('#robustness dt a');
   await plain.waitForURL(base + glossary + '#robustness');
   assert.equal(await plain.locator('.lookup').isVisible(), false);

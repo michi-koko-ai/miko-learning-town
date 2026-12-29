@@ -90,3 +90,13 @@ html:has(#term-sheet[open]) {overflow:hidden}
 @media(max-width:425px) {
   #send-start {font-size:14px; font-weight:500; padding-inline:7px}
 }
+
+/* Keep the exact term in sight when returning from the glossary. */
+.term:target, .term-zh:target, .term-zh:target + .term-en {
+  color:#623618; background:#ffe6ac; border-radius:4px; box-shadow:0 0 0 3px #ffe6ac;
+  box-decoration-break:clone; -webkit-box-decoration-break:clone
+}
+.term:target .term-en {color:inherit}
+@media(max-width:660px) {
+  .reading p .term:target, .reading li .term:target {display:inline-block; max-width:100%; vertical-align:baseline}
+}

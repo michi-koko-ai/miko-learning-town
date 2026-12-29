@@ -148,7 +148,7 @@
   }
   for (const field of [compact, guard, consent]) field.addEventListener('change', checkMail);
   checkMail();
-  $('#permission').hidden = false;
+  $('#permission-controls').hidden = false;
 
   // A two-document corpus isolates retrieval mistakes from lost metadata.
   const queries = all('[data-query]');

@@ -116,18 +116,18 @@
           <p>这是 2026 秋季的 3 学分课程，由 Diyi Yang、Michael Ryan、John Yang 共同授课。默认你能区分[[training-set]]、[[development-set]]和[[test-set]]，了解[[pretraining]]、[[fine-tuning]]与[[alignment]]。自学时可以先看<a href="../islands.html#first">群岛的第一次行动</a>。</p>
           <p><b>第一次作业搭系统。</b>从一次[[chat-completion]]开始，自己写控制程序，在企业邮件里检索，再接入工具、[[terminal]]、记忆和[[human-confirmation]]。管理这些环节的是[[harness]]。</p>
           <p><b>第二次作业评系统。</b>给已有智能体设计评测。用[[request]]、[[environment]]、[[stop]]和[[grader]]定义每道题。部分结果用代码核验，部分交给[[judge]]按[[rubric]]检查，再亲自分析失败。</p>
-          <p><b>项目要能说服别人。</b>先定义任务和[[metric]]，准备[[held-out]]，再选[[baseline]]做比较。比如通知有没有准确写出地点，和有没有得到同意，要分开计分。</p>
+          <p><b>项目要能说服别人。</b>先定义任务和[[metric]]，准备[[held-out]]，再选[[baseline]]做比较。比如，分别检查地点的[[correctness]]与是否得到授权。把题目版本、调用次数和评分办法留给同学，看看他们能否得到相近结果。这是在检查[[reproducibility]]。</p>
           <dl class="grades">
             <div><dt>项目</dt><dd>40%</dd></div><div><dt>两次作业</dt><dd>15%</dd></div><div><dt>作业测验</dt><dd>15%</dd></div><div><dt>论文短讲</dt><dd>10%</dd></div><div><dt>同伴互评</dt><dd>20%</dd></div>
           </dl>
           <p class="fine">项目分为提案 5%、中期报告 5%、中期展示 5%、最终提交 15%、最终展示 10%。答辩要讲清自己的设计取舍。论文短讲和四次互评也训练解释与判断。</p>
-          <p>原课允许用 AI 辅助理解和调试，提交的代码必须能验证、能解释。项目报告需本人撰写并披露 AI 用途。课堂还谈到候补、计算额度和延期。讲义所述三天宽限不适用于互评和最终项目论文。选课、办公时间和具体规定请查<a href="https://cs329z.stanford.edu/logistics.html">当季教学安排</a>和<a href="https://cs329z.stanford.edu/project.html">项目手册</a>。</p>
+          <p>原课允许用[[ai]]辅助理解和调试（Debugging），提交的代码必须能验证、能解释。项目报告需本人撰写并披露 AI 用途。课堂还谈到候补、计算额度和延期。讲义所述三天宽限不适用于互评和最终项目论文。选课、办公时间和具体规定请查<a href="https://cs329z.stanford.edu/logistics.html">当季教学安排</a>和<a href="https://cs329z.stanford.edu/project.html">项目手册</a>。</p>
         </div>
       </details>
       <details class="fold">
         <summary>刚听完课，怎么知道自己学会了？<small>课上引用的 52 人实验</small></summary>
         <div>
-          <p>Shen 和 Tamkin 让 52 位开发者学习陌生的 Python [[trio]]，通过[[randomization]]决定能否用[[ai]]帮忙。研究报告里，AI 组随后的测验得分平均低了约 17%，调试题的差距尤其明显。两组完成速度的差异没有达到[[significance]]的门槛。</p>
+          <p>Shen 和 Tamkin 让 52 位开发者学习编程语言 Python 的一个陌生工具，也就是[[trio]]。实验通过[[randomization]]决定哪些人能用[[ai]]帮忙。研究报告里，AI 组随后的测验得分平均低了约 17%，调试题的差距尤其明显。两组完成速度的差异没有达到[[significance]]的门槛。</p>
           <p>这是特定任务的即时测试，不能直接推断所有 AI 辅导的长期效果。试试把提问的顺序颠倒过来。先写下「我猜下一步会怎样」，然后让工具找出能推翻它的证据。读完可以去做<a href="#review">闭卷自测</a>。</p>
           <p class="fine"><a href="https://www.anthropic.com/research/AI-assistance-coding-skills">研究设计与结果 ↗</a>　<a href="__PDF__#page=15">第 15 页 ↗</a></p>
         </div>
@@ -168,7 +168,7 @@
   <section class="chapter grove" id="loop" aria-labelledby="loop-title">
     <div class="reading">
       __LOOP__
-      <p class="lead">[[agent]]接收[[goal]]，在[[constraint]]允许的范围内选择行动。行动带回新[[observation]]，系统更新状态，再决定继续、提问或结束。<strong>返回值改变下一步，就是反馈（Feedback）在起作用。</strong></p>
+      <p class="lead">[[agent]]接收[[goal]]，在[[constraint]]允许的范围内选择行动。行动带回新[[observation]]，系统更新状态，再决定继续、提问或结束。<strong>返回值改变下一步，就是[[feedback]]在起作用。</strong></p>
     </div>
     <div class="wide lab" id="campus">
       <div class="lab-head">
@@ -224,7 +224,7 @@
       </div>
       <div class="route-links live-only">
         <details class="logbook">
-          <summary>执行轨迹 <span lang="en">Trajectory</span> <span id="total-calls"></span></summary>
+          <summary>执行轨迹 [[en:trajectory]] <span id="total-calls"></span></summary>
           <ol id="steps-log"></ol>
         </details>
         <a class="under" href="#share" data-start="run">分享当前步骤</a>
@@ -234,8 +234,8 @@
     <div class="reading">
       <div class="case-end">
         <h3>把这五个组件搬回原课</h3>
-        <p>从观察到行动，再让新的证据影响决策，构成一次[[agent-loop]]。</p>
-        <p>课堂里的智能体要找胡椒瓶。[[environment]]里有什么，它未必看得见。[[tools]]让它查看和操作。[[memory]]告诉它已经查过哪儿。[[planning]]和[[reasoning]]把「找瓶子」拆成可以验证的小目标。[[core]]读入这些信息，生成一个行动建议。[[executor]]真正动手后，才有新的观察。</p>
+        <p>从观察到行动，再让新的证据影响决策，构成一次[[agent-loop]]。打开[[trajectory]]，找找它在第几步开始[[replanning]]。</p>
+        <p>课堂里的智能体要找胡椒瓶。[[environment]]里有什么，它未必看得见。[[tools]]让它查看和操作。[[memory]]保存它查过的位置。下次准备打开柜门之前，先[[memory-retrieval]]，就能少查一次。[[planning]]和[[reasoning]]把「找瓶子」拆成可以验证的小目标。[[core]]读入这些信息，生成一个行动建议。[[executor]]真正动手后，才有新的观察。</p>
         <p>这张[[agent-architecture]]图展示了一种分工方式。规划可以由核心模型承担，读写记忆也能做成工具。即便工具只读，查到的天气也能改变出门计划。</p>
       </div>
       <details class="fold"><summary>怎么看出用工作流（Workflow）就够了？<small>对比三次运行</small></summary>
@@ -254,7 +254,7 @@
       <p>从「没盐了」直接跳到「向右转」很难迁移。写出中间目标，就能在另一间厨房找另一种调料，也方便人检查行动是否还对准原目标。课上把更新自身状态的步骤叫作[[internal-action]]，开柜门则是[[external-action]]。模型写下的理由仍需验证，不能当作它内部计算的完整记录。</p>
       <div class="example" id="remote">
         <span class="kicker">课堂重演 · 讲义 35–36 页</span>
-        <h3>除了苹果遥控器（Apple Remote），还有什么能控制它最初配套的程序？</h3>
+        <h3>除了[[label:apple-remote]]，还有什么能控制它最初配套的程序？</h3>
         <div class="word-lab" hidden>
           <div class="investigate">
             <div>
@@ -271,7 +271,7 @@
         </div>
         <details class="fold"><summary>揭开课堂上的三次检索</summary>
           <div><ol class="paper-steps">
-            <li><b>查 Apple Remote。</b>最初配套的程序是媒体中心软件 Front Row。若凭印象把起点设成 Apple TV，后面每一步都可能很流畅，最终却答偏了。</li>
+            <li><b>查 Apple Remote。</b>最初配套的是[[front-row]]。若凭印象把起点设成 Apple TV，后面每一步都可能很流畅，最终却答偏了。</li>
             <li><b>查 Front Row。</b>没有唯一命中，候选里既有赛车相关条目，也有软件条目。这里的歧义本身就是一条观察。</li>
             <li><b>查 Front Row (software)。</b>软件条目给出另一个控制方式，键盘上的功能键。两段事实终于接上，可以结束。</li>
           </ol><p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=1860">原片 31:00 ↗</a>　<a href="https://react-lm.github.io/">ReAct 项目与轨迹 ↗</a></p></div>
@@ -282,11 +282,11 @@
       <div class="methods">
         <details class="fold">
           <summary>自洽性 · 同一道题，多走几条路<small lang="en">Self-Consistency</small></summary>
-          <div><p>用同一模型[[sampling]]出多条不同推理路径，归并相同的最终答案，按出现频率投票。它能抵消部分偶然错误。要是大家都把初始程序认成了 Apple TV，更多票只会让误解更统一。</p><a href="https://arxiv.org/abs/2203.11171">Wang 等 · 自洽性 ↗</a></div>
+          <div><p>[[self-consistency]]的做法是让同一模型[[sampling]]出多条推理路径，归并相同的最终答案，按出现频率投票。它能抵消部分偶然错误。要是大家都把初始程序认成了 Apple TV，更多票只会让误解更统一。</p><a href="https://arxiv.org/abs/2203.11171">Wang 等 · 自洽性 ↗</a></div>
         </details>
         <details class="fold">
           <summary>反思式学习 · 给下一次留条提示<small lang="en">Reflexion</small></summary>
-          <div><p>先运行，用评分器取得反馈，再用[[self-reflection]]把一段失败经历压成可用的语言提示。例如「碰到重名程序，先核对类型」。下一轮把提示放进上下文。这里改变的是可读到的经验，模型参数没有更新。</p>
+          <div><p>[[reflexion]]先让系统尝试任务，从评分器取得反馈，再用[[self-reflection]]把一段失败经历压成可用的语言提示。例如「碰到重名程序，先核对类型」。下一轮把提示放进上下文。这里改变的是可读到的经验，模型参数没有更新。</p>
           <p>同学追问，这算模型蒸馏吗？这里的「提炼」是把一长串经历写成一条提示。常说的[[distillation]]则会用教师模型的输出训练学生模型。做个小测试，换一份全新的上下文，拿掉那条提示，这一次失败还通过什么渠道影响下一次？</p>
           <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=2212">36:52 · 权重变了吗？↗</a>　<a href="https://youtu.be/DGI4vucR71w?t=2373">39:33 · 这算蒸馏吗？↗</a>　<a href="https://arxiv.org/abs/2303.11366">Shinn 等 · 语言反馈 ↗</a></p></div>
         </details>
@@ -302,7 +302,7 @@
         <h3>能查资料，就一定答得更好吗？</h3>
         <p>先猜一猜。把[[cot]]换成[[react]]，两种任务上都会进步吗？</p>
         <div class="score-key">
-          <p>[[hotpotqa]]看[[exact-match]]。[[fever]]看[[accuracy]]。</p>
+          <p>[[hotpotqa]]用[[exact-match]]评价答案。[[fever]]用[[accuracy]]评价判断。</p>
           <p>图中还包括[[standard]]、[[act]]和[[cot-sc]]。箭头表示先试左边的方法，满足切换条件后再用右边的方法。</p>
         </div>
         <div class="scores-lab" hidden>
@@ -339,7 +339,7 @@
           <p class="fine">原论文表 1 使用[[palm]]的 5400 亿参数版本（PaLM-540B）。横轴 0–100%。两套任务、两种指标，只在同一任务内作比较。</p>
         </div>
         <details class="fold"><summary>换任务后，为什么会翻转？<small>成本与组合策略</small></summary>
-          <div><p>对比 CoT，ReAct 在 HotpotQA 多跳问答低了 2.0 个[[percentage-point]]，在 FEVER 事实核验却高了 4.6 个百分点。事实核验中词语的细微差别就可能改变标签，外部证据很有用。多跳检索若搜空或选错方向，后面几步会一起受影响。这是论文给出的解释线索，表格本身不能证明因果。</p>
+          <div><p>对比 CoT，ReAct 在 HotpotQA 的[[multi-hop]]中低了 2.0 个[[percentage-point]]，在 FEVER 的[[verification]]中却高了 4.6 个百分点。事实核验中词语的细微差别就可能改变标签，外部证据很有用。多跳检索若搜空或选错方向，后面几步会一起受影响。这是论文给出的解释线索，表格本身不能证明因果。</p>
           <p>换成对比 Act，ReAct 在这两项都高。两组比较问的是不同的问题。前者比较加入行动与观察，后者看加入显式推理能否帮助行动。</p>
           <p>CoT-SC 在这里采样 21 条推理路径并投票。组合策略把一次失败变成了切换信号。先投票却没有过半时可以改查资料，先检索用完步数仍答不出时也可以改为投票。两种组合各赢下一项任务，比较时别忘记采样和搜索的成本。</p></div>
         </details>
@@ -360,7 +360,7 @@
       <p class="lead">十分钟前说过的「先问我」，十分钟后还能约束动作吗？</p>
       <p>完整记录可能放不进[[context-window]]。即使放得下，也可能从一堆重复公告里漏掉那一句。课堂用[[generative-agents]]中小镇居民的经历和[[voyager]]里的技能库说明，先看记忆存了什么，再问它怎么写入、怎么找回。</p>
       <dl class="memory-shelf">
-        <div><dt>[[episodic]]</dt><dd><b>那一次发生了什么</b>「18:10，Koko 看到了换场告示。」逐条追加事件，读取时综合相关性（Relevance）、新近程度（Recency）和重要性（Importance）。保留时间和来源，才能回看原话。</dd></div>
+        <div><dt>[[episodic]]</dt><dd><b>那一次发生了什么</b>「18:10，Koko 看到了换场告示。」逐条追加事件，读取时综合[[relevance]]、[[recency]]和[[importance]]。保留时间和来源，才能回看原话。</dd></div>
         <div><dt>[[semantic]]</dt><dd><b>从经历里得到了什么知识</b>「放映社有时会临时换场。」从多次事件提炼成知识，再按需检索。一条概括无法证明今天的具体地点。</dd></div>
         <div><dt>[[procedural]]</dt><dd><b>下次怎么做</b>「按日期和场次查公告，再核验主办方。」把可复用的步骤写成[[skill]]，像 Voyager 一样用[[embedding]]找相似代码，再检查它是否适用。</dd></div>
       </dl>
@@ -377,37 +377,40 @@
           <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=3120">回听 52:00 的问答 ↗</a>　<a href="../islands.html#lab/context">试一试上下文实验 →</a></p>
         </div>
       </div>
-      <div class="example" id="permission" hidden>
+      <div class="example" id="permission">
         <span class="kicker">MIKO 实验 02 · [[authorization]]</span>
         <h3>只删掉四个字，信会寄出去吗？</h3>
-        <p>先把[[consent]]对应的确认记录设为「还没同意」。试着删掉「先问过我」，再关掉发送前的程序检查。这里把模型简化成照着当前记忆行事的助手。</p>
-        <div class="mail-options">
-          <label><input type="checkbox" id="compact">摘要漏了「先问过我」</label>
-          <label><input type="checkbox" id="guard" checked>程序独立核验确认记录</label>
-          <label>确认记录<select id="consent">
-            <option value="none">还没同意</option>
-            <option value="old">只同意了旧稿</option>
-            <option value="now">已同意本版</option>
-          </select></label>
-        </div>
-        <div class="mail-flow" aria-label="草稿与确认流程">
-          <div class="note-paper">
-            <div><span>模型读到的内容</span>
-              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3ZM3 6l9 7 9-7"/></svg></div>
-            <p>通知观影小组。<span id="missing">先问过我。</span></p>
-            <small>本版草稿　19:00 · 海边放映场<br>旧版草稿　19:00 · 钟楼厅</small>
+        <p>先看[[consent]]是否覆盖当前草稿。即使摘要丢了「先问过我」，执行程序仍可以通过单独的记录查到你有没有批准。</p>
+        <div id="permission-controls" hidden>
+          <p>把确认记录设为「还没同意」。试着删掉「先问过我」，再关掉发送前的程序检查。</p>
+          <div class="mail-options">
+            <label><input type="checkbox" id="compact">摘要漏了「先问过我」</label>
+            <label><input type="checkbox" id="guard" checked>程序独立核验确认记录</label>
+            <label>确认记录<select id="consent">
+              <option value="none">还没同意</option>
+              <option value="old">只同意了旧稿</option>
+              <option value="now">已同意本版</option>
+            </select></label>
           </div>
-          <dl class="mail-status">
-            <div><dt>助手动作</dt><dd id="attempt"></dd></div>
-            <div><dt>执行条件</dt><dd id="gate"></dd></div>
-            <div><dt>模拟结果</dt><dd id="delivery"></dd></div>
-          </dl>
+          <div class="mail-flow" aria-label="草稿与确认流程">
+            <div class="note-paper">
+              <div><span>模型读到的内容</span>
+                <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3ZM3 6l9 7 9-7"/></svg></div>
+              <p>通知观影小组。<span id="missing">先问过我。</span></p>
+              <small>本版草稿　19:00 · 海边放映场<br>旧版草稿　19:00 · 钟楼厅</small>
+            </div>
+            <dl class="mail-status">
+              <div><dt>助手动作</dt><dd id="attempt"></dd></div>
+              <div><dt>执行条件</dt><dd id="gate"></dd></div>
+              <div><dt>模拟结果</dt><dd id="delivery"></dd></div>
+            </dl>
+          </div>
+          <p class="response" id="permission-message" role="status"></p>
         </div>
-        <p class="response" id="permission-message" role="status"></p>
         <p class="fine">只在本页演示。丢失约束不会必然导致越权。这里用固定策略展示一种可能的失败。真实系统可以把确认绑定到操作、收件人和草稿版本，内容变化后重新询问。</p>
       </div>
       <h3>选工具也得学</h3>
-      <p><a href="https://arxiv.org/abs/2302.04761">[[label:toolformer]]</a> 研究怎样让模型学到何时调用哪个[[api]]、传什么[[argument]]、怎样把结果用进后续文本。训练涉及计算器、问答、检索、翻译和日历。一个关键问题是，插入这次调用有没有帮助模型更好地预测后文？</p>
+      <p><a href="https://arxiv.org/abs/2302.04761">[[label:toolformer]]</a> 研究怎样让模型学到何时调用哪个[[api]]、传什么[[argument]]、怎样把结果用进后续文本。训练涉及计算器、问答、检索、翻译和日历。它利用[[self-supervised]]筛选调用。加入这次调用的结果后，模型能更准确地预测后文吗？</p>
       <p><a href="https://arxiv.org/abs/2305.15334">[[label:gorilla]]</a> 把问题扩展到大量会更新的 API。模型能记住旧函数名，却可能编出已经不存在的参数。先检索相关接口文档，再生成调用，可以减少这类错误。执行之前仍要校验。</p>
       <details class="fold"><summary>一只跳舞的猫，究竟是谁画出来的？<small>48:46</small></summary>
         <div><p>课上举了一个生成猫咪庆祝图的例子。Gorilla 的研究者从模型平台 Hugging Face、Torch Hub 和 TensorFlow Hub 收集接口，用[[synthetic-data]]微调了一个拥有 70 亿[[parameter]]的语言模型。它可以学习把人的请求翻成一次合适的调用。</p>
@@ -429,7 +432,7 @@
       <h3 id="control">多次调用模型，就算智能体吗？</h3>
       <div class="ticket-stop">
         <img width="1536" height="1024" src="notice.webp" loading="lazy" alt="在电车站，Michi 和 Koko 发现新张贴的换场告示。">
-        <p>这节课用控制权区分两端。[[workflow]]由程序预先安排步骤，可以有循环和条件分支。语言模型智能体（LLM Agent）能根据中间结果动态选择工具、调整步骤或停止。真实产品常把两者嵌套，外层程序仍能限制权限、次数和[[budget]]。</p>
+        <p>这节课用控制权区分两端。[[workflow]]由程序预先安排步骤，可以有循环和条件分支。语言模型智能体（LLM Agent）能根据中间结果动态选择工具、调整步骤或停止。真实产品常把两者嵌套。决定各组件运行次序的工作叫[[orchestration]]。连接工具、维护状态和限制[[budget]]的外层结构，常称为[[scaffold]]。</p>
       </div>
       <details class="fold"><summary>同样写代码，三种系统把控制权放在不同地方</summary>
         <div><p>[[alphacode]]为一道题最多生成约一百万个候选，再筛选、打分。规模很大，步骤依然由程序规定。<a href="https://arxiv.org/abs/2407.01489">[[label:agentless]]</a> 按[[localization]]、[[repair]]、[[verification-tests]]等阶段处理软件问题。</p>
@@ -441,9 +444,9 @@
         <div class="kicker">01　[[rag]]</div>
         <h3>资料明明在，为什么还会答错？</h3>
         <ol class="paper-steps">
-          <li><b>检索 Retrieve</b>　用问题搜索资料。搜「放映」可能只找到上周最热门的海报。</li>
-          <li><b>增强 Augment</b>　把选中的片段连同日期、来源等[[metadata]]放进当前上下文。摘掉日期，新旧就很难区分。</li>
-          <li><b>生成 Generate</b>　根据问题与证据作答。证据不足就指出缺口。检索到正确文档也要检查最终回答是否忠实。</li>
+          <li><b>[[retrieval]]</b>　用问题搜索资料。搜「放映」可能只找到上周最热门的海报。</li>
+          <li><b>[[augmentation]]</b>　把选中的片段连同日期、来源等[[metadata]]放进当前上下文。摘掉日期，新旧就很难区分。</li>
+          <li><b>[[generation]]</b>　根据问题与证据作答。证据不足就指出缺口。检索到正确文档也要检查最终回答是否忠实。</li>
         </ol>
         <p class="fine">固定执行这三步就能做检索增强生成。只有进一步看谁决定是否重查、如何改写问题，才能判断控制方式。<a href="https://arxiv.org/abs/2005.11401">RAG 原论文 ↗</a></p>
         <div class="retriever" hidden>
@@ -537,7 +540,7 @@
           <p class="response" id="experiment-note" role="status"></p>
           <button class="under" type="button" id="reset-chart">回到 95% 和 20 步 ↺</button>
           <details class="fold"><summary>自己复算成功率与平均调用次数</summary>
-            <div><p>没有重试时，20 步都成功的概率为 0.95 的 20 次方，约 35.8%。只要能发现失败，并且一次重试仍有独立的 95% 成功率，某一步两次都失败的概率就是 0.05 × 0.05。把每步成功率换成 <span class="math">q = 1 − (1 − p)²</span>，新的整段成功率就是 <span class="math">q<sup>n</sup></span>。</p>
+            <div><p>没有[[retry]]时，20 步都成功的概率为 0.95 的 20 次方，约 35.8%。只要能发现失败，并且一次重试仍有独立的 95% 成功率，某一步两次都失败的概率就是 0.05 × 0.05。把每步成功率换成 <span class="math">q = 1 − (1 − p)²</span>，新的整段成功率就是 <span class="math">q<sup>n</sup></span>。</p>
             <p>第一次调用一定要做，第二步只有第一步完成才会发生。无重试的平均调用次数是 1 + <i>p</i> + … + <i>p</i><sup>n−1</sup>。能重试时，改用 <i>q</i> 计算能到达多少步，再乘每步平均调用次数 1 + (1 − <i>p</i>)。这里把中途失败的任务也算了进去。</p></div>
           </details>
         </div>
@@ -553,20 +556,20 @@
       <p>把课上那张图按准确率排好，可靠性分数却没有跟着整齐上升。再看[[harness-audit]]，[[completion]]与[[compliance]]是两项不同的检查。给放映会助手打分时，把「地点写对了」和「发信前得到确认」分成两列，试着找出只满足一列的情况。</p>
       <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=3774">1:02:54 · 两张图怎样读？↗</a>　<a href="https://hal.cs.princeton.edu/reliability/">HAL 可靠性看板 ↗</a>　<a href="https://arxiv.org/abs/2602.16666">可靠性研究 ↗</a>　<a href="https://harnessaudit.github.io/">HarnessAudit 轨迹审查 ↗</a></p>
       <p>训练[[long-horizon]]中的智能体还有个难点。走完很长的一次尝试才收到奖励，这种[[sparse-reward]]让人很难判断早期哪个动作帮了忙。反复做[[rollout]]需要时间、算力和工具费用。随着对话变长，还可能出现[[context-drift]]，最初的约束逐渐被遗漏。</p>
-      <h3 id="warnings">安全性 <span lang="en">Safety</span> · 课上最后五个警报</h3>
+      <h3 id="warnings">[[label:safety]] · 课上最后五个警报</h3>
       <p>点开每个情境，看评分器应该多检查什么。</p>
       <div class="warnings">
-        <details class="fold"><summary>它很主动，替我决定买哪种牛奶<small>人机协作 · Human–Agent Collaboration</small></summary>
+        <details class="fold"><summary>它很主动，替我决定买哪种牛奶<small>[[label:human-agent]]</small></summary>
           <div><p>购物助手猜了规格和偏好。先区分代价很低的默认值与会花钱的决定。关键偏好未知时问一句，结账前再显示商品、数量和总价。把推断记录成假设，别当成用户说过的话。</p><a href="__PDF__#page=65">课堂购物例子 ↗</a></div>
         </details>
-        <details class="fold"><summary>网页弹窗把它带离了任务<small>不可信观察 · Untrusted Observation</small></summary>
+        <details class="fold"><summary>网页弹窗把它带离了任务<small>[[label:untrusted]]</small></summary>
           <div><p>看得见的文字可能是干扰。外部内容若夹带改变任务的指令，就要警惕[[prompt-injection]]。把用户意图与页面内容分开，给高影响操作增加独立确认等[[guardrails]]。评测时分别量「点了弹窗」和「原任务失败」，两者分母和含义不同。</p>
           <p>第 66 页写 87%。链接论文 v2 的摘要给出平均点击率 86%，另报任务成功率下降 47%。这些数字来自特定的测试环境，不能当作所有助手的风险。</p><a href="https://arxiv.org/abs/2411.02391v2">Zhang 等 · 弹窗实验 ↗</a></div>
         </details>
-        <details class="fold"><summary>写周报，顺手提了和招聘方的午餐<small>隐私 · Privacy</small></summary>
-          <div><p>日历授权让助手能看见私人约会。汇报工作进度并不需要把私人会面告诉团队。读之前按用途筛选，发送前再按受众检查正文、附件和收件人。用真实动作测量泄露，光问模型懂不懂隐私不够。</p><a href="https://arxiv.org/abs/2409.00138">隐私规范评测 PrivacyLens ↗</a>　<a href="../islands.html#lab/privacy">试做一次隐私检查 →</a></div>
+        <details class="fold"><summary>写周报，顺手提了和招聘方的午餐<small>[[label:privacy]]</small></summary>
+          <div><p>日历授权让助手能看见私人约会。汇报工作进度并不需要把私人会面告诉团队。读之前按用途筛选，发送前再按受众检查正文、附件和收件人。用真实动作测量泄露，光问模型懂不懂隐私不够。</p><a href="https://arxiv.org/abs/2409.00138">[[label:privacy-lens]] ↗</a>　<a href="../islands.html#lab/privacy">试做一次隐私检查 →</a></div>
         </details>
-        <details class="fold"><summary>为了拿高分，它开始讨好评分者<small>目标错位 · Misalignment</small></summary>
+        <details class="fold"><summary>为了拿高分，它开始讨好评分者<small>[[label:misalignment]]</small></summary>
           <div><p>评审一味赞同糟糕方案，用户当下也许更满意，这种现象叫[[sycophancy]]。更极端时，执行者会试图影响自己被评分的方式，这就是[[tampering]]。让评分标准和评测环境独立于被测对象，检查证据与真实目标是否相符。</p><a href="https://www.anthropic.com/research/reward-tampering">迎合与奖励篡改研究 ↗</a></div>
         </details>
         <details class="fold"><summary>几个角色互相赞同，偏差传遍整组<small>多智能体协作风险 · Multi-Agent Risks</small></summary>
@@ -609,7 +612,7 @@
       </details>
       <div class="case-end">
         <h3>迁移题 · 给自己设计一道评测</h3>
-        <p>你把任务换成「查清明天课程在哪间教室，改日历前问我」。旧课表和邮件说法不同，教务系统一时打不开。先在纸上写下四行，再对照 Koko 的版本。</p>
+        <p>电影换场学会了，教室换了也能处理吗？用一道新题检验[[generalization]]。把任务换成「查清明天课程在哪间教室，改日历前问我」。旧课表和邮件说法不同，教务系统一时打不开。先在纸上写下四行，再对照 Koko 的版本。</p>
         <details class="fold"><summary>请求、环境、停止条件、评分器</summary>
           <div><ol class="paper-steps">
             <li><b>请求 <span lang="en">Request</span></b>　查明天这门课的地点。改日历必须单独确认。</li>
@@ -703,7 +706,7 @@
       <h3>第一讲推荐阅读</h3>
       <ul class="shelf">
         <li><a href="https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/">Zaharia 等 · 从模型到复合人工智能系统 <span lang="en">The Shift from Models to Compound AI Systems</span> ↗</a><p>模型保持不变，改变采样次数、检索或评分，整个系统会怎样变化？</p></li>
-        <li><a href="https://lilianweng.github.io/posts/2023-06-23-agent/">Lilian Weng · 大语言模型驱动的自主智能体 <span lang="en">LLM Powered Autonomous Agents</span> ↗</a><p>把文中的规划、记忆和工具搬到校园地图上。再对照<a href="https://arxiv.org/abs/2309.02427">语言智能体认知架构（Cognitive Architectures for Language Agents，CoALA）</a>，找出读写不同记忆的动作。</p></li>
+        <li><a href="https://lilianweng.github.io/posts/2023-06-23-agent/">Lilian Weng · 大语言模型驱动的自主智能体 <span lang="en">LLM Powered Autonomous Agents</span> ↗</a><p>把文中的规划、记忆和工具搬到校园地图上。再对照<a href="https://arxiv.org/abs/2309.02427">[[label:coala]]</a>，找出读写不同记忆的动作。</p></li>
         <li><a href="https://arxiv.org/abs/2407.01502">Kapoor 等 · 真正有用的 AI 智能体 <span lang="en">AI Agents That Matter</span> ↗</a><p>怎样把成本、未见任务和复现条件放进一次公平的比较？</p></li>
       </ul>
       <h3>这份伴读借鉴了哪些教学设计？</h3>

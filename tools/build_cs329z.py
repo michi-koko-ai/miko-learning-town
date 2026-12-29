@@ -84,7 +84,7 @@ def english(term):
     return escape(term['en']) + (' · ' + escape(short) if short else '')
 
 
-def term_markup(match, words, glossary):
+def term_markup(match, words, glossary, mentions):
     kind, slug = match.groups()
     if slug not in words:
         raise ValueError(f'Unknown course term {slug}')
@@ -92,15 +92,22 @@ def term_markup(match, words, glossary):
     en = f'<span class="term-en" lang="en">{english(term)}</span>'
     if kind == 'en:':
         return en
-    pair = f'<span class="term-zh">{escape(term["zh"])}</span> {en}'
+    # The first full pair in each lesson has a stable target. English-only
+    # fragments and subsequent mentions must not claim the same fragment.
+    anchor = ''
+    if mentions is not None and slug not in mentions:
+        mentions.add(slug)
+        anchor = f' id="word-{slug}"'
+    zh = escape(term["zh"])
     if kind == 'label:':
-        return pair
+        return f'<span class="term-zh"{anchor}>{zh}</span> {en}'
+    pair = f'<span class="term-zh">{zh}</span> {en}'
     definition = escape(term['meaning'])
-    return (f'<a class="term" href="{glossary}#{slug}" '
+    return (f'<a class="term"{anchor} href="{glossary}#{slug}" '
             f'data-definition="{definition}">{pair}</a>')
 
 
-def glossary_fields(groups, words):
+def glossary_fields(groups, words, mentions):
     filters, chapters = [], []
     for num, group in enumerate(groups, 1):
         key = group['id']
@@ -113,7 +120,12 @@ def glossary_fields(groups, words):
             desc = escape(term['meaning'])
             short = escape(term.get('abbr', ''))
             aliases = escape(' '.join(term.get('aliases', [])))
+            # An explicitly chosen comparison or exercise wins over the
+            # first occurrence. Otherwise go straight to the word in context.
+            lesson = group['link'].split('#')[0]
             dest = term.get('link', group['link'])
+            if 'link' not in term and slug in mentions.get(lesson, ()):
+                dest = f'{lesson}#word-{slug}'
             items.append(f'''<li class="entry" id="{slug}" data-abbr="{short}" data-aliases="{aliases}">
             <h3><a href="#{slug}"><span>{name}</span> <span lang="en">{english(term)}</span></a></h3>
             <p>{desc}</p>
@@ -133,8 +145,9 @@ def render(source, destination, fields, words=None):
     # [[slug]] opens a definition in place. Label and English-only variants
     # avoid nested links and allow bilingual diagrams with two lines.
     glossary = 'cs329z/glossary.html' if destination.parent == DIST else 'glossary.html'
+    mentions = set() if re.fullmatch(r'[0-9]{2}\.html', source) else None
     page = re.sub(r'\[\[(label:|en:)?([a-z0-9-]+)\]\]',
-                  lambda m: term_markup(m, words or {}, glossary), page)
+                  lambda m: term_markup(m, words or {}, glossary, mentions), page)
     if re.search(r'\[\[[a-zA-Z][\w:-]*\]\]|__[A-Z_]+__', page):
         raise ValueError(f'Unfilled template in {source}')
 
@@ -145,6 +158,7 @@ def render(source, destination, fields, words=None):
 
     page = re.sub(r'"((?:cs329z/)?[\w-]+\.(?:css|js))"', revision, page)
     destination.write_text(page)
+    return mentions
 
 
 # Keep timestamps and page ranges next to the titles they describe. The seven
@@ -207,10 +221,9 @@ def build_cs329z():
     if not companions <= lessons.keys() or '01' not in companions:
         raise ValueError('The reading pages must match the course schedule and include 01')
     stations, classes = timetable(stops, companions)
-    words = {}
+    words, groups, mentions = {}, [], {}
     if (SRC / 'glossary.html').is_file():
         groups, words = read_terms()
-        render('glossary.html', ASSETS / 'glossary.html', glossary_fields(groups, words))
     for key in sorted(companions):
         item = lessons[key]
         fields = dict(NUMBER=key, TITLE=escape(item['title']), EN=escape(item['en']),
@@ -220,13 +233,16 @@ def build_cs329z():
             fields['PDF'] = HANDOUT.format(int(key))
         if key == '01':
             fields.update(first_lecture_outline())
-        render(f'{key}.html', ASSETS / f'{key}.html', fields, words)
+        page = f'{key}.html'
+        mentions[page] = render(page, ASSETS / page, fields, words)
         talk = f'{key}-talk.html'
         if (SRC / talk).is_file():
             qr = SRC / f'qr-{key}.svg'
             if qr.is_file():
                 fields['QR'] = qr.read_text().strip()
             render(talk, ASSETS / talk, fields, words)
+    if groups:
+        render('glossary.html', ASSETS / 'glossary.html', glossary_fields(groups, words, mentions))
     render('island.html', DIST / 'island-cs329z.html',
            dict(STATIONS=stations, CLASSES=classes, FIRST='cs329z/01.html', FILM=FILM), words)
 

@@ -27,6 +27,12 @@ for group in groups:
     for term in group['terms']:
         target, fragment = term.get('link', group['link']).split('#')
         assert f'id="{fragment}"' in pages[target], term['id']
+        slug = term['id']
+        # Every entry should actually be taught on its associated reading page.
+        page = group['link'].split('#')[0]
+        assert pages[page].count(f'id="word-{slug}"') == 1, f'Missing pair for {slug} on {page}'
+        dest = term.get('link', f'{page}#word-{slug}')
+        assert f'href="{dest}" aria-label="回课堂，看{escape(term["zh"])}的例子"' in glossary, slug
         assert glossary.count(f'class="entry" id="{term["id"]}"') == 1, term['id']
         assert escape(term['zh']) in glossary and course.english(term) in glossary
         assert escape(term['meaning']) in glossary
