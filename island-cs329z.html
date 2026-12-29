@@ -7,11 +7,11 @@
   <meta name="description" content="和 Michi、Koko 一起读 Stanford CS 329Z。乘上环岛电车，沿着 19 讲的课表探索智能体系统。">
   <meta name="theme-color" content="#fffaf0">
   <meta property="og:title" content="斯坦福岛 · 一起学 CS 329Z">
-  <meta property="og:description" content="同一封请柬，两处放映厅。跟随 Michi 和 Koko 一起看懂智能体怎样用证据改变下一步。">
+  <meta property="og:description" content="跟着 Michi 和 Koko 查清放映地点，再拆开语言模型，亲手试试注意力和推测解码。">
   <meta property="og:image" content="https://michi-koko-ai.github.io/miko-learning-town/cs329z/arrival.webp">
   <link rel="icon" href="cs329z/campus.webp">
   <link rel="preload" as="font" href="cs329z/brush.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="cs329z/coast.css?v=93b896b3f2f3">
+  <link rel="stylesheet" href="cs329z/coast.css?v=98e0014ac0c8">
   <script src="passport.js"></script>
 <script defer src="cs329z/island.js?v=678adc8acf31"></script>
 </head>
@@ -29,7 +29,7 @@
     <nav aria-label="课程导航">
       <a href="#welcome" aria-current="location">斯坦福岛</a>
       <a href="#schedule">课程表</a>
-      <a href="#listen">第一讲</a>
+      <a href="#listen">原课回放</a>
       <a class="word-index" href="cs329z/glossary.html">术语表 <span lang="en">Glossary</span></a>
       <a href="#sources">参考资料</a>
     </nav>
@@ -49,10 +49,10 @@
         <path d="M13 28c1-3 5-8 9-8s8 5 10 9c2 6-2 8-6 6q-4-2-8 0c-6 2-9-2-5-7Z"/>
       </svg></h1>
       <p class="english" lang="en">Engineering AI Agents</p>
-      <p class="invitation">一封请柬，两个放映厅。<br>和 Michi、Koko 一起找线索，<br>看智能体（Agent）怎样改变计划。</p>
+      <p class="invitation">Michi 找到了新场地，Koko 来写通知。<br>第一讲看助手怎么查，<br>第二讲看模型怎么读、怎么写。</p>
       <div class="actions">
-        <a class="primary" href="cs329z/01.html">进入第一讲 <span aria-hidden="true">→</span></a>
-        <a class="watch" href="https://youtu.be/DGI4vucR71w?si=fl2WiWECWq1pVKPr"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="currentColor" d="m13 10 9 6-9 6z"/></svg>原课视频</a>
+        <a class="primary" href="cs329z/02.html">进入第二讲 <span aria-hidden="true">→</span></a>
+        <a class="watch" href="cs329z/01.html">从第一讲开始</a>
       </div>
     </div>
     <svg class="wave" aria-hidden="true" viewBox="0 0 1440 52" preserveAspectRatio="none"><path d="M0 20 Q200 58 437 23 T920 26 Q1176 64 1440 12V52H0Z"/></svg>
@@ -88,7 +88,7 @@
             <div class="date"><b>02</b><small>09.28</small></div>
             <div class="subject"><h4>给开发者的语言模型</h4>
               <span lang="en">LLMs for Builders</span><p>预测下一个词元（Token）时，模型能看见多远？</p></div>
-            <div class="materials"><a href="https://youtu.be/Vr1NzH8bT44" aria-label="第 02 讲视频">视频 <span aria-hidden="true">↗</span></a><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf" aria-label="第 02 讲讲义">讲义 <span aria-hidden="true">↗</span></a></div></li><li id="lecture-03">
+            <div class="materials"><a class="study" href="cs329z/02.html" aria-label="互动伴读 · 第 02 讲">互动伴读 →</a><a href="https://youtu.be/Vr1NzH8bT44" aria-label="第 02 讲视频">视频 <span aria-hidden="true">↗</span></a><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf" aria-label="第 02 讲讲义">讲义 <span aria-hidden="true">↗</span></a></div></li><li id="lecture-03">
             <div class="date"><b>03</b><small>09.30</small></div>
             <div class="subject"><h4>检索增强生成</h4>
               <span lang="en">Retrieval-Augmented Generation (RAG)</span><p>资料库有正确答案，为什么还是没找到？</p></div>
@@ -192,18 +192,41 @@
       </div>
     </div>
   </section>
+  <section class="listen builders-replay" id="builders" aria-labelledby="builders-title">
+    <div class="frame side">
+      <div><div class="edition">LECTURE 02 <i></i> 09.28</div>
+        <h2 id="builders-title">给开发者的语言模型<span lang="en">LLMs for Builders</span></h2>
+        <p>把两只猫的名字换个位置，电影票就换了主人。点亮一行注意力（Attention），再帮 Koko 核对一份只猜对了开头的草稿。</p>
+        <a class="primary" href="cs329z/02.html">进入第二讲 <span aria-hidden="true">→</span></a>
+        <p class="jump-lab"><a href="cs329z/02.html#attention">试试注意力</a>　<a href="cs329z/02.html#inference">读与写</a>　<a href="cs329z/02.html#draft">核对草稿</a></p>
+      </div>
+      <div class="replay">
+        <h3>回到原课 <small>Michael Ryan · 1:17:53</small></h3>
+        <a href="https://youtu.be/Vr1NzH8bT44"><time>00:00</time><span>下一格写什么？<small lang="en">Next Token</small></span></a>
+        <a href="https://youtu.be/Vr1NzH8bT44?t=965"><time>16:05</time><span>两只猫换个位置，谁拿到了票？<small lang="en">Attention</small></span></a>
+        <a href="https://youtu.be/Vr1NzH8bT44?t=1717"><time>28:37</time><span>桌子够大，就能找到那张票吗？<small lang="en">Long Context</small></span></a>
+        <a href="https://youtu.be/Vr1NzH8bT44?t=2165"><time>36:05</time><span>猜错一个词，模型怎么学？<small lang="en">Training</small></span></a>
+        <a href="https://youtu.be/Vr1NzH8bT44?t=3162"><time>52:42</time><span>为什么第一格要等，后面还要等？<small lang="en">Inference</small></span></a>
+        <a href="https://youtu.be/Vr1NzH8bT44?t=3457"><time>57:37</time><span>先猜三格，真的能快一点吗？<small lang="en">Speculation</small></span></a>
+        <a href="https://youtu.be/Vr1NzH8bT44?t=3902"><time>1:05:02</time><span>每一栏都填对格式，信就能发吗？<small lang="en">Structured I/O</small></span></a>
+        <a href="https://youtu.be/Vr1NzH8bT44?t=4217"><time>1:10:17</time><span>只能带三张纸条，你会带哪三张？<small lang="en">Context</small></span></a>
+      </div>
+    </div>
+  </section>
   <section id="sources" class="frame sources" aria-labelledby="sources-title">
     <h2 id="sources-title">参考资料</h2>
     <p>Stanford CS 329Z · Diyi Yang、Michael Ryan、John Yang</p>
     <div class="reference-links">
       <a href="cs329z/glossary.html">中英术语表 <span lang="en">　Glossary →</span></a>
-      <a href="https://youtu.be/DGI4vucR71w?si=fl2WiWECWq1pVKPr">第一讲原片 ↗</a><a href="https://www.youtube.com/playlist?list=PLPRcF5HR02_U">系列播放列表 ↗</a>
+      <a href="https://youtu.be/DGI4vucR71w?si=fl2WiWECWq1pVKPr">第一讲原片 ↗</a><a href="https://youtu.be/Vr1NzH8bT44">第二讲原片 ↗</a>
+      <a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf">第二讲讲义 · 176 页 ↗</a>
+      <a href="cs329z/02.html#sources">第二讲论文与延伸阅读</a><a href="https://www.youtube.com/playlist?list=PLPRcF5HR02_U">系列播放列表 ↗</a>
       <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf">第一讲讲义 · 71 页 ↗</a>
       <a href="https://cs329z.stanford.edu/">课程主页 ↗</a>
       <a href="https://cs329z.stanford.edu/logistics.html">课程安排 ↗</a>
       <a href="https://cs329z.stanford.edu/paper-videos.html">学生论文短讲 ↗</a>
     </div>
-    <p class="fine">第一讲时间点参照<a href="https://github.com/forestqqqq/dubline-subs/tree/7af3dd4d41eab417ab785105f11106b967e2f2d0/medias/WCGDN">同一视频的社区转写与章节索引</a>，以原片为准。课堂内容与图表可对照官方讲义。</p>
+    <p class="fine">时间点参照第一讲的<a href="https://github.com/forestqqqq/dubline-subs/tree/7af3dd4d41eab417ab785105f11106b967e2f2d0/medias/WCGDN">社区转写与章节索引</a>和<a href="https://github.com/forestqqqq/dubline-subs/tree/1496eae9c6431a28db4166186acfe4c5c167d31f/medias/Q5840">第二讲的英文转写</a>，以原片为准。课堂内容与图表可对照官方讲义。</p>
   </section>
 </main>
 <footer><div class="frame"><a href="islands.html">← Miko 学习群岛</a><span>自主学习伴读 · 非 Stanford 官方课程网站</span><a href="#welcome">回到岛顶 ↑</a></div></footer>

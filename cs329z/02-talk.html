@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#153f51">
+  <title>给开发者的语言模型 · LLMs for Builders · CS 329Z 第二讲分享 · Miko 学习群岛</title>
+  <meta name="description" content="用一张蓝色电影票，讲清位置、注意力和语言模型怎么读写。8 幕，5 道现场问题，附中英术语和讲述提示。">
+  <meta property="og:image" content="https://michi-koko-ai.github.io/miko-learning-town/cs329z/02-card.jpg">
+  <link rel="canonical" href="https://michi-koko-ai.github.io/miko-learning-town/cs329z/02-talk.html">
+  <link rel="icon" href="campus.webp">
+  <link rel="preload" as="font" href="brush-02.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="coast.css?v=98e0014ac0c8">
+  <link rel="stylesheet" href="talk.css?v=b99dda5ad8e7">
+  <link rel="stylesheet" href="talk-02.css?v=dfb7874165bf">
+  <script defer src="talk.js?v=5bba8bf5bba5"></script>
+</head>
+<body>
+  <header class="talk-tools">
+    <a href="02.html#share">← 第二讲伴读</a>
+    <h1>斯坦福岛　/　五分钟分享</h1>
+    <button type="button" id="notes" aria-pressed="false">讲述提示</button>
+    <button type="button" id="print">打印</button>
+    <button type="button" id="full" hidden>全屏</button>
+  </header>
+  <main id="screen">
+    <article id="s1" aria-labelledby="topic">
+      <div class="scene title-scene">
+        <img width="1774" height="887" class="backdrop" src="pier.webp" alt="海边的露天银幕前，Michi 和 Koko 守着一张蓝票和一封信。">
+        <div class="lines">
+          <div class="issue">STANFORD　CS 329Z　/　02</div>
+          <h2 id="topic">给开发者的<br>语言模型</h2>
+          <p class="talk-en" lang="en">LLMs for Builders</p>
+          <p>两只猫，一张票。<br>信的下一格该写什么？</p>
+          <small>Miko 学习群岛 · 第二讲伴读</small>
+        </div>
+      </div>
+      <aside>先说任务。Michi 查到了电影的新地点，Koko 要起草通知。今天我们看看<span class="term-zh">大语言模型</span> <span class="term-en" lang="en">Large Language Model · LLM</span>怎样读进一句话，给下一格打分。岛上的故事和小数字用来演示原理。<a href="02.html#intro">从第一格读起 ↗</a>　<a href="https://youtu.be/Vr1NzH8bT44">第二讲原课 ↗</a></aside>
+    </article>
+
+    <article id="s2" aria-labelledby="ticket">
+      <div class="scene pair exchange">
+        <div class="lines">
+          <a class="label" href="02.html#position"><span class="term-zh">位置</span> <span class="term-en" lang="en">Position</span></a>
+          <h2 id="ticket">谁拿到了蓝票？</h2>
+          <div class="swap-lines">
+            <p><b>Michi</b> 把蓝票递给 <strong>Koko</strong>。</p>
+            <p><strong>Koko</strong> 把蓝票递给 <b>Michi</b>。</p>
+          </div>
+          <p>把两句话都剪成五张纸片，<br>打乱了，还能分清吗？</p>
+          <div class="pause">
+            <button class="turn" type="button" aria-controls="answer2">把纸片放回原位</button>
+            <p class="answer" id="answer2">纸片一样，座号不同。谁排在「递给」后面，谁就收到了票。</p>
+          </div>
+        </div>
+        <img width="1536" height="1024" class="painting" src="ticket.webp" alt="三花猫 Michi 把蓝票递给了深色长毛猫 Koko。">
+      </div>
+      <aside>请两个人交换写着名字的纸片。我们把每小片叫作<span class="term-zh">词元</span> <span class="term-en" lang="en">Token</span>，这里为了演示切成五格。模型可以在一串表示内容的数字上加进座号信息，也可以在匹配时用旋转来表示距离。<a href="02.html#pieces">试两种切法 ↗</a>　<a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=30">讲义第 30 页 ↗</a></aside>
+    </article>
+
+    <article id="s3" aria-labelledby="heads">
+      <div class="scene board two-eyes">
+        <div>
+          <a class="label" href="02.html#multihead"><span class="term-zh">多头注意力</span> <span class="term-en" lang="en">Multi-Head Attention</span></a>
+          <h2 id="heads">读到 Koko 时，向哪一格找线索？</h2>
+        </div>
+        <div class="diagram">
+          <div class="lens-one">甲找递票人 <span lang="en">Head A</span>　<b>82.8%</b> 给 Michi</div>
+          <svg viewBox="0 0 500 42" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M450 42C450 6 50 39 50 4"/><circle cx="50" cy="4" r="4"/>
+          </svg>
+          <div class="row-words"><b>Michi</b><b>把</b><b>蓝票</b><b>递给</b><b>Koko</b></div>
+          <svg viewBox="0 0 500 42" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M450 0C450 25 250 9 250 38"/><circle cx="250" cy="38" r="4"/>
+          </svg>
+          <div class="lens-two">乙找票 <span lang="en">Head B</span>　<b>80.9%</b> 给蓝票</div>
+        </div>
+        <div class="pause">
+          <p>把蓝票换成红票，乙还要换一条路吗？</p>
+          <button class="turn" type="button" aria-controls="answer3">看看第三格</button>
+          <p class="answer" id="answer3">还去第三格找票。这回取回来的是红色。两个头各自分配份额，再合起来用。</p>
+        </div>
+        <small><a href="02.html#lenses">动手换票色 ↗</a>　只画每个头最粗的一条线，数字来自岛上的五格实验。</small>
+      </div>
+      <aside>把<span class="term-zh">注意力</span> <span class="term-en" lang="en">Attention</span>想成去取纸袋。<span class="term-zh">查询</span> <span class="term-en" lang="en">Query · Q</span>像寻物条，<span class="term-zh">键</span> <span class="term-en" lang="en">Key · K</span>像袋上的标签，<span class="term-zh">值</span> <span class="term-en" lang="en">Value · V</span>才是袋里的东西。一个<span class="term-zh">注意力头</span> <span class="term-en" lang="en">Attention Head</span>独立决定从每个袋子里拿多少。甲、乙的分工是教学设定，真模型自己学习。<a href="02.html#math">逐格验算 ↗</a>　<a href="https://arxiv.org/pdf/1706.03762#page=4">论文第 3.2 节 ↗</a></aside>
+    </article>
+
+    <article id="s4" aria-labelledby="first">
+      <div class="scene board typing">
+        <div>
+          <a class="label" href="02.html#inference"><span class="term-zh">模型推断</span> <span class="term-en" lang="en">Inference</span></a>
+          <h2 id="first">为什么读能一起读，写要一格格写？</h2>
+        </div>
+        <div class="type-row">
+          <h3><span class="term-zh">预填充</span> <span class="term-en" lang="en">Prefill</span></h3>
+          <div class="tiles"><b>A17</b><b>今晚</b><b>七点</b><b>在</b><i>→</i><strong>海边</strong></div>
+          <p>四格输入都已知，同一层可以一起算。从最后一格的分数选出「海边」。</p>
+        </div>
+        <div class="type-row">
+          <h3><span class="term-zh">解码</span> <span class="term-en" lang="en">Decode</span></h3>
+          <div class="tiles"><span>前四格的记录</span><b>海边</b><i>→</i><strong>放映场</strong></div>
+          <p>「海边」刚刚才选出来。把它送回去，才能接着选「放映场」。</p>
+        </div>
+        <small><a href="02.html#prefill">跟打字机走四步 ↗</a>　一起算的时候，每格仍然只能读自己和左边。</small>
+      </div>
+      <aside>把手搭在「海边」上。第一轮处理的是已有的四格。从最后一个位置的预测选出「海边」，此时它还没有作为输入算过。揭开手，把它作为下一轮的输入。这个例子假定我们已经核对了场次。<a href="https://youtu.be/Vr1NzH8bT44?t=3162">原课 52:42 ↗</a></aside>
+    </article>
+
+    <article id="s5" aria-labelledby="reuse">
+      <div class="scene board ledger">
+        <div>
+          <a class="label" href="02.html#prefill"><span class="term-zh">键值缓存</span> <span class="term-en" lang="en">Key-Value Cache · KV Cache</span></a>
+          <h2 id="reuse">写四格，要把旧纸片重读几遍？</h2>
+          <p>四格输入，接着写「海边 / 放映场 / 见 / 。」。</p>
+        </div>
+        <div class="sums">
+          <div><b>每次从头算</b><p>4 ＋ 5 ＋ 6 ＋ 7</p><strong>22 格</strong></div>
+          <div><b>把旧记录留下</b><p>4 ＋ 1 ＋ 1 ＋ 1</p><strong>7 格</strong></div>
+        </div>
+        <div class="pause">
+          <p>只新算了 7 格，就一定能快三倍吗？</p>
+          <button class="turn" type="button" aria-controls="answer5">看看还要做什么</button>
+          <p class="answer" id="answer5">旧格的键和值省下了重算，可每次还要读它们。记录越多，占的地方越大。</p>
+        </div>
+        <small><a href="02.html#waiting">试着改等待时间 ↗</a>　格数只统计新计算键和值的位置，句号选出后就停。</small>
+      </div>
+      <aside>请大家数四轮。第一轮读四格输入。第二轮只新算「海边」，后面两轮分别新算「放映场」和「见」。<span class="term-zh">键</span> <span class="term-en" lang="en">Key · K</span>是标签，<span class="term-zh">值</span> <span class="term-en" lang="en">Value · V</span>是内容，留下两者就能再查。还得花时间读取它们、处理新格子。<a href="02.html#prefill">把缓存关掉再试 ↗</a></aside>
+    </article>
+
+    <article id="s6" aria-labelledby="proof">
+      <div class="scene pair evidence proof">
+        <img width="1536" height="1024" class="painting" src="reel.webp" alt="Michi 起草，Koko 在第三张钟楼图前停了下来。">
+        <div class="lines">
+          <a class="label" href="02.html#speculative"><span class="term-zh">推测解码</span> <span class="term-en" lang="en">Speculative Decoding</span></a>
+          <h2 id="proof">能多写几格再核对吗？</h2>
+          <p>Michi 先猜「今晚」后面的三格。<br>Koko 一起检查这份草稿。</p>
+          <div class="guess"><b>七点</b><b>在</b><del>钟楼</del></div>
+          <p>前两格猜对了，第三格要改。<br>这一轮能定下几格？</p>
+          <div class="pause">
+            <button type="button" class="turn" aria-controls="answer6">揭开第三格</button>
+            <p class="answer" id="answer6">三格。收下「七点 / 在」，改成「海边」。后面要沿着新地点继续写。</p>
+          </div>
+        </div>
+      </div>
+      <aside>用<span class="term-zh">贪心解码</span> <span class="term-en" lang="en">Greedy Decoding</span>讲一轮。<span class="term-zh">草稿模型</span> <span class="term-en" lang="en">Draft Model</span>先试写，<span class="term-zh">目标模型</span> <span class="term-en" lang="en">Target Model</span>可以同时给出每个位置的判断。若第一格就错，只定下一格，起草反而可能更慢。随机抽样还要按两边的概率接受或补抽。<a href="02.html#speculative">换一份草稿 ↗</a>　<a href="02.html#bench-results">看论文计时 ↗</a></aside>
+    </article>
+
+    <article id="s7" aria-labelledby="check">
+      <div class="scene board letter">
+        <div>
+          <a class="label" href="02.html#context"><span class="term-zh">上下文工程</span> <span class="term-en" lang="en">Context Engineering</span></a>
+          <h2 id="check">「今晚七点，钟楼厅见。」能发吗？</h2>
+        </div>
+        <div class="clippings">
+          <div><b>持票人</b><p>蓝票 A17<br>今晚 19:00</p></div>
+          <div><b>当日场次表</b><p>A17 改到海边<br>B08 仍在钟楼</p></div>
+          <div><b>委托原话</b><p>先给我看。<br>等我确认再发。</p></div>
+        </div>
+        <div class="pause">
+          <p>「钟楼厅」符合表格要求。你还会检查哪两件事？</p>
+          <button class="turn" type="button" aria-controls="answer7">把三张纸条放在一起</button>
+          <p class="answer" id="answer7">核对票号和新地点，再查发送权限。把草稿改成「海边放映场」，交给用户确认。</p>
+        </div>
+        <small><a href="02.html#pack">从六张纸条中挑三张 ↗</a>　<a href="02.html#constraints">试试格式、证据和权限三道检查 ↗</a></small>
+      </div>
+      <aside>把中间那张拿走。哪怕模型每次都给出同一个地点，也不代表它有了今天的场次表。再把第三张拿走。查不到同意发送的记录，程序仍应停下。<a href="01.html#run/agent/moved/6">回第一讲查换场公告 ↗</a></aside>
+    </article>
+
+    <article id="s8" aria-labelledby="close">
+      <div class="scene night">
+        <img width="1774" height="887" class="backdrop" src="evening.webp" alt="电影在海边开场了。两只猫坐在一起看银幕。">
+        <div class="lines">
+          <h2 id="close">明天，换你来写。</h2>
+          <a class="last-word" href="glossary.html#context"><span class="term-zh">上下文</span> <span class="term-en" lang="en">Context</span></a>
+          <p>朋友只说「还是老地方」。<br>你会先找哪一张纸条？</p>
+          <a class="qr" href="02.html" aria-label="打开第二讲互动伴读"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 49" shape-rendering="crispEdges">
+<title>https://michi-koko-ai.github.io/miko-learning-town/cs329z/02.html</title>
+<rect fill="white" width="100%" height="100%"/>
+<path fill="#123748" d="M4 4h7v1h-7zM12 4h2v1h-2zM17 4h4v1h-4zM22 4h4v1h-4zM27 4h3v1h-3zM32 4h2v1h-2zM35 4h2v1h-2zM38 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM17 5h2v1h-2zM21 5h2v1h-2zM25 5h3v1h-3zM29 5h4v1h-4zM36 5h1v1h-1zM38 5h1v1h-1zM44 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h3v1h-3zM20 6h1v1h-1zM26 6h4v1h-4zM32 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM38 6h1v1h-1zM40 6h3v1h-3zM44 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM19 7h3v1h-3zM23 7h1v1h-1zM27 7h2v1h-2zM30 7h1v1h-1zM34 7h2v1h-2zM38 7h1v1h-1zM40 7h3v1h-3zM44 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h3v1h-3zM16 8h1v1h-1zM18 8h4v1h-4zM25 8h1v1h-1zM28 8h2v1h-2zM32 8h5v1h-5zM38 8h1v1h-1zM40 8h3v1h-3zM44 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM16 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM26 9h2v1h-2zM30 9h3v1h-3zM36 9h1v1h-1zM38 9h1v1h-1zM44 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h7v1h-7zM13 11h2v1h-2zM16 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM26 11h3v1h-3zM30 11h1v1h-1zM32 11h1v1h-1zM36 11h1v1h-1zM5 12h7v1h-7zM15 12h1v1h-1zM17 12h4v1h-4zM25 12h1v1h-1zM27 12h4v1h-4zM33 12h1v1h-1zM39 12h2v1h-2zM44 12h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM14 13h2v1h-2zM17 13h2v1h-2zM20 13h1v1h-1zM22 13h4v1h-4zM29 13h1v1h-1zM34 13h7v1h-7zM42 13h3v1h-3zM10 14h1v1h-1zM12 14h2v1h-2zM16 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h2v1h-2zM28 14h1v1h-1zM30 14h5v1h-5zM36 14h1v1h-1zM38 14h1v1h-1zM43 14h1v1h-1zM4 15h2v1h-2zM7 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h2v1h-2zM26 15h1v1h-1zM30 15h2v1h-2zM34 15h6v1h-6zM41 15h1v1h-1zM43 15h2v1h-2zM6 16h2v1h-2zM9 16h2v1h-2zM12 16h1v1h-1zM15 16h8v1h-8zM24 16h2v1h-2zM27 16h4v1h-4zM32 16h4v1h-4zM41 16h4v1h-4zM4 17h2v1h-2zM7 17h1v1h-1zM11 17h4v1h-4zM16 17h2v1h-2zM19 17h4v1h-4zM26 17h1v1h-1zM31 17h1v1h-1zM34 17h7v1h-7zM43 17h2v1h-2zM6 18h2v1h-2zM10 18h1v1h-1zM14 18h1v1h-1zM16 18h2v1h-2zM19 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM27 18h3v1h-3zM31 18h2v1h-2zM36 18h2v1h-2zM39 18h1v1h-1zM41 18h1v1h-1zM4 19h1v1h-1zM11 19h2v1h-2zM14 19h2v1h-2zM18 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM30 19h2v1h-2zM34 19h1v1h-1zM36 19h1v1h-1zM38 19h4v1h-4zM43 19h1v1h-1zM4 20h2v1h-2zM8 20h1v1h-1zM10 20h2v1h-2zM13 20h2v1h-2zM19 20h1v1h-1zM23 20h2v1h-2zM26 20h2v1h-2zM29 20h3v1h-3zM33 20h1v1h-1zM35 20h1v1h-1zM37 20h1v1h-1zM39 20h1v1h-1zM42 20h1v1h-1zM44 20h1v1h-1zM13 21h2v1h-2zM17 21h2v1h-2zM22 21h1v1h-1zM25 21h1v1h-1zM27 21h2v1h-2zM30 21h1v1h-1zM33 21h3v1h-3zM38 21h4v1h-4zM43 21h2v1h-2zM4 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM12 22h3v1h-3zM17 22h1v1h-1zM19 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM33 22h1v1h-1zM36 22h3v1h-3zM40 22h2v1h-2zM7 23h2v1h-2zM14 23h2v1h-2zM17 23h2v1h-2zM20 23h4v1h-4zM25 23h4v1h-4zM30 23h1v1h-1zM32 23h5v1h-5zM40 23h2v1h-2zM4 24h1v1h-1zM7 24h4v1h-4zM13 24h1v1h-1zM17 24h1v1h-1zM21 24h2v1h-2zM24 24h3v1h-3zM28 24h1v1h-1zM36 24h1v1h-1zM42 24h1v1h-1zM44 24h1v1h-1zM5 25h2v1h-2zM9 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM15 25h2v1h-2zM19 25h1v1h-1zM22 25h1v1h-1zM27 25h4v1h-4zM33 25h4v1h-4zM38 25h1v1h-1zM40 25h5v1h-5zM5 26h2v1h-2zM10 26h2v1h-2zM15 26h1v1h-1zM18 26h2v1h-2zM21 26h1v1h-1zM23 26h1v1h-1zM29 26h1v1h-1zM31 26h2v1h-2zM34 26h1v1h-1zM37 26h2v1h-2zM41 26h2v1h-2zM4 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM19 27h2v1h-2zM25 27h1v1h-1zM27 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM40 27h1v1h-1zM5 28h2v1h-2zM9 28h2v1h-2zM15 28h4v1h-4zM20 28h1v1h-1zM22 28h9v1h-9zM33 28h1v1h-1zM35 28h1v1h-1zM41 28h3v1h-3zM4 29h1v1h-1zM6 29h1v1h-1zM11 29h1v1h-1zM13 29h2v1h-2zM17 29h2v1h-2zM21 29h2v1h-2zM25 29h3v1h-3zM29 29h1v1h-1zM32 29h4v1h-4zM37 29h5v1h-5zM44 29h1v1h-1zM4 30h3v1h-3zM10 30h1v1h-1zM12 30h3v1h-3zM17 30h1v1h-1zM19 30h3v1h-3zM23 30h1v1h-1zM26 30h1v1h-1zM31 30h1v1h-1zM33 30h1v1h-1zM36 30h3v1h-3zM4 31h1v1h-1zM12 31h1v1h-1zM14 31h5v1h-5zM20 31h1v1h-1zM22 31h2v1h-2zM26 31h3v1h-3zM30 31h2v1h-2zM34 31h4v1h-4zM40 31h2v1h-2zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h3v1h-3zM14 32h1v1h-1zM18 32h1v1h-1zM20 32h4v1h-4zM26 32h2v1h-2zM29 32h2v1h-2zM33 32h1v1h-1zM35 32h1v1h-1zM41 32h4v1h-4zM4 33h5v1h-5zM11 33h3v1h-3zM16 33h3v1h-3zM20 33h1v1h-1zM22 33h4v1h-4zM28 33h1v1h-1zM31 33h6v1h-6zM38 33h3v1h-3zM42 33h3v1h-3zM4 34h1v1h-1zM7 34h8v1h-8zM16 34h2v1h-2zM24 34h2v1h-2zM29 34h1v1h-1zM33 34h1v1h-1zM37 34h2v1h-2zM41 34h1v1h-1zM4 35h1v1h-1zM6 35h2v1h-2zM9 35h1v1h-1zM12 35h1v1h-1zM14 35h1v1h-1zM19 35h2v1h-2zM26 35h1v1h-1zM28 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM36 35h4v1h-4zM4 36h1v1h-1zM8 36h3v1h-3zM13 36h2v1h-2zM17 36h8v1h-8zM29 36h1v1h-1zM33 36h1v1h-1zM36 36h5v1h-5zM42 36h1v1h-1zM44 36h1v1h-1zM12 37h1v1h-1zM14 37h1v1h-1zM16 37h1v1h-1zM22 37h3v1h-3zM27 37h4v1h-4zM32 37h1v1h-1zM36 37h1v1h-1zM40 37h1v1h-1zM43 37h2v1h-2zM4 38h7v1h-7zM12 38h2v1h-2zM15 38h1v1h-1zM17 38h1v1h-1zM20 38h1v1h-1zM23 38h4v1h-4zM29 38h4v1h-4zM34 38h3v1h-3zM38 38h1v1h-1zM40 38h2v1h-2zM43 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM12 39h1v1h-1zM20 39h4v1h-4zM25 39h5v1h-5zM32 39h1v1h-1zM35 39h2v1h-2zM40 39h2v1h-2zM44 39h1v1h-1zM4 40h1v1h-1zM6 40h3v1h-3zM10 40h1v1h-1zM12 40h1v1h-1zM14 40h3v1h-3zM19 40h2v1h-2zM23 40h1v1h-1zM26 40h1v1h-1zM28 40h1v1h-1zM30 40h2v1h-2zM34 40h1v1h-1zM36 40h7v1h-7zM44 40h1v1h-1zM4 41h1v1h-1zM6 41h3v1h-3zM10 41h1v1h-1zM12 41h2v1h-2zM17 41h2v1h-2zM20 41h2v1h-2zM23 41h1v1h-1zM26 41h2v1h-2zM29 41h1v1h-1zM32 41h1v1h-1zM36 41h2v1h-2zM39 41h1v1h-1zM43 41h1v1h-1zM4 42h1v1h-1zM6 42h3v1h-3zM10 42h1v1h-1zM12 42h5v1h-5zM19 42h1v1h-1zM21 42h4v1h-4zM26 42h1v1h-1zM29 42h12v1h-12zM4 43h1v1h-1zM10 43h1v1h-1zM12 43h2v1h-2zM15 43h1v1h-1zM17 43h2v1h-2zM20 43h1v1h-1zM22 43h2v1h-2zM25 43h1v1h-1zM27 43h2v1h-2zM30 43h2v1h-2zM36 43h1v1h-1zM40 43h1v1h-1zM43 43h1v1h-1zM4 44h7v1h-7zM14 44h1v1h-1zM16 44h1v1h-1zM19 44h7v1h-7zM27 44h4v1h-4zM33 44h1v1h-1zM35 44h1v1h-1zM37 44h1v1h-1zM39 44h4v1h-4z"/>
+</svg></a>
+          <small>扫码读第二讲 · 附中英术语表</small>
+        </div>
+      </div>
+      <aside>请听众先给出一个可以核对的票号、日期或预约。想象新场次表藏在上千页资料里，如何把要用的那一页找出来？这就是下一讲的问题。<a href="02.html#review">打开自测 ↗</a>　<a href="02.html#sources">原课和论文 ↗</a>　<a href="glossary.html">中英术语表 Glossary ↗</a></aside>
+    </article>
+  </main>
+  <nav id="controls" aria-label="放映控制">
+    <button type="button" id="prev">← 上一幕</button>
+    <span id="count" aria-live="polite"></span>
+    <div class="reel" aria-label="选择一幕"></div>
+    <button type="button" id="next">下一幕 →</button>
+  </nav>
+</body>
+</html>

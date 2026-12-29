@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>中英术语表 · Glossary · Stanford CS 329Z · 斯坦福岛</title>
-  <meta name="description" content="从智能体系统 Agentic Systems 到鲁棒性 Robustness。查中文、英文或缩写，看解释和具体例子，回到原课伴读。">
+  <meta name="description" content="从智能体系统 Agentic Systems 到多头注意力 Multi-Head Attention 和推测解码 Speculative Decoding。查中文、英文或缩写，看解释和具体例子，回到原课伴读。">
   <meta name="theme-color" content="#fffbf2">
   <link rel="canonical" href="https://michi-koko-ai.github.io/miko-learning-town/cs329z/glossary.html">
   <link rel="icon" href="campus.webp">
-  <link rel="stylesheet" href="coast.css?v=93b896b3f2f3">
-  <link rel="stylesheet" href="glossary.css?v=2d9dced97f22">
+  <link rel="stylesheet" href="coast.css?v=98e0014ac0c8">
+  <link rel="stylesheet" href="glossary.css?v=24e4c8beeea0">
   <link rel="stylesheet" href="term.css?v=1a6d616b5eb8">
   <script defer src="term.js?v=fd7e1dff9d32"></script>
   <script defer src="glossary.js?v=5c604685a95f"></script>
@@ -19,7 +19,7 @@
   <header class="mast">
     <div class="frame bar">
       <a class="identity" href="../island-cs329z.html"><img src="campus.webp" alt="" width="520" height="520">斯坦福岛</a>
-      <a href="01.html" class="back">回到第一讲 →</a>
+      <div class="bookmarks"><a href="01.html" class="back">第一讲</a><a href="02.html" class="back">第二讲</a></div>
     </div>
   </header>
   <main>
@@ -27,7 +27,7 @@
       <div>
         <div class="edition"><span>CS 329Z</span><i></i>校园图书馆</div>
         <h1>中英术语表 <span lang="en">Glossary</span></h1>
-        <p>共 200 个词。点词名可定位到这一条<span id="copy-guide" hidden>并复制中英释义和链接</span>，点「回课堂」看它用在哪里。</p>
+        <p>共 280 个词。点词名可定位到这一条<span id="copy-guide" hidden>并复制中英释义和链接</span>，点「回课堂」看它用在哪里。</p>
       </div>
       <div class="spot cat spot-1" aria-hidden="true"></div>
     </div>
@@ -47,6 +47,14 @@
           <option value="systems">复合系统 · Compound AI Systems</option>
           <option value="safety">可靠性与安全 · Reliability &amp; Safety</option>
           <option value="evaluation">评测与实证 · Evaluation &amp; Evidence</option>
+          <option value="prediction">预测与采样 · Prediction &amp; Sampling</option>
+          <option value="attention">位置与注意力 · Position &amp; Attention</option>
+          <option value="long-text">长文本与记忆 · Long Context</option>
+          <option value="learn">训练信号 · Training Signals</option>
+          <option value="serving">读入与生成 · Prefill &amp; Decode</option>
+          <option value="speculation">草稿与核对 · Draft &amp; Verify</option>
+          <option value="outputs">结构化输出 · Structured Output</option>
+          <option value="context-design">上下文工程 · Context Engineering</option>
         </select>
         <button type="button" id="clear">重置</button>
       </div>
@@ -58,6 +66,8 @@
           <button type="button">鲁棒性</button>
           <button type="button" lang="en">Agentic Systems</button>
           <button type="button" lang="en">RAG</button>
+          <button type="button">多头注意力</button>
+          <button type="button" lang="en">Prefill</button>
         </div>
       </div>
       <div id="entries">
@@ -892,6 +902,358 @@
             <h3><a href="#tsne"><span>t 分布随机邻域嵌入</span> <span lang="en">t-Distributed Stochastic Neighbor Embedding · t-SNE</span></a></h3>
             <p>一种把高维数据投影到低维图中的方法。这里引用它的交互式教学设计，示范怎样只改变一个条件再观察。</p>
             <a class="example-link" href="01.html#word-tsne" aria-label="回课堂，看t 分布随机邻域嵌入的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li></ol>
+      </section>
+      <section class="topic" data-topic="prediction" aria-labelledby="topic-prediction">
+        <h2 id="topic-prediction"><span aria-hidden="true">09</span> 预测与采样 <small lang="en">Prediction &amp; Sampling</small></h2>
+        <ol><li class="entry" id="tokenizer" data-abbr="" data-aliases="分词 Tokenization">
+            <h3><a href="#tokenizer"><span>分词器</span> <span lang="en">Tokenizer</span></a></h3>
+            <p>按一套规则把文字切成小块，给每块一个编号。换一本词表，「蓝票」可能占一格，也可能占好几格。</p>
+            <a class="example-link" href="02.html#word-tokenizer" aria-label="回课堂，看分词器的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="vocabulary" data-abbr="" data-aliases="">
+            <h3><a href="#vocabulary"><span>词表</span> <span lang="en">Vocabulary</span></a></h3>
+            <p>这台模型能直接读写的所有词元及其编号。能拼出一个新词，不代表它在词表里独占一格。</p>
+            <a class="example-link" href="02.html#word-vocabulary" aria-label="回课堂，看词表的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="autoregression" data-abbr="" data-aliases="自回归 Autoregression">
+            <h3><a href="#autoregression"><span>自回归生成</span> <span lang="en">Autoregressive Generation</span></a></h3>
+            <p>先接一格，把接出来的也算进前文，再接下一格。「在」后面写了「海边」，下一次就能看见「在海边」。</p>
+            <a class="example-link" href="02.html#word-autoregression" aria-label="回课堂，看自回归生成的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="conditional" data-abbr="" data-aliases="">
+            <h3><a href="#conditional"><span>条件概率</span> <span lang="en">Conditional Probability</span></a></h3>
+            <p>已知一条线索后，某件事有多大可能发生。看到「今晚在」和看到「海边放映场」时，接上「见」的机会可以不同。</p>
+            <a class="example-link" href="02.html#word-conditional" aria-label="回课堂，看条件概率的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="generative" data-abbr="" data-aliases="">
+            <h3><a href="#generative"><span>生成式模型</span> <span lang="en">Generative Model</span></a></h3>
+            <p>学习数据可能怎样出现。语言模型可以按学到的概率一格格写出一段新话。</p>
+            <a class="example-link" href="02.html#word-generative" aria-label="回课堂，看生成式模型的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="discriminative" data-abbr="" data-aliases="">
+            <h3><a href="#discriminative"><span>判别式模型</span> <span lang="en">Discriminative Model</span></a></h3>
+            <p>给定输入，判断它属于哪一类。例如只判断一封信是邀请还是取消通知。</p>
+            <a class="example-link" href="02.html#word-discriminative" aria-label="回课堂，看判别式模型的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="logits" data-abbr="" data-aliases="logit 对数几率">
+            <h3><a href="#logits"><span>原始分数</span> <span lang="en">Logits</span></a></h3>
+            <p>模型给候选词元打的分，可以是负数，还没换算成概率。分数相差多少比数值本身更重要。</p>
+            <a class="example-link" href="02.html#word-logits" aria-label="回课堂，看原始分数的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="softmax" data-abbr="" data-aliases="软最大值">
+            <h3><a href="#softmax"><span>归一化指数函数</span> <span lang="en">Softmax</span></a></h3>
+            <p>把每个分数先取指数，再除以这些指数的总和。得分高的份额大，所有份额加起来是 1。</p>
+            <a class="example-link" href="02.html#word-softmax" aria-label="回课堂，看归一化指数函数的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="temperature" data-abbr="T" data-aliases="">
+            <h3><a href="#temperature"><span>温度</span> <span lang="en">Temperature · T</span></a></h3>
+            <p>抽签前用它去除原始分数。正温度越低，分数差距越明显。温度不能给模型补上缺少的事实。</p>
+            <a class="example-link" href="02.html#word-temperature" aria-label="回课堂，看温度的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="greedy" data-abbr="" data-aliases="贪婪解码 Greedy Search">
+            <h3><a href="#greedy"><span>贪心解码</span> <span lang="en">Greedy Decoding</span></a></h3>
+            <p>每次只拿当前分数最高的词元。省去抽签，但第一格最可能的选择未必能接出概率最高的一整句。</p>
+            <a class="example-link" href="02.html#word-greedy" aria-label="回课堂，看贪心解码的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="top-k" data-abbr="" data-aliases="topk">
+            <h3><a href="#top-k"><span>前 k 项采样</span> <span lang="en">Top-k Sampling</span></a></h3>
+            <p>把候选按概率排队，只给前 k 名抽签机会。保留下来的候选重新分完全部概率。</p>
+            <a class="example-link" href="02.html#word-top-k" aria-label="回课堂，看前 k 项采样的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="top-p" data-abbr="Top-p" data-aliases="topp">
+            <h3><a href="#top-p"><span>核采样</span> <span lang="en">Nucleus Sampling · Top-p</span></a></h3>
+            <p>从最有可能的候选开始加，第一次达到或超过指定概率 p 就停。留下的个数随分布而变。</p>
+            <a class="example-link" href="02.html#word-top-p" aria-label="回课堂，看核采样的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="beam" data-abbr="" data-aliases="集束搜索">
+            <h3><a href="#beam"><span>束搜索</span> <span lang="en">Beam Search</span></a></h3>
+            <p>同时留几条写到一半的句子。各自再接一格，比较整条路径的得分，再筛到原来的条数。</p>
+            <a class="example-link" href="02.html#word-beam" aria-label="回课堂，看束搜索的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li></ol>
+      </section>
+      <section class="topic" data-topic="attention" aria-labelledby="topic-attention">
+        <h2 id="topic-attention"><span aria-hidden="true">10</span> 位置与注意力 <small lang="en">Position &amp; Attention</small></h2>
+        <ol><li class="entry" id="transformer" data-abbr="" data-aliases="Transformer架构">
+            <h3><a href="#transformer"><span>变换器</span> <span lang="en">Transformer</span></a></h3>
+            <p>用注意力让不同位置交换信息，再让每个位置加工自己的结果。许多层接起来，可以从前文预测下一格。</p>
+            <a class="example-link" href="02.html#word-transformer" aria-label="回课堂，看变换器的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="decoder-only" data-abbr="" data-aliases="仅解码器 纯解码器">
+            <h3><a href="#decoder-only"><span>仅解码器架构</span> <span lang="en">Decoder-only Transformer</span></a></h3>
+            <p>一类从左往右续写的变换器。每个位置可以利用自己和左边的内容来预测下一格。</p>
+            <a class="example-link" href="02.html#word-decoder-only" aria-label="回课堂，看仅解码器架构的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="vector" data-abbr="" data-aliases="">
+            <h3><a href="#vector"><span>向量</span> <span lang="en">Vector</span></a></h3>
+            <p>按固定顺序排好的一串数。例如用两格数分别记猫和票的线索，交换两格会改变含义。</p>
+            <a class="example-link" href="02.html#word-vector" aria-label="回课堂，看向量的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="position" data-abbr="" data-aliases="位置索引">
+            <h3><a href="#position"><span>位置</span> <span lang="en">Position</span></a></h3>
+            <p>一个词元在队伍里的座次。这里为了好数从 1 开始排，程序也常从 0 开始。Michi 可以站在第一格，也可以站在第五格。</p>
+            <a class="example-link" href="02.html#word-position" aria-label="回课堂，看位置的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="positional" data-abbr="" data-aliases="位置嵌入 Positional Embedding">
+            <h3><a href="#positional"><span>位置编码</span> <span lang="en">Positional Encoding</span></a></h3>
+            <p>给模型提供次序或距离的办法。可以把座号对应的一串数加进词向量，也可以让查询和键随位置旋转。</p>
+            <a class="example-link" href="02.html#word-positional" aria-label="回课堂，看位置编码的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="rope" data-abbr="RoPE" data-aliases="旋转位置嵌入">
+            <h3><a href="#rope"><span>旋转位置编码</span> <span lang="en">Rotary Position Embedding · RoPE</span></a></h3>
+            <p>把查询和键里的数两两配对，按位置转动。两支指针一起转同样的角度，夹角不变，这样就能利用相对距离。</p>
+            <a class="example-link" href="02.html#word-rope" aria-label="回课堂，看旋转位置编码的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="attention" data-abbr="" data-aliases="注意力机制">
+            <h3><a href="#attention"><span>注意力</span> <span lang="en">Attention</span></a></h3>
+            <p>让当前位置从能看到的各格取回不同比例的信息。每格占多少，由查询和键的匹配分数决定。</p>
+            <a class="example-link" href="02.html#word-attention" aria-label="回课堂，看注意力的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="self-attention" data-abbr="" data-aliases="自注意力机制">
+            <h3><a href="#self-attention"><span>自注意力</span> <span lang="en">Self-Attention</span></a></h3>
+            <p>查询、键和值都来自同一段输入。比如一句话里最后的名字，可以从前面的「蓝票」读到信息。</p>
+            <a class="example-link" href="02.html#word-self-attention" aria-label="回课堂，看自注意力的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="causal-mask" data-abbr="" data-aliases="因果掩码 因果掩蔽 Causal Attention Mask">
+            <h3><a href="#causal-mask"><span>因果遮罩</span> <span lang="en">Causal Mask</span></a></h3>
+            <p>为每个位置遮住右边还没发生的内容。训练时就算整句话摆在桌上，预测下一格也不能先看到答案。</p>
+            <a class="example-link" href="02.html#word-causal-mask" aria-label="回课堂，看因果遮罩的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="query" data-abbr="Q" data-aliases="查询向量">
+            <h3><a href="#query"><span>查询</span> <span lang="en">Query · Q</span></a></h3>
+            <p>当前位置用来找线索的一串数。拿它和能看到的各个键比一比，就知道每格该读多少。</p>
+            <a class="example-link" href="02.html#word-query" aria-label="回课堂，看查询的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="key" data-abbr="K" data-aliases="键向量">
+            <h3><a href="#key"><span>键</span> <span lang="en">Key · K</span></a></h3>
+            <p>每个位置拿来和查询比对的一串数，像纸袋外的标签。</p>
+            <a class="example-link" href="02.html#word-key" aria-label="回课堂，看键的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="value" data-abbr="V" data-aliases="值向量">
+            <h3><a href="#value"><span>值</span> <span lang="en">Value · V</span></a></h3>
+            <p>每个位置实际贡献的内容，像纸袋里装的纸条。乘上各自的份额再相加，就得到这个头读出的结果。</p>
+            <a class="example-link" href="02.html#word-value" aria-label="回课堂，看值的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="dot-product" data-abbr="" data-aliases="内积">
+            <h3><a href="#dot-product"><span>点积</span> <span lang="en">Dot Product</span></a></h3>
+            <p>两串同样长的数，对应位置相乘，再把乘积加起来。例如 [1, 2] 和 [3, 4] 得到 1×3＋2×4＝11。</p>
+            <a class="example-link" href="02.html#word-dot-product" aria-label="回课堂，看点积的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="attn-weight" data-abbr="" data-aliases="注意力分数">
+            <h3><a href="#attn-weight"><span>注意力权重</span> <span lang="en">Attention Weight</span></a></h3>
+            <p>当前这次读取时，每一格分到的份额。换一个查询，份额就可能变。训练学到的投影参数在这次读取中保持不变。</p>
+            <a class="example-link" href="02.html#word-attn-weight" aria-label="回课堂，看注意力权重的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="head" data-abbr="" data-aliases="head 头 单头注意力 Single-Head Attention">
+            <h3><a href="#head"><span>注意力头</span> <span lang="en">Attention Head</span></a></h3>
+            <p>注意力层里一条独立计算的通道。它从各格取信息，输出一串数。真实的头可以同时用到许多线索。</p>
+            <a class="example-link" href="02.html#word-head" aria-label="回课堂，看注意力头的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="multihead" data-abbr="" data-aliases="multihead MHA 多头自注意力">
+            <h3><a href="#multihead"><span>多头注意力</span> <span lang="en">Multi-Head Attention</span></a></h3>
+            <p>让几组注意力并行读同一段内容。把每个头的结果并排接起来，再用学到的参数混合。</p>
+            <a class="example-link" href="02.html#word-multihead" aria-label="回课堂，看多头注意力的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="projection" data-abbr="" data-aliases="投影矩阵">
+            <h3><a href="#projection"><span>线性投影</span> <span lang="en">Linear Projection</span></a></h3>
+            <p>用一张学到的数字表，按不同配方混合原来那串数。不同配方可以从同一格得到查询、键和值。</p>
+            <a class="example-link" href="02.html#word-projection" aria-label="回课堂，看线性投影的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="concat" data-abbr="" data-aliases="Concat">
+            <h3><a href="#concat"><span>拼接</span> <span lang="en">Concatenation</span></a></h3>
+            <p>按顺序把几段结果排在一起。[2, 1] 和 [5] 拼起来是 [2, 1, 5]，各头的信息暂时各占自己的格子。</p>
+            <a class="example-link" href="02.html#word-concat" aria-label="回课堂，看拼接的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="layer-norm" data-abbr="" data-aliases="LayerNorm">
+            <h3><a href="#layer-norm"><span>层归一化</span> <span lang="en">Layer Normalization</span></a></h3>
+            <p>在同一个位置里调整一串数的中心和尺度，让后面的计算更稳定。</p>
+            <a class="example-link" href="02.html#word-layer-norm" aria-label="回课堂，看层归一化的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="residual" data-abbr="" data-aliases="跳跃连接">
+            <h3><a href="#residual"><span>残差连接</span> <span lang="en">Residual Connection</span></a></h3>
+            <p>把原来那串数直接加到这一小步算出的改动上，让信息可以沿着原路往后传。</p>
+            <a class="example-link" href="02.html#word-residual" aria-label="回课堂，看残差连接的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="ffn" data-abbr="FFN" data-aliases="">
+            <h3><a href="#ffn"><span>前馈网络</span> <span lang="en">Feed-Forward Network · FFN</span></a></h3>
+            <p>让每个位置用同一套规则分别加工自己的数字。注意力负责跨位置取信息，这一步在各格内部运算。</p>
+            <a class="example-link" href="02.html#word-ffn" aria-label="回课堂，看前馈网络的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="lm-head" data-abbr="" data-aliases="LM Head 输出头">
+            <h3><a href="#lm-head"><span>语言模型输出头</span> <span lang="en">Language Modeling Head</span></a></h3>
+            <p>最后把一个位置的一串数换成词表里每个候选的分数，让系统能选下一格。和注意力层里负责读信息的头用途不同。</p>
+            <a class="example-link" href="02.html#word-lm-head" aria-label="回课堂，看语言模型输出头的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li></ol>
+      </section>
+      <section class="topic" data-topic="long-text" aria-labelledby="topic-long-text">
+        <h2 id="topic-long-text"><span aria-hidden="true">11</span> 长文本与记忆 <small lang="en">Long Context</small></h2>
+        <ol><li class="entry" id="ngram" data-abbr="" data-aliases="N 元语言模型 N-gram n元语法">
+            <h3><a href="#ngram"><span>连续词组模型</span> <span lang="en">N-gram Language Model</span></a></h3>
+            <p>只看紧挨着的前几块文字，按见过的次数估计下一块。比如只记得「七点在」，更早的票号就派不上用场了。</p>
+            <a class="example-link" href="02.html#word-ngram" aria-label="回课堂，看连续词组模型的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="rnn" data-abbr="RNN" data-aliases="">
+            <h3><a href="#rnn"><span>循环神经网络</span> <span lang="en">Recurrent Neural Network · RNN</span></a></h3>
+            <p>读一格，就把这一格和上次的记录混合成一份新记录，再往下传。像接力传话，后一个人要等前一个人。</p>
+            <a class="example-link" href="02.html#word-rnn" aria-label="回课堂，看循环神经网络的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="lstm" data-abbr="LSTM" data-aliases="">
+            <h3><a href="#lstm"><span>长短期记忆网络</span> <span lang="en">Long Short-Term Memory · LSTM</span></a></h3>
+            <p>一类带有记忆状态的循环网络。常见版本学会控制保留哪些旧信息、写入哪些新信息、每次读出多少。</p>
+            <a class="example-link" href="02.html#word-lstm" aria-label="回课堂，看长短期记忆网络的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="recurrence" data-abbr="" data-aliases="递归连接 循环神经网络 RNN">
+            <h3><a href="#recurrence"><span>循环计算</span> <span lang="en">Recurrence</span></a></h3>
+            <p>读完一格，把更新后的记录交给下一格。后一格要等前一格算好才能接手。</p>
+            <a class="example-link" href="02.html#word-recurrence" aria-label="回课堂，看循环计算的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="full-attention" data-abbr="" data-aliases="全局注意力 Full Softmax Attention Global Attention">
+            <h3><a href="#full-attention"><span>全注意力</span> <span lang="en">Full Attention</span></a></h3>
+            <p>在允许的范围里逐对比较位置。对因果模型来说，最后一格可以直接看前面所有格和自己。</p>
+            <a class="example-link" href="02.html#word-full-attention" aria-label="回课堂，看全注意力的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="linear-attention" data-abbr="" data-aliases="线性自注意力">
+            <h3><a href="#linear-attention"><span>线性注意力</span> <span lang="en">Linear Attention</span></a></h3>
+            <p>一类能把过去的键和值合并成固定大小记录的方法。固定向量尺寸时，处理整段的计算量可以跟长度成正比。</p>
+            <a class="example-link" href="02.html#word-linear-attention" aria-label="回课堂，看线性注意力的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="hybrid" data-abbr="" data-aliases="混合架构">
+            <h3><a href="#hybrid"><span>混合注意力</span> <span lang="en">Hybrid Attention</span></a></h3>
+            <p>让一部分层维护压缩记录，另一部分层保留逐格查找的能力。需要多少资源取决于实际组合。</p>
+            <a class="example-link" href="02.html#word-hybrid" aria-label="回课堂，看混合注意力的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="effective-length" data-abbr="" data-aliases="">
+            <h3><a href="#effective-length"><span>有效上下文长度</span> <span lang="en">Effective Context Length</span></a></h3>
+            <p>按特定任务和及格线测得，模型还能可靠使用多长的材料。换试题或标准，这个长度也会变化。</p>
+            <a class="example-link" href="02.html#word-effective-length" aria-label="回课堂，看有效上下文长度的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li></ol>
+      </section>
+      <section class="topic" data-topic="learn" aria-labelledby="topic-learn">
+        <h2 id="topic-learn"><span aria-hidden="true">12</span> 训练信号 <small lang="en">Training Signals</small></h2>
+        <ol><li class="entry" id="loss" data-abbr="" data-aliases="">
+            <h3><a href="#loss"><span>损失</span> <span lang="en">Loss</span></a></h3>
+            <p>训练时用来衡量预测离目标有多远的一个数。这里把正确下一格的概率看得越低，损失越大。</p>
+            <a class="example-link" href="02.html#word-loss" aria-label="回课堂，看损失的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="cross-entropy" data-abbr="" data-aliases="交叉熵">
+            <h3><a href="#cross-entropy"><span>交叉熵损失</span> <span lang="en">Cross-Entropy Loss</span></a></h3>
+            <p>给定唯一正确的下一格时，取模型给这格概率的负对数。算整段时通常再对要学习的各格取平均。</p>
+            <a class="example-link" href="02.html#word-cross-entropy" aria-label="回课堂，看交叉熵损失的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="midtraining" data-abbr="" data-aliases="中训练 Mid-training">
+            <h3><a href="#midtraining"><span>中期训练</span> <span lang="en">Midtraining</span></a></h3>
+            <p>在通用预训练和专门调教之间，改变练习材料的配比，例如增加长文章和代码。各团队的分法可能不同。</p>
+            <a class="example-link" href="02.html#word-midtraining" aria-label="回课堂，看中期训练的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="posttraining" data-abbr="" data-aliases="后期训练 Posttraining">
+            <h3><a href="#posttraining"><span>后训练</span> <span lang="en">Post-training</span></a></h3>
+            <p>在已有基础上，用示范、偏好或可检查的结果，继续训练模型按要求做事。</p>
+            <a class="example-link" href="02.html#word-posttraining" aria-label="回课堂，看后训练的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="sft" data-abbr="SFT" data-aliases="指令微调 Instruction Fine-Tuning">
+            <h3><a href="#sft"><span>监督微调</span> <span lang="en">Supervised Fine-Tuning · SFT</span></a></h3>
+            <p>给模型看成对的请求和理想回答，让它练习怎样作答。比如通知里要带上票号，还要先请人确认。</p>
+            <a class="example-link" href="02.html#word-sft" aria-label="回课堂，看监督微调的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="rlhf" data-abbr="RLHF" data-aliases="人类反馈强化学习">
+            <h3><a href="#rlhf"><span>基于人类反馈的强化学习</span> <span lang="en">Reinforcement Learning from Human Feedback · RLHF</span></a></h3>
+            <p>用人对回答的评价或比较形成奖励信号，再让模型学着提高奖励。喜欢一封信的文风和核对过地址是两件事。</p>
+            <a class="example-link" href="02.html#word-rlhf" aria-label="回课堂，看基于人类反馈的强化学习的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="rlvr" data-abbr="RLVR" data-aliases="基于可验证奖励的强化学习">
+            <h3><a href="#rlvr"><span>可验证奖励强化学习</span> <span lang="en">Reinforcement Learning with Verifiable Rewards · RLVR</span></a></h3>
+            <p>用能自动核对的结果给奖励。例如检查程序有没有通过测试。漏掉的检查项也可能被模型钻空子。</p>
+            <a class="example-link" href="02.html#word-rlvr" aria-label="回课堂，看可验证奖励强化学习的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="verifier" data-abbr="" data-aliases="校验器">
+            <h3><a href="#verifier"><span>验证器</span> <span lang="en">Verifier</span></a></h3>
+            <p>按规则或外部证据检查一个候选答案。只核对票号的程序发现不了地址写错。</p>
+            <a class="example-link" href="02.html#word-verifier" aria-label="回课堂，看验证器的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li></ol>
+      </section>
+      <section class="topic" data-topic="serving" aria-labelledby="topic-serving">
+        <h2 id="topic-serving"><span aria-hidden="true">13</span> 读入与生成 <small lang="en">Prefill &amp; Decode</small></h2>
+        <ol><li class="entry" id="prefill" data-abbr="" data-aliases="预填充阶段 预处理 Pre-fill">
+            <h3><a href="#prefill"><span>预填充</span> <span lang="en">Prefill</span></a></h3>
+            <p>把已经知道的输入送进模型。各格可以在同一层并行计算，通常顺便存下键和值。最后一格的输出就能用来挑第一个新词元。</p>
+            <a class="example-link" href="02.html#word-prefill" aria-label="回课堂，看预填充的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="decode" data-abbr="" data-aliases="Decoding 解码阶段">
+            <h3><a href="#decode"><span>解码</span> <span lang="en">Decode</span></a></h3>
+            <p>在生成阶段，把刚写出的词元送回模型，得到下一个词元的分数。广义的解码还包括怎样从分数中选词。</p>
+            <a class="example-link" href="02.html#word-decode" aria-label="回课堂，看解码的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="gqa" data-abbr="GQA" data-aliases="">
+            <h3><a href="#gqa"><span>分组查询注意力</span> <span lang="en">Grouped-Query Attention · GQA</span></a></h3>
+            <p>把查询头分组。同组的头共用一套键和值，每个头仍能提出不同查询、分配不同份额。这样要存的键和值就少了。</p>
+            <a class="example-link" href="02.html#word-gqa" aria-label="回课堂，看分组查询注意力的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="kv-cache" data-abbr="KV Cache" data-aliases="KV缓存 KVCache K V Cache">
+            <h3><a href="#kv-cache"><span>键值缓存</span> <span lang="en">Key-Value Cache · KV Cache</span></a></h3>
+            <p>保留各层已经算过的键和值。下次只给新格算新的键和值，仍要读取旧记录。段落越长，普通全注意力要存的内容越多。</p>
+            <a class="example-link" href="02.html#word-kv-cache" aria-label="回课堂，看键值缓存的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="forward" data-abbr="" data-aliases="前向传播 前向传递">
+            <h3><a href="#forward"><span>前向计算</span> <span lang="en">Forward Pass</span></a></h3>
+            <p>把输入从模型第一层算到最后一层，得到分数等结果。一次前向计算可以同时处理多个已知位置。</p>
+            <a class="example-link" href="02.html#word-forward" aria-label="回课堂，看前向计算的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="gpu" data-abbr="GPU" data-aliases="显卡">
+            <h3><a href="#gpu"><span>图形处理器</span> <span lang="en">Graphics Processing Unit · GPU</span></a></h3>
+            <p>能同时做很多相似运算的芯片，好比一排能一起开工的算盘。</p>
+            <a class="example-link" href="02.html#word-gpu" aria-label="回课堂，看图形处理器的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="compute-bound" data-abbr="" data-aliases="算力瓶颈">
+            <h3><a href="#compute-bound"><span>计算受限</span> <span lang="en">Compute-Bound</span></a></h3>
+            <p>所需的数拿到了，运算还没做完。增加每秒能做的计算量可能更有用。</p>
+            <a class="example-link" href="02.html#word-compute-bound" aria-label="回课堂，看计算受限的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="memory-bound" data-abbr="" data-aliases="显存带宽受限 Memory-bound 带宽瓶颈">
+            <h3><a href="#memory-bound"><span>内存带宽受限</span> <span lang="en">Memory-Bandwidth-Bound</span></a></h3>
+            <p>运算单元要等数据送来。每秒能搬多少数据会限制速度。</p>
+            <a class="example-link" href="02.html#word-memory-bound" aria-label="回课堂，看内存带宽受限的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="roofline" data-abbr="" data-aliases="Roofline Performance Model">
+            <h3><a href="#roofline"><span>屋顶线模型</span> <span lang="en">Roofline Model</span></a></h3>
+            <p>比较两道上限。芯片每秒能做多少运算，以及每秒搬来的数据够做多少运算。较低的一道限制可达到的速度。</p>
+            <a class="example-link" href="02.html#word-roofline" aria-label="回课堂，看屋顶线模型的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="ttft" data-abbr="TTFT" data-aliases="首字延迟 首token延迟">
+            <h3><a href="#ttft"><span>首词元延迟</span> <span lang="en">Time to First Token · TTFT</span></a></h3>
+            <p>从发出请求到收到第一个输出词元所等的时间。排队、网络和处理输入都可能算在内。</p>
+            <a class="example-link" href="02.html#word-ttft" aria-label="回课堂，看首词元延迟的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="tpot" data-abbr="TPOT" data-aliases="每词元耗时">
+            <h3><a href="#tpot"><span>每输出词元耗时</span> <span lang="en">Time per Output Token · TPOT</span></a></h3>
+            <p>这里把首个词元之后的等待时间，除以后续词元的个数。四格输出之间有三个间隔。</p>
+            <a class="example-link" href="02.html#word-tpot" aria-label="回课堂，看每输出词元耗时的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="prefix-cache" data-abbr="" data-aliases="前缀复用">
+            <h3><a href="#prefix-cache"><span>前缀缓存</span> <span lang="en">Prefix Caching</span></a></h3>
+            <p>在兼容的模型和请求设置下，复用开头完全相同的一段计算。中间改了一个词，通常只能沿用它前面的部分。</p>
+            <a class="example-link" href="02.html#word-prefix-cache" aria-label="回课堂，看前缀缓存的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li></ol>
+      </section>
+      <section class="topic" data-topic="speculation" aria-labelledby="topic-speculation">
+        <h2 id="topic-speculation"><span aria-hidden="true">14</span> 草稿与核对 <small lang="en">Draft &amp; Verify</small></h2>
+        <ol><li class="entry" id="speculative" data-abbr="" data-aliases="Speculative Decode 投机解码 猜测解码 推测式解码">
+            <h3><a href="#speculative"><span>推测解码</span> <span lang="en">Speculative Decoding</span></a></h3>
+            <p>让便宜的起草过程先猜几格，再让目标模型一起核对。连续猜中得够多，节省的时间才可能抵过起草和核对的开销。</p>
+            <a class="example-link" href="02.html#word-speculative" aria-label="回课堂，看推测解码的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="draft-model" data-abbr="" data-aliases="小模型 起草模型">
+            <h3><a href="#draft-model"><span>草稿模型</span> <span lang="en">Draft Model</span></a></h3>
+            <p>先快速试写几格的模型。越便宜、与目标模型的预测越合拍，越有机会节省时间。</p>
+            <a class="example-link" href="02.html#word-draft-model" aria-label="回课堂，看草稿模型的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="target-model" data-abbr="" data-aliases="大模型">
+            <h3><a href="#target-model"><span>目标模型</span> <span lang="en">Target Model</span></a></h3>
+            <p>决定采用哪些候选的模型。它可以同时检查给出的多格草稿。能复现它的选择，不代表这些选择符合事实。</p>
+            <a class="example-link" href="02.html#word-target-model" aria-label="回课堂，看目标模型的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="spec-sampling" data-abbr="" data-aliases="投机采样">
+            <h3><a href="#spec-sampling"><span>推测采样</span> <span lang="en">Speculative Sampling</span></a></h3>
+            <p>带随机性时，按目标和草稿的概率决定是否接受。拒绝后从校正过的分布补一个词，目的是保留目标分布。</p>
+            <a class="example-link" href="02.html#word-spec-sampling" aria-label="回课堂，看推测采样的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="test-time" data-abbr="" data-aliases="Inference Time Scaling 测试时扩展 推理时计算">
+            <h3><a href="#test-time"><span>推理时扩展</span> <span lang="en">Test-Time Scaling</span></a></h3>
+            <p>回答这一题时多用计算，例如多写几步或多试几次再核验。收益取决于题目和筛选方法。</p>
+            <a class="example-link" href="02.html#word-test-time" aria-label="回课堂，看推理时扩展的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="repeat-sampling" data-abbr="" data-aliases="">
+            <h3><a href="#repeat-sampling"><span>重复采样</span> <span lang="en">Repeated Sampling</span></a></h3>
+            <p>同一道题生成多个候选，再用验证器或投票选择。候选里有正确答案，和最后能选出它，需要分别统计。</p>
+            <a class="example-link" href="02.html#word-repeat-sampling" aria-label="回课堂，看重复采样的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li></ol>
+      </section>
+      <section class="topic" data-topic="outputs" aria-labelledby="topic-outputs">
+        <h2 id="topic-outputs"><span aria-hidden="true">15</span> 结构化输出 <small lang="en">Structured Output</small></h2>
+        <ol><li class="entry" id="structured" data-abbr="Structured I/O" data-aliases="结构化输出 Structured Outputs">
+            <h3><a href="#structured"><span>结构化输入输出</span> <span lang="en">Structured Input and Output · Structured I/O</span></a></h3>
+            <p>事先约定程序要提供和收回哪些字段，方便两边读懂彼此。例如返回票号、地点和要做的动作。</p>
+            <a class="example-link" href="02.html#word-structured" aria-label="回课堂，看结构化输入输出的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="json" data-abbr="JSON" data-aliases="">
+            <h3><a href="#json"><span>JSON 数据格式</span> <span lang="en">JavaScript Object Notation · JSON</span></a></h3>
+            <p>用带引号的字段名和对应的值来装信息。程序可以直接取出地点，不用从一段客套话里猜。</p>
+            <a class="example-link" href="02.html#word-json" aria-label="回课堂，看JSON 数据格式的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="constrained" data-abbr="" data-aliases="受限解码">
+            <h3><a href="#constrained"><span>约束解码</span> <span lang="en">Constrained Decoding</span></a></h3>
+            <p>每写一格前，排除所有会让结果不符合规则的候选。能约束格式和允许的取值，仍需另查事实与权限。</p>
+            <a class="example-link" href="02.html#word-constrained" aria-label="回课堂，看约束解码的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="fsm" data-abbr="FSM" data-aliases="有限状态自动机">
+            <h3><a href="#fsm"><span>有限状态机</span> <span lang="en">Finite State Machine · FSM</span></a></h3>
+            <p>把当前进度记成有限个状态，规定各状态能走到哪里。例如填完地点只能接逗号，再填动作。</p>
+            <a class="example-link" href="02.html#word-fsm" aria-label="回课堂，看有限状态机的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="signature" data-abbr="" data-aliases="DSPy Signature">
+            <h3><a href="#signature"><span>签名</span> <span lang="en">Signature</span></a></h3>
+            <p>这里表示一项任务的输入和输出约定。例如给一句话，要求返回地点和场次。</p>
+            <a class="example-link" href="02.html#word-signature" aria-label="回课堂，看签名的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="classifier" data-abbr="" data-aliases="分类头 Classification Head">
+            <h3><a href="#classifier"><span>分类器</span> <span lang="en">Classifier</span></a></h3>
+            <p>把输入分到预先约定的类别。例如把通知分成「待核实」或「可起草」。</p>
+            <a class="example-link" href="02.html#word-classifier" aria-label="回课堂，看分类器的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li></ol>
+      </section>
+      <section class="topic" data-topic="context-design" aria-labelledby="topic-context-design">
+        <h2 id="topic-context-design"><span aria-hidden="true">16</span> 上下文工程 <small lang="en">Context Engineering</small></h2>
+        <ol><li class="entry" id="context-engineering" data-abbr="" data-aliases="">
+            <h3><a href="#context-engineering"><span>上下文工程</span> <span lang="en">Context Engineering</span></a></h3>
+            <p>决定这一步该给模型看哪些指令、记录和新证据，怎么排、何时取回、哪些可以省去，再用任务检验选择。</p>
+            <a class="example-link" href="02.html#word-context-engineering" aria-label="回课堂，看上下文工程的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="system-prompt" data-abbr="" data-aliases="系统提示词">
+            <h3><a href="#system-prompt"><span>系统提示</span> <span lang="en">System Prompt</span></a></h3>
+            <p>在应用中为模型设置任务规则的高优先级说明。例如提醒助手先查票再写草稿。真正执行动作时还要检查权限。</p>
+            <a class="example-link" href="02.html#word-system-prompt" aria-label="回课堂，看系统提示的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="context-rot" data-abbr="" data-aliases="上下文腐烂 上下文腐化">
+            <h3><a href="#context-rot"><span>上下文退化</span> <span lang="en">Context Rot</span></a></h3>
+            <p>材料变长或干扰增加后，即使重要信息还在窗口里，模型也可能更难正确利用它。</p>
+            <a class="example-link" href="02.html#word-context-rot" aria-label="回课堂，看上下文退化的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="compaction" data-abbr="" data-aliases="上下文压缩">
+            <h3><a href="#compaction"><span>上下文精简</span> <span lang="en">Compaction</span></a></h3>
+            <p>对过长记录做摘要或重组，腾出后续空间。例如保留当前票号、证据来源和未完成的确认，把旧票全文留在外面。</p>
+            <a class="example-link" href="02.html#word-compaction" aria-label="回课堂，看上下文精简的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="rlm" data-abbr="RLM" data-aliases="Recursive Language Models">
+            <h3><a href="#rlm"><span>递归语言模型</span> <span lang="en">Recursive Language Model · RLM</span></a></h3>
+            <p>把长文放在可查询的外部环境里，让模型写程序定位片段、按需再调用模型处理子问题，最后合并结果。</p>
+            <a class="example-link" href="02.html#word-rlm" aria-label="回课堂，看递归语言模型的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li></ol>
       </section>
       </div>

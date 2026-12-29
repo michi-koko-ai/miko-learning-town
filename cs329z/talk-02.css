@@ -1,0 +1,85 @@
+/* Lecture 02 uses the shared reel, speaker controls and print master. */
+@font-face {font-family:'Miko builders'; src:url(brush-02.woff2) format('woff2'); font-display:swap}
+:root {--brush:'Miko builders',var(--serif)}
+.title-scene .backdrop {object-position:65% 50%}
+.title-scene::before {background:linear-gradient(90deg,#fff9ecf7 4%,#fff9ecdb 29%,#fff9ec00 52%)}
+.title-scene h2 {font-size:6.98cqw}
+.title-scene .lines {padding-left:5.4cqw}
+.title-scene .lines p:not(.talk-en) {font-weight:600}
+.title-scene small {margin-top:.4cqw; color:#2e5356}
+.label {font-size:1.91cqw; font-weight:650; color:var(--teal); text-decoration:underline dotted #78a9a1; text-underline-offset:.22em}
+.label .term-en {font-weight:500}
+.exchange .painting {object-position:49% 50%}
+.swap-lines {border-left:.25cqw solid #d98942; padding-left:1.55cqw; font:700 2.5cqw/1.9 var(--serif)}
+.swap-lines strong,.lens-two,.guess del {color:var(--red)}
+.board {display:flex; flex-direction:column; justify-content:space-between; padding:3.5cqw 6cqw 2.8cqw; font-size:2.09cqw}
+.board h2 {margin-top:.48cqw}
+.board .pause {min-height:9.4cqw}
+.board .answer {font-size:2.01cqw; line-height:1.58; margin-top:.68cqw}
+.board .turn {margin-top:.68cqw}
+.board small a {color:var(--teal); font-weight:600}
+.diagram {padding:0 3cqw; text-align:center; font-size:2cqw; font-weight:600}
+.lens-one,.diagram svg {color:var(--teal)}
+.diagram svg {display:block; width:100%; height:5.7cqw; fill:currentColor}
+.diagram svg path {stroke-width:5; stroke:currentColor; fill:none}
+.diagram svg:last-of-type {color:var(--red)}
+.diagram span {font:italic 1em var(--latin)}
+.row-words,.tiles,.guess {display:grid; align-items:center; text-align:center}
+.row-words {grid-template-columns:repeat(5,1fr)}
+.row-words b,.tiles b,.tiles strong,.tiles span,.guess>* {border:1px solid #b8b49d; padding:.75cqw .4cqw;
+  border-radius:.8cqw; background:var(--sheet); margin:0 .5cqw; font:700 2.34cqw/1.58 var(--sans)}
+.row-words b:nth-child(3) {background:#d5e9f3; border-color:#72a5b8}
+.row-words b:last-child,.tiles b {background:var(--sea); color:white; border-color:var(--sea)}
+.tiles {grid-template-columns:repeat(4,1fr) .55fr 1.22fr; margin:.95cqw 0}
+.tiles b,.tiles span {margin-left:0}
+.tiles i {font:3.2cqw/1 var(--latin)}
+.tiles strong {background:#ffe2b2; border-color:#d8a563; color:#77341e}
+.tiles span {grid-column:1/4; background:#e4f1e9; color:var(--teal); border-color:#a2c6b7; font-weight:500}
+.type-row h3 {font:700 2.36cqw/1.44 var(--sans); color:var(--teal)}
+.type-row p,.ledger>div:first-child p {font-size:1.96cqw}
+.ledger>div:first-child p {margin-top:1.24cqw}
+.sums,.clippings {display:grid; grid-template-columns:1fr 1fr; gap:3cqw}
+.sums>div {padding:1.55cqw 2.5cqw; background:#f8e9d7; border-radius:1.1cqw; line-height:1.65}
+.sums>div+div {background:#e6f1e9}
+.sums p {font-size:2.65cqw; margin:.2cqw 0}
+.sums strong {font:600 4.4cqw/1.4 var(--serif); color:var(--red)}
+.sums>div+div strong {color:var(--teal)}
+.proof .painting {object-position:47% 51%}
+.proof h2 {font-size:3.1cqw}
+.guess {width:100%; grid-template-columns:repeat(3,1fr)}
+.guess>* {font-size:2.2cqw; background:#e6f1e9; border-color:#a6c7b5}
+.guess del {background:#fbe5d3; border-color:#d5a986}
+.clippings {grid-template-columns:repeat(3,minmax(0,1fr)); gap:2cqw}
+.clippings>div {background:var(--sheet); border:1px solid #d8c9a4; padding:2cqw; border-radius:.5cqw; box-shadow:0 .4cqw 0 #81632912}
+.clippings b {display:block; line-height:1.6; color:var(--teal); padding-bottom:.93cqw; margin-bottom:.93cqw; border-bottom:1px dashed #b4a98c}
+.clippings>div:nth-child(2) {background:#eef5eb}
+.clippings>div:last-child {background:#fdf0db}
+.clippings p {font:600 2.38cqw/1.8 var(--serif)}
+@media screen and (max-width:850px) and (orientation:portrait) {
+  .title-scene .lines {padding:0}
+  .title-scene h2 {font-size:13cqw}
+  .title-scene .backdrop {object-position:84% 50%}
+  .label,.diagram {font-size:clamp(16px,4.1cqw,23px)}
+  .swap-lines {font-size:clamp(19px,5cqw,28px); padding-left:4cqw; border-width:3px}
+  .board {gap:22px; padding:7cqw 6cqw; font-size:clamp(17px,3.4cqw,23px); justify-content:center}
+  .board .pause {min-height:0}
+  .board .answer {font-size:inherit; margin-top:12px}
+  .board small {font-size:clamp(14px,3.35cqw,17px)}
+  .diagram {padding:0}
+  .diagram svg {height:11cqw}
+  .row-words,.tiles {margin-inline:-1cqw}
+  .row-words b,.tiles b,.tiles span,.tiles strong,.guess>* {border-radius:7px; font-size:clamp(13px,3.55cqw,20px); padding:2.5cqw 0}
+  .tiles {margin-block:10px}
+  .tiles i {font-size:5cqw}
+  .type-row h3 {font-size:clamp(18px,4.8cqw,23px)}
+  .type-row p,.ledger>div:first-child p {font-size:inherit; margin-top:10px}
+  .sums,.clippings {grid-template-columns:1fr; gap:12px}
+  .sums>div {padding:12px 16px; display:grid; align-items:center; grid-template-columns:1fr auto; border-radius:9px}
+  .sums p {font-size:clamp(16px,4.4cqw,24px); grid-row:2}
+  .sums strong {grid-row:1/3; grid-column:2; font-size:clamp(25px,7.5cqw,44px)}
+  .proof h2 {font-size:clamp(22px,5.6cqw,31px)}
+  .guess>* {font-size:clamp(17px,4.55cqw,24px)}
+  .clippings>div {display:grid; grid-template-columns:36% 1fr; gap:7%; padding:12px; border-radius:7px; align-items:center}
+  .clippings b {margin:0; padding:0; border:none; font-size:clamp(15px,4cqw,20px)}
+  .clippings p {font-size:clamp(16px,4.2cqw,23px); line-height:1.65}
+}
