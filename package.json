@@ -5,6 +5,7 @@
   "scripts": {
     "build": "python3 build.py",
     "workbook": "node tools/print_workbook.cjs",
+    "cs329z:card": "node tools/render_cs329z_card.cjs",
     "preview": "python3 -m http.server 8000 --bind 127.0.0.1 --directory dist",
     "test": "npm run build && python3 tests/workshops.py && node tests/project.cjs && node tests/voyage.cjs",
     "test:display": "node tests/display.cjs",

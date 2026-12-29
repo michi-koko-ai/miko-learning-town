@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>斯坦福岛 · 第一讲分享卡</title>
+  <link rel="stylesheet" href="../../dist/cs329z/coast.css">
+  <style>
+    body {width:1080px; height:1440px; background:var(--paper)}
+    .card {height:100%; display:flex; flex-direction:column}
+    .sky {height:505px; position:relative; overflow:hidden; flex:none}
+    .sky img {height:100%; width:100%; object-fit:cover; object-position:50% 53%}
+    .wave {height:47px; bottom:-3px}
+    .note {padding:18px 65px 0; flex:1; position:relative}
+    .edition {font-size:26px; gap:18px; letter-spacing:.1em}
+    .edition span {font-size:31px}
+    .edition b {margin-left:auto; letter-spacing:.015em; font:700 30px var(--serif); color:var(--teal)}
+    h1 {font:88px/1.2 var(--brush); letter-spacing:-.04em; margin:20px 0 15px -.06em}
+    .question {font:600 38px/1.55 var(--serif)}
+    .journey {display:flex; flex-wrap:nowrap; justify-content:space-between; align-items:center;
+      margin:26px -6px 0; color:var(--teal); text-align:center}
+    .journey div {width:210px; display:grid; justify-items:center}
+    .journey b {font:700 38px/1.4 var(--serif); margin-top:7px}
+    .journey small {color:var(--ink); font:32px/1.62 var(--sans)}
+    .spot {width:154px}
+    .journey em {font:44px var(--latin); color:var(--red); margin-bottom:108px}
+    .ribbon {font-size:34px; font-weight:550; line-height:1.4; margin:25px auto 0; text-align:center;
+      border-radius:13px; background:#e9f1e7; padding:15px 8px}
+    .ribbon strong {color:var(--teal)}
+    .last {background:#f6ecd9; padding:24px 57px 24px 65px; display:flex; justify-content:space-between;
+      align-items:center; gap:25px; border-top:2px dashed #d8be97}
+    .last h2 {font:700 40px/1.6 var(--serif); color:var(--red)}
+    .last p {font:32px/1.5 var(--sans); margin:5px 0 8px}
+    .last small {font:26px/1.45 var(--sans); color:#52636b}
+    .last img {width:196px; height:196px; border-radius:10px; flex:none}
+  </style>
+</head>
+<body>
+  <article class="card">
+    <div class="sky">
+      <img src="../../dist/cs329z/evening.webp" width="1080" height="540" alt="Michi 和 Koko 在海边看电影">
+      <svg class="wave" viewBox="0 0 1080 47" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 19 Q180 52 430 20 T830 20 Q960 42 1080 9V47H0Z"/>
+      </svg>
+    </div>
+    <div class="note">
+      <div class="edition"><span>STANFORD</span> CS 329Z <i></i> 第一讲 <b>Miko 学习群岛</b></div>
+      <h1>什么是智能体系统？</h1>
+      <p class="question">「查清今晚在哪儿放电影。发通知前，先问我。」</p>
+      <div class="journey">
+        <div><i class="spot spot-2"></i><b>读取记忆</b><small>旧票写钟楼厅</small></div>
+        <em>→</em>
+        <div><i class="spot spot-1"></i><b>调用工具</b><small>查询当日公告</small></div>
+        <em>→</em>
+        <div><i class="spot spot-4"></i><b>观察环境</b><small>收到换场消息</small></div>
+        <em>→</em>
+        <div><i class="spot spot-3"></i><b>调整计划</b><small>按票号再核实</small></div>
+      </div>
+      <p class="ribbon">新证据回到模型，<strong>改变下一步</strong>。地点改了，权限没有变。</p>
+    </div>
+    <div class="last">
+      <div>
+        <h2>地点找到了，信能发了吗？</h2>
+        <p>和 Michi、Koko 跑一遍，再换个条件试试。</p>
+        <small>扫码打开第一讲互动伴读　·　附原课与讲义</small>
+      </div>
+      <img width="196" height="196" alt="扫码打开第一讲" src="qr-01.svg">
+    </div>
+  </article>
+</body>
+</html>
