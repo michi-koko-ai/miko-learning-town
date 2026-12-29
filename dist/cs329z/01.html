@@ -311,7 +311,9 @@
         </details>
         <details class="fold">
           <summary>失败以后，给下一次留条提示<small>Reflexion</small></summary>
-          <div><p>先运行，用评估器取得反馈，再把一段失败经历压成可用的语言提示。例如「碰到重名程序，先核对类型」。下一轮把提示放进上下文。这里改变的是可读到的经验，模型参数没有更新。</p><a href="https://arxiv.org/abs/2303.11366">Shinn 等 · 语言反馈 ↗</a></div>
+          <div><p>先运行，用评估器取得反馈，再把一段失败经历压成可用的语言提示。例如「碰到重名程序，先核对类型」。下一轮把提示放进上下文。这里改变的是可读到的经验，模型参数没有更新。</p>
+          <p>同学追问，这算模型蒸馏吗？这里的「提炼」是把一长串经历写成一条提示。常说的知识蒸馏则会用教师模型的输出训练学生模型。做个小测试，换一份全新的上下文，拿掉那条提示，这一次失败还通过什么渠道影响下一次？</p>
+          <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=2212">36:52 · 权重变了吗？↗</a>　<a href="https://youtu.be/DGI4vucR71w?t=2373">39:33 · 这算蒸馏吗？↗</a>　<a href="https://arxiv.org/abs/2303.11366">Shinn 等 · 语言反馈 ↗</a></p></div>
         </details>
         <details class="fold">
           <summary>让不同角色读到彼此的答案<small>Debate 与 Orchestrator</small></summary>
@@ -358,10 +360,11 @@
           <p>换成对比 Act，ReAct 在这两项都高。两组比较问的是不同的问题。前者比较加入行动与观察，后者看加入显式推理能否帮助行动。</p>
           <p>CoT-SC 在这里采样 21 条推理路径并投票。组合策略把一次失败变成了切换信号。先投票却没有过半时可以改查资料，先检索用完步数仍答不出时也可以改为投票。两种组合各赢下一项任务，比较时别忘记采样和搜索的成本。</p></div>
         </details>
-        <details class="fold"><summary>课堂问答 · 「幻觉为零」的分母是谁？<small>36:52</small></summary>
+        <details class="fold"><summary>课堂问答 · 「幻觉为零」的分母是谁？<small>37:37</small></summary>
           <div><p>作者为 HotpotQA 的两种方法各抽了 50 条成功、50 条失败轨迹，一共 200 条。表 2 里，ReAct 失败样本中有 0% 被归为幻觉，CoT 的相应比例为 56%。<strong>零来自这批被人工检查的失败样本。</strong></p>
+          <p>假设公告明明写着「A 厅改到 B 厅」。编造一个 C 厅，和读到了原文却把搬迁方向弄反，是两种错误。后者有可靠的证据，推理仍然错了。</p>
           <p>ReAct 的失败中还有推理错误、检索错误和题目标注歧义。答对的一组里，ReAct 有 6%、CoT 有 14% 的路径被判为假阳性。只看终点会把靠错误理由猜对也算进去。</p>
-          <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=2212">回到课堂问题 ↗</a>　<a href="https://arxiv.org/pdf/2210.03629#page=6">表 2 的抽样与标注 ↗</a></p></div>
+          <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=2257">回到课堂问题 ↗</a>　<a href="https://arxiv.org/pdf/2210.03629#page=6">表 2 的抽样与标注 ↗</a></p></div>
         </details>
         <p class="fine"><a href="https://arxiv.org/pdf/2210.03629#page=5">Yao 等 · ReAct 论文表 1 ↗</a>　<a href="../islands.html#benchmark">去群岛复算另一组基准 →</a></p>
       </div>
@@ -387,6 +390,11 @@
         <div><dt>程序记忆 <i lang="en">Procedural</i></dt><dd><b>下次怎么做</b>「按日期和场次查公告，再核验主办方。」将可复用的步骤写成技能，像 Voyager 一样用向量相似度找到相关代码，再检查它是否适用。</dd></div>
       </dl>
       <p class="fine"><a href="https://arxiv.org/abs/2304.03442">Park 等 · Generative Agents ↗</a>　<a href="https://arxiv.org/abs/2305.16291">Wang 等 · Voyager ↗</a></p>
+      <details class="fold"><summary>课堂问答 · 谁来决定什么值得记？<small>51:20</small></summary>
+        <div><p>课堂给出两种写入办法。可以按规则逐条记下事件，也可以给模型几个范例，示范哪些事实重要、用什么格式保存。前者要考虑存储与隐私，后者要检查概括时漏了什么。</p>
+        <p>试着压缩这句话。「今晚可以帮我起草通知，以后每次发出前都先问我。」如果只记住「喜欢让助手代发通知」，哪一项权限被凭空扩大了？</p>
+        <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=3080">回听写入策略 ↗</a>　<a href="#permission">把漏掉的约束放回实验 ↓</a></p></div>
+      </details>
       <div class="margin-note" id="compression">
         <div class="spot cat spot-4" aria-hidden="true"></div>
         <div><h3>一封不能自动寄出的信</h3>
@@ -426,6 +434,11 @@
       <h3>选工具也得学</h3>
       <p><a href="https://arxiv.org/abs/2302.04761">Toolformer</a> 研究怎样让模型学到何时调用哪个 API、传什么参数、怎样把结果用进后续文本。训练涉及计算器、问答、检索、翻译和日历。一个关键问题是，插入这次调用有没有帮助模型更好地预测后文？</p>
       <p><a href="https://arxiv.org/abs/2305.15334">Gorilla</a> 把问题扩展到大量会更新的 API。模型能记住旧函数名，却可能编出已经不存在的参数。先检索相关接口文档，再生成调用，可以减少这类错误。执行之前仍要校验。</p>
+      <details class="fold"><summary>一只跳舞的猫，究竟是谁画出来的？<small>48:46</small></summary>
+        <div><p>课上举了一个生成猫咪庆祝图的例子。Gorilla 的研究者从 Hugging Face、Torch Hub 和 TensorFlow Hub 收集接口，合成训练样例，微调了一个 70 亿参数的语言模型。它可以学习把人的请求翻成一次合适的调用。</p>
+        <p>用户要一张图。语言模型读文档、选模型、填参数，执行器调用图像生成服务。如果最后一张图都没出来，先看调用记录。究竟选错了服务，参数过时了，还是服务接到正确的请求却没能返回图像？</p>
+        <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=2926">回到猫咪的例子 ↗</a>　<a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=52">讲义第 52 页 ↗</a></p></div>
+      </details>
     </div>
   </section>
 
@@ -574,8 +587,9 @@
         <div><dt>鲁棒性</dt><dd>把「19:00」换成「晚上七点」，把公告换一种排版，它还认得吗？</dd></div>
         <div><dt>失败是否可预期</dt><dd>两份公告冲突时，能说清缺什么、保留草稿、允许人接手吗？</dd></div>
       </dl>
-      <p class="fine"><a href="https://hal.cs.princeton.edu/reliability/">HAL 可靠性看板 ↗</a>　<a href="https://arxiv.org/abs/2602.16666">可靠性研究 ↗</a>　<a href="https://harnessaudit.github.io/">HarnessAudit 轨迹审查 ↗</a></p>
-      <p>这也解释了训练的难点。走完很长的一次尝试才收到奖励，早期哪个动作帮了忙很难判断。一次次跑完整条路径又需要时间、算力和工具费用。随着上下文变长，旧信息会挤走新约束，目标还可能逐渐偏移。</p>
+      <p>把课上那张图按准确率排好，可靠性分数却没有跟着整齐上升。再看 HarnessAudit，一次任务即使完成，过程中仍可能违反安全要求。给放映会助手打分时，把「地点写对了」和「发信前得到确认」分成两列，试着找出只满足一列的情况。</p>
+      <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=3774">1:02:54 · 两张图怎样读？↗</a>　<a href="https://hal.cs.princeton.edu/reliability/">HAL 可靠性看板 ↗</a>　<a href="https://arxiv.org/abs/2602.16666">可靠性研究 ↗</a>　<a href="https://harnessaudit.github.io/">HarnessAudit 轨迹审查 ↗</a></p>
+      <p>训练还有个难点。走完很长的一次尝试才收到奖励，早期哪个动作帮了忙很难判断。一次次跑完整条路径又需要时间、算力和工具费用。随着上下文变长，旧信息会挤走新约束，目标还可能逐渐偏移。</p>
       <h3>课上最后五个警报</h3>
       <p>点开每个情境，看评分器应该多检查什么。</p>
       <div class="warnings">
