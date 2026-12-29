@@ -390,6 +390,8 @@ for port, label in {
     doc = doc.replace('</body>', f'<script type="application/json" id="course-data">{packet}</script>\n</body>')
     (DIST / f'island-{port}.html').write_text(doc)
 
+runpy.run_path(str(ROOT / 'tools/build_cs329z.py'))['build_cs329z']()
+
 # Run before the first game script, including inline scripts in older levels.
 # Field notes only contain reading material and do not use the passport.
 passport = '<script src="passport.js"></script>'

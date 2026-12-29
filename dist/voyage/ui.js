@@ -61,6 +61,7 @@
   }
   const allSources = keys => keys.map(k=>source(k)).join('');
   const disclosure = (label, body, className='') => `<details class="v-fold ${className}"><summary>${esc(label)}</summary><div>${body}</div></details>`;
+  const campusLink = '<a class="v-course-link" href="island-cs329z.html"><img src="cs329z/campus.webp" alt="" width="78" height="78"><span><small>STANFORD CS 329Z</small><strong>斯坦福岛 · 智能体系统</strong></span><i aria-hidden="true">→</i></a>';
   let icon;
   function decorate(svg) {
     icon = svg;
@@ -70,6 +71,10 @@
       '<button data-open="system"><i data-icon="layers"></i>系统全景</button><button data-open="seminar"><i data-icon="shelf"></i>研究书架</button>');
     const atlas = document.getElementById('atlas');
     if (!atlas) return;
+    atlas.querySelector('.v-sea').insertAdjacentHTML('beforeend', `<a class="v-campus" href="island-cs329z.html">
+      <img src="cs329z/campus.webp" alt="" width="520" height="520">
+      <span><strong>斯坦福岛</strong><small>CS 329Z</small></span>
+    </a>`);
     atlas.insertAdjacentHTML('afterbegin', `<section class="v-welcome" aria-label="从这里开始">
       <div class="v-cover"><img src="assets/paper-boat.webp" alt="Michi 和 Koko 围着海图上的纸船" width="1536" height="1024"></div>
       <div class="v-welcome-copy">
@@ -109,7 +114,7 @@
   function routes(index, existing) {
     const p = paths[index], first = syllabus[index][0];
     return `<div class="v-way">
-      <div class="v-topline">${heading('学习航线')}<span class="v-route-count">6 座岛 · 36 节主课 · 12 个专题实验</span><a class="v-find" href="#placement">试 4 题找起点 ›</a></div>
+      <div class="v-topline">${heading('学习航线')}<span class="v-route-count">6 座主题岛 · 36 节主课 · 1 座课程岛</span><a class="v-find" href="#placement">试 4 题找起点 ›</a></div>
       ${pathTabs(index)}
       <section class="v-hero v-${['start','memory','tools','eval'][index]}">
         <div>${tag(p.label)}<h2>${p.title}</h2><p>${p.intro}</p>
@@ -124,7 +129,7 @@
       </div>
       <aside class="v-side">
         <div class="v-tip">${tag('学完能做什么')}<h3>${p.outcome}</h3>${disclosure('我可以跳过这一程吗？',`<p>${p.check}</p>${disclosure('对照要求',`<p>${p.rubric}</p>`)}`)}</div>
-        <h3>按问题找课</h3>${Object.entries(ports).map(([key,[label,topic,,symbol]])=>`<a class="v-door v-${key}" href="${islandURL(key)}">${icon(symbol)}<div><b>${label}</b><small>${topic}</small></div></a>`).join('')}
+        ${campusLink}<h3>按问题找课</h3>${Object.entries(ports).map(([key,[label,topic,,symbol]])=>`<a class="v-door v-${key}" href="${islandURL(key)}">${icon(symbol)}<div><b>${label}</b><small>${topic}</small></div></a>`).join('')}
         <div class="v-line">${index===3?to('benchmark','复算 500 道公开评测题'):''}${to('project','直接做毕业项目')}${to('workshop','代码工坊 · 6 份可运行作业')}</div>
       </aside></div>
       <div class="v-directory"><h2>自由探索</h2>${featureNav()}<div class="v-line">${to('memory.1.memory','记忆专题 · 8 站') }${to('attention','注意力灯塔 · 13 站')}</div>
@@ -145,7 +150,8 @@
       ${to('glossary'+(port?'/'+port:''),'查全部术语')}</div>`:'';
     const paired=(!port||port==='eval')&&contains('SWE-bench Verified SWEbench 评测 真实数据 成对比较 逐题复算 智能体 OpenHands 代码 开源 基准 实验')?to('benchmark','公开数据 · 总分一样，做对的题也一样吗？'):'';
     const activities = found.length||code.length||paired ? `<div class="v-matches"><h2>专题与实验</h2>${found.map(k=>to(k,title(k)+' · '+question(k))).join('')}${paired}${examples}</div>` : '';
-    return activities+words;
+    const campus = !port && contains('斯坦福岛 Stanford CS 329Z CS329Z Engineering AI Agents Agentic Systems 智能体系统 架构 公开课 课程 第一讲 ReAct') ? campusLink : '';
+    return campus+activities+words;
   }
 
   function dock(key) {
@@ -238,6 +244,7 @@
   function seminars(active) {
     const filters=['全部',...paths.map(p=>p.name)];
     return `${bookHead('seminar','研究书架','从一堂公开课、一张原图或一组实验出发。先选想弄懂的问题，再看演示和原文，最后用自己的例子复述。')}
+    ${active===0 ? campusLink : ''}
     <div class="v-filter" aria-label="选择阅读难度">${filters.map((f,i)=>`<a href="#seminar/${i}" ${active===i?'aria-current="page"':''}>${f}</a>`).join('')}</div>
     <div class="v-study-grid">${B.seminars.map(([tier,q,by,ref,other,ask,apply,target],i)=>{
       if(active && filters[active]!==tier) return '';
