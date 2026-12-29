@@ -92,7 +92,7 @@ def term_markup(match, words, glossary):
     en = f'<span class="term-en" lang="en">{english(term)}</span>'
     if kind == 'en:':
         return en
-    pair = escape(term['zh']) + ' ' + en
+    pair = f'<span class="term-zh">{escape(term["zh"])}</span> {en}'
     if kind == 'label:':
         return pair
     definition = escape(term['meaning'])
@@ -159,6 +159,17 @@ OUTLINE = [
 ]
 
 
+CHAPTER_EN = {
+    'intro': 'Course Overview',
+    'history': 'History of Agents',
+    'loop': 'Agent Architecture',
+    'reason': 'Reasoning & Acting',
+    'memory': 'Memory & Tools',
+    'systems': 'Compound AI Systems',
+    'safety': 'Reliability & Safety',
+}
+
+
 def first_lecture_outline():
     fields = {}
     links = []
@@ -170,7 +181,7 @@ def first_lecture_outline():
         slide = f"{HANDOUT.format(1)}#page={pages.split('–')[0]}"
         links.append(f'<a href="#{key}"><span>{n:02}</span>{name}</a>')
         fields[key.upper()] = f'''<div class="chapter-top">
-        <div><div class="edition"><span>{n:02}</span><i></i>{name}</div>
+        <div><div class="edition"><span>{n:02}</span><i></i>{name} <small lang="en">{escape(CHAPTER_EN[key])}</small></div>
           <h2 id="{key}-title">{title}</h2></div>
         <div class="citations">
           <a href="{movie}" aria-label="原课 {time}，{name}">▷ {time}</a>

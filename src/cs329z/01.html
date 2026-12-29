@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>什么是智能体系统？ · Stanford CS 329Z 第一讲伴读 · Miko 学习群岛</title>
+  <title>什么是智能体系统？ · What Are Agentic Systems? · Stanford CS 329Z 第一讲伴读 · Miko 学习群岛</title>
   <meta name="description" content="和 Michi、Koko 找到今晚的放映厅。亲手走一次观察、决策、行动的循环，读懂 Stanford CS 329Z 第一讲里的架构、记忆、工具和安全。">
   <meta name="theme-color" content="#fffaf0">
-  <meta property="og:title" content="什么是智能体系统？ · CS 329Z 第一讲">
+  <meta property="og:title" content="什么是智能体系统？ · What Are Agentic Systems? · CS 329Z 第一讲">
   <meta property="og:description" content="一封旧请柬，一张新告示。跟 Michi、Koko 走一遍智能体的决策过程。">
   <meta property="og:image" content="https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-card.jpg">
   <meta property="og:image:alt" content="Michi 和 Koko 的放映会。第一讲智能体系统四步图解。">
@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="coast.css">
   <link rel="stylesheet" href="lesson.css">
   <link rel="stylesheet" href="experiments.css">
+  <link rel="stylesheet" href="term.css">
+  <script defer src="term.js"></script>
   <script defer src="lesson.js"></script>
   <script defer src="experiments.js"></script>
   <script defer src="review.js"></script>
@@ -44,7 +46,7 @@
       <div class="edition"><span>LECTURE 01</span><i></i>2026.09.23</div>
       <h1 id="lesson-title">什么是智能体系统？</h1>
       <p class="english" lang="en">What Are Agentic Systems?</p>
-      <p class="hook">Michi 的请柬写着「钟楼厅」。<br>Koko 刚听说，今晚的电影换了地方。<br><strong>如果交给智能体，它会先查什么？</strong></p>
+      <p class="hook">Michi 的请柬写着「钟楼厅」。<br>Koko 刚听说，今晚的电影换了地方。<br><strong>交给智能体（Agent），它会先查什么？</strong></p>
       <div class="actions">
         <a class="primary" href="#loop">试跑一次智能体 <span aria-hidden="true">→</span></a>
         <a class="watch" href="#intro">从头读 ↓</a>
@@ -61,6 +63,7 @@
           <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           <span>第一讲目录</span> ﹀
         </button>
+        <a href="glossary.html" aria-label="中英术语表 Glossary">术语</a>
         <a href="#review">自测</a>
         <a href="#share">分享</a>
       </div>
@@ -68,11 +71,18 @@
         __CONTENTS__
         <a href="#review">自测</a>
         <a href="#share">分享</a>
+        <a class="index-link" href="glossary.html" aria-label="中英术语表 Glossary">术语表</a>
         <a href="#sources">参考</a>
       </div>
       <i aria-hidden="true" class="ink-track"></i>
     </div>
   </nav>
+  <dialog id="term-sheet" aria-labelledby="term-heading" aria-describedby="term-detail">
+    <form method="dialog"><span>中英术语 · Glossary</span><button type="submit" autofocus>关闭 ×</button></form>
+    <h2 id="term-heading"></h2>
+    <p id="term-detail"></p>
+    <a href="glossary.html">在术语表里看这个词 →</a>
+  </dialog>
   <noscript><p class="reading">你可以直接阅读七节正文、实验说明和参考资料。启用 JavaScript 后还能修改条件、回放过程和自测。</p></noscript>
 
   <section class="chapter" id="intro" aria-labelledby="intro-title">
@@ -82,18 +92,20 @@
         <div>
           <p class="lead">你把这个任务交给了助手。</p>
           <blockquote>帮我查清今晚七点在哪儿放电影。<br>通知大家之前，先问过我。</blockquote>
-          <p>一个流畅的回答只要说出地名。一个能替你做事的系统还得找到当天的证据，认出过期的请柬，把「先问过我」记到最后一步。少做其中一件，都可能让全班白跑一趟。</p>
+          <p>[[agentic-systems]] 要能根据目标采取行动，再根据结果调整计划。它得找到当天的证据，认出过期的请柬，把「先问过我」记到最后一步。少做其中一件，都可能让全班白跑一趟。</p>
         </div>
         <div class="spot cat spot-0" role="img" aria-label="Michi 伸爪去接纸飞机"></div>
       </div>
-      <p>这就是 CS 329Z 把两类知识放到同一门课的原因。懂模型，才能判断该给它什么上下文、怎样训练和评估。懂系统，才能让检索、API、权限和执行环境在出错时仍有办法收场。</p>
+      <p class="term-intro">点带虚线的中英术语，在原处看解释。也可以打开<a href="glossary.html">中英术语表 <span lang="en">Glossary</span></a>，用中文、英文或缩写找词。</p>
+      <p>这就是 CS 329Z 把两类知识放在同一门课的原因。学[[llm]]，要弄清给它什么[[context]]，怎样[[training]]和[[evaluation]]。学系统设计（System Design），还得让[[retrieval]]、[[api]]和[[permission]]检查配合起来。</p>
+      <p>读英文资料时留意两个常译成「推理」的词。[[inference]] 指运行已有模型，输入一张票，生成一段回答。[[reasoning]] 关注怎样从证据得出结论，比如凭三天前的票能不能确定今晚的地点。</p>
 
       <h3>带着这个任务，走完一学期</h3>
       <ol class="term-path">
         <li><a href="../island-cs329z.html#jetty"><b>先搭起来</b>第 01–08 讲 ↗</a>
-          <p>从模型的输入输出开始，接上检索、工具、记忆和协作。谁把结果放回下一轮上下文？</p></li>
+          <p>从模型的输入输出开始，接上检索、[[tools]]、[[memory]]和协作（Collaboration）。谁把结果放回下一轮上下文？</p></li>
         <li><a href="../island-cs329z.html#library"><b>再改进它</b>第 09–16 讲 ↗</a>
-          <p>改模型、改提示，还是改控制执行的程序？用数据、基准和对照评测来区分。</p></li>
+          <p>改模型、改[[prompt]]，还是改执行程序？用[[benchmark]]和对照评测来区分。</p></li>
         <li><a href="../island-cs329z.html#tower"><b>最后交给人用</b>第 17–19 讲 ↗</a>
           <p>让系统安全地写代码或主动帮忙。它何时能自己动手，何时该交回决定权？</p></li>
       </ol>
@@ -101,10 +113,10 @@
       <details class="fold">
         <summary>课堂怎样教，也怎样考？<small>作业、项目与学习建议</small></summary>
         <div>
-          <p>这是 2026 秋季的 3 学分课程，由 Diyi Yang、Michael Ryan、John Yang 共同授课。默认你能区分训练集、开发集和测试集，了解预训练、微调、对齐与提示。自学时可以先看<a href="../islands.html#first">群岛的第一次行动</a>。</p>
-          <p><b>第一次作业搭系统。</b>从一次聊天补全开始，自己写控制程序，在企业邮件里检索，再接入工具、终端、记忆和人工确认。管理这些环节的运行程序叫 <span lang="en">harness</span>。</p>
-          <p><b>第二次作业评系统。</b>给已有智能体设计评测。用请求、环境、停止条件、评分器定义每道题。部分结果用代码核验，部分交给有评分标准的模型评审，再亲自分析失败。</p>
-          <p><b>项目要能说服别人。</b>先定义任务和指标，留出没用来调系统的题，再选基线做比较。比如通知有没有准确写出地点，和有没有得到同意，要分开计分。</p>
+          <p>这是 2026 秋季的 3 学分课程，由 Diyi Yang、Michael Ryan、John Yang 共同授课。默认你能区分[[training-set]]、[[development-set]]和[[test-set]]，了解[[pretraining]]、[[fine-tuning]]与[[alignment]]。自学时可以先看<a href="../islands.html#first">群岛的第一次行动</a>。</p>
+          <p><b>第一次作业搭系统。</b>从一次[[chat-completion]]开始，自己写控制程序，在企业邮件里检索，再接入工具、终端（Terminal）、记忆和人工确认（Human Confirmation）。管理这些环节的是[[harness]]。</p>
+          <p><b>第二次作业评系统。</b>给已有智能体设计评测。用请求（Request）、[[environment]]、[[stop]]和[[grader]]定义每道题。部分结果用代码核验，部分交给[[judge]]按[[rubric]]检查，再亲自分析失败。</p>
+          <p><b>项目要能说服别人。</b>先定义任务和[[metric]]，准备[[held-out]]，再选[[baseline]]做比较。比如通知有没有准确写出地点，和有没有得到同意，要分开计分。</p>
           <dl class="grades">
             <div><dt>项目</dt><dd>40%</dd></div><div><dt>两次作业</dt><dd>15%</dd></div><div><dt>作业测验</dt><dd>15%</dd></div><div><dt>论文短讲</dt><dd>10%</dd></div><div><dt>同伴互评</dt><dd>20%</dd></div>
           </dl>
@@ -115,7 +127,7 @@
       <details class="fold">
         <summary>刚听完课，怎么知道自己学会了？<small>课上引用的 52 人实验</small></summary>
         <div>
-          <p>Shen 和 Tamkin 让 52 位开发者学习不熟悉的 Python 库 Trio，随机分配是否能用 AI 帮忙。研究报告里，AI 组随后的测验得分平均低了约 17%，调试题的差距尤其明显。完成速度的组间差异没有达到统计显著。</p>
+          <p>Shen 和 Tamkin 让 52 位开发者学习陌生的 Python 异步编程库 Trio，通过[[randomization]]决定能否用[[ai]]帮忙。研究报告里，AI 组随后的测验得分平均低了约 17%，调试题的差距尤其明显。两组完成速度的差异没有达到[[significance]]的门槛。</p>
           <p>这是特定任务的即时测试，不能直接推断所有 AI 辅导的长期效果。试试把提问的顺序颠倒过来。先写下「我猜下一步会怎样」，然后让工具找出能推翻它的证据。读完可以去做<a href="#review">闭卷自测</a>。</p>
           <p class="fine"><a href="https://www.anthropic.com/research/AI-assistance-coding-skills">研究设计与结果 ↗</a>　<a href="__PDF__#page=15">第 15 页 ↗</a></p>
         </div>
@@ -126,18 +138,18 @@
   <section class="chapter" id="history" aria-labelledby="history-title">
     <div class="reading">
       __HISTORY__
-      <p class="lead">看见门关着，改走另一条路。一个不会说话的机器人也能做到。那语言模型给这个循环加了什么？</p>
+      <p class="lead">看见门关着，改走另一条路。一个不会说话的机器人也能做到。那[[language-model]]给这个循环加了什么？</p>
       <ol class="chronicle">
         <li><span class="era">1973–86</span><div><h3>一个目标可以分给很多角色</h3>
-          <p><span lang="en">Agent</span> 源自拉丁语 <i lang="la">agens</i>，指行动者。Hewitt、Bishop、Steiger 的 Actor 通过消息协作。1980 年的 Contract Net 让参与者协商谁接任务。Minsky 在《心智社会》里追问，许多简单角色能否组合出复杂能力。</p></div></li>
+          <p>[[agent]] 的英文名源自拉丁语 <i lang="la">agens</i>，指行动者。Hewitt、Bishop、Steiger 的[[actor]]用消息组织协作。1980 年的[[contract-net]]让参与者协商谁接任务。明斯基（Minsky）在[[society-of-mind]]里追问，许多简单角色能否组合出复杂能力。</p></div></li>
         <li><span class="era">1994–95</span><div><h3>从角色到感知与行动</h3>
-          <p>Maes 研究自主智能体。Wooldridge 和 Jennings 提出自主、社交、反应、主动四种特征。Russell 与 Norvig 给了一个适合画图的定义。传感器读环境，执行器改变环境。摄像头和轮子可以换成网页截图和鼠标。</p></div></li>
+          <p>Maes 研究[[autonomous-agent]]。Wooldridge 和 Jennings 提出四种特征，包括[[autonomy]]、[[social-ability]]、[[reactivity]]与[[proactivity]]。Russell 与 Norvig 给了一个适合画图的定义。[[sensor]]读环境，[[actuator]]改变环境。摄像头和轮子可以换成网页截图和鼠标。</p></div></li>
         <li><span class="era">1998–2019</span><div><h3>反馈还能教它怎样行动</h3>
-          <p>Sutton 和 Barto 的强化学习框架把状态、行动、奖励和下一状态接在一起。DQN 从游戏画面学习打 Atari，AlphaGo 和 OpenAI Five 在各自的领域学策略。执行中看到新画面，和训练中用奖励更新策略，是两个过程。</p></div></li>
+          <p>Sutton 和 Barto 的[[rl]]框架把[[state]]、[[action]]、[[reward]]和下一状态接在一起。[[dqn]]从画面学习玩雅达利（Atari）游戏，围棋程序 AlphaGo 和电竞系统 OpenAI Five 在各自的领域学[[policy]]。执行中看到新画面，和训练中用奖励更新策略，是两个过程。</p></div></li>
         <li><span class="era">2020–22</span><div><h3>用自然语言描述新任务</h3>
-          <p>GPT-3 可以看几个示例就换一种答法，模型权重保持原样。<a href="https://arxiv.org/abs/2201.11903">思维链</a>让模型生成中间步骤。<a href="https://arxiv.org/abs/2112.09332">WebGPT</a> 学会浏览网页，<a href="https://arxiv.org/abs/2205.00445">MRKL</a> 把请求交给不同的专门模块。</p></div></li>
+          <p>语言模型 GPT-3 可以看几个示例就换一种答法。这是[[icl]]的一种形式，叫[[few-shot]]。此时[[weights]]保持原样。<a href="https://arxiv.org/abs/2201.11903">[[label:cot]]</a>让模型生成中间步骤。<a href="https://arxiv.org/abs/2112.09332">[[label:webgpt]]</a> 学会浏览网页，<a href="https://arxiv.org/abs/2205.00445">[[label:mrkl]]</a> 把请求交给不同的专门模块。</p></div></li>
         <li><span class="era">2022–23</span><div><h3>上一次的结果可以改变下一个动作</h3>
-          <p>2022 年 10 月，<a href="#reason">ReAct</a> 交替组织推理、行动和观察。随后 ChatGPT、GPT-4 陆续出现。BabyAGI 维护任务清单，AutoGPT 接入工具。早期演示也暴露了反复兜圈、成本失控和偏离目标的问题。</p></div></li>
+          <p>2022 年 10 月，<a href="#reason">[[label:react]]</a>把观察带回下一次决策。随后对话助手 ChatGPT、语言模型 GPT-4 陆续出现。[[babyagi]]维护任务清单，[[autogpt]]接入工具。早期演示也暴露了反复兜圈、成本失控和偏离目标的问题。</p></div></li>
       </ol>
       <div class="margin-note">
         <div class="spot cat spot-1" aria-hidden="true"></div>
@@ -146,8 +158,8 @@
         </div>
       </div>
       <details class="fold"><summary>课堂问答 · 能力曲线会在何时停下来？<small>19:06</small></summary>
-        <div><p>SWE-bench 看能否修好真实仓库的问题，OSWorld 看桌面任务，Terminal-Bench 看终端任务。一套题很快接近满分，可能只是这把尺子不够长。允许更多尝试、更多推理 token，也会同时改变成本与得分。</p>
-        <p>课上谈到了智能体能否参与改进下一代系统。仅凭一条曲线，既推不出递归自我改进何时发生，也推不出闭源模型用了什么训练数据。先看新任务、预算和运行条件。</p>
+        <div><p>[[swe-bench]]看能否修好真实仓库的问题。[[osworld]]看桌面操作，[[terminal-bench]]看终端任务。一套题很快接近满分，可能只是这把尺子不够长。允许更多尝试、更多推理用的[[token]]，也会同时改变[[cost]]与得分。</p>
+        <p>课上谈到了智能体能否参与改进下一代系统。仅凭一条曲线，既推不出递归自我改进（Recursive Self-Improvement）何时发生，也推不出闭源模型用了什么训练数据。先看新任务、预算和运行条件。</p>
         <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=1146">回到提问 ↗</a>　<a href="../islands.html#history/19">打开群岛技术年表 →</a></p></div>
       </details>
     </div>

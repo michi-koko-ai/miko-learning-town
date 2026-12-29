@@ -4,7 +4,7 @@
   const $ = selector => document.querySelector(selector);
   const guide = $('.guide');
   const menu = $('#open-guide');
-  const links = [...document.querySelectorAll('#sections a')];
+  const links = [...document.querySelectorAll('#sections a[href^="#"]')];
   const parts = links.map(link => $(link.hash));
   const track = $('.ink-track');
   const mobile = matchMedia('(max-width: 990px)');
