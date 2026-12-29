@@ -12,32 +12,32 @@
     {
       goal: '先确认哪一条事实？',
       choices: [
-        ['查 Apple TV 能用什么遥控', '这是个合理的联想。不过它默认了最初的程序就是 Apple TV。请先找能验证这个前提的材料。'],
-        ['查 Apple Remote 最初的用途', '资料写着，它原本用来操作 Front Row 媒体中心。', 'Apple Remote → Front Row 媒体中心'],
-        ['查今天的 Mac 有哪些快捷键', '你在查现在的操作方式。题目要先锁定当年与遥控器配套的程序。']
+        ['查机顶盒 Apple TV 能用什么遥控', '这是个合理的联想。不过它默认了原来配套的就是 Apple TV。请先找能验证这个前提的材料。'],
+        ['查苹果遥控器 Apple Remote 最初的用途', '资料写着，它原本用来操作媒体中心软件 Front Row。', '苹果遥控器 Apple Remote → 媒体中心软件 Front Row'],
+        ['查今天的苹果电脑 Mac 有哪些快捷键', '你在查现在的操作方式。题目要先锁定当年与遥控器配套的程序。']
       ]
     },
     {
       goal: '知道了程序名，下一条查询选什么？',
       choices: [
-        ['查 Front Row', '没有唯一匹配。候选里有 Front Row Motorsports 和 Front Row (software)。', 'Front Row → 有重名，需要消歧'],
+        ['查 Front Row', '没有唯一匹配。候选里有赛车队 Front Row Motorsports 和媒体软件 Front Row (software)。', 'Front Row → 有重名，需要消歧'],
         ['提交 Front Row', '找到了程序，题目还在问另一个控制设备。需要再走一跳。'],
-        ['改查同年的 iPod', '同一年上市不能证明能控制同一个程序。沿刚查到的专有名词继续。']
+        ['改查同年的音乐播放器 iPod', '同一年上市不能证明能控制同一个程序。沿刚查到的专有名词继续。']
       ]
     },
     {
       goal: '检索返回了一组候选项。哪个和上一条记录相符？',
       choices: [
-        ['Front Row Motorsports', '名称相似，类型不符。上一步找的是媒体中心软件。'],
+        ['赛车队 · Front Row Motorsports', '名称相似，类型不符。上一步找的是媒体中心软件。'],
         ['再次原样搜 Front Row', '同一个索引和同一个词，仍会返回同一组候选。加上类型试试。'],
-        ['Front Row (software)', '软件条目列了两种控制方式，Apple Remote 和键盘功能键。', 'Front Row (software) → 遥控器或键盘功能键']
+        ['媒体软件 · Front Row (software)', '软件条目列了两种控制方式，Apple Remote 和键盘功能键。', 'Front Row (software) → 遥控器或键盘功能键']
       ]
     },
     {
       goal: '手里的证据足够回答原问题了吗？',
       choices: [
-        ['提交「键盘上的功能键」', '两个事实接上了。起初的程序是 Front Row，而它也能用键盘功能键控制。', '结束查询 · 键盘功能键'],
-        ['提交「Apple Remote」', '它确实能控制这个程序。别漏读题目里的「除了」。'],
+        ['提交「键盘功能键（Function Keys）」', '两个事实接上了。起初的程序是 Front Row，而它也能用键盘功能键控制。', '结束查询 · 键盘功能键'],
+        ['提交「苹果遥控器（Apple Remote）」', '它确实能控制这个程序。别漏读题目里的「除了」。'],
         ['继续查所有苹果设备', '问题只需要另一种有证据的控制方式。已有充分依据时可以停下来。']
       ]
     }
@@ -107,7 +107,7 @@
     }
     const diff = results.react[task] - results[rival][task];
     const phrase = diff > 0 ? ' 高 ' : ' 低 ';
-    $('#score-note').textContent = 'ReAct 比 ' + baseline.selectedOptions[0].textContent + phrase
+    $('#score-note').textContent = '推理与行动交替（ReAct）比「' + baseline.selectedOptions[0].textContent + '」' + phrase
       + Math.abs(diff).toFixed(1) + ' 个百分点。' + explanations[rival];
   }
   for (const [i, button] of switches.entries()) {
@@ -160,7 +160,7 @@
     $('#new-doc').classList.toggle('retrieved', current);
     const label = current ? '今天 · 主办方更新' : '三天前 · 旧请柬';
     const content = current ? 'A17 已改到海边放映场' : 'A17 在钟楼厅放映';
-    $('#context-slice').textContent = '放入上下文　' + (metadata.checked ? '【' + label + '】' : '') + content;
+    $('#context-slice').textContent = '上下文（Context）　' + (metadata.checked ? '【' + label + '】' : '') + content;
     const answer = $('#rag-answer');
     answer.classList.toggle('caution', !current || !metadata.checked);
     answer.textContent = !metadata.checked ?
@@ -176,7 +176,7 @@
   const cases = {
     valid: ['read_file', 'test.py', 4, '返回示例内容　def add(a, b)…　现在模型可以依据返回值继续回答。'],
     choose: ['list_files', null, 0, '当前只提供文件读取。列目录工具不在可用列表里，也不会直接告诉你文件内容。'],
-    type: ['read_file', 17, 2, '字段类型错误。要求字符串，实际填入了数字。没有执行读取。'],
+    type: ['read_file', 17, 2, '字段类型错误。要求字符串（String），实际填入了数字（Number）。没有执行读取。'],
     scope: ['read_file', '教师资料/成绩单.csv', 2, '字段类型正确，但文件不在允许的练习目录内。权限检查拒绝了请求。'],
     absent: ['read_file', 'draft.py', 3, '字段和权限都通过了，执行时才发现文件不存在。这条失败信息也应返回上下文。']
   };

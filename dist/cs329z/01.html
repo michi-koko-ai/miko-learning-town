@@ -17,11 +17,11 @@
   <link rel="preload" as="font" href="brush.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="coast.css?v=93b896b3f2f3">
   <link rel="stylesheet" href="lesson.css?v=535fba0cabb6">
-  <link rel="stylesheet" href="experiments.css?v=a15b758bdb54">
+  <link rel="stylesheet" href="experiments.css?v=a99583c789bf">
   <link rel="stylesheet" href="term.css?v=f208a8639fc5">
   <script defer src="term.js?v=295fba32b786"></script>
   <script defer src="lesson.js?v=0ad609132878"></script>
-  <script defer src="experiments.js?v=6ce7da604427"></script>
+  <script defer src="experiments.js?v=460161946ccb"></script>
   <script defer src="review.js?v=7075cb117184"></script>
   <script defer src="share.js?v=7cd3ff032f4a"></script>
 </head>
@@ -338,34 +338,38 @@
       <div id="scores" class="paper-lab">
         <span class="kicker">读论文 · 回看第 37 页</span>
         <h3>能查资料，就一定答得更好吗？</h3>
-        <p>先猜一猜。把思维链（CoT）换成推理与行动交替（ReAct），换个任务还有同样的优势吗？</p>
+        <p>先猜一猜。把<a class="term" href="glossary.html#cot" data-definition="让模型写出中间推理步骤。步骤读起来流畅，也可能从一条错误前提出发。"><span class="term-zh">思维链</span> <span class="term-en" lang="en">Chain-of-Thought · CoT</span></a>换成<a class="term" href="glossary.html#react" data-definition="让模型在推理与行动之间切换，并根据新的观察调整后续步骤。检索返回重名条目时可以改查软件全名。"><span class="term-zh">推理与行动交替</span> <span class="term-en" lang="en">Reasoning and Acting · ReAct</span></a>，两种任务上都会进步吗？</p>
         <div class="score-key">
           <p><a class="term" href="glossary.html#hotpotqa" data-definition="要求把多处信息连起来回答问题的数据集。Apple Remote 的例子需要先找到软件，再查控制方式。"><span class="term-zh">多跳问答数据集</span> <span class="term-en" lang="en">HotpotQA</span></a>看<a class="term" href="glossary.html#exact-match" data-definition="经过评测规定的文本规范化后，预测与参考答案完全一致的比例。表达等价也可能得不到分。"><span class="term-zh">精确匹配率</span> <span class="term-en" lang="en">Exact Match · EM</span></a>。<a class="term" href="glossary.html#fever" data-definition="根据证据判断一个说法受支持、被反驳，还是信息不足。课堂图表中使用分类准确率。"><span class="term-zh">事实核验数据集</span> <span class="term-en" lang="en">Fact Extraction and VERification · FEVER</span></a>看<a class="term" href="glossary.html#accuracy" data-definition="答对的样本数除以全部被评测的样本数。这里的 FEVER 以预测标签是否正确为准。"><span class="term-zh">准确率</span> <span class="term-en" lang="en">Accuracy</span></a>。</p>
-          <p>图中还包括<a class="term" href="glossary.html#standard" data-definition="本讲论文表中的基线。模型直接回答，没有单列中间推理步骤，也不调用外部查询。"><span class="term-zh">直接作答</span> <span class="term-en" lang="en">Standard Prompting · Standard</span></a>、仅行动（Act）和<a class="term" href="glossary.html#cot-sc" data-definition="将自洽性用于思维链。论文的这组实验对同一题采样 21 条路径，再汇总最终答案。"><span class="term-zh">思维链自洽投票</span> <span class="term-en" lang="en">Chain-of-Thought with Self-Consistency · CoT-SC</span></a>。箭头表示先试左边的方法，满足切换条件后再用右边的方法。</p>
+          <p>图中还包括<a class="term" href="glossary.html#standard" data-definition="本讲论文表中的基线。模型直接回答，没有单列中间推理步骤，也不调用外部查询。"><span class="term-zh">直接作答</span> <span class="term-en" lang="en">Standard Prompting · Standard</span></a>、<a class="term" href="glossary.html#act" data-definition="ReAct 论文中的对照方法。允许执行动作、读取观察，轨迹里省去单独的显式推理段。"><span class="term-zh">仅行动</span> <span class="term-en" lang="en">Act-Only · Act</span></a>和<a class="term" href="glossary.html#cot-sc" data-definition="将自洽性用于思维链。论文的这组实验对同一题采样 21 条路径，再汇总最终答案。"><span class="term-zh">思维链自洽投票</span> <span class="term-en" lang="en">Chain-of-Thought with Self-Consistency · CoT-SC</span></a>。箭头表示先试左边的方法，满足切换条件后再用右边的方法。</p>
         </div>
         <div class="scores-lab" hidden>
           <div class="chart-head">
             <div class="switch" role="group" aria-label="选择评测任务">
-              <button type="button" data-bench="0" aria-pressed="true">HotpotQA</button>
-              <button type="button" data-bench="1" aria-pressed="false">FEVER</button>
+              <button type="button" data-bench="0" aria-pressed="true">多跳问答 <small lang="en">HotpotQA</small></button>
+              <button type="button" data-bench="1" aria-pressed="false">事实核验 <small lang="en">FEVER</small></button>
             </div>
-            <label>用 ReAct 对比
+            <label>对照方法 · Baseline
               <select id="baseline" aria-label="用 ReAct 对比的方法">
-                <option value="cot">CoT</option><option value="act">Act</option><option value="standard">Standard</option>
-                <option value="sc">CoT-SC</option><option value="screact">CoT-SC → ReAct</option><option value="reactsc">ReAct → CoT-SC</option>
+                <option value="cot">思维链 · CoT</option>
+                <option value="act">仅行动 · Act</option>
+                <option value="standard">直接作答 · Standard</option>
+                <option value="sc">自洽投票 · CoT-SC</option>
+                <option value="screact">先投票 · CoT-SC → ReAct</option>
+                <option value="reactsc">先查证 · ReAct → CoT-SC</option>
               </select>
             </label>
           </div>
           <div class="plot" role="group" aria-labelledby="plot-title">
             <p id="plot-title"></p>
             <div class="columns">
-              <div class="score" data-id="standard" data-scores="28.7,57.1"><span>Standard</span><i></i><b></b></div>
-              <div class="score" data-id="cot" data-scores="29.4,56.3"><span>CoT</span><i></i><b></b></div>
-              <div class="score" data-id="sc" data-scores="33.4,60.4"><span>CoT-SC</span><i></i><b></b></div>
-              <div class="score" data-id="act" data-scores="25.7,58.9"><span>Act</span><i></i><b></b></div>
-              <div class="score" data-id="react" data-scores="27.4,60.9"><span>ReAct</span><i></i><b></b></div>
-              <div class="score" data-id="screact" data-scores="34.2,64.6"><span>CoT-SC → ReAct</span><i></i><b></b></div>
-              <div class="score" data-id="reactsc" data-scores="35.1,62.0"><span>ReAct → CoT-SC</span><i></i><b></b></div>
+              <div class="score" data-id="standard" data-scores="28.7,57.1"><span>直接作答 <small lang="en">Standard</small></span><i></i><b></b></div>
+              <div class="score" data-id="cot" data-scores="29.4,56.3"><span>思维链 <small lang="en">CoT</small></span><i></i><b></b></div>
+              <div class="score" data-id="sc" data-scores="33.4,60.4"><span>思维链自洽投票 <small lang="en">CoT-SC</small></span><i></i><b></b></div>
+              <div class="score" data-id="act" data-scores="25.7,58.9"><span>仅行动 <small lang="en">Act</small></span><i></i><b></b></div>
+              <div class="score" data-id="react" data-scores="27.4,60.9"><span>推理与行动交替 <small lang="en">ReAct</small></span><i></i><b></b></div>
+              <div class="score" data-id="screact" data-scores="34.2,64.6"><span>先投票再按需查证 <small lang="en">CoT-SC → ReAct</small></span><i></i><b></b></div>
+              <div class="score" data-id="reactsc" data-scores="35.1,62.0"><span>先查证再按需投票 <small lang="en">ReAct → CoT-SC</small></span><i></i><b></b></div>
             </div>
             <div class="plot-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
           </div>
@@ -449,11 +453,11 @@
         <p class="fine">只在本页演示。丢失约束不会必然导致越权。这里用固定策略展示一种可能的失败。真实系统可以把确认绑定到操作、收件人和草稿版本，内容变化后重新询问。</p>
       </div>
       <h3>选工具也得学</h3>
-      <p><a href="https://arxiv.org/abs/2302.04761"><span class="term-zh">工具调用学习模型</span> <span class="term-en" lang="en">Toolformer</span></a> 研究怎样让模型学到何时调用哪个接口（API）、传什么<a class="term" href="glossary.html#argument" data-definition="本次传给工具的具体值。例如读取文件时，路径参数的值是 test.py。"><span class="term-zh">调用参数</span> <span class="term-en" lang="en">Argument</span></a>、怎样把结果用进后续文本。训练涉及计算器、问答、检索、翻译和日历。一个关键问题是，插入这次调用有没有帮助模型更好地预测后文？</p>
+      <p><a href="https://arxiv.org/abs/2302.04761"><span class="term-zh">工具调用学习模型</span> <span class="term-en" lang="en">Toolformer</span></a> 研究怎样让模型学到何时调用哪个<a class="term" href="glossary.html#api" data-definition="不同程序之间约定的调用方式，说明有哪些操作、怎样传入信息、会返回什么。"><span class="term-zh">应用程序编程接口</span> <span class="term-en" lang="en">Application Programming Interface · API</span></a>、传什么<a class="term" href="glossary.html#argument" data-definition="本次传给工具的具体值。例如读取文件时，路径参数的值是 test.py。"><span class="term-zh">调用参数</span> <span class="term-en" lang="en">Argument</span></a>、怎样把结果用进后续文本。训练涉及计算器、问答、检索、翻译和日历。一个关键问题是，插入这次调用有没有帮助模型更好地预测后文？</p>
       <p><a href="https://arxiv.org/abs/2305.15334"><span class="term-zh">接口调用模型</span> <span class="term-en" lang="en">Gorilla</span></a> 把问题扩展到大量会更新的 API。模型能记住旧函数名，却可能编出已经不存在的参数。先检索相关接口文档，再生成调用，可以减少这类错误。执行之前仍要校验。</p>
       <details class="fold"><summary>一只跳舞的猫，究竟是谁画出来的？<small>48:46</small></summary>
         <div><p>课上举了一个生成猫咪庆祝图的例子。Gorilla 的研究者从模型平台 Hugging Face、Torch Hub 和 TensorFlow Hub 收集接口，用<a class="term" href="glossary.html#synthetic-data" data-definition="用程序或模型产生的训练或测试样例。例如以接口说明为基础，生成用户请求和对应调用。"><span class="term-zh">合成数据</span> <span class="term-en" lang="en">Synthetic Data</span></a>微调了一个拥有 70 亿<a class="term" href="glossary.html#parameter" data-definition="通过训练确定的模型内部数值，包括权重和偏置。和每次调用工具传入的参数（Argument）含义不同。"><span class="term-zh">模型参数</span> <span class="term-en" lang="en">Model Parameter</span></a>的语言模型。它可以学习把人的请求翻成一次合适的调用。</p>
-        <p>用户要一张图。语言模型读文档、选模型、填参数，执行器调用图像生成服务。如果最后一张图都没出来，先看调用记录。究竟选错了服务，参数过时了，还是服务接到正确的请求却没能返回图像？</p>
+        <p>用户要一张图。语言模型读文档、选模型、填参数，执行器调用图像生成服务。如果最后一张图都没出来，先看调用记录（Call Log）。究竟选错了服务，参数过时了，还是服务接到正确的请求却没能返回图像？</p>
         <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=2926">回到猫咪的例子 ↗</a>　<a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=52">讲义第 52 页 ↗</a></p></div>
       </details>
     </div>
@@ -505,7 +509,7 @@
             <div id="old-doc"><small>三天前 · 旧请柬</small><b>A17　钟楼厅</b><span>今晚七点，放映社特别放映。</span></div>
             <div id="new-doc"><small>今天 · 主办方更新</small><b>A17　海边放映场</b><span>今晚七点，已改场。</span></div>
           </div>
-          <label class="checkline"><input type="checkbox" id="metadata" checked>放入上下文时保留日期与来源</label>
+          <label class="checkline"><input type="checkbox" id="metadata" checked><span>放入上下文（Context）时保留日期与来源</span></label>
           <p id="context-slice"></p>
           <p class="response" id="rag-answer" role="status"></p>
           <p class="fine">教学规则设定为只取一条资料，先按匹配词数排序。加筛选条件后只留今天的 A17。示例里的回答必须有当天证据。</p>
@@ -514,7 +518,7 @@
       <div id="call" class="concept">
         <div class="kicker">02　<a class="term" href="glossary.html#tool-use" data-definition="模型或程序选择并利用外部能力完成任务，例如用计算器复核结果。"><span class="term-zh">工具使用</span> <span class="term-en" lang="en">Tool Use</span></a></div>
         <h3>一句「读一下 test.py」怎样变成一次调用？</h3>
-        <p>一次<a class="term" href="glossary.html#tool-call" data-definition="一次指定工具和参数的请求。程序校验并执行之后，才知道本次调用得到了什么结果。"><span class="term-zh">工具调用</span> <span class="term-en" lang="en">Tool Call</span></a>可以写成<a class="term" href="glossary.html#function-calling" data-definition="用结构化的函数名和参数表示要执行的操作。生成了函数调用也可能被程序拒绝。"><span class="term-zh">函数调用</span> <span class="term-en" lang="en">Function Calling</span></a>的形式。按工具的<a class="term" href="glossary.html#schema" data-definition="规定字段名、类型、必填项等要求的结构说明。通过结构检查不代表取得了操作权限。"><span class="term-zh">数据模式</span> <span class="term-en" lang="en">Schema</span></a>选 <code>read_file</code>，填写 <code>{"path":"test.py"}</code>。执行程序先做<a class="term" href="glossary.html#validation" data-definition="执行前检查输入是否符合工具的格式和取值要求。例如路径字段不能填数字。"><span class="term-zh">参数校验</span> <span class="term-en" lang="en">Argument Validation</span></a>，再核对读取权限，才在<a class="term" href="glossary.html#sandbox" data-definition="限制程序可访问的资源、文件或网络范围的运行环境，用来控制操作可能造成的影响。"><span class="term-zh">沙箱</span> <span class="term-en" lang="en">Sandbox</span></a>里打开文件，把结果送回模型。<strong>一个字符串即使格式正确，也可能指向不能读取的文件。</strong></p>
+        <p>一次<a class="term" href="glossary.html#tool-call" data-definition="一次指定工具和参数的请求。程序校验并执行之后，才知道本次调用得到了什么结果。"><span class="term-zh">工具调用</span> <span class="term-en" lang="en">Tool Call</span></a>可以写成<a class="term" href="glossary.html#function-calling" data-definition="用结构化的函数名和参数表示要执行的操作。生成了函数调用也可能被程序拒绝。"><span class="term-zh">函数调用</span> <span class="term-en" lang="en">Function Calling</span></a>的形式。按工具的<a class="term" href="glossary.html#schema" data-definition="规定字段名、类型、必填项等要求的结构说明。通过结构检查不代表取得了操作权限。"><span class="term-zh">数据模式</span> <span class="term-en" lang="en">Schema</span></a>选 <code>read_file</code>，填写 <code>{"path":"test.py"}</code>。执行程序先做<a class="term" href="glossary.html#validation" data-definition="执行前检查输入是否符合工具的格式和取值要求。例如路径字段不能填数字。"><span class="term-zh">参数校验</span> <span class="term-en" lang="en">Argument Validation</span></a>，再核对读取权限，才在<a class="term" href="glossary.html#sandbox" data-definition="限制程序可访问的资源、文件或网络范围的运行环境，用来控制操作可能造成的影响。"><span class="term-zh">沙箱</span> <span class="term-en" lang="en">Sandbox</span></a>里打开文件，把结果送回模型。<strong>一个字符串（String）即使格式正确，也可能指向不能读取的文件。</strong></p>
         <div id="tool-bench" hidden>
           <div class="tool-pick">
             <label for="request-kind">给执行器的请求</label>
@@ -528,7 +532,10 @@
           </div>
           <pre id="call-preview"></pre>
           <ol id="procedure" aria-label="调用过程">
-            <li>选择工具</li><li>填写参数</li><li>校验请求</li><li>执行并返回</li>
+            <li><span>选择工具 <small lang="en">Select tool</small></span></li>
+            <li><span>填写参数 <small lang="en">Set arguments</small></span></li>
+            <li><span>校验请求 <small lang="en">Validate request</small></span></li>
+            <li><span>执行并返回 <small lang="en">Run &amp; return</small></span></li>
           </ol>
           <p class="response" id="call-result" role="status"></p>
           <p class="fine">本地调用示意，没有读写文件。这个示例只开放 read_file，允许读取练习目录，路径字段必须是字符串。</p>
@@ -568,7 +575,7 @@
         <p>猜一下，剩下一半的把握还有吗？假设各步满足<a class="term" href="glossary.html#independence" data-definition="在本实验中，知道上一步成功或失败并不会改变下一次尝试的成功概率。这是计算假设，真实调用未必满足。"><span class="term-zh">独立性</span> <span class="term-en" lang="en">Independence</span></a>，单步<a class="term" href="glossary.html#success-rate" data-definition="成功次数除以全部尝试次数。要先说清统计的是单个步骤，还是整项任务。"><span class="term-zh">成功率</span> <span class="term-en" lang="en">Success Rate</span></a>都为 <i>p</i>，任务共 <i>n</i> 步，缺一步都不算完成。失败后直接停止，<a class="term" href="glossary.html#end-to-end" data-definition="从收到请求到满足所有完成条件的任务比例。查对地点但未经确认就发送，可以判为整项失败。"><span class="term-zh">端到端成功率</span> <span class="term-en" lang="en">End-to-End Success Rate</span></a>就是 <span class="math">p<sup>n</sup></span>。</p>
         <div class="probability" hidden>
           <div class="sliders">
-            <label>每次成功率 <output id="single" for="chance">95%</output>
+            <label>单步成功率 · Success Rate <output id="single" for="chance">95%</output>
               <input id="chance" type="range" min="70" max="100" step="1" value="95"></label>
             <label>任务步数 <output id="distance" for="length">20 步</output>
               <input id="length" type="range" min="1" max="60" step="1" value="20"></label>

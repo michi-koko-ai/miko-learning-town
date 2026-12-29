@@ -247,6 +247,10 @@ async function studyExamples(p, base) {
   await p.goto(base + 'cs329z/01.html#remote');
   for (let width of [390, 1366]) {
     await p.setViewportSize({width, height: 860});
+    assert.equal(await p.locator('.score span small[lang=en]').count(), 7);
+    assert.equal(await p.locator('#procedure small[lang=en]').count(), 4);
+    assert.equal(await p.locator('.score[data-id=cot] span').textContent(), '思维链 CoT');
+    assert.equal(await p.locator('.score[data-id=react] span').textContent(), '推理与行动交替 ReAct');
     await p.locator('#search-again').click();
     for (let i of [1, 0, 2, 0]) {
       const choices = p.locator('#search-options button');
