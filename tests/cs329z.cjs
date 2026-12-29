@@ -169,6 +169,11 @@ async function guide(page, base) {
   await page.locator('#lecture-01 .study').click();
   await page.waitForURL(base + lecture);
   assert.equal(await page.locator('.chapter-top').count(), 7);
+  const headings = await page.locator('.chapter-top .edition small[lang=en]').allTextContents();
+  assert.deepEqual(await page.locator('#sections a.chapter-jump small[lang=en]').allTextContents(), headings);
+  const shareChapters = await page.locator('#send-start optgroup').first().locator('option').allTextContents();
+  assert.equal(shareChapters.length, 7);
+  assert.ok(headings.every((title, i) => shareChapters[i].includes(title)));
   for (const dest of [original, playlist]) assert.ok(await page.locator('a[href="' + dest + '"]').count());
   const times = await page
     .locator('.citations')
@@ -379,6 +384,7 @@ async function shareChecks(p, base) {
   assert.equal(pdf.suggestedFilename(), 'Miko-CS329Z-01.pdf');
   assert.ok(fs.readFileSync(await pdf.path()).equals(fs.readFileSync(path.join(root, 'cs329z/01-talk.pdf'))));
   await p.selectOption('#send-start', 'checks');
+  assert.match(await p.textContent('#send-start option:checked'), /鲁棒性 · Robustness/);
   assert.equal(await p.inputValue('#share-address'), canonical + '#checks');
   assert.match(await p.textContent('#share-preview'), /鲁棒性（Robustness）/);
   await p.selectOption('#send-start', 'glossary');

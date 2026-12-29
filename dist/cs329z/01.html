@@ -9,7 +9,7 @@
   <meta property="og:title" content="什么是智能体系统？ · What Are Agentic Systems? · CS 329Z 第一讲">
   <meta property="og:description" content="一封旧请柬，一张新告示。跟 Michi、Koko 走一遍智能体的决策过程。">
   <meta property="og:image" content="https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-card.jpg">
-  <meta property="og:image:alt" content="Michi 和 Koko 的放映会。第一讲智能体系统四步图解。">
+  <meta property="og:image:alt" content="Michi 和 Koko 的放映会。第一讲智能体系统（Agentic Systems）四步图解。">
   <meta property="og:image:width" content="1080">
   <meta property="og:image:height" content="1440">
   <link rel="canonical" href="https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html">
@@ -18,12 +18,12 @@
   <link rel="stylesheet" href="coast.css?v=93b896b3f2f3">
   <link rel="stylesheet" href="lesson.css?v=535fba0cabb6">
   <link rel="stylesheet" href="experiments.css?v=a15b758bdb54">
-  <link rel="stylesheet" href="term.css?v=8de6b624e735">
+  <link rel="stylesheet" href="term.css?v=f208a8639fc5">
   <script defer src="term.js?v=295fba32b786"></script>
-  <script defer src="lesson.js?v=c982a3c1e018"></script>
+  <script defer src="lesson.js?v=0ad609132878"></script>
   <script defer src="experiments.js?v=6ce7da604427"></script>
   <script defer src="review.js?v=7075cb117184"></script>
-  <script defer src="share.js?v=28ed051c7c86"></script>
+  <script defer src="share.js?v=7cd3ff032f4a"></script>
 </head>
 <body id="top">
 <a class="skip" href="#intro">跳到课程正文</a>
@@ -68,13 +68,13 @@
         <a href="#share">分享</a>
       </div>
       <div id="sections">
-        <a href="#intro"><span>01</span>课程主线</a>
-        <a href="#history"><span>02</span>智能体简史</a>
-        <a href="#loop"><span>03</span>架构实验</a>
-        <a href="#reason"><span>04</span>推理与行动</a>
-        <a href="#memory"><span>05</span>记忆与工具</a>
-        <a href="#systems"><span>06</span>复合系统</a>
-        <a href="#safety"><span>07</span>可靠与安全</a>
+        <a href="#intro" class="chapter-jump"><span>01</span><b>课程主线</b><small lang="en">Course Overview</small></a>
+        <a href="#history" class="chapter-jump"><span>02</span><b>智能体简史</b><small lang="en">History of Agents</small></a>
+        <a href="#loop" class="chapter-jump"><span>03</span><b>架构实验</b><small lang="en">Agent Architecture</small></a>
+        <a href="#reason" class="chapter-jump"><span>04</span><b>推理与行动</b><small lang="en">Reasoning &amp; Acting</small></a>
+        <a href="#memory" class="chapter-jump"><span>05</span><b>记忆与工具</b><small lang="en">Memory &amp; Tools</small></a>
+        <a href="#systems" class="chapter-jump"><span>06</span><b>复合系统</b><small lang="en">Compound AI Systems</small></a>
+        <a href="#safety" class="chapter-jump"><span>07</span><b>可靠与安全</b><small lang="en">Reliability &amp; Safety</small></a>
         <a href="#review">自测</a>
         <a href="#share">分享</a>
         <a class="index-link" href="glossary.html" aria-label="中英术语表 Glossary">术语表</a>
@@ -681,7 +681,7 @@
         <h3>灯亮了，信还在手里。</h3>
         <p>今晚七点，海边放映场。草稿写好，等你点头。</p>
         <div class="actions"><a class="primary" href="#share">带走分享卡 ↓</a>
-          <a class="watch" href="../island-cs329z.html#lecture-02">下一讲 · 语言模型 →</a></div>
+          <a class="watch" href="../island-cs329z.html#lecture-02">下一讲 · 语言模型 <span lang="en">Language Models</span> →</a></div>
       </div>
     </div>
   </section>
@@ -703,24 +703,24 @@
               <option value="talk">五分钟投屏分享</option>
               <option value="run">地图上当前这一步</option>
               <optgroup label="课堂导读">
-                <option value="intro">01 · 课程主线</option>
-                <option value="history">02 · 智能体简史</option>
-                <option value="loop">03 · 架构实验</option>
-                <option value="reason">04 · 推理与行动</option>
-                <option value="memory">05 · 记忆与工具</option>
-                <option value="systems">06 · 复合系统</option>
-                <option value="safety">07 · 可靠与安全</option>
+                <option value="intro">01 课程主线 · Course Overview</option>
+                <option value="history">02 智能体简史 · History of Agents</option>
+                <option value="loop">03 架构实验 · Agent Architecture</option>
+                <option value="reason">04 推理与行动 · Reasoning &amp; Acting</option>
+                <option value="memory">05 记忆与工具 · Memory &amp; Tools</option>
+                <option value="systems">06 复合系统 · Compound AI Systems</option>
+                <option value="safety">07 可靠与安全 · Reliability &amp; Safety</option>
               </optgroup>
               <optgroup label="练习和资料">
-                <option value="remote">Apple Remote 检索</option>
-                <option value="scores">ReAct 论文图表</option>
-                <option value="permission">压缩与授权</option>
-                <option value="rag">检索增强生成</option>
-                <option value="call">工具执行</option>
-                <option value="reliability">成功率曲线</option>
-                <option value="checks">一致性、鲁棒性和失败模式</option>
-              <option value="glossary">中英术语表 · Glossary</option>
-              <option value="review">课后自测</option>
+                <option value="remote">苹果遥控器 · Apple Remote</option>
+                <option value="scores">推理与行动交替 · ReAct</option>
+                <option value="permission">授权 · Authorization</option>
+                <option value="rag">检索增强生成 · RAG</option>
+                <option value="call">工具调用 · Tool Call</option>
+                <option value="reliability">成功率 · Success Rate</option>
+                <option value="checks">鲁棒性 · Robustness</option>
+                <option value="glossary">中英术语表 · Glossary</option>
+                <option value="review">课后自测</option>
                 <option value="sources">原课与参考</option>
               </optgroup>
             </select>

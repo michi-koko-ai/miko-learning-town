@@ -40,8 +40,14 @@
       if (i === index) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
-    menu.querySelector('span').textContent = index < 0 ? '第一讲目录' :
-      (index < 7 ? '0' + (index + 1) + '　' : '') + links[index].lastChild.textContent;
+    const label = menu.querySelector('span');
+    const chapter = links[index];
+    if (chapter?.classList.contains('chapter-jump')) {
+      label.textContent = chapter.querySelector('span').textContent + '　' + chapter.querySelector('b').textContent;
+      label.append(chapter.querySelector('small').cloneNode(true));
+    } else {
+      label.textContent = chapter?.textContent || '第一讲目录';
+    }
   }
   function queueMeasure() {
     if (!frame) frame = requestAnimationFrame(readPosition);

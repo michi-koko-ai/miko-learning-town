@@ -180,7 +180,8 @@ def first_lecture_outline():
             seconds = seconds * 60 + int(part)
         movie = f"{FILM.split('?')[0]}?t={seconds}" if seconds else FILM
         slide = f"{HANDOUT.format(1)}#page={pages.split('–')[0]}"
-        links.append(f'<a href="#{key}"><span>{n:02}</span>{name}</a>')
+        links.append(f'<a href="#{key}" class="chapter-jump"><span>{n:02}</span><b>{name}</b>'
+                     f'<small lang="en">{escape(CHAPTER_EN[key])}</small></a>')
         fields[key.upper()] = f'''<div class="chapter-top">
         <div><div class="edition"><span>{n:02}</span><i></i>{name} <small lang="en">{escape(CHAPTER_EN[key])}</small></div>
           <h2 id="{key}-title">{title}</h2></div>
@@ -192,7 +193,7 @@ def first_lecture_outline():
       </div>'''
     fields['CONTENTS'] = '\n        '.join(links)
     fields['STARTS'] = '\n                '.join(
-        f'<option value="{key}">{n:02} · {name}</option>'
+        f'<option value="{key}">{n:02} {name} · {escape(CHAPTER_EN[key])}</option>'
         for n, (key, name, *_) in enumerate(OUTLINE, 1))
     return fields
 

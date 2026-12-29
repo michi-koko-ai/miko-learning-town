@@ -57,3 +57,36 @@ html:has(#term-sheet[open]) {overflow:hidden}
   .reading .term {color:inherit; text-decoration:none}
   #term-sheet {display:none}
 }
+
+/* Each chapter can be entered through its own link, away from the cover. */
+#sections a.chapter-jump {
+  display:grid; grid-template-columns:auto auto; align-content:center; justify-content:center;
+  line-height:1.35; gap:2px 6px; text-align:center
+}
+#sections a.chapter-jump b {font-weight:inherit}
+#sections a.chapter-jump span {justify-self:end}
+#sections a.chapter-jump small, #open-guide small {
+  display:block; grid-column:1/-1; font:italic 14px/1.2 var(--latin); color:var(--teal)
+}
+#sections a.chapter-jump[aria-current] small, #sections a.chapter-jump:hover small {color:inherit}
+#sections a.chapter-jump[aria-current]::after {bottom:4px}
+#open-guide span {line-height:1.5; text-align:left}
+#open-guide small {font-size:13px}
+@media(min-width:991px) {
+  #sections {gap:8px}
+  #sections a {flex:none}
+  #sections a.chapter-jump b {justify-self:start}
+}
+@media(min-width:991px) and (max-width:1179px) {
+  #sections a.chapter-jump small {font-size:12px}
+  #sections a {font-size:14px}
+}
+@media(max-width:990px) {
+  #sections a.chapter-jump {padding-block:6px}
+}
+@media(max-width:375px) {
+  #sections a.chapter-jump small, #open-guide small {font-size:12px}
+}
+@media(max-width:425px) {
+  #send-start {font-size:14px; font-weight:500; padding-inline:7px}
+}
