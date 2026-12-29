@@ -14,9 +14,9 @@
   <link rel="preload" as="font" href="brush.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="coast.css?v=b9caa5226d38">
   <link rel="stylesheet" href="lesson.css?v=922a316f8e1b">
-  <link rel="stylesheet" href="experiments.css?v=bf86af9f06af">
+  <link rel="stylesheet" href="experiments.css?v=070990b86331">
   <script defer src="lesson.js?v=dcb4cecc98f4"></script>
-  <script defer src="experiments.js?v=45de28ca0775"></script>
+  <script defer src="experiments.js?v=2d0dab5aa572"></script>
 </head>
 <body id="top">
 <a class="skip" href="#intro">跳到课程正文</a>
@@ -512,9 +512,40 @@
       </div>
       <p class="lead">电影地点写对了，未经同意就发到了全校群。只看最后一句话，你会给它打几分？</p>
       <div id="reliability" class="example">
-        <span class="kicker">思考实验 · 误差累积</span>
+        <span class="kicker">MIKO 实验 03 · 误差累积</span>
         <h3>每一步有九成五把握，走二十步呢？</h3>
-        <p>假设每一步独立、成功率相同，每一步都必须成功，失败后不能恢复。整段成功的概率是 <span class="math">p<sup>n</sup></span>。代入后，0.95 的 20 次方约为 <b>35.8%</b>。真实系统里错误可能相关，也能用核对和重试恢复。这条曲线只用来理解假设的后果。</p>
+        <p>猜一下，剩下一半的把握还有吗？假设每一步独立、成功率都为 <i>p</i>，任务共 <i>n</i> 步，缺一步都不算完成。失败后直接停止，整段成功率就是 <span class="math">p<sup>n</sup></span>。</p>
+        <div class="probability" hidden>
+          <div class="sliders">
+            <label>每次成功率 <output id="single" for="chance">95%</output>
+              <input id="chance" type="range" min="70" max="100" step="1" value="95"></label>
+            <label>任务步数 <output id="distance" for="length">20 步</output>
+              <input id="length" type="range" min="1" max="60" step="1" value="20"></label>
+          </div>
+          <div class="graph">
+            <div class="axis-y" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+            <svg viewBox="0 0 600 240" preserveAspectRatio="none" role="img" aria-labelledby="reliability-chart">
+              <title id="reliability-chart">不同策略下的整段成功率</title>
+              <path class="grid-line" d="M0 0H600M0 60H600M0 120H600M0 180H600M0 240H600M0 0V240M100 0V240M200 0V240M300 0V240M400 0V240M500 0V240M600 0V240"/>
+              <path id="success-line" class="curve"></path>
+              <path id="retry-line" class="curve"></path>
+              <path id="steps-marker"></path>
+            </svg>
+            <i id="point-single"></i><i id="point-retry"></i>
+            <div class="axis-x" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60 步</span></div>
+          </div>
+          <div class="estimates">
+            <div><span>一次失败就停止</span><b id="success"></b><small id="cost-once"></small></div>
+            <div><span>每步允许重试一次</span><b id="retried"></b><small id="cost-twice"></small></div>
+          </div>
+          <p class="response" id="experiment-note" role="status"></p>
+          <button class="under" type="button" id="reset-chart">回到 95% 和 20 步 ↺</button>
+          <details class="fold"><summary>自己复算成功率与平均调用次数</summary>
+            <div><p>没有重试时，20 步都成功的概率为 0.95 的 20 次方，约 35.8%。只要能发现失败，并且一次重试仍有独立的 95% 成功率，某一步两次都失败的概率就是 0.05 × 0.05。把每步成功率换成 <span class="math">q = 1 − (1 − p)²</span>，新的整段成功率就是 <span class="math">q<sup>n</sup></span>。</p>
+            <p>第一次调用一定要做，第二步只有第一步完成才会发生。无重试的平均调用次数是 1 + <i>p</i> + … + <i>p</i><sup>n−1</sup>。能重试时，改用 <i>q</i> 计算能到达多少步，再乘每步平均调用次数 1 + (1 − <i>p</i>)。这里把中途失败的任务也算了进去。</p></div>
+          </details>
+        </div>
+        <p class="fine">这是 Miko 提供的数学例子。真实任务的错误可能相关，也未必能被及时看见。数据本来就错了，反复读取同一份文件也不会变对。对付款、发信等有副作用的操作，先核实是否已经执行，避免重复。</p>
       </div>
       <h3>同一套题，再追问三件事</h3>
       <dl class="checks">

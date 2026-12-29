@@ -195,4 +195,65 @@
   requestKind.addEventListener('change', invoke);
   invoke();
   $('#tool-bench').hidden = false;
+
+  // Expected calls include early exits. The retry comparison only applies if
+  // a failed attempt is observable, independent and safe to repeat.
+  function estimate(p, n, retry) {
+    const success = retry ? 1 - (1 - p) ** 2 : p;
+    let reached = 1, calls = 0;
+    for (let i = 0; i < n; ++i) {
+      calls += reached * (retry ? 2 - p : 1);
+      reached *= success;
+    }
+    return {success, calls, completed:reached};
+  }
+  function percent(value) {
+    if (value < .001) return '< 0.1%';
+    if (value < 1 && value > .9995) return '> 99.9%';
+    return (value * 100).toFixed(1).replace(/\.0$/, '') + '%';
+  }
+  const chance = $('#chance'), length = $('#length');
+  function traceCurve(line, marker, estimate, n) {
+    const vertices = [];
+    for (let i = 0; i <= 60; i++) {
+      const y = 240 * (1 - estimate.success ** i);
+      vertices.push((i === 0 ? 'M' : 'L') + (i * 10) + ' ' + y.toFixed(3));
+    }
+    $(line).setAttribute('d', vertices.join(' '));
+    $(marker).style.left = (n / 60 * 100) + '%';
+    $(marker).style.top = ((1 - estimate.completed) * 100) + '%';
+  }
+  function plotReliability() {
+    const p = Number(chance.value) / 100, n = Number(length.value);
+    const once = estimate(p, n, false), twice = estimate(p, n, true);
+    const delta = (twice.completed - once.completed) * 100;
+    const cost = twice.calls - once.calls;
+    const gain = delta < .05 ? '不到 0.1' : delta.toFixed(1);
+    $('#single').textContent = percent(p);
+    $('#distance').textContent = n + ' 步';
+    chance.setAttribute('aria-valuetext', percent(p));
+    length.setAttribute('aria-valuetext', n + ' 步');
+    traceCurve('#success-line','#point-single',once,n);
+    traceCurve('#retry-line','#point-retry',twice,n);
+    $('#steps-marker').setAttribute('d','M' + (n*10) + ' 0v240');
+    $('#success').textContent = percent(once.completed);
+    $('#retried').textContent = percent(twice.completed);
+    $('#cost-once').textContent = '平均调用 ' + once.calls.toFixed(2) + ' 次';
+    $('#cost-twice').textContent = '平均调用 ' + twice.calls.toFixed(2) + ' 次';
+    $('#reliability-chart').textContent = '单次成功率 ' + percent(p) + '。第 ' + n + ' 步，整段成功率为 '
+      + percent(once.completed) + '。每步可重试一次时为 ' + percent(twice.completed) + '。';
+    $('#experiment-note').textContent = p === 1 ?
+      '每次都能成功，两条线完全重合。没有失败，也就没有额外调用。' :
+      '允许一次独立重试，整段成功率提高' + (delta < .05 ? '' : '了 ') + gain +
+      ' 个百分点，平均多用 ' + cost.toFixed(2) + ' 次调用。' +
+      (n > 1 ? '其中一部分开销，是因为更多任务走到了后面。' : '第二次调用只在第一次失败时发生。');
+  }
+  for (const field of [chance, length]) field.addEventListener('input', plotReliability);
+  $('#reset-chart').addEventListener('click', () => {
+    chance.value = '95';
+    length.value = '20';
+    plotReliability();
+  });
+  plotReliability();
+  $('.probability').hidden = false;
 })();
