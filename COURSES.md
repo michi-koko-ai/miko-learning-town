@@ -6,6 +6,12 @@
 
 点击课名就能在 GitHub Pages 上直接学习。在本机运行的方法见 [README](README.md)。网站用同一标签页跳转。收藏一个关卡地址，回来能从这一页继续。答题内容、印章和复习队列只在当前页面临时保留。
 
+## 跟一门公开课学
+
+[斯坦福岛](https://michi-koko-ai.github.io/miko-learning-town/island-cs329z.html)按 Stanford 2026 秋季 CS 329Z 的授课顺序，列出 19 讲的视频与公开讲义。第一讲有[七节互动伴读](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html)。用一张旧请柬追踪[智能体怎样换一种查法](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#loop)，然后对照[原论文结果](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#scores)，试试[丢掉确认要求后的两种后果](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#permission)。
+
+刚看完课，可以先做[七道自测](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#review)。要讲给朋友听，用[五分钟投屏版](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-talk.html)边提问边揭晓，或带走[八页讲稿](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-talk.pdf)和[带二维码的分享卡](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-card.jpg)。[学习资料与设计依据](docs/islands/cs329z.md)附原课回看入口。
+
 ## 从一个问题开始
 
 1. **原理图**　先做一个预测。点图里的组件，找出谁能行动、要传入什么、拿回什么。在两种条件下单步播放，标出处置首次分叉的地方。

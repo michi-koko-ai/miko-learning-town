@@ -4,7 +4,17 @@
 
 **[进入学习群岛](https://michi-koko-ai.github.io/miko-learning-town/islands.html)**　·　[直接试第一课](https://michi-koko-ai.github.io/miko-learning-town/islands.html#first)　·　[用四题找起点](https://michi-koko-ai.github.io/miko-learning-town/islands.html#placement)　·　[完整课表与参考资料](COURSES.md)　·　[设计和内容审计](ISLANDS-AUDIT.md)
 
-[![从最后一班船开始，与 Michi 和 Koko 探索六座岛](docs/islands/chart.png)](https://michi-koko-ai.github.io/miko-learning-town/islands.html)
+[![Michi 和 Koko 的学习群岛。钟楼旁是斯坦福岛，原有六座主题岛沿海湾展开。](docs/islands/chart-329z.jpg)](https://michi-koko-ai.github.io/miko-learning-town/islands.html)
+
+## 斯坦福岛 · Stanford CS 329Z
+
+[沿五站课表登岛](https://michi-koko-ai.github.io/miko-learning-town/island-cs329z.html)　·　[第一讲《什么是智能体系统？》](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html)　·　[五分钟投屏分享](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-talk.html)　·　[八页 PDF](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-talk.pdf)　·　[保存明信片](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01-card.jpg)
+
+Michi 的旧请柬和 Koko 刚刚得到的消息对不上。试试[公告改变计划的这一步](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#run/agent/moved/6)，再切到分支工作流，看看两条路径一样时，怎样判断谁在做决定。听完原课可以直达[论文图表](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#scores)、[成功率曲线](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#reliability)和[七道自测](https://michi-koko-ai.github.io/miko-learning-town/cs329z/01.html#review)。
+
+这是 Stanford 2026 秋季《Engineering AI Agents》的独立中文伴读。环岛课表含 19 讲的官方材料入口。目前第一讲有完整的互动内容。参见[阅读地图与制作说明](docs/islands/cs329z.md)。
+
+## 按问题找学习航线
 
 | 想解决的问题 | 从这里开始 | 动手试一次 |
 |---|---|---|
@@ -38,7 +48,8 @@ python3 build.py
 
 | 要改的内容 | 维护位置 |
 |---|---|
-| 主海图和 6 座岛的公共模板 | `src/journey/islands.template.html`、`dist/islands.js`、`dist/islands.css` |
+| 斯坦福岛、每讲伴读和投屏版 | `src/cs329z/`、`tools/build_cs329z.py`、`dist/cs329z/` 中的脚本、样式和插画 |
+| 主海图和 6 座主题岛的公共模板 | `src/journey/islands.template.html`、`dist/islands.js`、`dist/islands.css` |
 | 36 节主课、技术图、原版关卡 | `src/courses/`、`dist/academy.js`、`dist/memory-lab.js`、`dist/simulators.js` |
 | 学习航线、定位题、引导、深读、实验与复习 | `src/voyage/`，其中 `notes/`、`studios/` 和 `practice/` 存放逐课内容 |
 | 系统全景、读图、实验和实作交互 | `dist/voyage/` 内的 `ui`、`labs`、`evidence`、`workshop`、`paired` 脚本与样式 |
@@ -56,9 +67,11 @@ npm ci
 npx playwright install chromium
 npm run test:all
 npm run workbook
+npm run cs329z:card
+npm run cs329z:pdf
 ```
 
-已有 Chromium 时可设 `CHROMIUM_PATH` 指向其可执行文件，跳过浏览器下载。测试使用临时本机端口。安装可选的 Python 包 `nbformat` 后会同时检查练习本结构。PDF 导出建议使用 Noto Sans CJK SC 和 Noto Serif CJK SC，导出脚本会先检查 100 页的文字与画图区。默认输出 `output/pdf/Miko-Agent-Workbook.pdf`。
+已有 Chromium 时可设 `CHROMIUM_PATH` 指向其可执行文件，跳过浏览器下载。测试使用临时本机端口。两个 `cs329z` 命令分别从可编辑版式导出明信片和八页讲稿，成品放在 `dist/cs329z/`。安装可选的 Python 包 `nbformat` 后会同时检查练习本结构。PDF 导出建议使用 Noto Sans CJK SC 和 Noto Serif CJK SC，导出脚本会先检查 100 页的文字与画图区。默认输出 `output/pdf/Miko-Agent-Workbook.pdf`。
 
 `npm run test:legacy` 保留了旧版单文件海图的回归检查，生成的 `Miko-Islands.html` 只包含当时的体验子集。要看本次完整课程，请按上文启动 `dist/`。
 
