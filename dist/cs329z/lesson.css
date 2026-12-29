@@ -433,8 +433,10 @@ code {font-size:.94em; padding:2px 6px; background:var(--soft); border-radius:5p
 
 .ticket-stop {display:grid; grid-template-columns:43% 1fr; align-items:center; gap:5%; margin:22px 0}
 .ticket-stop img {border-radius:12px}
+.talk-actions {display:flex; flex-wrap:wrap; align-items:center; gap:3px 20px; margin-top:16px}
+.talk-actions .under {display:inline-flex; align-items:center; font-size:15px}
 .talk-route {display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px 13px; color:var(--teal);
-  min-height:44px; margin-top:16px; font-weight:650; text-decoration:none}
+  min-height:44px; font-weight:650; text-decoration:none}
 .talk-route:hover {text-decoration:underline}
 .talk-route small {color:var(--muted); font-weight:500}
 .talk-route span {font-size:23px; line-height:1}

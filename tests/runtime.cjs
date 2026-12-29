@@ -4,7 +4,7 @@ const path=require('node:path');
 const http=require('node:http');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'../dist');
-const types={'.html':'text/html','.svg':'image/svg+xml','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.woff2':'font/woff2','.json':'application/json','.png':'image/png','.webp':'image/webp','.ttf':'font/ttf'};
+const types={'.html':'text/html','.svg':'image/svg+xml','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.woff2':'font/woff2','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.pdf':'application/pdf','.webp':'image/webp','.ttf':'font/ttf'};
 let server;
 async function start(){
   if(process.env.VOYAGE_BASE)return process.env.VOYAGE_BASE.replace(/\/?$/,'/');
