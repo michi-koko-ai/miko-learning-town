@@ -13,13 +13,18 @@ FILM = 'https://youtu.be/DGI4vucR71w?si=fl2WiWECWq1pVKPr'
 HANDOUT = 'https://web.stanford.edu/class/cs329z/slides/lecture{:02}.pdf'
 
 
-def timetable(stops):
+def recording(number, item):
+    return FILM if number == 1 else 'https://youtu.be/' + item['video']
+
+
+def timetable(stops, companions):
     buttons, groups = [], []
-    seen = set()
+    seen, stop_ids = set(), set()
     for i, stop in enumerate(stops):
         name = stop['id']
-        if not re.fullmatch('[a-z]+', name):
-            raise ValueError(f'Invalid stop {name}')
+        if name in stop_ids or not re.fullmatch('[a-z]+', name) or not stop['lectures']:
+            raise ValueError(f'Invalid, duplicate or empty stop {name}')
+        stop_ids.add(name)
         start = len(seen) + 1
         rows = []
         for item in stop['lectures']:
@@ -29,12 +34,12 @@ def timetable(stops):
             seen.add(video)
             num = len(seen)
             key = f'{num:02}'
-            link = FILM if num == 1 else 'https://youtu.be/' + video
+            link = recording(num, item)
             ref = f'第 {key} 讲'
             materials = f'<a href="{link}" aria-label="{ref}视频">视频 <span aria-hidden="true">↗</span></a>'
             if item['slides']:
                 materials += f'<a href="{HANDOUT.format(num)}" aria-label="{ref}讲义">讲义 <span aria-hidden="true">↗</span></a>'
-            if (SRC / f'{key}.html').is_file():
+            if key in companions:
                 materials = f'<a class="study" href="cs329z/{key}.html" aria-label="互动伴读 · {ref}">互动伴读 →</a>' + materials
             rows.append(f'''<li id="lecture-{key}">
             <div class="date"><b>{key}</b><small>{escape(item['date'])}</small></div>
@@ -70,7 +75,7 @@ def render(source, destination, fields):
 
 
 # Keep timestamps and page ranges next to the titles they describe. The seven
-# stops are our reading order. The recording has no formal chapter boundaries.
+# sections below are an editorial grouping for the first companion.
 OUTLINE = [
     ('intro', '课程主线', '学完这门课，能独立做什么？', '00:00', '1–17'),
     ('history', '智能体简史', '有了大模型，智能体改变了什么？', '07:40', '18–28'),
@@ -82,8 +87,8 @@ OUTLINE = [
 ]
 
 
-def lecture_fields():
-    fields = {'FILM': FILM, 'PDF': HANDOUT.format(1)}
+def first_lecture_outline():
+    fields = {}
     links = []
     for n, (key, name, title, time, pages) in enumerate(OUTLINE, 1):
         seconds = 0
@@ -110,10 +115,29 @@ def lecture_fields():
 
 def build_cs329z():
     stops = json.loads((SRC / 'schedule.json').read_text())
-    stations, classes = timetable(stops)
-    render('01.html', ASSETS / '01.html', lecture_fields())
-    render('01-talk.html', ASSETS / '01-talk.html',
-           dict(QR=(SRC / 'qr-01.svg').read_text().strip(), PDF=HANDOUT.format(1)))
+    lessons = {f'{i:02}': row for i, row in enumerate(
+        (row for stop in stops for row in stop['lectures']), start=1)}
+    # Source files, not old files in dist, determine which links are offered.
+    companions = {p.stem for p in SRC.glob('[0-9][0-9].html')}
+    if not companions <= lessons.keys() or '01' not in companions:
+        raise ValueError('The reading pages must match the course schedule and include 01')
+    stations, classes = timetable(stops, companions)
+    for key in sorted(companions):
+        item = lessons[key]
+        fields = dict(NUMBER=key, TITLE=escape(item['title']), EN=escape(item['en']),
+                      DATE=escape(item['date']), QUESTION=escape(item['question']),
+                      FILM=recording(int(key), item))
+        if item['slides']:
+            fields['PDF'] = HANDOUT.format(int(key))
+        if key == '01':
+            fields.update(first_lecture_outline())
+        render(f'{key}.html', ASSETS / f'{key}.html', fields)
+        talk = f'{key}-talk.html'
+        if (SRC / talk).is_file():
+            qr = SRC / f'qr-{key}.svg'
+            if qr.is_file():
+                fields['QR'] = qr.read_text().strip()
+            render(talk, ASSETS / talk, fields)
     render('island.html', DIST / 'island-cs329z.html',
            dict(STATIONS=stations, CLASSES=classes, FIRST='cs329z/01.html', FILM=FILM))
 

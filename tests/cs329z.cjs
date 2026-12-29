@@ -112,7 +112,11 @@ async function guide(page, base) {
   const stations = page.locator('.station');
   assert.equal(await stations.count(), 5);
   assert.equal(await page.locator('.group li').count(), 19);
-  assert.equal(await page.locator('.materials a.study').count(), 1);
+  const companions = fs.readdirSync(path.resolve(root,'../src/cs329z'))
+    .filter(name => /^\d{2}\.html$/.test(name)).sort().map(name => 'cs329z/' + name);
+  const linked = await page.locator('.materials a.study').evaluateAll(list => list.map(a => a.getAttribute('href')));
+  assert.deepEqual(linked, companions);
+  assert(companions.every(name => fs.existsSync(path.join(root,name))));
   assert.equal(await page.locator('.materials a[href*="youtu.be"]').count(), 19);
   assert.equal(await page.locator('.materials a[href$=".pdf"]').count(), 17);
   for (const dest of [original, playlist]) {
