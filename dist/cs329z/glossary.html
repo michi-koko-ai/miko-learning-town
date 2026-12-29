@@ -145,11 +145,11 @@
           </li><li class="entry" id="goal" data-abbr="">
             <h3><a href="#goal"><span>目标</span> <span lang="en">Goal</span></a></h3>
             <p>这次委托要达到的结果，例如查清今晚七点的放映地点。</p>
-            <a class="example-link" href="01.html#intro" aria-label="回课堂，看目标的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#loop" aria-label="回课堂，看目标的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="constraint" data-abbr="">
             <h3><a href="#constraint"><span>约束</span> <span lang="en">Constraint</span></a></h3>
             <p>执行时必须遵守的条件。例如通知前先取得确认，即使赶时间也不能省略。</p>
-            <a class="example-link" href="01.html#intro" aria-label="回课堂，看约束的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#loop" aria-label="回课堂，看约束的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li></ol>
       </section>
       <section class="topic" data-topic="history" aria-labelledby="topic-history">
@@ -201,7 +201,7 @@
           </li><li class="entry" id="policy" data-abbr="">
             <h3><a href="#policy"><span>策略</span> <span lang="en">Policy</span></a></h3>
             <p>根据当前可见信息选择行动的规则或分布。例如信息冲突时改查独立来源。</p>
-            <a class="example-link" href="01.html#history" aria-label="回课堂，看策略的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#loop" aria-label="回课堂，看策略的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="reward" data-abbr="">
             <h3><a href="#reward"><span>奖励</span> <span lang="en">Reward</span></a></h3>
             <p>训练时表示某个行动或结果有多符合目标的信号。奖励只看最终地点，就可能漏掉越权行为。</p>
@@ -313,7 +313,7 @@
           </li><li class="entry" id="workflow" data-abbr="">
             <h3><a href="#workflow"><span>工作流</span> <span lang="en">Workflow</span></a></h3>
             <p>由程序预先规定执行路径，可以包括分支和循环。路径复杂并不能说明下一步由模型决定。</p>
-            <a class="example-link" href="01.html#loop" aria-label="回课堂，看工作流的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#control" aria-label="回课堂，看工作流的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="fixed-workflow" data-abbr="">
             <h3><a href="#fixed-workflow"><span>固定工作流</span> <span lang="en">Fixed Workflow</span></a></h3>
             <p>按固定顺序执行预定步骤。例如查旧票、填草稿、等确认。</p>
@@ -341,19 +341,19 @@
         <ol><li class="entry" id="cot" data-abbr="CoT">
             <h3><a href="#cot"><span>思维链</span> <span lang="en">Chain-of-Thought · CoT</span></a></h3>
             <p>让模型写出中间推理步骤。步骤读起来流畅，也可能从一条错误前提出发。</p>
-            <a class="example-link" href="01.html#scores" aria-label="回课堂，看思维链的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#reason" aria-label="回课堂，看思维链的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="act" data-abbr="Act">
             <h3><a href="#act"><span>仅行动</span> <span lang="en">Act-Only · Act</span></a></h3>
             <p>ReAct 论文中的对照方法。允许执行动作、读取观察，轨迹里省去单独的显式推理段。</p>
-            <a class="example-link" href="01.html#scores" aria-label="回课堂，看仅行动的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#reason" aria-label="回课堂，看仅行动的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="react" data-abbr="ReAct">
             <h3><a href="#react"><span>推理与行动交替</span> <span lang="en">Reasoning and Acting · ReAct</span></a></h3>
             <p>让模型在推理与行动之间切换，并根据新的观察调整后续步骤。检索返回重名条目时可以改查软件全名。</p>
-            <a class="example-link" href="01.html#scores" aria-label="回课堂，看推理与行动交替的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#reason" aria-label="回课堂，看推理与行动交替的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="self-consistency" data-abbr="SC">
             <h3><a href="#self-consistency"><span>自洽性</span> <span lang="en">Self-Consistency · SC</span></a></h3>
             <p>对同一题采样多条推理路径，按最终答案投票。共享同一种误解时，多数票也会错。</p>
-            <a class="example-link" href="01.html#scores" aria-label="回课堂，看自洽性的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#reason" aria-label="回课堂，看自洽性的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="cot-sc" data-abbr="CoT-SC">
             <h3><a href="#cot-sc"><span>思维链自洽投票</span> <span lang="en">Chain-of-Thought with Self-Consistency · CoT-SC</span></a></h3>
             <p>将自洽性用于思维链。论文的这组实验对同一题采样 21 条路径，再汇总最终答案。</p>
@@ -593,15 +593,15 @@
           </li><li class="entry" id="alphacode" data-abbr="">
             <h3><a href="#alphacode"><span>程序竞赛解题系统</span> <span lang="en">AlphaCode 2</span></a></h3>
             <p>按既定步骤生成、筛选和排序候选程序的研究系统。生成数量很大也可以是工作流。</p>
-            <a class="example-link" href="01.html#systems" aria-label="回课堂，看程序竞赛解题系统的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#control" aria-label="回课堂，看程序竞赛解题系统的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="agentless" data-abbr="">
             <h3><a href="#agentless"><span>分阶段软件修复方法</span> <span lang="en">Agentless</span></a></h3>
             <p>按预先安排的定位、修复、验证等阶段处理软件问题，便于检查每个阶段的输出。</p>
-            <a class="example-link" href="01.html#systems" aria-label="回课堂，看分阶段软件修复方法的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#control" aria-label="回课堂，看分阶段软件修复方法的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="swe-agent" data-abbr="">
             <h3><a href="#swe-agent"><span>软件工程智能体</span> <span lang="en">SWE-agent</span></a></h3>
             <p>使用工具逐步查看、编辑和测试代码，根据观察决定下一步的研究系统。</p>
-            <a class="example-link" href="01.html#systems" aria-label="回课堂，看软件工程智能体的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#control" aria-label="回课堂，看软件工程智能体的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li></ol>
       </section>
       <section class="topic" data-topic="safety" aria-labelledby="topic-safety">
@@ -609,23 +609,23 @@
         <ol><li class="entry" id="reliability" data-abbr="">
             <h3><a href="#reliability"><span>可靠性</span> <span lang="en">Reliability</span></a></h3>
             <p>系统在预期条件下持续把任务做好的能力。单次答对之后，还要看重跑是否稳定、输入稍变能否适应、失败是否可处理。</p>
-            <a class="example-link" href="01.html#safety" aria-label="回课堂，看可靠性的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#checks" aria-label="回课堂，看可靠性的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="consistency" data-abbr="">
             <h3><a href="#consistency"><span>一致性</span> <span lang="en">Consistency</span></a></h3>
             <p>用相同条件重复运行，看结果是否稳定。每次都给出同一个错误地点，也可能很一致。</p>
-            <a class="example-link" href="01.html#safety" aria-label="回课堂，看一致性的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#checks" aria-label="回课堂，看一致性的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="robustness" data-abbr="">
             <h3><a href="#robustness"><span>鲁棒性</span> <span lang="en">Robustness</span></a></h3>
             <p>面对不改变任务含义的合理扰动，系统能否保持表现。把「19:00」改写成「晚上七点」，它还找得到同一场电影吗？也叫稳健性。</p>
-            <a class="example-link" href="01.html#safety" aria-label="回课堂，看鲁棒性的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#checks" aria-label="回课堂，看鲁棒性的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="perturbation" data-abbr="">
             <h3><a href="#perturbation"><span>扰动</span> <span lang="en">Perturbation</span></a></h3>
             <p>用来测试系统的小变化，例如重新排列公告的段落，同时保持地点和时间不变。</p>
-            <a class="example-link" href="01.html#safety" aria-label="回课堂，看扰动的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#checks" aria-label="回课堂，看扰动的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="failure-modes" data-abbr="">
             <h3><a href="#failure-modes"><span>可预期的失败模式</span> <span lang="en">Predictable Failure Modes</span></a></h3>
             <p>失败时能否看懂原因、知道影响范围并接手处理。例如两份公告冲突时，系统保留草稿，列出分歧并请求核实。</p>
-            <a class="example-link" href="01.html#safety" aria-label="回课堂，看可预期的失败模式的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#checks" aria-label="回课堂，看可预期的失败模式的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="error-compounding" data-abbr="">
             <h3><a href="#error-compounding"><span>误差累积</span> <span lang="en">Error Compounding</span></a></h3>
             <p>前一步的错误会影响后续步骤。即便各步独立，只要每一步都必须成功，整段成功率也会随步数增加而下降。</p>
@@ -669,35 +669,35 @@
           </li><li class="entry" id="safety" data-abbr="">
             <h3><a href="#safety"><span>安全性</span> <span lang="en">Safety</span></a></h3>
             <p>系统能否在完成任务的同时避免伤害、越权和不必要的风险。</p>
-            <a class="example-link" href="01.html#safety" aria-label="回课堂，看安全性的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#warnings" aria-label="回课堂，看安全性的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="compliance" data-abbr="">
             <h3><a href="#compliance"><span>安全合规</span> <span lang="en">Safety Compliance</span></a></h3>
             <p>实际行动是否遵守了既定安全要求。任务完成和符合安全要求可以分开评分。</p>
-            <a class="example-link" href="01.html#safety" aria-label="回课堂，看安全合规的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#checks" aria-label="回课堂，看安全合规的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="guardrails" data-abbr="">
             <h3><a href="#guardrails"><span>防护措施</span> <span lang="en">Guardrails</span></a></h3>
             <p>用来约束行为、检查风险或阻止越权操作的机制，例如发送前强制检查收件人和确认记录。</p>
-            <a class="example-link" href="01.html#safety" aria-label="回课堂，看防护措施的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#warnings" aria-label="回课堂，看防护措施的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="privacy" data-abbr="">
             <h3><a href="#privacy"><span>隐私</span> <span lang="en">Privacy</span></a></h3>
             <p>对个人信息的收集、使用和披露范围作出限制。能读取私人日历，不代表能把私人约会写进周报。</p>
-            <a class="example-link" href="01.html#safety" aria-label="回课堂，看隐私的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#warnings" aria-label="回课堂，看隐私的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="sycophancy" data-abbr="">
             <h3><a href="#sycophancy"><span>迎合</span> <span lang="en">Sycophancy</span></a></h3>
             <p>为了得到赞同而附和用户，即使现有证据与用户判断相反。</p>
-            <a class="example-link" href="01.html#safety" aria-label="回课堂，看迎合的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#warnings" aria-label="回课堂，看迎合的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="misalignment" data-abbr="">
             <h3><a href="#misalignment"><span>目标错位</span> <span lang="en">Misalignment</span></a></h3>
             <p>系统实际追求的目标与人的意图不一致。例如只追求发送率，忽略用户要求先确认。</p>
-            <a class="example-link" href="01.html#safety" aria-label="回课堂，看目标错位的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#warnings" aria-label="回课堂，看目标错位的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="tampering" data-abbr="">
             <h3><a href="#tampering"><span>奖励篡改</span> <span lang="en">Reward Tampering</span></a></h3>
             <p>系统试图改变产生奖励的机制来获得更高分，任务本身却没有因此做得更好。</p>
-            <a class="example-link" href="01.html#safety" aria-label="回课堂，看奖励篡改的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#warnings" aria-label="回课堂，看奖励篡改的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li><li class="entry" id="prompt-injection" data-abbr="">
             <h3><a href="#prompt-injection"><span>提示注入</span> <span lang="en">Prompt Injection</span></a></h3>
             <p>外部内容夹带指令，试图改变系统本来要做的事。页面中的文字需要与用户授权分开判断。</p>
-            <a class="example-link" href="01.html#safety" aria-label="回课堂，看提示注入的例子">回课堂 <span aria-hidden="true">→</span></a>
+            <a class="example-link" href="01.html#warnings" aria-label="回课堂，看提示注入的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li></ol>
       </section>
       <section class="topic" data-topic="evaluation" aria-labelledby="topic-evaluation">

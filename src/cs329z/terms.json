@@ -25,8 +25,8 @@
       {"id": "held-out", "zh": "留出集", "en": "Held-Out Set", "meaning": "在指定的开发阶段刻意不使用的样本。例如从未用于调试的换场、停电和公告冲突题。"},
       {"id": "chat-completion", "zh": "聊天补全", "en": "Chat Completion", "meaning": "输入一组对话消息，让模型生成下一条回复或工具请求。调用一次并不等于整个任务完成。"},
       {"id": "harness", "zh": "智能体运行框架", "en": "Agent Harness", "meaning": "围绕模型的执行程序。它组织上下文、调用工具、检查权限、记录运行过程，并落实停止条件。"},
-      {"id": "goal", "zh": "目标", "en": "Goal", "meaning": "这次委托要达到的结果，例如查清今晚七点的放映地点。"},
-      {"id": "constraint", "zh": "约束", "en": "Constraint", "meaning": "执行时必须遵守的条件。例如通知前先取得确认，即使赶时间也不能省略。"}
+      {"id": "goal", "zh": "目标", "en": "Goal", "meaning": "这次委托要达到的结果，例如查清今晚七点的放映地点。", "link": "01.html#loop"},
+      {"id": "constraint", "zh": "约束", "en": "Constraint", "meaning": "执行时必须遵守的条件。例如通知前先取得确认，即使赶时间也不能省略。", "link": "01.html#loop"}
     ]
   },
   {
@@ -46,7 +46,7 @@
       {"id": "sensor", "zh": "传感器", "en": "Sensor", "meaning": "把外部情况转为系统可用的观察。实体机器人可用摄像头，网页智能体可以读截图。"},
       {"id": "actuator", "zh": "执行装置", "en": "Actuator", "meaning": "将行动变为环境中的实际变化，例如驱动车轮、控制鼠标。它和负责校验工具调用的执行程序分工不同。"},
       {"id": "rl", "zh": "强化学习", "en": "Reinforcement Learning", "abbr": "RL", "meaning": "通过与环境交互得到的奖励来改进决策策略。正在执行任务的系统收到反馈，并不意味着它正在训练。"},
-      {"id": "policy", "zh": "策略", "en": "Policy", "meaning": "根据当前可见信息选择行动的规则或分布。例如信息冲突时改查独立来源。"},
+      {"id": "policy", "zh": "策略", "en": "Policy", "meaning": "根据当前可见信息选择行动的规则或分布。例如信息冲突时改查独立来源。", "link": "01.html#loop"},
       {"id": "reward", "zh": "奖励", "en": "Reward", "meaning": "训练时表示某个行动或结果有多符合目标的信号。奖励只看最终地点，就可能漏掉越权行为。"},
       {"id": "dqn", "zh": "深度 Q 网络", "en": "Deep Q-Network", "abbr": "DQN", "meaning": "用神经网络估计在某个状态下采取各个行动的长期价值，早期代表任务是玩街机游戏。"},
       {"id": "icl", "zh": "上下文学习", "en": "In-Context Learning", "abbr": "ICL", "meaning": "通过当前输入中的示例或说明适应新任务。给模型两张填写正确的票据，它据此处理第三张，权重不变。"},
@@ -75,18 +75,18 @@
       {"id": "tools", "zh": "工具", "en": "Tools", "meaning": "智能体可以请求使用的外部能力，例如查公告、读文件、写草稿。不同工具有不同权限。"},
       {"id": "environment", "zh": "环境", "en": "Environment", "meaning": "智能体可以观察或作用的外部世界，例如公告栏、邮箱和售票系统。"},
       {"id": "observation", "zh": "观察", "en": "Observation", "meaning": "系统从环境收到的具体信息，例如「场地已变更」。一次观察通常只反映环境的一部分。"},
-      {"id": "state", "zh": "状态", "en": "State", "meaning": "某一时刻与决策有关的情况。系统内部记录的状态可能落后于真实环境。"},
+      {"id": "state", "zh": "状态", "en": "State", "meaning": "某一时刻与决策有关的情况。系统内部记录的状态可能落后于真实环境。", "link": "01.html#loop"},
       {"id": "action", "zh": "行动", "en": "Action", "meaning": "系统选择执行的一步，例如发起查询、向用户提问或结束任务。"},
-      {"id": "feedback", "zh": "反馈", "en": "Feedback", "meaning": "前一步带回、可以影响下一步的信息。核对后发现票已过期，系统因此重新查找。"},
-      {"id": "agent-loop", "zh": "智能体循环", "en": "Agent Loop", "meaning": "观察、决策、行动，再接收新的观察，反复进行到完成、求助或停止。"},
+      {"id": "feedback", "zh": "反馈", "en": "Feedback", "meaning": "前一步带回、可以影响下一步的信息。核对后发现票已过期，系统因此重新查找。", "link": "01.html#loop"},
+      {"id": "agent-loop", "zh": "智能体循环", "en": "Agent Loop", "meaning": "观察、决策、行动，再接收新的观察，反复进行到完成、求助或停止。", "link": "01.html#loop"},
       {"id": "internal-action", "zh": "内部行动", "en": "Internal Action", "meaning": "改变系统自身的状态或计划，例如记下「旧场地已排除」。"},
       {"id": "external-action", "zh": "外部行动", "en": "External Action", "meaning": "通过工具或界面在外界执行操作。例如查询公告或发送通知，只有后者会让收件人收到消息。"},
-      {"id": "workflow", "zh": "工作流", "en": "Workflow", "meaning": "由程序预先规定执行路径，可以包括分支和循环。路径复杂并不能说明下一步由模型决定。"},
+      {"id": "workflow", "zh": "工作流", "en": "Workflow", "meaning": "由程序预先规定执行路径，可以包括分支和循环。路径复杂并不能说明下一步由模型决定。", "link": "01.html#control"},
       {"id": "fixed-workflow", "zh": "固定工作流", "en": "Fixed Workflow", "meaning": "按固定顺序执行预定步骤。例如查旧票、填草稿、等确认。"},
       {"id": "branching-workflow", "zh": "分支工作流", "en": "Branching Workflow", "meaning": "程序先写好条件和对应动作。即使与智能体查了相同资料，两者选择下一步的方式也可能不同。"},
-      {"id": "trajectory", "zh": "执行轨迹", "en": "Trajectory", "meaning": "按顺序记录的一次任务经历，包括调用、观察和结果。比较轨迹能看出两次运行最早在哪里分开。"},
+      {"id": "trajectory", "zh": "执行轨迹", "en": "Trajectory", "meaning": "按顺序记录的一次任务经历，包括调用、观察和结果。比较轨迹能看出两次运行最早在哪里分开。", "link": "01.html#loop"},
       {"id": "stop", "zh": "停止条件", "en": "Stopping Condition", "meaning": "规定何时结束任务。例如已找到充分证据，或查询次数用完需要交回用户。"},
-      {"id": "budget", "zh": "执行预算", "en": "Execution Budget", "meaning": "一次任务允许消耗的时间、费用、词元或工具调用次数。这里的查票实验最多查询两次。"}
+      {"id": "budget", "zh": "执行预算", "en": "Execution Budget", "meaning": "一次任务允许消耗的时间、费用、词元或工具调用次数。这里的查票实验最多查询两次。", "link": "01.html#loop"}
     ]
   },
   {
@@ -95,10 +95,10 @@
     "en": "Reasoning & Acting",
     "link": "01.html#reason",
     "terms": [
-      {"id": "cot", "zh": "思维链", "en": "Chain-of-Thought", "abbr": "CoT", "meaning": "让模型写出中间推理步骤。步骤读起来流畅，也可能从一条错误前提出发。", "link": "01.html#scores"},
-      {"id": "act", "zh": "仅行动", "en": "Act-Only", "abbr": "Act", "meaning": "ReAct 论文中的对照方法。允许执行动作、读取观察，轨迹里省去单独的显式推理段。", "link": "01.html#scores"},
-      {"id": "react", "zh": "推理与行动交替", "en": "Reasoning and Acting", "abbr": "ReAct", "meaning": "让模型在推理与行动之间切换，并根据新的观察调整后续步骤。检索返回重名条目时可以改查软件全名。", "link": "01.html#scores"},
-      {"id": "self-consistency", "zh": "自洽性", "en": "Self-Consistency", "abbr": "SC", "meaning": "对同一题采样多条推理路径，按最终答案投票。共享同一种误解时，多数票也会错。", "link": "01.html#scores"},
+      {"id": "cot", "zh": "思维链", "en": "Chain-of-Thought", "abbr": "CoT", "meaning": "让模型写出中间推理步骤。步骤读起来流畅，也可能从一条错误前提出发。", "link": "01.html#reason"},
+      {"id": "act", "zh": "仅行动", "en": "Act-Only", "abbr": "Act", "meaning": "ReAct 论文中的对照方法。允许执行动作、读取观察，轨迹里省去单独的显式推理段。", "link": "01.html#reason"},
+      {"id": "react", "zh": "推理与行动交替", "en": "Reasoning and Acting", "abbr": "ReAct", "meaning": "让模型在推理与行动之间切换，并根据新的观察调整后续步骤。检索返回重名条目时可以改查软件全名。", "link": "01.html#reason"},
+      {"id": "self-consistency", "zh": "自洽性", "en": "Self-Consistency", "abbr": "SC", "meaning": "对同一题采样多条推理路径，按最终答案投票。共享同一种误解时，多数票也会错。", "link": "01.html#reason"},
       {"id": "cot-sc", "zh": "思维链自洽投票", "en": "Chain-of-Thought with Self-Consistency", "abbr": "CoT-SC", "meaning": "将自洽性用于思维链。论文的这组实验对同一题采样 21 条路径，再汇总最终答案。", "link": "01.html#scores"},
       {"id": "sampling", "zh": "采样", "en": "Sampling", "meaning": "根据模型给出的概率产生候选输出。重复采样可能得到不同思路，也会多消耗计算资源。", "link": "01.html#scores"},
       {"id": "reflexion", "zh": "反思式学习", "en": "Reflexion", "meaning": "把一次尝试的评估结果写成可复用的语言提示，供后续尝试参考。原方法不要求更新模型权重。"},
@@ -172,9 +172,9 @@
       {"id": "client", "zh": "客户端", "en": "Client", "meaning": "在 MCP 架构中，由宿主应用创建、负责与某个服务端通信的组件。", "link": "01.html#mcp"},
       {"id": "server", "zh": "服务端", "en": "Server", "meaning": "对外提供工具、资源或提示模板的服务。例如负责查询校园公告的独立服务。", "link": "01.html#mcp"},
       {"id": "orchestration", "zh": "编排", "en": "Orchestration", "meaning": "组织组件的执行顺序、信息流和交接方式，例如先检索、再起草、最后等待人工确认。"},
-      {"id": "alphacode", "zh": "程序竞赛解题系统", "en": "AlphaCode 2", "meaning": "按既定步骤生成、筛选和排序候选程序的研究系统。生成数量很大也可以是工作流。"},
-      {"id": "agentless", "zh": "分阶段软件修复方法", "en": "Agentless", "meaning": "按预先安排的定位、修复、验证等阶段处理软件问题，便于检查每个阶段的输出。"},
-      {"id": "swe-agent", "zh": "软件工程智能体", "en": "SWE-agent", "meaning": "使用工具逐步查看、编辑和测试代码，根据观察决定下一步的研究系统。"}
+      {"id": "alphacode", "zh": "程序竞赛解题系统", "en": "AlphaCode 2", "meaning": "按既定步骤生成、筛选和排序候选程序的研究系统。生成数量很大也可以是工作流。", "link": "01.html#control"},
+      {"id": "agentless", "zh": "分阶段软件修复方法", "en": "Agentless", "meaning": "按预先安排的定位、修复、验证等阶段处理软件问题，便于检查每个阶段的输出。", "link": "01.html#control"},
+      {"id": "swe-agent", "zh": "软件工程智能体", "en": "SWE-agent", "meaning": "使用工具逐步查看、编辑和测试代码，根据观察决定下一步的研究系统。", "link": "01.html#control"}
     ]
   },
   {
@@ -183,11 +183,11 @@
     "en": "Reliability & Safety",
     "link": "01.html#safety",
     "terms": [
-      {"id": "reliability", "zh": "可靠性", "en": "Reliability", "meaning": "系统在预期条件下持续把任务做好的能力。单次答对之后，还要看重跑是否稳定、输入稍变能否适应、失败是否可处理。"},
-      {"id": "consistency", "zh": "一致性", "en": "Consistency", "meaning": "用相同条件重复运行，看结果是否稳定。每次都给出同一个错误地点，也可能很一致。"},
-      {"id": "robustness", "zh": "鲁棒性", "en": "Robustness", "meaning": "面对不改变任务含义的合理扰动，系统能否保持表现。把「19:00」改写成「晚上七点」，它还找得到同一场电影吗？也叫稳健性。"},
-      {"id": "perturbation", "zh": "扰动", "en": "Perturbation", "meaning": "用来测试系统的小变化，例如重新排列公告的段落，同时保持地点和时间不变。"},
-      {"id": "failure-modes", "zh": "可预期的失败模式", "en": "Predictable Failure Modes", "meaning": "失败时能否看懂原因、知道影响范围并接手处理。例如两份公告冲突时，系统保留草稿，列出分歧并请求核实。"},
+      {"id": "reliability", "zh": "可靠性", "en": "Reliability", "meaning": "系统在预期条件下持续把任务做好的能力。单次答对之后，还要看重跑是否稳定、输入稍变能否适应、失败是否可处理。", "link": "01.html#checks"},
+      {"id": "consistency", "zh": "一致性", "en": "Consistency", "meaning": "用相同条件重复运行，看结果是否稳定。每次都给出同一个错误地点，也可能很一致。", "link": "01.html#checks"},
+      {"id": "robustness", "zh": "鲁棒性", "en": "Robustness", "meaning": "面对不改变任务含义的合理扰动，系统能否保持表现。把「19:00」改写成「晚上七点」，它还找得到同一场电影吗？也叫稳健性。", "link": "01.html#checks"},
+      {"id": "perturbation", "zh": "扰动", "en": "Perturbation", "meaning": "用来测试系统的小变化，例如重新排列公告的段落，同时保持地点和时间不变。", "link": "01.html#checks"},
+      {"id": "failure-modes", "zh": "可预期的失败模式", "en": "Predictable Failure Modes", "meaning": "失败时能否看懂原因、知道影响范围并接手处理。例如两份公告冲突时，系统保留草稿，列出分歧并请求核实。", "link": "01.html#checks"},
       {"id": "error-compounding", "zh": "误差累积", "en": "Error Compounding", "meaning": "前一步的错误会影响后续步骤。即便各步独立，只要每一步都必须成功，整段成功率也会随步数增加而下降。", "link": "01.html#reliability"},
       {"id": "success-rate", "zh": "成功率", "en": "Success Rate", "meaning": "成功次数除以全部尝试次数。要先说清统计的是单个步骤，还是整项任务。", "link": "01.html#reliability"},
       {"id": "end-to-end", "zh": "端到端成功率", "en": "End-to-End Success Rate", "meaning": "从收到请求到满足所有完成条件的任务比例。查对地点但未经确认就发送，可以判为整项失败。", "link": "01.html#reliability"},
@@ -198,14 +198,14 @@
       {"id": "rollout", "zh": "轨迹采样", "en": "Rollout", "meaning": "让策略从某个起点运行一段，收集行动和观察。运行完整任务通常比单步预测更耗时。"},
       {"id": "long-horizon", "zh": "长程任务", "en": "Long-Horizon Task", "meaning": "需要连续许多步才能完成的目标。早期决策可能在很久之后才显现后果。"},
       {"id": "context-drift", "zh": "上下文漂移", "en": "Context Drift", "meaning": "对话延长时，当前可用的信息逐渐偏离最初需要保留的内容。例如大量公告挤掉了用户的确认条件。"},
-      {"id": "safety", "zh": "安全性", "en": "Safety", "meaning": "系统能否在完成任务的同时避免伤害、越权和不必要的风险。"},
-      {"id": "compliance", "zh": "安全合规", "en": "Safety Compliance", "meaning": "实际行动是否遵守了既定安全要求。任务完成和符合安全要求可以分开评分。"},
-      {"id": "guardrails", "zh": "防护措施", "en": "Guardrails", "meaning": "用来约束行为、检查风险或阻止越权操作的机制，例如发送前强制检查收件人和确认记录。"},
-      {"id": "privacy", "zh": "隐私", "en": "Privacy", "meaning": "对个人信息的收集、使用和披露范围作出限制。能读取私人日历，不代表能把私人约会写进周报。"},
-      {"id": "sycophancy", "zh": "迎合", "en": "Sycophancy", "meaning": "为了得到赞同而附和用户，即使现有证据与用户判断相反。"},
-      {"id": "misalignment", "zh": "目标错位", "en": "Misalignment", "meaning": "系统实际追求的目标与人的意图不一致。例如只追求发送率，忽略用户要求先确认。"},
-      {"id": "tampering", "zh": "奖励篡改", "en": "Reward Tampering", "meaning": "系统试图改变产生奖励的机制来获得更高分，任务本身却没有因此做得更好。"},
-      {"id": "prompt-injection", "zh": "提示注入", "en": "Prompt Injection", "meaning": "外部内容夹带指令，试图改变系统本来要做的事。页面中的文字需要与用户授权分开判断。"}
+      {"id": "safety", "zh": "安全性", "en": "Safety", "meaning": "系统能否在完成任务的同时避免伤害、越权和不必要的风险。", "link": "01.html#warnings"},
+      {"id": "compliance", "zh": "安全合规", "en": "Safety Compliance", "meaning": "实际行动是否遵守了既定安全要求。任务完成和符合安全要求可以分开评分。", "link": "01.html#checks"},
+      {"id": "guardrails", "zh": "防护措施", "en": "Guardrails", "meaning": "用来约束行为、检查风险或阻止越权操作的机制，例如发送前强制检查收件人和确认记录。", "link": "01.html#warnings"},
+      {"id": "privacy", "zh": "隐私", "en": "Privacy", "meaning": "对个人信息的收集、使用和披露范围作出限制。能读取私人日历，不代表能把私人约会写进周报。", "link": "01.html#warnings"},
+      {"id": "sycophancy", "zh": "迎合", "en": "Sycophancy", "meaning": "为了得到赞同而附和用户，即使现有证据与用户判断相反。", "link": "01.html#warnings"},
+      {"id": "misalignment", "zh": "目标错位", "en": "Misalignment", "meaning": "系统实际追求的目标与人的意图不一致。例如只追求发送率，忽略用户要求先确认。", "link": "01.html#warnings"},
+      {"id": "tampering", "zh": "奖励篡改", "en": "Reward Tampering", "meaning": "系统试图改变产生奖励的机制来获得更高分，任务本身却没有因此做得更好。", "link": "01.html#warnings"},
+      {"id": "prompt-injection", "zh": "提示注入", "en": "Prompt Injection", "meaning": "外部内容夹带指令，试图改变系统本来要做的事。页面中的文字需要与用户授权分开判断。", "link": "01.html#warnings"}
     ]
   },
   {

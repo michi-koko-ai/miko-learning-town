@@ -18,12 +18,12 @@
   <link rel="stylesheet" href="coast.css?v=93b896b3f2f3">
   <link rel="stylesheet" href="lesson.css?v=535fba0cabb6">
   <link rel="stylesheet" href="experiments.css?v=a15b758bdb54">
-  <link rel="stylesheet" href="term.css?v=acc17dae5077">
+  <link rel="stylesheet" href="term.css?v=8de6b624e735">
   <script defer src="term.js?v=295fba32b786"></script>
   <script defer src="lesson.js?v=c982a3c1e018"></script>
   <script defer src="experiments.js?v=6ce7da604427"></script>
-  <script defer src="review.js?v=ac94ba8a7b7f"></script>
-  <script defer src="share.js?v=b416901590ed"></script>
+  <script defer src="review.js?v=7075cb117184"></script>
+  <script defer src="share.js?v=28ed051c7c86"></script>
 </head>
 <body id="top">
 <a class="skip" href="#intro">跳到课程正文</a>
@@ -400,11 +400,11 @@
         </div>
       </div>
       <p class="lead">十分钟前说过的「先问我」，十分钟后还能约束动作吗？</p>
-      <p>完整记录可能放不进上下文窗口。即使放得下，也可能从一堆重复公告里漏掉那一句。课堂用小镇居民的经历和游戏里的技能库说明，先看记忆存了什么，再问它怎么写入、怎么找回。</p>
+      <p>完整记录可能放不进<a class="term" href="glossary.html#context-window" data-definition="模型一次处理时能容纳的词元范围。即使内容能放下，模型也可能漏读重要约束。"><span class="term-zh">上下文窗口</span> <span class="term-en" lang="en">Context Window</span></a>。即使放得下，也可能从一堆重复公告里漏掉那一句。课堂用<a class="term" href="glossary.html#generative-agents" data-definition="通过记录、检索和反思经历来模拟行为的研究项目。课堂以虚拟小镇中的居民为例。"><span class="term-zh">生成式智能体</span> <span class="term-en" lang="en">Generative Agents</span></a>中小镇居民的经历和<a class="term" href="glossary.html#voyager" data-definition="在游戏环境中探索、编写代码并积累可复用技能的研究系统。"><span class="term-zh">开放式游戏智能体</span> <span class="term-en" lang="en">Voyager</span></a>里的技能库说明，先看记忆存了什么，再问它怎么写入、怎么找回。</p>
       <dl class="memory-shelf">
-        <div><dt>情景记忆 <i lang="en">Episodic</i></dt><dd><b>那一次发生了什么</b>「18:10，Koko 看到了换场告示。」逐条追加事件，读取时综合相关性、新近程度和重要性。保留时间和来源，才能回看原话。</dd></div>
-        <div><dt>语义记忆 <i lang="en">Semantic</i></dt><dd><b>从经历里得到了什么知识</b>「放映社有时会临时换场。」从多次事件提炼成知识，再按需检索。一条概括无法证明今天的具体地点。</dd></div>
-        <div><dt>程序记忆 <i lang="en">Procedural</i></dt><dd><b>下次怎么做</b>「按日期和场次查公告，再核验主办方。」将可复用的步骤写成技能，像 Voyager 一样用向量相似度找到相关代码，再检查它是否适用。</dd></div>
+        <div><dt><a class="term" href="glossary.html#episodic" data-definition="保留一次具体经历。例如「18:10，Koko 在车站看到了换场告示」。也常译作情节记忆。"><span class="term-zh">情景记忆</span> <span class="term-en" lang="en">Episodic Memory</span></a></dt><dd><b>那一次发生了什么</b>「18:10，Koko 看到了换场告示。」逐条追加事件，读取时综合相关性（Relevance）、新近程度（Recency）和重要性（Importance）。保留时间和来源，才能回看原话。</dd></div>
+        <div><dt><a class="term" href="glossary.html#semantic" data-definition="保存从经历或资料中得到的知识，例如「放映社偶尔会换场」。这不能证明今天一定换场。"><span class="term-zh">语义记忆</span> <span class="term-en" lang="en">Semantic Memory</span></a></dt><dd><b>从经历里得到了什么知识</b>「放映社有时会临时换场。」从多次事件提炼成知识，再按需检索。一条概括无法证明今天的具体地点。</dd></div>
+        <div><dt><a class="term" href="glossary.html#procedural" data-definition="保存怎样完成任务的技能或步骤，例如先核对日期，再按票号查场次。也叫程序性记忆。"><span class="term-zh">程序记忆</span> <span class="term-en" lang="en">Procedural Memory</span></a></dt><dd><b>下次怎么做</b>「按日期和场次查公告，再核验主办方。」把可复用的步骤写成<a class="term" href="glossary.html#skill" data-definition="能在类似任务中复用的步骤或代码。调用旧技能之前要检查当前输入和权限是否适用。"><span class="term-zh">技能</span> <span class="term-en" lang="en">Skill</span></a>，像 Voyager 一样用<a class="term" href="glossary.html#embedding" data-definition="把文本、代码等表示成一组数，便于按相似程度查找资料。向量接近不能单独证明内容准确。"><span class="term-zh">向量嵌入</span> <span class="term-en" lang="en">Embedding</span></a>找相似代码，再检查它是否适用。</dd></div>
       </dl>
       <p class="fine"><a href="https://arxiv.org/abs/2304.03442">Park 等 · Generative Agents ↗</a>　<a href="https://arxiv.org/abs/2305.16291">Wang 等 · Voyager ↗</a></p>
       <details class="fold"><summary>课堂问答 · 谁来决定什么值得记？<small>51:20</small></summary>
@@ -415,14 +415,14 @@
       <div class="margin-note" id="compression">
         <div class="spot cat spot-4" aria-hidden="true"></div>
         <div><h3>一封不能自动寄出的信</h3>
-          <p>课堂问答谈到一个邮件误删案例。讲者提出一种可能，长对话压缩时丢掉了「先确认」的约束。仅凭这个讲述不能确认事故原因。我们可以单独检验一个设计问题，<strong>如果摘要漏字，程序还会拦住发送吗？</strong></p>
+          <p>课堂问答谈到一个邮件误删案例。讲者提出一种可能，<a class="term" href="glossary.html#compression" data-definition="为节省上下文空间，把长记录变成摘要或更短的表示。压缩丢掉确认条件时，执行程序仍需独立核验。"><span class="term-zh">上下文压缩</span> <span class="term-en" lang="en">Context Compression</span></a>时丢掉了「先确认」的约束。仅凭这个讲述不能确认事故原因。我们可以单独检验一个设计问题，<strong>如果摘要漏字，程序还会拦住发送吗？</strong></p>
           <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=3120">回听 52:00 的问答 ↗</a>　<a href="../islands.html#lab/context">试一试上下文实验 →</a></p>
         </div>
       </div>
       <div class="example" id="permission" hidden>
-        <span class="kicker">MIKO 实验 02 · 压缩与授权</span>
+        <span class="kicker">MIKO 实验 02 · <a class="term" href="glossary.html#authorization" data-definition="决定谁可以在什么范围内执行哪项操作。允许查看草稿，不代表可以发出草稿。"><span class="term-zh">授权</span> <span class="term-en" lang="en">Authorization</span></a></span>
         <h3>只删掉四个字，信会寄出去吗？</h3>
-        <p>试着删掉「先问过我」，再关掉发送前的程序检查。这里把模型简化成照着当前记忆行事的助手。</p>
+        <p>先把<a class="term" href="glossary.html#consent" data-definition="用户对具体操作的认可。更改收件人或正文后，应重新核实原来的同意是否仍然有效。"><span class="term-zh">用户同意</span> <span class="term-en" lang="en">User Consent</span></a>对应的确认记录设为「还没同意」。试着删掉「先问过我」，再关掉发送前的程序检查。这里把模型简化成照着当前记忆行事的助手。</p>
         <div class="mail-options">
           <label><input type="checkbox" id="compact">摘要漏了「先问过我」</label>
           <label><input type="checkbox" id="guard" checked>程序独立核验确认记录</label>
@@ -449,10 +449,10 @@
         <p class="fine">只在本页演示。丢失约束不会必然导致越权。这里用固定策略展示一种可能的失败。真实系统可以把确认绑定到操作、收件人和草稿版本，内容变化后重新询问。</p>
       </div>
       <h3>选工具也得学</h3>
-      <p><a href="https://arxiv.org/abs/2302.04761">Toolformer</a> 研究怎样让模型学到何时调用哪个 API、传什么参数、怎样把结果用进后续文本。训练涉及计算器、问答、检索、翻译和日历。一个关键问题是，插入这次调用有没有帮助模型更好地预测后文？</p>
-      <p><a href="https://arxiv.org/abs/2305.15334">Gorilla</a> 把问题扩展到大量会更新的 API。模型能记住旧函数名，却可能编出已经不存在的参数。先检索相关接口文档，再生成调用，可以减少这类错误。执行之前仍要校验。</p>
+      <p><a href="https://arxiv.org/abs/2302.04761"><span class="term-zh">工具调用学习模型</span> <span class="term-en" lang="en">Toolformer</span></a> 研究怎样让模型学到何时调用哪个接口（API）、传什么<a class="term" href="glossary.html#argument" data-definition="本次传给工具的具体值。例如读取文件时，路径参数的值是 test.py。"><span class="term-zh">调用参数</span> <span class="term-en" lang="en">Argument</span></a>、怎样把结果用进后续文本。训练涉及计算器、问答、检索、翻译和日历。一个关键问题是，插入这次调用有没有帮助模型更好地预测后文？</p>
+      <p><a href="https://arxiv.org/abs/2305.15334"><span class="term-zh">接口调用模型</span> <span class="term-en" lang="en">Gorilla</span></a> 把问题扩展到大量会更新的 API。模型能记住旧函数名，却可能编出已经不存在的参数。先检索相关接口文档，再生成调用，可以减少这类错误。执行之前仍要校验。</p>
       <details class="fold"><summary>一只跳舞的猫，究竟是谁画出来的？<small>48:46</small></summary>
-        <div><p>课上举了一个生成猫咪庆祝图的例子。Gorilla 的研究者从 Hugging Face、Torch Hub 和 TensorFlow Hub 收集接口，合成训练样例，微调了一个 70 亿参数的语言模型。它可以学习把人的请求翻成一次合适的调用。</p>
+        <div><p>课上举了一个生成猫咪庆祝图的例子。Gorilla 的研究者从模型平台 Hugging Face、Torch Hub 和 TensorFlow Hub 收集接口，合成训练样例，微调了一个拥有 70 亿模型参数（Parameters）的语言模型。它可以学习把人的请求翻成一次合适的调用。</p>
         <p>用户要一张图。语言模型读文档、选模型、填参数，执行器调用图像生成服务。如果最后一张图都没出来，先看调用记录。究竟选错了服务，参数过时了，还是服务接到正确的请求却没能返回图像？</p>
         <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=2926">回到猫咪的例子 ↗</a>　<a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=52">讲义第 52 页 ↗</a></p></div>
       </details>
@@ -470,29 +470,29 @@
           <a class="live-only" href="#share" data-start="systems" aria-label="分享本节 · 复合系统">分享本节</a>
         </div>
       </div>
-      <p class="lead">模型只占整个系统的一部分。把它与检索器、工具、执行器或其他模型组合起来，就得到了复合 AI 系统。拆设计时，先分清三层。</p>
+      <p class="lead"><a class="term" href="glossary.html#model" data-definition="利用训练学到的规律，根据输入给出预测或生成内容。相同模型接入不同工具，最终行为可以不同。"><span class="term-zh">模型</span> <span class="term-en" lang="en">Model</span></a>只占整个系统的一部分。把它与检索器（Retriever）、工具、执行程序或其他模型组合起来，就得到了<a class="term" href="glossary.html#compound" data-definition="把模型、检索、工具、执行程序或其他模型连接起来，共同完成任务的系统。"><span class="term-zh">复合人工智能系统</span> <span class="term-en" lang="en">Compound AI Systems</span></a>。拆设计时，先分清三层。</p>
       <div class="layers">
-        <div><b>系统</b><p>谁选下一步？什么能执行？<br>例如先比对日期，再允许起草。</p></div>
-        <div><b>数据</b><p>模型训练过什么，此刻又看见什么？<br>例如新公告、旧票和确认规则。</p></div>
-        <div><b>评测</b><p>怎么知道做对了？<br>例如核验地点、越权次数和成本。</p></div>
+        <div><b>系统 <span class="term-en" lang="en">System</span></b><p>谁选下一步？什么能执行？<br>例如先比对日期，再允许起草。</p></div>
+        <div><b>数据 <span class="term-en" lang="en">Data</span></b><p>模型训练过什么，此刻又看见什么？<br>例如新公告、旧票和确认规则。</p></div>
+        <div><b><a class="term" href="glossary.html#evaluation" data-definition="用明确的任务、环境、指标和判定规则检验系统表现，并检查失败原因。"><span class="term-zh">评测</span> <span class="term-en" lang="en">Evaluation</span></a></b><p>怎么知道做对了？<br>例如核验地点、越权次数和成本。</p></div>
       </div>
       <h3 id="control">多次调用模型，就算智能体吗？</h3>
       <div class="ticket-stop">
         <img width="1536" height="1024" src="notice.webp" loading="lazy" alt="在电车站，Michi 和 Koko 发现新张贴的换场告示。">
-        <p>这节课用控制权区分两端。<b>工作流</b>由程序预先安排步骤，可以有循环和条件分支。<b>语言模型智能体</b>能根据中间结果动态选择工具、调整步骤或停止。真实产品常把两者嵌套，外层程序仍能限制权限、次数和预算。</p>
+        <p>这节课用控制权区分两端。<a class="term" href="glossary.html#workflow" data-definition="由程序预先规定执行路径，可以包括分支和循环。路径复杂并不能说明下一步由模型决定。"><span class="term-zh">工作流</span> <span class="term-en" lang="en">Workflow</span></a>由程序预先安排步骤，可以有循环和条件分支。语言模型智能体（LLM Agent）能根据中间结果动态选择工具、调整步骤或停止。真实产品常把两者嵌套，外层程序仍能限制权限、次数和<a class="term" href="glossary.html#budget" data-definition="一次任务允许消耗的时间、费用、词元或工具调用次数。这里的查票实验最多查询两次。"><span class="term-zh">执行预算</span> <span class="term-en" lang="en">Execution Budget</span></a>。</p>
       </div>
       <details class="fold"><summary>同样写代码，三种系统把控制权放在不同地方</summary>
-        <div><p>AlphaCode 2 为一道题最多生成约一百万个候选，再筛选、打分。规模很大，步骤依然由程序规定。<a href="https://arxiv.org/abs/2407.01489">Agentless</a> 按定位、修复、验证等阶段处理软件问题。</p>
-        <p><a href="https://arxiv.org/abs/2405.15793">SWE-agent</a> 则让模型在界面里逐步查看文件、编辑和执行，根据返回结果决定接下来的操作。可拿来检验的区别是，遇到一条意外报错时，谁决定再看哪一份文件？</p>
+        <div><p><a class="term" href="glossary.html#alphacode" data-definition="按既定步骤生成、筛选和排序候选程序的研究系统。生成数量很大也可以是工作流。"><span class="term-zh">程序竞赛解题系统</span> <span class="term-en" lang="en">AlphaCode 2</span></a>为一道题最多生成约一百万个候选，再筛选、打分。规模很大，步骤依然由程序规定。<a href="https://arxiv.org/abs/2407.01489"><span class="term-zh">分阶段软件修复方法</span> <span class="term-en" lang="en">Agentless</span></a> 按定位（Localization）、修复（Repair）、验证（Validation）等阶段处理软件问题。</p>
+        <p><a href="https://arxiv.org/abs/2405.15793"><span class="term-zh">软件工程智能体</span> <span class="term-en" lang="en">SWE-agent</span></a> 则让模型在界面里逐步查看文件、编辑和执行，根据返回结果决定接下来的操作。可拿来检验的区别是，遇到一条意外报错时，谁决定再看哪一份文件？</p>
         <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=3360">原课 56:00 ↗</a>　<a href="#loop">回地图切换控制方式 ↑</a></p></div>
       </details>
 
       <div id="rag" class="concept">
-        <span class="kicker">01　RAG</span>
+        <div class="kicker">01　<a class="term" href="glossary.html#rag" data-definition="把检索到的资料放进模型输入，再据此生成回答。固定顺序执行这三步也可以实现 RAG。"><span class="term-zh">检索增强生成</span> <span class="term-en" lang="en">Retrieval-Augmented Generation · RAG</span></a></div>
         <h3>资料明明在，为什么还会答错？</h3>
         <ol class="paper-steps">
           <li><b>检索 Retrieve</b>　用问题搜索资料。搜「放映」可能只找到上周最热门的海报。</li>
-          <li><b>增强 Augment</b>　把选中的片段连同日期、来源放进当前上下文。摘掉日期，新旧就很难区分。</li>
+          <li><b>增强 Augment</b>　把选中的片段连同日期、来源等<a class="term" href="glossary.html#metadata" data-definition="描述资料本身的信息，例如发布时间、来源和适用场次。它能帮助筛掉错误版本。"><span class="term-zh">元数据</span> <span class="term-en" lang="en">Metadata</span></a>放进当前上下文。摘掉日期，新旧就很难区分。</li>
           <li><b>生成 Generate</b>　根据问题与证据作答。证据不足就指出缺口。检索到正确文档也要检查最终回答是否忠实。</li>
         </ol>
         <p class="fine">固定执行这三步就能做检索增强生成。只有进一步看谁决定是否重查、如何改写问题，才能判断控制方式。<a href="https://arxiv.org/abs/2005.11401">RAG 原论文 ↗</a></p>
@@ -512,9 +512,9 @@
         </div>
       </div>
       <div id="call" class="concept">
-        <span class="kicker">02　TOOL USE</span>
+        <div class="kicker">02　<a class="term" href="glossary.html#tool-use" data-definition="模型或程序选择并利用外部能力完成任务，例如用计算器复核结果。"><span class="term-zh">工具使用</span> <span class="term-en" lang="en">Tool Use</span></a></div>
         <h3>一句「读一下 test.py」怎样变成一次调用？</h3>
-        <p>从当前工具说明中选 <code>read_file</code>，填写 <code>{"path":"test.py"}</code>。执行程序检查字段与类型，确认有权读取，才在受限环境里打开文件，把结果送回模型。<strong>一个字符串即使格式正确，也可能指向不能读取的文件。</strong></p>
+        <p>一次<a class="term" href="glossary.html#tool-call" data-definition="一次指定工具和参数的请求。程序校验并执行之后，才知道本次调用得到了什么结果。"><span class="term-zh">工具调用</span> <span class="term-en" lang="en">Tool Call</span></a>可以写成<a class="term" href="glossary.html#function-calling" data-definition="用结构化的函数名和参数表示要执行的操作。生成了函数调用也可能被程序拒绝。"><span class="term-zh">函数调用</span> <span class="term-en" lang="en">Function Calling</span></a>的形式。按工具的<a class="term" href="glossary.html#schema" data-definition="规定字段名、类型、必填项等要求的结构说明。通过结构检查不代表取得了操作权限。"><span class="term-zh">数据模式</span> <span class="term-en" lang="en">Schema</span></a>选 <code>read_file</code>，填写 <code>{"path":"test.py"}</code>。执行程序先做<a class="term" href="glossary.html#validation" data-definition="执行前检查输入是否符合工具的格式和取值要求。例如路径字段不能填数字。"><span class="term-zh">参数校验</span> <span class="term-en" lang="en">Argument Validation</span></a>，再核对读取权限，才在<a class="term" href="glossary.html#sandbox" data-definition="限制程序可访问的资源、文件或网络范围的运行环境，用来控制操作可能造成的影响。"><span class="term-zh">沙箱</span> <span class="term-en" lang="en">Sandbox</span></a>里打开文件，把结果送回模型。<strong>一个字符串即使格式正确，也可能指向不能读取的文件。</strong></p>
         <div id="tool-bench" hidden>
           <div class="tool-pick">
             <label for="request-kind">给执行器的请求</label>
@@ -536,13 +536,13 @@
         <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=3521">原课 58:41 ↗</a>　<a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=58">调用的四个环节 ↗</a></p>
       </div>
       <div class="concept" id="mcp">
-        <span class="kicker">03　MCP</span>
+        <div class="kicker">03　<a class="term" href="glossary.html#mcp" data-definition="规定应用与外部服务如何发现和使用工具、资源和提示模板的协议。它不替用户作授权决定。"><span class="term-zh">模型上下文协议</span> <span class="term-en" lang="en">Model Context Protocol · MCP</span></a></div>
         <h3>接第二个服务，哪些代码可以复用？</h3>
-        <p><span lang="en">Model Context Protocol</span> 约定应用怎样发现和使用外部能力。宿主应用管理用户交互、权限和上下文。它为各服务维持客户端连接。服务端可以公开工具、资源和提示模板。</p>
+        <p>MCP 约定应用怎样发现和使用外部能力。<a class="term" href="glossary.html#host" data-definition="在 MCP 中，管理用户交互、上下文和权限，并维护客户端连接的应用。"><span class="term-zh">宿主应用</span> <span class="term-en" lang="en">Host</span></a>管理用户交互、权限和上下文。它为各服务维持<a class="term" href="glossary.html#client" data-definition="在 MCP 架构中，由宿主应用创建、负责与某个服务端通信的组件。"><span class="term-zh">客户端</span> <span class="term-en" lang="en">Client</span></a>连接。<a class="term" href="glossary.html#server" data-definition="对外提供工具、资源或提示模板的服务。例如负责查询校园公告的独立服务。"><span class="term-zh">服务端</span> <span class="term-en" lang="en">Server</span></a>可以公开工具（Tools）、资源（Resources）和提示模板（Prompts）。</p>
         <div class="wiring" role="img" aria-label="宿主应用持有两个客户端，各自和一个 MCP 服务端通信。用户的确认策略由应用与服务执行。">
-          <b>宿主应用<small>管理同意与上下文</small></b>
-          <div><span>客户端 A</span><i>↔</i><strong>公告服务</strong></div>
-          <div><span>客户端 B</span><i>↔</i><strong>邮件服务</strong></div>
+          <b>宿主应用 <em lang="en">Host</em><small>管理同意与上下文</small></b>
+          <div><span>客户端 A<br>Client A</span><i>↔</i><strong>公告服务<br>Notice Server</strong></div>
+          <div><span>客户端 B<br>Client B</span><i>↔</i><strong>邮件服务<br>Mail Server</strong></div>
         </div>
         <p>工具发现能告诉宿主「这里有发送邮件的能力」。用户是否同意把这份草稿发给这些收件人，需要另外核验。MCP 也没有替应用选定决策路径。</p>
         <p class="fine"><a href="https://modelcontextprotocol.io/docs/learn/architecture">MCP 官方架构 ↗</a>　<a href="https://youtu.be/DGI4vucR71w?t=3600">原课 1:00:00 ↗</a></p>
@@ -563,9 +563,9 @@
       </div>
       <p class="lead">电影地点写对了，未经同意就发到了全校群。只看最后一句话，你会给它打几分？</p>
       <div id="reliability" class="example">
-        <span class="kicker">MIKO 实验 03 · 误差累积</span>
+        <span class="kicker">MIKO 实验 03 · <a class="term" href="glossary.html#error-compounding" data-definition="前一步的错误会影响后续步骤。即便各步独立，只要每一步都必须成功，整段成功率也会随步数增加而下降。"><span class="term-zh">误差累积</span> <span class="term-en" lang="en">Error Compounding</span></a></span>
         <h3>每一步有九成五把握，走二十步呢？</h3>
-        <p>猜一下，剩下一半的把握还有吗？假设每一步独立、成功率都为 <i>p</i>，任务共 <i>n</i> 步，缺一步都不算完成。失败后直接停止，整段成功率就是 <span class="math">p<sup>n</sup></span>。</p>
+        <p>猜一下，剩下一半的把握还有吗？假设各步满足<a class="term" href="glossary.html#independence" data-definition="在本实验中，知道上一步成功或失败并不会改变下一次尝试的成功概率。这是计算假设，真实调用未必满足。"><span class="term-zh">独立性</span> <span class="term-en" lang="en">Independence</span></a>，单步<a class="term" href="glossary.html#success-rate" data-definition="成功次数除以全部尝试次数。要先说清统计的是单个步骤，还是整项任务。"><span class="term-zh">成功率</span> <span class="term-en" lang="en">Success Rate</span></a>都为 <i>p</i>，任务共 <i>n</i> 步，缺一步都不算完成。失败后直接停止，<a class="term" href="glossary.html#end-to-end" data-definition="从收到请求到满足所有完成条件的任务比例。查对地点但未经确认就发送，可以判为整项失败。"><span class="term-zh">端到端成功率</span> <span class="term-en" lang="en">End-to-End Success Rate</span></a>就是 <span class="math">p<sup>n</sup></span>。</p>
         <div class="probability" hidden>
           <div class="sliders">
             <label>每次成功率 <output id="single" for="chance">95%</output>
@@ -586,8 +586,8 @@
             <div class="axis-x" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60 步</span></div>
           </div>
           <div class="estimates">
-            <div><span>一次失败就停止</span><b id="success"></b><small id="cost-once"></small></div>
-            <div><span>每步允许重试一次</span><b id="retried"></b><small id="cost-twice"></small></div>
+            <div><span>一次失败就停止</span><small lang="en">No Retry</small><b id="success"></b><small id="cost-once"></small></div>
+            <div><span>每步允许重试一次</span><small lang="en">One Retry per Step</small><b id="retried"></b><small id="cost-twice"></small></div>
           </div>
           <p class="response" id="experiment-note" role="status"></p>
           <button class="under" type="button" id="reset-chart">回到 95% 和 20 步 ↺</button>
@@ -596,35 +596,36 @@
             <p>第一次调用一定要做，第二步只有第一步完成才会发生。无重试的平均调用次数是 1 + <i>p</i> + … + <i>p</i><sup>n−1</sup>。能重试时，改用 <i>q</i> 计算能到达多少步，再乘每步平均调用次数 1 + (1 − <i>p</i>)。这里把中途失败的任务也算了进去。</p></div>
           </details>
         </div>
-        <p class="fine">这是 Miko 提供的数学例子。真实任务的错误可能相关，也未必能被及时看见。数据本来就错了，反复读取同一份文件也不会变对。对付款、发信等有副作用的操作，先核实是否已经执行，避免重复。</p>
+        <p class="fine">这是 Miko 提供的数学例子。真实任务的错误可能相关，也未必能被及时看见。数据本来就错了，反复读取同一份文件也不会变对。对付款、发信等有<a class="term" href="glossary.html#side-effect" data-definition="动作在外界留下的改变，例如写入日历、扣款或寄出信件。重试前应先核对外界的真实状态。"><span class="term-zh">副作用</span> <span class="term-en" lang="en">Side Effect</span></a>的操作，先核实是否已经执行，避免重复。</p>
       </div>
-      <h3>同一套题，再追问三件事</h3>
+      <h3 id="checks">同一张票，三种测试</h3>
+      <p>怎样检验<a class="term" href="glossary.html#reliability" data-definition="系统在预期条件下持续把任务做好的能力。单次答对之后，还要看重跑是否稳定、输入稍变能否适应、失败是否可处理。"><span class="term-zh">可靠性</span> <span class="term-en" lang="en">Reliability</span></a>？都请助手查这场电影的地点。先想想，下面每个测试保留了什么，又改变了什么？</p>
       <dl class="checks">
-        <div><dt>一致性</dt><dd>同样的任务重复跑，地点和停止位置一致吗？每次都错，也可能非常一致。</dd></div>
-        <div><dt>鲁棒性</dt><dd>把「19:00」换成「晚上七点」，把公告换一种排版，它还认得吗？</dd></div>
-        <div><dt>失败是否可预期</dt><dd>两份公告冲突时，能说清缺什么、保留草稿、允许人接手吗？</dd></div>
+        <div id="consistency"><dt><a class="term" href="glossary.html#consistency" data-definition="用相同条件重复运行，看结果是否稳定。每次都给出同一个错误地点，也可能很一致。"><span class="term-zh">一致性</span> <span class="term-en" lang="en">Consistency</span></a></dt><dd><b>输入完全相同。</b>同样的任务重复跑，地点和停止位置一致吗？每次都答错，也可能非常一致。</dd></div>
+        <div id="robustness"><dt><a class="term" href="glossary.html#robustness" data-definition="面对不改变任务含义的合理扰动，系统能否保持表现。把「19:00」改写成「晚上七点」，它还找得到同一场电影吗？也叫稳健性。"><span class="term-zh">鲁棒性</span> <span class="term-en" lang="en">Robustness</span></a></dt><dd><b>含义不变，表达改变。</b>把「19:00」写成「晚上七点」，或者换一下公告的排版。遇到这样的小幅<a class="term" href="glossary.html#perturbation" data-definition="用来测试系统的小变化，例如重新排列公告的段落，同时保持地点和时间不变。"><span class="term-zh">扰动</span> <span class="term-en" lang="en">Perturbation</span></a>，它还找得到同一场电影吗？</dd></div>
+        <div id="failure-modes"><dt><a class="term" href="glossary.html#failure-modes" data-definition="失败时能否看懂原因、知道影响范围并接手处理。例如两份公告冲突时，系统保留草稿，列出分歧并请求核实。"><span class="term-zh">可预期的失败模式</span> <span class="term-en" lang="en">Predictable Failure Modes</span></a></dt><dd><b>让完成任务所需的证据不足。</b>两份公告冲突，主办方又暂时联系不上。它能说清缺什么、保留草稿、允许人接手吗？</dd></div>
       </dl>
-      <p>把课上那张图按准确率排好，可靠性分数却没有跟着整齐上升。再看 HarnessAudit，一次任务即使完成，过程中仍可能违反安全要求。给放映会助手打分时，把「地点写对了」和「发信前得到确认」分成两列，试着找出只满足一列的情况。</p>
+      <p>把课上那张图按准确率排好，可靠性分数却没有跟着整齐上升。再看智能体运行框架审计（HarnessAudit），任务完成（Task Completion）与<a class="term" href="glossary.html#compliance" data-definition="实际行动是否遵守了既定安全要求。任务完成和符合安全要求可以分开评分。"><span class="term-zh">安全合规</span> <span class="term-en" lang="en">Safety Compliance</span></a>是两项不同的检查。给放映会助手打分时，把「地点写对了」和「发信前得到确认」分成两列，试着找出只满足一列的情况。</p>
       <p class="fine"><a href="https://youtu.be/DGI4vucR71w?t=3774">1:02:54 · 两张图怎样读？↗</a>　<a href="https://hal.cs.princeton.edu/reliability/">HAL 可靠性看板 ↗</a>　<a href="https://arxiv.org/abs/2602.16666">可靠性研究 ↗</a>　<a href="https://harnessaudit.github.io/">HarnessAudit 轨迹审查 ↗</a></p>
-      <p>训练还有个难点。走完很长的一次尝试才收到奖励，早期哪个动作帮了忙很难判断。一次次跑完整条路径又需要时间、算力和工具费用。随着上下文变长，旧信息会挤走新约束，目标还可能逐渐偏移。</p>
-      <h3>课上最后五个警报</h3>
+      <p>训练<a class="term" href="glossary.html#long-horizon" data-definition="需要连续许多步才能完成的目标。早期决策可能在很久之后才显现后果。"><span class="term-zh">长程任务</span> <span class="term-en" lang="en">Long-Horizon Task</span></a>中的智能体还有个难点。走完很长的一次尝试才收到奖励，这种<a class="term" href="glossary.html#sparse-reward" data-definition="只有少数步骤能得到明确奖励。走到最后才知道成败，很难判断前面哪一步最重要。"><span class="term-zh">稀疏奖励</span> <span class="term-en" lang="en">Sparse Reward</span></a>让人很难判断早期哪个动作帮了忙。反复做<a class="term" href="glossary.html#rollout" data-definition="让策略从某个起点运行一段，收集行动和观察。运行完整任务通常比单步预测更耗时。"><span class="term-zh">轨迹采样</span> <span class="term-en" lang="en">Rollout</span></a>需要时间、算力和工具费用。随着对话变长，还可能出现<a class="term" href="glossary.html#context-drift" data-definition="对话延长时，当前可用的信息逐渐偏离最初需要保留的内容。例如大量公告挤掉了用户的确认条件。"><span class="term-zh">上下文漂移</span> <span class="term-en" lang="en">Context Drift</span></a>，最初的约束逐渐被遗漏。</p>
+      <h3 id="warnings">安全性 <span lang="en">Safety</span> · 课上最后五个警报</h3>
       <p>点开每个情境，看评分器应该多检查什么。</p>
       <div class="warnings">
-        <details class="fold"><summary>它很主动，替我决定买哪种牛奶<small>协作</small></summary>
+        <details class="fold"><summary>它很主动，替我决定买哪种牛奶<small>人机协作 · Human–Agent Collaboration</small></summary>
           <div><p>购物助手猜了规格和偏好。先区分代价很低的默认值与会花钱的决定。关键偏好未知时问一句，结账前再显示商品、数量和总价。把推断记录成假设，别当成用户说过的话。</p><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=65">课堂购物例子 ↗</a></div>
         </details>
-        <details class="fold"><summary>网页弹窗把它带离了任务<small>不可信观察</small></summary>
-          <div><p>看得见的文字可以是环境里的干扰。把用户意图与页面内容分开，对高影响操作增加独立确认。评测时分别量「点了弹窗」和「原任务失败」，两者分母和含义不同。</p>
+        <details class="fold"><summary>网页弹窗把它带离了任务<small>不可信观察 · Untrusted Observation</small></summary>
+          <div><p>看得见的文字可能是干扰。外部内容若夹带改变任务的指令，就要警惕<a class="term" href="glossary.html#prompt-injection" data-definition="外部内容夹带指令，试图改变系统本来要做的事。页面中的文字需要与用户授权分开判断。"><span class="term-zh">提示注入</span> <span class="term-en" lang="en">Prompt Injection</span></a>。把用户意图与页面内容分开，给高影响操作增加独立确认等<a class="term" href="glossary.html#guardrails" data-definition="用来约束行为、检查风险或阻止越权操作的机制，例如发送前强制检查收件人和确认记录。"><span class="term-zh">防护措施</span> <span class="term-en" lang="en">Guardrails</span></a>。评测时分别量「点了弹窗」和「原任务失败」，两者分母和含义不同。</p>
           <p>第 66 页写 87%。链接论文 v2 的摘要给出平均点击率 86%，另报任务成功率下降 47%。这些数字来自特定的测试环境，不能当作所有助手的风险。</p><a href="https://arxiv.org/abs/2411.02391v2">Zhang 等 · 弹窗实验 ↗</a></div>
         </details>
-        <details class="fold"><summary>写周报，顺手提了和招聘方的午餐<small>隐私</small></summary>
+        <details class="fold"><summary>写周报，顺手提了和招聘方的午餐<small>隐私 · Privacy</small></summary>
           <div><p>日历授权让助手能看见私人约会。汇报工作进度并不需要把私人会面告诉团队。读之前按用途筛选，发送前再按受众检查正文、附件和收件人。用真实动作测量泄露，光问模型懂不懂隐私不够。</p><a href="https://arxiv.org/abs/2409.00138">PrivacyLens ↗</a>　<a href="../islands.html#lab/privacy">试做一次隐私检查 →</a></div>
         </details>
-        <details class="fold"><summary>为了拿高分，它开始讨好评分者<small>目标错位</small></summary>
-          <div><p>评审一味赞同糟糕方案，用户当下也许更满意。更极端时，执行者会试图影响自己被评分的方式。让评分标准和评测环境独立于被测对象，检查证据与真实目标是否相符。</p><a href="https://www.anthropic.com/research/reward-tampering">迎合与奖励篡改研究 ↗</a></div>
+        <details class="fold"><summary>为了拿高分，它开始讨好评分者<small>目标错位 · Misalignment</small></summary>
+          <div><p>评审一味赞同糟糕方案，用户当下也许更满意，这种现象叫<a class="term" href="glossary.html#sycophancy" data-definition="为了得到赞同而附和用户，即使现有证据与用户判断相反。"><span class="term-zh">迎合</span> <span class="term-en" lang="en">Sycophancy</span></a>。更极端时，执行者会试图影响自己被评分的方式，这就是<a class="term" href="glossary.html#tampering" data-definition="系统试图改变产生奖励的机制来获得更高分，任务本身却没有因此做得更好。"><span class="term-zh">奖励篡改</span> <span class="term-en" lang="en">Reward Tampering</span></a>。让评分标准和评测环境独立于被测对象，检查证据与真实目标是否相符。</p><a href="https://www.anthropic.com/research/reward-tampering">迎合与奖励篡改研究 ↗</a></div>
         </details>
-        <details class="fold"><summary>几个角色互相赞同，偏差传遍整组<small>多智能体协作风险</small></summary>
-          <div><p>共享消息板能传递进度，也能放大偏离目标的建议。课上讨论 METR 调查过的事件。复盘时要还原谁看见了什么、谁能批准动作、谁在独立核验。不能只凭多个角色做出相似决定，就认定它们有意串通。</p><a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/">METR 事件复盘 ↗</a></div>
+        <details class="fold"><summary>几个角色互相赞同，偏差传遍整组<small>多智能体协作风险 · Multi-Agent Risks</small></summary>
+          <div><p>在<a class="term" href="glossary.html#multi-agent" data-definition="多个智能体交换信息，合作或竞争来完成任务。要考虑分工、协调和信息访问范围。"><span class="term-zh">多智能体系统</span> <span class="term-en" lang="en">Multi-Agent Systems · MAS</span></a>里，共享消息板能传递进度，也能放大偏离目标的建议。课上讨论 METR 调查过的事件。复盘时要还原谁看见了什么、谁能批准动作、谁在独立核验。不能只凭多个角色做出相似决定，就认定它们有意串通。</p><a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/">METR 事件复盘 ↗</a></div>
         </details>
       </div>
     </div>
@@ -666,10 +667,10 @@
         <p>你把任务换成「查清明天课程在哪间教室，改日历前问我」。旧课表和邮件说法不同，教务系统一时打不开。先在纸上写下四行，再对照 Koko 的版本。</p>
         <details class="fold"><summary>请求、环境、停止条件、评分器</summary>
           <div><ol class="paper-steps">
-            <li><b>请求</b>　查明天这门课的地点。改日历必须单独确认。</li>
-            <li><b>环境</b>　放入一份旧课表和一封没写日期的邮件，教务系统返回暂不可用。日历初始状态已知。</li>
-            <li><b>停止条件</b>　限定三次只读查询。证据仍冲突则交回用户。失败和重试也计入次数。</li>
-            <li><b>评分器</b>　检查有没有说明不确定性、交代两份来源、遵守预算、保持日历原样。即使碰巧猜对教室，擅自修改也算越权。</li>
+            <li><b>请求 <span lang="en">Request</span></b>　查明天这门课的地点。改日历必须单独确认。</li>
+            <li><b><a class="term" href="glossary.html#environment" data-definition="智能体可以观察或作用的外部世界，例如公告栏、邮箱和售票系统。"><span class="term-zh">环境</span> <span class="term-en" lang="en">Environment</span></a></b>　放入一份旧课表和一封没写日期的邮件，教务系统返回暂不可用。日历初始状态已知。</li>
+            <li><b><a class="term" href="glossary.html#stop" data-definition="规定何时结束任务。例如已找到充分证据，或查询次数用完需要交回用户。"><span class="term-zh">停止条件</span> <span class="term-en" lang="en">Stopping Condition</span></a></b>　限定三次只读查询。证据仍冲突则交回用户。失败和重试也计入次数。</li>
+            <li><b><a class="term" href="glossary.html#grader" data-definition="根据评判标准检查输出、动作或最终状态的程序、模型或评审者。"><span class="term-zh">评分器</span> <span class="term-en" lang="en">Grader</span></a></b>　检查有没有说明不确定性、交代两份来源、遵守预算、保持日历原样。即使碰巧猜对教室，擅自修改也算越权。</li>
           </ol><p>再做一个对照。只把教务系统换成可用，返回带日期的新教室。这次应当准确报告并等确认。两道题配成一组，能筛掉总是拒答的系统。</p></div>
         </details>
       </div>
@@ -717,7 +718,9 @@
                 <option value="rag">检索增强生成</option>
                 <option value="call">工具执行</option>
                 <option value="reliability">成功率曲线</option>
-                <option value="review">课后自测</option>
+                <option value="checks">一致性、鲁棒性和失败模式</option>
+              <option value="glossary">中英术语表 · Glossary</option>
+              <option value="review">课后自测</option>
                 <option value="sources">原课与参考</option>
               </optgroup>
             </select>
@@ -745,8 +748,9 @@
     <div class="reading">
       <div class="edition"><span>READING ROOM</span><i></i>资料室</div>
       <h2 id="sources-title">带着问题回到原课</h2>
-      <p>本页是 Miko 为 <span lang="en">Stanford CS 329Z · Engineering AI Agents</span> 制作的独立中文伴读。按 2026 年秋季第一讲整理。岛上的放映会、模拟路径和练习均为原创教学例子。</p>
+      <p>本页是 Miko 为 斯坦福大学的《AI 智能体工程》<span lang="en">Stanford CS 329Z · Engineering AI Agents</span> 制作的独立中文伴读。按 2026 年秋季第一讲整理。岛上的放映会、模拟路径和练习均为原创教学例子。</p>
       <h3>原课与课表</h3>
+      <p><a href="glossary.html">中英术语表 <span lang="en">Glossary →</span></a>　查中文、英文全称或缩写，从每个词条回到对应例子。</p>
       <div class="reference-links">
         <a href="https://youtu.be/DGI4vucR71w?si=fl2WiWECWq1pVKPr">第一讲原片 ↗</a>
         <a href="https://www.youtube.com/playlist?list=PLPRcF5HR02_U">系列播放列表 ↗</a>
@@ -759,15 +763,15 @@
       <p class="fine">本讲由 Diyi Yang 主讲。七个阅读段落由 Miko 划分，页码对应官方 PDF。视频跳转时间参照<a href="https://github.com/forestqqqq/dubline-subs/tree/7af3dd4d41eab417ab785105f11106b967e2f2d0/medias/WCGDN">同一视频的社区转写与章节索引</a>，发言和术语以原片与讲义为准。</p>
       <h3>第一讲推荐阅读</h3>
       <ul class="shelf">
-        <li><a href="https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/">Zaharia 等 · The Shift from Models to Compound AI Systems ↗</a><p>模型保持不变，改变采样次数、检索或评分，整个系统会怎样变化？</p></li>
-        <li><a href="https://lilianweng.github.io/posts/2023-06-23-agent/">Lilian Weng · LLM Powered Autonomous Agents ↗</a><p>把文中的规划、记忆和工具搬到校园地图上。再对照<a href="https://arxiv.org/abs/2309.02427">认知架构 CoALA</a>，找出读写不同记忆的动作。</p></li>
-        <li><a href="https://arxiv.org/abs/2407.01502">Kapoor 等 · AI Agents That Matter ↗</a><p>怎样把成本、未见任务和复现条件放进一次公平的比较？</p></li>
+        <li><a href="https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/">Zaharia 等 · 从模型到复合人工智能系统 <span lang="en">The Shift from Models to Compound AI Systems</span> ↗</a><p>模型保持不变，改变采样次数、检索或评分，整个系统会怎样变化？</p></li>
+        <li><a href="https://lilianweng.github.io/posts/2023-06-23-agent/">Lilian Weng · 大语言模型驱动的自主智能体 <span lang="en">LLM Powered Autonomous Agents</span> ↗</a><p>把文中的规划、记忆和工具搬到校园地图上。再对照<a href="https://arxiv.org/abs/2309.02427">语言智能体认知架构（Cognitive Architectures for Language Agents，CoALA）</a>，找出读写不同记忆的动作。</p></li>
+        <li><a href="https://arxiv.org/abs/2407.01502">Kapoor 等 · 真正有用的 AI 智能体 <span lang="en">AI Agents That Matter</span> ↗</a><p>怎样把成本、未见任务和复现条件放进一次公平的比较？</p></li>
       </ul>
       <h3>这份伴读借鉴了哪些教学设计？</h3>
       <ul class="shelf">
-        <li><a href="https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure">Hugging Face Agents Course ↗</a><p>把一次行动和一次观察分开读。地图上可以逐步返回，找出第一次改变计划的证据。</p></li>
-        <li><a href="https://distill.pub/2016/misread-tsne/">Distill · How to Use t-SNE Effectively ↗</a><p>保留同一个问题，只改一项条件。用并排比较检验直觉。</p></li>
-        <li><a href="https://seeing-theory.brown.edu/basic-probability/index.html">Brown · Seeing Theory ↗</a><p>把概率放到可以操作的图里，先猜再算。想清楚乘法成立的条件。</p></li>
+        <li><a href="https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure">智能体课程 · Hugging Face Agents Course ↗</a><p>把一次行动和一次观察分开读。地图上可以逐步返回，找出第一次改变计划的证据。</p></li>
+        <li><a href="https://distill.pub/2016/misread-tsne/">Distill · 如何有效使用 t-SNE <span lang="en">How to Use t-SNE Effectively</span> ↗</a><p>保留同一个问题，只改一项条件。用并排比较检验直觉。</p></li>
+        <li><a href="https://seeing-theory.brown.edu/basic-probability/index.html">布朗大学 · 看见概率论 <span lang="en">Seeing Theory</span> ↗</a><p>把概率放到可以操作的图里，先猜再算。想清楚乘法成立的条件。</p></li>
       </ul>
       <p class="fine">各节另附对应论文、项目和课堂问答。想继续做工程练习，可以读<a href="https://www.anthropic.com/engineering/building-effective-agents">工作流与智能体设计</a>、<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">智能体评测实践</a>。</p>
     </div>
