@@ -1,0 +1,194 @@
+[
+  {
+    "id": "jetty",
+    "label": "启航",
+    "title": "基础与工具",
+    "question": "把一个问题交给模型。它还需要知道什么，又能做什么？",
+    "lectures": [
+      {
+        "title": "什么是智能体系统？",
+        "en": "Introduction — What Are Agentic Systems?",
+        "date": "09.23",
+        "question": "同一条线索，谁来决定下一步？",
+        "video": "DGI4vucR71w",
+        "slides": true
+      },
+      {
+        "title": "给开发者的语言模型",
+        "en": "LLMs for Builders",
+        "date": "09.28",
+        "question": "生成下一个词时，模型能看见多远？",
+        "video": "Vr1NzH8bT44",
+        "slides": true
+      },
+      {
+        "title": "检索增强生成",
+        "en": "Retrieval-Augmented Generation (RAG)",
+        "date": "09.30",
+        "question": "资料库有正确答案，为什么还是没找到？",
+        "video": "psLc-46GqY0",
+        "slides": true
+      },
+      {
+        "title": "工具与函数调用",
+        "en": "Tool Use & Function Calling",
+        "date": "10.05",
+        "question": "一句请求怎样变成有类型的参数？",
+        "video": "s0S38lz6O7M",
+        "slides": true
+      }
+    ]
+  },
+  {
+    "id": "viaduct",
+    "label": "搭建",
+    "title": "架构与协作",
+    "question": "决定哪些步骤写进程序，哪些选择交给模型。",
+    "lectures": [
+      {
+        "title": "框架与编排",
+        "en": "Frameworks & Orchestration",
+        "date": "10.07",
+        "question": "自己写的循环，换成框架后由谁控制？",
+        "video": "q0Q-Hy8TTps",
+        "slides": true
+      },
+      {
+        "title": "设计模式与执行框架",
+        "en": "Agent Design Patterns & Scaffolds",
+        "date": "10.12",
+        "question": "什么时候把顺序写死，什么时候交给模型？",
+        "video": "JC_pLC5EX_w",
+        "slides": true
+      },
+      {
+        "title": "智能体的记忆架构",
+        "en": "Agent Memory Architectures",
+        "date": "10.14",
+        "question": "对话装不下了，该留下什么？",
+        "video": "qh5tP6PBZ6U",
+        "slides": true
+      },
+      {
+        "title": "多智能体系统",
+        "en": "Multi-Agent Systems",
+        "date": "10.19",
+        "question": "多一个助手，省下的时间够交接吗？",
+        "video": "TlX_ft_PQIM",
+        "slides": true
+      }
+    ]
+  },
+  {
+    "id": "library",
+    "label": "优化",
+    "title": "优化与数据",
+    "question": "从每次尝试中找出值得保留的经验。",
+    "lectures": [
+      {
+        "title": "优化智能体",
+        "en": "Optimization",
+        "date": "10.21",
+        "question": "改上下文、换示例，还是更新模型参数？",
+        "video": "e_m99aR7_3Q",
+        "slides": true
+      },
+      {
+        "title": "特邀课 · Terminal-Bench",
+        "en": "Guest Lecture: Terminal-Bench",
+        "date": "10.26",
+        "question": "终端里的真实任务，怎样才能反复测？",
+        "video": "7GW-9ug2nvw",
+        "slides": true
+      },
+      {
+        "title": "智能体需要什么数据？",
+        "en": "What Data Do Agents Need?",
+        "date": "10.28",
+        "question": "演示、操作记录和反馈各能教会它什么？",
+        "video": "HbgZFwWj4vY",
+        "slides": true
+      },
+      {
+        "title": "数据选择与质量",
+        "en": "Data Selection & Quality",
+        "date": "11.02",
+        "question": "怎样找出最有用的一小批样本？",
+        "video": "y2cwbmOy12U",
+        "slides": true
+      }
+    ]
+  },
+  {
+    "id": "dome",
+    "label": "评测",
+    "title": "评测与基准",
+    "question": "换一批任务，检查改动是否真的有用。",
+    "lectures": [
+      {
+        "title": "评测基础与基准设计",
+        "en": "Evaluation Fundamentals & Benchmark Design",
+        "date": "11.04",
+        "question": "谁来规定起点、停止条件和得分？",
+        "video": "_iVIugwpiUI",
+        "slides": true
+      },
+      {
+        "title": "炉边对谈 · 吴恩达",
+        "en": "Fireside Chat with Andrew Ng",
+        "date": "11.09",
+        "question": "带着一个自己的项目问题来听这场对话。",
+        "video": "aDHf1r6ZZRA",
+        "slides": false
+      },
+      {
+        "title": "模型评分与评测设施",
+        "en": "LLM-as-Judge & Evaluation Infrastructure",
+        "date": "11.11",
+        "question": "十次里做对一次，和十次都做对，相差多远？",
+        "video": "J61-q-mk9y0",
+        "slides": true
+      },
+      {
+        "title": "特邀课 · SWE-bench",
+        "en": "Guest Lecture: SWE-bench",
+        "date": "11.16",
+        "question": "用真实软件问题出考卷，怎样保持有效？",
+        "video": "heiGKFgvJvk",
+        "slides": false
+      }
+    ]
+  },
+  {
+    "id": "tower",
+    "label": "应用",
+    "title": "安全与应用",
+    "question": "走出实验室以前，先划清能做与该做的界线。",
+    "lectures": [
+      {
+        "title": "安全与防护",
+        "en": "Agent Safety & Guardrails",
+        "date": "11.18",
+        "question": "助手能读的资料，哪些可以写进发出的信？",
+        "video": "svGRZtwuUs4",
+        "slides": true
+      },
+      {
+        "title": "编程与软件智能体",
+        "en": "Coding & Software Agents",
+        "date": "11.30",
+        "question": "从定位文件到验证修复，哪一步最需要反馈？",
+        "video": "kx6314HoVPI",
+        "slides": true
+      },
+      {
+        "title": "主动式智能体",
+        "en": "Proactive Agents",
+        "date": "12.02",
+        "question": "如何判断该主动帮忙，还是等人开口？",
+        "video": "qGPH0rxoBwE",
+        "slides": true
+      }
+    ]
+  }
+]
