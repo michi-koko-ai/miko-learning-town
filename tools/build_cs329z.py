@@ -236,6 +236,23 @@ TOOLS_EN = {
     'eval': 'BFCL & τ-bench', 'safety': 'Safety & Approval',
 }
 
+# Lecture 5 chapter clocks follow the recording (YouTube chapters).
+FRAMEWORKS = [
+    ('pillars', '三支柱', '数据、系统、评估，缺一会怎样？', '02:50', ''),
+    ('dspy', 'DSPy 签名', '先签合同，再拼模块', '08:02', ''),
+    ('optimizer', '优化器', '小模型 55% 到 100%，改了什么？', '26:30', ''),
+    ('agent', '一行智能体', '把决定权交给模型', '35:48', ''),
+    ('langgraph', 'LangGraph', '把控制流画成状态机', '42:20', ''),
+    ('harness', '运行框架', '同一模型换外壳，成功率就变', '55:36', ''),
+    ('temporal', '编排与遥测', '失败了，自动重试还要看得见', '1:02:21', ''),
+    ('practices', '最佳实践', '先简单，用评估做决定', '1:07:47', ''),
+]
+FRAMEWORKS_EN = {
+    'pillars': 'Three Pillars', 'dspy': 'DSPy Signatures', 'optimizer': 'GEPA Optimizer',
+    'agent': 'ReAct & RLM', 'langgraph': 'LangGraph', 'harness': 'Agent Harnesses',
+    'temporal': 'Temporal & Telemetry', 'practices': 'Best Practices',
+}
+
 
 def lecture_outline(number, film, outline, labels, share=True):
     fields = {}
@@ -313,6 +330,8 @@ def build_cs329z():
             fields.update(lecture_outline(3, fields['FILM'], RAG, RAG_EN, share=False))
         if key == '04':
             fields.update(lecture_outline(4, fields['FILM'], TOOLS, TOOLS_EN, share=False))
+        if key == '05':
+            fields.update(lecture_outline(5, fields['FILM'], FRAMEWORKS, FRAMEWORKS_EN, share=False))
         if key == '02':
             fields.update(lecture_outline(2, fields['FILM'], BUILDERS, BUILDER_EN))
             replay = fields['REPLAY']

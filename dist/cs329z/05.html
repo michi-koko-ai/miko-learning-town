@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>框架与编排 · Frameworks &amp; Orchestration · Stanford CS 329Z 第五讲伴读 · Miko 学习群岛</title>
+  <meta name="description" content="跟着 Michi 和 Koko 走进工坊：同一封邮件变日历，DSPy、LangGraph、运行框架与 Temporal 四种做法。附第五讲时间点、讲义、代码和八道自测。">
+  <meta name="theme-color" content="#fffaf0">
+  <meta property="og:title" content="框架与编排 · Frameworks &amp; Orchestration · CS 329Z 第五讲">
+  <meta property="og:description" content="自己写的循环换成框架后，由谁控制？先看一图导览，再逐站拆签名、状态机、运行框架和持久化执行。">
+  <link rel="canonical" href="https://michi-koko-ai.github.io/miko-learning-town/cs329z/05.html">
+  <link rel="icon" href="campus.webp">
+  <link rel="stylesheet" href="coast.css?v=98e0014ac0c8">
+  <link rel="stylesheet" href="lesson.css?v=535fba0cabb6">
+  <link rel="stylesheet" href="experiments.css?v=a99583c789bf">
+  <link rel="stylesheet" href="term.css?v=1a6d616b5eb8">
+  <script defer src="term.js?v=fd7e1dff9d32"></script>
+  <script defer src="guide.js?v=db33bd6f635f"></script>
+  <script defer src="review.js?v=86bde6f9e281"></script>
+  <style>
+    .gm-wrap{max-width:100%;overflow:hidden}
+    .gm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin:18px 0 8px}
+    .gm-cell{display:block;min-width:0;background:#fffaf0;border:1px solid #d9d0ba;border-top:4px solid #096763;border-radius:12px;padding:14px 16px;text-decoration:none;color:#153f51}
+    .gm-cell:nth-child(even){border-top-color:#ae3f2a}
+    .gm-cell:hover,.gm-cell:focus-visible{border-color:#ae3f2a;background:#fffefa}
+    .gm-num{font-size:12px;letter-spacing:.14em;color:#ae3f2a;font-weight:700}
+    .gm-cell h3{margin:4px 0 2px;font-size:19px;line-height:1.35}
+    .gm-en{font-size:13px;color:#536872;font-family:Georgia,'Times New Roman',serif}
+    .gm-job{margin:8px 0;font-size:15px;line-height:1.65}
+    .gm-terms{font-size:13px;line-height:1.6;color:#096763;overflow-wrap:anywhere}
+    .gm-io{margin-top:10px;padding-top:9px;border-top:1px dashed #d9d0ba;font-size:13px;line-height:1.6;color:#536872;overflow-wrap:anywhere}
+    .gm-io b{color:#153f51}
+    .gm-demo{background:#fffaf0;border:1px solid #d9d0ba;border-radius:14px;padding:16px;margin:16px 0;max-width:100%}
+    .gm-steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+    .gm-dot{border:1px solid #88aba3;border-radius:999px;padding:3px 11px;font-size:13px;background:#fffefa;color:#153f51}
+    .gm-dot[aria-current="step"]{background:#096763;color:#fffaf0;border-color:#096763;font-weight:700}
+    .gm-pane{background:#153f51;color:#fffaf0;border-radius:10px;padding:14px 16px;overflow-x:auto;max-width:100%}
+    .gm-pane pre{margin:0;font:13px/1.65 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+    .gm-who{font-size:13px;letter-spacing:.08em;color:#ae3f2a;font-weight:700;margin-bottom:6px}
+    .gm-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+    .gm-controls button{border:1px solid #096763;border-radius:999px;padding:6px 18px;background:#fffefa;color:#096763;font-weight:650}
+    .gm-controls button:disabled{opacity:.4;cursor:default}
+    @media (max-width:560px){.gm-cell{padding:12px 14px}.gm-pane pre{font-size:12px}}
+  </style>
+</head>
+<body id="top">
+<a class="skip" href="#overview">跳到课程正文</a>
+<header class="mast">
+  <div class="frame bar">
+    <a class="identity" href="../island-cs329z.html"><img src="campus.webp" width="520" height="520" alt="">
+      斯坦福岛 <small>CS 329Z</small></a>
+    <div class="lecture-links">
+      <a href="../island-cs329z.html#lecture-05">课程表</a>
+      <a href="#sources">原课与参考</a>
+      <a href="#review" class="map-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 18-7-6 18-4-7-8-4Zm8 4L21 3"/></svg>复习自测</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="opening" aria-labelledby="lesson-title">
+    <img class="window" width="1536" height="1024" src="notice.webp" fetchpriority="high" alt="工坊门口，Michi 和 Koko 看着一封邮件被送进日历机器。">
+    <div class="first-page">
+      <div class="edition"><span>LECTURE 05</span><i></i>2026.10.07</div>
+      <h1 id="lesson-title">框架与编排</h1>
+      <p class="english" lang="en">Frameworks &amp; Orchestration</p>
+      <p class="hook">一封邮件要变成日历事件。Michi 先自己写循环，再请四位工匠轮流做同一件事。<br><strong>自己写的循环，换成框架后由谁控制？</strong></p>
+      <div class="actions">
+        <a class="primary" href="#dspy">看 DSPy 怎样签合同 <span aria-hidden="true">→</span></a>
+        <a class="watch" href="#overview">一图导览 ↓</a>
+      </div>
+      <div class="byline">Stanford CS 329Z · Michael Ryan 主讲本讲
+        <a href="https://youtu.be/q0Q-Hy8TTps">看原课 ↗</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture05.pdf">讲义 ↗</a>
+      </div>
+    </div>
+  </section>
+  <nav class="guide" aria-label="第五讲目录">
+    <div class="guide-inner">
+      <div class="guide-small">
+        <button type="button" id="open-guide" aria-controls="sections" aria-expanded="false">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>第五讲目录</span> ﹀
+        </button>
+        <a href="glossary.html" aria-label="中英术语表 Glossary">术语</a>
+        <a href="#review">自测</a>
+        <a href="#sources">参考</a>
+      </div>
+      <div id="sections">
+        <a href="#pillars" class="chapter-jump"><span>01</span><b>三支柱</b><small lang="en">Three Pillars</small></a>
+        <a href="#dspy" class="chapter-jump"><span>02</span><b>DSPy 签名</b><small lang="en">DSPy Signatures</small></a>
+        <a href="#optimizer" class="chapter-jump"><span>03</span><b>优化器</b><small lang="en">GEPA Optimizer</small></a>
+        <a href="#agent" class="chapter-jump"><span>04</span><b>一行智能体</b><small lang="en">ReAct &amp; RLM</small></a>
+        <a href="#langgraph" class="chapter-jump"><span>05</span><b>LangGraph</b><small lang="en">LangGraph</small></a>
+        <a href="#harness" class="chapter-jump"><span>06</span><b>运行框架</b><small lang="en">Agent Harnesses</small></a>
+        <a href="#temporal" class="chapter-jump"><span>07</span><b>编排与遥测</b><small lang="en">Temporal &amp; Telemetry</small></a>
+        <a href="#practices" class="chapter-jump"><span>08</span><b>最佳实践</b><small lang="en">Best Practices</small></a>
+        <a href="#review">自测</a>
+        <a class="index-link" href="glossary.html" aria-label="中英术语表 Glossary">术语表</a>
+        <a href="#sources">参考</a>
+      </div>
+      <i aria-hidden="true" class="ink-track"></i>
+    </div>
+  </nav>
+  <dialog id="term-sheet" aria-labelledby="term-heading" aria-describedby="term-detail">
+    <form method="dialog"><span>中英术语 · Glossary</span><button type="submit" autofocus>关闭 ×</button></form>
+    <h2 id="term-heading"></h2>
+    <p id="term-detail"></p>
+    <a href="glossary.html">在术语表里看这个词 →</a>
+  </dialog>
+  <noscript><p class="reading">八节正文和参考链接可以直接读。打开 JavaScript 后可以一步步走邮件变日历的四种做法和做自测；关掉时，每节都留了文字版说明。</p></noscript>
+
+  <section class="chapter gm-wrap" id="overview" aria-labelledby="overview-title">
+    <div class="reading">
+      <div class="edition"><span>OVERVIEW</span><i></i>一图导览</div>
+      <h2 id="overview-title">工坊的八个工位</h2>
+      <p class="lead">这一讲只回答一件事：自己写的循环换成框架后，决定权交给了谁。贯穿例子只有一个——把邮件变成日历事件（tinycal）。先看全图，点任意一格跳到那一节。</p>
+      <div class="gm-grid">
+        <a class="gm-cell" href="#pillars"><span class="gm-num">01</span>
+          <h3>三支柱与控制流谱系</h3><p class="gm-en" lang="en">Three Pillars · Control Flow</p>
+          <p class="gm-job">数据、系统、评估缺一不可；控制流在程序还是模型手里？</p>
+          <p class="gm-terms">复合人工智能系统 Compound Artificial Intelligence System · 工作流 Workflow · 智能体 Agent</p>
+          <p class="gm-io"><b>输入</b> 一次演示 → <b>输出</b> 可工程化的系统</p></a>
+        <a class="gm-cell" href="#dspy"><span class="gm-num">02</span>
+          <h3>DSPy 签名与模块</h3><p class="gm-en" lang="en">Signatures &amp; Modules</p>
+          <p class="gm-job">先签输入/输出合同，再用普通代码把模块拼起来。</p>
+          <p class="gm-terms">签名 Signature · 模块 Module · 适配器 Adapter · 思维链 Chain of Thought（CoT）</p>
+          <p class="gm-io"><b>输入</b> 邮件 → <b>输出</b> 有类型的事件字段</p></a>
+        <a class="gm-cell" href="#optimizer"><span class="gm-num">03</span>
+          <h3>优化器 GEPA</h3><p class="gm-en" lang="en">Genetic-Pareto Optimizer</p>
+          <p class="gm-job">给数据和指标，让优化器改说明书，不改权重。</p>
+          <p class="gm-terms">优化器 Optimizer · 遗传-帕累托优化器 Genetic-Pareto（GEPA）· 精确匹配 Exact Match</p>
+          <p class="gm-io"><b>输入</b> 50 封标注邮件 → <b>输出</b> 55% → 100%（留出集）</p></a>
+        <a class="gm-cell" href="#agent"><span class="gm-num">04</span>
+          <h3>一行智能体</h3><p class="gm-en" lang="en">ReAct &amp; Recursive Language Model</p>
+          <p class="gm-job">把工具交给模型自己决定调用顺序；长文本变成可搜索的变量。</p>
+          <p class="gm-terms">推理与行动 Reasoning + Acting（ReAct）· 递归语言模型 Recursive Language Model（RLM）</p>
+          <p class="gm-io"><b>输入</b> 请求+工具 → <b>输出</b> 模型自己走完循环</p></a>
+        <a class="gm-cell" href="#langgraph"><span class="gm-num">05</span>
+          <h3>LangGraph 状态机</h3><p class="gm-en" lang="en">State · Nodes · Edges</p>
+          <p class="gm-job">共享状态、节点、条件边：控制流画在明处。</p>
+          <p class="gm-terms">状态 State · 节点 Node · 条件边 Conditional Edge · 状态机 State Machine</p>
+          <p class="gm-io"><b>输入</b> 同一封邮件 → <b>输出</b> 更新后的状态</p></a>
+        <a class="gm-cell" href="#harness"><span class="gm-num">06</span>
+          <h3>运行框架车库</h3><p class="gm-en" lang="en">Agent Harnesses</p>
+          <p class="gm-job">同一模型换外壳，成功率就变。四辆车，四种取舍。</p>
+          <p class="gm-terms">智能体运行框架 Agent Harness · 上下文管理 Context Management</p>
+          <p class="gm-io"><b>输入</b> 同一模型 → <b>输出</b> 不同的成功/成本/延迟</p></a>
+        <a class="gm-cell" href="#temporal"><span class="gm-num">07</span>
+          <h3>编排与遥测</h3><p class="gm-en" lang="en">Temporal · Observability</p>
+          <p class="gm-job">长任务会失败：重试、恢复、看轨迹。</p>
+          <p class="gm-terms">持久化执行 Durable Execution · 可观测性 Observability · 执行轨迹 Trace</p>
+          <p class="gm-io"><b>输入</b> 失败的步骤 → <b>输出</b> 自动重试+可查历史</p></a>
+        <a class="gm-cell" href="#practices"><span class="gm-num">08</span>
+          <h3>最佳实践</h3><p class="gm-en" lang="en">Best Practices</p>
+          <p class="gm-job">先简单、失败可见、用评估做决定、掀开盖子看。</p>
+          <p class="gm-terms">评估 Evaluation（Evals）· 幂等性 Idempotency · 元运行框架 Meta-Harness</p>
+          <p class="gm-io"><b>输入</b> 构建→运行→评估→改进 → <b>输出</b> 不交付第一版</p></a>
+      </div>
+      <p class="fine">讲者说明：本讲由 Michael Ryan 主讲，他参与过 DSPy 优化器工作，开场即声明立场（9:15）；DSPy 讲了约 34 分钟，LangGraph 约 13 分钟，Temporal 演示因时间被压缩。把「DSPy vs LangGraph」当教学对照，不当基准结论。数字都注明出处；55%→100% 是 20 封合成邮件的留出集。</p>
+      <p class="term-intro">第一次读只走邮件变日历这条线；折叠块留给想算细账的时候。</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="pillars" aria-labelledby="pillars-title">
+    <div class="reading">
+      <div class="chapter-top">
+        <div><div class="edition"><span>01</span><i></i>三支柱 <small lang="en">Three Pillars</small></div>
+          <h2 id="pillars-title">数据、系统、评估，缺一会怎样？</h2></div>
+        <div class="citations">
+          <a href="https://youtu.be/q0Q-Hy8TTps?t=170" aria-label="原课 02:50，三支柱">▷ 02:50</a>
+          <a href="https://web.stanford.edu/class/cs329z/slides/lecture05.pdf" aria-label="讲义，三支柱">讲义 ↗</a>
+          
+        </div>
+      </div>
+      <p class="lead">前两讲亲手搭了检索和工具。这一讲的问题变了：这些零件，怎样拼成一个能长期运行、能改进的系统？</p>
+      <p>框架（Framework）是抽象（Abstraction）：像 PyTorch 藏起反向传播（Backpropagation）一样，它藏起系统细节。原课的提醒是——这门课要求你懂盖子底下，框架只是让你先学会用抽象。</p>
+      <dl class="pockets">
+        <div><dt>数据 Data</dt><dd>训练数据、轨迹采样（Rollouts）、示范（Demonstrations）、人类反馈。</dd></div>
+        <div><dt>系统/模型 System</dt><dd>语言模型、复合系统/工作流、智能体系统。</dd></div>
+        <div><dt>评估+指标 Evaluation</dt><dd>通过率、精确匹配、大模型评判（LLM-as-Judge）、成本/延迟。</dd></div>
+      </dl>
+      <p>原课原话大意：没有数据和评估也能做出智能体；想<strong>工程化</strong>一个人工智能系统，三支柱缺一不可。</p>
+      <h3>控制流住在哪里</h3>
+      <p>模型 → 工作流/复合系统 → 智能体，变的不是零件，是<strong>谁决定下一步</strong>：工作流里程序决定路由，模型只是其中一块；智能体里模型自己决定调哪个工具。实践中两者常混在一起。</p>
+      <a class="ticket-next" href="#dspy"><small>工坊 1 / 8</small>先签合同：DSPy 的签名是什么？ →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="dspy" aria-labelledby="dspy-title">
+    <div class="reading">
+      <div class="chapter-top">
+        <div><div class="edition"><span>02</span><i></i>DSPy 签名 <small lang="en">DSPy Signatures</small></div>
+          <h2 id="dspy-title">先签合同，再拼模块</h2></div>
+        <div class="citations">
+          <a href="https://youtu.be/q0Q-Hy8TTps?t=482" aria-label="原课 08:02，DSPy 签名">▷ 08:02</a>
+          <a href="https://web.stanford.edu/class/cs329z/slides/lecture05.pdf" aria-label="讲义，DSPy 签名">讲义 ↗</a>
+          
+        </div>
+      </div>
+      <p class="lead">tinycal 是个玩具日历：增、删、改、查事件，找空档。任务：读邮件，把事件加进日历。</p>
+      <p>DSPy 三个核心想法：<strong>签名（Signature）</strong>严格定义输入/输出——回答「做什么」；<strong>模块（Module）</strong>把签名和程序逻辑拼成可调用函数——回答「怎么做」；<strong>优化器（Optimizer）</strong>按指标改提示或权重。</p>
+      <p>为什么先签合同？演示里自由文本的情感输出一会儿小写 positive、一会儿大写 NEGATIVE。改成有类型的签名（只能二选一，再加一个置信度数字），格式立刻稳定。适配器（Adapter）确定性地把签名翻成提示、把输出解析回有类型字段——不是让另一个模型来猜。</p>
+      <p>抽取事件的签名：输入邮件，输出事件名、日期、开始时间、时长（可空）。类文档字符串（Docstring）就是系统提示（System Prompt）：「有多个日期取第一个」这类规则写在这里。模块的 forward() 里是普通 Python：字段缺失就返回「没找到事件」，齐全就挑个表情、调用日历工具。</p>
+      <div class="gm-demo" id="gm-stepper">
+        <div class="gm-steps" id="gm-dots" aria-label="邮件变日历四步"></div>
+        <p class="gm-who" id="gm-who">第 1 步 · 签合同</p>
+        <p id="gm-desc">先定义输入/输出类型，格式问题在源头解决。</p>
+        <div class="gm-pane"><pre id="gm-json" tabindex="0"></pre></div>
+        <div class="gm-controls">
+          <button type="button" id="gm-prev">← 上一步</button>
+          <button type="button" id="gm-next">下一步 →</button>
+          <button type="button" id="gm-reset">从头来</button>
+        </div>
+        <noscript><p class="fine">没有 JavaScript 时读这四步：①签名定义邮件→事件字段；②模块抽取并判断字段是否齐全；③优化器用标注数据改说明书；④同一任务换成 LangGraph 状态机或一行智能体。</p></noscript>
+      </div>
+      <a class="ticket-next" href="#optimizer"><small>工坊 2 / 8</small>小模型抽不准，能自动改进吗？ →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="optimizer" aria-labelledby="optimizer-title">
+    <div class="reading">
+      <div class="chapter-top">
+        <div><div class="edition"><span>03</span><i></i>优化器 <small lang="en">GEPA Optimizer</small></div>
+          <h2 id="optimizer-title">小模型 55% 到 100%，改了什么？</h2></div>
+        <div class="citations">
+          <a href="https://youtu.be/q0Q-Hy8TTps?t=1590" aria-label="原课 26:30，优化器">▷ 26:30</a>
+          <a href="https://web.stanford.edu/class/cs329z/slides/lecture05.pdf" aria-label="讲义，优化器">讲义 ↗</a>
+          
+        </div>
+      </div>
+      <p class="lead">便宜的小模型能不能做抽取？这正是三支柱一起上场的地方。</p>
+      <p>数据：50 封合成但逼真的标注邮件，30 训练 / 20 测试。指标：日期+开始时间+时长精确匹配（事件名不计），还可以附一句文字反馈——原课说，反馈对优化器帮助很大。系统：同一个抽取签名。</p>
+      <p>结果（留出 20 封）：大模型 100%；Gemma 3 12B 优化前 55%（11/20），经遗传-帕累托优化器（Genetic-Pareto，GEPA）后 100%（20/20）。<strong>改的只是说明书</strong>——优化器把文档字符串重写成详细规格，没加例子、没动权重。代价约一百万词元量级、跑几分钟，跑一次就够。</p>
+      <details class="fold"><summary>100% 能信吗？<small>原课提醒</small></summary><div>
+        <p>这是 20 封合成邮件、指标忽略事件名、反思模型比学生模型强、课堂运行还是缓存的。它证明的是机制，不是预期收益。原课的解药也给了：留出测试集照用；指标若可被钻空子，就会优化出坏提示。</p>
+      </div></details>
+      <a class="ticket-next" href="#agent"><small>工坊 3 / 8</small>不写流程，让模型自己决定呢？ →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="agent" aria-labelledby="agent-title">
+    <div class="reading">
+      <div class="chapter-top">
+        <div><div class="edition"><span>04</span><i></i>一行智能体 <small lang="en">ReAct &amp; RLM</small></div>
+          <h2 id="agent-title">把决定权交给模型</h2></div>
+        <div class="citations">
+          <a href="https://youtu.be/q0Q-Hy8TTps?t=2148" aria-label="原课 35:48，一行智能体">▷ 35:48</a>
+          <a href="https://web.stanford.edu/class/cs329z/slides/lecture05.pdf" aria-label="讲义，一行智能体">讲义 ↗</a>
+          
+        </div>
+      </div>
+      <p class="lead">工作流的编排逻辑在你的代码里；智能体把决定权交给模型。</p>
+      <p>推理与行动（Reasoning + Acting，ReAct）模块一行就把 tinycal 全部工具交给模型：思考→行动→观察，循环到完成。演示任务「约咖啡+给讲座加书本表情」一次做完。</p>
+      <p>递归语言模型（Recursive Language Model，RLM）换个思路处理长文本：50 封邮件不塞进上下文，而是变成交互式代码执行环境（Read-Eval-Print Loop，REPL）里的一个变量，模型自己 grep「Gates」再回答。这是第三讲检索的延伸：代码即检索。</p>
+      <a class="ticket-next" href="#langgraph"><small>工坊 4 / 8</small>换个工匠：把控制流画成图 →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="langgraph" aria-labelledby="langgraph-title">
+    <div class="reading">
+      <div class="chapter-top">
+        <div><div class="edition"><span>05</span><i></i>LangGraph <small lang="en">LangGraph</small></div>
+          <h2 id="langgraph-title">把控制流画成状态机</h2></div>
+        <div class="citations">
+          <a href="https://youtu.be/q0Q-Hy8TTps?t=2540" aria-label="原课 42:20，LangGraph">▷ 42:20</a>
+          <a href="https://web.stanford.edu/class/cs329z/slides/lecture05.pdf" aria-label="讲义，LangGraph">讲义 ↗</a>
+          
+        </div>
+      </div>
+      <p class="lead">同一封邮件，LangGraph 的做法是画一张状态机图。</p>
+      <p>三个抽象：<strong>状态（State）</strong>是共享工作台；<strong>节点（Node）</strong>是读写状态的函数；<strong>边（Edge）</strong>定义控制流，条件边（Conditional Edge）负责分叉。抽取→挑表情→加日历，字段不全就直接结束——DSPy 里那段 if 逻辑，在这里变成图的路由。</p>
+      <p>两者不是对手：DSPy 优化模型调用的<strong>里面</strong>（合同+提示），LangGraph 把<strong>外面</strong>画明（状态、路由、重试、分布式）。原课原话大意：完全可以把 DSPy 调用做成 LangGraph 图里的一个节点。据讲者所知 LangGraph 没有提示优化器（他对此留了余地）。</p>
+      <a class="ticket-next" href="#harness"><small>工坊 5 / 8</small>模型之外那层壳，有多重要？ →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="harness" aria-labelledby="harness-title">
+    <div class="reading">
+      <div class="chapter-top">
+        <div><div class="edition"><span>06</span><i></i>运行框架 <small lang="en">Agent Harnesses</small></div>
+          <h2 id="harness-title">同一模型换外壳，成功率就变</h2></div>
+        <div class="citations">
+          <a href="https://youtu.be/q0Q-Hy8TTps?t=3336" aria-label="原课 55:36，运行框架">▷ 55:36</a>
+          <a href="https://web.stanford.edu/class/cs329z/slides/lecture05.pdf" aria-label="讲义，运行框架">讲义 ↗</a>
+          
+        </div>
+      </div>
+      <p class="lead">智能体运行框架（Agent Harness）是模型周围的一切：工具、记忆、上下文管理、执行方式。</p>
+      <dl class="pockets">
+        <div><dt>mini-SWE-agent</dt><dd>只有 bash 一个工具，线性历史，每次全新终端。适合容器化评测。</dd></div>
+        <div><dt>OpenHands</dt><dd>每步存成事件文件，持久终端；同一动作重复 4 次判定卡住。</dd></div>
+        <div><dt>Pi</dt><dd>只有读/写/改/bash 四个工具，系统提示不到 1,000 词元，历史是棵可分叉的树。</dd></div>
+        <div><dt>OpenClaw</dt><dd>每 30 分钟自醒一次；身份写在 Markdown 文件里注入系统提示；凌晨 3 点整理记忆。</dd></div>
+      </dl>
+      <p>证据：Arena 的 HarnessTax 显示同一模型换运行框架，成功率明显不同（讲义图为 2026 年 10 月口径，后续修订缩小了差距——正好说明基准数字要标日期）。元运行框架（Meta-Harness）让模型自己写/优化外壳代码，但讲者提醒：它针对单个基准优化，和要样样都行的通用外壳比，不太公平。</p>
+      <a class="ticket-next" href="#temporal"><small>工坊 6 / 8</small>任务跑几小时，失败了怎么办？ →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="temporal" aria-labelledby="temporal-title">
+    <div class="reading">
+      <div class="chapter-top">
+        <div><div class="edition"><span>07</span><i></i>编排与遥测 <small lang="en">Temporal &amp; Telemetry</small></div>
+          <h2 id="temporal-title">失败了，自动重试还要看得见</h2></div>
+        <div class="citations">
+          <a href="https://youtu.be/q0Q-Hy8TTps?t=3741" aria-label="原课 1:02:21，编排与遥测">▷ 1:02:21</a>
+          <a href="https://web.stanford.edu/class/cs329z/slides/lecture05.pdf" aria-label="讲义，编排与遥测">讲义 ↗</a>
+          
+        </div>
+      </div>
+      <p class="lead">模型能解的任务越来越长，基础设施就必须可靠，否则任务直接失败。</p>
+      <p>Temporal 的持久化执行（Durable Execution）：活动（Activity）是会失败的功能单元，工作流（Workflow）把它们串起来，服务器保存任务队列和执行历史。演示里挑表情失败、自动重试三次后成功加进日历，历史时间戳可查。注意：重试会重复副作用——发邮件、加事件这类动作需要幂等性（Idempotency）设计，原课演示了重试，没展开幂等键。</p>
+      <p>可观测性（Observability）工具（MLflow、LangSmith、Langfuse）让你掀开盖子看执行轨迹（Trace）：哪一步错、错在哪、花了多少。原课区分：可观测性是把问题亮出来给你修，可靠性是自动愈合继续跑。</p>
+      <a class="ticket-next" href="#practices"><small>工坊 7 / 8</small>最后把规矩收成四条 →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="practices" aria-labelledby="practices-title">
+    <div class="reading">
+      <div class="chapter-top">
+        <div><div class="edition"><span>08</span><i></i>最佳实践 <small lang="en">Best Practices</small></div>
+          <h2 id="practices-title">先简单，用评估做决定</h2></div>
+        <div class="citations">
+          <a href="https://youtu.be/q0Q-Hy8TTps?t=4067" aria-label="原课 1:07:47，最佳实践">▷ 1:07:47</a>
+          <a href="https://web.stanford.edu/class/cs329z/slides/lecture05.pdf" aria-label="讲义，最佳实践">讲义 ↗</a>
+          
+        </div>
+      </div>
+      <p class="lead">构建 → 运行 → 评估 → 改进，是个循环；不要交付第一版。</p>
+      <dl class="pockets">
+        <div><dt>保持简单</dt><dd>固定任务用工作流更可靠；开放助手才需要智能体。复杂度要挣来。</dd></div>
+        <div><dt>失败可见可恢复</dt><dd>记录模型调用、工具调用、状态变化、错误；设超时、重试上限、执行预算。</dd></div>
+        <div><dt>跑评估</dt><dd>设计决定用评估（Evaluation，Evals）来定。做日历助手就别拿编码基准充数——用你自己领域的评估。</dd></div>
+        <div><dt>掀开盖子</dt><dd>抽象会让你离细节越来越远；懂底下，才能建得更好。「给我看提示词。」</dd></div>
+      </dl>
+      <a class="ticket-next" href="#review"><small>工坊 8 / 8</small>合上讲义，换你来教 →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="review" aria-labelledby="review-title">
+    <div class="reading">
+      <div class="after-label"><div class="edition"><span>AFTER CLASS</span><i></i>课后练习</div>
+        <a href="#sources" class="under">直接去参考 ↓</a>
+      </div>
+      <h2 id="review-title">合上讲义，换你来教</h2>
+      <script type="application/json" id="questions">[
+        {"name":"三支柱 · Three Pillars","target":"pillars","cat":1,
+         "prompt":"没有数据和评估，也能做出智能体。为什么原课说工程化需要三支柱？",
+         "choices":[
+           ["因为框架要求凑齐三件套。","框架不强制；缺的是改进的依据。"],
+           ["没有数据无法优化，没有评估无法判断好坏。","演示能跑，工程化要能持续变好且知道变好了。",true],
+           ["因为评估能替代系统设计。","评估不能替代系统；三者分工不同。"]]},
+        {"name":"签名 · Signature","target":"dspy","cat":2,
+         "prompt":"情感输出一会儿小写一会儿大写，DSPy 的修法是什么？",
+         "choices":[
+           ["在提示里多写几遍「请统一格式」。","靠嘱咐不稳定；原课改的是合同。"],
+           ["把输出定义成有类型签名，适配器解析校验。","只能二选一的类型从源头消灭格式漂移。",true],
+           ["换更大的模型。","大模型也会漂移；格式问题用合同解决。"]]},
+        {"name":"优化器 · GEPA","target":"optimizer","cat":3,
+         "prompt":"GEPA 把小模型从 55% 提到 100%，它改了什么？",
+         "choices":[
+           ["模型权重。","权重没动。"],
+           ["说明书（文档字符串），没加例子。","改的是指令规格；数据+指标驱动。",true],
+           ["测试集题目。","测试集是留出的；改题是作弊不是优化。"]]},
+        {"name":"演示数字 · Demo Numbers","target":"optimizer","cat":0,
+         "prompt":"55%→100% 这个数字，正确的读法是？",
+         "choices":[
+           ["任何任务优化后都能满分。","20 封合成邮件、指标忽略事件名；证明机制不证明收益。",true],
+           ["小模型已经全面超过大模型。","大模型本来就 100%；比的是优化前后。"],
+           ["评估可以省了。","恰恰相反：没有留出集和指标，优化无从谈起。"]]},
+        {"name":"状态机 · LangGraph","target":"langgraph","cat":4,
+         "prompt":"DSPy 与 LangGraph 最准确的关系是？",
+         "choices":[
+           ["二选一的竞品。","原课说可以组合：DSPy 节点放进 LangGraph 图。"],
+           ["DSPy 优化调用里面，LangGraph 画明外面控制流，可组合。","一个管合同与提示，一个管状态与路由。",true],
+           ["LangGraph 是 DSPy 的新版本。","两者是不同团队的不同抽象。"]]},
+        {"name":"运行框架 · Harness","target":"harness","cat":5,
+         "prompt":"同一模型换运行框架成功率就变，这说明什么？",
+         "choices":[
+           ["基准比较必须报告所用运行框架。","外壳是变量，不报告就没法比。",true],
+           ["模型本身不重要。","模型仍重要；外壳是另一个独立变量。"],
+           ["工具越多越好。","Pi 只有四个工具也很好；取舍看任务。"]]},
+        {"name":"持久化执行 · Temporal","target":"temporal","cat":2,
+         "prompt":"自动重试三次后成功，为什么还要想幂等性？",
+         "choices":[
+           ["重试可能重复副作用，如重复加事件、重复发邮件。","恢复执行不等于动作只发生一次。",true],
+           ["幂等性让重试更快。","幂等管的是不重复，不是速度。"],
+           ["有了可观测性就不用幂等。","看得见错误和防重复是两件事。"]]},
+        {"name":"最佳实践 · Best Practices","target":"practices","cat":3,
+         "prompt":"你在做日历助手，怎样证明它够好？",
+         "choices":[
+           ["拿编码基准的高分来证明。","原课明确反对：用自己领域的评估。"],
+           ["建日历领域的评估：代表任务、边缘情况、失败场景。","指标选对，决定才有依据。",true],
+           ["演示一次成功就发布。","不要交付第一版；演示不等于可靠。"]]}
+      ]</script>
+      <div id="quiz" class="example" hidden>
+        <div class="quiz-top">
+          <div>
+            <div class="kicker" id="round-info"></div>
+            <h3 tabindex="-1" id="prompt"></h3>
+          </div>
+          <div class="spot cat spot-3" id="reader" aria-hidden="true"></div>
+        </div>
+        <div class="choices" id="options" role="group" aria-labelledby="prompt"></div>
+        <p id="verdict" class="response" role="status"></p>
+        <div id="repeat-links"></div>
+        <div class="quiz-tail">
+          <a id="revisit" class="under" href="#pillars" hidden>复习这节 ↑</a>
+          <button type="button" id="reset-quiz" class="under" hidden>重做八题 ↺</button>
+          <button type="button" id="quiz-next" class="primary" hidden>下一题 →</button>
+        </div>
+        <p class="fine">共八题。先选再看解析，最后可以单独练错题。只在当前页面记录作答，刷新即清空。</p>
+      </div>
+      <p class="lead">Koko 说：「用了框架，就不用懂底下了。」你会怎么回答？</p>
+      <details class="fold"><summary>用一分钟把工坊的故事讲给朋友<small>试着先自己讲</small></summary>
+        <div><p>「同一封邮件变日历，可以四种做法：DSPy 先签输入输出合同，再用数据和指标让优化器改说明书；LangGraph 把状态和路由画成图；一行 ReAct 把决定权交给模型；Temporal 保证失败能重试恢复。框架决定的是决定权住在哪里。数据、系统、评估三支柱缺一不可，运行框架换了成功率就变，最后用自己领域的评估说话，不交付第一版。」</p></div>
+      </details>
+      <div class="case-end">
+        <h3>换个场景，帮图书馆做续借助手</h3>
+        <p>任务固定：查借阅、续借、被预约时汇报。你会选工作流还是智能体？评估集里要放哪些边缘情况？续借接口超时重试时，怎样防重复？</p>
+        <details class="fold"><summary>和 Michi 对答案</summary><div>
+          <p>固定任务选工作流：控制流在代码里，更可靠可调试。评估集放被预约、已逾期、接口超时、备注里藏指令等边缘与失败场景。续借带幂等键，重试不重复执行；全程记录轨迹，失败可见。</p>
+        </div></details>
+      </div>
+    </div>
+    <div class="wide closing">
+      <img src="evening.webp" loading="lazy" width="1774" height="887" alt="傍晚的工坊门口，Michi 和 Koko 把邮件和日历收好。">
+      <div class="closing-copy">
+        <h3>邮件进了日历，决定权也安顿好了。</h3>
+        <p>回上一讲看工具怎样借，或者去课程表看第六讲。</p>
+        <div class="actions"><a class="watch" href="04.html">← 第四讲 · 工具与函数调用</a>
+          <a class="primary" href="../island-cs329z.html#lecture-06">第六讲 · 设计模式 <span aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="sources" aria-labelledby="sources-title">
+    <div class="reading">
+      <div class="edition"><span>READING ROOM</span><i></i>资料室</div>
+      <h2 id="sources-title">带着问题回到原课</h2>
+      <p>这份中文伴读对应斯坦福大学（Stanford University）2026 年秋季《AI 智能体工程》（Engineering AI Agents）第五讲，Michael Ryan 主讲，2026 年 10 月 7 日录制，11 月 13 日发布。讲者参与过 DSPy 优化器工作并在课上声明立场；工坊例子与习题由 Miko 制作，数字标有出处。</p>
+      <div class="reference-links">
+        <a href="https://youtu.be/q0Q-Hy8TTps">第五讲原片 · 1:17:13</a>
+        <a href="https://web.stanford.edu/class/cs329z/slides/lecture05.pdf">官方讲义</a>
+        <a href="https://github.com/cs329z/lecture5-frameworks">演示代码 tinycal</a>
+        <a href="https://cs329z.stanford.edu/">Stanford 课表</a>
+        <a href="04.html">回到第四讲</a>
+        <a href="glossary.html">中英术语表 Glossary</a>
+      </div>
+      <p class="fine">原课与延伸的分界：三支柱、DSPy 签名/模块/优化器、LangGraph、运行框架巡礼、Temporal 与可观测性、最佳实践是原课内容；幂等性提醒、HarnessTax 数字修订说明是本页延伸。基准数字为讲义时点口径，引用时请标日期。</p>
+      <h3>课表列出的三篇阅读</h3>
+      <ol class="shelf">
+        <li><a href="https://arxiv.org/abs/2310.03714" lang="en">Khattab et al. · DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines</a>
+          <p>先看签名与编译的想法，再回<a href="#dspy">第二节</a>对照 tinycal。</p></li>
+        <li><a href="https://docs.langchain.com/oss/python/langgraph/overview" lang="en">LangChain · LangGraph Overview</a>
+          <p>重点看状态、节点、边的定义，再回<a href="#langgraph">第五节</a>。</p></li>
+        <li><a href="https://arena.ai/blog/coding-agents-harness-tax" lang="en">Arena · HarnessTax: How Much Does the Harness Matter?</a>
+          <p>读数字时记住口径与日期，再回<a href="#harness">第六节</a>。</p></li>
+      </ol>
+      <h3>本页用到的其他来源</h3>
+      <ol class="shelf">
+        <li><a href="https://arxiv.org/abs/2603.28052" lang="en">Meta-Harness</a>
+          <p>模型优化自己运行框架代码的研究。</p></li>
+        <li><a href="https://arxiv.org/abs/2605.10913" lang="en">Shepherd</a>
+          <p>元智能体做可观测性层的研究。</p></li>
+        <li><a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-cs329z-lecture5-frameworks/">Miko Atlas · 第五讲图文精读</a>
+          <p>同一讲的精读页，与本伴读互为补充。</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer><div class="frame"><a href="../island-cs329z.html">← 斯坦福岛</a><span>MIKO · CS 329Z　/　第五讲　·　自主学习伴读</span><a href="#top">回到开头 ↑</a></div></footer>
+<script>
+(function () {
+  'use strict';
+  var steps = [
+    {who: '第 1 步 · 签合同', desc: '签名定义邮件 → 事件名/日期/开始/时长，格式从源头稳定。',
+     json: 'class ExtractEvent(dspy.Signature):\n    """有多个日期时取第一个。"""\n    email: str = dspy.InputField()\n    name: str = dspy.OutputField()\n    date: datetime = dspy.OutputField()\n    duration_minutes: int | None = dspy.OutputField()'},
+    {who: '第 2 步 · 模块拼装', desc: '普通 Python 判断字段齐不齐，齐全才调用日历工具。',
+     json: 'def forward(self, email):\n    e = self.extract(email=email)\n    if not e.name or not e.date:\n        return {"status": "no event found"}\n    emoji = self.pick_emoji(name=e.name)\n    add_event(e, emoji)  # 时长缺省按 1 小时'},
+    {who: '第 3 步 · 优化器改进', desc: '50 封标注邮件 + 精确匹配指标，GEPA 改说明书不改权重。',
+     json: 'Gemma 3 12B 优化前: 55% (11/20)\nGEPA 优化后:      100% (20/20)\n改的只是 instruction；代价约百万词元量级'},
+    {who: '第 4 步 · 换种做法', desc: '同一任务：LangGraph 画状态机，或一行 ReAct 交给模型决定。',
+     json: 'LangGraph: extract → 条件边 → pick_emoji → add\nDSPy ReAct: dspy.ReAct(signature, tools=tinycal_tools)\n决定权住在哪里，框架说了算'}
+  ];
+  var at = 0;
+  var dots = document.getElementById('gm-dots');
+  var who = document.getElementById('gm-who');
+  var desc = document.getElementById('gm-desc');
+  var pane = document.getElementById('gm-json');
+  var prev = document.getElementById('gm-prev');
+  var next = document.getElementById('gm-next');
+  if (dots && who && desc && pane && prev && next) {
+    steps.forEach(function (s, i) {
+      var d = document.createElement('span');
+      d.className = 'gm-dot';
+      d.textContent = (i + 1) + ' ' + s.who.split('·')[1].trim();
+      dots.appendChild(d);
+    });
+    var render = function () {
+      who.textContent = steps[at].who;
+      desc.textContent = steps[at].desc;
+      pane.textContent = steps[at].json;
+      prev.disabled = at === 0;
+      next.disabled = at === steps.length - 1;
+      Array.prototype.forEach.call(dots.children, function (d, i) {
+        if (i === at) { d.setAttribute('aria-current', 'step'); }
+        else { d.removeAttribute('aria-current'); }
+      });
+    };
+    prev.addEventListener('click', function () { if (at > 0) { at--; render(); } });
+    next.addEventListener('click', function () { if (at < steps.length - 1) { at++; render(); } });
+    document.getElementById('gm-reset').addEventListener('click', function () { at = 0; render(); });
+    render();
+  }
+})();
+</script>
+</body>
+</html>
