@@ -204,7 +204,40 @@ BUILDER_EN = {
 }
 
 
-def lecture_outline(number, film, outline, labels):
+# Lecture 3/4 chapter clocks follow the recordings (transcript headings).
+RAG = [
+    ('why', '为什么检索', '资料库有正确答案，为什么还是没找到？', '05:53', ''),
+    ('pipeline', '流水线', '先找页，再读页，最后才写答案', '08:55', ''),
+    ('chunk', '切块与上下文', '一页切多碎，才找得到那一句？', '23:28', ''),
+    ('index', '索引', '百万页里，怎样一眨眼翻到附近？', '45:14', ''),
+    ('search', '关键词与语义', '查编号和查意思，是两种找法', '48:42', ''),
+    ('rerank', '混合与重排', '两路都找，再请一位细读的裁判', '1:02:34', ''),
+    ('agentic', '会自己查的检索', '查一次不够，谁决定再查？', '1:08:18', ''),
+    ('failures', '失败与评测', '答错了，是没找到还是没读懂？', '1:14:29', ''),
+]
+RAG_EN = {
+    'why': 'Why RAG', 'pipeline': 'Retriever–Reader', 'chunk': 'Chunking',
+    'index': 'Indexing & ANN', 'search': 'BM25 vs DPR', 'rerank': 'Hybrid & Rerank',
+    'agentic': 'Agentic RAG', 'failures': 'Failure Modes',
+}
+TOOLS = [
+    ('why', '为什么要工具', '算不准、没见过、够不着', '14:46', ''),
+    ('what', '什么是工具', '一句请求怎样变成有类型的参数？', '20:59', ''),
+    ('train', '教模型用工具', '没人标注，它怎么学会伸手？', '30:58', ''),
+    ('scale', '工具变多', '一万六千个接口，说明书放得下吗？', '49:02', ''),
+    ('gorilla', '工具幻觉', '编一个不存在的接口，怎么办？', '56:11', ''),
+    ('mcp', '统一接口', '每个应用都要重接一遍吗？', '1:04:28', ''),
+    ('eval', '评测', '做对一次，和次次做对差多远？', '1:15:24', ''),
+    ('safety', '安全与审批', '工具说的话，能当命令听吗？', '1:15:24', ''),
+]
+TOOLS_EN = {
+    'why': 'Why Tools', 'what': 'Function Calling', 'train': 'Toolformer',
+    'scale': 'ToolLLM', 'gorilla': 'Gorilla', 'mcp': 'MCP',
+    'eval': 'BFCL & τ-bench', 'safety': 'Safety & Approval',
+}
+
+
+def lecture_outline(number, film, outline, labels, share=True):
     fields = {}
     links, replay = [], []
     for n, (key, name, title, time, pages) in enumerate(outline, 1):
@@ -212,7 +245,7 @@ def lecture_outline(number, film, outline, labels):
         for part in time.split(':'):
             seconds = seconds * 60 + int(part)
         movie = f"{film.split('?')[0]}?t={seconds}" if seconds else film
-        slide = f"{HANDOUT.format(number)}#page={pages.split('–')[0]}"
+        slide = f"{HANDOUT.format(number)}#page={pages.split('–')[0]}" if pages else HANDOUT.format(number)
         replay.append(f'<a href="{movie}"><time>{time}</time><span>{title}'
                       f'<small lang="en">{escape(labels[key])}</small></span></a>')
         links.append(f'<a href="#{key}" class="chapter-jump"><span>{n:02}</span><b>{name}</b>'
@@ -222,8 +255,8 @@ def lecture_outline(number, film, outline, labels):
           <h2 id="{key}-title">{title}</h2></div>
         <div class="citations">
           <a href="{movie}" aria-label="原课 {time}，{name}">▷ {time}</a>
-          <a href="{slide}" aria-label="讲义 {pages} 页，{name}">讲义 {pages} 页 ↗</a>
-          <a class="live-only" href="#share" data-start="{key}" aria-label="分享本节 · {name}">分享本节</a>
+          <a href="{slide}" aria-label="讲义{(' ' + pages + ' 页') if pages else ''}，{name}">讲义{(' ' + pages + ' 页') if pages else ''} ↗</a>
+          {f'<a class="live-only" href="#share" data-start="{key}" aria-label="分享本节 · {name}">分享本节</a>' if share else ''}
         </div>
       </div>'''
     fields['REPLAY'] = '\n        '.join(replay)
@@ -276,6 +309,10 @@ def build_cs329z():
             fields['PDF'] = HANDOUT.format(int(key))
         if key == '01':
             fields.update(lecture_outline(1, fields['FILM'], OUTLINE, CHAPTER_EN))
+        if key == '03':
+            fields.update(lecture_outline(3, fields['FILM'], RAG, RAG_EN, share=False))
+        if key == '04':
+            fields.update(lecture_outline(4, fields['FILM'], TOOLS, TOOLS_EN, share=False))
         if key == '02':
             fields.update(lecture_outline(2, fields['FILM'], BUILDERS, BUILDER_EN))
             replay = fields['REPLAY']

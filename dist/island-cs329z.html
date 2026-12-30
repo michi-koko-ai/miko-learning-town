@@ -12,8 +12,7 @@
   <link rel="icon" href="cs329z/campus.webp">
   <link rel="preload" as="font" href="cs329z/brush.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="cs329z/coast.css?v=98e0014ac0c8">
-  <script src="passport.js"></script>
-<script defer src="cs329z/island.js?v=678adc8acf31"></script>
+  <script defer src="cs329z/island.js?v=678adc8acf31"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到课程</a>
@@ -49,9 +48,9 @@
         <path d="M13 28c1-3 5-8 9-8s8 5 10 9c2 6-2 8-6 6q-4-2-8 0c-6 2-9-2-5-7Z"/>
       </svg></h1>
       <p class="english" lang="en">Engineering AI Agents</p>
-      <p class="invitation">Michi 找到了新场地，Koko 来写通知。<br>第一讲看助手怎么查，<br>第二讲看模型怎么读、怎么写。</p>
+      <p class="invitation">Michi 找到了新场地，Koko 来写通知。<br>第一讲看助手怎么查，第二讲看模型怎么读、怎么写。<br>第三讲去档案室找证据，第四讲伸手用工具。</p>
       <div class="actions">
-        <a class="primary" href="cs329z/02.html">进入第二讲 <span aria-hidden="true">→</span></a>
+        <a class="primary" href="cs329z/04.html">进入第四讲 <span aria-hidden="true">→</span></a>
         <a class="watch" href="cs329z/01.html">从第一讲开始</a>
       </div>
     </div>
@@ -92,11 +91,11 @@
             <div class="date"><b>03</b><small>09.30</small></div>
             <div class="subject"><h4>检索增强生成</h4>
               <span lang="en">Retrieval-Augmented Generation (RAG)</span><p>资料库有正确答案，为什么还是没找到？</p></div>
-            <div class="materials"><a href="https://youtu.be/psLc-46GqY0" aria-label="第 03 讲视频">视频 <span aria-hidden="true">↗</span></a><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf" aria-label="第 03 讲讲义">讲义 <span aria-hidden="true">↗</span></a></div></li><li id="lecture-04">
+            <div class="materials"><a class="study" href="cs329z/03.html" aria-label="互动伴读 · 第 03 讲">互动伴读 →</a><a href="https://youtu.be/psLc-46GqY0" aria-label="第 03 讲视频">视频 <span aria-hidden="true">↗</span></a><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf" aria-label="第 03 讲讲义">讲义 <span aria-hidden="true">↗</span></a></div></li><li id="lecture-04">
             <div class="date"><b>04</b><small>10.05</small></div>
             <div class="subject"><h4>工具与函数调用</h4>
               <span lang="en">Tool Use &amp; Function Calling</span><p>一句请求怎样变成有类型的参数（Arguments）？</p></div>
-            <div class="materials"><a href="https://youtu.be/s0S38lz6O7M" aria-label="第 04 讲视频">视频 <span aria-hidden="true">↗</span></a><a href="https://web.stanford.edu/class/cs329z/slides/lecture04.pdf" aria-label="第 04 讲讲义">讲义 <span aria-hidden="true">↗</span></a></div></li></ol></section>
+            <div class="materials"><a class="study" href="cs329z/04.html" aria-label="互动伴读 · 第 04 讲">互动伴读 →</a><a href="https://youtu.be/s0S38lz6O7M" aria-label="第 04 讲视频">视频 <span aria-hidden="true">↗</span></a><a href="https://web.stanford.edu/class/cs329z/slides/lecture04.pdf" aria-label="第 04 讲讲义">讲义 <span aria-hidden="true">↗</span></a></div></li></ol></section>
 <section class="group" id="viaduct" aria-labelledby="viaduct-name">
           <div class="group-title"><h3 id="viaduct-name">架构与协作<small lang="en">Architecture &amp; Collaboration</small></h3>
           <p>决定哪些步骤写进程序，哪些选择交给模型。</p></div><ol start="5"><li id="lecture-05">
@@ -197,7 +196,7 @@
       <div><div class="edition">LECTURE 02 <i></i> 09.28</div>
         <h2 id="builders-title">给开发者的语言模型<span lang="en">LLMs for Builders</span></h2>
         <p>把两只猫的名字换个位置，电影票就换了主人。点亮一行注意力（Attention），再帮 Koko 核对一份只猜对了开头的草稿。</p>
-        <a class="primary" href="cs329z/02.html">进入第二讲 <span aria-hidden="true">→</span></a>
+        <a class="primary" href="cs329z/04.html">进入第四讲 <span aria-hidden="true">→</span></a>
         <p class="jump-lab"><a href="cs329z/02.html#attention">试试注意力</a>　<a href="cs329z/02.html#inference">读与写</a>　<a href="cs329z/02.html#draft">核对草稿</a></p>
       </div>
       <div class="replay">
@@ -213,12 +212,47 @@
       </div>
     </div>
   </section>
+
+  <section class="listen" id="rag" aria-labelledby="rag-title">
+    <div class="frame side">
+      <div><div class="edition">LECTURE 03 <i></i> 09.30</div>
+        <h2 id="rag-title">检索增强生成<span lang="en">Retrieval-Augmented Generation (RAG)</span></h2>
+        <p>资料库里明明有正确答案，为什么还是没找到？先看一图导览，再陪 Michi 和 Koko 一页页翻档案室：切块、索引、关键词与语义两路找、重排裁判，直到会自己决定再查一次。</p>
+        <a class="primary" href="cs329z/03.html">进入第三讲 <span aria-hidden="true">→</span></a>
+        <p class="jump-lab"><a href="cs329z/03.html#map">一图导览</a>　<a href="cs329z/03.html#search">关键词与语义</a>　<a href="cs329z/03.html#agentic">会自己查的检索</a></p>
+      </div>
+      <div class="replay">
+        <h3>回到原课 <small>Diyi Yang · 1:16:30</small></h3>
+        <a href="https://youtu.be/psLc-46GqY0?t=353"><time>05:53</time><span>为什么需要检索<small lang="en">Why RAG?</small></span></a>
+        <a href="https://youtu.be/psLc-46GqY0?t=1408"><time>23:28</time><span>切块与上下文<small lang="en">Chunking</small></span></a>
+        <a href="https://youtu.be/psLc-46GqY0?t=2922"><time>48:42</time><span>关键词与语义检索<small lang="en">BM25 vs DPR</small></span></a>
+        <a href="https://youtu.be/psLc-46GqY0?t=4098"><time>1:08:18</time><span>会自己查的检索<small lang="en">Agentic RAG</small></span></a>
+      </div>
+    </div>
+  </section>
+  <section class="listen builders-replay" id="tools" aria-labelledby="tools-title">
+    <div class="frame side">
+      <div><div class="edition">LECTURE 04 <i></i> 10.05</div>
+        <h2 id="tools-title">工具与函数调用<span lang="en">Tool Use &amp; Function Calling</span></h2>
+        <p>算不准、没见过、够不着——模型怎样伸手？先看一图导览，再跟着一张订票单走完调用、报错、重试和付款前审批。</p>
+        <a class="primary" href="cs329z/04.html">进入第四讲 <span aria-hidden="true">→</span></a>
+        <p class="jump-lab"><a href="cs329z/04.html#overview">一图导览</a>　<a href="cs329z/04.html#what">调用循环</a>　<a href="cs329z/04.html#eval">连对八次有多难</a></p>
+      </div>
+      <div class="replay">
+        <h3>回到原课 <small>Diyi Yang · 1:19:15</small></h3>
+        <a href="https://youtu.be/s0S38lz6O7M?t=886"><time>14:46</time><span>为什么需要工具<small lang="en">Why Tools?</small></span></a>
+        <a href="https://youtu.be/s0S38lz6O7M?t=1858"><time>30:58</time><span>教模型用工具<small lang="en">Toolformer</small></span></a>
+        <a href="https://youtu.be/s0S38lz6O7M?t=3868"><time>1:04:28</time><span>统一工具接口<small lang="en">Model Context Protocol (MCP)</small></span></a>
+        <a href="https://youtu.be/s0S38lz6O7M?t=4524"><time>1:15:24</time><span>工具使用评测<small lang="en">Evaluation</small></span></a>
+      </div>
+    </div>
+  </section>
   <section id="sources" class="frame sources" aria-labelledby="sources-title">
     <h2 id="sources-title">参考资料</h2>
     <p>Stanford CS 329Z · Diyi Yang、Michael Ryan、John Yang</p>
     <div class="reference-links">
       <a href="cs329z/glossary.html">中英术语表 <span lang="en">　Glossary →</span></a>
-      <a href="https://youtu.be/DGI4vucR71w?si=fl2WiWECWq1pVKPr">第一讲原片 ↗</a><a href="https://youtu.be/Vr1NzH8bT44">第二讲原片 ↗</a>
+      <a href="https://youtu.be/DGI4vucR71w?si=fl2WiWECWq1pVKPr">第一讲原片 ↗</a><a href="https://youtu.be/Vr1NzH8bT44">第二讲原片 ↗</a><a href="https://youtu.be/psLc-46GqY0">第三讲原片 ↗</a><a href="https://youtu.be/s0S38lz6O7M">第四讲原片 ↗</a>
       <a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf">第二讲讲义 · 176 页 ↗</a>
       <a href="cs329z/02.html#sources">第二讲论文与延伸阅读</a><a href="https://www.youtube.com/playlist?list=PLPRcF5HR02_U">系列播放列表 ↗</a>
       <a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf">第一讲讲义 · 71 页 ↗</a>

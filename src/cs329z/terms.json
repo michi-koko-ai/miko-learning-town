@@ -5,34 +5,188 @@
     "en": "Course & Models",
     "link": "01.html#intro",
     "terms": [
-      {"id": "agentic-systems", "zh": "智能体系统", "en": "Agentic Systems", "meaning": "围绕目标组织决策、行动和反馈的系统。查完公告还能决定改查场次表，就是这里要研究的能力。"},
-      {"id": "ai", "zh": "人工智能", "en": "Artificial Intelligence", "abbr": "AI", "meaning": "让计算机完成判断、生成或决策等任务的研究领域。语言模型只是其中一类技术。"},
-      {"id": "llm", "zh": "大语言模型", "en": "Large Language Model", "abbr": "LLM", "meaning": "在大规模语言数据上训练的模型。它能根据已有内容生成回答或提出工具请求，真正的执行还需要系统配合。"},
-      {"id": "model", "zh": "模型", "en": "Model", "meaning": "利用训练学到的规律，根据输入给出预测或生成内容。相同模型接入不同工具，最终行为可以不同。"},
-      {"id": "language-model", "zh": "语言模型", "en": "Language Model", "abbr": "LM", "meaning": "为语言序列建模。例如给定前文，估计下一个词元出现的概率。"},
-      {"id": "token", "zh": "词元", "en": "Token", "meaning": "模型处理文字或代码的基本单位。一个词可能被拆成多个词元，不能简单按字数算上下文长度。"},
-      {"id": "context", "zh": "上下文", "en": "Context", "meaning": "模型本轮实际能参考的信息，例如指令、旧请柬和刚取回的公告。资料存在硬盘上，不代表它已经进入上下文。"},
-      {"id": "prompt", "zh": "提示词", "en": "Prompt", "meaning": "交给模型的指令、问题或示例。把「通知前必须问我」写在提示词中能引导模型，也要在程序里复核。"},
-      {"id": "inference", "zh": "模型推断", "en": "Inference", "meaning": "用已有模型处理新输入、生成输出的过程。这里的推断指运行模型，推理则侧重如何从证据得出结论。", "aliases":["模型推理"]},
-      {"id": "training", "zh": "训练", "en": "Training", "meaning": "通过数据和学习目标更新模型的参数，让模型对新输入作出更合适的预测。"},
-      {"id": "pretraining", "zh": "预训练", "en": "Pretraining", "meaning": "利用大量数据先学通用规律，例如用前文预测后续词元。"},
-      {"id": "fine-tuning", "zh": "微调", "en": "Fine-Tuning", "meaning": "在已有模型上继续训练，更新部分或全部可训练参数，使其更适合某类任务。"},
-      {"id": "alignment", "zh": "对齐", "en": "Alignment", "meaning": "让系统的行为更符合人的意图和约束。地点写对了却擅自发信，仍偏离了要求。"},
-      {"id": "weights", "zh": "模型权重", "en": "Model Weights", "meaning": "训练得到的数值参数。只把一条提示放入上下文，通常不会改写这些数值。"},
-      {"id": "training-set", "zh": "训练集", "en": "Training Set", "meaning": "用于学习参数的数据。见过这些题之后答得好，无法单独证明系统会处理新问题。"},
-      {"id": "development-set", "zh": "开发集", "en": "Development Set", "abbr": "Dev Set", "meaning": "开发期间用来选方案、调提示和找错误的数据。也常叫验证集。", "aliases":["验证集"]},
-      {"id": "test-set", "zh": "测试集", "en": "Test Set", "meaning": "用来报告最终表现的独立数据。反复根据这些题改系统，就削弱了测试的说服力。"},
-      {"id": "held-out", "zh": "留出集", "en": "Held-Out Set", "meaning": "在指定的开发阶段刻意不使用的样本。例如从未用于调试的换场、停电和公告冲突题。"},
-      {"id": "chat-completion", "zh": "聊天补全", "en": "Chat Completion", "meaning": "输入一组对话消息，让模型生成下一条回复或工具请求。调用一次并不等于整个任务完成。"},
-      {"id": "harness", "zh": "智能体运行框架", "en": "Agent Harness", "meaning": "围绕模型的执行程序。它组织上下文、调用工具、检查权限、记录运行过程，并落实停止条件。"},
-      {"id": "goal", "zh": "目标", "en": "Goal", "meaning": "这次委托要达到的结果，例如查清今晚七点的放映地点。", "link": "01.html#loop"},
-      {"id": "constraint", "zh": "约束", "en": "Constraint", "meaning": "执行时必须遵守的条件。例如通知前先取得确认，即使赶时间也不能省略。", "link": "01.html#loop"},
-      {"id": "parameter", "zh": "模型参数", "en": "Model Parameter", "meaning": "通过训练确定的模型内部数值，包括权重和偏置。和每次调用工具传入的参数（Argument）含义不同。"},
-      {"id": "system-design", "zh": "系统设计", "en": "System Design", "meaning": "安排模型、工具、数据、权限和评测之间的关系。即使模型不变，设计不同，完成任务的能力也会变化。"},
-      {"id": "request", "zh": "请求", "en": "Request", "meaning": "用户或程序交给系统的具体任务。评测时要说明有哪些输入，以及成功的条件。", "link": "01.html#review"},
-      {"id": "human-confirmation", "zh": "人工确认", "en": "Human Confirmation", "meaning": "让用户在执行关键动作前检查即将发生的变化。确认可以绑定具体操作、内容版本和收件人。", "link": "01.html#permission"},
-      {"id": "terminal", "zh": "终端", "en": "Terminal", "meaning": "输入命令并查看输出的交互环境。给助手一个终端之前，需要限定它能访问哪些目录和资源。"},
-      {"id": "trio", "zh": "异步编程库", "en": "Trio", "meaning": "用于 Python 并发编程的库。课堂提到的编程学习研究选它作为参与者要掌握的新工具。"}
+      {
+        "id": "agentic-systems",
+        "zh": "智能体系统",
+        "en": "Agentic Systems",
+        "meaning": "围绕目标组织决策、行动和反馈的系统。查完公告还能决定改查场次表，就是这里要研究的能力。"
+      },
+      {
+        "id": "ai",
+        "zh": "人工智能",
+        "en": "Artificial Intelligence",
+        "abbr": "AI",
+        "meaning": "让计算机完成判断、生成或决策等任务的研究领域。语言模型只是其中一类技术。"
+      },
+      {
+        "id": "llm",
+        "zh": "大语言模型",
+        "en": "Large Language Model",
+        "abbr": "LLM",
+        "meaning": "在大规模语言数据上训练的模型。它能根据已有内容生成回答或提出工具请求，真正的执行还需要系统配合。"
+      },
+      {
+        "id": "model",
+        "zh": "模型",
+        "en": "Model",
+        "meaning": "利用训练学到的规律，根据输入给出预测或生成内容。相同模型接入不同工具，最终行为可以不同。"
+      },
+      {
+        "id": "language-model",
+        "zh": "语言模型",
+        "en": "Language Model",
+        "abbr": "LM",
+        "meaning": "为语言序列建模。例如给定前文，估计下一个词元出现的概率。"
+      },
+      {
+        "id": "token",
+        "zh": "词元",
+        "en": "Token",
+        "meaning": "模型处理文字或代码的基本单位。一个词可能被拆成多个词元，不能简单按字数算上下文长度。"
+      },
+      {
+        "id": "context",
+        "zh": "上下文",
+        "en": "Context",
+        "meaning": "模型本轮实际能参考的信息，例如指令、旧请柬和刚取回的公告。资料存在硬盘上，不代表它已经进入上下文。"
+      },
+      {
+        "id": "prompt",
+        "zh": "提示词",
+        "en": "Prompt",
+        "meaning": "交给模型的指令、问题或示例。把「通知前必须问我」写在提示词中能引导模型，也要在程序里复核。"
+      },
+      {
+        "id": "inference",
+        "zh": "模型推断",
+        "en": "Inference",
+        "meaning": "用已有模型处理新输入、生成输出的过程。这里的推断指运行模型，推理则侧重如何从证据得出结论。",
+        "aliases": [
+          "模型推理"
+        ]
+      },
+      {
+        "id": "training",
+        "zh": "训练",
+        "en": "Training",
+        "meaning": "通过数据和学习目标更新模型的参数，让模型对新输入作出更合适的预测。"
+      },
+      {
+        "id": "pretraining",
+        "zh": "预训练",
+        "en": "Pretraining",
+        "meaning": "利用大量数据先学通用规律，例如用前文预测后续词元。"
+      },
+      {
+        "id": "fine-tuning",
+        "zh": "微调",
+        "en": "Fine-Tuning",
+        "meaning": "在已有模型上继续训练，更新部分或全部可训练参数，使其更适合某类任务。"
+      },
+      {
+        "id": "alignment",
+        "zh": "对齐",
+        "en": "Alignment",
+        "meaning": "让系统的行为更符合人的意图和约束。地点写对了却擅自发信，仍偏离了要求。"
+      },
+      {
+        "id": "weights",
+        "zh": "模型权重",
+        "en": "Model Weights",
+        "meaning": "训练得到的数值参数。只把一条提示放入上下文，通常不会改写这些数值。"
+      },
+      {
+        "id": "training-set",
+        "zh": "训练集",
+        "en": "Training Set",
+        "meaning": "用于学习参数的数据。见过这些题之后答得好，无法单独证明系统会处理新问题。"
+      },
+      {
+        "id": "development-set",
+        "zh": "开发集",
+        "en": "Development Set",
+        "abbr": "Dev Set",
+        "meaning": "开发期间用来选方案、调提示和找错误的数据。也常叫验证集。",
+        "aliases": [
+          "验证集"
+        ]
+      },
+      {
+        "id": "test-set",
+        "zh": "测试集",
+        "en": "Test Set",
+        "meaning": "用来报告最终表现的独立数据。反复根据这些题改系统，就削弱了测试的说服力。"
+      },
+      {
+        "id": "held-out",
+        "zh": "留出集",
+        "en": "Held-Out Set",
+        "meaning": "在指定的开发阶段刻意不使用的样本。例如从未用于调试的换场、停电和公告冲突题。"
+      },
+      {
+        "id": "chat-completion",
+        "zh": "聊天补全",
+        "en": "Chat Completion",
+        "meaning": "输入一组对话消息，让模型生成下一条回复或工具请求。调用一次并不等于整个任务完成。"
+      },
+      {
+        "id": "harness",
+        "zh": "智能体运行框架",
+        "en": "Agent Harness",
+        "meaning": "围绕模型的执行程序。它组织上下文、调用工具、检查权限、记录运行过程，并落实停止条件。"
+      },
+      {
+        "id": "goal",
+        "zh": "目标",
+        "en": "Goal",
+        "meaning": "这次委托要达到的结果，例如查清今晚七点的放映地点。",
+        "link": "01.html#loop"
+      },
+      {
+        "id": "constraint",
+        "zh": "约束",
+        "en": "Constraint",
+        "meaning": "执行时必须遵守的条件。例如通知前先取得确认，即使赶时间也不能省略。",
+        "link": "01.html#loop"
+      },
+      {
+        "id": "parameter",
+        "zh": "模型参数",
+        "en": "Model Parameter",
+        "meaning": "通过训练确定的模型内部数值，包括权重和偏置。和每次调用工具传入的参数（Argument）含义不同。"
+      },
+      {
+        "id": "system-design",
+        "zh": "系统设计",
+        "en": "System Design",
+        "meaning": "安排模型、工具、数据、权限和评测之间的关系。即使模型不变，设计不同，完成任务的能力也会变化。"
+      },
+      {
+        "id": "request",
+        "zh": "请求",
+        "en": "Request",
+        "meaning": "用户或程序交给系统的具体任务。评测时要说明有哪些输入，以及成功的条件。",
+        "link": "01.html#review"
+      },
+      {
+        "id": "human-confirmation",
+        "zh": "人工确认",
+        "en": "Human Confirmation",
+        "meaning": "让用户在执行关键动作前检查即将发生的变化。确认可以绑定具体操作、内容版本和收件人。",
+        "link": "01.html#permission"
+      },
+      {
+        "id": "terminal",
+        "zh": "终端",
+        "en": "Terminal",
+        "meaning": "输入命令并查看输出的交互环境。给助手一个终端之前，需要限定它能访问哪些目录和资源。"
+      },
+      {
+        "id": "trio",
+        "zh": "异步编程库",
+        "en": "Trio",
+        "meaning": "用于 Python 并发编程的库。课堂提到的编程学习研究选它作为参与者要掌握的新工具。"
+      }
     ]
   },
   {
@@ -41,34 +195,183 @@
     "en": "Agent History",
     "link": "01.html#history",
     "terms": [
-      {"id": "actor", "zh": "参与者模型", "en": "Actor Model", "meaning": "把计算拆成通过消息协作的独立参与者。每个参与者收到消息后可以更新状态、发送消息或创建新参与者。", "aliases":["行动者模型"]},
-      {"id": "contract-net", "zh": "合同网协议", "en": "Contract Net Protocol", "abbr": "CNP", "meaning": "一个参与者发布任务，其他参与者投标，由发布者选择承接者。它给出了分配工作的明确办法。"},
-      {"id": "society-of-mind", "zh": "《心智社会》", "en": "The Society of Mind", "meaning": "明斯基提出的视角。复杂能力可以由许多各自只会做简单事情的角色协作产生。"},
-      {"id": "autonomous-agent", "zh": "自主智能体", "en": "Autonomous Agent", "meaning": "在一定范围内自行感知和行动的系统。人给出目的，具体下一步可以由系统选择。"},
-      {"id": "autonomy", "zh": "自主性", "en": "Autonomy", "meaning": "在给定权限内自行作出决定。自主选择下一次查询，不等于可以自行批准发信。"},
-      {"id": "social-ability", "zh": "社交能力", "en": "Social Ability", "meaning": "能与人或其他智能体交换信息、协商和合作，例如请另一位助手核实票号。"},
-      {"id": "reactivity", "zh": "反应性", "en": "Reactivity", "meaning": "环境变化时能及时调整行为，例如看到停映通知后停止带路。"},
-      {"id": "proactivity", "zh": "主动性", "en": "Proactivity", "meaning": "为实现既定目标主动发起行动，例如出发前自行核查是否换场。"},
-      {"id": "sensor", "zh": "传感器", "en": "Sensor", "meaning": "把外部情况转为系统可用的观察。实体机器人可用摄像头，网页智能体可以读截图。"},
-      {"id": "actuator", "zh": "执行装置", "en": "Actuator", "meaning": "将行动变为环境中的实际变化，例如驱动车轮、控制鼠标。它和负责校验工具调用的执行程序分工不同。"},
-      {"id": "rl", "zh": "强化学习", "en": "Reinforcement Learning", "abbr": "RL", "meaning": "通过与环境交互得到的奖励来改进决策策略。正在执行任务的系统收到反馈，并不意味着它正在训练。"},
-      {"id": "policy", "zh": "策略", "en": "Policy", "meaning": "根据当前可见信息选择行动的规则或分布。例如信息冲突时改查独立来源。"},
-      {"id": "reward", "zh": "奖励", "en": "Reward", "meaning": "训练时表示某个行动或结果有多符合目标的信号。奖励只看最终地点，就可能漏掉越权行为。"},
-      {"id": "dqn", "zh": "深度 Q 网络", "en": "Deep Q-Network", "abbr": "DQN", "meaning": "用神经网络估计在某个状态下采取各个行动的长期价值，早期代表任务是玩街机游戏。"},
-      {"id": "icl", "zh": "上下文学习", "en": "In-Context Learning", "abbr": "ICL", "meaning": "通过当前输入中的示例或说明适应新任务。给模型两张填写正确的票据，它据此处理第三张，权重不变。"},
-      {"id": "few-shot", "zh": "少样本提示", "en": "Few-Shot Prompting", "meaning": "把少量输入和示范答案放进提示中，让模型模仿格式或任务规律。"},
-      {"id": "webgpt", "zh": "网页问答模型", "en": "WebGPT", "meaning": "学习使用浏览器检索资料并引用证据作答的研究系统。"},
-      {"id": "mrkl", "zh": "模块化推理与知识系统", "en": "Modular Reasoning, Knowledge and Language", "abbr": "MRKL", "meaning": "把请求交给适合的专门模块处理，例如让计算器完成算术、检索器寻找资料。"},
-      {"id": "babyagi", "zh": "任务队列智能体", "en": "BabyAGI", "meaning": "用任务清单组织生成、排序和执行等步骤的早期实验项目。"},
-      {"id": "autogpt", "zh": "自主任务智能体", "en": "AutoGPT", "meaning": "把语言模型放进带工具的任务循环中，演示自动执行多步任务，也暴露出重复操作和费用问题。"},
-      {"id": "swe-bench", "zh": "软件工程基准", "en": "SWE-bench", "meaning": "用真实代码仓库中的问题检验系统修复软件的能力。比较分数前要对照题目版本和运行预算。"},
-      {"id": "osworld", "zh": "桌面操作基准", "en": "OSWorld", "meaning": "在实际计算机环境中评估操作系统和桌面应用任务，例如跨应用整理文件。"},
-      {"id": "terminal-bench", "zh": "终端任务基准", "en": "Terminal-Bench", "meaning": "在终端环境中给系统任务并核验结果。能写出命令和真的把任务完成要分开检查。"},
-      {"id": "gpt", "zh": "生成式预训练变换器", "en": "Generative Pre-trained Transformer", "abbr": "GPT", "meaning": "一类通过预训练获得文本生成能力的模型。课堂用 GPT-3 说明示例如何让模型在上下文中适应任务。"},
-      {"id": "chatgpt", "zh": "对话式人工智能助手", "en": "ChatGPT", "meaning": "用户通过对话提出任务的产品。要分析一个具体版本，需区分背后的模型与产品提供的记忆和工具。"},
-      {"id": "alphago", "zh": "围棋人工智能程序", "en": "AlphaGo", "meaning": "结合策略、局面价值评估与搜索来选择下一手棋的系统。棋局变化会影响后续走法。"},
-      {"id": "openai-five", "zh": "团队竞技游戏智能体", "en": "OpenAI Five", "meaning": "在多人团队游戏中协作的智能体系统。多个角色共同影响一局比赛的结果。"},
-      {"id": "self-improvement", "zh": "递归自我改进", "en": "Recursive Self-Improvement", "meaning": "一个系统帮助构建更强的后续系统，而后续系统又进一步参与改进。单次基准分数的提升不能证明该过程已经发生。"}
+      {
+        "id": "actor",
+        "zh": "参与者模型",
+        "en": "Actor Model",
+        "meaning": "把计算拆成通过消息协作的独立参与者。每个参与者收到消息后可以更新状态、发送消息或创建新参与者。",
+        "aliases": [
+          "行动者模型"
+        ]
+      },
+      {
+        "id": "contract-net",
+        "zh": "合同网协议",
+        "en": "Contract Net Protocol",
+        "abbr": "CNP",
+        "meaning": "一个参与者发布任务，其他参与者投标，由发布者选择承接者。它给出了分配工作的明确办法。"
+      },
+      {
+        "id": "society-of-mind",
+        "zh": "《心智社会》",
+        "en": "The Society of Mind",
+        "meaning": "明斯基提出的视角。复杂能力可以由许多各自只会做简单事情的角色协作产生。"
+      },
+      {
+        "id": "autonomous-agent",
+        "zh": "自主智能体",
+        "en": "Autonomous Agent",
+        "meaning": "在一定范围内自行感知和行动的系统。人给出目的，具体下一步可以由系统选择。"
+      },
+      {
+        "id": "autonomy",
+        "zh": "自主性",
+        "en": "Autonomy",
+        "meaning": "在给定权限内自行作出决定。自主选择下一次查询，不等于可以自行批准发信。"
+      },
+      {
+        "id": "social-ability",
+        "zh": "社交能力",
+        "en": "Social Ability",
+        "meaning": "能与人或其他智能体交换信息、协商和合作，例如请另一位助手核实票号。"
+      },
+      {
+        "id": "reactivity",
+        "zh": "反应性",
+        "en": "Reactivity",
+        "meaning": "环境变化时能及时调整行为，例如看到停映通知后停止带路。"
+      },
+      {
+        "id": "proactivity",
+        "zh": "主动性",
+        "en": "Proactivity",
+        "meaning": "为实现既定目标主动发起行动，例如出发前自行核查是否换场。"
+      },
+      {
+        "id": "sensor",
+        "zh": "传感器",
+        "en": "Sensor",
+        "meaning": "把外部情况转为系统可用的观察。实体机器人可用摄像头，网页智能体可以读截图。"
+      },
+      {
+        "id": "actuator",
+        "zh": "执行装置",
+        "en": "Actuator",
+        "meaning": "将行动变为环境中的实际变化，例如驱动车轮、控制鼠标。它和负责校验工具调用的执行程序分工不同。"
+      },
+      {
+        "id": "rl",
+        "zh": "强化学习",
+        "en": "Reinforcement Learning",
+        "abbr": "RL",
+        "meaning": "通过与环境交互得到的奖励来改进决策策略。正在执行任务的系统收到反馈，并不意味着它正在训练。"
+      },
+      {
+        "id": "policy",
+        "zh": "策略",
+        "en": "Policy",
+        "meaning": "根据当前可见信息选择行动的规则或分布。例如信息冲突时改查独立来源。"
+      },
+      {
+        "id": "reward",
+        "zh": "奖励",
+        "en": "Reward",
+        "meaning": "训练时表示某个行动或结果有多符合目标的信号。奖励只看最终地点，就可能漏掉越权行为。"
+      },
+      {
+        "id": "dqn",
+        "zh": "深度 Q 网络",
+        "en": "Deep Q-Network",
+        "abbr": "DQN",
+        "meaning": "用神经网络估计在某个状态下采取各个行动的长期价值，早期代表任务是玩街机游戏。"
+      },
+      {
+        "id": "icl",
+        "zh": "上下文学习",
+        "en": "In-Context Learning",
+        "abbr": "ICL",
+        "meaning": "通过当前输入中的示例或说明适应新任务。给模型两张填写正确的票据，它据此处理第三张，权重不变。"
+      },
+      {
+        "id": "few-shot",
+        "zh": "少样本提示",
+        "en": "Few-Shot Prompting",
+        "meaning": "把少量输入和示范答案放进提示中，让模型模仿格式或任务规律。"
+      },
+      {
+        "id": "webgpt",
+        "zh": "网页问答模型",
+        "en": "WebGPT",
+        "meaning": "学习使用浏览器检索资料并引用证据作答的研究系统。"
+      },
+      {
+        "id": "mrkl",
+        "zh": "模块化推理与知识系统",
+        "en": "Modular Reasoning, Knowledge and Language",
+        "abbr": "MRKL",
+        "meaning": "把请求交给适合的专门模块处理，例如让计算器完成算术、检索器寻找资料。"
+      },
+      {
+        "id": "babyagi",
+        "zh": "任务队列智能体",
+        "en": "BabyAGI",
+        "meaning": "用任务清单组织生成、排序和执行等步骤的早期实验项目。"
+      },
+      {
+        "id": "autogpt",
+        "zh": "自主任务智能体",
+        "en": "AutoGPT",
+        "meaning": "把语言模型放进带工具的任务循环中，演示自动执行多步任务，也暴露出重复操作和费用问题。"
+      },
+      {
+        "id": "swe-bench",
+        "zh": "软件工程基准",
+        "en": "SWE-bench",
+        "meaning": "用真实代码仓库中的问题检验系统修复软件的能力。比较分数前要对照题目版本和运行预算。"
+      },
+      {
+        "id": "osworld",
+        "zh": "桌面操作基准",
+        "en": "OSWorld",
+        "meaning": "在实际计算机环境中评估操作系统和桌面应用任务，例如跨应用整理文件。"
+      },
+      {
+        "id": "terminal-bench",
+        "zh": "终端任务基准",
+        "en": "Terminal-Bench",
+        "meaning": "在终端环境中给系统任务并核验结果。能写出命令和真的把任务完成要分开检查。"
+      },
+      {
+        "id": "gpt",
+        "zh": "生成式预训练变换器",
+        "en": "Generative Pre-trained Transformer",
+        "abbr": "GPT",
+        "meaning": "一类通过预训练获得文本生成能力的模型。课堂用 GPT-3 说明示例如何让模型在上下文中适应任务。"
+      },
+      {
+        "id": "chatgpt",
+        "zh": "对话式人工智能助手",
+        "en": "ChatGPT",
+        "meaning": "用户通过对话提出任务的产品。要分析一个具体版本，需区分背后的模型与产品提供的记忆和工具。"
+      },
+      {
+        "id": "alphago",
+        "zh": "围棋人工智能程序",
+        "en": "AlphaGo",
+        "meaning": "结合策略、局面价值评估与搜索来选择下一手棋的系统。棋局变化会影响后续走法。"
+      },
+      {
+        "id": "openai-five",
+        "zh": "团队竞技游戏智能体",
+        "en": "OpenAI Five",
+        "meaning": "在多人团队游戏中协作的智能体系统。多个角色共同影响一局比赛的结果。"
+      },
+      {
+        "id": "self-improvement",
+        "zh": "递归自我改进",
+        "en": "Recursive Self-Improvement",
+        "meaning": "一个系统帮助构建更强的后续系统，而后续系统又进一步参与改进。单次基准分数的提升不能证明该过程已经发生。"
+      }
     ]
   },
   {
@@ -77,31 +380,171 @@
     "en": "Agent Architecture",
     "link": "01.html#loop",
     "terms": [
-      {"id": "agent", "zh": "智能体", "en": "Agent", "meaning": "接收观察并选择行动的主体。收到换场消息后，决定查票号还是询问用户，就是一次选择。"},
-      {"id": "agent-architecture", "zh": "智能体架构", "en": "Agent Architecture", "meaning": "各个组件如何分工、传递信息和决定下一步。岛上的钟楼、图书馆和电车是这种分工的示意。"},
-      {"id": "core", "zh": "大语言模型核心", "en": "LLM Core", "meaning": "读取目标、记忆和最新观察，提出行动或生成回复。工具调用的许可由外层程序核对。"},
-      {"id": "planning", "zh": "规划", "en": "Planning", "meaning": "把目标拆成可以执行和检查的步骤。比如先查公告，再核对日期和场次。"},
-      {"id": "replanning", "zh": "调整计划", "en": "Replanning", "meaning": "收到新证据后重排步骤或另选办法。旧请柬已经过期，于是按今天的票号查放映场次。", "aliases":["重新规划"]},
-      {"id": "reasoning", "zh": "推理", "en": "Reasoning", "meaning": "根据已有证据得出结论。公告写「已换场」能排除旧场地，还不能推出新地址。"},
-      {"id": "memory", "zh": "记忆", "en": "Memory", "meaning": "保存并在需要时找回信息的机制。可以保存事件、归纳过的知识或做事步骤。"},
-      {"id": "memory-retrieval", "zh": "读取记忆", "en": "Memory Retrieval", "meaning": "把过去保存的相关内容取回，供当前一步使用。查到三天前的请柬后，还要核实它今天是否有效。", "aliases":["记忆检索"]},
-      {"id": "tools", "zh": "工具", "en": "Tools", "meaning": "智能体可以请求使用的外部能力，例如查公告、读文件、写草稿。不同工具有不同权限。"},
-      {"id": "environment", "zh": "环境", "en": "Environment", "meaning": "智能体可以观察或作用的外部世界，例如公告栏、邮箱和售票系统。"},
-      {"id": "observation", "zh": "观察", "en": "Observation", "meaning": "系统从环境收到的具体信息，例如「场地已变更」。一次观察通常只反映环境的一部分。", "aliases":["观察环境"]},
-      {"id": "state", "zh": "状态", "en": "State", "meaning": "某一时刻与决策有关的情况。系统内部记录的状态可能落后于真实环境。"},
-      {"id": "action", "zh": "行动", "en": "Action", "meaning": "系统选择执行的一步，例如发起查询、向用户提问或结束任务。"},
-      {"id": "feedback", "zh": "反馈", "en": "Feedback", "meaning": "前一步带回、可以影响下一步的信息。核对后发现票已过期，系统因此重新查找。", "link": "01.html#loop"},
-      {"id": "agent-loop", "zh": "智能体循环", "en": "Agent Loop", "meaning": "观察、决策、行动，再接收新的观察，反复进行到完成、求助或停止。", "link": "01.html#loop"},
-      {"id": "internal-action", "zh": "内部行动", "en": "Internal Action", "meaning": "改变系统自身的状态或计划，例如记下「旧场地已排除」。"},
-      {"id": "external-action", "zh": "外部行动", "en": "External Action", "meaning": "通过工具或界面在外界执行操作。例如查询公告或发送通知，只有后者会让收件人收到消息。"},
-      {"id": "workflow", "zh": "工作流", "en": "Workflow", "meaning": "由程序预先规定执行路径，可以包括分支和循环。路径复杂并不能说明下一步由模型决定。", "link": "01.html#control"},
-      {"id": "fixed-workflow", "zh": "固定工作流", "en": "Fixed Workflow", "meaning": "按固定顺序执行预定步骤。例如查旧票、填草稿、等确认。"},
-      {"id": "branching-workflow", "zh": "分支工作流", "en": "Branching Workflow", "meaning": "程序先写好条件和对应动作。即使与智能体查了相同资料，两者选择下一步的方式也可能不同。"},
-      {"id": "trajectory", "zh": "执行轨迹", "en": "Trajectory", "meaning": "按顺序记录的一次任务经历，包括调用、观察和结果。比较轨迹能看出两次运行最早在哪里分开。", "link": "01.html#loop"},
-      {"id": "stop", "zh": "停止条件", "en": "Stopping Condition", "meaning": "规定何时结束任务。例如已找到充分证据，或查询次数用完需要交回用户。"},
-      {"id": "budget", "zh": "执行预算", "en": "Execution Budget", "meaning": "一次任务允许消耗的时间、费用、词元或工具调用次数。这里的查票实验最多查询两次。", "link": "01.html#loop"},
-      {"id": "scaffold", "zh": "智能体执行支架", "en": "Agent Scaffold", "meaning": "组织模型执行任务的外层结构，例如提供工具、限制重试次数、维护状态。和运行框架的用法有重叠。"},
-      {"id": "coala", "zh": "语言智能体认知架构", "en": "Cognitive Architectures for Language Agents", "abbr": "CoALA", "meaning": "用不同类型的记忆、决策过程和行动来描述语言智能体的研究框架。可以对照课堂五个组件找出共同职责。"}
+      {
+        "id": "agent",
+        "zh": "智能体",
+        "en": "Agent",
+        "meaning": "接收观察并选择行动的主体。收到换场消息后，决定查票号还是询问用户，就是一次选择。"
+      },
+      {
+        "id": "agent-architecture",
+        "zh": "智能体架构",
+        "en": "Agent Architecture",
+        "meaning": "各个组件如何分工、传递信息和决定下一步。岛上的钟楼、图书馆和电车是这种分工的示意。"
+      },
+      {
+        "id": "core",
+        "zh": "大语言模型核心",
+        "en": "LLM Core",
+        "meaning": "读取目标、记忆和最新观察，提出行动或生成回复。工具调用的许可由外层程序核对。"
+      },
+      {
+        "id": "planning",
+        "zh": "规划",
+        "en": "Planning",
+        "meaning": "把目标拆成可以执行和检查的步骤。比如先查公告，再核对日期和场次。"
+      },
+      {
+        "id": "replanning",
+        "zh": "调整计划",
+        "en": "Replanning",
+        "meaning": "收到新证据后重排步骤或另选办法。旧请柬已经过期，于是按今天的票号查放映场次。",
+        "aliases": [
+          "重新规划"
+        ]
+      },
+      {
+        "id": "reasoning",
+        "zh": "推理",
+        "en": "Reasoning",
+        "meaning": "根据已有证据得出结论。公告写「已换场」能排除旧场地，还不能推出新地址。"
+      },
+      {
+        "id": "memory",
+        "zh": "记忆",
+        "en": "Memory",
+        "meaning": "保存并在需要时找回信息的机制。可以保存事件、归纳过的知识或做事步骤。"
+      },
+      {
+        "id": "memory-retrieval",
+        "zh": "读取记忆",
+        "en": "Memory Retrieval",
+        "meaning": "把过去保存的相关内容取回，供当前一步使用。查到三天前的请柬后，还要核实它今天是否有效。",
+        "aliases": [
+          "记忆检索"
+        ]
+      },
+      {
+        "id": "tools",
+        "zh": "工具",
+        "en": "Tools",
+        "meaning": "智能体可以请求使用的外部能力，例如查公告、读文件、写草稿。不同工具有不同权限。"
+      },
+      {
+        "id": "environment",
+        "zh": "环境",
+        "en": "Environment",
+        "meaning": "智能体可以观察或作用的外部世界，例如公告栏、邮箱和售票系统。"
+      },
+      {
+        "id": "observation",
+        "zh": "观察",
+        "en": "Observation",
+        "meaning": "系统从环境收到的具体信息，例如「场地已变更」。一次观察通常只反映环境的一部分。",
+        "aliases": [
+          "观察环境"
+        ]
+      },
+      {
+        "id": "state",
+        "zh": "状态",
+        "en": "State",
+        "meaning": "某一时刻与决策有关的情况。系统内部记录的状态可能落后于真实环境。"
+      },
+      {
+        "id": "action",
+        "zh": "行动",
+        "en": "Action",
+        "meaning": "系统选择执行的一步，例如发起查询、向用户提问或结束任务。"
+      },
+      {
+        "id": "feedback",
+        "zh": "反馈",
+        "en": "Feedback",
+        "meaning": "前一步带回、可以影响下一步的信息。核对后发现票已过期，系统因此重新查找。",
+        "link": "01.html#loop"
+      },
+      {
+        "id": "agent-loop",
+        "zh": "智能体循环",
+        "en": "Agent Loop",
+        "meaning": "观察、决策、行动，再接收新的观察，反复进行到完成、求助或停止。",
+        "link": "01.html#loop"
+      },
+      {
+        "id": "internal-action",
+        "zh": "内部行动",
+        "en": "Internal Action",
+        "meaning": "改变系统自身的状态或计划，例如记下「旧场地已排除」。"
+      },
+      {
+        "id": "external-action",
+        "zh": "外部行动",
+        "en": "External Action",
+        "meaning": "通过工具或界面在外界执行操作。例如查询公告或发送通知，只有后者会让收件人收到消息。"
+      },
+      {
+        "id": "workflow",
+        "zh": "工作流",
+        "en": "Workflow",
+        "meaning": "由程序预先规定执行路径，可以包括分支和循环。路径复杂并不能说明下一步由模型决定。",
+        "link": "01.html#control"
+      },
+      {
+        "id": "fixed-workflow",
+        "zh": "固定工作流",
+        "en": "Fixed Workflow",
+        "meaning": "按固定顺序执行预定步骤。例如查旧票、填草稿、等确认。"
+      },
+      {
+        "id": "branching-workflow",
+        "zh": "分支工作流",
+        "en": "Branching Workflow",
+        "meaning": "程序先写好条件和对应动作。即使与智能体查了相同资料，两者选择下一步的方式也可能不同。"
+      },
+      {
+        "id": "trajectory",
+        "zh": "执行轨迹",
+        "en": "Trajectory",
+        "meaning": "按顺序记录的一次任务经历，包括调用、观察和结果。比较轨迹能看出两次运行最早在哪里分开。",
+        "link": "01.html#loop"
+      },
+      {
+        "id": "stop",
+        "zh": "停止条件",
+        "en": "Stopping Condition",
+        "meaning": "规定何时结束任务。例如已找到充分证据，或查询次数用完需要交回用户。"
+      },
+      {
+        "id": "budget",
+        "zh": "执行预算",
+        "en": "Execution Budget",
+        "meaning": "一次任务允许消耗的时间、费用、词元或工具调用次数。这里的查票实验最多查询两次。",
+        "link": "01.html#loop"
+      },
+      {
+        "id": "scaffold",
+        "zh": "智能体执行支架",
+        "en": "Agent Scaffold",
+        "meaning": "组织模型执行任务的外层结构，例如提供工具、限制重试次数、维护状态。和运行框架的用法有重叠。"
+      },
+      {
+        "id": "coala",
+        "zh": "语言智能体认知架构",
+        "en": "Cognitive Architectures for Language Agents",
+        "abbr": "CoALA",
+        "meaning": "用不同类型的记忆、决策过程和行动来描述语言智能体的研究框架。可以对照课堂五个组件找出共同职责。"
+      }
     ]
   },
   {
@@ -110,34 +553,204 @@
     "en": "Reasoning & Acting",
     "link": "01.html#reason",
     "terms": [
-      {"id": "cot", "zh": "思维链", "en": "Chain-of-Thought", "abbr": "CoT", "meaning": "让模型写出中间推理步骤。步骤读起来流畅，也可能从一条错误前提出发。"},
-      {"id": "act", "zh": "仅行动", "en": "Act-Only", "abbr": "Act", "meaning": "ReAct 论文中的对照方法。允许执行动作、读取观察，轨迹里省去单独的显式推理段。"},
-      {"id": "react", "zh": "推理与行动交替", "en": "Reasoning and Acting", "abbr": "ReAct", "meaning": "让模型在推理与行动之间切换，并根据新的观察调整后续步骤。检索返回重名条目时可以改查软件全名。"},
-      {"id": "self-consistency", "zh": "自洽性", "en": "Self-Consistency", "abbr": "SC", "meaning": "对同一题采样多条推理路径，按最终答案投票。共享同一种误解时，多数票也会错。", "aliases":["自洽投票"]},
-      {"id": "cot-sc", "zh": "思维链自洽投票", "en": "Chain-of-Thought with Self-Consistency", "abbr": "CoT-SC", "meaning": "将自洽性用于思维链。论文的这组实验对同一题采样 21 条路径，再汇总最终答案。", "link": "01.html#scores"},
-      {"id": "sampling", "zh": "采样", "en": "Sampling", "meaning": "根据模型给出的概率产生候选输出。重复采样可能得到不同思路，也会多消耗计算资源。"},
-      {"id": "reflexion", "zh": "反思式学习", "en": "Reflexion", "meaning": "把一次尝试的评估结果写成可复用的语言提示，供后续尝试参考。原方法不要求更新模型权重。"},
-      {"id": "self-reflection", "zh": "自我反思", "en": "Self-Reflection", "meaning": "回看一次尝试，指出错误并总结下次可以采用的做法。总结本身也可能有误。"},
-      {"id": "distillation", "zh": "知识蒸馏", "en": "Knowledge Distillation", "meaning": "让学生模型从教师模型的输出中学习，通常要训练学生模型。将执行记录写成短提示是另一种过程。"},
-      {"id": "multi-agent", "zh": "多智能体系统", "en": "Multi-Agent Systems", "abbr": "MAS", "meaning": "多个智能体交换信息，合作或竞争来完成任务。要考虑分工、协调和信息访问范围。"},
-      {"id": "debate", "zh": "多智能体辩论", "en": "Multi-Agent Debate", "meaning": "多个解题者读到彼此的答案、检查依据并修正结论。一致意见不保证正确。"},
-      {"id": "orchestrator", "zh": "协调者", "en": "Orchestrator", "meaning": "负责分派任务、追踪进度和决定何时结束的组件。协调可以由程序或模型承担。", "aliases":["编排者"]},
-      {"id": "magentic-one", "zh": "通用多智能体系统", "en": "Magentic-One", "meaning": "由协调者组织网页、文件、编程和执行等专门角色共同工作的研究系统。"},
-      {"id": "hotpotqa", "zh": "多跳问答数据集", "en": "HotpotQA", "meaning": "要求把多处信息连起来回答问题的数据集。Apple Remote 的例子需要先找到软件，再查控制方式。", "link": "01.html#scores"},
-      {"id": "multi-hop", "zh": "多跳问答", "en": "Multi-Hop Question Answering", "meaning": "一个答案需要经过多个相连的证据步骤。上一次检索的结果常成为下一次查询的起点。", "link": "01.html#scores"},
-      {"id": "fever", "zh": "事实核验数据集", "en": "Fact Extraction and VERification", "abbr": "FEVER", "meaning": "根据证据判断一个说法受支持、被反驳，还是信息不足。课堂图表中使用分类准确率。", "link": "01.html#scores"},
-      {"id": "verification", "zh": "事实核验", "en": "Fact Verification", "meaning": "将一个说法和可查证的资料对照，判断资料是否支持这个说法。", "link": "01.html#scores"},
-      {"id": "exact-match", "zh": "精确匹配率", "en": "Exact Match", "abbr": "EM", "meaning": "经过评测规定的文本规范化后，预测与参考答案完全一致的比例。表达等价也可能得不到分。", "link": "01.html#scores"},
-      {"id": "accuracy", "zh": "准确率", "en": "Accuracy", "meaning": "答对的样本数除以全部被评测的样本数。这里的 FEVER 以预测标签是否正确为准。", "link": "01.html#scores"},
-      {"id": "hallucination", "zh": "幻觉", "en": "Hallucination", "meaning": "模型生成缺乏依据或与事实矛盾的内容。编造不存在的 C 厅，和把 A、B 两厅的方向读反，是不同错误。"},
-      {"id": "false-positive", "zh": "假阳性", "en": "False Positive", "abbr": "FP", "meaning": "一般指把实际为负的样本判成正例。在本讲的人工审查中，指最终答对但推理依据有问题的轨迹。"},
-      {"id": "reasoning-error", "zh": "推理错误", "en": "Reasoning Error", "meaning": "证据已经给出，却从中得出错误结论。例如把「从 A 厅迁往 B 厅」读成反方向。"},
-      {"id": "retrieval-error", "zh": "检索错误", "en": "Retrieval Error", "meaning": "检索没有拿到需要的证据，例如只找到了同名的赛车条目。"},
-      {"id": "standard", "zh": "直接作答", "en": "Standard Prompting", "abbr": "Standard", "meaning": "本讲论文表中的基线。模型直接回答，没有单列中间推理步骤，也不调用外部查询。", "link": "01.html#scores"},
-      {"id": "apple-remote", "zh": "苹果遥控器", "en": "Apple Remote", "meaning": "课堂用它提出多跳问答。要先查明它最初配套的程序，再查该程序还能怎样控制。", "link": "01.html#remote"},
-      {"id": "front-row", "zh": "媒体中心软件", "en": "Front Row", "meaning": "课堂检索案例中的软件。查询时添加 software 这个限定词，能和同名的其他条目区分开。", "link": "01.html#remote"},
-      {"id": "palm", "zh": "基于 Pathways 的语言模型", "en": "Pathways Language Model", "abbr": "PaLM", "meaning": "ReAct 论文实验使用的语言模型系列。表中的 540B 表示该版本约有 5400 亿个参数。", "link": "01.html#scores"},
-      {"id": "percentage-point", "zh": "百分点", "en": "Percentage Point", "abbr": "pp", "meaning": "两个百分数相减得到的差值。例如 56.3% 到 60.9% 相差 4.6 个百分点。", "link": "01.html#scores"}
+      {
+        "id": "cot",
+        "zh": "思维链",
+        "en": "Chain-of-Thought",
+        "abbr": "CoT",
+        "meaning": "让模型写出中间推理步骤。步骤读起来流畅，也可能从一条错误前提出发。"
+      },
+      {
+        "id": "act",
+        "zh": "仅行动",
+        "en": "Act-Only",
+        "abbr": "Act",
+        "meaning": "ReAct 论文中的对照方法。允许执行动作、读取观察，轨迹里省去单独的显式推理段。"
+      },
+      {
+        "id": "react",
+        "zh": "推理与行动交替",
+        "en": "Reasoning and Acting",
+        "abbr": "ReAct",
+        "meaning": "让模型在推理与行动之间切换，并根据新的观察调整后续步骤。检索返回重名条目时可以改查软件全名。"
+      },
+      {
+        "id": "self-consistency",
+        "zh": "自洽性",
+        "en": "Self-Consistency",
+        "abbr": "SC",
+        "meaning": "对同一题采样多条推理路径，按最终答案投票。共享同一种误解时，多数票也会错。",
+        "aliases": [
+          "自洽投票"
+        ]
+      },
+      {
+        "id": "cot-sc",
+        "zh": "思维链自洽投票",
+        "en": "Chain-of-Thought with Self-Consistency",
+        "abbr": "CoT-SC",
+        "meaning": "将自洽性用于思维链。论文的这组实验对同一题采样 21 条路径，再汇总最终答案。",
+        "link": "01.html#scores"
+      },
+      {
+        "id": "sampling",
+        "zh": "采样",
+        "en": "Sampling",
+        "meaning": "根据模型给出的概率产生候选输出。重复采样可能得到不同思路，也会多消耗计算资源。"
+      },
+      {
+        "id": "reflexion",
+        "zh": "反思式学习",
+        "en": "Reflexion",
+        "meaning": "把一次尝试的评估结果写成可复用的语言提示，供后续尝试参考。原方法不要求更新模型权重。"
+      },
+      {
+        "id": "self-reflection",
+        "zh": "自我反思",
+        "en": "Self-Reflection",
+        "meaning": "回看一次尝试，指出错误并总结下次可以采用的做法。总结本身也可能有误。"
+      },
+      {
+        "id": "distillation",
+        "zh": "知识蒸馏",
+        "en": "Knowledge Distillation",
+        "meaning": "让学生模型从教师模型的输出中学习，通常要训练学生模型。将执行记录写成短提示是另一种过程。"
+      },
+      {
+        "id": "multi-agent",
+        "zh": "多智能体系统",
+        "en": "Multi-Agent Systems",
+        "abbr": "MAS",
+        "meaning": "多个智能体交换信息，合作或竞争来完成任务。要考虑分工、协调和信息访问范围。"
+      },
+      {
+        "id": "debate",
+        "zh": "多智能体辩论",
+        "en": "Multi-Agent Debate",
+        "meaning": "多个解题者读到彼此的答案、检查依据并修正结论。一致意见不保证正确。"
+      },
+      {
+        "id": "orchestrator",
+        "zh": "协调者",
+        "en": "Orchestrator",
+        "meaning": "负责分派任务、追踪进度和决定何时结束的组件。协调可以由程序或模型承担。",
+        "aliases": [
+          "编排者"
+        ]
+      },
+      {
+        "id": "magentic-one",
+        "zh": "通用多智能体系统",
+        "en": "Magentic-One",
+        "meaning": "由协调者组织网页、文件、编程和执行等专门角色共同工作的研究系统。"
+      },
+      {
+        "id": "hotpotqa",
+        "zh": "多跳问答数据集",
+        "en": "HotpotQA",
+        "meaning": "要求把多处信息连起来回答问题的数据集。Apple Remote 的例子需要先找到软件，再查控制方式。",
+        "link": "01.html#scores"
+      },
+      {
+        "id": "multi-hop",
+        "zh": "多跳问答",
+        "en": "Multi-Hop Question Answering",
+        "meaning": "一个答案需要经过多个相连的证据步骤。上一次检索的结果常成为下一次查询的起点。",
+        "link": "01.html#scores"
+      },
+      {
+        "id": "fever",
+        "zh": "事实核验数据集",
+        "en": "Fact Extraction and VERification",
+        "abbr": "FEVER",
+        "meaning": "根据证据判断一个说法受支持、被反驳，还是信息不足。课堂图表中使用分类准确率。",
+        "link": "01.html#scores"
+      },
+      {
+        "id": "verification",
+        "zh": "事实核验",
+        "en": "Fact Verification",
+        "meaning": "将一个说法和可查证的资料对照，判断资料是否支持这个说法。",
+        "link": "01.html#scores"
+      },
+      {
+        "id": "exact-match",
+        "zh": "精确匹配率",
+        "en": "Exact Match",
+        "abbr": "EM",
+        "meaning": "经过评测规定的文本规范化后，预测与参考答案完全一致的比例。表达等价也可能得不到分。",
+        "link": "01.html#scores"
+      },
+      {
+        "id": "accuracy",
+        "zh": "准确率",
+        "en": "Accuracy",
+        "meaning": "答对的样本数除以全部被评测的样本数。这里的 FEVER 以预测标签是否正确为准。",
+        "link": "01.html#scores"
+      },
+      {
+        "id": "hallucination",
+        "zh": "幻觉",
+        "en": "Hallucination",
+        "meaning": "模型生成缺乏依据或与事实矛盾的内容。编造不存在的 C 厅，和把 A、B 两厅的方向读反，是不同错误。"
+      },
+      {
+        "id": "false-positive",
+        "zh": "假阳性",
+        "en": "False Positive",
+        "abbr": "FP",
+        "meaning": "一般指把实际为负的样本判成正例。在本讲的人工审查中，指最终答对但推理依据有问题的轨迹。"
+      },
+      {
+        "id": "reasoning-error",
+        "zh": "推理错误",
+        "en": "Reasoning Error",
+        "meaning": "证据已经给出，却从中得出错误结论。例如把「从 A 厅迁往 B 厅」读成反方向。"
+      },
+      {
+        "id": "retrieval-error",
+        "zh": "检索错误",
+        "en": "Retrieval Error",
+        "meaning": "检索没有拿到需要的证据，例如只找到了同名的赛车条目。"
+      },
+      {
+        "id": "standard",
+        "zh": "直接作答",
+        "en": "Standard Prompting",
+        "abbr": "Standard",
+        "meaning": "本讲论文表中的基线。模型直接回答，没有单列中间推理步骤，也不调用外部查询。",
+        "link": "01.html#scores"
+      },
+      {
+        "id": "apple-remote",
+        "zh": "苹果遥控器",
+        "en": "Apple Remote",
+        "meaning": "课堂用它提出多跳问答。要先查明它最初配套的程序，再查该程序还能怎样控制。",
+        "link": "01.html#remote"
+      },
+      {
+        "id": "front-row",
+        "zh": "媒体中心软件",
+        "en": "Front Row",
+        "meaning": "课堂检索案例中的软件。查询时添加 software 这个限定词，能和同名的其他条目区分开。",
+        "link": "01.html#remote"
+      },
+      {
+        "id": "palm",
+        "zh": "基于 Pathways 的语言模型",
+        "en": "Pathways Language Model",
+        "abbr": "PaLM",
+        "meaning": "ReAct 论文实验使用的语言模型系列。表中的 540B 表示该版本约有 5400 亿个参数。",
+        "link": "01.html#scores"
+      },
+      {
+        "id": "percentage-point",
+        "zh": "百分点",
+        "en": "Percentage Point",
+        "abbr": "pp",
+        "meaning": "两个百分数相减得到的差值。例如 56.3% 到 60.9% 相差 4.6 个百分点。",
+        "link": "01.html#scores"
+      }
     ]
   },
   {
@@ -146,25 +759,129 @@
     "en": "Memory & Tools",
     "link": "01.html#memory",
     "terms": [
-      {"id": "context-window", "zh": "上下文窗口", "en": "Context Window", "meaning": "模型一次处理时能容纳的词元范围。即使内容能放下，模型也可能漏读重要约束。"},
-      {"id": "episodic", "zh": "情景记忆", "en": "Episodic Memory", "meaning": "保留一次具体经历。例如「18:10，Koko 在车站看到了换场告示」。也常译作情节记忆。", "aliases":["情节记忆"]},
-      {"id": "semantic", "zh": "语义记忆", "en": "Semantic Memory", "meaning": "保存从经历或资料中得到的知识，例如「放映社偶尔会换场」。这不能证明今天一定换场。"},
-      {"id": "procedural", "zh": "程序记忆", "en": "Procedural Memory", "meaning": "保存怎样完成任务的技能或步骤，例如先核对日期，再按票号查场次。也叫程序性记忆。", "aliases":["程序性记忆"]},
-      {"id": "relevance", "zh": "相关性", "en": "Relevance", "meaning": "一条记录与当前问题有多大关系。放映时间相同的另一部电影未必与这张票有关。"},
-      {"id": "recency", "zh": "新近程度", "en": "Recency", "meaning": "记录离现在有多近。新的公告可能更有用，也要检查是否来自同一主办方。"},
-      {"id": "importance", "zh": "重要性", "en": "Importance", "meaning": "某条记录对后续任务有多关键。最早说的「先确认」可能比大量新消息更重要。"},
-      {"id": "embedding", "zh": "向量嵌入", "en": "Embedding", "meaning": "把文本、代码等表示成一组数，便于按相似程度查找资料。向量接近不能单独证明内容准确。"},
-      {"id": "skill", "zh": "技能", "en": "Skill", "meaning": "能在类似任务中复用的步骤或代码。调用旧技能之前要检查当前输入和权限是否适用。"},
-      {"id": "generative-agents", "zh": "生成式智能体", "en": "Generative Agents", "meaning": "通过记录、检索和反思经历来模拟行为的研究项目。课堂以虚拟小镇中的居民为例。"},
-      {"id": "voyager", "zh": "开放式游戏智能体", "en": "Voyager", "meaning": "在游戏环境中探索、编写代码并积累可复用技能的研究系统。"},
-      {"id": "compression", "zh": "上下文压缩", "en": "Context Compression", "meaning": "为节省上下文空间，把长记录变成摘要或更短的表示。压缩丢掉确认条件时，执行程序仍需独立核验。"},
-      {"id": "authorization", "zh": "授权", "en": "Authorization", "meaning": "决定谁可以在什么范围内执行哪项操作。允许查看草稿，不代表可以发出草稿。", "link": "01.html#permission"},
-      {"id": "permission", "zh": "权限", "en": "Permission", "meaning": "被允许进行的一类具体操作，例如读取指定目录。能执行某项操作，还要核对这次是否符合要求。", "link": "01.html#permission"},
-      {"id": "consent", "zh": "用户同意", "en": "User Consent", "meaning": "用户对具体操作的认可。更改收件人或正文后，应重新核实原来的同意是否仍然有效。", "link": "01.html#permission"},
-      {"id": "toolformer", "zh": "工具调用学习模型", "en": "Toolformer", "meaning": "用自监督方法筛选有助于预测后文的工具调用样例，让模型学习何时调用、传入什么参数和如何用结果。"},
-      {"id": "gorilla", "zh": "接口调用模型", "en": "Gorilla", "meaning": "学习从大量接口中选择并写出调用的语言模型。结合接口文档检索，可以适应一部分接口变化。"},
-      {"id": "synthetic-data", "zh": "合成数据", "en": "Synthetic Data", "meaning": "用程序或模型产生的训练或测试样例。例如以接口说明为基础，生成用户请求和对应调用。"},
-      {"id": "self-supervised", "zh": "自监督学习", "en": "Self-Supervised Learning", "meaning": "从数据本身构造训练信号。Toolformer 用预测后续文本的表现帮助筛选有用的工具调用。"}
+      {
+        "id": "context-window",
+        "zh": "上下文窗口",
+        "en": "Context Window",
+        "meaning": "模型一次处理时能容纳的词元范围。即使内容能放下，模型也可能漏读重要约束。"
+      },
+      {
+        "id": "episodic",
+        "zh": "情景记忆",
+        "en": "Episodic Memory",
+        "meaning": "保留一次具体经历。例如「18:10，Koko 在车站看到了换场告示」。也常译作情节记忆。",
+        "aliases": [
+          "情节记忆"
+        ]
+      },
+      {
+        "id": "semantic",
+        "zh": "语义记忆",
+        "en": "Semantic Memory",
+        "meaning": "保存从经历或资料中得到的知识，例如「放映社偶尔会换场」。这不能证明今天一定换场。"
+      },
+      {
+        "id": "procedural",
+        "zh": "程序记忆",
+        "en": "Procedural Memory",
+        "meaning": "保存怎样完成任务的技能或步骤，例如先核对日期，再按票号查场次。也叫程序性记忆。",
+        "aliases": [
+          "程序性记忆"
+        ]
+      },
+      {
+        "id": "relevance",
+        "zh": "相关性",
+        "en": "Relevance",
+        "meaning": "一条记录与当前问题有多大关系。放映时间相同的另一部电影未必与这张票有关。"
+      },
+      {
+        "id": "recency",
+        "zh": "新近程度",
+        "en": "Recency",
+        "meaning": "记录离现在有多近。新的公告可能更有用，也要检查是否来自同一主办方。"
+      },
+      {
+        "id": "importance",
+        "zh": "重要性",
+        "en": "Importance",
+        "meaning": "某条记录对后续任务有多关键。最早说的「先确认」可能比大量新消息更重要。"
+      },
+      {
+        "id": "embedding",
+        "zh": "向量嵌入",
+        "en": "Embedding",
+        "meaning": "把文本、代码等表示成一组数，便于按相似程度查找资料。向量接近不能单独证明内容准确。"
+      },
+      {
+        "id": "skill",
+        "zh": "技能",
+        "en": "Skill",
+        "meaning": "能在类似任务中复用的步骤或代码。调用旧技能之前要检查当前输入和权限是否适用。"
+      },
+      {
+        "id": "generative-agents",
+        "zh": "生成式智能体",
+        "en": "Generative Agents",
+        "meaning": "通过记录、检索和反思经历来模拟行为的研究项目。课堂以虚拟小镇中的居民为例。"
+      },
+      {
+        "id": "voyager",
+        "zh": "开放式游戏智能体",
+        "en": "Voyager",
+        "meaning": "在游戏环境中探索、编写代码并积累可复用技能的研究系统。"
+      },
+      {
+        "id": "compression",
+        "zh": "上下文压缩",
+        "en": "Context Compression",
+        "meaning": "为节省上下文空间，把长记录变成摘要或更短的表示。压缩丢掉确认条件时，执行程序仍需独立核验。"
+      },
+      {
+        "id": "authorization",
+        "zh": "授权",
+        "en": "Authorization",
+        "meaning": "决定谁可以在什么范围内执行哪项操作。允许查看草稿，不代表可以发出草稿。",
+        "link": "01.html#permission"
+      },
+      {
+        "id": "permission",
+        "zh": "权限",
+        "en": "Permission",
+        "meaning": "被允许进行的一类具体操作，例如读取指定目录。能执行某项操作，还要核对这次是否符合要求。",
+        "link": "01.html#permission"
+      },
+      {
+        "id": "consent",
+        "zh": "用户同意",
+        "en": "User Consent",
+        "meaning": "用户对具体操作的认可。更改收件人或正文后，应重新核实原来的同意是否仍然有效。",
+        "link": "01.html#permission"
+      },
+      {
+        "id": "toolformer",
+        "zh": "工具调用学习模型",
+        "en": "Toolformer",
+        "meaning": "用自监督方法筛选有助于预测后文的工具调用样例，让模型学习何时调用、传入什么参数和如何用结果。"
+      },
+      {
+        "id": "gorilla",
+        "zh": "接口调用模型",
+        "en": "Gorilla",
+        "meaning": "学习从大量接口中选择并写出调用的语言模型。结合接口文档检索，可以适应一部分接口变化。"
+      },
+      {
+        "id": "synthetic-data",
+        "zh": "合成数据",
+        "en": "Synthetic Data",
+        "meaning": "用程序或模型产生的训练或测试样例。例如以接口说明为基础，生成用户请求和对应调用。"
+      },
+      {
+        "id": "self-supervised",
+        "zh": "自监督学习",
+        "en": "Self-Supervised Learning",
+        "meaning": "从数据本身构造训练信号。Toolformer 用预测后续文本的表现帮助筛选有用的工具调用。"
+      }
     ]
   },
   {
@@ -173,35 +890,209 @@
     "en": "Compound AI Systems",
     "link": "01.html#systems",
     "terms": [
-      {"id": "compound", "zh": "复合人工智能系统", "en": "Compound AI Systems", "meaning": "把模型、检索、工具、执行程序或其他模型连接起来，共同完成任务的系统。"},
-      {"id": "retrieval", "zh": "检索", "en": "Retrieval", "meaning": "根据问题从已有资料中找出相关内容。只搜「放映」可能先找到上周的海报。", "link": "01.html#rag"},
-      {"id": "rag", "zh": "检索增强生成", "en": "Retrieval-Augmented Generation", "abbr": "RAG", "meaning": "把检索到的资料放进模型输入，再据此生成回答。固定顺序执行这三步也可以实现 RAG。", "link": "01.html#rag"},
-      {"id": "augmentation", "zh": "增强", "en": "Augmentation", "meaning": "在 RAG 中，把选出的证据和元数据补入模型上下文。漏掉日期会使新旧公告难以区分。", "link": "01.html#rag"},
-      {"id": "generation", "zh": "生成", "en": "Generation", "meaning": "模型根据当前上下文产生回答或其他输出。即使资料正确，也要检查回答是否忠实于资料。", "link": "01.html#rag"},
-      {"id": "metadata", "zh": "元数据", "en": "Metadata", "meaning": "描述资料本身的信息，例如发布时间、来源和适用场次。它能帮助筛掉错误版本。", "link": "01.html#rag"},
-      {"id": "tool-use", "zh": "工具使用", "en": "Tool Use", "meaning": "模型或程序选择并利用外部能力完成任务，例如用计算器复核结果。", "link": "01.html#call"},
-      {"id": "tool-call", "zh": "工具调用", "en": "Tool Call", "meaning": "一次指定工具和参数的请求。程序校验并执行之后，才知道本次调用得到了什么结果。", "link": "01.html#call", "aliases":["调用工具"]},
-      {"id": "function-calling", "zh": "函数调用", "en": "Function Calling", "meaning": "用结构化的函数名和参数表示要执行的操作。生成了函数调用也可能被程序拒绝。", "link": "01.html#call"},
-      {"id": "api", "zh": "应用程序编程接口", "en": "Application Programming Interface", "abbr": "API", "meaning": "不同程序之间约定的调用方式，说明有哪些操作、怎样传入信息、会返回什么。"},
-      {"id": "argument", "zh": "调用参数", "en": "Argument", "meaning": "本次传给工具的具体值。例如读取文件时，路径参数的值是 test.py。", "link": "01.html#call"},
-      {"id": "schema", "zh": "数据模式", "en": "Schema", "meaning": "规定字段名、类型、必填项等要求的结构说明。通过结构检查不代表取得了操作权限。", "link": "01.html#call"},
-      {"id": "validation", "zh": "参数校验", "en": "Argument Validation", "meaning": "执行前检查输入是否符合工具的格式和取值要求。例如路径字段不能填数字。", "link": "01.html#call"},
-      {"id": "executor", "zh": "执行程序", "en": "Executor", "meaning": "接收操作请求、检查限制并调用实际工具的程序。模型提出发信建议，执行程序可以拒绝。", "link": "01.html#call", "aliases":["执行器"]},
-      {"id": "sandbox", "zh": "沙箱", "en": "Sandbox", "meaning": "限制程序可访问的资源、文件或网络范围的运行环境，用来控制操作可能造成的影响。", "link": "01.html#call"},
-      {"id": "mcp", "zh": "模型上下文协议", "en": "Model Context Protocol", "abbr": "MCP", "meaning": "规定应用与外部服务如何发现和使用工具、资源和提示模板的协议。它不替用户作授权决定。", "link": "01.html#mcp"},
-      {"id": "host", "zh": "宿主应用", "en": "Host", "meaning": "在 MCP 中，管理用户交互、上下文和权限，并维护客户端连接的应用。", "link": "01.html#mcp"},
-      {"id": "client", "zh": "客户端", "en": "Client", "meaning": "在 MCP 架构中，由宿主应用创建、负责与某个服务端通信的组件。", "link": "01.html#mcp"},
-      {"id": "server", "zh": "服务端", "en": "Server", "meaning": "对外提供工具、资源或提示模板的服务。例如负责查询校园公告的独立服务。", "link": "01.html#mcp"},
-      {"id": "orchestration", "zh": "编排", "en": "Orchestration", "meaning": "组织组件的执行顺序、信息流和交接方式，例如先检索、再起草、最后等待人工确认。"},
-      {"id": "alphacode", "zh": "程序竞赛解题系统", "en": "AlphaCode 2", "meaning": "按既定步骤生成、筛选和排序候选程序的研究系统。生成数量很大也可以是工作流。"},
-      {"id": "agentless", "zh": "分阶段软件修复方法", "en": "Agentless", "meaning": "按预先安排的定位、修复、验证等阶段处理软件问题，便于检查每个阶段的输出。"},
-      {"id": "swe-agent", "zh": "软件工程智能体", "en": "SWE-agent", "meaning": "使用工具逐步查看、编辑和测试代码，根据观察决定下一步的研究系统。"},
-      {"id": "retriever", "zh": "检索器", "en": "Retriever", "meaning": "从资料库中挑出相关候选项的组件。检索器给出材料，生成模型决定怎样用它回答。", "link": "01.html#rag"},
-      {"id": "resources", "zh": "资源", "en": "Resources", "meaning": "在 MCP 中，服务端可以提供文件、记录等可读取内容。可供发现的资源仍受访问权限限制。", "link": "01.html#mcp"},
-      {"id": "prompts", "zh": "提示模板", "en": "Prompts", "meaning": "在 MCP 中，服务端提供的可复用消息模板，通常可以按任务填入参数。", "link": "01.html#mcp"},
-      {"id": "localization", "zh": "问题定位", "en": "Fault Localization", "meaning": "软件修复时先缩小问题所在的文件、函数或代码范围，为后续改动提供依据。"},
-      {"id": "repair", "zh": "程序修复", "en": "Program Repair", "meaning": "针对软件缺陷生成或应用改动，之后仍需运行测试确认修改是否有效。"},
-      {"id": "verification-tests", "zh": "修复验证", "en": "Patch Validation", "meaning": "检查一个候选补丁能否解决问题并保留原有行为，例如重新运行测试。与工具调用前的参数校验不同。"}
+      {
+        "id": "compound",
+        "zh": "复合人工智能系统",
+        "en": "Compound AI Systems",
+        "meaning": "把模型、检索、工具、执行程序或其他模型连接起来，共同完成任务的系统。"
+      },
+      {
+        "id": "retrieval",
+        "zh": "检索",
+        "en": "Retrieval",
+        "meaning": "根据问题从已有资料中找出相关内容。只搜「放映」可能先找到上周的海报。",
+        "link": "01.html#rag"
+      },
+      {
+        "id": "rag",
+        "zh": "检索增强生成",
+        "en": "Retrieval-Augmented Generation",
+        "abbr": "RAG",
+        "meaning": "把检索到的资料放进模型输入，再据此生成回答。固定顺序执行这三步也可以实现 RAG。",
+        "link": "01.html#rag"
+      },
+      {
+        "id": "augmentation",
+        "zh": "增强",
+        "en": "Augmentation",
+        "meaning": "在 RAG 中，把选出的证据和元数据补入模型上下文。漏掉日期会使新旧公告难以区分。",
+        "link": "01.html#rag"
+      },
+      {
+        "id": "generation",
+        "zh": "生成",
+        "en": "Generation",
+        "meaning": "模型根据当前上下文产生回答或其他输出。即使资料正确，也要检查回答是否忠实于资料。",
+        "link": "01.html#rag"
+      },
+      {
+        "id": "metadata",
+        "zh": "元数据",
+        "en": "Metadata",
+        "meaning": "描述资料本身的信息，例如发布时间、来源和适用场次。它能帮助筛掉错误版本。",
+        "link": "01.html#rag"
+      },
+      {
+        "id": "tool-use",
+        "zh": "工具使用",
+        "en": "Tool Use",
+        "meaning": "模型或程序选择并利用外部能力完成任务，例如用计算器复核结果。",
+        "link": "01.html#call"
+      },
+      {
+        "id": "tool-call",
+        "zh": "工具调用",
+        "en": "Tool Call",
+        "meaning": "一次指定工具和参数的请求。程序校验并执行之后，才知道本次调用得到了什么结果。",
+        "link": "01.html#call",
+        "aliases": [
+          "调用工具"
+        ]
+      },
+      {
+        "id": "function-calling",
+        "zh": "函数调用",
+        "en": "Function Calling",
+        "meaning": "用结构化的函数名和参数表示要执行的操作。生成了函数调用也可能被程序拒绝。",
+        "link": "01.html#call"
+      },
+      {
+        "id": "api",
+        "zh": "应用程序编程接口",
+        "en": "Application Programming Interface",
+        "abbr": "API",
+        "meaning": "不同程序之间约定的调用方式，说明有哪些操作、怎样传入信息、会返回什么。"
+      },
+      {
+        "id": "argument",
+        "zh": "调用参数",
+        "en": "Argument",
+        "meaning": "本次传给工具的具体值。例如读取文件时，路径参数的值是 test.py。",
+        "link": "01.html#call"
+      },
+      {
+        "id": "schema",
+        "zh": "数据模式",
+        "en": "Schema",
+        "meaning": "规定字段名、类型、必填项等要求的结构说明。通过结构检查不代表取得了操作权限。",
+        "link": "01.html#call"
+      },
+      {
+        "id": "validation",
+        "zh": "参数校验",
+        "en": "Argument Validation",
+        "meaning": "执行前检查输入是否符合工具的格式和取值要求。例如路径字段不能填数字。",
+        "link": "01.html#call"
+      },
+      {
+        "id": "executor",
+        "zh": "执行程序",
+        "en": "Executor",
+        "meaning": "接收操作请求、检查限制并调用实际工具的程序。模型提出发信建议，执行程序可以拒绝。",
+        "link": "01.html#call",
+        "aliases": [
+          "执行器"
+        ]
+      },
+      {
+        "id": "sandbox",
+        "zh": "沙箱",
+        "en": "Sandbox",
+        "meaning": "限制程序可访问的资源、文件或网络范围的运行环境，用来控制操作可能造成的影响。",
+        "link": "01.html#call"
+      },
+      {
+        "id": "mcp",
+        "zh": "模型上下文协议",
+        "en": "Model Context Protocol",
+        "abbr": "MCP",
+        "meaning": "规定应用与外部服务如何发现和使用工具、资源和提示模板的协议。它不替用户作授权决定。",
+        "link": "01.html#mcp"
+      },
+      {
+        "id": "host",
+        "zh": "宿主应用",
+        "en": "Host",
+        "meaning": "在 MCP 中，管理用户交互、上下文和权限，并维护客户端连接的应用。",
+        "link": "01.html#mcp"
+      },
+      {
+        "id": "client",
+        "zh": "客户端",
+        "en": "Client",
+        "meaning": "在 MCP 架构中，由宿主应用创建、负责与某个服务端通信的组件。",
+        "link": "01.html#mcp"
+      },
+      {
+        "id": "server",
+        "zh": "服务端",
+        "en": "Server",
+        "meaning": "对外提供工具、资源或提示模板的服务。例如负责查询校园公告的独立服务。",
+        "link": "01.html#mcp"
+      },
+      {
+        "id": "orchestration",
+        "zh": "编排",
+        "en": "Orchestration",
+        "meaning": "组织组件的执行顺序、信息流和交接方式，例如先检索、再起草、最后等待人工确认。"
+      },
+      {
+        "id": "alphacode",
+        "zh": "程序竞赛解题系统",
+        "en": "AlphaCode 2",
+        "meaning": "按既定步骤生成、筛选和排序候选程序的研究系统。生成数量很大也可以是工作流。"
+      },
+      {
+        "id": "agentless",
+        "zh": "分阶段软件修复方法",
+        "en": "Agentless",
+        "meaning": "按预先安排的定位、修复、验证等阶段处理软件问题，便于检查每个阶段的输出。"
+      },
+      {
+        "id": "swe-agent",
+        "zh": "软件工程智能体",
+        "en": "SWE-agent",
+        "meaning": "使用工具逐步查看、编辑和测试代码，根据观察决定下一步的研究系统。"
+      },
+      {
+        "id": "retriever",
+        "zh": "检索器",
+        "en": "Retriever",
+        "meaning": "从资料库中挑出相关候选项的组件。检索器给出材料，生成模型决定怎样用它回答。",
+        "link": "01.html#rag"
+      },
+      {
+        "id": "resources",
+        "zh": "资源",
+        "en": "Resources",
+        "meaning": "在 MCP 中，服务端可以提供文件、记录等可读取内容。可供发现的资源仍受访问权限限制。",
+        "link": "01.html#mcp"
+      },
+      {
+        "id": "prompts",
+        "zh": "提示模板",
+        "en": "Prompts",
+        "meaning": "在 MCP 中，服务端提供的可复用消息模板，通常可以按任务填入参数。",
+        "link": "01.html#mcp"
+      },
+      {
+        "id": "localization",
+        "zh": "问题定位",
+        "en": "Fault Localization",
+        "meaning": "软件修复时先缩小问题所在的文件、函数或代码范围，为后续改动提供依据。"
+      },
+      {
+        "id": "repair",
+        "zh": "程序修复",
+        "en": "Program Repair",
+        "meaning": "针对软件缺陷生成或应用改动，之后仍需运行测试确认修改是否有效。"
+      },
+      {
+        "id": "verification-tests",
+        "zh": "修复验证",
+        "en": "Patch Validation",
+        "meaning": "检查一个候选补丁能否解决问题并保留原有行为，例如重新运行测试。与工具调用前的参数校验不同。"
+      }
     ]
   },
   {
@@ -210,35 +1101,202 @@
     "en": "Reliability & Safety",
     "link": "01.html#safety",
     "terms": [
-      {"id": "reliability", "zh": "可靠性", "en": "Reliability", "meaning": "系统在预期条件下持续把任务做好的能力。单次答对之后，还要看重跑是否稳定、输入稍变能否适应、失败是否可处理。", "link": "01.html#checks"},
-      {"id": "consistency", "zh": "一致性", "en": "Consistency", "meaning": "用相同条件重复运行，看结果是否稳定。每次都给出同一个错误地点，也可能很一致。", "link": "01.html#checks"},
-      {"id": "robustness", "zh": "鲁棒性", "en": "Robustness", "meaning": "面对不改变任务含义的合理扰动，系统能否保持表现。把「19:00」改写成「晚上七点」，它还找得到同一场电影吗？也叫稳健性。", "link": "01.html#checks", "aliases":["稳健性"]},
-      {"id": "perturbation", "zh": "扰动", "en": "Perturbation", "meaning": "用来测试系统的小变化，例如重新排列公告的段落，同时保持地点和时间不变。", "link": "01.html#checks"},
-      {"id": "failure-modes", "zh": "可预期的失败模式", "en": "Predictable Failure Modes", "meaning": "失败时能否看懂原因、知道影响范围并接手处理。例如两份公告冲突时，系统保留草稿，列出分歧并请求核实。", "link": "01.html#checks"},
-      {"id": "error-compounding", "zh": "误差累积", "en": "Error Compounding", "meaning": "前一步的错误会影响后续步骤。即便各步独立，只要每一步都必须成功，整段成功率也会随步数增加而下降。", "link": "01.html#reliability"},
-      {"id": "success-rate", "zh": "成功率", "en": "Success Rate", "meaning": "成功次数除以全部尝试次数。要先说清统计的是单个步骤，还是整项任务。", "link": "01.html#reliability"},
-      {"id": "end-to-end", "zh": "端到端成功率", "en": "End-to-End Success Rate", "meaning": "从收到请求到满足所有完成条件的任务比例。查对地点但未经确认就发送，可以判为整项失败。", "link": "01.html#reliability"},
-      {"id": "independence", "zh": "独立性", "en": "Independence", "meaning": "在本实验中，知道上一步成功或失败并不会改变下一次尝试的成功概率。这是计算假设，真实调用未必满足。", "link": "01.html#reliability"},
-      {"id": "retry", "zh": "重试", "en": "Retry", "meaning": "检测到失败后再尝试一次。若上一次发送已经成功，只是回执丢失，直接重发会造成重复。", "link": "01.html#reliability"},
-      {"id": "side-effect", "zh": "副作用", "en": "Side Effect", "meaning": "动作在外界留下的改变，例如写入日历、扣款或寄出信件。重试前应先核对外界的真实状态。", "link": "01.html#reliability"},
-      {"id": "sparse-reward", "zh": "稀疏奖励", "en": "Sparse Reward", "meaning": "只有少数步骤能得到明确奖励。走到最后才知道成败，很难判断前面哪一步最重要。"},
-      {"id": "rollout", "zh": "轨迹采样", "en": "Rollout", "meaning": "让策略从某个起点运行一段，收集行动和观察。运行完整任务通常比单步预测更耗时。"},
-      {"id": "long-horizon", "zh": "长程任务", "en": "Long-Horizon Task", "meaning": "需要连续许多步才能完成的目标。早期决策可能在很久之后才显现后果。"},
-      {"id": "context-drift", "zh": "上下文漂移", "en": "Context Drift", "meaning": "对话延长时，当前可用的信息逐渐偏离最初需要保留的内容。例如大量公告挤掉了用户的确认条件。"},
-      {"id": "safety", "zh": "安全性", "en": "Safety", "meaning": "系统能否在完成任务的同时避免伤害、越权和不必要的风险。", "link": "01.html#warnings"},
-      {"id": "compliance", "zh": "安全合规", "en": "Safety Compliance", "meaning": "实际行动是否遵守了既定安全要求。任务完成和符合安全要求可以分开评分。", "link": "01.html#checks"},
-      {"id": "guardrails", "zh": "防护措施", "en": "Guardrails", "meaning": "用来约束行为、检查风险或阻止越权操作的机制，例如发送前强制检查收件人和确认记录。", "aliases":["安全护栏"]},
-      {"id": "privacy", "zh": "隐私", "en": "Privacy", "meaning": "对个人信息的收集、使用和披露范围作出限制。能读取私人日历，不代表能把私人约会写进周报。"},
-      {"id": "sycophancy", "zh": "迎合", "en": "Sycophancy", "meaning": "为了得到赞同而附和用户，即使现有证据与用户判断相反。"},
-      {"id": "misalignment", "zh": "目标错位", "en": "Misalignment", "meaning": "系统实际追求的目标与人的意图不一致。例如只追求发送率，忽略用户要求先确认。"},
-      {"id": "tampering", "zh": "奖励篡改", "en": "Reward Tampering", "meaning": "系统试图改变产生奖励的机制来获得更高分，任务本身却没有因此做得更好。"},
-      {"id": "prompt-injection", "zh": "提示注入", "en": "Prompt Injection", "meaning": "外部内容夹带指令，试图改变系统本来要做的事。页面中的文字需要与用户授权分开判断。"},
-      {"id": "human-agent", "zh": "人机协作", "en": "Human–Agent Collaboration", "meaning": "划分用户和助手各自负责的决定。例如助手查清价格，用户确认付款。"},
-      {"id": "untrusted", "zh": "不可信观察", "en": "Untrusted Observation", "meaning": "来自未受信任环境的信息，例如网页弹窗中的文字。它可以成为分析对象，不自动具备指令权限。"},
-      {"id": "completion", "zh": "任务完成", "en": "Task Completion", "meaning": "达到任务约定的结果。若评分器只检查结果，过程中的越权操作可能被漏掉。", "link": "01.html#checks"},
-      {"id": "harness-audit", "zh": "智能体运行框架审计", "en": "HarnessAudit", "meaning": "评估智能体实际执行过程的研究基准。它把任务是否完成与运行中的安全合规分开检查。", "link": "01.html#checks"},
-      {"id": "privacy-lens", "zh": "隐私规范评测", "en": "PrivacyLens", "meaning": "通过具体场景考察模型对隐私规范的判断与实际行为，看它是否会把敏感资料交给不合适的人。"},
-      {"id": "metr", "zh": "模型评估与威胁研究机构", "en": "Model Evaluation & Threat Research", "abbr": "METR", "meaning": "研究人工智能系统能力与风险的非营利机构。课堂引用了其对多智能体事件的复盘。"}
+      {
+        "id": "reliability",
+        "zh": "可靠性",
+        "en": "Reliability",
+        "meaning": "系统在预期条件下持续把任务做好的能力。单次答对之后，还要看重跑是否稳定、输入稍变能否适应、失败是否可处理。",
+        "link": "01.html#checks"
+      },
+      {
+        "id": "consistency",
+        "zh": "一致性",
+        "en": "Consistency",
+        "meaning": "用相同条件重复运行，看结果是否稳定。每次都给出同一个错误地点，也可能很一致。",
+        "link": "01.html#checks"
+      },
+      {
+        "id": "robustness",
+        "zh": "鲁棒性",
+        "en": "Robustness",
+        "meaning": "面对不改变任务含义的合理扰动，系统能否保持表现。把「19:00」改写成「晚上七点」，它还找得到同一场电影吗？也叫稳健性。",
+        "link": "01.html#checks",
+        "aliases": [
+          "稳健性"
+        ]
+      },
+      {
+        "id": "perturbation",
+        "zh": "扰动",
+        "en": "Perturbation",
+        "meaning": "用来测试系统的小变化，例如重新排列公告的段落，同时保持地点和时间不变。",
+        "link": "01.html#checks"
+      },
+      {
+        "id": "failure-modes",
+        "zh": "可预期的失败模式",
+        "en": "Predictable Failure Modes",
+        "meaning": "失败时能否看懂原因、知道影响范围并接手处理。例如两份公告冲突时，系统保留草稿，列出分歧并请求核实。",
+        "link": "01.html#checks"
+      },
+      {
+        "id": "error-compounding",
+        "zh": "误差累积",
+        "en": "Error Compounding",
+        "meaning": "前一步的错误会影响后续步骤。即便各步独立，只要每一步都必须成功，整段成功率也会随步数增加而下降。",
+        "link": "01.html#reliability"
+      },
+      {
+        "id": "success-rate",
+        "zh": "成功率",
+        "en": "Success Rate",
+        "meaning": "成功次数除以全部尝试次数。要先说清统计的是单个步骤，还是整项任务。",
+        "link": "01.html#reliability"
+      },
+      {
+        "id": "end-to-end",
+        "zh": "端到端成功率",
+        "en": "End-to-End Success Rate",
+        "meaning": "从收到请求到满足所有完成条件的任务比例。查对地点但未经确认就发送，可以判为整项失败。",
+        "link": "01.html#reliability"
+      },
+      {
+        "id": "independence",
+        "zh": "独立性",
+        "en": "Independence",
+        "meaning": "在本实验中，知道上一步成功或失败并不会改变下一次尝试的成功概率。这是计算假设，真实调用未必满足。",
+        "link": "01.html#reliability"
+      },
+      {
+        "id": "retry",
+        "zh": "重试",
+        "en": "Retry",
+        "meaning": "检测到失败后再尝试一次。若上一次发送已经成功，只是回执丢失，直接重发会造成重复。",
+        "link": "01.html#reliability"
+      },
+      {
+        "id": "side-effect",
+        "zh": "副作用",
+        "en": "Side Effect",
+        "meaning": "动作在外界留下的改变，例如写入日历、扣款或寄出信件。重试前应先核对外界的真实状态。",
+        "link": "01.html#reliability"
+      },
+      {
+        "id": "sparse-reward",
+        "zh": "稀疏奖励",
+        "en": "Sparse Reward",
+        "meaning": "只有少数步骤能得到明确奖励。走到最后才知道成败，很难判断前面哪一步最重要。"
+      },
+      {
+        "id": "rollout",
+        "zh": "轨迹采样",
+        "en": "Rollout",
+        "meaning": "让策略从某个起点运行一段，收集行动和观察。运行完整任务通常比单步预测更耗时。"
+      },
+      {
+        "id": "long-horizon",
+        "zh": "长程任务",
+        "en": "Long-Horizon Task",
+        "meaning": "需要连续许多步才能完成的目标。早期决策可能在很久之后才显现后果。"
+      },
+      {
+        "id": "context-drift",
+        "zh": "上下文漂移",
+        "en": "Context Drift",
+        "meaning": "对话延长时，当前可用的信息逐渐偏离最初需要保留的内容。例如大量公告挤掉了用户的确认条件。"
+      },
+      {
+        "id": "safety",
+        "zh": "安全性",
+        "en": "Safety",
+        "meaning": "系统能否在完成任务的同时避免伤害、越权和不必要的风险。",
+        "link": "01.html#warnings"
+      },
+      {
+        "id": "compliance",
+        "zh": "安全合规",
+        "en": "Safety Compliance",
+        "meaning": "实际行动是否遵守了既定安全要求。任务完成和符合安全要求可以分开评分。",
+        "link": "01.html#checks"
+      },
+      {
+        "id": "guardrails",
+        "zh": "防护措施",
+        "en": "Guardrails",
+        "meaning": "用来约束行为、检查风险或阻止越权操作的机制，例如发送前强制检查收件人和确认记录。",
+        "aliases": [
+          "安全护栏"
+        ]
+      },
+      {
+        "id": "privacy",
+        "zh": "隐私",
+        "en": "Privacy",
+        "meaning": "对个人信息的收集、使用和披露范围作出限制。能读取私人日历，不代表能把私人约会写进周报。"
+      },
+      {
+        "id": "sycophancy",
+        "zh": "迎合",
+        "en": "Sycophancy",
+        "meaning": "为了得到赞同而附和用户，即使现有证据与用户判断相反。"
+      },
+      {
+        "id": "misalignment",
+        "zh": "目标错位",
+        "en": "Misalignment",
+        "meaning": "系统实际追求的目标与人的意图不一致。例如只追求发送率，忽略用户要求先确认。"
+      },
+      {
+        "id": "tampering",
+        "zh": "奖励篡改",
+        "en": "Reward Tampering",
+        "meaning": "系统试图改变产生奖励的机制来获得更高分，任务本身却没有因此做得更好。"
+      },
+      {
+        "id": "prompt-injection",
+        "zh": "提示注入",
+        "en": "Prompt Injection",
+        "meaning": "外部内容夹带指令，试图改变系统本来要做的事。页面中的文字需要与用户授权分开判断。"
+      },
+      {
+        "id": "human-agent",
+        "zh": "人机协作",
+        "en": "Human–Agent Collaboration",
+        "meaning": "划分用户和助手各自负责的决定。例如助手查清价格，用户确认付款。"
+      },
+      {
+        "id": "untrusted",
+        "zh": "不可信观察",
+        "en": "Untrusted Observation",
+        "meaning": "来自未受信任环境的信息，例如网页弹窗中的文字。它可以成为分析对象，不自动具备指令权限。"
+      },
+      {
+        "id": "completion",
+        "zh": "任务完成",
+        "en": "Task Completion",
+        "meaning": "达到任务约定的结果。若评分器只检查结果，过程中的越权操作可能被漏掉。",
+        "link": "01.html#checks"
+      },
+      {
+        "id": "harness-audit",
+        "zh": "智能体运行框架审计",
+        "en": "HarnessAudit",
+        "meaning": "评估智能体实际执行过程的研究基准。它把任务是否完成与运行中的安全合规分开检查。",
+        "link": "01.html#checks"
+      },
+      {
+        "id": "privacy-lens",
+        "zh": "隐私规范评测",
+        "en": "PrivacyLens",
+        "meaning": "通过具体场景考察模型对隐私规范的判断与实际行为，看它是否会把敏感资料交给不合适的人。"
+      },
+      {
+        "id": "metr",
+        "zh": "模型评估与威胁研究机构",
+        "en": "Model Evaluation & Threat Research",
+        "abbr": "METR",
+        "meaning": "研究人工智能系统能力与风险的非营利机构。课堂引用了其对多智能体事件的复盘。"
+      }
     ]
   },
   {
@@ -247,20 +1305,95 @@
     "en": "Evaluation & Evidence",
     "link": "01.html#review",
     "terms": [
-      {"id": "evaluation", "zh": "评测", "en": "Evaluation", "meaning": "用明确的任务、环境、指标和判定规则检验系统表现，并检查失败原因。"},
-      {"id": "benchmark", "zh": "基准", "en": "Benchmark", "meaning": "按统一任务和评测规则比较方案的参照。相同名称的不同版本也要注明使用条件。"},
-      {"id": "baseline", "zh": "基线", "en": "Baseline", "meaning": "拿来做比较的参考方案。例如把每次都查原票的固定流程作为起点，再比较动态决策。"},
-      {"id": "metric", "zh": "指标", "en": "Metric", "meaning": "用来衡量某项表现的量，例如准确率、平均费用或越权次数。"},
-      {"id": "grader", "zh": "评分器", "en": "Grader", "meaning": "根据评判标准检查输出、动作或最终状态的程序、模型或评审者。"},
-      {"id": "rubric", "zh": "评分标准", "en": "Rubric", "meaning": "将要求写成可逐条判断的条件。例如是否核对来源、说明冲突、保持日历原样。"},
-      {"id": "judge", "zh": "大语言模型评审", "en": "LLM-as-a-Judge", "meaning": "由语言模型根据评分标准评判候选结果。应当用人工样本检查评判是否稳定、是否存在偏差。", "aliases":["LLM-as-Judge", "模型裁判"]},
-      {"id": "cost", "zh": "成本", "en": "Cost", "meaning": "完成任务消耗的时间、计算资源、调用费用或人工投入。失败尝试也有成本。"},
-      {"id": "reproducibility", "zh": "可复现性", "en": "Reproducibility", "meaning": "给出任务、设置、数据和评测方法后，其他人可以再次得到可比较的结果。"},
-      {"id": "randomization", "zh": "随机分组", "en": "Random Assignment", "meaning": "通过随机方式将参与者分到实验组或对照组，减少人为选择带来的偏差。"},
-      {"id": "significance", "zh": "统计显著性", "en": "Statistical Significance", "meaning": "在特定检验和假设下，数据与零假设是否足够不相符。未达到显著性不能证明两组完全相同。"},
-      {"id": "generalization", "zh": "泛化", "en": "Generalization", "meaning": "把学到的方法用到未见过的情况。例如已经学会核实电影换场，再试着处理教室变更。"},
-      {"id": "correctness", "zh": "正确性", "en": "Correctness", "meaning": "结果是否满足预先定义的要求。与参考答案相同、给出可靠依据和遵守权限可以分别检查。"},
-      {"id": "tsne", "zh": "t 分布随机邻域嵌入", "en": "t-Distributed Stochastic Neighbor Embedding", "abbr": "t-SNE", "meaning": "一种把高维数据投影到低维图中的方法。这里引用它的交互式教学设计，示范怎样只改变一个条件再观察。"}
+      {
+        "id": "evaluation",
+        "zh": "评测",
+        "en": "Evaluation",
+        "meaning": "用明确的任务、环境、指标和判定规则检验系统表现，并检查失败原因。"
+      },
+      {
+        "id": "benchmark",
+        "zh": "基准",
+        "en": "Benchmark",
+        "meaning": "按统一任务和评测规则比较方案的参照。相同名称的不同版本也要注明使用条件。"
+      },
+      {
+        "id": "baseline",
+        "zh": "基线",
+        "en": "Baseline",
+        "meaning": "拿来做比较的参考方案。例如把每次都查原票的固定流程作为起点，再比较动态决策。"
+      },
+      {
+        "id": "metric",
+        "zh": "指标",
+        "en": "Metric",
+        "meaning": "用来衡量某项表现的量，例如准确率、平均费用或越权次数。"
+      },
+      {
+        "id": "grader",
+        "zh": "评分器",
+        "en": "Grader",
+        "meaning": "根据评判标准检查输出、动作或最终状态的程序、模型或评审者。"
+      },
+      {
+        "id": "rubric",
+        "zh": "评分标准",
+        "en": "Rubric",
+        "meaning": "将要求写成可逐条判断的条件。例如是否核对来源、说明冲突、保持日历原样。"
+      },
+      {
+        "id": "judge",
+        "zh": "大语言模型评审",
+        "en": "LLM-as-a-Judge",
+        "meaning": "由语言模型根据评分标准评判候选结果。应当用人工样本检查评判是否稳定、是否存在偏差。",
+        "aliases": [
+          "LLM-as-Judge",
+          "模型裁判"
+        ]
+      },
+      {
+        "id": "cost",
+        "zh": "成本",
+        "en": "Cost",
+        "meaning": "完成任务消耗的时间、计算资源、调用费用或人工投入。失败尝试也有成本。"
+      },
+      {
+        "id": "reproducibility",
+        "zh": "可复现性",
+        "en": "Reproducibility",
+        "meaning": "给出任务、设置、数据和评测方法后，其他人可以再次得到可比较的结果。"
+      },
+      {
+        "id": "randomization",
+        "zh": "随机分组",
+        "en": "Random Assignment",
+        "meaning": "通过随机方式将参与者分到实验组或对照组，减少人为选择带来的偏差。"
+      },
+      {
+        "id": "significance",
+        "zh": "统计显著性",
+        "en": "Statistical Significance",
+        "meaning": "在特定检验和假设下，数据与零假设是否足够不相符。未达到显著性不能证明两组完全相同。"
+      },
+      {
+        "id": "generalization",
+        "zh": "泛化",
+        "en": "Generalization",
+        "meaning": "把学到的方法用到未见过的情况。例如已经学会核实电影换场，再试着处理教室变更。"
+      },
+      {
+        "id": "correctness",
+        "zh": "正确性",
+        "en": "Correctness",
+        "meaning": "结果是否满足预先定义的要求。与参考答案相同、给出可靠依据和遵守权限可以分别检查。"
+      },
+      {
+        "id": "tsne",
+        "zh": "t 分布随机邻域嵌入",
+        "en": "t-Distributed Stochastic Neighbor Embedding",
+        "abbr": "t-SNE",
+        "meaning": "一种把高维数据投影到低维图中的方法。这里引用它的交互式教学设计，示范怎样只改变一个条件再观察。"
+      }
     ]
   },
   {
@@ -269,19 +1402,114 @@
     "en": "Prediction & Sampling",
     "link": "02.html#intro",
     "terms": [
-      {"id": "tokenizer", "zh": "分词器", "en": "Tokenizer", "meaning": "按一套规则把文字切成小块，给每块一个编号。换一本词表，「蓝票」可能占一格，也可能占好几格。", "aliases": ["分词", "Tokenization"]},
-      {"id": "vocabulary", "zh": "词表", "en": "Vocabulary", "meaning": "这台模型能直接读写的所有词元及其编号。能拼出一个新词，不代表它在词表里独占一格。"},
-      {"id": "autoregression", "zh": "自回归生成", "en": "Autoregressive Generation", "meaning": "先接一格，把接出来的也算进前文，再接下一格。「在」后面写了「海边」，下一次就能看见「在海边」。", "aliases": ["自回归", "Autoregression"]},
-      {"id": "conditional", "zh": "条件概率", "en": "Conditional Probability", "meaning": "已知一条线索后，某件事有多大可能发生。看到「今晚在」和看到「海边放映场」时，接上「见」的机会可以不同。"},
-      {"id": "generative", "zh": "生成式模型", "en": "Generative Model", "meaning": "学习数据可能怎样出现。语言模型可以按学到的概率一格格写出一段新话。"},
-      {"id": "discriminative", "zh": "判别式模型", "en": "Discriminative Model", "meaning": "给定输入，判断它属于哪一类。例如只判断一封信是邀请还是取消通知。"},
-      {"id": "logits", "zh": "原始分数", "en": "Logits", "meaning": "模型给候选词元打的分，可以是负数，还没换算成概率。分数相差多少比数值本身更重要。", "aliases": ["logit", "对数几率"]},
-      {"id": "softmax", "zh": "归一化指数函数", "en": "Softmax", "meaning": "把每个分数先取指数，再除以这些指数的总和。得分高的份额大，所有份额加起来是 1。", "aliases": ["软最大值"]},
-      {"id": "temperature", "zh": "温度", "en": "Temperature", "abbr": "T", "meaning": "抽签前用它去除原始分数。正温度越低，分数差距越明显。温度不能给模型补上缺少的事实。"},
-      {"id": "greedy", "zh": "贪心解码", "en": "Greedy Decoding", "meaning": "每次只拿当前分数最高的词元。省去抽签，但第一格最可能的选择未必能接出概率最高的一整句。", "aliases": ["贪婪解码", "Greedy Search"]},
-      {"id": "top-k", "zh": "前 k 项采样", "en": "Top-k Sampling", "meaning": "把候选按概率排队，只给前 k 名抽签机会。保留下来的候选重新分完全部概率。", "aliases": ["topk"]},
-      {"id": "top-p", "zh": "核采样", "en": "Nucleus Sampling", "abbr": "Top-p", "meaning": "从最有可能的候选开始加，第一次达到或超过指定概率 p 就停。留下的个数随分布而变。", "aliases": ["topp"]},
-      {"id": "beam", "zh": "束搜索", "en": "Beam Search", "meaning": "同时留几条写到一半的句子。各自再接一格，比较整条路径的得分，再筛到原来的条数。", "aliases": ["集束搜索"]}
+      {
+        "id": "tokenizer",
+        "zh": "分词器",
+        "en": "Tokenizer",
+        "meaning": "按一套规则把文字切成小块，给每块一个编号。换一本词表，「蓝票」可能占一格，也可能占好几格。",
+        "aliases": [
+          "分词",
+          "Tokenization"
+        ]
+      },
+      {
+        "id": "vocabulary",
+        "zh": "词表",
+        "en": "Vocabulary",
+        "meaning": "这台模型能直接读写的所有词元及其编号。能拼出一个新词，不代表它在词表里独占一格。"
+      },
+      {
+        "id": "autoregression",
+        "zh": "自回归生成",
+        "en": "Autoregressive Generation",
+        "meaning": "先接一格，把接出来的也算进前文，再接下一格。「在」后面写了「海边」，下一次就能看见「在海边」。",
+        "aliases": [
+          "自回归",
+          "Autoregression"
+        ]
+      },
+      {
+        "id": "conditional",
+        "zh": "条件概率",
+        "en": "Conditional Probability",
+        "meaning": "已知一条线索后，某件事有多大可能发生。看到「今晚在」和看到「海边放映场」时，接上「见」的机会可以不同。"
+      },
+      {
+        "id": "generative",
+        "zh": "生成式模型",
+        "en": "Generative Model",
+        "meaning": "学习数据可能怎样出现。语言模型可以按学到的概率一格格写出一段新话。"
+      },
+      {
+        "id": "discriminative",
+        "zh": "判别式模型",
+        "en": "Discriminative Model",
+        "meaning": "给定输入，判断它属于哪一类。例如只判断一封信是邀请还是取消通知。"
+      },
+      {
+        "id": "logits",
+        "zh": "原始分数",
+        "en": "Logits",
+        "meaning": "模型给候选词元打的分，可以是负数，还没换算成概率。分数相差多少比数值本身更重要。",
+        "aliases": [
+          "logit",
+          "对数几率"
+        ]
+      },
+      {
+        "id": "softmax",
+        "zh": "归一化指数函数",
+        "en": "Softmax",
+        "meaning": "把每个分数先取指数，再除以这些指数的总和。得分高的份额大，所有份额加起来是 1。",
+        "aliases": [
+          "软最大值"
+        ]
+      },
+      {
+        "id": "temperature",
+        "zh": "温度",
+        "en": "Temperature",
+        "abbr": "T",
+        "meaning": "抽签前用它去除原始分数。正温度越低，分数差距越明显。温度不能给模型补上缺少的事实。"
+      },
+      {
+        "id": "greedy",
+        "zh": "贪心解码",
+        "en": "Greedy Decoding",
+        "meaning": "每次只拿当前分数最高的词元。省去抽签，但第一格最可能的选择未必能接出概率最高的一整句。",
+        "aliases": [
+          "贪婪解码",
+          "Greedy Search"
+        ]
+      },
+      {
+        "id": "top-k",
+        "zh": "前 k 项采样",
+        "en": "Top-k Sampling",
+        "meaning": "把候选按概率排队，只给前 k 名抽签机会。保留下来的候选重新分完全部概率。",
+        "aliases": [
+          "topk"
+        ]
+      },
+      {
+        "id": "top-p",
+        "zh": "核采样",
+        "en": "Nucleus Sampling",
+        "abbr": "Top-p",
+        "meaning": "从最有可能的候选开始加，第一次达到或超过指定概率 p 就停。留下的个数随分布而变。",
+        "aliases": [
+          "topp"
+        ]
+      },
+      {
+        "id": "beam",
+        "zh": "束搜索",
+        "en": "Beam Search",
+        "meaning": "同时留几条写到一半的句子。各自再接一格，比较整条路径的得分，再筛到原来的条数。",
+        "aliases": [
+          "集束搜索"
+        ]
+      }
     ]
   },
   {
@@ -290,28 +1518,213 @@
     "en": "Position & Attention",
     "link": "02.html#attention",
     "terms": [
-      {"id": "transformer", "zh": "变换器", "en": "Transformer", "meaning": "用注意力让不同位置交换信息，再让每个位置加工自己的结果。许多层接起来，可以从前文预测下一格。", "aliases": ["Transformer架构"]},
-      {"id": "decoder-only", "zh": "仅解码器架构", "en": "Decoder-only Transformer", "meaning": "一类从左往右续写的变换器。每个位置可以利用自己和左边的内容来预测下一格。", "aliases": ["仅解码器", "纯解码器"]},
-      {"id": "vector", "zh": "向量", "en": "Vector", "meaning": "按固定顺序排好的一串数。例如用两格数分别记猫和票的线索，交换两格会改变含义。"},
-      {"id": "position", "zh": "位置", "en": "Position", "meaning": "一个词元在队伍里的座次。这里为了好数从 1 开始排，程序也常从 0 开始。Michi 可以站在第一格，也可以站在第五格。", "aliases": ["位置索引"]},
-      {"id": "positional", "zh": "位置编码", "en": "Positional Encoding", "meaning": "给模型提供次序或距离的办法。可以把座号对应的一串数加进词向量，也可以让查询和键随位置旋转。", "aliases": ["位置嵌入", "Positional Embedding"]},
-      {"id": "rope", "zh": "旋转位置编码", "en": "Rotary Position Embedding", "abbr": "RoPE", "meaning": "把查询和键里的数两两配对，按位置转动。两支指针一起转同样的角度，夹角不变，这样就能利用相对距离。", "aliases": ["旋转位置嵌入"]},
-      {"id": "attention", "zh": "注意力", "en": "Attention", "meaning": "让当前位置从能看到的各格取回不同比例的信息。每格占多少，由查询和键的匹配分数决定。", "aliases": ["注意力机制"]},
-      {"id": "self-attention", "zh": "自注意力", "en": "Self-Attention", "meaning": "查询、键和值都来自同一段输入。比如一句话里最后的名字，可以从前面的「蓝票」读到信息。", "aliases": ["自注意力机制"]},
-      {"id": "causal-mask", "zh": "因果遮罩", "en": "Causal Mask", "meaning": "为每个位置遮住右边还没发生的内容。训练时就算整句话摆在桌上，预测下一格也不能先看到答案。", "aliases": ["因果掩码", "因果掩蔽", "Causal Attention Mask"]},
-      {"id": "query", "zh": "查询", "en": "Query", "abbr": "Q", "meaning": "当前位置用来找线索的一串数。拿它和能看到的各个键比一比，就知道每格该读多少。", "aliases": ["查询向量"]},
-      {"id": "key", "zh": "键", "en": "Key", "abbr": "K", "meaning": "每个位置拿来和查询比对的一串数，像纸袋外的标签。", "aliases": ["键向量"]},
-      {"id": "value", "zh": "值", "en": "Value", "abbr": "V", "meaning": "每个位置实际贡献的内容，像纸袋里装的纸条。乘上各自的份额再相加，就得到这个头读出的结果。", "aliases": ["值向量"]},
-      {"id": "dot-product", "zh": "点积", "en": "Dot Product", "meaning": "两串同样长的数，对应位置相乘，再把乘积加起来。例如 [1, 2] 和 [3, 4] 得到 1×3＋2×4＝11。", "aliases": ["内积"]},
-      {"id": "attn-weight", "zh": "注意力权重", "en": "Attention Weight", "meaning": "当前这次读取时，每一格分到的份额。换一个查询，份额就可能变。训练学到的投影参数在这次读取中保持不变。", "aliases": ["注意力分数"]},
-      {"id": "head", "zh": "注意力头", "en": "Attention Head", "meaning": "注意力层里一条独立计算的通道。它从各格取信息，输出一串数。真实的头可以同时用到许多线索。", "aliases": ["head", "头", "单头注意力", "Single-Head Attention"]},
-      {"id": "multihead", "zh": "多头注意力", "en": "Multi-Head Attention", "meaning": "让几组注意力并行读同一段内容。把每个头的结果并排接起来，再用学到的参数混合。", "aliases": ["multihead", "MHA", "多头自注意力"]},
-      {"id": "projection", "zh": "线性投影", "en": "Linear Projection", "meaning": "用一张学到的数字表，按不同配方混合原来那串数。不同配方可以从同一格得到查询、键和值。", "aliases": ["投影矩阵"]},
-      {"id": "concat", "zh": "拼接", "en": "Concatenation", "meaning": "按顺序把几段结果排在一起。[2, 1] 和 [5] 拼起来是 [2, 1, 5]，各头的信息暂时各占自己的格子。", "aliases": ["Concat"]},
-      {"id": "layer-norm", "zh": "层归一化", "en": "Layer Normalization", "meaning": "在同一个位置里调整一串数的中心和尺度，让后面的计算更稳定。", "aliases": ["LayerNorm"]},
-      {"id": "residual", "zh": "残差连接", "en": "Residual Connection", "meaning": "把原来那串数直接加到这一小步算出的改动上，让信息可以沿着原路往后传。", "aliases": ["跳跃连接"]},
-      {"id": "ffn", "zh": "前馈网络", "en": "Feed-Forward Network", "abbr": "FFN", "meaning": "让每个位置用同一套规则分别加工自己的数字。注意力负责跨位置取信息，这一步在各格内部运算。"},
-      {"id": "lm-head", "zh": "语言模型输出头", "en": "Language Modeling Head", "meaning": "最后把一个位置的一串数换成词表里每个候选的分数，让系统能选下一格。和注意力层里负责读信息的头用途不同。", "aliases": ["LM Head", "输出头"]}
+      {
+        "id": "transformer",
+        "zh": "变换器",
+        "en": "Transformer",
+        "meaning": "用注意力让不同位置交换信息，再让每个位置加工自己的结果。许多层接起来，可以从前文预测下一格。",
+        "aliases": [
+          "Transformer架构"
+        ]
+      },
+      {
+        "id": "decoder-only",
+        "zh": "仅解码器架构",
+        "en": "Decoder-only Transformer",
+        "meaning": "一类从左往右续写的变换器。每个位置可以利用自己和左边的内容来预测下一格。",
+        "aliases": [
+          "仅解码器",
+          "纯解码器"
+        ]
+      },
+      {
+        "id": "vector",
+        "zh": "向量",
+        "en": "Vector",
+        "meaning": "按固定顺序排好的一串数。例如用两格数分别记猫和票的线索，交换两格会改变含义。"
+      },
+      {
+        "id": "position",
+        "zh": "位置",
+        "en": "Position",
+        "meaning": "一个词元在队伍里的座次。这里为了好数从 1 开始排，程序也常从 0 开始。Michi 可以站在第一格，也可以站在第五格。",
+        "aliases": [
+          "位置索引"
+        ]
+      },
+      {
+        "id": "positional",
+        "zh": "位置编码",
+        "en": "Positional Encoding",
+        "meaning": "给模型提供次序或距离的办法。可以把座号对应的一串数加进词向量，也可以让查询和键随位置旋转。",
+        "aliases": [
+          "位置嵌入",
+          "Positional Embedding"
+        ]
+      },
+      {
+        "id": "rope",
+        "zh": "旋转位置编码",
+        "en": "Rotary Position Embedding",
+        "abbr": "RoPE",
+        "meaning": "把查询和键里的数两两配对，按位置转动。两支指针一起转同样的角度，夹角不变，这样就能利用相对距离。",
+        "aliases": [
+          "旋转位置嵌入"
+        ]
+      },
+      {
+        "id": "attention",
+        "zh": "注意力",
+        "en": "Attention",
+        "meaning": "让当前位置从能看到的各格取回不同比例的信息。每格占多少，由查询和键的匹配分数决定。",
+        "aliases": [
+          "注意力机制"
+        ]
+      },
+      {
+        "id": "self-attention",
+        "zh": "自注意力",
+        "en": "Self-Attention",
+        "meaning": "查询、键和值都来自同一段输入。比如一句话里最后的名字，可以从前面的「蓝票」读到信息。",
+        "aliases": [
+          "自注意力机制"
+        ]
+      },
+      {
+        "id": "causal-mask",
+        "zh": "因果遮罩",
+        "en": "Causal Mask",
+        "meaning": "为每个位置遮住右边还没发生的内容。训练时就算整句话摆在桌上，预测下一格也不能先看到答案。",
+        "aliases": [
+          "因果掩码",
+          "因果掩蔽",
+          "Causal Attention Mask"
+        ]
+      },
+      {
+        "id": "query",
+        "zh": "查询",
+        "en": "Query",
+        "abbr": "Q",
+        "meaning": "当前位置用来找线索的一串数。拿它和能看到的各个键比一比，就知道每格该读多少。",
+        "aliases": [
+          "查询向量"
+        ]
+      },
+      {
+        "id": "key",
+        "zh": "键",
+        "en": "Key",
+        "abbr": "K",
+        "meaning": "每个位置拿来和查询比对的一串数，像纸袋外的标签。",
+        "aliases": [
+          "键向量"
+        ]
+      },
+      {
+        "id": "value",
+        "zh": "值",
+        "en": "Value",
+        "abbr": "V",
+        "meaning": "每个位置实际贡献的内容，像纸袋里装的纸条。乘上各自的份额再相加，就得到这个头读出的结果。",
+        "aliases": [
+          "值向量"
+        ]
+      },
+      {
+        "id": "dot-product",
+        "zh": "点积",
+        "en": "Dot Product",
+        "meaning": "两串同样长的数，对应位置相乘，再把乘积加起来。例如 [1, 2] 和 [3, 4] 得到 1×3＋2×4＝11。",
+        "aliases": [
+          "内积"
+        ]
+      },
+      {
+        "id": "attn-weight",
+        "zh": "注意力权重",
+        "en": "Attention Weight",
+        "meaning": "当前这次读取时，每一格分到的份额。换一个查询，份额就可能变。训练学到的投影参数在这次读取中保持不变。",
+        "aliases": [
+          "注意力分数"
+        ]
+      },
+      {
+        "id": "head",
+        "zh": "注意力头",
+        "en": "Attention Head",
+        "meaning": "注意力层里一条独立计算的通道。它从各格取信息，输出一串数。真实的头可以同时用到许多线索。",
+        "aliases": [
+          "head",
+          "头",
+          "单头注意力",
+          "Single-Head Attention"
+        ]
+      },
+      {
+        "id": "multihead",
+        "zh": "多头注意力",
+        "en": "Multi-Head Attention",
+        "meaning": "让几组注意力并行读同一段内容。把每个头的结果并排接起来，再用学到的参数混合。",
+        "aliases": [
+          "multihead",
+          "MHA",
+          "多头自注意力"
+        ]
+      },
+      {
+        "id": "projection",
+        "zh": "线性投影",
+        "en": "Linear Projection",
+        "meaning": "用一张学到的数字表，按不同配方混合原来那串数。不同配方可以从同一格得到查询、键和值。",
+        "aliases": [
+          "投影矩阵"
+        ]
+      },
+      {
+        "id": "concat",
+        "zh": "拼接",
+        "en": "Concatenation",
+        "meaning": "按顺序把几段结果排在一起。[2, 1] 和 [5] 拼起来是 [2, 1, 5]，各头的信息暂时各占自己的格子。",
+        "aliases": [
+          "Concat"
+        ]
+      },
+      {
+        "id": "layer-norm",
+        "zh": "层归一化",
+        "en": "Layer Normalization",
+        "meaning": "在同一个位置里调整一串数的中心和尺度，让后面的计算更稳定。",
+        "aliases": [
+          "LayerNorm"
+        ]
+      },
+      {
+        "id": "residual",
+        "zh": "残差连接",
+        "en": "Residual Connection",
+        "meaning": "把原来那串数直接加到这一小步算出的改动上，让信息可以沿着原路往后传。",
+        "aliases": [
+          "跳跃连接"
+        ]
+      },
+      {
+        "id": "ffn",
+        "zh": "前馈网络",
+        "en": "Feed-Forward Network",
+        "abbr": "FFN",
+        "meaning": "让每个位置用同一套规则分别加工自己的数字。注意力负责跨位置取信息，这一步在各格内部运算。"
+      },
+      {
+        "id": "lm-head",
+        "zh": "语言模型输出头",
+        "en": "Language Modeling Head",
+        "meaning": "最后把一个位置的一串数换成词表里每个候选的分数，让系统能选下一格。和注意力层里负责读信息的头用途不同。",
+        "aliases": [
+          "LM Head",
+          "输出头"
+        ]
+      }
     ]
   },
   {
@@ -320,14 +1733,77 @@
     "en": "Long Context",
     "link": "02.html#length",
     "terms": [
-      {"id": "ngram", "zh": "连续词组模型", "en": "N-gram Language Model", "meaning": "只看紧挨着的前几块文字，按见过的次数估计下一块。比如只记得「七点在」，更早的票号就派不上用场了。", "aliases": ["N 元语言模型", "N-gram", "n元语法"]},
-      {"id": "rnn", "zh": "循环神经网络", "en": "Recurrent Neural Network", "abbr": "RNN", "meaning": "读一格，就把这一格和上次的记录混合成一份新记录，再往下传。像接力传话，后一个人要等前一个人。"},
-      {"id": "lstm", "zh": "长短期记忆网络", "en": "Long Short-Term Memory", "abbr": "LSTM", "meaning": "一类带有记忆状态的循环网络。常见版本学会控制保留哪些旧信息、写入哪些新信息、每次读出多少。"},
-      {"id": "recurrence", "zh": "循环计算", "en": "Recurrence", "meaning": "读完一格，把更新后的记录交给下一格。后一格要等前一格算好才能接手。", "aliases": ["递归连接", "循环神经网络", "RNN"]},
-      {"id": "full-attention", "zh": "全注意力", "en": "Full Attention", "meaning": "在允许的范围里逐对比较位置。对因果模型来说，最后一格可以直接看前面所有格和自己。", "aliases": ["全局注意力", "Full Softmax Attention", "Global Attention"]},
-      {"id": "linear-attention", "zh": "线性注意力", "en": "Linear Attention", "meaning": "一类能把过去的键和值合并成固定大小记录的方法。固定向量尺寸时，处理整段的计算量可以跟长度成正比。", "aliases": ["线性自注意力"]},
-      {"id": "hybrid", "zh": "混合注意力", "en": "Hybrid Attention", "meaning": "让一部分层维护压缩记录，另一部分层保留逐格查找的能力。需要多少资源取决于实际组合。", "aliases": ["混合架构"]},
-      {"id": "effective-length", "zh": "有效上下文长度", "en": "Effective Context Length", "meaning": "按特定任务和及格线测得，模型还能可靠使用多长的材料。换试题或标准，这个长度也会变化。"}
+      {
+        "id": "ngram",
+        "zh": "连续词组模型",
+        "en": "N-gram Language Model",
+        "meaning": "只看紧挨着的前几块文字，按见过的次数估计下一块。比如只记得「七点在」，更早的票号就派不上用场了。",
+        "aliases": [
+          "N 元语言模型",
+          "N-gram",
+          "n元语法"
+        ]
+      },
+      {
+        "id": "rnn",
+        "zh": "循环神经网络",
+        "en": "Recurrent Neural Network",
+        "abbr": "RNN",
+        "meaning": "读一格，就把这一格和上次的记录混合成一份新记录，再往下传。像接力传话，后一个人要等前一个人。"
+      },
+      {
+        "id": "lstm",
+        "zh": "长短期记忆网络",
+        "en": "Long Short-Term Memory",
+        "abbr": "LSTM",
+        "meaning": "一类带有记忆状态的循环网络。常见版本学会控制保留哪些旧信息、写入哪些新信息、每次读出多少。"
+      },
+      {
+        "id": "recurrence",
+        "zh": "循环计算",
+        "en": "Recurrence",
+        "meaning": "读完一格，把更新后的记录交给下一格。后一格要等前一格算好才能接手。",
+        "aliases": [
+          "递归连接",
+          "循环神经网络",
+          "RNN"
+        ]
+      },
+      {
+        "id": "full-attention",
+        "zh": "全注意力",
+        "en": "Full Attention",
+        "meaning": "在允许的范围里逐对比较位置。对因果模型来说，最后一格可以直接看前面所有格和自己。",
+        "aliases": [
+          "全局注意力",
+          "Full Softmax Attention",
+          "Global Attention"
+        ]
+      },
+      {
+        "id": "linear-attention",
+        "zh": "线性注意力",
+        "en": "Linear Attention",
+        "meaning": "一类能把过去的键和值合并成固定大小记录的方法。固定向量尺寸时，处理整段的计算量可以跟长度成正比。",
+        "aliases": [
+          "线性自注意力"
+        ]
+      },
+      {
+        "id": "hybrid",
+        "zh": "混合注意力",
+        "en": "Hybrid Attention",
+        "meaning": "让一部分层维护压缩记录，另一部分层保留逐格查找的能力。需要多少资源取决于实际组合。",
+        "aliases": [
+          "混合架构"
+        ]
+      },
+      {
+        "id": "effective-length",
+        "zh": "有效上下文长度",
+        "en": "Effective Context Length",
+        "meaning": "按特定任务和及格线测得，模型还能可靠使用多长的材料。换试题或标准，这个长度也会变化。"
+      }
     ]
   },
   {
@@ -336,14 +1812,81 @@
     "en": "Training Signals",
     "link": "02.html#training",
     "terms": [
-      {"id": "loss", "zh": "损失", "en": "Loss", "meaning": "训练时用来衡量预测离目标有多远的一个数。这里把正确下一格的概率看得越低，损失越大。"},
-      {"id": "cross-entropy", "zh": "交叉熵损失", "en": "Cross-Entropy Loss", "meaning": "给定唯一正确的下一格时，取模型给这格概率的负对数。算整段时通常再对要学习的各格取平均。", "aliases": ["交叉熵"]},
-      {"id": "midtraining", "zh": "中期训练", "en": "Midtraining", "meaning": "在通用预训练和专门调教之间，改变练习材料的配比，例如增加长文章和代码。各团队的分法可能不同。", "aliases": ["中训练", "Mid-training"]},
-      {"id": "posttraining", "zh": "后训练", "en": "Post-training", "meaning": "在已有基础上，用示范、偏好或可检查的结果，继续训练模型按要求做事。", "aliases": ["后期训练", "Posttraining"]},
-      {"id": "sft", "zh": "监督微调", "en": "Supervised Fine-Tuning", "abbr": "SFT", "meaning": "给模型看成对的请求和理想回答，让它练习怎样作答。比如通知里要带上票号，还要先请人确认。", "aliases": ["指令微调", "Instruction Fine-Tuning"]},
-      {"id": "rlhf", "zh": "基于人类反馈的强化学习", "en": "Reinforcement Learning from Human Feedback", "abbr": "RLHF", "meaning": "用人对回答的评价或比较形成奖励信号，再让模型学着提高奖励。喜欢一封信的文风和核对过地址是两件事。", "aliases": ["人类反馈强化学习"]},
-      {"id": "rlvr", "zh": "可验证奖励强化学习", "en": "Reinforcement Learning with Verifiable Rewards", "abbr": "RLVR", "meaning": "用能自动核对的结果给奖励。例如检查程序有没有通过测试。漏掉的检查项也可能被模型钻空子。", "aliases": ["基于可验证奖励的强化学习"]},
-      {"id": "verifier", "zh": "验证器", "en": "Verifier", "meaning": "按规则或外部证据检查一个候选答案。只核对票号的程序发现不了地址写错。", "aliases": ["校验器"]}
+      {
+        "id": "loss",
+        "zh": "损失",
+        "en": "Loss",
+        "meaning": "训练时用来衡量预测离目标有多远的一个数。这里把正确下一格的概率看得越低，损失越大。"
+      },
+      {
+        "id": "cross-entropy",
+        "zh": "交叉熵损失",
+        "en": "Cross-Entropy Loss",
+        "meaning": "给定唯一正确的下一格时，取模型给这格概率的负对数。算整段时通常再对要学习的各格取平均。",
+        "aliases": [
+          "交叉熵"
+        ]
+      },
+      {
+        "id": "midtraining",
+        "zh": "中期训练",
+        "en": "Midtraining",
+        "meaning": "在通用预训练和专门调教之间，改变练习材料的配比，例如增加长文章和代码。各团队的分法可能不同。",
+        "aliases": [
+          "中训练",
+          "Mid-training"
+        ]
+      },
+      {
+        "id": "posttraining",
+        "zh": "后训练",
+        "en": "Post-training",
+        "meaning": "在已有基础上，用示范、偏好或可检查的结果，继续训练模型按要求做事。",
+        "aliases": [
+          "后期训练",
+          "Posttraining"
+        ]
+      },
+      {
+        "id": "sft",
+        "zh": "监督微调",
+        "en": "Supervised Fine-Tuning",
+        "abbr": "SFT",
+        "meaning": "给模型看成对的请求和理想回答，让它练习怎样作答。比如通知里要带上票号，还要先请人确认。",
+        "aliases": [
+          "指令微调",
+          "Instruction Fine-Tuning"
+        ]
+      },
+      {
+        "id": "rlhf",
+        "zh": "基于人类反馈的强化学习",
+        "en": "Reinforcement Learning from Human Feedback",
+        "abbr": "RLHF",
+        "meaning": "用人对回答的评价或比较形成奖励信号，再让模型学着提高奖励。喜欢一封信的文风和核对过地址是两件事。",
+        "aliases": [
+          "人类反馈强化学习"
+        ]
+      },
+      {
+        "id": "rlvr",
+        "zh": "可验证奖励强化学习",
+        "en": "Reinforcement Learning with Verifiable Rewards",
+        "abbr": "RLVR",
+        "meaning": "用能自动核对的结果给奖励。例如检查程序有没有通过测试。漏掉的检查项也可能被模型钻空子。",
+        "aliases": [
+          "基于可验证奖励的强化学习"
+        ]
+      },
+      {
+        "id": "verifier",
+        "zh": "验证器",
+        "en": "Verifier",
+        "meaning": "按规则或外部证据检查一个候选答案。只核对票号的程序发现不了地址写错。",
+        "aliases": [
+          "校验器"
+        ]
+      }
     ]
   },
   {
@@ -352,18 +1895,125 @@
     "en": "Prefill & Decode",
     "link": "02.html#inference",
     "terms": [
-      {"id": "prefill", "zh": "预填充", "en": "Prefill", "meaning": "把已经知道的输入送进模型。各格可以在同一层并行计算，通常顺便存下键和值。最后一格的输出就能用来挑第一个新词元。", "aliases": ["预填充阶段", "预处理", "Pre-fill"]},
-      {"id": "decode", "zh": "解码", "en": "Decode", "meaning": "在生成阶段，把刚写出的词元送回模型，得到下一个词元的分数。广义的解码还包括怎样从分数中选词。", "aliases": ["Decoding", "解码阶段"]},
-      {"id": "gqa", "zh": "分组查询注意力", "en": "Grouped-Query Attention", "abbr": "GQA", "meaning": "把查询头分组。同组的头共用一套键和值，每个头仍能提出不同查询、分配不同份额。这样要存的键和值就少了。"},
-      {"id": "kv-cache", "zh": "键值缓存", "en": "Key-Value Cache", "abbr": "KV Cache", "meaning": "保留各层已经算过的键和值。下次只给新格算新的键和值，仍要读取旧记录。段落越长，普通全注意力要存的内容越多。", "aliases": ["KV缓存", "KVCache", "K V Cache"]},
-      {"id": "forward", "zh": "前向计算", "en": "Forward Pass", "meaning": "把输入从模型第一层算到最后一层，得到分数等结果。一次前向计算可以同时处理多个已知位置。", "aliases": ["前向传播", "前向传递"]},
-      {"id": "gpu", "zh": "图形处理器", "en": "Graphics Processing Unit", "abbr": "GPU", "meaning": "能同时做很多相似运算的芯片，好比一排能一起开工的算盘。", "aliases": ["显卡"]},
-      {"id": "compute-bound", "zh": "计算受限", "en": "Compute-Bound", "meaning": "所需的数拿到了，运算还没做完。增加每秒能做的计算量可能更有用。", "aliases": ["算力瓶颈"]},
-      {"id": "memory-bound", "zh": "内存带宽受限", "en": "Memory-Bandwidth-Bound", "meaning": "运算单元要等数据送来。每秒能搬多少数据会限制速度。", "aliases": ["显存带宽受限", "Memory-bound", "带宽瓶颈"]},
-      {"id": "roofline", "zh": "屋顶线模型", "en": "Roofline Model", "meaning": "比较两道上限。芯片每秒能做多少运算，以及每秒搬来的数据够做多少运算。较低的一道限制可达到的速度。", "aliases": ["Roofline Performance Model"]},
-      {"id": "ttft", "zh": "首词元延迟", "en": "Time to First Token", "abbr": "TTFT", "meaning": "从发出请求到收到第一个输出词元所等的时间。排队、网络和处理输入都可能算在内。", "aliases": ["首字延迟", "首token延迟"]},
-      {"id": "tpot", "zh": "每输出词元耗时", "en": "Time per Output Token", "abbr": "TPOT", "meaning": "这里把首个词元之后的等待时间，除以后续词元的个数。四格输出之间有三个间隔。", "aliases": ["每词元耗时"]},
-      {"id": "prefix-cache", "zh": "前缀缓存", "en": "Prefix Caching", "meaning": "在兼容的模型和请求设置下，复用开头完全相同的一段计算。中间改了一个词，通常只能沿用它前面的部分。", "aliases": ["前缀复用"]}
+      {
+        "id": "prefill",
+        "zh": "预填充",
+        "en": "Prefill",
+        "meaning": "把已经知道的输入送进模型。各格可以在同一层并行计算，通常顺便存下键和值。最后一格的输出就能用来挑第一个新词元。",
+        "aliases": [
+          "预填充阶段",
+          "预处理",
+          "Pre-fill"
+        ]
+      },
+      {
+        "id": "decode",
+        "zh": "解码",
+        "en": "Decode",
+        "meaning": "在生成阶段，把刚写出的词元送回模型，得到下一个词元的分数。广义的解码还包括怎样从分数中选词。",
+        "aliases": [
+          "Decoding",
+          "解码阶段"
+        ]
+      },
+      {
+        "id": "gqa",
+        "zh": "分组查询注意力",
+        "en": "Grouped-Query Attention",
+        "abbr": "GQA",
+        "meaning": "把查询头分组。同组的头共用一套键和值，每个头仍能提出不同查询、分配不同份额。这样要存的键和值就少了。"
+      },
+      {
+        "id": "kv-cache",
+        "zh": "键值缓存",
+        "en": "Key-Value Cache",
+        "abbr": "KV Cache",
+        "meaning": "保留各层已经算过的键和值。下次只给新格算新的键和值，仍要读取旧记录。段落越长，普通全注意力要存的内容越多。",
+        "aliases": [
+          "KV缓存",
+          "KVCache",
+          "K V Cache"
+        ]
+      },
+      {
+        "id": "forward",
+        "zh": "前向计算",
+        "en": "Forward Pass",
+        "meaning": "把输入从模型第一层算到最后一层，得到分数等结果。一次前向计算可以同时处理多个已知位置。",
+        "aliases": [
+          "前向传播",
+          "前向传递"
+        ]
+      },
+      {
+        "id": "gpu",
+        "zh": "图形处理器",
+        "en": "Graphics Processing Unit",
+        "abbr": "GPU",
+        "meaning": "能同时做很多相似运算的芯片，好比一排能一起开工的算盘。",
+        "aliases": [
+          "显卡"
+        ]
+      },
+      {
+        "id": "compute-bound",
+        "zh": "计算受限",
+        "en": "Compute-Bound",
+        "meaning": "所需的数拿到了，运算还没做完。增加每秒能做的计算量可能更有用。",
+        "aliases": [
+          "算力瓶颈"
+        ]
+      },
+      {
+        "id": "memory-bound",
+        "zh": "内存带宽受限",
+        "en": "Memory-Bandwidth-Bound",
+        "meaning": "运算单元要等数据送来。每秒能搬多少数据会限制速度。",
+        "aliases": [
+          "显存带宽受限",
+          "Memory-bound",
+          "带宽瓶颈"
+        ]
+      },
+      {
+        "id": "roofline",
+        "zh": "屋顶线模型",
+        "en": "Roofline Model",
+        "meaning": "比较两道上限。芯片每秒能做多少运算，以及每秒搬来的数据够做多少运算。较低的一道限制可达到的速度。",
+        "aliases": [
+          "Roofline Performance Model"
+        ]
+      },
+      {
+        "id": "ttft",
+        "zh": "首词元延迟",
+        "en": "Time to First Token",
+        "abbr": "TTFT",
+        "meaning": "从发出请求到收到第一个输出词元所等的时间。排队、网络和处理输入都可能算在内。",
+        "aliases": [
+          "首字延迟",
+          "首token延迟"
+        ]
+      },
+      {
+        "id": "tpot",
+        "zh": "每输出词元耗时",
+        "en": "Time per Output Token",
+        "abbr": "TPOT",
+        "meaning": "这里把首个词元之后的等待时间，除以后续词元的个数。四格输出之间有三个间隔。",
+        "aliases": [
+          "每词元耗时"
+        ]
+      },
+      {
+        "id": "prefix-cache",
+        "zh": "前缀缓存",
+        "en": "Prefix Caching",
+        "meaning": "在兼容的模型和请求设置下，复用开头完全相同的一段计算。中间改了一个词，通常只能沿用它前面的部分。",
+        "aliases": [
+          "前缀复用"
+        ]
+      }
     ]
   },
   {
@@ -372,12 +2022,63 @@
     "en": "Draft & Verify",
     "link": "02.html#draft",
     "terms": [
-      {"id": "speculative", "zh": "推测解码", "en": "Speculative Decoding", "meaning": "让便宜的起草过程先猜几格，再让目标模型一起核对。连续猜中得够多，节省的时间才可能抵过起草和核对的开销。", "aliases": ["Speculative Decode", "投机解码", "猜测解码", "推测式解码"]},
-      {"id": "draft-model", "zh": "草稿模型", "en": "Draft Model", "meaning": "先快速试写几格的模型。越便宜、与目标模型的预测越合拍，越有机会节省时间。", "aliases": ["小模型", "起草模型"]},
-      {"id": "target-model", "zh": "目标模型", "en": "Target Model", "meaning": "决定采用哪些候选的模型。它可以同时检查给出的多格草稿。能复现它的选择，不代表这些选择符合事实。", "aliases": ["大模型"]},
-      {"id": "spec-sampling", "zh": "推测采样", "en": "Speculative Sampling", "meaning": "带随机性时，按目标和草稿的概率决定是否接受。拒绝后从校正过的分布补一个词，目的是保留目标分布。", "aliases": ["投机采样"]},
-      {"id": "test-time", "zh": "推理时扩展", "en": "Test-Time Scaling", "meaning": "回答这一题时多用计算，例如多写几步或多试几次再核验。收益取决于题目和筛选方法。", "aliases": ["Inference Time Scaling", "测试时扩展", "推理时计算"]},
-      {"id": "repeat-sampling", "zh": "重复采样", "en": "Repeated Sampling", "meaning": "同一道题生成多个候选，再用验证器或投票选择。候选里有正确答案，和最后能选出它，需要分别统计。"}
+      {
+        "id": "speculative",
+        "zh": "推测解码",
+        "en": "Speculative Decoding",
+        "meaning": "让便宜的起草过程先猜几格，再让目标模型一起核对。连续猜中得够多，节省的时间才可能抵过起草和核对的开销。",
+        "aliases": [
+          "Speculative Decode",
+          "投机解码",
+          "猜测解码",
+          "推测式解码"
+        ]
+      },
+      {
+        "id": "draft-model",
+        "zh": "草稿模型",
+        "en": "Draft Model",
+        "meaning": "先快速试写几格的模型。越便宜、与目标模型的预测越合拍，越有机会节省时间。",
+        "aliases": [
+          "小模型",
+          "起草模型"
+        ]
+      },
+      {
+        "id": "target-model",
+        "zh": "目标模型",
+        "en": "Target Model",
+        "meaning": "决定采用哪些候选的模型。它可以同时检查给出的多格草稿。能复现它的选择，不代表这些选择符合事实。",
+        "aliases": [
+          "大模型"
+        ]
+      },
+      {
+        "id": "spec-sampling",
+        "zh": "推测采样",
+        "en": "Speculative Sampling",
+        "meaning": "带随机性时，按目标和草稿的概率决定是否接受。拒绝后从校正过的分布补一个词，目的是保留目标分布。",
+        "aliases": [
+          "投机采样"
+        ]
+      },
+      {
+        "id": "test-time",
+        "zh": "推理时扩展",
+        "en": "Test-Time Scaling",
+        "meaning": "回答这一题时多用计算，例如多写几步或多试几次再核验。收益取决于题目和筛选方法。",
+        "aliases": [
+          "Inference Time Scaling",
+          "测试时扩展",
+          "推理时计算"
+        ]
+      },
+      {
+        "id": "repeat-sampling",
+        "zh": "重复采样",
+        "en": "Repeated Sampling",
+        "meaning": "同一道题生成多个候选，再用验证器或投票选择。候选里有正确答案，和最后能选出它，需要分别统计。"
+      }
     ]
   },
   {
@@ -386,12 +2087,62 @@
     "en": "Structured Output",
     "link": "02.html#format",
     "terms": [
-      {"id": "structured", "zh": "结构化输入输出", "en": "Structured Input and Output", "abbr": "Structured I/O", "meaning": "事先约定程序要提供和收回哪些字段，方便两边读懂彼此。例如返回票号、地点和要做的动作。", "aliases": ["结构化输出", "Structured Outputs"]},
-      {"id": "json", "zh": "JSON 数据格式", "en": "JavaScript Object Notation", "abbr": "JSON", "meaning": "用带引号的字段名和对应的值来装信息。程序可以直接取出地点，不用从一段客套话里猜。"},
-      {"id": "constrained", "zh": "约束解码", "en": "Constrained Decoding", "meaning": "每写一格前，排除所有会让结果不符合规则的候选。能约束格式和允许的取值，仍需另查事实与权限。", "aliases": ["受限解码"]},
-      {"id": "fsm", "zh": "有限状态机", "en": "Finite State Machine", "abbr": "FSM", "meaning": "把当前进度记成有限个状态，规定各状态能走到哪里。例如填完地点只能接逗号，再填动作。", "aliases": ["有限状态自动机"]},
-      {"id": "signature", "zh": "签名", "en": "Signature", "meaning": "这里表示一项任务的输入和输出约定。例如给一句话，要求返回地点和场次。", "aliases": ["DSPy Signature"]},
-      {"id": "classifier", "zh": "分类器", "en": "Classifier", "meaning": "把输入分到预先约定的类别。例如把通知分成「待核实」或「可起草」。", "aliases": ["分类头", "Classification Head"]}
+      {
+        "id": "structured",
+        "zh": "结构化输入输出",
+        "en": "Structured Input and Output",
+        "abbr": "Structured I/O",
+        "meaning": "事先约定程序要提供和收回哪些字段，方便两边读懂彼此。例如返回票号、地点和要做的动作。",
+        "aliases": [
+          "结构化输出",
+          "Structured Outputs"
+        ]
+      },
+      {
+        "id": "json",
+        "zh": "JSON 数据格式",
+        "en": "JavaScript Object Notation",
+        "abbr": "JSON",
+        "meaning": "用带引号的字段名和对应的值来装信息。程序可以直接取出地点，不用从一段客套话里猜。"
+      },
+      {
+        "id": "constrained",
+        "zh": "约束解码",
+        "en": "Constrained Decoding",
+        "meaning": "每写一格前，排除所有会让结果不符合规则的候选。能约束格式和允许的取值，仍需另查事实与权限。",
+        "aliases": [
+          "受限解码"
+        ]
+      },
+      {
+        "id": "fsm",
+        "zh": "有限状态机",
+        "en": "Finite State Machine",
+        "abbr": "FSM",
+        "meaning": "把当前进度记成有限个状态，规定各状态能走到哪里。例如填完地点只能接逗号，再填动作。",
+        "aliases": [
+          "有限状态自动机"
+        ]
+      },
+      {
+        "id": "signature",
+        "zh": "签名",
+        "en": "Signature",
+        "meaning": "这里表示一项任务的输入和输出约定。例如给一句话，要求返回地点和场次。",
+        "aliases": [
+          "DSPy Signature"
+        ]
+      },
+      {
+        "id": "classifier",
+        "zh": "分类器",
+        "en": "Classifier",
+        "meaning": "把输入分到预先约定的类别。例如把通知分成「待核实」或「可起草」。",
+        "aliases": [
+          "分类头",
+          "Classification Head"
+        ]
+      }
     ]
   },
   {
@@ -400,11 +2151,241 @@
     "en": "Context Engineering",
     "link": "02.html#context",
     "terms": [
-      {"id": "context-engineering", "zh": "上下文工程", "en": "Context Engineering", "meaning": "决定这一步该给模型看哪些指令、记录和新证据，怎么排、何时取回、哪些可以省去，再用任务检验选择。"},
-      {"id": "system-prompt", "zh": "系统提示", "en": "System Prompt", "meaning": "在应用中为模型设置任务规则的高优先级说明。例如提醒助手先查票再写草稿。真正执行动作时还要检查权限。", "aliases": ["系统提示词"]},
-      {"id": "context-rot", "zh": "上下文退化", "en": "Context Rot", "meaning": "材料变长或干扰增加后，即使重要信息还在窗口里，模型也可能更难正确利用它。", "aliases": ["上下文腐烂", "上下文腐化"]},
-      {"id": "compaction", "zh": "上下文精简", "en": "Compaction", "meaning": "对过长记录做摘要或重组，腾出后续空间。例如保留当前票号、证据来源和未完成的确认，把旧票全文留在外面。", "aliases": ["上下文压缩"]},
-      {"id": "rlm", "zh": "递归语言模型", "en": "Recursive Language Model", "abbr": "RLM", "meaning": "把长文放在可查询的外部环境里，让模型写程序定位片段、按需再调用模型处理子问题，最后合并结果。", "aliases": ["Recursive Language Models"]}
+      {
+        "id": "context-engineering",
+        "zh": "上下文工程",
+        "en": "Context Engineering",
+        "meaning": "决定这一步该给模型看哪些指令、记录和新证据，怎么排、何时取回、哪些可以省去，再用任务检验选择。"
+      },
+      {
+        "id": "system-prompt",
+        "zh": "系统提示",
+        "en": "System Prompt",
+        "meaning": "在应用中为模型设置任务规则的高优先级说明。例如提醒助手先查票再写草稿。真正执行动作时还要检查权限。",
+        "aliases": [
+          "系统提示词"
+        ]
+      },
+      {
+        "id": "context-rot",
+        "zh": "上下文退化",
+        "en": "Context Rot",
+        "meaning": "材料变长或干扰增加后，即使重要信息还在窗口里，模型也可能更难正确利用它。",
+        "aliases": [
+          "上下文腐烂",
+          "上下文腐化"
+        ]
+      },
+      {
+        "id": "compaction",
+        "zh": "上下文精简",
+        "en": "Compaction",
+        "meaning": "对过长记录做摘要或重组，腾出后续空间。例如保留当前票号、证据来源和未完成的确认，把旧票全文留在外面。",
+        "aliases": [
+          "上下文压缩"
+        ]
+      },
+      {
+        "id": "rlm",
+        "zh": "递归语言模型",
+        "en": "Recursive Language Model",
+        "abbr": "RLM",
+        "meaning": "把长文放在可查询的外部环境里，让模型写程序定位片段、按需再调用模型处理子问题，最后合并结果。",
+        "aliases": [
+          "Recursive Language Models"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rag-03",
+    "zh": "检索增强生成",
+    "en": "Retrieval-Augmented Generation",
+    "link": "03.html#why",
+    "terms": [
+      {
+        "id": "parametric-memory",
+        "zh": "参数记忆",
+        "en": "Parametric Memory",
+        "meaning": "压进模型权重里的知识。记得大概，却指不出出处，也不会自己更新。"
+      },
+      {
+        "id": "non-parametric-memory",
+        "zh": "非参数记忆",
+        "en": "Non-Parametric Memory",
+        "meaning": "放在模型外面的资料库。可以查、可以改、可以指出是哪一页。"
+      },
+      {
+        "id": "chunking",
+        "zh": "切块",
+        "en": "Chunking",
+        "meaning": "把长文档切成可检索的小段。太碎丢上下文，太长主题被平均掉。"
+      },
+      {
+        "id": "contextual-retrieval",
+        "zh": "上下文检索",
+        "en": "Contextual Retrieval",
+        "meaning": "给每块补一句它在原文中的位置说明，再建索引，孤零零的数字也能被找到。"
+      },
+      {
+        "id": "bm25",
+        "zh": "关键词检索",
+        "en": "Best Matching 25",
+        "meaning": "按词频和稀有度打分的经典检索。查编号、代码这类原样出现的词最拿手。",
+        "abbr": "BM25"
+      },
+      {
+        "id": "dense-retrieval",
+        "zh": "稠密检索",
+        "en": "Dense Retrieval",
+        "meaning": "把问题和段落都变成向量，比方向找意思相近的内容，换个说法也能找到。"
+      },
+      {
+        "id": "dpr",
+        "zh": "稠密段落检索",
+        "en": "Dense Passage Retrieval",
+        "meaning": "用两个编码器分别编码问题和段落，内积就是相关分。",
+        "abbr": "DPR"
+      },
+      {
+        "id": "hybrid-search",
+        "zh": "混合检索",
+        "en": "Hybrid Search",
+        "meaning": "关键词和语义两路一起找，再合并名次。两路错法不同，正好互补。"
+      },
+      {
+        "id": "reranker",
+        "zh": "重排序器",
+        "en": "Reranker",
+        "meaning": "对初筛的候选逐个细读打分，把最相关的排到前面。准，但慢，只看短名单。"
+      },
+      {
+        "id": "cross-encoder",
+        "zh": "交叉编码器",
+        "en": "Cross-Encoder",
+        "meaning": "把问题和段落拼在一起读的模型。看得最细，代价是每对都要现算。"
+      },
+      {
+        "id": "colbert",
+        "zh": "后期交互检索",
+        "en": "Contextualized Late Interaction over BERT",
+        "meaning": "每个词元留一个向量，查询时逐词找最像的再相加。接近细读的准，又能预先算好。",
+        "abbr": "ColBERT"
+      },
+      {
+        "id": "hnsw",
+        "zh": "近似最近邻图索引",
+        "en": "Hierarchical Navigable Small World",
+        "meaning": "多层近邻图，找向量时逐层跳近。牺牲一点召回，换来大得多的速度。",
+        "abbr": "HNSW"
+      },
+      {
+        "id": "graphrag",
+        "zh": "图检索增强生成",
+        "en": "Graph Retrieval-Augmented Generation",
+        "meaning": "先把文档建成实体关系图和社区摘要，回答整体主题这类没有单页答案的问题。",
+        "abbr": "GraphRAG"
+      },
+      {
+        "id": "self-rag",
+        "zh": "自反思检索",
+        "en": "Self-Reflective Retrieval-Augmented Generation",
+        "meaning": "模型自己决定要不要查、查到的相关吗、答案有依据吗。",
+        "abbr": "Self-RAG"
+      },
+      {
+        "id": "crag",
+        "zh": "纠正式检索",
+        "en": "Corrective Retrieval-Augmented Generation",
+        "meaning": "先给检索结果打分：对就精炼，错就换路重查，拿不准就两路都看。",
+        "abbr": "CRAG"
+      },
+      {
+        "id": "agentic-rag",
+        "zh": "智能体检索",
+        "en": "Agentic Retrieval-Augmented Generation",
+        "meaning": "检索变成循环：计划、查、反思、再查，直到证据够了才回答。",
+        "abbr": "Agentic RAG"
+      },
+      {
+        "id": "recall-at-k",
+        "zh": "前 k 召回率",
+        "en": "Recall at k",
+        "meaning": "正确答案出现在前 k 个结果里的比例。没被找回来，后面再聪明也没用。",
+        "abbr": "Recall@k"
+      },
+      {
+        "id": "lost-in-middle",
+        "zh": "中间遗失",
+        "en": "Lost in the Middle",
+        "meaning": "证据埋在长上下文中间时，模型更容易看漏。材料多不等于用得好。"
+      }
+    ]
+  },
+  {
+    "id": "tools-04",
+    "zh": "工具使用",
+    "en": "Tool Use",
+    "link": "04.html#why",
+    "terms": [
+      {
+        "id": "tool-hallucination",
+        "zh": "工具幻觉",
+        "en": "Tool Hallucination",
+        "meaning": "编出不存在的工具、字段或参数。看起来像模像样，执行时才露馅。"
+      },
+      {
+        "id": "parallel-calls",
+        "zh": "并行调用",
+        "en": "Parallel Tool Calls",
+        "meaning": "互不依赖的调用一次发出、同时执行。有先后依赖的不能并行。"
+      },
+      {
+        "id": "idempotency",
+        "zh": "幂等性",
+        "en": "Idempotency",
+        "meaning": "同一请求重复执行，结果和执行一次一样。重试时不会重复下单、重复扣款。"
+      },
+      {
+        "id": "least-privilege",
+        "zh": "最小权限",
+        "en": "Least Privilege",
+        "meaning": "只给完成任务必需的最小权限。查天气的工具，不该能删文件。"
+      },
+      {
+        "id": "pass-k",
+        "zh": "连对 k 次率",
+        "en": "Pass at k Consistency",
+        "meaning": "同一任务连做 k 次全部成功的比例。测的是可靠，不是一次好运。",
+        "abbr": "pass^k"
+      },
+      {
+        "id": "bfcl",
+        "zh": "伯克利函数调用排行榜",
+        "en": "Berkeley Function Calling Leaderboard",
+        "meaning": "测工具调用的基准：选对工具、填对参数、该拒绝时拒绝。",
+        "abbr": "BFCL"
+      },
+      {
+        "id": "tau-bench",
+        "zh": "工具智能体用户基准",
+        "en": "Tool-Agent-User Benchmark",
+        "meaning": "在模拟的零售和航空客服里测多轮工具使用，最后看数据库状态对不对。",
+        "abbr": "τ-bench"
+      },
+      {
+        "id": "computer-use",
+        "zh": "计算机操作",
+        "en": "Computer Use",
+        "meaning": "没有接口时，看屏幕截图、动鼠标键盘完成任务。万能，但慢且容易点错。"
+      },
+      {
+        "id": "codeact",
+        "zh": "代码即行动",
+        "en": "Code as Action",
+        "meaning": "把行动写成可执行代码：一次能循环、组合多个工具，还能看报错自己改。",
+        "abbr": "CodeAct"
+      }
     ]
   }
 ]

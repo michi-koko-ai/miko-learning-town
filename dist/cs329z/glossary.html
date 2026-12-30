@@ -27,7 +27,7 @@
       <div>
         <div class="edition"><span>CS 329Z</span><i></i>校园图书馆</div>
         <h1>中英术语表 <span lang="en">Glossary</span></h1>
-        <p>共 280 个词。点词名可定位到这一条<span id="copy-guide" hidden>并复制中英释义和链接</span>，点「回课堂」看它用在哪里。</p>
+        <p>共 307 个词。点词名可定位到这一条<span id="copy-guide" hidden>并复制中英释义和链接</span>，点「回课堂」看它用在哪里。</p>
       </div>
       <div class="spot cat spot-1" aria-hidden="true"></div>
     </div>
@@ -55,6 +55,8 @@
           <option value="speculation">草稿与核对 · Draft &amp; Verify</option>
           <option value="outputs">结构化输出 · Structured Output</option>
           <option value="context-design">上下文工程 · Context Engineering</option>
+          <option value="rag-03">检索增强生成 · Retrieval-Augmented Generation</option>
+          <option value="tools-04">工具使用 · Tool Use</option>
         </select>
         <button type="button" id="clear">重置</button>
       </div>
@@ -1254,6 +1256,122 @@
             <h3><a href="#rlm"><span>递归语言模型</span> <span lang="en">Recursive Language Model · RLM</span></a></h3>
             <p>把长文放在可查询的外部环境里，让模型写程序定位片段、按需再调用模型处理子问题，最后合并结果。</p>
             <a class="example-link" href="02.html#word-rlm" aria-label="回课堂，看递归语言模型的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li></ol>
+      </section>
+      <section class="topic" data-topic="rag-03" aria-labelledby="topic-rag-03">
+        <h2 id="topic-rag-03"><span aria-hidden="true">17</span> 检索增强生成 <small lang="en">Retrieval-Augmented Generation</small></h2>
+        <ol><li class="entry" id="parametric-memory" data-abbr="" data-aliases="">
+            <h3><a href="#parametric-memory"><span>参数记忆</span> <span lang="en">Parametric Memory</span></a></h3>
+            <p>压进模型权重里的知识。记得大概，却指不出出处，也不会自己更新。</p>
+            <a class="example-link" href="03.html#word-parametric-memory" aria-label="回课堂，看参数记忆的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="non-parametric-memory" data-abbr="" data-aliases="">
+            <h3><a href="#non-parametric-memory"><span>非参数记忆</span> <span lang="en">Non-Parametric Memory</span></a></h3>
+            <p>放在模型外面的资料库。可以查、可以改、可以指出是哪一页。</p>
+            <a class="example-link" href="03.html#word-non-parametric-memory" aria-label="回课堂，看非参数记忆的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="chunking" data-abbr="" data-aliases="">
+            <h3><a href="#chunking"><span>切块</span> <span lang="en">Chunking</span></a></h3>
+            <p>把长文档切成可检索的小段。太碎丢上下文，太长主题被平均掉。</p>
+            <a class="example-link" href="03.html#word-chunking" aria-label="回课堂，看切块的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="contextual-retrieval" data-abbr="" data-aliases="">
+            <h3><a href="#contextual-retrieval"><span>上下文检索</span> <span lang="en">Contextual Retrieval</span></a></h3>
+            <p>给每块补一句它在原文中的位置说明，再建索引，孤零零的数字也能被找到。</p>
+            <a class="example-link" href="03.html#word-contextual-retrieval" aria-label="回课堂，看上下文检索的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="bm25" data-abbr="BM25" data-aliases="">
+            <h3><a href="#bm25"><span>关键词检索</span> <span lang="en">Best Matching 25 · BM25</span></a></h3>
+            <p>按词频和稀有度打分的经典检索。查编号、代码这类原样出现的词最拿手。</p>
+            <a class="example-link" href="03.html#word-bm25" aria-label="回课堂，看关键词检索的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="dense-retrieval" data-abbr="" data-aliases="">
+            <h3><a href="#dense-retrieval"><span>稠密检索</span> <span lang="en">Dense Retrieval</span></a></h3>
+            <p>把问题和段落都变成向量，比方向找意思相近的内容，换个说法也能找到。</p>
+            <a class="example-link" href="03.html#word-dense-retrieval" aria-label="回课堂，看稠密检索的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="dpr" data-abbr="DPR" data-aliases="">
+            <h3><a href="#dpr"><span>稠密段落检索</span> <span lang="en">Dense Passage Retrieval · DPR</span></a></h3>
+            <p>用两个编码器分别编码问题和段落，内积就是相关分。</p>
+            <a class="example-link" href="03.html#word-dpr" aria-label="回课堂，看稠密段落检索的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="hybrid-search" data-abbr="" data-aliases="">
+            <h3><a href="#hybrid-search"><span>混合检索</span> <span lang="en">Hybrid Search</span></a></h3>
+            <p>关键词和语义两路一起找，再合并名次。两路错法不同，正好互补。</p>
+            <a class="example-link" href="03.html#word-hybrid-search" aria-label="回课堂，看混合检索的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="reranker" data-abbr="" data-aliases="">
+            <h3><a href="#reranker"><span>重排序器</span> <span lang="en">Reranker</span></a></h3>
+            <p>对初筛的候选逐个细读打分，把最相关的排到前面。准，但慢，只看短名单。</p>
+            <a class="example-link" href="03.html#word-reranker" aria-label="回课堂，看重排序器的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="cross-encoder" data-abbr="" data-aliases="">
+            <h3><a href="#cross-encoder"><span>交叉编码器</span> <span lang="en">Cross-Encoder</span></a></h3>
+            <p>把问题和段落拼在一起读的模型。看得最细，代价是每对都要现算。</p>
+            <a class="example-link" href="03.html#word-cross-encoder" aria-label="回课堂，看交叉编码器的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="colbert" data-abbr="ColBERT" data-aliases="">
+            <h3><a href="#colbert"><span>后期交互检索</span> <span lang="en">Contextualized Late Interaction over BERT · ColBERT</span></a></h3>
+            <p>每个词元留一个向量，查询时逐词找最像的再相加。接近细读的准，又能预先算好。</p>
+            <a class="example-link" href="03.html#word-colbert" aria-label="回课堂，看后期交互检索的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="hnsw" data-abbr="HNSW" data-aliases="">
+            <h3><a href="#hnsw"><span>近似最近邻图索引</span> <span lang="en">Hierarchical Navigable Small World · HNSW</span></a></h3>
+            <p>多层近邻图，找向量时逐层跳近。牺牲一点召回，换来大得多的速度。</p>
+            <a class="example-link" href="03.html#word-hnsw" aria-label="回课堂，看近似最近邻图索引的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="graphrag" data-abbr="GraphRAG" data-aliases="">
+            <h3><a href="#graphrag"><span>图检索增强生成</span> <span lang="en">Graph Retrieval-Augmented Generation · GraphRAG</span></a></h3>
+            <p>先把文档建成实体关系图和社区摘要，回答整体主题这类没有单页答案的问题。</p>
+            <a class="example-link" href="03.html#word-graphrag" aria-label="回课堂，看图检索增强生成的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="self-rag" data-abbr="Self-RAG" data-aliases="">
+            <h3><a href="#self-rag"><span>自反思检索</span> <span lang="en">Self-Reflective Retrieval-Augmented Generation · Self-RAG</span></a></h3>
+            <p>模型自己决定要不要查、查到的相关吗、答案有依据吗。</p>
+            <a class="example-link" href="03.html#word-self-rag" aria-label="回课堂，看自反思检索的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="crag" data-abbr="CRAG" data-aliases="">
+            <h3><a href="#crag"><span>纠正式检索</span> <span lang="en">Corrective Retrieval-Augmented Generation · CRAG</span></a></h3>
+            <p>先给检索结果打分：对就精炼，错就换路重查，拿不准就两路都看。</p>
+            <a class="example-link" href="03.html#word-crag" aria-label="回课堂，看纠正式检索的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="agentic-rag" data-abbr="Agentic RAG" data-aliases="">
+            <h3><a href="#agentic-rag"><span>智能体检索</span> <span lang="en">Agentic Retrieval-Augmented Generation · Agentic RAG</span></a></h3>
+            <p>检索变成循环：计划、查、反思、再查，直到证据够了才回答。</p>
+            <a class="example-link" href="03.html#word-agentic-rag" aria-label="回课堂，看智能体检索的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="recall-at-k" data-abbr="Recall@k" data-aliases="">
+            <h3><a href="#recall-at-k"><span>前 k 召回率</span> <span lang="en">Recall at k · Recall@k</span></a></h3>
+            <p>正确答案出现在前 k 个结果里的比例。没被找回来，后面再聪明也没用。</p>
+            <a class="example-link" href="03.html#word-recall-at-k" aria-label="回课堂，看前 k 召回率的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="lost-in-middle" data-abbr="" data-aliases="">
+            <h3><a href="#lost-in-middle"><span>中间遗失</span> <span lang="en">Lost in the Middle</span></a></h3>
+            <p>证据埋在长上下文中间时，模型更容易看漏。材料多不等于用得好。</p>
+            <a class="example-link" href="03.html#word-lost-in-middle" aria-label="回课堂，看中间遗失的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li></ol>
+      </section>
+      <section class="topic" data-topic="tools-04" aria-labelledby="topic-tools-04">
+        <h2 id="topic-tools-04"><span aria-hidden="true">18</span> 工具使用 <small lang="en">Tool Use</small></h2>
+        <ol><li class="entry" id="tool-hallucination" data-abbr="" data-aliases="">
+            <h3><a href="#tool-hallucination"><span>工具幻觉</span> <span lang="en">Tool Hallucination</span></a></h3>
+            <p>编出不存在的工具、字段或参数。看起来像模像样，执行时才露馅。</p>
+            <a class="example-link" href="04.html#word-tool-hallucination" aria-label="回课堂，看工具幻觉的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="parallel-calls" data-abbr="" data-aliases="">
+            <h3><a href="#parallel-calls"><span>并行调用</span> <span lang="en">Parallel Tool Calls</span></a></h3>
+            <p>互不依赖的调用一次发出、同时执行。有先后依赖的不能并行。</p>
+            <a class="example-link" href="04.html#word-parallel-calls" aria-label="回课堂，看并行调用的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="idempotency" data-abbr="" data-aliases="">
+            <h3><a href="#idempotency"><span>幂等性</span> <span lang="en">Idempotency</span></a></h3>
+            <p>同一请求重复执行，结果和执行一次一样。重试时不会重复下单、重复扣款。</p>
+            <a class="example-link" href="04.html#word-idempotency" aria-label="回课堂，看幂等性的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="least-privilege" data-abbr="" data-aliases="">
+            <h3><a href="#least-privilege"><span>最小权限</span> <span lang="en">Least Privilege</span></a></h3>
+            <p>只给完成任务必需的最小权限。查天气的工具，不该能删文件。</p>
+            <a class="example-link" href="04.html#word-least-privilege" aria-label="回课堂，看最小权限的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="pass-k" data-abbr="pass^k" data-aliases="">
+            <h3><a href="#pass-k"><span>连对 k 次率</span> <span lang="en">Pass at k Consistency · pass^k</span></a></h3>
+            <p>同一任务连做 k 次全部成功的比例。测的是可靠，不是一次好运。</p>
+            <a class="example-link" href="04.html#word-pass-k" aria-label="回课堂，看连对 k 次率的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="bfcl" data-abbr="BFCL" data-aliases="">
+            <h3><a href="#bfcl"><span>伯克利函数调用排行榜</span> <span lang="en">Berkeley Function Calling Leaderboard · BFCL</span></a></h3>
+            <p>测工具调用的基准：选对工具、填对参数、该拒绝时拒绝。</p>
+            <a class="example-link" href="04.html#word-bfcl" aria-label="回课堂，看伯克利函数调用排行榜的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="tau-bench" data-abbr="τ-bench" data-aliases="">
+            <h3><a href="#tau-bench"><span>工具智能体用户基准</span> <span lang="en">Tool-Agent-User Benchmark · τ-bench</span></a></h3>
+            <p>在模拟的零售和航空客服里测多轮工具使用，最后看数据库状态对不对。</p>
+            <a class="example-link" href="04.html#word-tau-bench" aria-label="回课堂，看工具智能体用户基准的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="computer-use" data-abbr="" data-aliases="">
+            <h3><a href="#computer-use"><span>计算机操作</span> <span lang="en">Computer Use</span></a></h3>
+            <p>没有接口时，看屏幕截图、动鼠标键盘完成任务。万能，但慢且容易点错。</p>
+            <a class="example-link" href="04.html#word-computer-use" aria-label="回课堂，看计算机操作的例子">回课堂 <span aria-hidden="true">→</span></a>
+          </li><li class="entry" id="codeact" data-abbr="CodeAct" data-aliases="">
+            <h3><a href="#codeact"><span>代码即行动</span> <span lang="en">Code as Action · CodeAct</span></a></h3>
+            <p>把行动写成可执行代码：一次能循环、组合多个工具，还能看报错自己改。</p>
+            <a class="example-link" href="04.html#word-codeact" aria-label="回课堂，看代码即行动的例子">回课堂 <span aria-hidden="true">→</span></a>
           </li></ol>
       </section>
       </div>
