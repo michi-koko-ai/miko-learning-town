@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>__TITLE__ · __EN__ · Stanford CS 329Z 第七讲伴读 · Miko 学习群岛</title>
+  <meta name="description" content="跟着 Michi 和 Koko 走进记忆藏书阁：三种丢失、CoALA 四类记忆、四种记忆架构模式与评测。附第七讲时间点、讲义和八道自测。">
+  <meta name="theme-color" content="#fffaf0">
+  <meta property="og:title" content="__TITLE__ · __EN__ · CS 329Z 第七讲">
+  <meta property="og:description" content="对话装不下了，该留下什么？先看一图导览，再逐站拆四类记忆与四种架构模式。">
+  <link rel="canonical" href="https://michi-koko-ai.github.io/miko-learning-town/cs329z/07.html">
+  <link rel="icon" href="campus.webp">
+  <link rel="stylesheet" href="coast.css">
+  <link rel="stylesheet" href="lesson.css">
+  <link rel="stylesheet" href="experiments.css">
+  <link rel="stylesheet" href="term.css">
+  <script defer src="term.js"></script>
+  <script defer src="guide.js"></script>
+  <script defer src="review.js"></script>
+  <style>
+    .gm-wrap{max-width:100%;overflow:hidden}
+    .gm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin:18px 0 8px}
+    .gm-cell{display:block;min-width:0;background:#fffaf0;border:1px solid #d9d0ba;border-top:4px solid #096763;border-radius:12px;padding:14px 16px;text-decoration:none;color:#153f51}
+    .gm-cell:nth-child(even){border-top-color:#ae3f2a}
+    .gm-cell:hover,.gm-cell:focus-visible{border-color:#ae3f2a;background:#fffefa}
+    .gm-num{font-size:12px;letter-spacing:.14em;color:#ae3f2a;font-weight:700}
+    .gm-cell h3{margin:4px 0 2px;font-size:19px;line-height:1.35}
+    .gm-en{font-size:13px;color:#536872;font-family:Georgia,'Times New Roman',serif}
+    .gm-job{margin:8px 0;font-size:15px;line-height:1.65}
+    .gm-terms{font-size:13px;line-height:1.6;color:#096763;overflow-wrap:anywhere}
+    .gm-io{margin-top:10px;padding-top:9px;border-top:1px dashed #d9d0ba;font-size:13px;line-height:1.6;color:#536872;overflow-wrap:anywhere}
+    .gm-io b{color:#153f51}
+    .gm-demo{background:#fffaf0;border:1px solid #d9d0ba;border-radius:14px;padding:16px;margin:16px 0;max-width:100%}
+    .gm-steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+    .gm-dot{border:1px solid #88aba3;border-radius:999px;padding:3px 11px;font-size:13px;background:#fffefa;color:#153f51}
+    .gm-dot[aria-current="step"]{background:#096763;color:#fffaf0;border-color:#096763;font-weight:700}
+    .gm-pane{background:#153f51;color:#fffaf0;border-radius:10px;padding:14px 16px;overflow-x:auto;max-width:100%}
+    .gm-pane pre{margin:0;font:13px/1.65 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+    .gm-who{font-size:13px;letter-spacing:.08em;color:#ae3f2a;font-weight:700;margin-bottom:6px}
+    .gm-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+    .gm-controls button{border:1px solid #096763;border-radius:999px;padding:6px 18px;background:#fffefa;color:#096763;font-weight:650}
+    .gm-controls button:disabled{opacity:.4;cursor:default}
+    @media (max-width:560px){.gm-cell{padding:12px 14px}.gm-pane pre{font-size:12px}}
+  </style>
+</head>
+<body id="top">
+<a class="skip" href="#overview">跳到课程正文</a>
+<header class="mast"><div class="frame bar">
+<a class="identity" href="../island-cs329z.html"><img src="campus.webp" width="520" height="520" alt="">斯坦福岛 <small>CS 329Z</small></a>
+<div class="lecture-links"><a href="../island-cs329z.html#lecture-07">课程表</a><a href="#sources">原课与参考</a>
+<a href="#review" class="map-link">复习自测</a></div></div></header>
+<main>
+<section class="opening" aria-labelledby="lesson-title">
+<img class="window" width="1536" height="1024" src="notice.webp" fetchpriority="high" alt="记忆藏书阁门口，Michi 和 Koko 整理卡片。">
+<div class="first-page">
+<div class="edition"><span>LECTURE __NUMBER__</span><i></i>2026.__DATE__</div>
+<h1 id="lesson-title">__TITLE__</h1>
+<p class="english" lang="en">__EN__</p>
+<p class="hook">Michi 把每件事都写进账本，Koko 只留摘要。<br><strong>__QUESTION__</strong></p>
+<div class="actions"><a class="primary" href="#loss">先看三种丢失 <span aria-hidden="true">→</span></a>
+<a class="watch" href="#overview">一图导览 ↓</a></div>
+<div class="byline">Stanford CS 329Z · Michael Ryan 主讲本讲
+<a href="__FILM__">看原课 ↗</a><a href="__PDF__">讲义 ↗</a></div>
+</div></section>
+<nav class="guide" aria-label="第七讲目录"><div class="guide-inner">
+<div class="guide-small"><button type="button" id="open-guide" aria-controls="sections" aria-expanded="false"><span>第七讲目录</span> ﹀</button>
+<a href="glossary.html">术语</a><a href="#review">自测</a><a href="#sources">参考</a></div>
+<div id="sections">__CONTENTS__
+<a href="#review">自测</a><a class="index-link" href="glossary.html">术语表</a><a href="#sources">参考</a></div>
+<i aria-hidden="true" class="ink-track"></i></div></nav>
+<dialog id="term-sheet" aria-labelledby="term-heading" aria-describedby="term-detail">
+<form method="dialog"><span>中英术语 · Glossary</span><button type="submit" autofocus>关闭 ×</button></form>
+<h2 id="term-heading"></h2><p id="term-detail"></p><a href="glossary.html">在术语表里看这个词 →</a></dialog>
+<noscript><p class="reading">九节正文可直接读；打开 JavaScript 后可走分层步进器和自测。</p></noscript>
+<section class="chapter gm-wrap" id="overview" aria-labelledby="overview-title"><div class="reading">
+<div class="edition"><span>OVERVIEW</span><i></i>一图导览</div>
+<h2 id="overview-title">记忆藏书阁的九个工位</h2>
+<p class="lead">这一讲只回答一件事：对话装不下了，该留下什么、放在哪、谁来打理。先看全图，点任意一格跳到那一节。</p>
+<div class="gm-grid">
+        <a class="gm-cell" href="#loss"><span class="gm-num">01</span>
+          <h3>三种丢失</h3><p class="gm-en" lang="en">Three Losses</p>
+          <p class="gm-job">丢程序、丢知识、丢进度：存了却找不回、压缩掉约束。</p>
+          <p class="gm-terms">程序性记忆 Procedural Memory · 个性化 Personalization · 状态性 Statefulness</p>
+          <p class="gm-io"><b>输入</b> 一件跨天的差事 → <b>输出</b> 先分清丢的是什么</p></a>
+        <a class="gm-cell" href="#coala"><span class="gm-num">02</span>
+          <h3>CoALA 四类记忆</h3><p class="gm-en" lang="en">Four Memory Types</p>
+          <p class="gm-job">工作、情景、语义、程序：先分类，再谈存储。</p>
+          <p class="gm-terms">认知架构 Cognitive Architectures for Language Agents（CoALA）· 工作记忆 Working Memory · 情景记忆 Episodic Memory · 语义记忆 Semantic Memory</p>
+          <p class="gm-io"><b>输入</b> 一段经历 → <b>输出</b> 四类各归其位</p></a>
+        <a class="gm-cell" href="#param"><span class="gm-num">03</span>
+          <h3>参数 vs 上下文</h3><p class="gm-en" lang="en">Parametric vs Context</p>
+          <p class="gm-job">记在权重里还是记在上下文里：两条轴别混。</p>
+          <p class="gm-terms">参数化记忆 Parametric Memory · 上下文学习 In-Context Learning</p>
+          <p class="gm-io"><b>输入</b> 一条事实 → <b>输出</b> 选存放的轴</p></a>
+        <a class="gm-cell" href="#stores"><span class="gm-num">04</span>
+          <h3>What/When/How 与存储</h3><p class="gm-en" lang="en">Design Questions & Stores</p>
+          <p class="gm-job">记什么、何时记、怎么记；文件/数据库/图谱三选。</p>
+          <p class="gm-terms">知识图谱 Knowledge Graph · 检索增强生成 Retrieval-Augmented Generation（RAG）</p>
+          <p class="gm-io"><b>输入</b> 设计问题 → <b>输出</b> 可检查的存储</p></a>
+        <a class="gm-cell" href="#procedures"><span class="gm-num">05</span>
+          <h3>模式① 学程序</h3><p class="gm-en" lang="en">Learning Procedures</p>
+          <p class="gm-job">成功经验沉淀成技能库与工作流，下次直接复用。</p>
+          <p class="gm-terms">技能库 Skill Library · 渐进式披露 Progressive Disclosure</p>
+          <p class="gm-io"><b>输入</b> 成功轨迹 → <b>输出</b> 可复用的程序</p></a>
+        <a class="gm-cell" href="#tiered"><span class="gm-num">06</span>
+          <h3>模式② 分层</h3><p class="gm-en" lang="en">Tiered Hierarchy</p>
+          <p class="gm-job">MemGPT：模型用工具管理自己的记忆，热冷分层。</p>
+          <p class="gm-terms">分层记忆 Tiered Memory · 先进先出 First In First Out（FIFO）</p>
+          <p class="gm-io"><b>输入</b> 膨胀的上下文 → <b>输出</b> 小而活的工作集</p></a>
+        <a class="gm-cell" href="#reflect"><span class="gm-num">07</span>
+          <h3>模式③ 反思巩固</h3><p class="gm-en" lang="en">Reflective Consolidation</p>
+          <p class="gm-job">把经历反思成教训；检索按新近/重要/相关打分。</p>
+          <p class="gm-terms">反思 Reflexion · 巩固 Consolidation</p>
+          <p class="gm-io"><b>输入</b> 一串经历 → <b>输出</b> 抽象出的教训</p></a>
+        <a class="gm-cell" href="#maintain"><span class="gm-num">08</span>
+          <h3>模式④ 维护</h3><p class="gm-en" lang="en">Memory Maintenance</p>
+          <p class="gm-job">睡眠时计算、增删改查：记忆要有人打理。</p>
+          <p class="gm-terms">睡眠时计算 Sleep-time Compute · 记忆投毒 Memory Poisoning</p>
+          <p class="gm-io"><b>输入</b> 新证据 → <b>输出</b> 修订后的记忆</p></a>
+        <a class="gm-cell" href="#eval"><span class="gm-num">09</span>
+          <h3>评估与开放问题</h3><p class="gm-en" lang="en">Evaluation & Open Problems</p>
+          <p class="gm-job">检索≠会用；记/忘、隐私、过度个性化未解。</p>
+          <p class="gm-terms">长期记忆评估 LongMemEval · 过度个性化 Over-personalization</p>
+          <p class="gm-io"><b>输入</b> 基准任务 → <b>输出</b> 可证伪的结论</p></a>
+</div>
+<p class="fine">证据说明：四种模式是 Ryan 自述从论文中梳理的分类，不是教科书定论；基准数字多为论文/厂商口径且有混杂因素，引用时标年份与基线。本讲无官方代码链接。</p>
+</div></section>
+
+  <section class="chapter" id="loss" aria-labelledby="loss-title">
+    <div class="reading">
+      __LOSS__
+      <p class="lead">Michi 把「先确认再发送」写进手册，Koko 压缩对话时把它丢了——这就是本讲的两个事故：存了却检索不到（Luna 手册），和压缩掉硬约束（收件箱）。</p>
+      <p>记忆解决三种丢失：<strong>程序</strong>（怎么做）、<strong>知识</strong>（知道什么）、<strong>进度</strong>（做到哪）。对应个性化（Personalization）、学习（Learning）、状态性（Statefulness）。先分清丢的是哪种，再选架构。</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="coala" aria-labelledby="coala-title">
+    <div class="reading">
+      __COALA__
+      <p class="lead">认知架构（Cognitive Architectures for Language Agents，CoALA）四类：工作记忆（Working Memory）≈眼前的上下文窗口；情景记忆（Episodic Memory）是原始日志与轨迹；语义记忆（Semantic Memory）是事实与偏好；程序性记忆（Procedural Memory）是技能与流程。</p>
+      <p>分类的用处：每类的写入时机、检索方式、失效方式都不同。把偏好当日志存、把约束当摘要压，都是事故来源。</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="param" aria-labelledby="param-title">
+    <div class="reading">
+      __PARAM__
+      <p class="lead">另一条轴：参数化记忆（Parametric Memory）记在权重里，上下文记忆记在提示里。权重里的改不动、删不掉、查不到出处；上下文里的可检查、可修订，但占窗口。</p>
+      <p>两者冲突时听谁的，是开放问题；工程上硬约束应钉在上下文并由运行框架强制，而不是指望权重记得。</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="stores" aria-labelledby="stores-title">
+    <div class="reading">
+      __STORES__
+      <p class="lead">设计三问：记什么（What）、何时记（When）、怎么记（How）。存储三选：文件系统（Filesystem，可检查）、数据库（Database，可查询）、知识图谱（Knowledge Graph，可多跳）。</p>
+      <p>原课观点偏文件优先：人能打开看、能改、能版本管理。检索增强生成（Retrieval-Augmented Generation，RAG）的嵌入/关键词/混合检索在这里复用，但记忆还要管写入、更新、遗忘与隐私。</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="procedures" aria-labelledby="procedures-title">
+    <div class="reading">
+      __PROCEDURES__
+      <p class="lead">模式①：从经验学程序。Voyager 的技能库、AWM 的工作流注入系统提示、Anthropic 技能文件（Skill File）的渐进式披露（Progressive Disclosure）。</p>
+      <p>数字带基线：Voyager 有技能库时 102 次迭代拿到钻石（1/3 次运行），无库从未拿到。代价是程序会过期——环境变了，旧技能变成错误自信。</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="tiered" aria-labelledby="tiered-title">
+    <div class="reading">
+      __TIERED__
+      <p class="lead">模式②：分层。MemGPT 让模型用工具管理自己的记忆：工作上下文（Working Context）≠工作记忆；回忆存储精确查，档案存储向量查；满了就驱逐一半并摘要（示例设置 70%/100%）。</p>
+      <div class="gm-demo" id="gm-stepper">
+        <div class="gm-steps" id="gm-dots" aria-label="记忆分层四步"></div>
+        <p class="gm-who" id="gm-who">第 1 步 · 写入</p>
+        <p id="gm-desc">新经历先落原始日志。</p>
+        <div class="gm-pane"><pre id="gm-json" tabindex="0"></pre></div>
+        <div class="gm-controls">
+          <button type="button" id="gm-prev">← 上一步</button>
+          <button type="button" id="gm-next">下一步 →</button>
+          <button type="button" id="gm-reset">从头来</button>
+        </div>
+      </div>
+      <p>注意 MemGPT 论文数字的信息可达性差别：基线只看有损摘要，它能搜全文——92.5% 对 32.1% 不能直接读成架构碾压。</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="reflect" aria-labelledby="reflect-title">
+    <div class="reading">
+      __REFLECT__
+      <p class="lead">模式③：反思巩固。Reflexion 把外部反馈写成教训；生成式智能体（Generative Agents）检索按新近（0.995 衰减）、重要（1–10）、相关三项打分，重要度累计过阈值（150）就触发反思。</p>
+      <p>抽象的代价：反思可能写下无依据的结论。原始情景日志要留底，教训要能溯源。</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="maintain" aria-labelledby="maintain-title">
+    <div class="reading">
+      __MAINTAIN__
+      <p class="lead">模式④：维护。睡眠时计算（Sleep-time Compute）在空闲时整理记忆；A-Mem 用专用记忆智能体织链接；Mem0 对每条新事实做增/改/删/无操作（ADD/UPDATE/DELETE/NOOP）。</p>
+      <p>维护不是免费的：组织成本与信息丢失都要算。Mem0 的 LoCoMo 约 66.88% 仍低于全上下文 72.90%（厂商自报口径）。</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="eval" aria-labelledby="eval-title">
+    <div class="reading">
+      __EVAL__
+      <p class="lead">评估四标准：真实、长、难、可验证。LoCoMo 测检索不等于会用；PersonaMem 测偏好演化；LongMemEval-v2 与 MemoryArena 显示记忆控制器仍是最弱一环（且有模型混杂因素）。</p>
+      <p>开放问题：记还是忘（玩笑 vs 偏好）、信任与隐私（记忆投毒、跨域泄漏）、过度个性化。没有标准记忆指标——先量你自己的重复犯错率。</p>
+    </div>
+  </section>
+
+<section class="chapter" id="review" aria-labelledby="review-title"><div class="reading">
+<div class="after-label"><div class="edition"><span>AFTER CLASS</span><i></i>课后练习</div>
+<a href="#sources" class="under">直接去参考 ↓</a></div>
+<h2 id="review-title">合上讲义，换你来教</h2>
+<script type="application/json" id="questions">[
+        {"name":"三种丢失","target":"loss","cat":1,"prompt":"压缩对话丢掉「先确认再发送」，丢的是哪种？","choices":[["程序/约束。","硬约束属于程序与进度，压缩最容易丢。",true],["语义知识。","事实还在，丢的是行为约束。"],["权重。","权重没被压缩。"]]},
+        {"name":"CoALA","target":"coala","cat":2,"prompt":"原始轨迹日志属于哪类记忆？","choices":[["情景记忆。","原始经历与轨迹是情景记忆。",true],["语义记忆。","语义是抽象出的事实。"],["工作记忆。","工作记忆是眼前的窗口。"]]},
+        {"name":"参数轴","target":"param","cat":3,"prompt":"硬约束为什么不该只记在权重里？","choices":[["改不动、删不掉、查不到出处。","应钉在上下文并由框架强制。",true],["权重记不住。","记得住，但不可治理。"],["太占窗口。","权重恰恰不占窗口。"]]},
+        {"name":"存储","target":"stores","cat":4,"prompt":"原课偏文件优先的理由是？","choices":[["人能打开看、能改、能版本管理。","可检查性是工程底线。",true],["文件检索最快。","快不是主要理由。"],["不用嵌入。","文件也可以配索引。"]]},
+        {"name":"学程序","target":"procedures","cat":0,"prompt":"技能库的主要风险是？","choices":[["程序过期，旧技能变错误自信。","环境变了要失效与复验。",true],["占太多窗口。","渐进式披露可缓解。"],["不能复用。","复用正是它的价值。"]]},
+        {"name":"MemGPT","target":"tiered","cat":5,"prompt":"MemGPT 92.5% 对 32.1% 的正确读法？","choices":[["基线只看有损摘要，它能搜全文。","信息可达性不同，不能直接比。",true],["架构碾压三倍。","口径不同。"],["模型更大。","同为 GPT-4 口径。"]]},
+        {"name":"反思","target":"reflect","cat":2,"prompt":"生成式智能体检索打分三项是？","choices":[["新近、重要、相关。","0.995 衰减、1–10 重要度、相关性。",true],["长度、频率、情感。","不是这三项。"],["只看相关。","三项加权。"]]},
+        {"name":"评估","target":"eval","cat":3,"prompt":"检索到记忆等于会用吗？","choices":[["不等于，LoCoMo 测检索不测应用。","还要测行为是否改变。",true],["等于。","检索只是第一步。"],["看分数。","分数口径常混杂。"]]}
+      ]</script>
+<div id="quiz" class="example" hidden>
+<div class="quiz-top"><div><div class="kicker" id="round-info"></div>
+<h3 tabindex="-1" id="prompt"></h3></div>
+<div class="spot cat spot-3" id="reader" aria-hidden="true"></div></div>
+<div class="choices" id="options" role="group" aria-labelledby="prompt"></div>
+<p id="verdict" class="response" role="status"></p>
+<div id="repeat-links"></div>
+<div class="quiz-tail"><a id="revisit" class="under" href="#loss" hidden>复习这节 ↑</a>
+<button type="button" id="reset-quiz" class="under" hidden>重做八题 ↺</button>
+<button type="button" id="quiz-next" class="primary" hidden>下一题 →</button></div>
+<p class="fine">共八题。只在当前页面记录作答，刷新即清空。</p></div>
+<p class="lead">Koko 说：「全存下来不就好了，反正存储便宜。」你会怎么回答？</p>
+<details class="fold"><summary>用一分钟讲给朋友</summary><div><p>「存下来只是第一步：存了找不回、压缩丢约束、旧程序过期、反思写错、隐私泄漏，都是事故。先分清丢程序/知识/进度，再按四类记忆分类，选文件/数据库/图谱，配学程序、分层、反思、维护四种模式，最后用真实任务量重复犯错率。」</p></div></details>
+<div class="case-end"><h3>换个场景：给 Michi 做跨天助手</h3>
+<p>它要记得偏好、约束、做到哪一步。哪类放文件、哪类进图谱？硬约束怎么防压缩丢失？</p>
+<details class="fold"><summary>和 Michi 对答案</summary><div><p>原始日志只追加存文件，偏好/事实抽成带溯源的派生视图，硬约束钉在上下文并由框架强制检查；维护在空闲时做，删除要能传播到派生视图。</p></div></details></div>
+</div>
+<div class="wide closing"><img src="evening.webp" loading="lazy" width="1774" height="887" alt="傍晚的藏书阁，Michi 和 Koko 合上账本。">
+<div class="closing-copy"><h3>账本合上了，记忆安顿好了。</h3>
+<p>回上一讲看设计模式，或去课程表看第八讲多智能体。</p>
+<div class="actions"><a class="watch" href="06.html">← 第六讲 · 设计模式</a>
+<a class="primary" href="../island-cs329z.html#lecture-08">第八讲 · 多智能体 <span aria-hidden="true">→</span></a></div>
+</div></div></section>
+<section class="chapter" id="sources" aria-labelledby="sources-title"><div class="reading">
+<div class="edition"><span>READING ROOM</span><i></i>资料室</div>
+<h2 id="sources-title">带着问题回到原课</h2>
+<p>本伴读对应 Stanford CS 329Z 第七讲，Michael Ryan 主讲，2026 年 10 月 14 日录制。本讲无官方代码链接；藏书阁例子与习题由 Miko 制作。</p>
+<div class="reference-links">
+<a href="__FILM__">第七讲原片 · 1:18:54</a><a href="__PDF__">官方讲义</a>
+<a href="https://cs329z.stanford.edu/">Stanford 课表</a><a href="06.html">回到第六讲</a>
+<a href="glossary.html">中英术语表 Glossary</a></div>
+<h3>课表列出的三篇阅读</h3>
+<ol class="shelf">
+<li><a href="https://arxiv.org/abs/2309.02427" lang="en">Sumers et al. · Cognitive Architectures for Language Agents (CoALA)</a><p>四类记忆的出处，再回<a href="#coala">第二节</a>。</p></li>
+<li><a href="https://arxiv.org/abs/2310.08560" lang="en">Packer et al. · MemGPT</a><p>分层与自管记忆，再回<a href="#tiered">第六节</a>。</p></li>
+<li><a href="https://arxiv.org/abs/2304.03442" lang="en">Park et al. · Generative Agents</a><p>检索打分与反思阈值，再回<a href="#reflect">第七节</a>。</p></li>
+</ol>
+<p class="fine">原课与延伸的分界：三种丢失、四类记忆、四模式、评估与开放问题是原课内容；藏书阁例子、日志优先的派生视图建议是本页延伸。</p>
+</div></section>
+</main>
+<footer><div class="frame"><a href="../island-cs329z.html">← 斯坦福岛</a><span>MIKO · CS 329Z　/　第七讲　·　自主学习伴读</span><a href="#top">回到开头 ↑</a></div></footer>
+<script>
+(function () {
+  'use strict';
+  var steps = [
+    {who:'第 1 步 · 写入', desc:'新经历先落原始情景日志，只追加不改写。', json:'log.append(episode)  # 情景记忆\n# 约束单独钉住，不进摘要'},
+    {who:'第 2 步 · 分层', desc:'热的留在工作上下文，冷的进回忆/档案存储。', json:'working = recent + constraints\nrecall = exact_search(query)\narchival = vector_search(query)'},
+    {who:'第 3 步 · 驱逐', desc:'窗口满了：驱逐一半并摘要，日志仍在。', json:'if tokens > limit:\n    evict_half()\n    summary = summarize(evicted)'},
+    {who:'第 4 步 · 维护', desc:'空闲时整理：增删改查、织链接、查冲突。', json:'sleep_time: ADD / UPDATE / DELETE / NOOP\n# 删除要传播到派生视图'}
+  ];
+  var dots=document.getElementById('gm-dots'),who=document.getElementById('gm-who'),
+      desc=document.getElementById('gm-desc'),pane=document.getElementById('gm-json'),i=0;
+  if(!dots) return;
+  steps.forEach(function(s,n){var b=document.createElement('button');b.type='button';b.className='gm-dot';b.textContent=(n+1);b.addEventListener('click',function(){show(n)});dots.appendChild(b);});
+  function show(n){i=Math.max(0,Math.min(steps.length-1,n));who.textContent=steps[i].who;desc.textContent=steps[i].desc;pane.textContent=steps[i].json;
+    Array.prototype.forEach.call(dots.children,function(d,k){if(k===i)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current');});}
+  document.getElementById('gm-prev').addEventListener('click',function(){show(i-1)});
+  document.getElementById('gm-next').addEventListener('click',function(){show(i+1)});
+  document.getElementById('gm-reset').addEventListener('click',function(){show(0)});
+  show(0);
+})();
+</script>
+</body>
+</html>

@@ -273,6 +273,26 @@ PATTERNS_EN = {
     'pi': 'Pi Minimal Harness',
 }
 
+# Lecture 7 chapter clocks follow the recording (transcript boundaries).
+MEMORY = [
+    ('loss', '三种丢失', '存了却找不回，压缩掉约束', '02:38', ''),
+    ('coala', 'CoALA 四类记忆', '先分类，再谈存储', '06:42', ''),
+    ('param', '参数 vs 上下文', '记在权重里还是提示里', '17:03', ''),
+    ('stores', 'What/When/How 与存储', '文件、数据库还是图谱', '21:08', ''),
+    ('procedures', '模式① 学程序', '成功经验变技能库', '30:56', ''),
+    ('tiered', '模式② 分层', '模型用工具管自己的记忆', '44:08', ''),
+    ('reflect', '模式③ 反思巩固', '经历反思成教训', '54:27', ''),
+    ('maintain', '模式④ 维护', '记忆要有人打理', '58:18', ''),
+    ('eval', '评估与开放问题', '检索不等于会用', '1:07:04', ''),
+]
+MEMORY_EN = {
+    'loss': 'Three Losses', 'coala': 'Four Memory Types',
+    'param': 'Parametric vs Context', 'stores': 'Design Questions & Stores',
+    'procedures': 'Learning Procedures', 'tiered': 'Tiered Hierarchy',
+    'reflect': 'Reflective Consolidation', 'maintain': 'Memory Maintenance',
+    'eval': 'Evaluation & Open Problems',
+}
+
 
 def lecture_outline(number, film, outline, labels, share=True):
     fields = {}
@@ -354,6 +374,8 @@ def build_cs329z():
             fields.update(lecture_outline(5, fields['FILM'], FRAMEWORKS, FRAMEWORKS_EN, share=False))
         if key == '06':
             fields.update(lecture_outline(6, fields['FILM'], PATTERNS, PATTERNS_EN, share=False))
+        if key == '07':
+            fields.update(lecture_outline(7, fields['FILM'], MEMORY, MEMORY_EN, share=False))
         if key == '02':
             fields.update(lecture_outline(2, fields['FILM'], BUILDERS, BUILDER_EN))
             replay = fields['REPLAY']
