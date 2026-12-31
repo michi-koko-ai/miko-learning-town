@@ -253,6 +253,26 @@ FRAMEWORKS_EN = {
     'temporal': 'Temporal & Telemetry', 'practices': 'Best Practices',
 }
 
+# Lecture 6 chapter clocks follow the recording (YouTube chapters).
+PATTERNS = [
+    ('control', '控制流谱系', '谁决定下一步？', '03:29', ''),
+    ('workflow', '工作流五模式', '顺序写死时，有哪五种基本图纸？', '06:45', ''),
+    ('compose', '组合模式', '五种图纸拼起来是什么样？', '14:54', ''),
+    ('react', 'ReAct', '先想，再动手', '33:40', ''),
+    ('reflexion', '反思与批评', '没反馈的自我批评会帮倒忙', '37:41', ''),
+    ('codeact', 'CodeAct', '代码是行动的正确形状', '45:25', ''),
+    ('plan', '先规划再执行', '把计划编译成图', '49:09', ''),
+    ('context', '上下文五招', '聚焦，又不丢连续性', '55:43', ''),
+    ('pi', 'Pi 极简外壳', '强模型配简单外壳，安全自己扛', '1:12:05', ''),
+]
+PATTERNS_EN = {
+    'control': 'Workflows vs Agents', 'workflow': 'Five Workflow Patterns',
+    'compose': 'STORM & Archon', 'react': 'ReAct',
+    'reflexion': 'Reflexion & CRITIC', 'codeact': 'CodeAct',
+    'plan': 'ReWOO & LLMCompiler', 'context': 'Context Management',
+    'pi': 'Pi Minimal Harness',
+}
+
 
 def lecture_outline(number, film, outline, labels, share=True):
     fields = {}
@@ -332,6 +352,8 @@ def build_cs329z():
             fields.update(lecture_outline(4, fields['FILM'], TOOLS, TOOLS_EN, share=False))
         if key == '05':
             fields.update(lecture_outline(5, fields['FILM'], FRAMEWORKS, FRAMEWORKS_EN, share=False))
+        if key == '06':
+            fields.update(lecture_outline(6, fields['FILM'], PATTERNS, PATTERNS_EN, share=False))
         if key == '02':
             fields.update(lecture_outline(2, fields['FILM'], BUILDERS, BUILDER_EN))
             replay = fields['REPLAY']

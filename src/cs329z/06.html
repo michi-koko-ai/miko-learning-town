@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>__TITLE__ · __EN__ · Stanford CS 329Z 第六讲伴读 · Miko 学习群岛</title>
+  <meta name="description" content="跟着 Michi 和 Koko 走进工坊：同一封邮件变日历，DSPy、LangGraph、运行框架与 Temporal 四种做法。附第六讲时间点、讲义、代码和八道自测。">
+  <meta name="theme-color" content="#fffaf0">
+  <meta property="og:title" content="__TITLE__ · __EN__ · CS 329Z 第六讲">
+  <meta property="og:description" content="什么时候把顺序写死，什么时候交给模型？先看一图导览，再逐站拆工作流、推理行动与上下文管理。">
+  <link rel="canonical" href="https://michi-koko-ai.github.io/miko-learning-town/cs329z/06.html">
+  <link rel="icon" href="campus.webp">
+  <link rel="stylesheet" href="coast.css">
+  <link rel="stylesheet" href="lesson.css">
+  <link rel="stylesheet" href="experiments.css">
+  <link rel="stylesheet" href="term.css">
+  <script defer src="term.js"></script>
+  <script defer src="guide.js"></script>
+  <script defer src="review.js"></script>
+  <style>
+    .gm-wrap{max-width:100%;overflow:hidden}
+    .gm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin:18px 0 8px}
+    .gm-cell{display:block;min-width:0;background:#fffaf0;border:1px solid #d9d0ba;border-top:4px solid #096763;border-radius:12px;padding:14px 16px;text-decoration:none;color:#153f51}
+    .gm-cell:nth-child(even){border-top-color:#ae3f2a}
+    .gm-cell:hover,.gm-cell:focus-visible{border-color:#ae3f2a;background:#fffefa}
+    .gm-num{font-size:12px;letter-spacing:.14em;color:#ae3f2a;font-weight:700}
+    .gm-cell h3{margin:4px 0 2px;font-size:19px;line-height:1.35}
+    .gm-en{font-size:13px;color:#536872;font-family:Georgia,'Times New Roman',serif}
+    .gm-job{margin:8px 0;font-size:15px;line-height:1.65}
+    .gm-terms{font-size:13px;line-height:1.6;color:#096763;overflow-wrap:anywhere}
+    .gm-io{margin-top:10px;padding-top:9px;border-top:1px dashed #d9d0ba;font-size:13px;line-height:1.6;color:#536872;overflow-wrap:anywhere}
+    .gm-io b{color:#153f51}
+    .gm-demo{background:#fffaf0;border:1px solid #d9d0ba;border-radius:14px;padding:16px;margin:16px 0;max-width:100%}
+    .gm-steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+    .gm-dot{border:1px solid #88aba3;border-radius:999px;padding:3px 11px;font-size:13px;background:#fffefa;color:#153f51}
+    .gm-dot[aria-current="step"]{background:#096763;color:#fffaf0;border-color:#096763;font-weight:700}
+    .gm-pane{background:#153f51;color:#fffaf0;border-radius:10px;padding:14px 16px;overflow-x:auto;max-width:100%}
+    .gm-pane pre{margin:0;font:13px/1.65 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+    .gm-who{font-size:13px;letter-spacing:.08em;color:#ae3f2a;font-weight:700;margin-bottom:6px}
+    .gm-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+    .gm-controls button{border:1px solid #096763;border-radius:999px;padding:6px 18px;background:#fffefa;color:#096763;font-weight:650}
+    .gm-controls button:disabled{opacity:.4;cursor:default}
+    @media (max-width:560px){.gm-cell{padding:12px 14px}.gm-pane pre{font-size:12px}}
+  </style>
+</head>
+<body id="top">
+<a class="skip" href="#overview">跳到课程正文</a>
+<header class="mast">
+  <div class="frame bar">
+    <a class="identity" href="../island-cs329z.html"><img src="campus.webp" width="520" height="520" alt="">
+      斯坦福岛 <small>CS 329Z</small></a>
+    <div class="lecture-links">
+      <a href="../island-cs329z.html#lecture-06">课程表</a>
+      <a href="#sources">原课与参考</a>
+      <a href="#review" class="map-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 18-7-6 18-4-7-8-4Zm8 4L21 3"/></svg>复习自测</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="opening" aria-labelledby="lesson-title">
+    <img class="window" width="1536" height="1024" src="notice.webp" fetchpriority="high" alt="图案屋门口，Michi 和 Koko 看着一张写满步骤的图纸。">
+    <div class="first-page">
+      <div class="edition"><span>LECTURE __NUMBER__</span><i></i>2026.__DATE__</div>
+      <h1 id="lesson-title">__TITLE__</h1>
+      <p class="english" lang="en">__EN__</p>
+      <p class="hook">同一件差事，Michi 想把步骤写死在图纸上，Koko 想边走边看。<br><strong>__QUESTION__</strong></p>
+      <div class="actions">
+        <a class="primary" href="#control">先看决定权住在哪里 <span aria-hidden="true">→</span></a>
+        <a class="watch" href="#overview">一图导览 ↓</a>
+      </div>
+      <div class="byline">Stanford CS 329Z · Michael Ryan 主讲本讲
+        <a href="__FILM__">看原课 ↗</a><a href="__PDF__">讲义 ↗</a>
+      </div>
+    </div>
+  </section>
+  <nav class="guide" aria-label="第六讲目录">
+    <div class="guide-inner">
+      <div class="guide-small">
+        <button type="button" id="open-guide" aria-controls="sections" aria-expanded="false">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>第六讲目录</span> ﹀
+        </button>
+        <a href="glossary.html" aria-label="中英术语表 Glossary">术语</a>
+        <a href="#review">自测</a>
+        <a href="#sources">参考</a>
+      </div>
+      <div id="sections">
+        __CONTENTS__
+        <a href="#review">自测</a>
+        <a class="index-link" href="glossary.html" aria-label="中英术语表 Glossary">术语表</a>
+        <a href="#sources">参考</a>
+      </div>
+      <i aria-hidden="true" class="ink-track"></i>
+    </div>
+  </nav>
+  <dialog id="term-sheet" aria-labelledby="term-heading" aria-describedby="term-detail">
+    <form method="dialog"><span>中英术语 · Glossary</span><button type="submit" autofocus>关闭 ×</button></form>
+    <h2 id="term-heading"></h2>
+    <p id="term-detail"></p>
+    <a href="glossary.html">在术语表里看这个词 →</a>
+  </dialog>
+  <noscript><p class="reading">九节正文和参考链接可以直接读。打开 JavaScript 后可以一步步走同一件差事的四种走法和做自测；关掉时，每节都留了文字版说明。</p></noscript>
+
+  <section class="chapter gm-wrap" id="overview" aria-labelledby="overview-title">
+    <div class="reading">
+      <div class="edition"><span>OVERVIEW</span><i></i>一图导览</div>
+      <h2 id="overview-title">图案屋的九个工位</h2>
+      <p class="lead">这一讲只回答一件事：控制流（Control Flow）住在哪里——写进程序，就是工作流（Workflow），可预测；交给大语言模型（Large Language Model，LLM），就是智能体（Agent），可适应。模式都是半成品，要按自己的任务改完。先看全图，点任意一格跳到那一节。</p>
+      <div class="gm-grid">
+        <a class="gm-cell" href="#control"><span class="gm-num">01</span>
+          <h3>控制流谱系</h3><p class="gm-en" lang="en">Workflows vs Agents</p>
+          <p class="gm-job">模型→工作流/复合系统→智能体：变的不是零件，是谁决定下一步。</p>
+          <p class="gm-terms">控制流 Control Flow · 工作流 Workflow · 智能体 Agent · 复合人工智能系统 Compound Artificial Intelligence System</p>
+          <p class="gm-io"><b>输入</b> 一件差事 → <b>输出</b> 先选决定权的住处</p></a>
+        <a class="gm-cell" href="#workflow"><span class="gm-num">02</span>
+          <h3>工作流五模式</h3><p class="gm-en" lang="en">Five Workflow Patterns</p>
+          <p class="gm-job">链、路由、并行、编排者—工作者、评估者—优化者。</p>
+          <p class="gm-terms">提示词链 Prompt Chaining · 路由 Routing · 并行化 Parallelization · 评估者—优化者 Evaluator–Optimizer</p>
+          <p class="gm-io"><b>输入</b> 固定结构 → <b>输出</b> 可复现的流水线</p></a>
+        <a class="gm-cell" href="#compose"><span class="gm-num">03</span>
+          <h3>组合：STORM 与 Archon</h3><p class="gm-en" lang="en">Composing Patterns</p>
+          <p class="gm-job">真实系统是模式的组合；连架构本身都能搜索。</p>
+          <p class="gm-terms">多视角提问 Multi-perspective Question Asking · 贝叶斯搜索 Bayesian Search</p>
+          <p class="gm-io"><b>输入</b> 一个主题/预算 → <b>输出</b> 文章/被搜出的架构</p></a>
+        <a class="gm-cell" href="#react"><span class="gm-num">04</span>
+          <h3>ReAct</h3><p class="gm-en" lang="en">Reasoning and Acting</p>
+          <p class="gm-job">先想再动手：思考→行动→观察，循环到完成。</p>
+          <p class="gm-terms">推理与行动 Reasoning and Acting（ReAct）· 思维链 Chain-of-Thought（CoT）· 轨迹 Trajectory</p>
+          <p class="gm-io"><b>输入</b> 问题+工具 → <b>输出</b> 有依据的答案</p></a>
+        <a class="gm-cell" href="#reflexion"><span class="gm-num">05</span>
+          <h3>Reflexion 与 CRITIC</h3><p class="gm-en" lang="en">Reflection &amp; Tool-grounded Critique</p>
+          <p class="gm-job">把外部反馈写成反思存下来；没反馈的自我批评会帮倒忙。</p>
+          <p class="gm-terms">反思 Reflexion · 情景记忆 Episodic Memory · 借助工具交互批评进行自我纠正 Self-Correcting with Tool-Interactive Critiquing（CRITIC）</p>
+          <p class="gm-io"><b>输入</b> 失败轨迹+外部反馈 → <b>输出</b> 下一轮的经验</p></a>
+        <a class="gm-cell" href="#codeact"><span class="gm-num">06</span>
+          <h3>CodeAct</h3><p class="gm-en" lang="en">Executable Code Actions</p>
+          <p class="gm-job">行动写成代码：循环、条件、计算一次说清。</p>
+          <p class="gm-terms">可执行代码行动 Executable Code Actions（CodeAct）· JavaScript 对象表示法 JavaScript Object Notation（JSON）</p>
+          <p class="gm-io"><b>输入</b> 多工具任务 → <b>输出</b> 更少轮次完成</p></a>
+        <a class="gm-cell" href="#plan"><span class="gm-num">07</span>
+          <h3>先规划再执行</h3><p class="gm-en" lang="en">ReWOO &amp; LLMCompiler</p>
+          <p class="gm-job">先把计划编译成图，再并行执行；今天多被代码生成吸收。</p>
+          <p class="gm-terms">无观察推理 Reasoning WithOut Observation（ReWOO）· 有向无环图 Directed Acyclic Graph（DAG）</p>
+          <p class="gm-io"><b>输入</b> 完整计划 → <b>输出</b> 并行执行的结果</p></a>
+        <a class="gm-cell" href="#context"><span class="gm-num">08</span>
+          <h3>上下文五招</h3><p class="gm-en" lang="en">Context Management</p>
+          <p class="gm-job">聚焦+连续：事件日志、卸载、压缩、掩码、隔离。</p>
+          <p class="gm-terms">上下文工程 Context Engineering · 观察掩码 Observation Masking · 渐进式披露 Progressive Disclosure · 键值缓存 Key–Value Cache（KV Cache）</p>
+          <p class="gm-io"><b>输入</b> 膨胀的历史 → <b>输出</b> 刚好够用的上下文</p></a>
+        <a class="gm-cell" href="#pi"><span class="gm-num">09</span>
+          <h3>Pi 极简外壳</h3><p class="gm-en" lang="en">Pi Minimal Harness</p>
+          <p class="gm-job">四个工具、无权限检查：强模型配简单外壳，安全自己扛。</p>
+          <p class="gm-terms">智能体运行框架 Agent Harness · 脚手架 Scaffold · 技能文件 Skill File</p>
+          <p class="gm-io"><b>输入</b> 强模型 → <b>输出</b> 极简但无防护的智能体</p></a>
+      </div>
+      <p class="fine">证据说明：模式分类多来自厂商工程文章（Anthropic、LangChain），是实践指南不是受控基准；ReAct/Reflexion/CodeAct 等数字多为 2023–24 年论文口径，引用时标年份。讲义图里的精确分数本页不转述。</p>
+      <p class="term-intro">第一次读只走「决定权住在哪里」这条线；折叠块留给想算细账的时候。</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="control" aria-labelledby="control-title">
+    <div class="reading">
+      __CONTROL__
+      <p class="lead">设计模式（Design Patterns）借自软件工程：给反复出现的形状起名字。但原课引 Martin Fowler 的话提醒——模式是半成品，永远要自己补完、适配自己的环境。</p>
+      <p>谱系上三站：<strong>模型</strong>只是大系统的一块；<strong>工作流/复合人工智能系统</strong>里逻辑和编排在程序中，模型按图纸干活；<strong>智能体</strong>里控制流是模型的职责，它看观察、定下一步。工作流可预测、好复现好调试；智能体可适应，但更难评估和优化。真实系统常把两者混在一起。</p>
+      <p>上一讲的邮件例子正好对照：抽事件→挑表情→加日历是固定图的工作流；让模型自己反复调工具、看结果再决定，就是智能体，每次走的图都不一样。</p>
+      <a class="ticket-next" href="#workflow"><small>图案屋 1 / 9</small>顺序写死时，有哪五种基本图纸？ →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="workflow" aria-labelledby="workflow-title">
+    <div class="reading">
+      __WORKFLOW__
+      <p class="lead">五种工作流模式来自 Anthropic 的《Building Effective Agents》（厂商实践指南）。</p>
+      <dl class="pockets">
+        <div><dt>提示词链 Prompt Chaining</dt><dd>大任务拆成一串小调用，步间可加程序检查门；用延迟换准确。</dd></div>
+        <div><dt>路由 Routing</dt><dd>先分类再分发到合适的模型/提示；简单题给小模型，省钱省时。</dd></div>
+        <div><dt>并行化 Parallelization</dt><dd>分段并行（独立子任务同时跑）或投票（同题跑五遍取三票）；分支由你预先写好。</dd></div>
+        <div><dt>编排者—工作者 Orchestrator–Workers</dt><dd>一个模型动态拆任务再分派；子任务数量事先想不到时用它。</dd></div>
+        <div><dt>评估者—优化者 Evaluator–Optimizer</dt><dd>一个生成、一个批评，循环到过关；前提是反馈说得清、批评者够格。</dd></div>
+      </dl>
+      <div class="gm-demo" id="gm-stepper">
+        <div class="gm-steps" id="gm-dots" aria-label="同一件差事四种走法"></div>
+        <p class="gm-who" id="gm-who">第 1 步 · 工作流</p>
+        <p id="gm-desc">顺序写死在程序里，每次走同一张图。</p>
+        <div class="gm-pane"><pre id="gm-json" tabindex="0"></pre></div>
+        <div class="gm-controls">
+          <button type="button" id="gm-prev">← 上一步</button>
+          <button type="button" id="gm-next">下一步 →</button>
+          <button type="button" id="gm-reset">从头来</button>
+        </div>
+        <noscript><p class="fine">没有 JavaScript 时读这四步：①工作流顺序写死；②ReAct 边想边调工具；③CodeAct 把行动写成一段代码；④先规划再执行，把计划编译成图并行跑。</p></noscript>
+      </div>
+      <a class="ticket-next" href="#compose"><small>图案屋 2 / 9</small>五种图纸拼起来是什么样？ →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="compose" aria-labelledby="compose-title">
+    <div class="reading">
+      __COMPOSE__
+      <p class="lead">真实系统是基本模式的组合。</p>
+      <p><strong>STORM</strong>（通过检索与多视角提问合成主题大纲，Synthesis of Topic Outlines through Retrieval and Multi-perspective Question Asking）写维基式文章：先调研，再生成多个视角（如地震学家），每个视角和一位会搜索的「专家」问答，最后汇成大纲写文。它是编排者—工作者、近似评估者—优化者、提示词链与并行化的拼图——标签是近似的，模式是看问题的透镜，不是互斥的格子。</p>
+      <p><strong>Archon</strong> 更进一步：连工作流架构本身都用贝叶斯搜索（Bayesian Search）去搜。例子里四个生成器各出五份共 20 个候选，批评、重排、融合、验证层层过滤。讲者明说这不是默认做法；它展示的是「架构可以按任务和预算优化」，比较时要看成本—准确的帕累托曲线（Pareto Curve），不能只看分数。</p>
+      <a class="ticket-next" href="#react"><small>图案屋 3 / 9</small>把决定权交给模型后，它怎样行动？ →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="react" aria-labelledby="react-title">
+    <div class="reading">
+      __REACT__
+      <p class="lead">推理与行动（Reasoning and Acting，ReAct）的关键一句：先想，再动手。</p>
+      <p>思考（Thought）→行动（Action）→观察（Observation）循环，把思维链（Chain-of-Thought，CoT）和工具行动缝在一起。原课例子：Apple Remote 原本控制什么程序、还有什么设备能控制它？直接答会猜错，只想不查没依据，只查不想没计划；ReAct 先想、搜索到 Front Row、再想、再搜到键盘功能键。</p>
+      <p>2023 年论文里提示版 ReAct 受参数知识所限，用推理+行动轨迹（Trajectory）微调更好；原课的更新是：今天后训练（Post-training）已把智能体行为训进模型，期待模型本来就擅长这一套。</p>
+      <a class="ticket-next" href="#reflexion"><small>图案屋 4 / 9</small>做错了，怎样把教训留到下一轮？ →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="reflexion" aria-labelledby="reflexion-title">
+    <div class="reading">
+      __REFLEXION__
+      <p class="lead">反思（Reflexion）把评估变成下一轮的记忆。</p>
+      <p>行动→轨迹→评估→写下反思（哪里对、哪里错）→存进情景记忆（Episodic Memory），下一轮带着反思再试。原课例子：括号匹配代码只数个数不查配对，单元测试挂了，反思写明这一点，下一版就改对了。消融显示起作用的是反思本身，不只是看过旧轨迹。</p>
+      <p><strong>但没有外部反馈的自我批评会帮倒忙。</strong>Huang 等人的研究显示，让模型凭空检查自己的推理，分数反而下降（论文口径：GPT-4 数学题 95.5%→91.5%→89.0%）。Reflexion 靠单元测试这类外部信号绕开它；CRITIC（借助工具交互批评进行自我纠正）再给批评者配上工具。反馈质量，比反思次数重要。</p>
+      <details class="fold"><summary>引用小注<small>讲义笔误</small></summary><div>
+        <p>讲义里 CRITIC 的引用指向了 Huang 等人的自纠论文；CRITIC 本身是 Gou 等人 2024 年的论文。写参考文献时请用对的那篇。</p>
+      </div></details>
+      <a class="ticket-next" href="#codeact"><small>图案屋 5 / 9</small>行动的形状，换成代码会怎样？ →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="codeact" aria-labelledby="codeact-title">
+    <div class="reading">
+      __CODEACT__
+      <p class="lead">可执行代码行动（Executable Code Actions，CodeAct）的关键一句：代码是行动的正确形状。</p>
+      <p>原课例子：在四个国家里找买手机最划算的。JSON（JavaScript Object Notation）工具调用一次只能查一个；写成代码就能循环四国、调用查价/运费函数、用 min 直接得出日本 904 美元。还是 ReAct 式循环——不够就再写一段。</p>
+      <p>论文口径（2024 年，17 个模型）：成功率最高提升约 20 个百分点、行动次数最多减少约 30%，但只有 12/17 个模型更好——原课口头说的「总是更好」比论文强。行动写成代码，沙箱（Sandbox）与权限就成了头等大事。</p>
+      <a class="ticket-next" href="#plan"><small>图案屋 6 / 9</small>能不能先把整张计划写完再跑？ →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="plan" aria-labelledby="plan-title">
+    <div class="reading">
+      __PLAN__
+      <p class="lead">规划的妙处：把智能体的行动，变回工作流。</p>
+      <p>无观察推理（Reasoning WithOut Observation，ReWOO）先写完整计划、用证据变量占位，再执行、最后作答——执行中没有模型在环。LLMCompiler 把工具调用编译成有向无环图（Directed Acyclic Graph，DAG），按依赖并行跑，不行再重规划。</p>
+      <p>原课的 2026 年更新：这一套大体被代码生成+并行工具调用吸收了；规划仍然重要，工作流仍用于子智能体编排。旧论文的百分比是旧基准口径，别直接搬到今天的模型上。</p>
+      <a class="ticket-next" href="#context"><small>图案屋 7 / 9</small>桌子越堆越满，怎样只留需要的？ →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="context" aria-labelledby="context-title">
+    <div class="reading">
+      __CONTEXT__
+      <p class="lead">上下文工程（Context Engineering）两条原则：聚焦（只留当前任务需要的）+ 连续（目标、约束、进度不能丢；改前缀还会让键值缓存 Key–Value Cache，KV Cache 失效变慢）。</p>
+      <dl class="pockets">
+        <div><dt>持久事件日志 Event Log</dt><dd>一切动作观察只追加不修改地存下；每次调用从日志重新渲染上下文。日志是真相，上下文是视图。</dd></div>
+        <div><dt>记忆卸载 Memory Offloading</dt><dd>知识存到文件/记忆里，用时再检索回来，不全塞进窗口。下一讲展开。</dd></div>
+        <div><dt>压缩 Compaction</dt><dd>让模型把历史摘要成更少的词元；简单，但要等它压完。</dd></div>
+        <div><dt>观察掩码 Observation Masking</dt><dd>直接藏起旧的工具观察。论文口径：与摘要解题率相近、更简单更快、成本约减半（编码智能体场景）。</dd></div>
+        <div><dt>上下文隔离 Isolation</dt><dd>子智能体（Subagent）用独立窗口搜，只报摘要；技能文件（Skill File）按需加载指令——渐进式披露。</dd></div>
+      </dl>
+      <p>五招彼此兼容，真实系统常全用。工具负责对环境行动，技能负责把指令装进上下文——别把两者混为一谈。掩码的证据来自编码场景（观察占约 84% 词元），换个领域要重新测。</p>
+      <a class="ticket-next" href="#pi"><small>图案屋 8 / 9</small>把外壳削到最薄，会发生什么？ →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="pi" aria-labelledby="pi-title">
+    <div class="reading">
+      __PI__
+      <p class="lead">Pi 是极简智能体运行框架（Agent Harness）：让 Pi 适应你的工作流，而不是反过来。</p>
+      <p>默认只有读、写、改、bash 四个工具；没有子智能体、没有权限检查（Permission Checks）、没有计划模式。循环是 ReAct 式，但一条 bash 能装一整段脚本，又滑向 CodeAct。历史是可分叉的树，技能渐进披露，上下文会压缩。</p>
+      <p><strong>安全要说清：它以启动进程的权限运行，没有防护。</strong>原课问答的结论：模型变强了，花哨脚手架（Scaffold）就不那么必要；强模型配简单外壳，弱模型才需要更好的外壳——但极简省下的安全、隔离与纪律，是转嫁给了操作者。</p>
+      <a class="ticket-next" href="#review"><small>图案屋 9 / 9</small>合上讲义，换你来教 →</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="review" aria-labelledby="review-title">
+    <div class="reading">
+      <div class="after-label"><div class="edition"><span>AFTER CLASS</span><i></i>课后练习</div>
+        <a href="#sources" class="under">直接去参考 ↓</a>
+      </div>
+      <h2 id="review-title">合上讲义，换你来教</h2>
+      <script type="application/json" id="questions">[
+        {"name":"控制流 · Control Flow","target":"control","cat":1,
+         "prompt":"工作流和智能体最根本的区别是什么？",
+         "choices":[
+           ["用的模型大小不同。","零件可以一样；区别在决定权。"],
+           ["控制流在程序里还是模型手里。","程序决定下一步是工作流，模型决定是智能体。",true],
+           ["智能体不用工具。","智能体恰恰靠工具与环境交互。"]]},
+        {"name":"五模式 · Workflow Patterns","target":"workflow","cat":2,
+         "prompt":"同题跑五遍取三票，这是哪种模式？",
+         "choices":[
+           ["路由。","路由是分类分发，不是重复投票。"],
+           ["并行化的投票形式。","同一输入多次处理再聚合，就是投票。",true],
+           ["编排者—工作者。","编排者是动态拆任务；投票的分支预先写好。"]]},
+        {"name":"评估者—优化者 · Evaluator–Optimizer","target":"workflow","cat":3,
+         "prompt":"评估者—优化者循环成立的两个前提是？",
+         "choices":[
+           ["反馈说得清，且批评者够格给出它。","两条缺一，循环只会空转甚至变差。",true],
+           ["模型足够大。","大不保证反馈可执行。"],
+           ["循环次数足够多。","没有好反馈，多转只会更差。"]]},
+        {"name":"ReAct","target":"react","cat":4,
+         "prompt":"ReAct 比只想不查、只查不想好在哪里？",
+         "choices":[
+           ["思考指导行动，观察修正思考。","先想再动手，看了结果再想下一步。",true],
+           ["它不用工具。","它正是把思维链和工具行动缝在一起。"],
+           ["它一次想完所有步骤。","那是先规划再执行；ReAct 是边走边看。"]]},
+        {"name":"自我批评 · Self-Correction","target":"reflexion","cat":0,
+         "prompt":"让模型凭空检查自己的推理，研究显示会怎样？",
+         "choices":[
+           ["分数反而可能下降。","没有外部信号的自纠会帮倒忙；Reflexion 靠外部反馈。",true],
+           ["总是稳步提升。","论文口径恰恰相反。"],
+           ["没有影响。","影响显著且为负。"]]},
+        {"name":"CodeAct","target":"codeact","cat":5,
+         "prompt":"CodeAct 论文数字的正确读法是？",
+         "choices":[
+           ["所有模型都更好。","只有 12/17 个模型更好；口头说法比论文强。",true],
+           ["成功率翻倍。","最高约 +20 个百分点，不是翻倍。"],
+           ["轮次不变。","行动次数最多减少约三成。"]]},
+        {"name":"上下文 · Context","target":"context","cat":2,
+         "prompt":"事件日志和渲染出的上下文是什么关系？",
+         "choices":[
+           ["日志是只追加的真相，上下文是每次渲染的视图。","所以可以掩码/压缩视图而不删日志。",true],
+           ["两者必须完全一致。","一致就没法管理上下文了。"],
+           ["日志就是摘要。","摘要是压缩；日志保存原始事件。"]]},
+        {"name":"Pi","target":"pi","cat":3,
+         "prompt":"Pi 极简外壳的代价是什么？",
+         "choices":[
+           ["没有权限检查，安全转嫁给操作者。","以启动进程权限运行，无防护。",true],
+           ["工具太少不能干活。","四个工具加 bash 能做很多事。"],
+           ["必须配弱模型。","原课说强模型配简单外壳。"]]}
+      ]</script>
+      <div id="quiz" class="example" hidden>
+        <div class="quiz-top">
+          <div>
+            <div class="kicker" id="round-info"></div>
+            <h3 tabindex="-1" id="prompt"></h3>
+          </div>
+          <div class="spot cat spot-3" id="reader" aria-hidden="true"></div>
+        </div>
+        <div class="choices" id="options" role="group" aria-labelledby="prompt"></div>
+        <p id="verdict" class="response" role="status"></p>
+        <div id="repeat-links"></div>
+        <div class="quiz-tail">
+          <a id="revisit" class="under" href="#control" hidden>复习这节 ↑</a>
+          <button type="button" id="reset-quiz" class="under" hidden>重做八题 ↺</button>
+          <button type="button" id="quiz-next" class="primary" hidden>下一题 →</button>
+        </div>
+        <p class="fine">共八题。先选再看解析，最后可以单独练错题。只在当前页面记录作答，刷新即清空。</p>
+      </div>
+      <p class="lead">Koko 说：「模式照抄就行，反正都是最佳实践。」你会怎么回答？</p>
+      <details class="fold"><summary>用一分钟把图案屋的故事讲给朋友<small>试着先自己讲</small></summary>
+        <div><p>「先问决定权住在哪里：写进程序是工作流，可预测；交给模型是智能体，可适应。工作流有五种基本图纸，真实系统是它们的组合。智能体里先想再动手是 ReAct，把外部反馈写成反思是 Reflexion，没反馈的自我批评会帮倒忙；行动写成代码是 CodeAct，先规划再执行今天多被代码生成吸收。上下文要聚焦又连续：事件日志存真相，掩码、压缩、隔离管视图。最后 Pi 证明强模型可以配极简外壳——但安全得自己扛。模式都是半成品，要按任务改完。」</p></div>
+      </details>
+      <div class="case-end">
+        <h3>换个场景，帮图书馆做续借助手</h3>
+        <p>任务固定：查借阅、续借、被预约时汇报。顺序写死还是交给模型？哪一步值得加评估者—优化者？上下文里要留什么、藏什么？</p>
+        <details class="fold"><summary>和 Michi 对答案</summary><div>
+          <p>固定任务写死成工作流：查→判断→续借→汇报，路由处理被预约分支。汇报文案可加评估者—优化者，但反馈要说得清（格式、日期、是否提及预约）。上下文只留当前借阅与约束，旧查询观察掩码掉；事件日志全存，方便事后查。</p>
+        </div></details>
+      </div>
+    </div>
+    <div class="wide closing">
+      <img src="evening.webp" loading="lazy" width="1774" height="887" alt="傍晚的图案屋门口，Michi 和 Koko 把图纸收好。">
+      <div class="closing-copy">
+        <h3>图纸收好了，决定权也安顿好了。</h3>
+        <p>回上一讲看框架，或去课程表看第七讲记忆。</p>
+        <div class="actions"><a class="watch" href="05.html">← 第五讲 · 框架与编排</a>
+          <a class="primary" href="../island-cs329z.html#lecture-07">第七讲 · 记忆架构 <span aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="sources" aria-labelledby="sources-title">
+    <div class="reading">
+      <div class="edition"><span>READING ROOM</span><i></i>资料室</div>
+      <h2 id="sources-title">带着问题回到原课</h2>
+      <p>这份中文伴读对应斯坦福大学（Stanford University）2026 年秋季《AI 智能体工程》（Engineering AI Agents）第六讲，Michael Ryan 主讲，2026 年 10 月 12 日录制，11 月 14 日发布。本讲没有官方代码链接；图案屋例子与习题由 Miko 制作，数字标有出处与年份。</p>
+      <div class="reference-links">
+        <a href="__FILM__">第六讲原片 · 1:16:51</a>
+        <a href="__PDF__">官方讲义</a>
+        <a href="https://cs329z.stanford.edu/">Stanford 课表</a>
+        <a href="05.html">回到第五讲</a>
+        <a href="glossary.html">中英术语表 Glossary</a>
+      </div>
+      <p class="fine">原课与延伸的分界：控制流谱系、五模式、STORM/Archon、ReAct/Reflexion/CRITIC/CodeAct/ReWOO/LLMCompiler、上下文五招、Pi 案例是原课内容；脚手架的定义、图书馆习题是本页延伸。厂商分类是实践指南，论文数字为发表时口径。</p>
+      <h3>课表列出的三篇阅读</h3>
+      <ol class="shelf">
+        <li><a href="https://arxiv.org/abs/2210.03629" lang="en">Yao et al. · ReAct: Synergizing Reasoning and Acting in Language Models</a>
+          <p>先看思考—行动—观察的轨迹例子，再回<a href="#react">第四节</a>。</p></li>
+        <li><a href="https://www.anthropic.com/engineering/building-effective-agents" lang="en">Anthropic · Building Effective Agents</a>
+          <p>五模式的出处（厂商指南），再回<a href="#workflow">第二节</a>对照。</p></li>
+        <li><a href="https://www.langchain.com/blog/context-engineering-for-agents" lang="en">LangChain · Context Engineering for Agents</a>
+          <p>写入/选择/压缩/隔离四分法，再回<a href="#context">第八节</a>。</p></li>
+      </ol>
+      <h3>本页用到的其他来源</h3>
+      <ol class="shelf">
+        <li><a href="https://arxiv.org/abs/2303.11366" lang="en">Shinn et al. · Reflexion</a>
+          <p>反思存成情景记忆的原始论文。</p></li>
+        <li><a href="https://arxiv.org/abs/2402.01030" lang="en">Wang et al. · Executable Code Actions (CodeAct)</a>
+          <p>12/17 的口径在这里。</p></li>
+        <li><a href="https://arxiv.org/abs/2508.21433" lang="en">Lindenbauer et al. · The Complexity Trap</a>
+          <p>观察掩码的证据与适用范围。</p></li>
+        <li><a href="https://michi-koko-ai.github.io/miko-atlas-public/content/pages/2026-12-30-cs329z-lecture6-design-patterns/">Miko Atlas · 第六讲图文精读</a>
+          <p>同一讲的精读页，与本伴读互为补充。</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer><div class="frame"><a href="../island-cs329z.html">← 斯坦福岛</a><span>MIKO · CS 329Z　/　第六讲　·　自主学习伴读</span><a href="#top">回到开头 ↑</a></div></footer>
+<script>
+(function () {
+  'use strict';
+  var steps = [
+    {who: '第 1 步 · 工作流', desc: '顺序写死在程序里：分类→查政策→写回复，每次同一张图。',
+     json: 'def handle(ticket):\n    kind = classify(ticket)      # 路由\n    policy = retrieve(kind)\n    return draft(ticket, policy) # 提示词链'},
+    {who: '第 2 步 · ReAct', desc: '模型边想边调工具，看观察再决定下一步。',
+     json: 'Thought: 先查这张工单的历史\nAction: search_tickets(user)\nObservation: 上周同类问题已解决\nThought: 可以直接套用方案'},
+    {who: '第 3 步 · CodeAct', desc: '行动写成一段代码，循环和计算一次说清。',
+     json: 'prices = {c: lookup(c) + shipping(c)\n          for c in ["US", "JP", "DE", "IN"]}\nbest = min(prices, key=prices.get)\nprint(best, prices[best])  # JP 904'},
+    {who: '第 4 步 · 先规划再执行', desc: '先把计划编译成图，独立步骤并行跑。',
+     json: 'plan: search(A) ─┐\n      search(B) ─┼→ solve(evidence)\n      search(C) ─┘\n执行中没有模型在环；不行再重规划'}
+  ];
+  var at = 0;
+  var dots = document.getElementById('gm-dots');
+  var who = document.getElementById('gm-who');
+  var desc = document.getElementById('gm-desc');
+  var pane = document.getElementById('gm-json');
+  var prev = document.getElementById('gm-prev');
+  var next = document.getElementById('gm-next');
+  if (dots && who && desc && pane && prev && next) {
+    steps.forEach(function (s, i) {
+      var d = document.createElement('span');
+      d.className = 'gm-dot';
+      d.textContent = (i + 1) + ' ' + s.who.split('·')[1].trim();
+      dots.appendChild(d);
+    });
+    var render = function () {
+      who.textContent = steps[at].who;
+      desc.textContent = steps[at].desc;
+      pane.textContent = steps[at].json;
+      prev.disabled = at === 0;
+      next.disabled = at === steps.length - 1;
+      Array.prototype.forEach.call(dots.children, function (d, i) {
+        if (i === at) { d.setAttribute('aria-current', 'step'); }
+        else { d.removeAttribute('aria-current'); }
+      });
+    };
+    prev.addEventListener('click', function () { if (at > 0) { at--; render(); } });
+    next.addEventListener('click', function () { if (at < steps.length - 1) { at++; render(); } });
+    document.getElementById('gm-reset').addEventListener('click', function () { at = 0; render(); });
+    render();
+  }
+})();
+</script>
+</body>
+</html>
