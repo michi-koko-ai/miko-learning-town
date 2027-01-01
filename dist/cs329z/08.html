@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>多智能体系统 · Multi-Agent Systems · Stanford CS 329Z 第八讲伴读 · Miko 学习群岛</title>
+  <meta name="description" content="跟着 Michi 和 Koko 组猫猫大军：缩放证据、编排、通信、协调、失败图谱与决策清单。附第八讲讲义和八道自测。">
+  <meta name="theme-color" content="#fffaf0">
+  <meta property="og:title" content="多智能体系统 · Multi-Agent Systems · CS 329Z 第八讲">
+  <meta property="og:description" content="人多真的力量大吗？先看一图导览，再逐站拆收益与协调成本。">
+  <link rel="canonical" href="https://michi-koko-ai.github.io/miko-learning-town/cs329z/08.html">
+  <link rel="icon" href="campus.webp">
+  <link rel="stylesheet" href="coast.css">
+  <link rel="stylesheet" href="lesson.css">
+  <link rel="stylesheet" href="experiments.css">
+  <link rel="stylesheet" href="term.css">
+  <script defer src="term.js"></script>
+  <script defer src="guide.js"></script>
+  <script defer src="review.js"></script>
+  <style>
+    .gm-wrap{max-width:100%;overflow:hidden}
+    .gm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin:18px 0 8px}
+    .gm-cell{display:block;min-width:0;background:#fffaf0;border:1px solid #d9d0ba;border-top:4px solid #096763;border-radius:12px;padding:14px 16px;text-decoration:none;color:#153f51}
+    .gm-cell:nth-child(even){border-top-color:#ae3f2a}
+    .gm-cell:hover,.gm-cell:focus-visible{border-color:#ae3f2a;background:#fffefa}
+    .gm-num{font-size:12px;letter-spacing:.14em;color:#ae3f2a;font-weight:700}
+    .gm-cell h3{margin:4px 0 2px;font-size:19px;line-height:1.35}
+    .gm-en{font-size:13px;color:#536872;font-family:Georgia,'Times New Roman',serif}
+    .gm-job{margin:8px 0;font-size:15px;line-height:1.65}
+    .gm-terms{font-size:13px;line-height:1.6;color:#096763;overflow-wrap:anywhere}
+    .gm-io{margin-top:10px;padding-top:9px;border-top:1px dashed #d9d0ba;font-size:13px;line-height:1.6;color:#536872;overflow-wrap:anywhere}
+    .gm-io b{color:#153f51}
+    .gm-demo{background:#fffaf0;border:1px solid #d9d0ba;border-radius:14px;padding:16px;margin:16px 0;max-width:100%}
+    .gm-steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+    .gm-dot{border:1px solid #88aba3;border-radius:999px;padding:3px 11px;font-size:13px;background:#fffefa;color:#153f51}
+    .gm-dot[aria-current="step"]{background:#096763;color:#fffaf0;border-color:#096763;font-weight:700}
+    .gm-pane{background:#153f51;color:#fffaf0;border-radius:10px;padding:14px 16px;overflow-x:auto;max-width:100%}
+    .gm-pane pre{margin:0;font:13px/1.65 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+    .gm-who{font-size:13px;letter-spacing:.08em;color:#ae3f2a;font-weight:700;margin-bottom:6px}
+    .gm-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+    .gm-controls button{border:1px solid #096763;border-radius:999px;padding:6px 18px;background:#fffefa;color:#096763;font-weight:650}
+    .gm-controls button:disabled{opacity:.4;cursor:default}
+    @media (max-width:560px){.gm-cell{padding:12px 14px}.gm-pane pre{font-size:12px}}
+  </style>
+</head>
+<body id="top">
+<a class="skip" href="#overview">跳到课程正文</a>
+<header class="mast"><div class="frame bar">
+<a class="identity" href="../island-cs329z.html"><img src="campus.webp" width="520" height="520" alt="">斯坦福岛 <small>CS 329Z</small></a>
+<div class="lecture-links"><a href="../island-cs329z.html#lecture-07">课程表</a><a href="#sources">原课与参考</a>
+<a href="#review" class="map-link">复习自测</a></div></div></header>
+<main>
+<section class="opening" aria-labelledby="lesson-title">
+<img class="window" width="1536" height="1024" src="notice.webp" fetchpriority="high" alt="记忆藏书阁门口，Michi 和 Koko 整理卡片。">
+<div class="first-page">
+<div class="edition"><span>LECTURE 08</span><i></i>2026.10.19</div>
+<h1 id="lesson-title">多智能体系统</h1>
+<p class="english" lang="en">Multi-Agent Systems</p>
+<p class="hook">Michi 举爪指挥，Koko 拿喇叭喊话。<br><strong>多一个助手，省下的时间够交接吗？</strong></p>
+<div class="actions"><a class="primary" href="#evidence">先看缩放证据 <span aria-hidden="true">→</span></a>
+<a class="watch" href="#overview">一图导览 ↓</a></div>
+<div class="byline">Stanford CS 329Z · Michael Ryan 主讲本讲
+<a href="https://youtu.be/TlX_ft_PQIM">看原课 ↗</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf">讲义 ↗</a></div>
+</div></section>
+<nav class="guide" aria-label="第八讲目录"><div class="guide-inner">
+<div class="guide-small"><button type="button" id="open-guide" aria-controls="sections" aria-expanded="false"><span>第八讲目录</span> ﹀</button>
+<a href="glossary.html">术语</a><a href="#review">自测</a><a href="#sources">参考</a></div>
+<div id="sections"><a href="#ladder" class="chapter-jump"><span>01</span><b>复杂度阶梯</b><small lang="en">Complexity Ladder</small></a>
+<a href="#evidence" class="chapter-jump"><span>02</span><b>缩放证据</b><small lang="en">Scaling Evidence</small></a>
+<a href="#orchestration" class="chapter-jump"><span>03</span><b>编排</b><small lang="en">Orchestration</small></a>
+<a href="#communication" class="chapter-jump"><span>04</span><b>通信</b><small lang="en">Communication</small></a>
+<a href="#coordination" class="chapter-jump"><span>05</span><b>协调</b><small lang="en">Coordination</small></a>
+<a href="#failures" class="chapter-jump"><span>06</span><b>失败图谱</b><small lang="en">Failure Modes</small></a>
+<a href="#compiler" class="chapter-jump"><span>07</span><b>案例：C 编译器</b><small lang="en">Case Study</small></a>
+<a href="#decision" class="chapter-jump"><span>08</span><b>决策清单</b><small lang="en">Decision Checklist</small></a>
+<a href="#review">自测</a><a class="index-link" href="glossary.html">术语表</a><a href="#sources">参考</a></div>
+<i aria-hidden="true" class="ink-track"></i></div></nav>
+<dialog id="term-sheet" aria-labelledby="term-heading" aria-describedby="term-detail">
+<form method="dialog"><span>中英术语 · Glossary</span><button type="submit" autofocus>关闭 ×</button></form>
+<h2 id="term-heading"></h2><p id="term-detail"></p><a href="glossary.html">在术语表里看这个词 →</a></dialog>
+<noscript><p class="reading">八节正文可直接读；打开 JavaScript 后可走组队步进器和自测。</p></noscript>
+<section class="chapter gm-wrap" id="overview" aria-labelledby="overview-title"><div class="reading">
+<div class="edition"><span>OVERVIEW</span><i></i>一图导览</div>
+<h2 id="overview-title">猫猫大军的八个工位</h2>
+<p class="lead">这一讲只回答一件事：协作只有收益大于协调成本时才划算，而且要测出来。先看全图，点任意一格跳到那一节。</p>
+<div class="gm-grid"><a class="gm-cell" href="#ladder"><span class="gm-num">01</span><h3>复杂度阶梯</h3><p class="gm-en" lang="en">Complexity Ladder</p><p class="gm-job">模型→工作流→智能体→多智能体：每上一级自由多一点，失控也多一点。</p><p class="gm-terms">多智能体系统 Multi-Agent System（MAS）· 上下文 Context · 控制流 Control Flow</p><p class="gm-io"><b>输入</b> 一个任务 → <b>输出</b> 先选复杂度级别</p></a><a class="gm-cell" href="#evidence"><span class="gm-num">02</span><h3>缩放证据</h3><p class="gm-en" lang="en">Scaling Evidence</p><p class="gm-job">Kim 等 260 配置：看任务也看模型，没有万能队形。</p><p class="gm-terms">基准 Benchmark · 错误放大 Error Amplification · 规模假象 Scale Artifact</p><p class="gm-io"><b>输入</b> 固定工具/提示/算力 → <b>输出</b> 架构差异可归因</p></a><a class="gm-cell" href="#orchestration"><span class="gm-num">03</span><h3>编排</h3><p class="gm-en" lang="en">Orchestration</p><p class="gm-job">谁指挥：独立/集中/去中心/混合四种拓扑，DyLAN 选队。</p><p class="gm-terms">编排 Orchestration · 智能体重要性分数 Agent Importance Score</p><p class="gm-io"><b>输入</b> 一支候选队伍 → <b>输出</b> 选出队形与队长</p></a><a class="gm-cell" href="#communication"><span class="gm-num">04</span><h3>通信</h3><p class="gm-en" lang="en">Communication</p><p class="gm-job">怎么说话：对话、移交、消息池、A2A 协议。</p><p class="gm-terms">移交 Handoff · 智能体作工具 Agent-as-Tool · 智能体间协议 Agent2Agent（A2A）</p><p class="gm-io"><b>输入</b> 子任务与历史 → <b>输出</b> 控制权归谁说清</p></a><a class="gm-cell" href="#coordination"><span class="gm-num">05</span><h3>协调</h3><p class="gm-en" lang="en">Coordination</p><p class="gm-job">任务归谁、共享状态放哪——大概最重要。</p><p class="gm-terms">任务账本 Task Ledger · 共享状态 Shared State · 工作区隔离 Workspace Isolation</p><p class="gm-io"><b>输入</b> 并行子任务 → <b>输出</b> 不撞车地合并</p></a><a class="gm-cell" href="#failures"><span class="gm-num">06</span><h3>失败图谱</h3><p class="gm-en" lang="en">Failure Modes</p><p class="gm-job">没人把关时错误被放大，紧耦合时互相踩尾巴。</p><p class="gm-terms">协调开销 Coordination Overhead · 错误传播 Error Propagation</p><p class="gm-io"><b>输入</b> 一次失败轨迹 → <b>输出</b> 定位是组织问题还是模型问题</p></a><a class="gm-cell" href="#compiler"><span class="gm-num">07</span><h3>案例：C 编译器</h3><p class="gm-en" lang="en">Case Study</p><p class="gm-job">长程并行案例看分工、验证与合并如何落地。</p><p class="gm-terms">验证 Verification · 合并 Merge</p><p class="gm-io"><b>输入</b> 可切分的工程任务 → <b>输出</b> 可验证的增量</p></a><a class="gm-cell" href="#decision"><span class="gm-num">08</span><h3>决策清单</h3><p class="gm-en" lang="en">Decision Checklist</p><p class="gm-job">组队前逐项过：收益是否大于协调成本，要测出来。</p><p class="gm-terms">评估 Evaluation · 耦合度 Coupling</p><p class="gm-io"><b>输入</b> 一个候选项目 → <b>输出</b> 组队或单干的裁决</p></a></div>
+<p class="fine">证据说明：缩放数字来自 Kim 等研究（相对较旧/较小模型，去中心式为辩论+多数投票），外推留神；开场前沿头条属厂商/二手说法，未独立核实。</p>
+</div></section>
+<section class="chapter" id="ladder" aria-labelledby="ladder-title"><div class="reading">
+<div class="chapter-top"><div><div class="edition"><span>01</span><i></i>复杂度阶梯 <small lang="en">Complexity Ladder</small></div><h2 id="ladder-title">每上一级，失控也多一点</h2></div><div class="citations"><a href="https://youtu.be/TlX_ft_PQIM" aria-label="原课，复杂度阶梯">▷ 原课</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf" aria-label="讲义，复杂度阶梯">讲义 ↗</a></div></div>
+<p class="lead">模型→工作流→智能体→多智能体：每上一级自由多一点，失控也多一点。</p><p>MAS 定义：每个智能体有自己的上下文与控制流，共同完成共享任务。先把单智能体做到强，再谈加人——每个新成员都要付系统提示词与重新探索环境的成本。</p>
+<p class="gm-terms">多智能体系统 Multi-Agent System（MAS）· 上下文 Context · 控制流 Control Flow</p>
+<p class="gm-io"><b>输入</b> 一个任务 → <b>输出</b> 先选复杂度级别</p>
+</div></section>
+<section class="chapter" id="evidence" aria-labelledby="evidence-title"><div class="reading">
+<div class="chapter-top"><div><div class="edition"><span>02</span><i></i>缩放证据 <small lang="en">Scaling Evidence</small></div><h2 id="evidence-title">看任务也看模型</h2></div><div class="citations"><a href="https://youtu.be/TlX_ft_PQIM" aria-label="原课，缩放证据">▷ 原课</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf" aria-label="讲义，缩放证据">讲义 ↗</a></div></div>
+<p class="lead">Kim 等 260 配置：看任务也看模型，没有万能队形。</p><p>GPT-5 最佳 MAS +12.3%，Gemini 2.5 Pro −4.6%，Claude Sonnet 4.5 −7.2%；单体成功率超过约45%后加人转负。错误放大：独立17.2×，集中验证4.4×——有没有把关者差近4倍。</p>
+<p class="gm-terms">基准 Benchmark · 错误放大 Error Amplification · 规模假象 Scale Artifact</p>
+<p class="gm-io"><b>输入</b> 固定工具/提示/算力 → <b>输出</b> 架构差异可归因</p>
+</div></section>
+<section class="chapter" id="orchestration" aria-labelledby="orchestration-title"><div class="reading">
+<div class="chapter-top"><div><div class="edition"><span>03</span><i></i>编排 <small lang="en">Orchestration</small></div><h2 id="orchestration-title">谁指挥这支队伍</h2></div><div class="citations"><a href="https://youtu.be/TlX_ft_PQIM" aria-label="原课，编排">▷ 原课</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf" aria-label="讲义，编排">讲义 ↗</a></div></div>
+<p class="lead">谁指挥：独立/集中/去中心/混合四种拓扑，DyLAN 选队。</p><p>DyLAN 用同伴评分与重要性分数选 top-k；MMLU 从7选4准确率63.5%→73.6%。编排器变强后机制未必长久，生产蜂群未必长这样。</p>
+<p class="gm-terms">编排 Orchestration · 智能体重要性分数 Agent Importance Score</p>
+<p class="gm-io"><b>输入</b> 一支候选队伍 → <b>输出</b> 选出队形与队长</p>
+</div></section>
+<section class="chapter" id="communication" aria-labelledby="communication-title"><div class="reading">
+<div class="chapter-top"><div><div class="edition"><span>04</span><i></i>通信 <small lang="en">Communication</small></div><h2 id="communication-title">猫猫们怎么说话</h2></div><div class="citations"><a href="https://youtu.be/TlX_ft_PQIM" aria-label="原课，通信">▷ 原课</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf" aria-label="讲义，通信">讲义 ↗</a></div></div>
+<p class="lead">怎么说话：对话、移交、消息池、A2A 协议。</p><p>移交=控制权+历史一起转；智能体作工具=调用者保留控制权、只给有界输入。AutoGen 把一切包装成可对话智能体；模型越强，僵硬角色分工越淡出。</p>
+<p class="gm-terms">移交 Handoff · 智能体作工具 Agent-as-Tool · 智能体间协议 Agent2Agent（A2A）</p>
+<p class="gm-io"><b>输入</b> 子任务与历史 → <b>输出</b> 控制权归谁说清</p>
+</div></section>
+<section class="chapter" id="coordination" aria-labelledby="coordination-title"><div class="reading">
+<div class="chapter-top"><div><div class="edition"><span>05</span><i></i>协调 <small lang="en">Coordination</small></div><h2 id="coordination-title">任务归谁，状态放哪</h2></div><div class="citations"><a href="https://youtu.be/TlX_ft_PQIM" aria-label="原课，协调">▷ 原课</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf" aria-label="讲义，协调">讲义 ↗</a></div></div>
+<p class="lead">任务归谁、共享状态放哪——大概最重要。</p><p>收益：并行、专长、上下文聚焦、探索更广。成本：协调开销、信息丢失、动作冲突、错误传播、工程复杂度。子任务偶尔同步、上下文能干净切分、贡献可归属时 MAS 才占优。</p>
+<p class="gm-terms">任务账本 Task Ledger · 共享状态 Shared State · 工作区隔离 Workspace Isolation</p>
+<p class="gm-io"><b>输入</b> 并行子任务 → <b>输出</b> 不撞车地合并</p>
+</div></section>
+<section class="chapter" id="failures" aria-labelledby="failures-title"><div class="reading">
+<div class="chapter-top"><div><div class="edition"><span>06</span><i></i>失败图谱 <small lang="en">Failure Modes</small></div><h2 id="failures-title">没人把关时最可怕</h2></div><div class="citations"><a href="https://youtu.be/TlX_ft_PQIM" aria-label="原课，失败图谱">▷ 原课</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf" aria-label="讲义，失败图谱">讲义 ↗</a></div></div>
+<p class="lead">没人把关时错误被放大，紧耦合时互相踩尾巴。</p><p>独立审查者没看过作者推理往往审得更好。紧耦合+共享状态时单智能体占优；混合式最贵，常换不回匹配收益。成本排序：单智能体 < 编排式 < 蜂群式。</p>
+<p class="gm-terms">协调开销 Coordination Overhead · 错误传播 Error Propagation</p>
+<p class="gm-io"><b>输入</b> 一次失败轨迹 → <b>输出</b> 定位是组织问题还是模型问题</p>
+</div></section>
+<section class="chapter" id="compiler" aria-labelledby="compiler-title"><div class="reading">
+<div class="chapter-top"><div><div class="edition"><span>07</span><i></i>案例：C 编译器 <small lang="en">Case Study</small></div><h2 id="compiler-title">可切分、可验证、可归属</h2></div><div class="citations"><a href="https://youtu.be/TlX_ft_PQIM" aria-label="原课，案例：C 编译器">▷ 原课</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf" aria-label="讲义，案例：C 编译器">讲义 ↗</a></div></div>
+<p class="lead">长程并行案例看分工、验证与合并如何落地。</p><p>案例的启示不在人数，而在任务可切分、接口清楚、每份贡献可验证可归属。没有验证与账本，人越多错误传播越快。</p>
+<p class="gm-terms">验证 Verification · 合并 Merge</p>
+<p class="gm-io"><b>输入</b> 可切分的工程任务 → <b>输出</b> 可验证的增量</p>
+</div></section>
+<section class="chapter" id="decision" aria-labelledby="decision-title"><div class="reading">
+<div class="chapter-top"><div><div class="edition"><span>08</span><i></i>决策清单 <small lang="en">Decision Checklist</small></div><h2 id="decision-title">收益大于协调成本才组队</h2></div><div class="citations"><a href="https://youtu.be/TlX_ft_PQIM" aria-label="原课，决策清单">▷ 原课</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf" aria-label="讲义，决策清单">讲义 ↗</a></div></div>
+<p class="lead">组队前逐项过：收益是否大于协调成本，要测出来。</p><p>清单：单体多强？子任务耦合多紧？上下文能否切分？谁验证？共享状态放哪？成本花在让一只猫多想会不会更划算？用自己的评估集测，别靠感觉。</p>
+<p class="gm-terms">评估 Evaluation · 耦合度 Coupling</p>
+<p class="gm-io"><b>输入</b> 一个候选项目 → <b>输出</b> 组队或单干的裁决</p>
+</div></section>
+<section class="chapter" id="review" aria-labelledby="review-title"><div class="reading">
+<div class="edition"><span>AFTER CLASS</span><i></i>课后练习</div>
+<h2 id="review-title">合上讲义，换你来教</h2>
+<script type="application/json" id="questions">[{"name": "裁决线", "target": "ladder", "cat": 1, "prompt": "什么时候加智能体才划算？", "choices": [["收益大于协调成本且测出来。", "不能靠感觉。", true], ["人越多越好。", "成本也涨。"], ["模型弱时。", "先强单体。"]]}, {"name": "拐点", "target": "evidence", "cat": 2, "prompt": "单体成功率超过约多少后加人转负？", "choices": [["约45%。", "Kim 等缩放实验。", true], ["10%。", "太低。"], ["90%。", "太高。"]]}, {"name": "错误放大", "target": "evidence", "cat": 3, "prompt": "独立17.2× vs 集中验证4.4×说明什么？", "choices": [["把关者差距近4倍。", "验证环节关键。", true], ["独立更好。", "相反。"], ["成本更低。", "讲的是错误。"]]}, {"name": "编排", "target": "orchestration", "cat": 0, "prompt": "DyLAN 的核心机制是？", "choices": [["重要性分数选 top-k 队。", "会选队友是能力。", true], ["随机组队。", "随机只有64.8%。"], ["固定角色。", "角色在淡出。"]]}, {"name": "移交", "target": "communication", "cat": 5, "prompt": "移交与智能体作工具的区别？", "choices": [["控制权归谁。", "移交转控制，工具保留控制。", true], ["速度。", "不是核心。"], ["模型大小。", "无关。"]]}, {"name": "协调", "target": "coordination", "cat": 2, "prompt": "讲者说大概最重要的是？", "choices": [["协调：任务归谁、共享状态放哪。", "比聊天格式更决定成败。", true], ["通信协议。", "重要但次之。"], ["人数。", "人数不是答案。"]]}, {"name": "成本", "target": "failures", "cat": 3, "prompt": "成本排序正确的是？", "choices": [["单智能体 < 编排式 < 蜂群式。", "混合式最贵。", true], ["蜂群最便宜。", "相反。"], ["都一样。", "每个成员付系统提示。"]]}, {"name": "决策", "target": "decision", "cat": 1, "prompt": "紧耦合+共享状态时谁占优？", "choices": [["单智能体。", "协调成本吞掉收益。", true], ["蜂群。", "会互相踩尾巴。"], ["混合式。", "最贵。"]]}]</script>
+<div id="quiz" class="example" hidden>
+<div class="quiz-top"><div><div class="kicker" id="round-info"></div><h3 tabindex="-1" id="prompt"></h3></div>
+<div class="spot cat spot-3" id="reader" aria-hidden="true"></div></div>
+<div class="choices" id="options" role="group" aria-labelledby="prompt"></div>
+<p id="verdict" class="response" role="status"></p><div id="repeat-links"></div>
+<div class="quiz-tail"><a id="revisit" class="under" href="#evidence" hidden>复习这节 ↑</a>
+<button type="button" id="reset-quiz" class="under" hidden>重做八题 ↺</button>
+<button type="button" id="quiz-next" class="primary" hidden>下一题 →</button></div>
+<p class="fine">共八题。只在当前页面记录作答，刷新即清空。</p></div>
+<p class="lead">Koko 说：「多派几只猫不就更快了？」你会怎么回答？</p>
+<details class="fold"><summary>用一分钟讲给朋友</summary><div><p>「先强单体；单体过约45%加人常转负；有没有把关者错误放大差近4倍；协调比通信更重要；用评估集测收益是否大于协调成本。」</p></div></details>
+</div>
+<div class="wide closing"><img src="evening.webp" loading="lazy" width="1774" height="887" alt="傍晚，Michi 和 Koko 收队。">
+<div class="closing-copy"><h3>队伍散了，账算清了。</h3><p>回上一讲看记忆，或去课程表看第九讲优化。</p>
+<div class="actions"><a class="watch" href="07.html">← 第七讲 · 记忆</a>
+<a class="primary" href="../island-cs329z.html#lecture-09">第九讲 · 优化 <span aria-hidden="true">→</span></a></div>
+</div></div></section>
+<section class="chapter" id="sources" aria-labelledby="sources-title"><div class="reading">
+<div class="edition"><span>READING ROOM</span><i></i>资料室</div>
+<h2 id="sources-title">带着问题回到原课</h2>
+<p>本伴读对应 Stanford CS 329Z 第八讲，Michael Ryan 主讲，2026 年 10 月 19 日录制。猫猫大军例子与习题由 Miko 制作。</p>
+<div class="reference-links">
+<a href="https://youtu.be/TlX_ft_PQIM">第八讲原片</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf">官方讲义</a>
+<a href="https://cs329z.stanford.edu/">Stanford 课表</a><a href="07.html">回到第七讲</a>
+<a href="glossary.html">中英术语表 Glossary</a></div>
+<p class="fine">原课与延伸的分界：缩放证据、三问与决策清单是原课内容；猫猫大军例子是本页延伸。</p>
+</div></section>
+</main>
+<footer><div class="frame"><a href="../island-cs329z.html">← 斯坦福岛</a><span>MIKO · CS 329Z　/　第八讲　·　自主学习伴读</span><a href="#top">回到开头 ↑</a></div></footer>
+</body></html>

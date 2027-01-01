@@ -293,6 +293,23 @@ MEMORY_EN = {
     'eval': 'Evaluation & Open Problems',
 }
 
+MULTI = [
+    ('ladder', '复杂度阶梯', '每上一级，失控也多一点', '00:00', ''),
+    ('evidence', '缩放证据', '看任务也看模型', '00:00', ''),
+    ('orchestration', '编排', '谁指挥这支队伍', '00:00', ''),
+    ('communication', '通信', '猫猫们怎么说话', '00:00', ''),
+    ('coordination', '协调', '任务归谁，状态放哪', '00:00', ''),
+    ('failures', '失败图谱', '没人把关时最可怕', '00:00', ''),
+    ('compiler', '案例：C 编译器', '可切分、可验证、可归属', '00:00', ''),
+    ('decision', '决策清单', '收益大于协调成本才组队', '00:00', ''),
+]
+MULTI_EN = {
+    'ladder': 'Complexity Ladder', 'evidence': 'Scaling Evidence',
+    'orchestration': 'Orchestration', 'communication': 'Communication',
+    'coordination': 'Coordination', 'failures': 'Failure Modes',
+    'compiler': 'Case Study', 'decision': 'Decision Checklist',
+}
+
 
 def lecture_outline(number, film, outline, labels, share=True):
     fields = {}
@@ -376,6 +393,8 @@ def build_cs329z():
             fields.update(lecture_outline(6, fields['FILM'], PATTERNS, PATTERNS_EN, share=False))
         if key == '07':
             fields.update(lecture_outline(7, fields['FILM'], MEMORY, MEMORY_EN, share=False))
+        if key == '08':
+            fields.update(lecture_outline(8, fields['FILM'], MULTI, MULTI_EN, share=False))
         if key == '02':
             fields.update(lecture_outline(2, fields['FILM'], BUILDERS, BUILDER_EN))
             replay = fields['REPLAY']
